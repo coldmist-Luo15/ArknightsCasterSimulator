@@ -11,6 +11,7 @@ class WolfMiddle(CentralGuard):
         self.second_cast = False
         self.cover = False
         self.wolf_wait = None
+        self.second_wolf_delay = 32 if mode == "hold-short" else 76
         self.book_timed = False
         self.third_wait = False
         self.south_lock_used = False
@@ -20,7 +21,7 @@ class WolfMiddle(CentralGuard):
         if (frame == 6642 and wolf and ready(wolf, frame) and gun
                 and not gun.cursor.hidden and gun.row < 1.65 and gun.col < 4.55):
             battle.actions[6642] = [a for a in battle.actions[6642] if a["operator_id"] != W]
-            self.wolf_wait = frame + (32 if self.mode == "hold-short" else 76)
+            self.wolf_wait = frame + self.second_wolf_delay
         if self.wolf_wait and frame >= self.wolf_wait and wolf and ready(wolf, frame):
             act(cast(frame, W))
             stats["second-wolf-hold"] = frame

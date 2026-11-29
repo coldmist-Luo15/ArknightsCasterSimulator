@@ -42,3 +42,26 @@
 ./.venv/Scripts/python.exe workbench/h5-1-seven/run_policy.py --trials 96 --sample-seed 291129 --workers 8 --output workbench/h5-1-seven/out/wolf-middle-291129.jsonl wolf-control wolf-hold-long
 ./.venv/Scripts/python.exe -m tools.run_caster_model --request workbench/h5-1-seven/out/wolf-hold-example/request.json --output h5-1-wolf-hold.json
 ```
+
+### 南路 A1 的伤害缺口与现场判定
+
+以上 96 局中，有 52 局进中盘。其中 48 局首漏为南路两架 A1 之一，首漏剩血 **4,051–23,472**，中位数 **12,940**。51 局实际放出第三轮狼群，首次索敌均未选中这两架 A1。48 局的首漏目标中，45 局全程没吃到第三轮狼的贴身攻击。
+
+- **F6717 看不出该在 F6718 开还是继续等。** 52 局在 F6642、F6690、F6717 的敌人位置和血量，按四分之一格及约 2,000 生命的观察粒度分组，各时间点都只得到一组。种子 331556577 / 1970766507 和 1074725591 / 84582867 在 F6717 记录的敌方位置、敌我血量和在场人员一致。前者 F6718 开胜，F6754 开败。后者 F6718 开时 A1 余 13,711 血漏掉，F6754 开胜。已有观察量不足以在第二轮开技前给出现场分支。
+- **F9077 就能提早点出一部分坏局。** 两批 F6718 轴中，到达 F9077 的 100 局，30 局此时已少了真言或莫斯提马，均没清掉两架 A1。两人都在时，再观察约 F9450 的南炮。如果看到红圈打在 D9 或 E9，这批 16 次均未清掉两架 A1。
+- **F9576 可以核对伤害接力是否接上。** F9576 操作前，真言和莫斯提马都在场的 10/10 局清掉两架 A1，没能同时在场的 0/90 局清掉两架。这个判断晚于第二轮狼群的按键，适合核对危局和评估补伤窗口。
+
+只改变拉普兰德的朝向、第二轮按键或第三轮索敌时机，在原 48 个 A1 首漏局里，事后从已试候选中逐局挑选也只救下了 **12 局**的两架 A1。直接把第三轮等到预计能选中 A1，两条测试轴各 52 局，均未清掉两架。F6754 在开发样本胜 6/52，另抽 96 对时 F6718、F6754、F6772 分别胜 7、2、3 局。
+
+第三轮也试了一个可在按键前判断的分支。F9030 南炮可见、真言和莫斯提马仍在场，且中央炮已死或低于 7,500 生命时，等预计首索敌会有一只狼选南炮才开，分别以 F9180 和 F9260 为上限。两条轴各触发 33/52 局，双杀 A1 都是 2/52，整局都是原先同一局通关。这个分支仍不足以接回缺失伤害。[南炮索敌试验](out/wolf-anchor-probe-291129.jsonl)
+
+种子 403607600 / 1745133977 原先 F9036 丢掉真言和莫斯提马，漏敌剩 **16,524** 血。第二轮改为 F6736 后，南炮 F9454 被真言打断，两架 A1 分别于 F9638 和 F9641 击破，F11018 全灭。首漏目标比原局多承受约 17,241 点伤害，其中狼群光环多打约 1,655，火山多打约 3,309，莫斯提马约 2,280，真言法伤和元素伤害合计约 9,997。这个胜例通过保持后续火力补足缺口。
+
+[52 局后段事件](out/south-a1-diagnosis-291129.jsonl) · [第二轮开技前快照](out/wolf-visible-291129.jsonl) · [拉普兰德开技试验](out/wolf-aim-probe-291129.jsonl) · [朝向试验](out/wolf-heading-probe-291129.jsonl) · [新 96 对逐局复跑](out/wolf-second-independent-291201.jsonl) · [16,524 血缺口的原局](out/logos-response-wolf-control-403607600-1745133977.json) · [补足伤害后的胜局](out/logos-response-second-6736-403607600-1745133977.json)
+
+```powershell
+./.venv/Scripts/python.exe workbench/h5-1-seven/wolf_aim.py --workers 8 --output wolf-visible-291129.jsonl observe-6717
+./.venv/Scripts/python.exe workbench/h5-1-seven/wolf_aim.py --workers 8 --sample-seed 291201 --trials 96 --skip-before-branch --output wolf-second-independent-291201.jsonl second-6754 second-6772
+```
+
+第二条先跑完 96 局参照。F6642 之前已结算的 46 局共用相同的前段结果，其余 50 局逐方案复跑至结算。

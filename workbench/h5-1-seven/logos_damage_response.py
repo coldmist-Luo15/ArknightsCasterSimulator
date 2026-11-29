@@ -59,7 +59,7 @@ def evaluate(job, extra=None):
                 PREFIXES.popitem(last=False)
             PREFIXES[signature]=Checkpoint(q,cut)
         point=PREFIXES[signature]
-        battle=point.node(q["actions"]) if point.playable else RecalBattle(tables,q)
+        battle=point.node(q["actions"],end=q.get("end_frame")) if point.playable else RecalBattle(tables,q)
     else:
         battle = RecalBattle(tables, q)
     options = {
