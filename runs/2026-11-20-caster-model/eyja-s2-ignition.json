@@ -1,0 +1,854 @@
+{
+  "loadout": {
+    "operator_id": "char_180_amgoat",
+    "name": "艾雅法拉",
+    "branch": "corecaster",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 2,
+    "skill_id": "skchr_amgoat_2",
+    "skill_level": 10,
+    "skill_row": {
+      "name": "点燃",
+      "rangeId": null,
+      "description": "下次攻击造成相当于攻击力<@ba.vup>{fk:0%}</>的法术伤害，命中目标周围的敌人受到一半的爆炸伤害且在<@ba.vup>{duration}</>秒内法术抗性<@ba.vup>-{-magic_resistance:0%}</>\\n<@ba.rem>可充能{ct}次</>",
+      "skillType": "AUTO",
+      "durationType": "NONE",
+      "spData": {
+        "spType": "INCREASE_WITH_TIME",
+        "levelUpCost": null,
+        "maxChargeTime": 3,
+        "spCost": 5,
+        "initSp": 0,
+        "increment": 1.0
+      },
+      "prefabId": "skchr_amgoat_2",
+      "duration": -1.0,
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 1.85,
+          "valueStr": null
+        },
+        {
+          "key": "atk_scale_2",
+          "value": 1.85,
+          "valueStr": null
+        },
+        {
+          "key": "fk",
+          "value": 3.7,
+          "valueStr": null
+        },
+        {
+          "key": "ct",
+          "value": 3.0,
+          "valueStr": null
+        },
+        {
+          "key": "duration",
+          "value": 6.0,
+          "valueStr": null
+        },
+        {
+          "key": "magic_resistance",
+          "value": -0.25,
+          "valueStr": null
+        }
+      ]
+    },
+    "skill_binding": {
+      "skillId": "skchr_amgoat_2",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 28800,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30104",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30083",
+              "count": 5,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 57600,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 12,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30034",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30014",
+              "count": 10,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 86400,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 15,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30115",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30084",
+              "count": 6,
+              "type": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_1",
+        "level": 1
+      }
+    },
+    "base_range": {
+      "id": "3-1",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": -1,
+          "col": 0
+        },
+        {
+          "row": -1,
+          "col": 1
+        },
+        {
+          "row": -1,
+          "col": 2
+        }
+      ]
+    },
+    "skill_range": null,
+    "base_talents": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 5,
+        "prefabKey": "1",
+        "name": "炎息",
+        "description": "在场时，所有友方【术师】职业干员的攻击力+16%<@ba.talpu>（+2%）</>",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "atk",
+            "value": 0.16,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      },
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 2,
+        "prefabKey": "2",
+        "name": "乱火",
+        "description": "部署后立即随机获得10<@ba.talpu>（+3）</>~19<@ba.talpu>（+4）</>点技力",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "sp_min",
+            "value": 10.0,
+            "valueStr": null
+          },
+          {
+            "key": "sp_max",
+            "value": 20.0,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      }
+    ],
+    "base_traits": [],
+    "base_attributes": {
+      "atk": 762.0,
+      "def": 122,
+      "maxHp": 1743,
+      "magicResistance": 20.0,
+      "attackSpeed": 100.0,
+      "cost": 19.0,
+      "respawnTime": 70,
+      "baseAttackTime": 1.6,
+      "blockCnt": 1
+    },
+    "panel_attributes": {
+      "atk": 827.0,
+      "def": 122,
+      "maxHp": 1923.0,
+      "magicResistance": 20.0,
+      "attackSpeed": 100.0,
+      "cost": 19.0,
+      "respawnTime": 70,
+      "baseAttackTime": 1.6,
+      "blockCnt": 1
+    },
+    "module": "uniequip_002_amgoat",
+    "module_level": 3,
+    "module_ids": [
+      "uniequip_002_amgoat"
+    ],
+    "module_phase": {
+      "equipLevel": 3,
+      "parts": [
+        {
+          "resKey": "amgoat_equip_1_3_p1",
+          "target": "TRAIT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": null
+          },
+          "overrideTraitDataBundle": {
+            "candidates": [
+              {
+                "additionalDescription": "无视目标<@ba.kw>{magic_resist_penetrate_fixed}</>点法术抗性",
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "blackboard": [
+                  {
+                    "key": "magic_resist_penetrate_fixed",
+                    "value": 10.0,
+                    "valueStr": null
+                  }
+                ],
+                "overrideDescripton": null,
+                "prefabKey": null,
+                "rangeId": null
+              }
+            ]
+          }
+        },
+        {
+          "resKey": "amgoat_equip_1_3_p2",
+          "target": "TALENT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "携带时，所有友方【术师】职业干员的攻击力+22%",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "1",
+                "name": "炎息",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk",
+                    "value": 0.22,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              },
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "携带时，所有友方【术师】职业干员的攻击力+24%<@ba.talpu>（+2%）</>",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 5,
+                "prefabKey": "1",
+                "name": "炎息",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk",
+                    "value": 0.24,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        }
+      ],
+      "attributeBlackboard": [
+        {
+          "key": "max_hp",
+          "value": 180.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 65.0,
+          "valueStr": null
+        }
+      ],
+      "tokenAttributeBlackboard": {}
+    },
+    "module_info": {
+      "uniEquipId": "uniequip_002_amgoat",
+      "uniEquipName": "“错过的声音”",
+      "uniEquipIcon": "uniequip_002_amgoat",
+      "uniEquipDesc": "亲爱的孩子：\n当你能解读这些天灾研究数据的时候，你应该已经是一名可以独当一面的科研学者了。我丝毫不为此担心，因为我很确信，以你的努力和天赋，这只是一个时间问题。你是我最大的骄傲。\n所以在工作之余，我想写在这里的，是一些别的话。\n我想你一定抱怨过，为什么我和你的父亲能陪伴在你身边的时间总是那么有限。请你相信，这也是我们最大的遗憾。对我们来说，每次看到你安详的睡脸，离开家门都是一个困难的决定。我们都不知道这一次告别会不会是永别，更不知道该如何在这样的前提下和你说再见。\n请你相信，我们为之付出一切的事业，是有意义的。\n比起大地的广袤，人类是那样的渺小，但又不甘于渺小。是对知识的探索，让我们这样渺小的生命有了意义。\n知识可以带领人类超越眼前所见的局限，洞穿泥土与岩层，窥见这片大地的真正面目，也从而让我们了解自己是谁。所以即使是在火山口，看到眼前的万丈深渊，我也在想，我们或许可以从这里直接通往大地最深处的秘密。\n这是一件很危险的工作，我现在写下这些文字，也是为了一定程度上宽解自己的恐惧。我总有坚持下去的理由。\n因为这是我与你父亲共同的理想，我很幸运能与他组成家庭，而你的降临是赐予我们的礼物。\n所以看到你自己选择走上这条与我们一样的道路，我们是那样高兴。\n我们当然不会将你视作我们的传承，继承我们的事业并不是你的义务，我们也相信你一定会取得远在我们之上的成就。\n作为科研学者，我在自己的女儿身上看到了许多值得我学习的品质——细腻，专注，坚韧，勇敢。这是一件多么幸福的事。我衷心地希望能看到你在科研道路上走下去，看到你的努力开花结果。\n我与你的父亲留下了许多科研成果，但我们留在这世上最为珍贵的宝物，是你。\n我们想与你一同拓宽人类知识的边界。\n我们在为此努力着，而你也一定可以站在我们的肩膀上，看到一片更清晰明了、更可爱的大地。\n\n——在一叠厚厚的科研文件中，夹入了这样的一封信",
+      "typeIcon": "ccr-x",
+      "typeName1": "CCR",
+      "typeName2": "X",
+      "equipShiningColor": "red",
+      "showEvolvePhase": "PHASE_2",
+      "unlockEvolvePhase": "PHASE_2",
+      "charId": "char_180_amgoat",
+      "tmplId": null,
+      "showLevel": 1,
+      "unlockLevel": 60,
+      "missionList": [
+        "uniequip_002_amgoat_1",
+        "uniequip_002_amgoat_2"
+      ],
+      "unlockFavors": {
+        "1": 0,
+        "2": 2732,
+        "3": 10070
+      },
+      "itemCost": {
+        "1": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30115",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 80000,
+            "type": "GOLD"
+          }
+        ],
+        "2": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_1",
+            "count": 60,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30145",
+            "count": 3,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 100000,
+            "type": "GOLD"
+          }
+        ],
+        "3": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_2",
+            "count": 20,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30125",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 120000,
+            "type": "GOLD"
+          }
+        ]
+      },
+      "type": "ADVANCED",
+      "uniEquipGetTime": 1673928000,
+      "uniEquipShowEnd": 1673928000,
+      "charEquipOrder": 1,
+      "hasUnlockMission": true,
+      "isSpecialEquip": false,
+      "specialEquipDesc": null,
+      "specialEquipColor": null,
+      "charColor": "#C22B34"
+    }
+  },
+  "prts": {
+    "name": "艾雅法拉",
+    "source": {
+      "title": "艾雅法拉",
+      "revision": 446390,
+      "page_id": 1772,
+      "url": "https://prts.wiki/api.php?action=parse&page=%E8%89%BE%E9%9B%85%E6%B3%95%E6%8B%89&prop=text%7Crevid&format=json&formatversion=2",
+      "sha256": "677120ae7fd2e0938286426163a9d14ebe8889d11e434531f76ea058d1dd3711",
+      "snapshot": "runs/2026-11-18-phase1c/prts-eyja/response.json",
+      "permalink": "https://prts.wiki/index.php?oldid=446390",
+      "retrieved_at": "2026-11-18T01:06:31.640109+00:00"
+    },
+    "branch": "中坚术师",
+    "trait": "攻击造成法术伤害",
+    "branch_notes": [
+      "可对空。"
+    ],
+    "talent_notes": {
+      "第一天赋": [],
+      "第二天赋": []
+    },
+    "skill": {
+      "id": "skchr_amgoat_2",
+      "name": "点燃",
+      "description_m3": "下次攻击造成相当于攻击力370%的法术伤害，命中目标周围的敌人受到一半的爆炸伤害且在6秒内法术抗性-25% 可充能3次",
+      "notes": [
+        "爆炸范围为半径1.5",
+        "技能实际效果为先削减主攻击目标的法术抗性，再对爆炸范围内所有敌人造成½倍率的伤害(包括主攻击目标)，最后对主攻击目标额外造成一次½倍率的伤害"
+      ],
+      "footnotes": []
+    },
+    "module": {
+      "id": "uniequip_002_amgoat",
+      "name": "“错过的声音”",
+      "level": 3,
+      "stage_changes_before_potential": {
+        "1": "特性追加：无视目标10点法术抗性",
+        "2": "天赋【炎息】更新 携带时，所有友方【术师】职业干员的攻击力+18%",
+        "3": "天赋【炎息】更新 携带时，所有友方【术师】职业干员的攻击力+22%"
+      }
+    }
+  },
+  "events": [
+    {
+      "input": {
+        "kind": "ignition_scene",
+        "frame": 0,
+        "end_frame": 300,
+        "rows": 8,
+        "cols": 12,
+        "placement": {
+          "row": 3,
+          "col": 2,
+          "tile_z": -0.2,
+          "direction": "RIGHT"
+        },
+        "view": "Front",
+        "round_position": true,
+        "enemies": [
+          {
+            "id": "前靶",
+            "row": 3,
+            "col": 4,
+            "tile_z": 0,
+            "prefab": "enemy_1000_gopro",
+            "remaining_route_distance": 2,
+            "level": "NORMAL",
+            "hp": 20000,
+            "res": 40
+          },
+          {
+            "id": "近靶",
+            "row": 3,
+            "col": 5,
+            "tile_z": 0,
+            "prefab": "enemy_1000_gopro",
+            "remaining_route_distance": 3,
+            "level": "NORMAL",
+            "hp": 20000,
+            "res": 40
+          },
+          {
+            "id": "远靶",
+            "row": 3,
+            "col": 8,
+            "tile_z": 0,
+            "prefab": "enemy_1000_gopro",
+            "remaining_route_distance": 6,
+            "level": "NORMAL",
+            "hp": 20000,
+            "res": 40
+          }
+        ]
+      },
+      "result": {
+        "status": "eyja_ignition_scene",
+        "through_frame": 300,
+        "events": [
+          {
+            "kind": "deployment",
+            "frame": 0,
+            "sp": 15,
+            "talent": {
+              "sp": 19,
+              "attack_speed": 0,
+              "caster_attack_bonus": 0.24,
+              "forced_max": false,
+              "rng": "battle_legacy_random",
+              "draws_used": 1
+            }
+          },
+          {
+            "kind": "replacement",
+            "frame": 32,
+            "sp": 10,
+            "target": "前靶",
+            "first_unblocked_recovery": 70
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 53,
+            "muzzle": [
+              2.37126761674881,
+              3.8662060499191284,
+              -0.815574300289154
+            ],
+            "target": "前靶",
+            "projectile": "projectile_amgoat_s2"
+          },
+          {
+            "kind": "explosion",
+            "frame": 59,
+            "receiver": "前靶",
+            "damage_q32": 6518516442905,
+            "hp_q32": 79380829477095,
+            "sp": 10
+          },
+          {
+            "kind": "explosion",
+            "frame": 59,
+            "receiver": "近靶",
+            "damage_q32": 5703701887542,
+            "hp_q32": 80195644032458,
+            "sp": 10
+          },
+          {
+            "kind": "stop_hit",
+            "frame": 59,
+            "receiver": "前靶",
+            "damage_q32": 6518516442905,
+            "hp_q32": 72862313034190,
+            "sp": 10
+          },
+          {
+            "kind": "replacement",
+            "frame": 80,
+            "sp": 5,
+            "target": "前靶",
+            "first_unblocked_recovery": 118
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 101,
+            "muzzle": [
+              2.37126761674881,
+              3.8662060499191284,
+              -0.815574300289154
+            ],
+            "target": "前靶",
+            "projectile": "projectile_amgoat_s2"
+          },
+          {
+            "kind": "explosion",
+            "frame": 107,
+            "receiver": "前靶",
+            "damage_q32": 6518516442905,
+            "hp_q32": 66343796591285,
+            "sp": 5
+          },
+          {
+            "kind": "explosion",
+            "frame": 107,
+            "receiver": "近靶",
+            "damage_q32": 5703701887542,
+            "hp_q32": 74491942144916,
+            "sp": 5
+          },
+          {
+            "kind": "stop_hit",
+            "frame": 107,
+            "receiver": "前靶",
+            "damage_q32": 6518516442905,
+            "hp_q32": 59825280148380,
+            "sp": 5
+          },
+          {
+            "kind": "replacement",
+            "frame": 128,
+            "sp": 0,
+            "target": "前靶",
+            "first_unblocked_recovery": 166
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 149,
+            "muzzle": [
+              2.37126761674881,
+              3.8662060499191284,
+              -0.815574300289154
+            ],
+            "target": "前靶",
+            "projectile": "projectile_amgoat_s2"
+          },
+          {
+            "kind": "explosion",
+            "frame": 155,
+            "receiver": "前靶",
+            "damage_q32": 6518516442905,
+            "hp_q32": 53306763705475,
+            "sp": 0
+          },
+          {
+            "kind": "explosion",
+            "frame": 155,
+            "receiver": "近靶",
+            "damage_q32": 5703701887542,
+            "hp_q32": 68788240257374,
+            "sp": 0
+          },
+          {
+            "kind": "stop_hit",
+            "frame": 155,
+            "receiver": "前靶",
+            "damage_q32": 6518516442905,
+            "hp_q32": 46788247262570,
+            "sp": 0
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 173,
+            "sp": 1
+          },
+          {
+            "kind": "ordinary",
+            "frame": 176,
+            "sp": 1,
+            "target": "前靶",
+            "first_unblocked_recovery": null
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 197,
+            "muzzle": [
+              2.37126761674881,
+              3.8662060499191284,
+              -0.815574300289154
+            ],
+            "target": "前靶",
+            "projectile": "projectile_amgoat"
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 203,
+            "sp": 2
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 203,
+            "receiver": "前靶",
+            "damage_q32": 3523522356161,
+            "hp_q32": 43264724906409,
+            "sp": 2
+          },
+          {
+            "kind": "ordinary",
+            "frame": 224,
+            "sp": 2,
+            "target": "前靶",
+            "first_unblocked_recovery": null
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 233,
+            "sp": 3
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 245,
+            "muzzle": [
+              2.37126761674881,
+              3.8662060499191284,
+              -0.815574300289154
+            ],
+            "target": "前靶",
+            "projectile": "projectile_amgoat"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 251,
+            "receiver": "前靶",
+            "damage_q32": 3523522356161,
+            "hp_q32": 39741202550248,
+            "sp": 3
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 263,
+            "sp": 4
+          },
+          {
+            "kind": "ordinary",
+            "frame": 272,
+            "sp": 4,
+            "target": "前靶",
+            "first_unblocked_recovery": null
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 293,
+            "sp": 5
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 293,
+            "muzzle": [
+              2.37126761674881,
+              3.8662060499191284,
+              -0.815574300289154
+            ],
+            "target": "前靶",
+            "projectile": "projectile_amgoat"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 299,
+            "receiver": "前靶",
+            "damage_q32": 3523522356161,
+            "hp_q32": 36217680194087,
+            "sp": 5
+          }
+        ],
+        "hp_q32": {
+          "前靶": 36217680194087,
+          "近靶": 68788240257374,
+          "远靶": 85899345920000
+        },
+        "sp": 5,
+        "source_attack_q32": 4404403043648,
+        "attack_period": 48,
+        "debuff_end_frames": {
+          "前靶": 336
+        },
+        "conditions": [
+          "stationary_targetable_ground_enemies_no_other_effects_or_dice",
+          "ordinary_remaining_route_priority",
+          "default_skin_constant_view",
+          "enemies_update_before_projectiles"
+        ]
+      },
+      "stream_draws": [
+        0,
+        1
+      ]
+    }
+  ],
+  "scope": "configuration_and_independent_combat_callbacks",
+  "projectile_assets": [
+    "projectile_amgoat",
+    "projectile_amgoat_s2",
+    "projectile_amgoat_s3"
+  ],
+  "unresolved_assets": [],
+  "rng": {
+    "seed": 74,
+    "draws": 1,
+    "scope": "specified_events_in_order",
+    "type": "Torappu.LegacyRandom"
+  }
+}

@@ -1,0 +1,827 @@
+{
+  "stage_id": "act28side_ex07",
+  "code": "CV-EX-7",
+  "fps": 30,
+  "initial": {
+    "base_cost": 10,
+    "squad_bonus": 0,
+    "cost": 10,
+    "cost_cap": 99,
+    "cost_interval_seconds": 1.0,
+    "deployment_limit": 8,
+    "free_slots": 8,
+    "life": 3,
+    "map_rows": 8,
+    "map_cols": 12,
+    "route_count": 25,
+    "enemy_types": [
+      "enemy_1353_esabr_2",
+      "enemy_1354_eghost_2",
+      "enemy_1357_erob_2",
+      "enemy_1359_ekulsr_2",
+      "enemy_1355_mrfly_2"
+    ],
+    "predefines": [
+      {
+        "position": {
+          "row": 5,
+          "col": 8
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#1",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 4,
+          "col": 9
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#2",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 3,
+          "col": 9
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#3",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      }
+    ],
+    "cards": {}
+  },
+  "relative_schedule": [
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 390,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 6,
+        "col": 1
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 450,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 600,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 2,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/2",
+      "route_index": 2,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a2-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    }
+  ],
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/activities/act28side/level_act28side_ex07.json": {
+        "sha256": "25b51a7cc8b18e607561b216efc8d28b38a585f2b744222060649c9747a93e8f",
+        "bytes": 117513
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      }
+    },
+    "official_prefabs": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -7838627302991765619,
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "enemy_1353_esabr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": -6993612159381280469,
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      }
+    }
+  },
+  "scope": "opening_economy_first_manual_deploy_and_first_fragment_births",
+  "movement": {
+    "profiles": {
+      "enemy_1353_esabr_2/route/0": {
+        "route": {
+          "route_index": 0,
+          "enemy_id": "enemy_1353_esabr_2",
+          "source": "/routes/0",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 2
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/0",
+              "target": {
+                "row": 1,
+                "col": 2
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "DISAPPEAR",
+              "source": "/routes/0/checkpoints/1"
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/0/checkpoints/2",
+              "seconds": 1.0
+            },
+            {
+              "kind": "APPEAR_AT_POS",
+              "source": "/routes/0/checkpoints/3",
+              "target": {
+                "row": 7,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/0/endPosition",
+              "target": {
+                "row": 1,
+                "col": 6
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1353_esabr_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/0/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 330,
+          "arrival_ticks": 333,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 2,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.591246246237979,
+              "col": 2.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.141249999658407,
+              "col": 2.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 4.691249999999969,
+              "col": 2.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 4.241250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 3.791250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 3.3412499999999974,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 2.8912499999999937,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 2.4412499999999904,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 270,
+              "row": 1.9912499999999866,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 300,
+              "row": 1.5412499999999962,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 330,
+              "row": 1.0912500000000058,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 333,
+              "row": 1.0462500000000068,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": {
+            "kind": "DISAPPEAR",
+            "source": "/routes/0/checkpoints/1"
+          }
+        }
+      },
+      "enemy_1353_esabr_2/route/1": {
+        "route": {
+          "route_index": 1,
+          "enemy_id": "enemy_1353_esabr_2",
+          "source": "/routes/1",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 1
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 1
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/1/checkpoints/1",
+              "seconds": 2.5
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/2",
+              "target": {
+                "row": 1,
+                "col": 1
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "DISAPPEAR",
+              "source": "/routes/1/checkpoints/3"
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/1/checkpoints/4",
+              "seconds": 1.0
+            },
+            {
+              "kind": "APPEAR_AT_POS",
+              "source": "/routes/1/checkpoints/5",
+              "target": {
+                "row": 7,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/6",
+              "target": {
+                "row": 6,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/7",
+              "target": {
+                "row": 6,
+                "col": 4
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/8",
+              "target": {
+                "row": 2,
+                "col": 4
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/9",
+              "target": {
+                "row": 2,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/1/endPosition",
+              "target": {
+                "row": 1,
+                "col": 5
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1353_esabr_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/1/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 64,
+          "arrival_ticks": 67,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 1,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.591246246237979,
+              "col": 1.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.141249999658407,
+              "col": 1.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 67,
+              "row": 5.03624999996104,
+              "col": 1.0,
+              "speed": 0.4499999995749813
+            }
+          ],
+          "next_command": {
+            "kind": "WAIT_FOR_SECONDS",
+            "source": "/routes/1/checkpoints/1",
+            "seconds": 2.5
+          }
+        }
+      },
+      "enemy_1353_esabr_2/route/2": {
+        "route": {
+          "route_index": 2,
+          "enemy_id": "enemy_1353_esabr_2",
+          "source": "/routes/2",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 2
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/2/checkpoints/0",
+              "target": {
+                "row": 1,
+                "col": 2
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "DISAPPEAR",
+              "source": "/routes/2/checkpoints/1"
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/2/checkpoints/2",
+              "seconds": 1.0
+            },
+            {
+              "kind": "APPEAR_AT_POS",
+              "source": "/routes/2/checkpoints/3",
+              "target": {
+                "row": 7,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/2/endPosition",
+              "target": {
+                "row": 1,
+                "col": 6
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1353_esabr_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/2/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 330,
+          "arrival_ticks": 333,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 2,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.591246246237979,
+              "col": 2.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.141249999658407,
+              "col": 2.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 4.691249999999969,
+              "col": 2.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 4.241250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 3.791250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 3.3412499999999974,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 2.8912499999999937,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 2.4412499999999904,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 270,
+              "row": 1.9912499999999866,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 300,
+              "row": 1.5412499999999962,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 330,
+              "row": 1.0912500000000058,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 333,
+              "row": 1.0462500000000068,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": {
+            "kind": "DISAPPEAR",
+            "source": "/routes/2/checkpoints/1"
+          }
+        }
+      }
+    },
+    "instance_profiles": {
+      "w0-f0-a0-n0": "enemy_1353_esabr_2/route/0",
+      "w0-f0-a1-n0": "enemy_1353_esabr_2/route/1",
+      "w0-f0-a0-n1": "enemy_1353_esabr_2/route/0",
+      "w0-f0-a2-n0": "enemy_1353_esabr_2/route/2"
+    },
+    "unresolved_profiles": [],
+    "timebase": "consecutive_active_MOVE_ticks",
+    "first_move_delay_frames": null
+  },
+  "description": "隔离普通关首片段出生实例，计算各自进入连续自由移动后的第一段直线轨迹。历史局的首动战斗帧待定。",
+  "status": "relative_only"
+}

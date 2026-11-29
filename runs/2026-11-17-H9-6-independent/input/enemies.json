@@ -1,0 +1,1280 @@
+[
+  {
+    "key": "enemy_1523_mandra",
+    "attributes": {
+      "maxHp": 65500,
+      "atk": 740,
+      "def": 650,
+      "magicResistance": 40,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.45,
+      "attackSpeed": 100,
+      "baseAttackTime": 1.8,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 7,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.5
+    },
+    "levelType": "BOSS",
+    "level": 1,
+    "applyWay": "ALL",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 2,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "StoneSkin.damage_resistance",
+        "value": 0.6
+      },
+      {
+        "key": "ReSummonStoneSkin.duration",
+        "value": 25
+      },
+      {
+        "key": "ReSummonStoneSkin.hp_ratio_offset",
+        "value": -0.4
+      },
+      {
+        "key": "StoneSkin_2.range_radius",
+        "value": 1.7
+      },
+      {
+        "key": "StoneSkin_2.atk_scale",
+        "value": 0.3
+      },
+      {
+        "key": "StoneSkin_2.interval",
+        "value": 1
+      },
+      {
+        "key": "Reborn.duration",
+        "value": 5
+      },
+      {
+        "key": "Reborn.mandra_p2_invinsible.duration",
+        "value": 3
+      },
+      {
+        "key": "Reborn.mandra_ray_p2[cd]",
+        "value": 10
+      },
+      {
+        "key": "Reborn.summon_dupilr_p2[cd]",
+        "value": 20
+      },
+      {
+        "key": "Reborn.branch_id",
+        "value": "summon_dupilr"
+      },
+      {
+        "key": "StoneSkin.damage_resistance",
+        "value": 0.65
+      },
+      {
+        "key": "ReSummonStoneSkin.hp_ratio_offset",
+        "value": -0.35
+      }
+    ],
+    "skills": [
+      {
+        "prefabKey": "PetrifiedRay",
+        "priority": 0,
+        "cooldown": 0,
+        "initCooldown": 5,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "atk_scale",
+            "value": 1,
+            "valueStr": null
+          },
+          {
+            "key": "mandra_ray[cd].duration",
+            "value": 7.1,
+            "valueStr": null
+          },
+          {
+            "key": "mandra_ray[cd].cooldown",
+            "value": 15,
+            "valueStr": null
+          },
+          {
+            "key": "range_radius",
+            "value": 1.6,
+            "valueStr": null
+          },
+          {
+            "key": "hit_interval",
+            "value": 1,
+            "valueStr": null
+          },
+          {
+            "key": "attack_speed",
+            "value": -0.7,
+            "valueStr": null
+          },
+          {
+            "key": "mandra_ray[cd].interval",
+            "value": 6,
+            "valueStr": null
+          }
+        ]
+      },
+      {
+        "prefabKey": "Reborn",
+        "priority": 1,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "mandra_p2_invinsible.duration",
+            "value": 5,
+            "valueStr": null
+          },
+          {
+            "key": "mandra_ray_p2[cd]",
+            "value": 10,
+            "valueStr": null
+          },
+          {
+            "key": "summon_dupilr_p2[cd]",
+            "value": 10,
+            "valueStr": null
+          },
+          {
+            "key": "branch_id",
+            "value": 0,
+            "valueStr": "reborn_summon_dupilr"
+          }
+        ]
+      },
+      {
+        "prefabKey": "SummonDupilr",
+        "priority": 2,
+        "cooldown": 15,
+        "initCooldown": 15,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "branch_id",
+            "value": 0,
+            "valueStr": "summon_dupilr"
+          },
+          {
+            "key": "dupilr_t[auto_collapse].interval",
+            "value": 5,
+            "valueStr": null
+          }
+        ]
+      },
+      {
+        "prefabKey": "SummonStoneSkin_2",
+        "priority": 4,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": null
+      },
+      {
+        "prefabKey": "SummonStoneSkin",
+        "priority": 3,
+        "cooldown": 5,
+        "initCooldown": 5,
+        "spCost": 0,
+        "blackboard": null
+      },
+      {
+        "prefabKey": "SelfStun",
+        "priority": 5,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": null
+      }
+    ],
+    "enemyTags": null,
+    "name": "蔓德拉",
+    "abilityList": [
+      {
+        "text": "【石之盾】所受伤害降低，受到破碎支柱的伤害后暂时失效",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "第一形态",
+        "textFormat": "TITLE"
+      },
+      {
+        "text": "【蔓德拉的注目】寻找范围内攻击最高的目标，造成法术伤害并使其攻速下降，若其撤退或被击倒则使所在地块损毁",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "第二形态",
+        "textFormat": "TITLE"
+      },
+      {
+        "text": "【石之盾】额外提供<$ba.float>近地悬浮</>，并对周围造成持续法术伤害",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "周期性击倒破碎支柱",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "更频繁地使用【蔓德拉的注目】",
+        "textFormat": "NORMAL"
+      }
+    ],
+    "description": "深池部队的头领之一，操纵岩石的术师。她来自维多利亚的阴影深处，誓要将过去从贵族们手下受过的屈辱悉数奉还。",
+    "damageType": [
+      "MAGIC"
+    ]
+  },
+  {
+    "key": "enemy_1172_dugago_2",
+    "attributes": {
+      "maxHp": 12000,
+      "atk": 750,
+      "def": 750,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.5,
+      "attackSpeed": 100,
+      "baseAttackTime": 4,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 4,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.6
+    },
+    "levelType": "ELITE",
+    "level": 0,
+    "applyWay": "ALL",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      },
+      {
+        "key": "stone.magic_resistance",
+        "value": 30
+      },
+      {
+        "key": "stone.def",
+        "value": 800
+      },
+      {
+        "key": "stone.duration",
+        "value": 10
+      }
+    ],
+    "skills": null,
+    "enemyTags": [
+      "originiumartscraft"
+    ],
+    "name": "愤怒的守墓石像",
+    "abilityList": [
+      {
+        "text": "首次被击倒时暂时变为防御力极高的石像，一段时间后重生为空中单位",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中的特殊法术造物。创造者为头领蔓德拉。据蔓德拉所说，她在郊外的坟墓里学习源石技艺，守墓石像是最初的同伴。石像外形有过多次更迭，最新造型仿自某支血脉古老的萨卡兹。这款石像饱含着蔓德拉对维多利亚的怒火。",
+    "damageType": [
+      "PHYSIC",
+      "MAGIC"
+    ]
+  },
+  {
+    "key": "enemy_1174_duholy_2",
+    "attributes": {
+      "maxHp": 20000,
+      "atk": 1100,
+      "def": 1000,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.8,
+      "attackSpeed": 100,
+      "baseAttackTime": 4,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 5,
+      "baseForceLevel": 0,
+      "tauntLevel": 1,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.4
+    },
+    "levelType": "ELITE",
+    "level": 0,
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "traitAbility.range_radius",
+        "value": 1.1
+      },
+      {
+        "key": "traitAbility.taunt_level",
+        "value": 0
+      },
+      {
+        "key": "traitAbility.attack_speed",
+        "value": -30
+      },
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": [
+      {
+        "prefabKey": "Flame",
+        "priority": 0,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "duspfr_flame[cd].duration",
+            "value": 7,
+            "valueStr": null
+          },
+          {
+            "key": "duspfr_flame[cd].cooldown",
+            "value": 10,
+            "valueStr": null
+          },
+          {
+            "key": "atk_scale",
+            "value": 0.2,
+            "valueStr": null
+          },
+          {
+            "key": "ep_damage_ratio",
+            "value": 1,
+            "valueStr": null
+          },
+          {
+            "key": "hit_interval",
+            "value": 0.5,
+            "valueStr": null
+          }
+        ]
+      }
+    ],
+    "enemyTags": null,
+    "name": "深池伙友卫队精英",
+    "abilityList": [
+      {
+        "text": "容易受到我方单位攻击",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "<深池伙友影刃精英>位于附近时，激活力场使周围我方攻击速度下降",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中精锐行动队里的一员，比普通行动队成员拥有更强的作战能力。卫队所持盾牌凝聚了多国科技的精华，在行军过程中为搭档提供掩护，并为周围全部己方人员抵御伤害。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1175_dushdo_2",
+    "attributes": {
+      "maxHp": 15000,
+      "atk": 580,
+      "def": 550,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.8,
+      "attackSpeed": 100,
+      "baseAttackTime": 2.1,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 2,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.4
+    },
+    "levelType": "ELITE",
+    "level": 0,
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "traitAbility.base_attack_time",
+        "value": -1.3
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池伙友影刃精英",
+    "abilityList": [
+      {
+        "text": "<$ba.invisible>隐匿</>",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "<深池伙友卫队精英>位于附近时，攻击速度大幅提升",
+        "textFormat": "NORMAL"
+      }
+    ],
+    "description": "深池部队中精锐行动队里的一员，比普通行动队成员拥有更强的作战能力。影刃与搭档一起行动时，拥有超强的隐匿能力，进攻也更为迅猛。",
+    "damageType": [
+      "MAGIC"
+    ]
+  },
+  {
+    "key": "enemy_1176_dusocr_2",
+    "attributes": {
+      "maxHp": 20000,
+      "atk": 0,
+      "def": 550,
+      "magicResistance": 50,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.3,
+      "attackSpeed": 100,
+      "baseAttackTime": 5,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 3,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": -1
+    },
+    "levelType": "ELITE",
+    "level": 0,
+    "applyWay": "NONE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "skills": [
+      {
+        "prefabKey": "SummonFireBall",
+        "priority": 0,
+        "cooldown": 6,
+        "initCooldown": 3,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "enemy_key",
+            "value": 0,
+            "valueStr": "enemy_1177_dufrbl_2"
+          },
+          {
+            "key": "cnt",
+            "value": 1,
+            "valueStr": null
+          }
+        ]
+      },
+      {
+        "prefabKey": "SummonFireBall2",
+        "priority": 1,
+        "cooldown": 5,
+        "initCooldown": 5,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "enemy_key",
+            "value": 0,
+            "valueStr": "enemy_1177_dufrbl_2"
+          },
+          {
+            "key": "cnt",
+            "value": 1,
+            "valueStr": null
+          }
+        ]
+      }
+    ],
+    "enemyTags": null,
+    "name": "深池塑能术师队长",
+    "abilityList": [
+      {
+        "text": "操纵沿地面移动的<净浊之焰>，遇到我方近战单位后爆炸，对周围造成法术和<$ba.dt.burning>灼燃损伤</>，其伤害随移动距离减小",
+        "textFormat": "NORMAL"
+      }
+    ],
+    "description": "深池部队中能够操纵火球的塑能术师队长，比属下术师更娴熟地使用源石技艺。他们谨记着领袖的教诲，渴望着用烈焰净化大地的污浊。",
+    "damageType": [
+      "NO_DAMAGE"
+    ]
+  },
+  {
+    "key": "enemy_1166_dusbr_2",
+    "attributes": {
+      "maxHp": 4400,
+      "atk": 380,
+      "def": 180,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 1,
+      "attackSpeed": 100,
+      "baseAttackTime": 2,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 1,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 0
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池侦察队长",
+    "abilityList": [
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中的侦察队队长。指挥属下的侦察兵，为深池部队的神出鬼没提供了保障。佩戴着暗影术师制造的折射面罩，对一般的源石技艺有较强的抵抗能力。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1168_dumage_2",
+    "attributes": {
+      "maxHp": 6500,
+      "atk": 460,
+      "def": 150,
+      "magicResistance": 20,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 1.1,
+      "attackSpeed": 100,
+      "baseAttackTime": 3,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 1,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 2.5
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "RANGED",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池暗影术师队长",
+    "abilityList": [
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中的术师队长。源石技艺并无特色，但率领属下开创性地制造出了能量产的抵抗源石技艺的特殊面罩，并得到了领袖的特殊表彰。",
+    "damageType": [
+      "MAGIC"
+    ]
+  },
+  {
+    "key": "enemy_1169_duphlx_2",
+    "attributes": {
+      "maxHp": 6000,
+      "atk": 450,
+      "def": 400,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 1,
+      "attackSpeed": 100,
+      "baseAttackTime": 2.5,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 2,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.5
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      },
+      {
+        "key": "auraDefup.def",
+        "value": 200
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池方阵指挥官",
+    "abilityList": [
+      {
+        "text": "其他方阵指挥官位于附近时，防御力提升（可叠加）",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中的方阵指挥官。率领属下战士组成方阵。所使用的方阵战术由高卢方阵演化而来。方阵中，距离较近的战士会相互支援，令阵型更难攻破。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1170_dushld_2",
+    "attributes": {
+      "maxHp": 9000,
+      "atk": 900,
+      "def": 1100,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.7,
+      "attackSpeed": 100,
+      "baseAttackTime": 4,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 4,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 0
+    },
+    "levelType": "ELITE",
+    "level": 0,
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池重甲卫士队长",
+    "abilityList": [
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中的重甲卫士队长，全身装备更加考究。身上装甲技术来自维多利亚，军靴设计来自莱塔尼亚，盾牌材料则与卡西米尔呼啸护卫品牌的最新专利有着八成相像。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1171_durokt_2",
+    "attributes": {
+      "maxHp": 8000,
+      "atk": 550,
+      "def": 450,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.8,
+      "attackSpeed": 100,
+      "baseAttackTime": 3,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 2,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.3
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "ALL",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": [
+      {
+        "prefabKey": "RecoverAnim",
+        "priority": 0,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": null
+      }
+    ],
+    "enemyTags": null,
+    "name": "深池飞行大队队长",
+    "abilityList": [
+      {
+        "text": "<$ba.float>近地悬浮</>",
+        "textFormat": "NORMAL"
+      }
+    ],
+    "description": "深池部队中的飞行大队队长。采用的蒸汽喷射装置原型来自维多利亚军方的秘密实验室，并经过多次迭代。装置动力比属下飞行兵要稳定一些。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1165_duhond_2",
+    "attributes": {
+      "maxHp": 4000,
+      "atk": 380,
+      "def": 0,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 1.7,
+      "attackSpeed": 100,
+      "baseAttackTime": 1.4,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 0,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 0
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "MELEE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池侦察犬pro",
+    "abilityList": [
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队操纵的生物，比一般的侦查犬拥有更强的作战能力。最初是从某些雇佣兵队伍手中购买而来，并经历了更长时间的训练。佩戴着暗影术师制造的折射面罩，对一般的源石技艺有较强的抵抗能力。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1167_dubow_2",
+    "attributes": {
+      "maxHp": 5000,
+      "atk": 380,
+      "def": 150,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 1.1,
+      "attackSpeed": 100,
+      "baseAttackTime": 2.3,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 1,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 2.3
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "RANGED",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "refracting.magic_resistance",
+        "value": 70
+      }
+    ],
+    "skills": null,
+    "enemyTags": null,
+    "name": "深池狙击队长",
+    "abilityList": [
+      {
+        "text": "<$ba.refraction>折射</>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中的狙击队长。手中所持制式弩上有哥伦比亚技术改装的痕迹，且具有更强威力。佩戴着暗影术师制造的折射面罩，对一般的源石技艺有较强的抵抗能力。",
+    "damageType": [
+      "PHYSIC"
+    ]
+  },
+  {
+    "key": "enemy_1177_dufrbl_2",
+    "attributes": {
+      "maxHp": 100,
+      "atk": 600,
+      "def": 0,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 2.5,
+      "attackSpeed": 100,
+      "baseAttackTime": 2,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 0,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": true,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.8
+    },
+    "levelType": "NORMAL",
+    "level": 0,
+    "applyWay": "NONE",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 0,
+    "notCountInTotal": false,
+    "talentBlackboard": [
+      {
+        "key": "epdamage.attack@ep_damage_ratio",
+        "value": 1
+      },
+      {
+        "key": "Weaken.duration",
+        "value": 10
+      },
+      {
+        "key": "Weaken.atk",
+        "value": -0.7
+      }
+    ],
+    "skills": null,
+    "enemyTags": [],
+    "name": "净浊之焰",
+    "damageType": []
+  },
+  {
+    "key": "enemy_1173_duspfr_2",
+    "attributes": {
+      "maxHp": 10000,
+      "atk": 600,
+      "def": 550,
+      "magicResistance": 0,
+      "cost": 0,
+      "blockCnt": 0,
+      "moveSpeed": 0.8,
+      "attackSpeed": 100,
+      "baseAttackTime": 2,
+      "respawnTime": 0,
+      "hpRecoveryPerSec": 0,
+      "spRecoveryPerSec": 0,
+      "maxDeployCount": 0,
+      "massLevel": 3,
+      "baseForceLevel": 0,
+      "tauntLevel": 0,
+      "epDamageResistance": 0,
+      "epResistance": 0,
+      "damageHitratePhysical": 0,
+      "damageHitrateMagical": 0,
+      "epBreakRecoverSpeed": 0,
+      "stunImmune": false,
+      "silenceImmune": false,
+      "sleepImmune": false,
+      "frozenImmune": false,
+      "levitateImmune": false,
+      "disarmedCombatImmune": false,
+      "fearedImmune": false,
+      "palsyImmune": false,
+      "attractImmune": false,
+      "teleportImmune": false,
+      "groundBoundImmune": false,
+      "rangeRadius": 1.5
+    },
+    "levelType": "ELITE",
+    "level": 0,
+    "applyWay": "RANGED",
+    "motion": "WALK",
+    "hugeEnemy": false,
+    "unMoveable": false,
+    "lifePointReduce": 1,
+    "notCountInTotal": false,
+    "skills": [
+      {
+        "prefabKey": "Flame",
+        "priority": 1,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "duspfr_flame[cd].duration",
+            "value": 10.6,
+            "valueStr": null
+          },
+          {
+            "key": "duspfr_flame[cd].cooldown",
+            "value": 10,
+            "valueStr": null
+          },
+          {
+            "key": "atk_scale",
+            "value": 0.12,
+            "valueStr": null
+          },
+          {
+            "key": "ep_damage_ratio",
+            "value": 0.06,
+            "valueStr": null
+          },
+          {
+            "key": "hit_interval",
+            "value": 0.5,
+            "valueStr": null
+          },
+          {
+            "key": "duspfr_flame[cd].interval",
+            "value": 6,
+            "valueStr": null
+          }
+        ]
+      },
+      {
+        "prefabKey": "DeadBoom",
+        "priority": 0,
+        "cooldown": 0,
+        "initCooldown": 0,
+        "spCost": 0,
+        "blackboard": [
+          {
+            "key": "atk_scale",
+            "value": 1,
+            "valueStr": null
+          }
+        ]
+      }
+    ],
+    "enemyTags": null,
+    "name": "深池焚毁者队长",
+    "abilityList": [
+      {
+        "text": "技能期间持续造成法术和<$ba.dt.burning>灼燃损伤</>",
+        "textFormat": "NORMAL"
+      },
+      {
+        "text": "死亡时爆炸造成法术伤害，并击倒周围的破碎支柱与其他<深池焚毁者>",
+        "textFormat": "SILENCE"
+      }
+    ],
+    "description": "深池部队中使用火焰喷射装置的特殊部队领导者。他们谨记着领袖的教诲，想在无尽的燃烧中重塑大地。",
+    "damageType": [
+      "MAGIC"
+    ]
+  }
+]

@@ -1,0 +1,117 @@
+{
+  "method": "Within each manually identified forward-star ROI, centroid of pixels within 5 of the brightest minimum RGB channel. Source is the unscaled decoded image.",
+  "results": [
+    {
+      "pts": 372640,
+      "roi": [
+        413,
+        297,
+        430,
+        317
+      ],
+      "peak_min_rgb": 253,
+      "center": [
+        420.5,
+        306
+      ]
+    },
+    {
+      "pts": 373168,
+      "roi": [
+        466,
+        284,
+        482,
+        304
+      ],
+      "peak_min_rgb": 254,
+      "center": [
+        474,
+        296.75
+      ]
+    },
+    {
+      "pts": 373712,
+      "roi": [
+        518,
+        280,
+        535,
+        298
+      ],
+      "peak_min_rgb": 255,
+      "center": [
+        525.22,
+        288.22
+      ]
+    },
+    {
+      "pts": 374240,
+      "roi": [
+        569,
+        272,
+        587,
+        289
+      ],
+      "peak_min_rgb": 249,
+      "center": [
+        575.67,
+        280.83
+      ]
+    },
+    {
+      "pts": 503968,
+      "roi": [
+        411,
+        295,
+        429,
+        317
+      ],
+      "peak_min_rgb": 254,
+      "center": [
+        421.75,
+        306.75
+      ]
+    },
+    {
+      "pts": 504512,
+      "roi": [
+        489,
+        279,
+        507,
+        298
+      ],
+      "peak_min_rgb": 255,
+      "center": [
+        495.5,
+        283
+      ]
+    },
+    {
+      "pts": 505040,
+      "roi": [
+        536,
+        263,
+        554,
+        281
+      ],
+      "peak_min_rgb": 255,
+      "center": [
+        541.75,
+        268.25
+      ]
+    },
+    {
+      "pts": 505568,
+      "roi": [
+        579,
+        243,
+        595,
+        263
+      ],
+      "peak_min_rgb": 255,
+      "center": [
+        588.6,
+        255.4
+      ]
+    }
+  ]
+}

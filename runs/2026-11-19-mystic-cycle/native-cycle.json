@@ -1,0 +1,79 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "time_manager": {
+    "member": "assets/bin/Data/globalgamemanagers",
+    "path_id": 8,
+    "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+  },
+  "timestep_seconds": 0.03333330154418945,
+  "timestep_q32": 143165440,
+  "timer_one_second_after_30_ticks_q32": 4096,
+  "baked_samples": [
+    {
+      "seconds": 0.666667,
+      "playback_speed": 1,
+      "bake_updates": 21
+    },
+    {
+      "seconds": 0.666667,
+      "playback_speed": 1.3,
+      "bake_updates": 16
+    },
+    {
+      "seconds": 0.4,
+      "playback_speed": 1,
+      "bake_updates": 13
+    },
+    {
+      "seconds": 0.4,
+      "playback_speed": 1.3,
+      "bake_updates": 10
+    }
+  ],
+  "instructions": {
+    "0x9896518": "bl #0x9b4c1f8",
+    "0x9896538": "bl #0x98a6c6c",
+    "0x9896548": "str x0, [x9, #0x40]",
+    "0x2675cac": "ldr x9, [x9, #0x40]",
+    "0x2675cb0": "str x9, [x8, #0x48]",
+    "0x26746a8": "ldr x0, [x9, #0x48]",
+    "0x267e05c": "bl #0x2674630",
+    "0x267e270": "bl #0x29328c0",
+    "0x267e300": "bl #0x268f258",
+    "0x267e44c": "bl #0x2696c48",
+    "0x2af2d1c": "b #0x2ae0408",
+    "0x2ae0598": "str x0, [x21]",
+    "0x2af2e90": "bl #0x98a6e30",
+    "0x2af2eb4": "bl #0x98a7bd8",
+    "0x98a7bdc": "cset w0, le",
+    "0x2af2ed0": "b #0x2af2eec",
+    "0x2af3000": "b #0x82b2558",
+    "0x2af335c": "bl #0x2ae9cbc",
+    "0x2af3368": "mov w1, #2",
+    "0x2af6440": "bl #0x2af6494",
+    "0x2fb530c": "bl #0x2fb54d8",
+    "0x2fb5324": "bl #0x2fb53f8",
+    "0x2fb5670": "bl #0x2fac1ec",
+    "0x2fb569c": "ldr x9, [x8, #0x9c0]",
+    "0x2fafee0": "add w1, w0, #1",
+    "0x2fafef0": "b #0x2fab654",
+    "0x2ff3db8": "str x0, [x19, #0x120]",
+    "0x2ff768c": "str x0, [x20, #0x130]",
+    "0x2ff76a0": "mov w1, #0x13",
+    "0x2ff76a8": "bl #0x2ff6df0",
+    "0x2ff6b58": "ldr x21, [x19, #0x120]",
+    "0x2ff6b78": "ldr x1, [x19, #0x130]",
+    "0x2ff6b80": "bl #0x98a6e30",
+    "0x2ff6b90": "bl #0x98a6e30",
+    "0x2ff7860": "bl #0x2695760",
+    "0x2af7100": "b #0x2af6a08",
+    "0x2af6abc": "bl #0x2af6494",
+    "0x269f2d0": "fmul s0, s9, s0",
+    "0x269f2d4": "fadd s0, s10, s0",
+    "0x269f2d8": "str s0, [x19, #0x24]",
+    "0x269f368": "bl #0x269f900",
+    "0x269f9e4": "ldr s0, [x19, #0x24]",
+    "0x269f9ec": "fcmp s0, s1",
+    "0x269f9f0": "b.le #0x269fa60"
+  }
+}

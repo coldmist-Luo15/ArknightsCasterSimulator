@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-11-18T07:40:08.528380+00:00",
+  "server": "CN official Android",
+  "access": "static-only",
+  "sources": [
+    {
+      "file": "version.json",
+      "source_url": "https://ak-conf.hypergryph.com/config/prod/official/Android/version",
+      "started_at": "2026-11-18T07:40:08.528390+00:00",
+      "resolved_url": "https://ak-conf.hypergryph.com/config/prod/official/Android/version",
+      "etag": "\"6afab80e-4d\"",
+      "http_bytes": 77,
+      "bytes": 77,
+      "sha256": "8fc5420996919fb692748cd0cd0189eeee74b9def586cc811a59b74fcd69a6d0",
+      "finished_at": "2026-11-18T07:40:08.693801+00:00"
+    },
+    {
+      "file": "hot_update_list.json",
+      "source_url": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-13-06-37-23-89286612/hot_update_list.json",
+      "started_at": "2026-11-18T07:40:08.694867+00:00",
+      "resolved_url": "https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-13-06-37-23-89286612/hot_update_list.json",
+      "etag": "\"3E687B89D938A61E38F8403F33656772\"",
+      "http_bytes": 3351176,
+      "bytes": 3351176,
+      "sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "finished_at": "2026-11-18T07:40:08.851250+00:00"
+    },
+    {
+      "file": "client.apk",
+      "source_url": "https://ak.hypergryph.com/downloads/android_lastest",
+      "started_at": "2026-11-18T07:40:08.851414+00:00",
+      "resolved_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/79.0/package/1/1/Android/79.0.0_R4C8v7EmosKsRK1Q/arknights-hg-2791.apk",
+      "etag": "\"69487D92EC454A4D150C14A667B0BAEC-400\"",
+      "http_bytes": 1934292597,
+      "zip_entries": 3882,
+      "all_zip_entry_crcs_checked": true,
+      "bytes": 1934292597,
+      "sha256": "241ef60e814e872c88883f3d84005d503ba5ef6f4d70e65886c00f59662498a6",
+      "finished_at": "2026-11-18T07:47:24.970204+00:00"
+    }
+  ],
+  "status": "downloaded_and_checked"
+}

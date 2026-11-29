@@ -1,0 +1,161 @@
+{
+  "version": {
+    "resVersion": "26-11-13-06-37-23-89286612",
+    "clientVersion": "2.7.91"
+  },
+  "enemies": [
+    {
+      "owner": "enemy_1356_egun",
+      "attack_component": "-2971375996619246440",
+      "binding": {
+        "animKey": "Attack",
+        "animName": "Attack",
+        "loop": 0,
+        "speed": 1.0,
+        "ignoreMissing": 1
+      },
+      "AddEnergy": {
+        "component": "-4632438139027639144",
+        "binding": {
+          "animKey": "Skill",
+          "animName": "Skill",
+          "loop": 0,
+          "speed": 1.0,
+          "ignoreMissing": 1
+        },
+        "wait_for_attack_event": 1
+      },
+      "wait_for_attack_event": 1,
+      "pre_delay_field": 0.0,
+      "wait_for_projectile_invalid": 0,
+      "keep_on_cast_end": 0,
+      "projectile_key": "projectile_enemy_egun",
+      "projectile_component": "185521782878768105",
+      "projectile_fields": {
+        "_stopWhenSourceInvalid": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_managedBySource": 0
+      },
+      "skeleton_cab": "CAB-fbe5cf93d8748d7a009d7c8e69999eb1",
+      "skeleton_data": "1004825868861525380",
+      "skeleton_text_asset": "7886428512451482049",
+      "skeleton_sha256": "699972e883e052a9d42375c5e3fa9066958154772125e5f94f80eab0c8ec5a6a",
+      "clips": {
+        "Attack": {
+          "duration_seconds": 0.8333333134651184,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.4333333373069763,
+              "time_offset": 15812
+            }
+          ]
+        },
+        "Default": {
+          "duration_seconds": 0.0,
+          "events": []
+        },
+        "Die": {
+          "duration_seconds": 1.0,
+          "events": []
+        },
+        "Idle": {
+          "duration_seconds": 1.0,
+          "events": []
+        },
+        "Move": {
+          "duration_seconds": 1.0,
+          "events": []
+        },
+        "Skill": {
+          "duration_seconds": 0.6666666865348816,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.2666666805744171,
+              "time_offset": 40723
+            }
+          ]
+        }
+      },
+      "verified_launch_logic_frame": null
+    },
+    {
+      "owner": "enemy_1356_egun_2",
+      "attack_component": "3842610588961698704",
+      "binding": {
+        "animKey": "Attack",
+        "animName": "Attack",
+        "loop": 0,
+        "speed": 1.0,
+        "ignoreMissing": 1
+      },
+      "AddEnergy": {
+        "component": "-831440191636081776",
+        "binding": {
+          "animKey": "Skill",
+          "animName": "Skill",
+          "loop": 0,
+          "speed": 1.0,
+          "ignoreMissing": 1
+        },
+        "wait_for_attack_event": 1
+      },
+      "wait_for_attack_event": 1,
+      "pre_delay_field": 0.0,
+      "wait_for_projectile_invalid": 0,
+      "keep_on_cast_end": 0,
+      "projectile_key": "projectile_enemy_egun",
+      "projectile_component": "185521782878768105",
+      "projectile_fields": {
+        "_stopWhenSourceInvalid": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_managedBySource": 0
+      },
+      "skeleton_cab": "CAB-fbe5cf93d8748d7a009d7c8e69999eb1",
+      "skeleton_data": "8001369709699570000",
+      "skeleton_text_asset": "-4676956255145471578",
+      "skeleton_sha256": "74ef481b95f2c7a616ec85b43b88766f7bfd45543ad4c21abbc583f5532a74be",
+      "clips": {
+        "Attack": {
+          "duration_seconds": 0.8333333134651184,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.4333333373069763,
+              "time_offset": 15812
+            }
+          ]
+        },
+        "Default": {
+          "duration_seconds": 0.0,
+          "events": []
+        },
+        "Die": {
+          "duration_seconds": 1.0,
+          "events": []
+        },
+        "Idle": {
+          "duration_seconds": 1.0,
+          "events": []
+        },
+        "Move": {
+          "duration_seconds": 1.0,
+          "events": []
+        },
+        "Skill": {
+          "duration_seconds": 0.6666666865348816,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.2666666805744171,
+              "time_offset": 40723
+            }
+          ]
+        }
+      },
+      "verified_launch_logic_frame": null
+    }
+  ],
+  "scope": "Resource animation time only, not video time or a proven game-frame offset. No game code executed."
+}

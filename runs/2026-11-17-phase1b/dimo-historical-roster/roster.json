@@ -1,0 +1,485 @@
+{
+  "version_basis": {
+    "server": "zh_CN",
+    "repository": "Kengxxiao/ArknightsGameData",
+    "commit": "4c1010e9f40c4b33c995ffc32656175c618f25f6",
+    "message": "[CN UPDATE] Client:2.7.41 Data:26-07-01-15-26-52_d3376d",
+    "commit_date_utc": "2026-07-03T08:13:53Z",
+    "result_screen_timestamp": "2026/07/08 03:07:17",
+    "cutoff_assumption": "将录像落款按北京时间解释，倒推UTC后选截止时master最后提交。录像没有提供包体或热更新哈希。",
+    "cutoff_query": "https://api.github.com/repos/Kengxxiao/ArknightsGameData/commits?sha=master&until=2026-07-07T19%3A07%3A17Z&per_page=1",
+    "source_tree": "https://api.github.com/repos/Kengxxiao/ArknightsGameData/git/trees/5faba134eef3114b303198a5565990172ea5e4e7?recursive=1",
+    "tree_sha1": "5faba134eef3114b303198a5565990172ea5e4e7",
+    "tree_response_sha256": "7c9cc95a84f65e1f4182233119f3788bcaf59631505c854deb8fb749f187429e",
+    "checked_at_utc": "2026-11-18T00:56:46.443489+00:00",
+    "client_build_verified": false,
+    "files": [
+      {
+        "path": "../gamedata-historical-retry/character.json",
+        "git_path": "zh_CN/gamedata/excel/character_table.json",
+        "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/4c1010e9f40c4b33c995ffc32656175c618f25f6/zh_CN/gamedata/excel/character_table.json",
+        "bytes": 14047391,
+        "sha256": "b03565fa5b7c103dc3cc2b6e13e92d9679a5e06fdf6bd23c0c4a108531f7fc7f",
+        "git_blob_sha1": "07f4395e09d0889931d0ad38cf6ef330cfb97925"
+      },
+      {
+        "path": "../gamedata-historical-retry/skill.json",
+        "git_path": "zh_CN/gamedata/excel/skill_table.json",
+        "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/4c1010e9f40c4b33c995ffc32656175c618f25f6/zh_CN/gamedata/excel/skill_table.json",
+        "bytes": 11089422,
+        "sha256": "1f60c4f3483565c0d176e1986bb2e2329aa77e612d968e4eb099d02888b8d59d",
+        "git_blob_sha1": "47438eb2fe89eac73354641c1726a8850d745452"
+      },
+      {
+        "path": "../gamedata-historical-retry/uniequip.json",
+        "git_path": "zh_CN/gamedata/excel/uniequip_table.json",
+        "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/4c1010e9f40c4b33c995ffc32656175c618f25f6/zh_CN/gamedata/excel/uniequip_table.json",
+        "bytes": 3286846,
+        "sha256": "871bfb5a96c7c0780b7278e522e38003027216353bcae739962207f047422652",
+        "git_blob_sha1": "4201c99785d4eff86c2ac9d9e2bfe7be2cec8893"
+      },
+      {
+        "path": "../gamedata-historical-retry/battle_equip.json",
+        "git_path": "zh_CN/gamedata/excel/battle_equip_table.json",
+        "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/4c1010e9f40c4b33c995ffc32656175c618f25f6/zh_CN/gamedata/excel/battle_equip_table.json",
+        "bytes": 5521663,
+        "sha256": "0b70f10885a38cd410c658b2ad6098efbf70fad5125e640ad124ad22d27b116f",
+        "git_blob_sha1": "4d2a4e2acccef71d9e3a6de83c6d192e1ba69e73"
+      },
+      {
+        "path": "../gamedata-historical-retry/range.json",
+        "git_path": "zh_CN/gamedata/excel/range_table.json",
+        "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/4c1010e9f40c4b33c995ffc32656175c618f25f6/zh_CN/gamedata/excel/range_table.json",
+        "bytes": 53368,
+        "sha256": "4d974598394630a1ad465b954321254397f514c7fb26cba944d320ac18b874d0",
+        "git_blob_sha1": "8ade26d87026ee7649ff8a2d1636e7c3426959c8"
+      },
+      {
+        "path": "../dimo-stage-historical/level.json",
+        "git_path": "zh_CN/gamedata/levels/obt/crisis/v2/level_crisis_v2_05-01.json",
+        "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/4c1010e9f40c4b33c995ffc32656175c618f25f6/zh_CN/gamedata/levels/obt/crisis/v2/level_crisis_v2_05-01.json",
+        "bytes": 171831,
+        "sha256": "103e4127b81badc06251af2772ea8af3baa0007460de20e91ce875e1c9d504de",
+        "git_blob_sha1": "b5bd6c7261fc0bfec1e4eeaad67f7b1362e5a2af"
+      }
+    ]
+  },
+  "failed_character_download": {
+    "path": "../gamedata-historical/character.json",
+    "bytes": 13822784,
+    "sha256": "4101c46e3cca067a6dccaacf78675d8007fce7affcf0375cb7a2e45aeec4173d",
+    "git_blob_sha1": "a788242ddff9bb7db1c9bb011cc3e3b8c4ec8e77",
+    "short_by_bytes": 224607,
+    "exact_prefix_of_retry": true,
+    "error": "Unterminated string starting at: line 513124 column 15 (char 13571007)",
+    "github_contents_metadata_verified": true
+  },
+  "later_stage_comparison": {
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "sha256": "503b2c43848929453f47fbdf67815342cca1f9cbad0660df90dd50f82d79ab44",
+    "differing_top_level_keys": [
+      "enemyDbRefs",
+      "options"
+    ],
+    "equal_mapData": true
+  },
+  "video": "BV12SKp6fEph / P1 / CID 40131823026",
+  "video_sha256": "d207aee1ecb3d97ecf67f2482c52b90bc348852a584416ece8905c5a635f4451",
+  "frames": {
+    "support": {
+      "path": "../video-config/frame-010.png",
+      "pts": 160000,
+      "time_base": "1/16000",
+      "seconds": 10.0,
+      "sha256": "fa0edf55faef7364a443444f7502f7c6a70b812dc57f2c83aa00cd2d24477f64"
+    },
+    "squad": {
+      "path": "../video-config/frame-011.png",
+      "pts": 176000,
+      "time_base": "1/16000",
+      "seconds": 11.0,
+      "sha256": "e8f2678b09efa509a9e39bb5407bdaf2ce3335ee0eef2ecc89edb3e4c57ccf5e"
+    },
+    "result": {
+      "path": "../video-config/frame-012.png",
+      "pts": 7840000,
+      "time_base": "1/16000",
+      "seconds": 490.0,
+      "sha256": "0232e5d724ed50cac90315ce72f7e4add3d6793f07c8c22f0feed1a4056e3627"
+    },
+    "logos_panel": {
+      "path": "../video-opening-all-frames/frame-153.png",
+      "pts": 662000,
+      "time_base": "1/16000",
+      "seconds": 41.375,
+      "sha256": "e0fda0349f65886a9892d40490ae3018d6d3d4949693e76072ee80a58e086148"
+    },
+    "direction_selector": {
+      "path": "../video-opening-all-frames/frame-163.png",
+      "pts": 668667,
+      "time_base": "1/16000",
+      "seconds": 41.7916875,
+      "sha256": "6d6c570fbd6282566e2bbe5beed9b4ca736866d14fa8b689e8033607e7ecc3c9"
+    },
+    "ring": {
+      "path": "../video-opening-all-frames/frame-166.png",
+      "pts": 670667,
+      "time_base": "1/16000",
+      "seconds": 41.9166875,
+      "sha256": "a4108cd1677dc3116d60fc6066e8e47603d4a937fbe439aed8658fdc75a17077"
+    },
+    "deployed": {
+      "path": "../video-opening-all-frames/frame-178.png",
+      "pts": 678667,
+      "time_base": "1/16000",
+      "seconds": 42.4166875,
+      "sha256": "8274b2166c0c107f7fafe2047dd6f799997787d9de54b1040a22e64b580ab549"
+    }
+  },
+  "roster_settlement_order": [
+    {
+      "name": "荒芜拉普兰德",
+      "char_id": "char_1038_whitw2",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_whitw2_3",
+      "skill_name": "终幕·浩劫",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "FUN-X",
+      "module_id": "uniequip_002_whitw2",
+      "module_name": "狼时",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "莫斯提马",
+      "char_id": "char_213_mostma",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_mostma_3",
+      "skill_name": "序时之匙",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "SPC-Y",
+      "module_id": "uniequip_002_mostma",
+      "module_name": "锁与匙之家",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "圣聆初雪",
+      "char_id": "char_1046_sbell2",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_sbell2_3",
+      "skill_name": "群山俯首",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "PLX-Y",
+      "module_id": "uniequip_002_sbell2",
+      "module_name": "千分之一的心",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "死芒",
+      "char_id": "char_450_necras",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 2,
+      "skill_id": "skchr_necras_2",
+      "skill_name": "折朽",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "SOC-X",
+      "module_id": "uniequip_002_necras",
+      "module_name": "未处理的遗产",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "烛煌",
+      "char_id": "char_1040_blaze2",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_blaze2_3",
+      "skill_name": "众恶的焚场",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "PRI-X",
+      "module_id": "uniequip_002_blaze2",
+      "module_name": "热切的期盼",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "逻各斯",
+      "char_id": "char_4133_logos",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 2,
+      "skill_id": "skchr_logos_2",
+      "skill_name": "提喻",
+      "skill_level": 10,
+      "mastery": 3,
+      "mastery_badge": "三枚白点",
+      "module_code": "CCR-D",
+      "module_id": "uniequip_002_logos",
+      "module_name": "来自河谷的笔盒",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "澄闪",
+      "char_id": "char_377_gdglow",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_gdglow_3",
+      "skill_name": "澄净闪耀",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "FUN-Y",
+      "module_id": "uniequip_003_gdglow",
+      "module_name": "梦想终将实现",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "玛露西尔",
+      "char_id": "char_4141_marcil",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_marcil_3",
+      "skill_name": "爆破魔法",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "SPC-Y",
+      "module_id": "uniequip_002_marcil",
+      "module_name": "才女的藏书",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "妮芙",
+      "char_id": "char_4146_nymph",
+      "support": true,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 2,
+      "skill_id": "skchr_nymph_2",
+      "skill_name": "怵然震爆",
+      "skill_level": 10,
+      "mastery": 3,
+      "mastery_badge": "三枚白点",
+      "module_code": "PRI-Y",
+      "module_id": "uniequip_003_nymph",
+      "module_name": "烦恼问诊匣",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "夕",
+      "char_id": "char_2015_dusk",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 2,
+      "skill_id": "skchr_dusk_2",
+      "skill_name": "泼墨淋漓",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "SPC-Y",
+      "module_id": "uniequip_003_dusk",
+      "module_name": "“终夜无寐”",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "和弦",
+      "char_id": "char_297_hamoni",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 80,
+      "elite_phase": 2,
+      "skill_slot": 2,
+      "skill_id": "skchr_hamoni_2",
+      "skill_name": "沉溺之灾",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "MSC-X",
+      "module_id": "uniequip_002_hamoni",
+      "module_name": "情报人员资料夹",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "真言",
+      "char_id": "char_4204_mantra",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 3,
+      "skill_id": "skchr_mantra_3",
+      "skill_name": "无言为真",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "PRI-X",
+      "module_id": "uniequip_002_mantra",
+      "module_name": "中枢神经探测模块",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    },
+    {
+      "name": "艾雅法拉",
+      "char_id": "char_180_amgoat",
+      "support": false,
+      "profession": "CASTER",
+      "displayed_level": 90,
+      "elite_phase": 2,
+      "skill_slot": 2,
+      "skill_id": "skchr_amgoat_2",
+      "skill_name": "点燃",
+      "skill_level": null,
+      "mastery": null,
+      "mastery_badge": "三枚白点",
+      "module_code": "CCR-X",
+      "module_id": "uniequip_002_amgoat",
+      "module_name": "“错过的声音”",
+      "displayed_module_level": 3,
+      "potential": null,
+      "trust": null
+    }
+  ],
+  "skill_inference": {
+    "logos": {
+      "duration": 20,
+      "magic_resistance": 70,
+      "attack@cooldown": 0.5,
+      "attack@atk_scale_base": 0.75,
+      "matching_1based_levels": [
+        10
+      ]
+    },
+    "nymph": {
+      "initSp": 9,
+      "spCost": 12,
+      "matching_1based_levels": [
+        10
+      ]
+    },
+    "other_masteries": "画面保留三白点徽标。未逐技能读取数值或独立核对徽标映射，等级留空。"
+  },
+  "opening_tile": {
+    "map_row_count": 8,
+    "anchors_and_landing": [
+      {
+        "array_row_top_col_left": [
+          0,
+          5
+        ],
+        "route_row_bottom_col_left": [
+          7,
+          5
+        ],
+        "tile_index": 89,
+        "tile_key": "tile_end"
+      },
+      {
+        "array_row_top_col_left": [
+          6,
+          4
+        ],
+        "route_row_bottom_col_left": [
+          1,
+          4
+        ],
+        "tile_index": 16,
+        "tile_key": "tile_end"
+      },
+      {
+        "array_row_top_col_left": [
+          6,
+          6
+        ],
+        "route_row_bottom_col_left": [
+          1,
+          6
+        ],
+        "tile_index": 18,
+        "tile_key": "tile_start"
+      },
+      {
+        "array_row_top_col_left": [
+          2,
+          3
+        ],
+        "route_row_bottom_col_left": [
+          5,
+          3
+        ],
+        "tile_index": 63,
+        "tile_key": "tile_wall"
+      }
+    ],
+    "facing": "RIGHT",
+    "screen_evidence": "右向选框、落地圆环右箭头和定格后角色位于上部两连高台的右一格。",
+    "tile_config": {
+      "tileKey": "tile_wall",
+      "heightType": "HIGHLAND",
+      "buildableType": "RANGED",
+      "passableMask": "FLY_ONLY",
+      "playerSideMask": "ALL",
+      "blackboard": null,
+      "effects": null
+    },
+    "logic_frame": null
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "scope": "Only the ordinary named prefab and two components. No version transfer of code, timing, other bundles, or a combat result.",
+  "base_bundle_sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+  "official_bundle_sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+  "official_catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+  "version": {
+    "resVersion": "26-11-13-06-37-23-89286612",
+    "clientVersion": "2.7.91"
+  },
+  "official_enemy_bundle_sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+  "official_source_attacks": {
+    "enemy_1356_egun": {
+      "mode": {
+        "m_FileID": 0,
+        "m_PathID": 901025788597122200
+      },
+      "ability": {
+        "m_FileID": 0,
+        "m_PathID": -2971375996619246440
+      },
+      "projectile_key": "projectile_enemy_egun"
+    },
+    "enemy_1356_egun_2": {
+      "mode": {
+        "m_FileID": 0,
+        "m_PathID": 3848587976577807248
+      },
+      "ability": {
+        "m_FileID": 0,
+        "m_PathID": 3842610588961698704
+      },
+      "projectile_key": "projectile_enemy_egun"
+    }
+  },
+  "base_root": 4916206976299830249,
+  "official_root": 4916206976299830249,
+  "parts": {
+    "movement": {
+      "component": -1461449038161835031,
+      "serialized_script_id": "24e93061e69052d3a8d4fffb3590e907",
+      "common_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4916206976299830249
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": -1429203677512073985
+        },
+        "m_Name": "",
+        "_rotateToTarget": 1,
+        "_forceReachedWhenTimeup": 1,
+        "_useSourceDirection": 0,
+        "_useTargetDirection": 0,
+        "_useStartToTarget": 0,
+        "_awayFromSourceAsDirection": 0,
+        "_flyToTargetLocationOnly": 0,
+        "_useSourceDirectionRandomArcAngleStart": 0,
+        "_useSourceToTargetRandomArcAngleStart": 0,
+        "_useSourceDirectionArcAngleWithRatio": 0,
+        "_useSourceToTargetArcAngleWithRatio": 0,
+        "_sourceDirectionArcAngleRatio": 0.0,
+        "_sourceToTargetArcAngle": 0.0,
+        "_adjustSourceToTargetArcAngleBySourceFace": 0,
+        "_flyToPredefinedLocation": 0,
+        "_predefinedLocation": 0,
+        "_freezeRotationZ": 0,
+        "_freezeRotationXY": 0,
+        "_exactMatchCameraForward": 0,
+        "_resetToTargetPosWhenReached": 0,
+        "_resetToTracetargetMapPosV3": 0,
+        "_handleWithIBuildableTarget": 0,
+        "_forceResetToTargetPosWhenReached": 0,
+        "_fixProjectileZWhenReached": 0,
+        "_fixOnProjectileReached": 0,
+        "_onlyReachedInTime": 0.0,
+        "_moveType": 1,
+        "_moveTypeData": {
+          "data": []
+        },
+        "_speed": 10.0,
+        "_distance": 0.0,
+        "_comeBack": 0,
+        "_comeBackSpeedScale": 0.25,
+        "_delayToStart": 0.0,
+        "_delayAfterReached": 0.0,
+        "_delayToReachAfterHit": 0.0,
+        "_clearTraceTargetWhenReached": 1,
+        "_updateDelayTimeOnlyOnce": 0,
+        "_skipSmoothLerpDirection": 0,
+        "_addInertia": 0,
+        "_turnSpeed": 0.0,
+        "_useDynamicSpeed": 0,
+        "_deltaSpeedPerSec": 0.0,
+        "_finalSpeed": 0.0,
+        "_randomOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "_forceUseTargetMountPoint": 0,
+        "_rotateToTargetOnDelayToStart": 0,
+        "_drawFuncTurnAndWaveDebugLine": 0,
+        "_fixProjectileHasReached": 0
+      },
+      "only_in_2_7_91": {
+        "_speedKey": ""
+      }
+    },
+    "projectile": {
+      "component": 185521782878768105,
+      "serialized_script_id": "ff3dc693af34e1a68582bf88579b323a",
+      "common_fields": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 4916206976299830249
+        },
+        "m_Enabled": 1,
+        "m_Script": {
+          "m_FileID": 1,
+          "m_PathID": -8797129986015012478
+        },
+        "m_Name": "",
+        "_randomDelayToBorn": 0.0,
+        "_bodyTransform": {
+          "m_FileID": 0,
+          "m_PathID": -8220362664366044183
+        },
+        "_keepAlreadyHitTime": -1.0,
+        "_mainEffect": "enemy_egun_attack_01_trail",
+        "_clearMainEffectWhenReached": 1,
+        "_actionController": {
+          "_detachBuffsWhenTargetLeave": 0,
+          "_detachAllBuffsWhenStopped": 0,
+          "_onlyAddBuffsToTraceTarget": 0,
+          "_onlyAddBuffsToTargetOnce": 0,
+          "_dontAddBuffs": 0,
+          "_excludeAttachments": 0,
+          "_useSelfBlackboard": 0,
+          "_extraBuffsInTheEnd": [],
+          "_useExtraBuffsWhenStopHit": 0,
+          "_addExtraBuffsWhenReached": 0,
+          "_detachAllExtraBuffsWhenStopped": 0
+        },
+        "_fixDealHitTargetLeft": 1,
+        "_stopGraphicProjectileWhenClearMainEffect": 0,
+        "_overrideAudioSignal": "",
+        "_fireProjectileReachedEvent": 0,
+        "_eliminatableStatus": 0,
+        "_movementAdjustableStatus": 0,
+        "_managedBySource": 0,
+        "_projectileType": 0,
+        "_containsChildrenBehaviours": 0,
+        "_canHitSameTargetMultipleTimes": 0,
+        "_lifeTimeType": 1,
+        "_lifeTime": 10.0,
+        "_getLifeTimeFromBB": 0,
+        "_hitNumType": 1,
+        "_maxHitNum": 1,
+        "_getMaxHitNumFromBB": 0,
+        "_maxHitNumBBKey": "",
+        "_stopAfterMaxHit": 1,
+        "_stopAfterFirstHit": 0,
+        "_stopWhenSourceInvalid": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_alwaysHitTraceTargetWhenReached": 0,
+        "_alwaysReachInTheEnd": 0,
+        "_limitedMaxHitNumToSourceBlockedCnt": 0,
+        "_allowZeroBlockCntLimit": 0
+      },
+      "only_in_2_7_91": {
+        "_randomDelayToBornKey": ""
+      }
+    }
+  },
+  "base_crossbow_matching_movement_fields": 48,
+  "base_entries_sha256": "44b5e3c1e9febbff174506a30877d531dddab6e58b1b32912578b2e2a5bcbf0d",
+  "base_enemy_bundles_listed": [
+    "assets/AB/Android/battle/enm_pfb_base_0.ab",
+    "assets/AB/Android/refs/arts/enm_art_base_0.ab"
+  ],
+  "verified_2_7_91_move_logic_frame": null,
+  "runtime_equivalence_verified": false
+}

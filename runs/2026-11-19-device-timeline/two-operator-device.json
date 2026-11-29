@@ -1,0 +1,1896 @@
+{
+  "devices": {
+    "trap_124_eradio#1": {
+      "skill_level": 2,
+      "initial_sp": 0,
+      "cost": 50,
+      "recovery_per_hit": 2.0,
+      "cells": [
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "casts": [
+        1501
+      ],
+      "pulses": [
+        {
+          "frame": 1501,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 0,
+                "after": 1.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.005000114440918,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1531,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 0,
+                "after": 1.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.546199798583984,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            },
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 1.0,
+                "after": 2.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.869999885559082,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1561,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 1.0,
+                "after": 2.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.411200046539307,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            },
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 2.0,
+                "after": 3.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.735000133514404,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1591,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 2.0,
+                "after": 3.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.276199817657471,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            },
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 3.0,
+                "after": 4.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.599999904632568,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1621,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 3.0,
+                "after": 4.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.141200065612793,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            },
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 5.0,
+                "after": 6.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.465000152587891,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1651,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 4.0,
+                "after": 5.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.006199836730957,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1681,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 5.0,
+                "after": 6.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.871200084686279,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1711,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 6.0,
+                "after": 7.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.736199855804443,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1741,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 7.0,
+                "after": 8.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.601200103759766,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1771,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 8.0,
+                "after": 9.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.46619987487793,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            },
+            {
+              "target_id": "w0-f1-a0-n1",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 0,
+                "after": 1.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.5,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1801,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a0-n1",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 1.0,
+                "after": 2.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                5.364999771118164,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        }
+      ],
+      "ends": [
+        1802
+      ],
+      "hits": [
+        {
+          "frame": 1983,
+          "phase": "after_objects",
+          "before": 6,
+          "after": 8,
+          "stopped": false
+        },
+        {
+          "frame": 2043,
+          "phase": "after_objects",
+          "before": 10,
+          "after": 12,
+          "stopped": false
+        }
+      ],
+      "final_sp": 12
+    },
+    "trap_124_eradio#2": {
+      "skill_level": 2,
+      "initial_sp": 0,
+      "cost": 50,
+      "recovery_per_hit": 2.0,
+      "cells": [
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "casts": [
+        1501
+      ],
+      "pulses": [
+        {
+          "frame": 1501,
+          "phase": "COROUTINES",
+          "contacts": []
+        },
+        {
+          "frame": 1531,
+          "phase": "COROUTINES",
+          "contacts": []
+        },
+        {
+          "frame": 1561,
+          "phase": "COROUTINES",
+          "contacts": []
+        },
+        {
+          "frame": 1591,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 4.0,
+                "after": 5.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.599999904632568,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1621,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 6.0,
+                "after": 7.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.465000152587891,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1651,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a0-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 7.0,
+                "after": 8.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.329999923706055,
+                6.0
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1681,
+          "phase": "COROUTINES",
+          "contacts": []
+        },
+        {
+          "frame": 1711,
+          "phase": "COROUTINES",
+          "contacts": []
+        },
+        {
+          "frame": 1741,
+          "phase": "COROUTINES",
+          "contacts": []
+        },
+        {
+          "frame": 1771,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 9.0,
+                "after": 10.0,
+                "overload": false
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.46619987487793,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 858993440000
+            }
+          ]
+        },
+        {
+          "frame": 1801,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "w0-f1-a1-n0",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "slow_buff": {
+                "key": "eradio_reduce_speed",
+                "move_speed": -0.7,
+                "seconds": 1.0,
+                "refresh": "max_remaining_or_new_duration"
+              },
+              "energy": {
+                "before": 10.0,
+                "after": 10.0,
+                "overload": true
+              },
+              "enemy": "enemy_1353_esabr_2",
+              "position": [
+                4.331200122833252,
+                3.994800090789795
+              ],
+              "occupancy": "conditional_free_motion_if_still_alive_and_selectable",
+              "active_in_motion_projection": true,
+              "damage_after_resistance_q32": 601295408000
+            }
+          ]
+        }
+      ],
+      "ends": [
+        1802
+      ],
+      "hits": [
+        {
+          "frame": 1983,
+          "phase": "after_objects",
+          "before": 6,
+          "after": 8,
+          "stopped": false
+        },
+        {
+          "frame": 2043,
+          "phase": "after_objects",
+          "before": 10,
+          "after": 12,
+          "stopped": false
+        }
+      ],
+      "final_sp": 12
+    },
+    "trap_124_eradio#3": {
+      "skill_level": 2,
+      "initial_sp": 0,
+      "cost": 50,
+      "recovery_per_hit": 2.0,
+      "cells": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "casts": [
+        1501
+      ],
+      "pulses": [
+        {
+          "frame": 1501,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1531,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1561,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1591,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1621,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1651,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1681,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1711,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1741,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1771,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        },
+        {
+          "frame": 1801,
+          "phase": "COROUTINES",
+          "contacts": [
+            {
+              "target_id": "char_4080_lin",
+              "arts_attack": 200.0,
+              "ignore_for_sp": false,
+              "energy": {
+                "added": 0
+              },
+              "talent_roll": "pending_battle_die",
+              "ordinary_shield_breaks": false,
+              "hp_loss_q32": 0
+            }
+          ]
+        }
+      ],
+      "ends": [
+        1802
+      ],
+      "hits": [
+        {
+          "frame": 1983,
+          "phase": "after_objects",
+          "before": 6,
+          "after": 8,
+          "stopped": false
+        },
+        {
+          "frame": 2043,
+          "phase": "after_objects",
+          "before": 10,
+          "after": 12,
+          "stopped": false
+        }
+      ],
+      "final_sp": 12
+    }
+  },
+  "first_object_frame": 1,
+  "through_frame": 2047,
+  "step_q32": 143165440,
+  "conditions": [
+    "deterministic_fixed_time_and_uninterrupted_channel",
+    "all_external_vent_hits_supplied",
+    "ordinary_unmodified_recovery",
+    "eligible_target_snapshots_sampled_each_pulse"
+  ],
+  "shared_removal_deadlines": {
+    "w0-f1-a0-n0": 1657
+  },
+  "first_possible_enemy_interaction": {
+    "frame": 1501,
+    "alias": "trap_124_eradio#1",
+    "instance_id": "w0-f1-a0-n0",
+    "reason": "possible_vent_damage_slow_and_energy"
+  },
+  "clock_evidence": "runs/2026-11-19-device-timeline/native.json",
+  "opening_enemy_input_scope": {
+    "reviewed_enemies": [
+      "enemy_1353_esabr_2",
+      "enemy_1354_eghost_2",
+      "enemy_1355_mrfly_2",
+      "enemy_1357_erob_2"
+    ],
+    "reason": "unblocked_melee_only_or_no_attack_on_highland_predefined_vents",
+    "next_unreviewed_enemy": null
+  },
+  "lin_skill_points": {
+    "status": "manual_activation_changes_mode",
+    "through_frame": 1963,
+    "samples": [
+      {
+        "frame": 1050,
+        "minimum": 30,
+        "maximum": 30,
+        "eligible_vent_hits": 0
+      },
+      {
+        "frame": 1051,
+        "minimum": 30,
+        "maximum": 30,
+        "eligible_vent_hits": 0
+      },
+      {
+        "frame": 1081,
+        "minimum": 31,
+        "maximum": 31,
+        "eligible_vent_hits": 0
+      },
+      {
+        "frame": 1339,
+        "minimum": 39,
+        "maximum": 39,
+        "eligible_vent_hits": 0
+      },
+      {
+        "frame": 1341,
+        "minimum": 39,
+        "maximum": 39,
+        "eligible_vent_hits": 0
+      },
+      {
+        "frame": 1501,
+        "minimum": 45,
+        "maximum": 47,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1531,
+        "minimum": 46,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1561,
+        "minimum": 47,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1591,
+        "minimum": 48,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1621,
+        "minimum": 49,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1651,
+        "minimum": 50,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1681,
+        "minimum": 50,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1711,
+        "minimum": 50,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1741,
+        "minimum": 50,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1771,
+        "minimum": 50,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      },
+      {
+        "frame": 1801,
+        "minimum": 50,
+        "maximum": 50,
+        "eligible_vent_hits": 1
+      }
+    ],
+    "buttons": [
+      {
+        "frame": 1964,
+        "before": [
+          50,
+          50
+        ],
+        "possible_outcomes": [
+          "begin_animation"
+        ]
+      }
+    ],
+    "first_possible_ready": 1531,
+    "guaranteed_ready": 1651,
+    "talent_rolls": [
+      {
+        "probability": 0.75,
+        "sp": 2
+      }
+    ],
+    "eligible_hits_before_divergence": 11
+  },
+  "first_enemy_effect": {
+    "frame": 1501,
+    "alias": "trap_124_eradio#1",
+    "instance_id": "w0-f1-a0-n0",
+    "position": [
+      5.005000114440918,
+      6.0
+    ],
+    "resistance": 0.0,
+    "damage_q32": 858993440000,
+    "hp_if_previously_full_q32": 24910810336000,
+    "full_hp_q32": 25769803776000,
+    "energy_before": 0,
+    "energy_after": 1.0,
+    "overload": false,
+    "slowed_attribute": 0.27000001072883606,
+    "level_move_multiplier": 0.5,
+    "move_speed": 0.13500000536441803,
+    "slowed_movement_through_if_no_refresh": 1532,
+    "status": "vent_pulses_with_continued_movement",
+    "through_frame": 2047,
+    "base_resistance_through_frame": 1771,
+    "overloads": {
+      "w0-f1-a1-n0": {
+        "trigger": 1771,
+        "buff_frame": 1772,
+        "phase": "COROUTINES",
+        "resistance_bonus": 30.0,
+        "through": 2072
+      }
+    },
+    "reviewed_energy_enemies": [
+      "enemy_1353_esabr_2",
+      "enemy_1354_eghost_2",
+      "enemy_1357_erob_2"
+    ],
+    "bombardier": null,
+    "position_through_frame": 2047,
+    "next_pulse_frame": 1531,
+    "samples": [
+      {
+        "frame": 1502,
+        "row": 5.000500202178955,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1503,
+        "row": 4.995999813079834,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1504,
+        "row": 4.991499900817871,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1505,
+        "row": 4.986999988555908,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1506,
+        "row": 4.982500076293945,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1507,
+        "row": 4.978000164031982,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1508,
+        "row": 4.973499774932861,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1509,
+        "row": 4.968999862670898,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1510,
+        "row": 4.9644999504089355,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1511,
+        "row": 4.960000038146973,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1512,
+        "row": 4.95550012588501,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1513,
+        "row": 4.951000213623047,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1514,
+        "row": 4.946499824523926,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1515,
+        "row": 4.941999912261963,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1516,
+        "row": 4.9375,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1517,
+        "row": 4.933000087738037,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1518,
+        "row": 4.928500175476074,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1519,
+        "row": 4.923999786376953,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1520,
+        "row": 4.91949987411499,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1521,
+        "row": 4.914999961853027,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1522,
+        "row": 4.9105000495910645,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1523,
+        "row": 4.906000137329102,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1524,
+        "row": 4.901500225067139,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1525,
+        "row": 4.896999835968018,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1526,
+        "row": 4.892499923706055,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1527,
+        "row": 4.888000011444092,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1528,
+        "row": 4.883500099182129,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1529,
+        "row": 4.879000186920166,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1530,
+        "row": 4.874499797821045,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1531,
+        "row": 4.869999885559082,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      },
+      {
+        "frame": 1532,
+        "row": 4.865499973297119,
+        "col": 6.0,
+        "speed": 0.13500000536441803
+      }
+    ],
+    "effects": [
+      {
+        "frame": 1501,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          5.005000114440918,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 0,
+        "energy_after": 1.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1532
+      },
+      {
+        "frame": 1531,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          5.546199798583984,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 0,
+        "energy_after": 1.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1562
+      },
+      {
+        "frame": 1531,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.869999885559082,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 1.0,
+        "energy_after": 2.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1562
+      },
+      {
+        "frame": 1561,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          5.411200046539307,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 1.0,
+        "energy_after": 2.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1592
+      },
+      {
+        "frame": 1561,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.735000133514404,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 2.0,
+        "energy_after": 3.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1592
+      },
+      {
+        "frame": 1591,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          5.276199817657471,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 2.0,
+        "energy_after": 3.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1622
+      },
+      {
+        "frame": 1591,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.599999904632568,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 3.0,
+        "energy_after": 4.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1622
+      },
+      {
+        "frame": 1591,
+        "alias": "trap_124_eradio#2",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.599999904632568,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 4.0,
+        "energy_after": 5.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1622
+      },
+      {
+        "frame": 1621,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          5.141200065612793,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 3.0,
+        "energy_after": 4.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1652
+      },
+      {
+        "frame": 1621,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.465000152587891,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 5.0,
+        "energy_after": 6.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1652
+      },
+      {
+        "frame": 1621,
+        "alias": "trap_124_eradio#2",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.465000152587891,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 6.0,
+        "energy_after": 7.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1652
+      },
+      {
+        "frame": 1651,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          5.006199836730957,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 4.0,
+        "energy_after": 5.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1682
+      },
+      {
+        "frame": 1651,
+        "alias": "trap_124_eradio#2",
+        "instance_id": "w0-f1-a0-n0",
+        "position": [
+          4.329999923706055,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 7.0,
+        "energy_after": 8.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1682
+      },
+      {
+        "frame": 1681,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          4.871200084686279,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 5.0,
+        "energy_after": 6.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1712
+      },
+      {
+        "frame": 1711,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          4.736199855804443,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 6.0,
+        "energy_after": 7.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1742
+      },
+      {
+        "frame": 1741,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          4.601200103759766,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 7.0,
+        "energy_after": 8.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1772
+      },
+      {
+        "frame": 1771,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          4.46619987487793,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 8.0,
+        "energy_after": 9.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1802
+      },
+      {
+        "frame": 1771,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n1",
+        "position": [
+          5.5,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 0,
+        "energy_after": 1.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1802
+      },
+      {
+        "frame": 1771,
+        "alias": "trap_124_eradio#2",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          4.46619987487793,
+          3.994800090789795
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 9.0,
+        "energy_after": 10.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1802
+      },
+      {
+        "frame": 1801,
+        "alias": "trap_124_eradio#1",
+        "instance_id": "w0-f1-a0-n1",
+        "position": [
+          5.364999771118164,
+          6.0
+        ],
+        "resistance": 0.0,
+        "damage_q32": 858993440000,
+        "hp_if_previously_full_q32": 24910810336000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 1.0,
+        "energy_after": 2.0,
+        "overload": false,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1832
+      },
+      {
+        "frame": 1801,
+        "alias": "trap_124_eradio#2",
+        "instance_id": "w0-f1-a1-n0",
+        "position": [
+          4.331200122833252,
+          3.994800090789795
+        ],
+        "resistance": 30.0,
+        "damage_q32": 601295408000,
+        "hp_if_previously_full_q32": 25168508368000,
+        "full_hp_q32": 25769803776000,
+        "energy_before": 10.0,
+        "energy_after": 10.0,
+        "overload": true,
+        "slowed_attribute": 0.27000001072883606,
+        "level_move_multiplier": 0.5,
+        "move_speed": 0.13500000536441803,
+        "slowed_movement_through_if_no_refresh": 1832
+      }
+    ],
+    "pending": null,
+    "conditions": [
+      "ordinary_living_targets_on_each_pulse",
+      "ordinary_initial_energy_and_no_external_energy",
+      "no_other_speed_modifiers_or_blocking",
+      "confirmed_unobstructed_move_until_next_command"
+    ]
+  },
+  "next_unresolved_enemy_interaction": null,
+  "base_enemy_resistance_through_frame": 1771,
+  "opening_request": "later-buttons-request.json",
+  "operator_attack_coverage": {
+    "status": "conditional_inactive_lin",
+    "reason": "ordinary_lin_cannot_damage_enemies",
+    "through_frame": 1963,
+    "pending": {
+      "frame": 1964,
+      "reason": "lin_skill_button_input",
+      "modeled_outcome": "begin_animation"
+    },
+    "reviewed_highland_environment_through": 2047,
+    "ordinary_shield_threshold_q32": 858993459200,
+    "covering_vents": [
+      {
+        "alias": "trap_124_eradio#3",
+        "skill_level": 2,
+        "maximum_pre_resistance_damage": 200.0,
+        "shield_breaks": false,
+        "natural_initial_sp": 0,
+        "skill_cost": 50,
+        "received_damage_can_roll_talent": true
+      }
+    ],
+    "reviewed_enemies": [
+      "enemy_1353_esabr_2",
+      "enemy_1354_eghost_2",
+      "enemy_1355_mrfly_2",
+      "enemy_1357_erob_2"
+    ],
+    "evidence": "runs/2026-11-19-lin-skill/barrier.json",
+    "conditions": [
+      "ordinary_intact_default_barrier_at_deployment",
+      "no_external_damage_modifiers_or_unlisted_hits",
+      "input_history_complete_and_normal_highland_placement",
+      "existing_enemy_motion_and_vent_damage_or_slow_conditions_still_apply"
+    ],
+    "lin_hit_sp": "eligible_vent_hit_can_roll_talent_after_full_absorption",
+    "operators": [
+      "char_4046_ebnhlz",
+      "char_4080_lin"
+    ],
+    "including_lin_s3_through_frame": 2047,
+    "unmodified_enemy_motion_through_frame": 1500,
+    "including_device_effects_through_frame": 2047
+  },
+  "branch_combat_prefixes": [
+    {
+      "stop": "horizon",
+      "last_frame": 2047,
+      "target_hp": [
+        {
+          "frame": 1501,
+          "hp_lower_q32": 24910810336000,
+          "hp_upper_q32": 24910810336000
+        },
+        {
+          "frame": 1531,
+          "hp_lower_q32": 24051816896000,
+          "hp_upper_q32": 24051816896000
+        },
+        {
+          "frame": 1561,
+          "hp_lower_q32": 23192823456000,
+          "hp_upper_q32": 23192823456000
+        },
+        {
+          "frame": 1591,
+          "hp_lower_q32": 21474836576000,
+          "hp_upper_q32": 21474836576000
+        },
+        {
+          "frame": 1621,
+          "hp_lower_q32": 19756849696000,
+          "hp_upper_q32": 19756849696000
+        },
+        {
+          "frame": 1651,
+          "hp_lower_q32": 18897856256000,
+          "hp_upper_q32": 18897856256000
+        },
+        {
+          "frame": 1656,
+          "hp_lower_q32": 10213432556033,
+          "hp_upper_q32": 10213432556033
+        },
+        {
+          "frame": 1657,
+          "hp_lower_q32": 0,
+          "hp_upper_q32": 0
+        }
+      ]
+    }
+  ]
+}

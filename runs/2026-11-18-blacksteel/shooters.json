@@ -1,0 +1,3425 @@
+{
+  "scope": "CV normal original comparison stages only; not CC6. Config grouping is not a simulation.",
+  "commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "official_version": {
+    "resVersion": "26-11-13-06-37-23-89286612",
+    "clientVersion": "2.7.91"
+  },
+  "official_enemy_sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+  "table_hashes": {
+    "enemy": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+    "buff": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+    "character": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+    "skill": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160"
+  },
+  "stages": [
+    {
+      "stage": "CV-4",
+      "stage_entry": "act28side_04",
+      "stage_name": "缺席的人",
+      "level_id": "Activities/act28side/level_act28side_04",
+      "level_sha256": "d2a92a7b3cd4f1c193eeb64fce0b9867bf8c45d983ceebbde6879c50f19e4af7",
+      "enemy_id": "enemy_1356_egun",
+      "base_attributes": {
+        "maxHp": 9000,
+        "atk": 200,
+        "def": 80,
+        "magicResistance": 10.0,
+        "moveSpeed": 0.7,
+        "attackSpeed": 100.0,
+        "baseAttackTime": 3.0,
+        "massLevel": 2,
+        "silenceImmune": true
+      },
+      "enemy_table_pointer": "/enemies/1143",
+      "talent_blackboard": [
+        {
+          "key": "over_energy.duration",
+          "value": 20.0,
+          "valueStr": null
+        },
+        {
+          "key": "over_energy.attack_speed",
+          "value": 120.0,
+          "valueStr": null
+        },
+        {
+          "key": "over_energy.def",
+          "value": 2.0,
+          "valueStr": null
+        },
+        {
+          "key": "over_energy.magic_resistance",
+          "value": 30.0,
+          "valueStr": null
+        },
+        {
+          "key": "blacksteel_energy.max_stack_cnt",
+          "value": 20.0,
+          "valueStr": null
+        }
+      ],
+      "range": {
+        "m_defined": true,
+        "m_value": 2.2
+      },
+      "waves": {
+        "ref": {
+          "useDb": true,
+          "id": "enemy_1356_egun",
+          "level": 0,
+          "overwrittenData": null
+        },
+        "spawns": [
+          {
+            "pointer": "/waves/0/fragments/0/actions/0",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun",
+              "count": 1,
+              "preDelay": 0.0,
+              "interval": 1.0,
+              "routeIndex": 0,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/0",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 3,
+                "col": 8
+              },
+              "endPosition": {
+                "row": 3,
+                "col": 2
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 60.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          },
+          {
+            "pointer": "/waves/0/fragments/0/actions/5",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun",
+              "count": 1,
+              "preDelay": 65.0,
+              "interval": 1.0,
+              "routeIndex": 5,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/5",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 3,
+                "col": 10
+              },
+              "endPosition": {
+                "row": 3,
+                "col": 2
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 3,
+                    "col": 8
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 60.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          },
+          {
+            "pointer": "/waves/0/fragments/0/actions/11",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun",
+              "count": 1,
+              "preDelay": 130.0,
+              "interval": 1.0,
+              "routeIndex": 11,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/11",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 3,
+                "col": 10
+              },
+              "endPosition": {
+                "row": 3,
+                "col": 2
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 3,
+                    "col": 8
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 60.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          }
+        ],
+        "non_spawns": [
+          {
+            "pointer": "/waves/0/fragments/0/actions/1",
+            "action_type": "DISPLAY_ENEMY_INFO"
+          }
+        ],
+        "count": 3
+      },
+      "devices": [
+        {
+          "predefine": {
+            "position": {
+              "row": 5,
+              "col": 8
+            },
+            "direction": "LEFT",
+            "hidden": false,
+            "alias": "trap_124_eradio#1",
+            "uniEquipIds": null,
+            "showSpIllust": false,
+            "masterInfos": null,
+            "inst": {
+              "characterKey": "trap_124_eradio",
+              "level": 1,
+              "phase": "PHASE_0",
+              "favorPoint": 0,
+              "potentialRank": 0
+            },
+            "skillIndex": 0,
+            "mainSkillLvl": 1,
+            "skinId": "",
+            "tmplId": null,
+            "overrideSkillBlackboard": null,
+            "overrideTalents": null
+          },
+          "skill": "sktok_eradio",
+          "level_row_1_based": 1,
+          "skill_row": {
+            "name": "喷气散热",
+            "rangeId": "5-1",
+            "description": "被动：受到攻击时回复<@ba.vup>{sp}</>点技力\\n开启后<@ba.vup>{duration}</>秒内每秒对攻击范围内所有地面敌人和我方单位造成<@ba.vdown>{value}</>点法术伤害，额外使敌人移动速度<@ba.vup>-{-move_speed:0%}</>并获得<@ba.vdown>{energy}</>点能量",
+            "skillType": "AUTO",
+            "durationType": "NONE",
+            "spData": {
+              "spType": "INCREASE_WITH_TIME",
+              "levelUpCost": null,
+              "maxChargeTime": 1,
+              "spCost": 50,
+              "initSp": 25,
+              "increment": 1.0
+            },
+            "prefabId": "sktok_eradio",
+            "duration": 10.0,
+            "blackboard": [
+              {
+                "key": "duration",
+                "value": 10.0,
+                "valueStr": null
+              },
+              {
+                "key": "buff_time",
+                "value": 1.0,
+                "valueStr": null
+              },
+              {
+                "key": "move_speed",
+                "value": -0.7,
+                "valueStr": null
+              },
+              {
+                "key": "value",
+                "value": 200.0,
+                "valueStr": null
+              },
+              {
+                "key": "sp",
+                "value": 2.0,
+                "valueStr": null
+              },
+              {
+                "key": "energy",
+                "value": 1.0,
+                "valueStr": null
+              }
+            ]
+          }
+        }
+      ],
+      "stage_runes": null,
+      "abilities": {
+        "attack": {
+          "m_FileID": 0,
+          "m_PathID": -2971375996619246440
+        },
+        "projectile": "projectile_enemy_egun",
+        "skill_component": -4632438139027639144,
+        "selector_component": -8434404899003485032,
+        "skill_data": {
+          "prefabKey": "AddEnergy",
+          "priority": 0,
+          "cooldown": 28.0,
+          "initCooldown": 5.0,
+          "spCost": 0,
+          "blackboard": [
+            {
+              "key": "duration",
+              "value": 5.0,
+              "valueStr": null
+            },
+            {
+              "key": "interval",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "add_count",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "range_radius",
+              "value": 2.2,
+              "valueStr": null
+            }
+          ]
+        },
+        "buff": {
+          "attributes": {
+            "abnormalFlags": [
+              22
+            ],
+            "abnormalImmunes": [],
+            "abnormalAntis": [],
+            "abnormalCombos": [],
+            "abnormalComboImmunes": [],
+            "attributeModifiers": []
+          },
+          "buffKey": "enemy_egun_s_1",
+          "loadFromDB": 0,
+          "isDurableBuff": 0,
+          "isDamageMissable": 0,
+          "isSilenceable": 0,
+          "isStunnable": 0,
+          "isFreezable": 0,
+          "isLevitatable": 0,
+          "isGroundBoundable": 0,
+          "statusResistable": 2,
+          "templateKey": "enemy_egun_s_1",
+          "disableOverride": 0,
+          "overrideKey": "",
+          "overrideType": 0,
+          "maxStackCnt": 1,
+          "refreshRemainingTimeWhenStackMax": 0,
+          "clearAllStackCntWhenTimeUp": 0,
+          "maxValidStackCnt": -1,
+          "independentCharacterSource": 0,
+          "overrideEffectKey": "enemy_egun_buff_02",
+          "overrideOnEventPriority": 0,
+          "onEventPriority": 0,
+          "audioSignal": "",
+          "lifeTimeType": 1,
+          "takeSnapshotWhenExtend": 0,
+          "durationKey": "duration",
+          "remainingTimeKey": "",
+          "lifeTime": 0.0,
+          "triggerLifeType": 2,
+          "triggerCnt": 0,
+          "triggerInterval": -1.0,
+          "waitFirstTriggerInterval": 1,
+          "firstTriggerInterval": -1.0,
+          "priority": -1,
+          "priorityBBKeys": [],
+          "stripBlackboardParamsWithBuffKey": 0,
+          "blackboard": [],
+          "enableInitDirectionFromSource": 0
+        },
+        "area_action": {
+          "$type": "Torappu.Battle.Action.Nodes+CreateBuffInCircleRange, Assembly-CSharp",
+          "_sourceType": "BUFF_OWNER",
+          "_targetType": "BUFF_OWNER",
+          "_useSpecifyBuffSource": false,
+          "_specifyBuffSource": "BUFF_SOURCE",
+          "_targetOptions": {
+            "targetSide": "ALLY",
+            "targetMotion": "ALL",
+            "targetCategory": "DEFAULT",
+            "enableAdvancedOptions": false,
+            "ignoreTargetFree": false,
+            "ignoreAllyTargetFree": false,
+            "ignoreHealFree": false,
+            "ignoreMotionMode": false,
+            "ignoreTargetSide": false,
+            "excludeSomeAbnormalFlags": false,
+            "containSomeAbnormalFlags": false,
+            "excludeAbnormalFlag": "STUNNED",
+            "containAbnormalFlag": "STUNNED",
+            "purposeMask": "NONE",
+            "professionMask": "NONE",
+            "checkUnitType": false,
+            "unitTypeMask": "NONE",
+            "onlyIgnoreSomeOfTargetFreeCase": false,
+            "abnormalFlag": "STUNNED",
+            "abnormalCombo": "SLEEPING"
+          },
+          "_excludeTarget": false,
+          "_rangeRadius": 0.0,
+          "_checkInArcCircle": false,
+          "_degreeRanges": [],
+          "_limitCount": false,
+          "_count": 0,
+          "_postFilter": "HATRED_DES",
+          "_buffs": [
+            {
+              "attributes": {
+                "abnormalFlags": null,
+                "abnormalImmunes": null,
+                "abnormalAntis": null,
+                "abnormalCombos": null,
+                "abnormalComboImmunes": null,
+                "attributeModifiers": null
+              },
+              "buffKey": "enemy_esabr_add_energy",
+              "loadFromDB": false,
+              "isDurableBuff": false,
+              "isDamageMissable": false,
+              "isSilenceable": false,
+              "isStunnable": false,
+              "isFreezable": false,
+              "isLevitatable": false,
+              "isGroundBoundable": false,
+              "statusResistable": "AUTOMATIC",
+              "templateKey": "enemy_esabr_add_energy",
+              "disableOverride": false,
+              "overrideKey": null,
+              "overrideType": "DEFAULT",
+              "maxStackCnt": 1,
+              "refreshRemainingTimeWhenStackMax": false,
+              "clearAllStackCntWhenTimeUp": false,
+              "maxValidStackCnt": -1,
+              "independentCharacterSource": false,
+              "overrideEffectKey": null,
+              "overrideOnEventPriority": false,
+              "onEventPriority": "DEFAULT",
+              "audioSignal": null,
+              "lifeTimeType": "IMMEDIATELY",
+              "takeSnapshotWhenExtend": false,
+              "durationKey": null,
+              "remainingTimeKey": null,
+              "lifeTime": 0.0,
+              "triggerLifeType": "IMMEDIATELY",
+              "triggerCnt": 0,
+              "triggerInterval": -1.0,
+              "waitFirstTriggerInterval": true,
+              "firstTriggerInterval": -1.0,
+              "priority": -1,
+              "priorityBBKeys": [],
+              "stripBlackboardParamsWithBuffKey": false,
+              "blackboard": [],
+              "enableInitDirectionFromSource": false
+            }
+          ],
+          "_isDerivedBuff": false,
+          "_finishDerivedBuffIfParentFinish": false
+        },
+        "on_receive": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_buffKeys": [
+              "blacksteel_energy[mark]"
+            ],
+            "isAND": true,
+            "_loadFromBlackboard": false,
+            "_checkBuffSource": false,
+            "_buffSourceType": "BUFF_SOURCE",
+            "_checkSourceHost": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_buffKeys": [
+              "act28side_over_energy_buff"
+            ],
+            "isAND": true,
+            "_loadFromBlackboard": false,
+            "_checkBuffSource": false,
+            "_buffSourceType": "BUFF_SOURCE",
+            "_checkSourceHost": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfNot, Assembly-CSharp"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AddAbilityBlackboard, Assembly-CSharp",
+            "_blackboardKeys": "blacksteel_energy",
+            "_addBlackboardKey": "add_count",
+            "_fromOwnerBlackBoard": true,
+            "_isMinus": false,
+            "_isLimitValue": false,
+            "_limitValueKey": null,
+            "_limitValue": 0.0,
+            "_abilityName": "blacksteel_energy",
+            "_abilityOwnerType": "BUFF_OWNER",
+            "_isUpdateSelector": false,
+            "_overwrite": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+TriggerSpecifiedAbility, Assembly-CSharp",
+            "_ownerType": "BUFF_OWNER",
+            "_targetType": "BUFF_OWNER",
+            "_abilityName": "blacksteel_energy",
+            "_checkCanUseAblityFlag": false,
+            "_triggerStealAttrAbility": false,
+            "_triggerEnergyBuffAbility": true,
+            "_triggerProjectileToTileOnceAbilityBySubSelector": false
+          }
+        ],
+        "receiver_marker": "blacksteel_energy[mark]",
+        "energy_grant_ability": "over_energy",
+        "over_energy_component": -2104104082632002408,
+        "database_buff_keys": [
+          "act28side_energy_buff",
+          "act28side_over_energy_buff"
+        ],
+        "confirmed_recipient_ids": null,
+        "first_and_last_trigger_frame": null
+      },
+      "absolute_spawn_frames": null
+    },
+    {
+      "stage": "CV-EX-8",
+      "stage_entry": "act28side_ex08",
+      "stage_name": "正中目标",
+      "level_id": "Activities/act28side/level_act28side_ex08",
+      "level_sha256": "2e7a78ba86c49f23613e865b8d94a35658a9e23d8d432c37766f9d75edbbf084",
+      "enemy_id": "enemy_1356_egun_2",
+      "base_attributes": {
+        "maxHp": 12000,
+        "atk": 250,
+        "def": 120,
+        "magicResistance": 10.0,
+        "moveSpeed": 0.7,
+        "attackSpeed": 100.0,
+        "baseAttackTime": 3.0,
+        "massLevel": 2,
+        "silenceImmune": true
+      },
+      "enemy_table_pointer": "/enemies/1144",
+      "talent_blackboard": [
+        {
+          "key": "over_energy.duration",
+          "value": 20.0,
+          "valueStr": null
+        },
+        {
+          "key": "over_energy.attack_speed",
+          "value": 120.0,
+          "valueStr": null
+        },
+        {
+          "key": "over_energy.def",
+          "value": 2.0,
+          "valueStr": null
+        },
+        {
+          "key": "over_energy.magic_resistance",
+          "value": 30.0,
+          "valueStr": null
+        },
+        {
+          "key": "blacksteel_energy.max_stack_cnt",
+          "value": 20.0,
+          "valueStr": null
+        }
+      ],
+      "range": {
+        "m_defined": true,
+        "m_value": 2.2
+      },
+      "waves": {
+        "ref": {
+          "useDb": true,
+          "id": "enemy_1356_egun_2",
+          "level": 0,
+          "overwrittenData": null
+        },
+        "spawns": [
+          {
+            "pointer": "/waves/0/fragments/0/actions/3",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 1,
+              "preDelay": 28.0,
+              "interval": 1.0,
+              "routeIndex": 3,
+              "blockFragment": false,
+              "autoPreviewRoute": true,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/3",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 6,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 11
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 10.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 10.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 5,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 3,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          },
+          {
+            "pointer": "/waves/0/fragments/1/actions/2",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 2,
+              "preDelay": 28.0,
+              "interval": 40.0,
+              "routeIndex": 6,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/6",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 6,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 35.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 10.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 5,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 3,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 16.0
+          },
+          {
+            "pointer": "/waves/0/fragments/1/actions/3",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 2,
+              "preDelay": 33.0,
+              "interval": 35.0,
+              "routeIndex": 7,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/7",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 2,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 11
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 35.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.24,
+                    "y": 0.11
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 10.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 5,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 3,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 16.0
+          },
+          {
+            "pointer": "/waves/0/fragments/1/actions/4",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 2,
+              "preDelay": 11.0,
+              "interval": 35.0,
+              "routeIndex": 8,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/8",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 4,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 15.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": -0.21,
+                    "y": -0.32
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 10.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 5,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 3,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 4.0,
+                  "position": {
+                    "row": 0,
+                    "col": 0
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 16.0
+          },
+          {
+            "pointer": "/waves/1/fragments/0/actions/4",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 2,
+              "preDelay": 8.0,
+              "interval": 75.0,
+              "routeIndex": 16,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/16",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 6,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 11
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 20.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          },
+          {
+            "pointer": "/waves/1/fragments/0/actions/5",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 1,
+              "preDelay": 9.0,
+              "interval": 50.0,
+              "routeIndex": 17,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/17",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 4,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 4,
+                    "col": 11
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 31.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          },
+          {
+            "pointer": "/waves/1/fragments/0/actions/6",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 1,
+              "preDelay": 14.0,
+              "interval": 70.0,
+              "routeIndex": 18,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/18",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 2,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 11
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 23.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          },
+          {
+            "pointer": "/waves/1/fragments/0/actions/7",
+            "action": {
+              "actionType": "SPAWN",
+              "managedByScheduler": true,
+              "key": "enemy_1356_egun_2",
+              "count": 1,
+              "preDelay": 84.0,
+              "interval": 70.0,
+              "routeIndex": 19,
+              "blockFragment": false,
+              "autoPreviewRoute": false,
+              "autoDisplayEnemyInfo": false,
+              "isUnharmfulAndAlwaysCountAsKilled": false,
+              "hiddenGroup": null,
+              "randomSpawnGroupKey": null,
+              "randomSpawnGroupPackKey": null,
+              "randomType": "ALWAYS",
+              "refreshType": "ALWAYS",
+              "weight": 0,
+              "dontBlockWave": false,
+              "forceBlockWaveInBranch": false
+            },
+            "route_pointer": "/routes/19",
+            "route": {
+              "motionMode": "WALK",
+              "startPosition": {
+                "row": 2,
+                "col": 12
+              },
+              "endPosition": {
+                "row": 1,
+                "col": 4
+              },
+              "spawnRandomRange": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "spawnOffset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "checkpoints": [
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 11
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 32.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 7,
+                    "col": 10
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "DISAPPEAR",
+                  "time": 0.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "WAIT_FOR_SECONDS",
+                  "time": 1.0,
+                  "position": {
+                    "row": 0,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "APPEAR_AT_POS",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 6,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 1
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 2,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                },
+                {
+                  "type": "MOVE",
+                  "time": 0.0,
+                  "position": {
+                    "row": 1,
+                    "col": 2
+                  },
+                  "reachOffset": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "randomizeReachOffset": false,
+                  "reachDistance": 0.0
+                }
+              ],
+              "allowDiagonalMove": true,
+              "visitEveryTileCenter": false,
+              "visitEveryNodeCenter": false,
+              "visitEveryCheckPoint": false
+            },
+            "wave_pre_delay": 0.0,
+            "fragment_pre_delay": 0.0
+          }
+        ],
+        "non_spawns": [],
+        "count": 12
+      },
+      "devices": [
+        {
+          "predefine": {
+            "position": {
+              "row": 5,
+              "col": 10
+            },
+            "direction": "LEFT",
+            "hidden": false,
+            "alias": "trap_124_eradio#1",
+            "uniEquipIds": null,
+            "showSpIllust": false,
+            "masterInfos": null,
+            "inst": {
+              "characterKey": "trap_124_eradio",
+              "level": 1,
+              "phase": "PHASE_0",
+              "favorPoint": 0,
+              "potentialRank": 0
+            },
+            "skillIndex": 0,
+            "mainSkillLvl": 2,
+            "skinId": "",
+            "tmplId": null,
+            "overrideSkillBlackboard": null,
+            "overrideTalents": null
+          },
+          "skill": "sktok_eradio",
+          "level_row_1_based": 2,
+          "skill_row": {
+            "name": "喷气散热",
+            "rangeId": "5-1",
+            "description": "被动：受到攻击时回复<@ba.vup>{sp}</>点技力\\n开启后<@ba.vup>{duration}</>秒内每秒对攻击范围内所有地面敌人和我方单位造成<@ba.vdown>{value}</>点法术伤害，额外使敌人移动速度<@ba.vup>-{-move_speed:0%}</>并获得<@ba.vdown>{energy}</>点能量",
+            "skillType": "AUTO",
+            "durationType": "NONE",
+            "spData": {
+              "spType": "INCREASE_WITH_TIME",
+              "levelUpCost": null,
+              "maxChargeTime": 1,
+              "spCost": 50,
+              "initSp": 0,
+              "increment": 1.0
+            },
+            "prefabId": "sktok_eradio",
+            "duration": 10.0,
+            "blackboard": [
+              {
+                "key": "duration",
+                "value": 10.0,
+                "valueStr": null
+              },
+              {
+                "key": "buff_time",
+                "value": 1.0,
+                "valueStr": null
+              },
+              {
+                "key": "move_speed",
+                "value": -0.7,
+                "valueStr": null
+              },
+              {
+                "key": "value",
+                "value": 200.0,
+                "valueStr": null
+              },
+              {
+                "key": "sp",
+                "value": 2.0,
+                "valueStr": null
+              },
+              {
+                "key": "energy",
+                "value": 1.0,
+                "valueStr": null
+              }
+            ]
+          }
+        },
+        {
+          "predefine": {
+            "position": {
+              "row": 3,
+              "col": 10
+            },
+            "direction": "LEFT",
+            "hidden": false,
+            "alias": "trap_124_eradio#2",
+            "uniEquipIds": null,
+            "showSpIllust": false,
+            "masterInfos": null,
+            "inst": {
+              "characterKey": "trap_124_eradio",
+              "level": 1,
+              "phase": "PHASE_0",
+              "favorPoint": 0,
+              "potentialRank": 0
+            },
+            "skillIndex": 0,
+            "mainSkillLvl": 2,
+            "skinId": "",
+            "tmplId": null,
+            "overrideSkillBlackboard": null,
+            "overrideTalents": null
+          },
+          "skill": "sktok_eradio",
+          "level_row_1_based": 2,
+          "skill_row": {
+            "name": "喷气散热",
+            "rangeId": "5-1",
+            "description": "被动：受到攻击时回复<@ba.vup>{sp}</>点技力\\n开启后<@ba.vup>{duration}</>秒内每秒对攻击范围内所有地面敌人和我方单位造成<@ba.vdown>{value}</>点法术伤害，额外使敌人移动速度<@ba.vup>-{-move_speed:0%}</>并获得<@ba.vdown>{energy}</>点能量",
+            "skillType": "AUTO",
+            "durationType": "NONE",
+            "spData": {
+              "spType": "INCREASE_WITH_TIME",
+              "levelUpCost": null,
+              "maxChargeTime": 1,
+              "spCost": 50,
+              "initSp": 0,
+              "increment": 1.0
+            },
+            "prefabId": "sktok_eradio",
+            "duration": 10.0,
+            "blackboard": [
+              {
+                "key": "duration",
+                "value": 10.0,
+                "valueStr": null
+              },
+              {
+                "key": "buff_time",
+                "value": 1.0,
+                "valueStr": null
+              },
+              {
+                "key": "move_speed",
+                "value": -0.7,
+                "valueStr": null
+              },
+              {
+                "key": "value",
+                "value": 200.0,
+                "valueStr": null
+              },
+              {
+                "key": "sp",
+                "value": 2.0,
+                "valueStr": null
+              },
+              {
+                "key": "energy",
+                "value": 1.0,
+                "valueStr": null
+              }
+            ]
+          }
+        },
+        {
+          "predefine": {
+            "position": {
+              "row": 3,
+              "col": 9
+            },
+            "direction": "LEFT",
+            "hidden": false,
+            "alias": "trap_124_eradio#3",
+            "uniEquipIds": null,
+            "showSpIllust": false,
+            "masterInfos": null,
+            "inst": {
+              "characterKey": "trap_124_eradio",
+              "level": 1,
+              "phase": "PHASE_0",
+              "favorPoint": 0,
+              "potentialRank": 0
+            },
+            "skillIndex": 0,
+            "mainSkillLvl": 2,
+            "skinId": "",
+            "tmplId": null,
+            "overrideSkillBlackboard": null,
+            "overrideTalents": null
+          },
+          "skill": "sktok_eradio",
+          "level_row_1_based": 2,
+          "skill_row": {
+            "name": "喷气散热",
+            "rangeId": "5-1",
+            "description": "被动：受到攻击时回复<@ba.vup>{sp}</>点技力\\n开启后<@ba.vup>{duration}</>秒内每秒对攻击范围内所有地面敌人和我方单位造成<@ba.vdown>{value}</>点法术伤害，额外使敌人移动速度<@ba.vup>-{-move_speed:0%}</>并获得<@ba.vdown>{energy}</>点能量",
+            "skillType": "AUTO",
+            "durationType": "NONE",
+            "spData": {
+              "spType": "INCREASE_WITH_TIME",
+              "levelUpCost": null,
+              "maxChargeTime": 1,
+              "spCost": 50,
+              "initSp": 0,
+              "increment": 1.0
+            },
+            "prefabId": "sktok_eradio",
+            "duration": 10.0,
+            "blackboard": [
+              {
+                "key": "duration",
+                "value": 10.0,
+                "valueStr": null
+              },
+              {
+                "key": "buff_time",
+                "value": 1.0,
+                "valueStr": null
+              },
+              {
+                "key": "move_speed",
+                "value": -0.7,
+                "valueStr": null
+              },
+              {
+                "key": "value",
+                "value": 200.0,
+                "valueStr": null
+              },
+              {
+                "key": "sp",
+                "value": 2.0,
+                "valueStr": null
+              },
+              {
+                "key": "energy",
+                "value": 1.0,
+                "valueStr": null
+              }
+            ]
+          }
+        },
+        {
+          "predefine": {
+            "position": {
+              "row": 1,
+              "col": 10
+            },
+            "direction": "LEFT",
+            "hidden": false,
+            "alias": "trap_124_eradio#4",
+            "uniEquipIds": null,
+            "showSpIllust": false,
+            "masterInfos": null,
+            "inst": {
+              "characterKey": "trap_124_eradio",
+              "level": 1,
+              "phase": "PHASE_0",
+              "favorPoint": 0,
+              "potentialRank": 0
+            },
+            "skillIndex": 0,
+            "mainSkillLvl": 2,
+            "skinId": "",
+            "tmplId": null,
+            "overrideSkillBlackboard": null,
+            "overrideTalents": null
+          },
+          "skill": "sktok_eradio",
+          "level_row_1_based": 2,
+          "skill_row": {
+            "name": "喷气散热",
+            "rangeId": "5-1",
+            "description": "被动：受到攻击时回复<@ba.vup>{sp}</>点技力\\n开启后<@ba.vup>{duration}</>秒内每秒对攻击范围内所有地面敌人和我方单位造成<@ba.vdown>{value}</>点法术伤害，额外使敌人移动速度<@ba.vup>-{-move_speed:0%}</>并获得<@ba.vdown>{energy}</>点能量",
+            "skillType": "AUTO",
+            "durationType": "NONE",
+            "spData": {
+              "spType": "INCREASE_WITH_TIME",
+              "levelUpCost": null,
+              "maxChargeTime": 1,
+              "spCost": 50,
+              "initSp": 0,
+              "increment": 1.0
+            },
+            "prefabId": "sktok_eradio",
+            "duration": 10.0,
+            "blackboard": [
+              {
+                "key": "duration",
+                "value": 10.0,
+                "valueStr": null
+              },
+              {
+                "key": "buff_time",
+                "value": 1.0,
+                "valueStr": null
+              },
+              {
+                "key": "move_speed",
+                "value": -0.7,
+                "valueStr": null
+              },
+              {
+                "key": "value",
+                "value": 200.0,
+                "valueStr": null
+              },
+              {
+                "key": "sp",
+                "value": 2.0,
+                "valueStr": null
+              },
+              {
+                "key": "energy",
+                "value": 1.0,
+                "valueStr": null
+              }
+            ]
+          }
+        },
+        {
+          "predefine": {
+            "position": {
+              "row": 7,
+              "col": 1
+            },
+            "direction": "DOWN",
+            "hidden": false,
+            "alias": "trap_124_eradio#5",
+            "uniEquipIds": null,
+            "showSpIllust": false,
+            "masterInfos": null,
+            "inst": {
+              "characterKey": "trap_124_eradio",
+              "level": 1,
+              "phase": "PHASE_0",
+              "favorPoint": 0,
+              "potentialRank": 0
+            },
+            "skillIndex": 0,
+            "mainSkillLvl": 2,
+            "skinId": "",
+            "tmplId": null,
+            "overrideSkillBlackboard": null,
+            "overrideTalents": null
+          },
+          "skill": "sktok_eradio",
+          "level_row_1_based": 2,
+          "skill_row": {
+            "name": "喷气散热",
+            "rangeId": "5-1",
+            "description": "被动：受到攻击时回复<@ba.vup>{sp}</>点技力\\n开启后<@ba.vup>{duration}</>秒内每秒对攻击范围内所有地面敌人和我方单位造成<@ba.vdown>{value}</>点法术伤害，额外使敌人移动速度<@ba.vup>-{-move_speed:0%}</>并获得<@ba.vdown>{energy}</>点能量",
+            "skillType": "AUTO",
+            "durationType": "NONE",
+            "spData": {
+              "spType": "INCREASE_WITH_TIME",
+              "levelUpCost": null,
+              "maxChargeTime": 1,
+              "spCost": 50,
+              "initSp": 0,
+              "increment": 1.0
+            },
+            "prefabId": "sktok_eradio",
+            "duration": 10.0,
+            "blackboard": [
+              {
+                "key": "duration",
+                "value": 10.0,
+                "valueStr": null
+              },
+              {
+                "key": "buff_time",
+                "value": 1.0,
+                "valueStr": null
+              },
+              {
+                "key": "move_speed",
+                "value": -0.7,
+                "valueStr": null
+              },
+              {
+                "key": "value",
+                "value": 200.0,
+                "valueStr": null
+              },
+              {
+                "key": "sp",
+                "value": 2.0,
+                "valueStr": null
+              },
+              {
+                "key": "energy",
+                "value": 1.0,
+                "valueStr": null
+              }
+            ]
+          }
+        }
+      ],
+      "stage_runes": [
+        {
+          "difficultyMask": "FOUR_STAR",
+          "key": "global_lifepoint",
+          "professionMask": 1023,
+          "buildableMask": "ALL",
+          "blackboard": [
+            {
+              "key": "value",
+              "value": 1.0,
+              "valueStr": null
+            }
+          ]
+        },
+        {
+          "difficultyMask": "FOUR_STAR",
+          "key": "enemy_attribute_mul",
+          "professionMask": 1023,
+          "buildableMask": "ALL",
+          "blackboard": [
+            {
+              "key": "atk",
+              "value": 1.2,
+              "valueStr": null
+            },
+            {
+              "key": "def",
+              "value": 1.2,
+              "valueStr": null
+            },
+            {
+              "key": "max_hp",
+              "value": 1.2,
+              "valueStr": null
+            }
+          ]
+        },
+        {
+          "difficultyMask": "FOUR_STAR",
+          "key": "enemy_skill_cd_mul",
+          "professionMask": 1023,
+          "buildableMask": "ALL",
+          "blackboard": [
+            {
+              "key": "scale",
+              "value": 0.6,
+              "valueStr": null
+            },
+            {
+              "key": "enemy",
+              "value": 0.0,
+              "valueStr": "enemy_1546_cliff"
+            },
+            {
+              "key": "skill",
+              "value": 0.0,
+              "valueStr": "MarkStunAttack_S1"
+            }
+          ]
+        },
+        {
+          "difficultyMask": "FOUR_STAR",
+          "key": "enemy_skill_init_cd_mul",
+          "professionMask": 1023,
+          "buildableMask": "ALL",
+          "blackboard": [
+            {
+              "key": "scale",
+              "value": 0.6,
+              "valueStr": null
+            },
+            {
+              "key": "enemy",
+              "value": 0.0,
+              "valueStr": "enemy_1546_cliff"
+            },
+            {
+              "key": "skill",
+              "value": 0.0,
+              "valueStr": "MarkStunAttack_S1"
+            }
+          ]
+        },
+        {
+          "difficultyMask": "FOUR_STAR",
+          "key": "enemy_skill_cd_mul",
+          "professionMask": 1023,
+          "buildableMask": "ALL",
+          "blackboard": [
+            {
+              "key": "scale",
+              "value": 0.6,
+              "valueStr": null
+            },
+            {
+              "key": "enemy",
+              "value": 0.0,
+              "valueStr": "enemy_1546_cliff"
+            },
+            {
+              "key": "skill",
+              "value": 0.0,
+              "valueStr": "MarkStunAttack_S2"
+            }
+          ]
+        },
+        {
+          "difficultyMask": "FOUR_STAR",
+          "key": "enemy_skill_init_cd_mul",
+          "professionMask": 1023,
+          "buildableMask": "ALL",
+          "blackboard": [
+            {
+              "key": "scale",
+              "value": 0.6,
+              "valueStr": null
+            },
+            {
+              "key": "enemy",
+              "value": 0.0,
+              "valueStr": "enemy_1546_cliff"
+            },
+            {
+              "key": "skill",
+              "value": 0.0,
+              "valueStr": "MarkStunAttack_S2"
+            }
+          ]
+        }
+      ],
+      "abilities": {
+        "attack": {
+          "m_FileID": 0,
+          "m_PathID": 3842610588961698704
+        },
+        "projectile": "projectile_enemy_egun",
+        "skill_component": -831440191636081776,
+        "selector_component": 2414092759976866704,
+        "skill_data": {
+          "prefabKey": "AddEnergy",
+          "priority": 0,
+          "cooldown": 28.0,
+          "initCooldown": 5.0,
+          "spCost": 0,
+          "blackboard": [
+            {
+              "key": "duration",
+              "value": 5.0,
+              "valueStr": null
+            },
+            {
+              "key": "interval",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "add_count",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "range_radius",
+              "value": 2.2,
+              "valueStr": null
+            }
+          ]
+        },
+        "buff": {
+          "attributes": {
+            "abnormalFlags": [
+              22
+            ],
+            "abnormalImmunes": [],
+            "abnormalAntis": [],
+            "abnormalCombos": [],
+            "abnormalComboImmunes": [],
+            "attributeModifiers": []
+          },
+          "buffKey": "enemy_egun_s_1",
+          "loadFromDB": 0,
+          "isDurableBuff": 0,
+          "isDamageMissable": 0,
+          "isSilenceable": 0,
+          "isStunnable": 0,
+          "isFreezable": 0,
+          "isLevitatable": 0,
+          "isGroundBoundable": 0,
+          "statusResistable": 2,
+          "templateKey": "enemy_egun_s_1",
+          "disableOverride": 0,
+          "overrideKey": "",
+          "overrideType": 0,
+          "maxStackCnt": 1,
+          "refreshRemainingTimeWhenStackMax": 0,
+          "clearAllStackCntWhenTimeUp": 0,
+          "maxValidStackCnt": -1,
+          "independentCharacterSource": 0,
+          "overrideEffectKey": "enemy_egun_buff_02",
+          "overrideOnEventPriority": 0,
+          "onEventPriority": 0,
+          "audioSignal": "",
+          "lifeTimeType": 1,
+          "takeSnapshotWhenExtend": 0,
+          "durationKey": "duration",
+          "remainingTimeKey": "",
+          "lifeTime": 0.0,
+          "triggerLifeType": 2,
+          "triggerCnt": 0,
+          "triggerInterval": -1.0,
+          "waitFirstTriggerInterval": 1,
+          "firstTriggerInterval": -1.0,
+          "priority": -1,
+          "priorityBBKeys": [],
+          "stripBlackboardParamsWithBuffKey": 0,
+          "blackboard": [],
+          "enableInitDirectionFromSource": 0
+        },
+        "area_action": {
+          "$type": "Torappu.Battle.Action.Nodes+CreateBuffInCircleRange, Assembly-CSharp",
+          "_sourceType": "BUFF_OWNER",
+          "_targetType": "BUFF_OWNER",
+          "_useSpecifyBuffSource": false,
+          "_specifyBuffSource": "BUFF_SOURCE",
+          "_targetOptions": {
+            "targetSide": "ALLY",
+            "targetMotion": "ALL",
+            "targetCategory": "DEFAULT",
+            "enableAdvancedOptions": false,
+            "ignoreTargetFree": false,
+            "ignoreAllyTargetFree": false,
+            "ignoreHealFree": false,
+            "ignoreMotionMode": false,
+            "ignoreTargetSide": false,
+            "excludeSomeAbnormalFlags": false,
+            "containSomeAbnormalFlags": false,
+            "excludeAbnormalFlag": "STUNNED",
+            "containAbnormalFlag": "STUNNED",
+            "purposeMask": "NONE",
+            "professionMask": "NONE",
+            "checkUnitType": false,
+            "unitTypeMask": "NONE",
+            "onlyIgnoreSomeOfTargetFreeCase": false,
+            "abnormalFlag": "STUNNED",
+            "abnormalCombo": "SLEEPING"
+          },
+          "_excludeTarget": false,
+          "_rangeRadius": 0.0,
+          "_checkInArcCircle": false,
+          "_degreeRanges": [],
+          "_limitCount": false,
+          "_count": 0,
+          "_postFilter": "HATRED_DES",
+          "_buffs": [
+            {
+              "attributes": {
+                "abnormalFlags": null,
+                "abnormalImmunes": null,
+                "abnormalAntis": null,
+                "abnormalCombos": null,
+                "abnormalComboImmunes": null,
+                "attributeModifiers": null
+              },
+              "buffKey": "enemy_esabr_add_energy",
+              "loadFromDB": false,
+              "isDurableBuff": false,
+              "isDamageMissable": false,
+              "isSilenceable": false,
+              "isStunnable": false,
+              "isFreezable": false,
+              "isLevitatable": false,
+              "isGroundBoundable": false,
+              "statusResistable": "AUTOMATIC",
+              "templateKey": "enemy_esabr_add_energy",
+              "disableOverride": false,
+              "overrideKey": null,
+              "overrideType": "DEFAULT",
+              "maxStackCnt": 1,
+              "refreshRemainingTimeWhenStackMax": false,
+              "clearAllStackCntWhenTimeUp": false,
+              "maxValidStackCnt": -1,
+              "independentCharacterSource": false,
+              "overrideEffectKey": null,
+              "overrideOnEventPriority": false,
+              "onEventPriority": "DEFAULT",
+              "audioSignal": null,
+              "lifeTimeType": "IMMEDIATELY",
+              "takeSnapshotWhenExtend": false,
+              "durationKey": null,
+              "remainingTimeKey": null,
+              "lifeTime": 0.0,
+              "triggerLifeType": "IMMEDIATELY",
+              "triggerCnt": 0,
+              "triggerInterval": -1.0,
+              "waitFirstTriggerInterval": true,
+              "firstTriggerInterval": -1.0,
+              "priority": -1,
+              "priorityBBKeys": [],
+              "stripBlackboardParamsWithBuffKey": false,
+              "blackboard": [],
+              "enableInitDirectionFromSource": false
+            }
+          ],
+          "_isDerivedBuff": false,
+          "_finishDerivedBuffIfParentFinish": false
+        },
+        "on_receive": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_buffKeys": [
+              "blacksteel_energy[mark]"
+            ],
+            "isAND": true,
+            "_loadFromBlackboard": false,
+            "_checkBuffSource": false,
+            "_buffSourceType": "BUFF_SOURCE",
+            "_checkSourceHost": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_buffKeys": [
+              "act28side_over_energy_buff"
+            ],
+            "isAND": true,
+            "_loadFromBlackboard": false,
+            "_checkBuffSource": false,
+            "_buffSourceType": "BUFF_SOURCE",
+            "_checkSourceHost": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfNot, Assembly-CSharp"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AddAbilityBlackboard, Assembly-CSharp",
+            "_blackboardKeys": "blacksteel_energy",
+            "_addBlackboardKey": "add_count",
+            "_fromOwnerBlackBoard": true,
+            "_isMinus": false,
+            "_isLimitValue": false,
+            "_limitValueKey": null,
+            "_limitValue": 0.0,
+            "_abilityName": "blacksteel_energy",
+            "_abilityOwnerType": "BUFF_OWNER",
+            "_isUpdateSelector": false,
+            "_overwrite": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+TriggerSpecifiedAbility, Assembly-CSharp",
+            "_ownerType": "BUFF_OWNER",
+            "_targetType": "BUFF_OWNER",
+            "_abilityName": "blacksteel_energy",
+            "_checkCanUseAblityFlag": false,
+            "_triggerStealAttrAbility": false,
+            "_triggerEnergyBuffAbility": true,
+            "_triggerProjectileToTileOnceAbilityBySubSelector": false
+          }
+        ],
+        "receiver_marker": "blacksteel_energy[mark]",
+        "energy_grant_ability": "over_energy",
+        "over_energy_component": 3122162544115544976,
+        "database_buff_keys": [
+          "act28side_energy_buff",
+          "act28side_over_energy_buff"
+        ],
+        "confirmed_recipient_ids": null,
+        "first_and_last_trigger_frame": null
+      },
+      "absolute_spawn_frames": null
+    }
+  ]
+}

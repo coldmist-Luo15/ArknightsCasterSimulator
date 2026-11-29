@@ -1,0 +1,76 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "function": "FP.Round",
+  "first_instruction": "0x98a7814",
+  "end_exclusive": "0x98a7864",
+  "samples": [
+    {
+      "input_ratio": "90",
+      "input_q32": 386547056640,
+      "rounded_frames": 90
+    },
+    {
+      "input_ratio": "900/13",
+      "input_q32": 297343889723,
+      "rounded_frames": 69
+    },
+    {
+      "input_ratio": "137/2",
+      "input_q32": 294205259776,
+      "rounded_frames": 68
+    },
+    {
+      "input_ratio": "139/2",
+      "input_q32": 298500227072,
+      "rounded_frames": 70
+    }
+  ],
+  "checked_branches": [
+    {
+      "address": "0x274cac0",
+      "destination": "0x26ac594",
+      "meaning": "Entity attack time to BattleFormula"
+    },
+    {
+      "address": "0x2ff44a8",
+      "destination": "0x2ff6bc8",
+      "meaning": "ordinary cast end checks remaining cooldown"
+    },
+    {
+      "address": "0x2ff6cd4",
+      "destination": "0x2627868",
+      "meaning": "strategy 1 reads ability remaining time"
+    },
+    {
+      "address": "0x2ff6d04",
+      "destination": "0x98a3334",
+      "meaning": "strategy 1 tests IsInHalfFrame"
+    },
+    {
+      "address": "0x98a33bc",
+      "destination": "0x98a2754",
+      "meaning": "remaining time compared with MathUtil.LT"
+    },
+    {
+      "address": "0x2ff44cc",
+      "destination": "0x3e3852c",
+      "meaning": "successful cast-end correction resets timer"
+    },
+    {
+      "address": "0x2ff3780",
+      "destination": "0x3e38724",
+      "meaning": "attack-time change keeps period progress"
+    },
+    {
+      "address": "0x26965ec",
+      "destination": "0x98a2ae4",
+      "meaning": "fixed wait rounds frame budget"
+    },
+    {
+      "address": "0x98a2b38",
+      "destination": "0x98a77d8",
+      "meaning": "MathUtil.RoundToInt calls FP.Round"
+    }
+  ],
+  "scope": "positive Q32.32 rounding block with initialized FP.One"
+}

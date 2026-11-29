@@ -1,0 +1,112 @@
+{
+  "stage": "普通 CV-EX-7 子弹出膛",
+  "video": "p146/video.mp4",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "source": "https://www.bilibili.com/video/BV12Y411S7C7/?p=146",
+  "time_base": "1/16000",
+  "method": "PyAV 解码连续呈现帧，逐图核读。PTS 为视频容器时基，操作提交逻辑帧未识别。截取目标可用 tools/extract_video_frames.py 及下列 seconds 复读。",
+  "contact_sheet": "reference-contact.jpg",
+  "frames": [
+    {
+      "pts": 64064,
+      "video_seconds": 4.004,
+      "observation": "编队界面从左上、左下到右上依次可读黑键90、林90、德克萨斯30，助战位空。"
+    },
+    {
+      "pts": 140944,
+      "video_seconds": 8.809,
+      "observation": "关卡标题叠加在战场上；初始可见费用12，剩余可放置8，0/40，蓝点3。"
+    },
+    {
+      "pts": 156960,
+      "video_seconds": 9.81,
+      "observation": "1X，费用12。底部三张卡从左至右可读德克萨斯11、林23、黑键24。"
+    },
+    {
+      "pts": 185248,
+      "video_seconds": 11.578,
+      "observation": "费用15，左上方并列红门的右门内尚无敌人轮廓。"
+    },
+    {
+      "pts": 185792,
+      "video_seconds": 11.612,
+      "observation": "紧邻上一呈现帧，该门内出现首个清晰黑色敌人轮廓。此处是出生呈现，逻辑实体创建与画面之间的延迟未知。"
+    },
+    {
+      "pts": 256256,
+      "video_seconds": 16.016,
+      "observation": "费用23，低于黑键卡面24。"
+    },
+    {
+      "pts": 256784,
+      "video_seconds": 16.049,
+      "observation": "紧邻上一呈现帧，费用24达到黑键卡面所示费用。"
+    },
+    {
+      "pts": 275472,
+      "video_seconds": 17.217,
+      "observation": "暂停时打开黑键卡，面板明确写黑键、90、寂静之声、攻击+65%、攻击速度+80、生命1853/1853、攻击1685。费用25，剩余8。"
+    },
+    {
+      "pts": 294160,
+      "video_seconds": 18.385,
+      "observation": "朝向选择阶段，黑键仍在卡列，费用25、剩余8。"
+    },
+    {
+      "pts": 294688,
+      "video_seconds": 18.418,
+      "observation": "紧邻上一显示帧，费用1、剩余7，手牌只剩德克萨斯和林。"
+    },
+    {
+      "pts": 307504,
+      "video_seconds": 19.219,
+      "observation": "恢复2X，黑键位于左侧竖高台中部，脚底右侧橙色方向箭头指右。费用1、剩余7。"
+    },
+    {
+      "pts": 387584,
+      "video_seconds": 24.224,
+      "observation": "选择在场黑键，右侧攻击范围着色，方向与脚底箭头一致。"
+    }
+  ],
+  "squad": [
+    {
+      "id": "char_4046_ebnhlz",
+      "name": "黑键",
+      "level": 90,
+      "displayed_cost": 24,
+      "skill": "寂静之声",
+      "skill_id": "skchr_ebnhlz_3"
+    },
+    {
+      "id": "char_4080_lin",
+      "name": "林",
+      "level": 90,
+      "displayed_cost": 23
+    },
+    {
+      "id": "char_102_texas",
+      "name": "德克萨斯",
+      "level": 30,
+      "displayed_cost": 11
+    }
+  ],
+  "first_deployment": {
+    "operator": "char_4046_ebnhlz",
+    "grid": {
+      "row": 3,
+      "col": 3,
+      "origin": "底行0、左列0；依据两蓝点所在的row1、左侧敌人通道及高台地形反推。"
+    },
+    "direction": "RIGHT",
+    "observed_ui_change_video_seconds": {
+      "after_exclusive": 18.385,
+      "by_inclusive": 18.418
+    },
+    "logic_frame": null,
+    "dp_before": 25,
+    "dp_after": 1,
+    "remaining_slots_before": 8,
+    "remaining_slots_after": 7
+  },
+  "interpretation": "关卡表初始费用10，视频开局可见12。当前版德克萨斯精二战术快递编队加2与该观测一致。付费和部署结果以画面为对照，首笔可合法的最早帧及输入采样时刻不由录像界面变化直接确定。"
+}

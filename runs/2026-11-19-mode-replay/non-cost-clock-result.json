@@ -1,0 +1,253 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "observations": [
+    {
+      "event": "黑键第二次由19/20转为READY",
+      "ready_index": 1,
+      "pts": [
+        647584,
+        648112
+      ],
+      "dp": 8,
+      "spent": 47,
+      "model_frame": 1313,
+      "independent_dp_window": [
+        1312,
+        1313
+      ]
+    },
+    {
+      "event": "中间红门首名斧手头目显影",
+      "instance": "w0-f3-a0-n0",
+      "enemy": "enemy_1357_erob_2",
+      "route": 7,
+      "pts": [
+        1024496,
+        1025024
+      ],
+      "dp": 36,
+      "spent": 47,
+      "model_frame": 2158,
+      "independent_dp_window": [
+        2157,
+        2159
+      ]
+    },
+    {
+      "event": "右上红门首名轰击者头目显影",
+      "instance": "w0-f4-a2-n0",
+      "enemy": "enemy_1359_ekulsr_2",
+      "route": 10,
+      "pts": [
+        1150480,
+        1151024
+      ],
+      "dp": 50,
+      "spent": 47,
+      "model_frame": 2556,
+      "independent_dp_window": [
+        2555,
+        2557
+      ]
+    },
+    {
+      "event": "满费后右上红门轰击者头目显影",
+      "instance": "w0-f5-a10-n0",
+      "enemy": "enemy_1359_ekulsr_2",
+      "route": 21,
+      "pts": [
+        1658720,
+        1659264
+      ],
+      "dp": 99,
+      "spent": 47,
+      "model_frame": 4159
+    },
+    {
+      "event": "满费后中间红门斧手头目显影",
+      "instance": "w0-f5-a7-n0",
+      "enemy": "enemy_1357_erob_2",
+      "route": 18,
+      "pts": [
+        1682752,
+        1683280
+      ],
+      "dp": 99,
+      "spent": 47,
+      "model_frame": 4250
+    },
+    {
+      "event": "暂停解除，左上方左侧入口首次出现窃贼黑色轮廓",
+      "instance": "w0-f5-a8-n1",
+      "enemy": "enemy_1354_eghost_2",
+      "route": 19,
+      "pts": [
+        1752688,
+        1753216
+      ],
+      "dp": 99,
+      "spent": 47,
+      "model_frame": 4341
+    },
+    {
+      "event": "左上方右侧入口混混首次出现地影，下一画面可见持刀黑色轮廓",
+      "instance": "w0-f5-a0-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 11,
+      "pts": [
+        1823696,
+        1824224
+      ],
+      "dp": 99,
+      "spent": 47,
+      "model_frame": 4462
+    },
+    {
+      "event": "同一入口下一名混混的脚底先显影，下一画面出现完整轮廓",
+      "instance": "w0-f5-a2-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 13,
+      "pts": [
+        1864800,
+        1865328
+      ],
+      "dp": 99,
+      "spent": 47,
+      "model_frame": 4540
+    },
+    {
+      "event": "右上无人机入口上方首次显出护障·P的机身轮廓",
+      "instance": "w0-f5-a6-n0",
+      "enemy": "enemy_1355_mrfly_2",
+      "route": 17,
+      "pts": [
+        1900560,
+        1901104
+      ],
+      "dp": 99,
+      "spent": 47,
+      "model_frame": 4616
+    }
+  ],
+  "intervals": [
+    {
+      "pair": [
+        6,
+        7
+      ],
+      "speed": 1,
+      "video_seconds": 2.569,
+      "video_frame_equivalent": 77.07,
+      "independent_schedule_ticks": 78
+    },
+    {
+      "pair": [
+        3,
+        4
+      ],
+      "speed": 2,
+      "video_seconds": 1.501,
+      "video_frame_equivalent": 90.06,
+      "independent_schedule_ticks": 91
+    },
+    {
+      "operation": "黑键开三技能",
+      "spawn": 5,
+      "input_pts": [
+        1747344,
+        1747872
+      ],
+      "resume_pts": [
+        1752688,
+        1753216
+      ],
+      "speed_after_resume": 1,
+      "frozen_logic_frame_estimate": [
+        4340,
+        4341
+      ]
+    },
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "operation": "黑键关三技能",
+      "open_pts": [
+        1811936,
+        1812480
+      ],
+      "close_pts": [
+        1819424,
+        1819952
+      ],
+      "equivalent_ticks": [
+        120.12600004479289,
+        123.71400003880262
+      ],
+      "independent_schedule_ticks": 121,
+      "estimated_close_logic_frames": [
+        4453,
+        4455
+      ]
+    },
+    {
+      "pair": [
+        7,
+        8
+      ],
+      "operation": "林开三技能",
+      "open_pts": [
+        1882944,
+        1883488
+      ],
+      "close_pts": [
+        1886688,
+        1887216
+      ],
+      "double_speed_pts": [
+        1892560,
+        1893088
+      ],
+      "equivalent_ticks": [
+        73.66200002387166,
+        79.2900000178814
+      ],
+      "independent_schedule_ticks": 76,
+      "estimated_close_logic_frames": [
+        4574,
+        4577
+      ]
+    }
+  ],
+  "native_speed": {
+    "levels": [
+      0.20000000298023224,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "field_id": 324833,
+    "metadata_offset": "0x1499ce0",
+    "instructions": {
+      "normal_stage_character_menu": {
+        "0x33a22bc": "mov w1, #1",
+        "0x33a22c8": "bl #0x268a438",
+        "0x33a27f8": "bl #0x268a4f8",
+        "0x268a4dc": "mov w1, wzr",
+        "0x268a4e4": "b #0x26722fc",
+        "0x2672424": "strb w8, [x19, #0x234]",
+        "0x2672484": "bl #0x2cfab44",
+        "0x2cfabac": "mov w0, w19",
+        "0x26724a4": "ldr x8, [x8, #0x30]",
+        "0x26724bc": "ldr s0, [x8, #0x20]",
+        "0x26724c4": "bl #0x26725ac",
+        "0x2624c30": "mov w1, #4",
+        "0x2624c44": "ldr x1, [x20]",
+        "0x2624c50": "bl #0x8fedc04",
+        "0x2624c60": "str x19, [x0, #0x30]!"
+      }
+    }
+  },
+  "scope": "出场帧来自独立关卡调度。原片按独立可见信号定位时间，面板边沿和出场显影各占相邻两张画面。"
+}

@@ -1,0 +1,29 @@
+{
+  "frame": 7071,
+  "operator_id": "char_180_amgoat",
+  "source": "w0-f9-a1-n0",
+  "next_required_frame": 7365,
+  "job": "火山覆盖上路A1",
+  "enemy_attack": {
+    "frame": 6971,
+    "kind": "enemy_attack_start",
+    "source": "w0-f9-a1-n0",
+    "enemy": "enemy_1112_emppnt_2",
+    "attack": "artillery",
+    "targets": [
+      "char_180_amgoat"
+    ],
+    "release_frame": 6981,
+    "ready_frame": 7121
+  },
+  "hit": {
+    "frame": 7071,
+    "kind": "artillery_hit",
+    "source": "w0-f9-a1-n0",
+    "operator_id": "char_180_amgoat",
+    "hp_after": 0.0,
+    "damage": 6358.0
+  },
+  "ready_again": 10747,
+  "kills": 23
+}

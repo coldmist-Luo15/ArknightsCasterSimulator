@@ -1,0 +1,501 @@
+{
+  "scope": "CN 78.0 frozen base path, not a runtime trace",
+  "character_sha256": "d553bc74d94566370faf7f01134322a2c10606ab518c9fa27abadb713c7687dc",
+  "projectiles_sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+  "attacks": {
+    "Default": {
+      "mode": {
+        "m_FileID": 0,
+        "m_PathID": 7913478717181707235
+      },
+      "ability": {
+        "m_FileID": 0,
+        "m_PathID": 8315418237007152099
+      },
+      "fields": {
+        "_projectileKey": "projectile_amgoat",
+        "_animKey": "Attack",
+        "_waitForAttackEvent": 1,
+        "_damageType": 2,
+        "_projectileDestination": 0,
+        "_useCachedAtkOnly": 0
+      }
+    },
+    "S3": {
+      "mode": {
+        "m_FileID": 0,
+        "m_PathID": -7468632011799215133
+      },
+      "ability": {
+        "m_FileID": 0,
+        "m_PathID": -4554450963658849309
+      },
+      "fields": {
+        "_projectileKey": "projectile_amgoat_s3",
+        "_animKey": "",
+        "_waitForAttackEvent": 1,
+        "_damageType": 2,
+        "_projectileDestination": 0,
+        "_useCachedAtkOnly": 0
+      }
+    }
+  },
+  "movers": {
+    "projectile_amgoat": {
+      "root": 6097869826084569060,
+      "movement": -4998646376717352988,
+      "script": {
+        "m_FileID": 1,
+        "m_PathID": -1429203677512073985
+      },
+      "script_id": "24e93061e69052d3a8d4fffb3590e907",
+      "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "profile": {
+        "_rotateToTarget": 1,
+        "_forceReachedWhenTimeup": 1,
+        "_useSourceDirection": 0,
+        "_useTargetDirection": 0,
+        "_useStartToTarget": 0,
+        "_awayFromSourceAsDirection": 0,
+        "_flyToTargetLocationOnly": 0,
+        "_useSourceDirectionRandomArcAngleStart": 0,
+        "_useSourceToTargetRandomArcAngleStart": 0,
+        "_useSourceDirectionArcAngleWithRatio": 0,
+        "_useSourceToTargetArcAngleWithRatio": 0,
+        "_sourceDirectionArcAngleRatio": 0.0,
+        "_sourceToTargetArcAngle": 0.0,
+        "_adjustSourceToTargetArcAngleBySourceFace": 0,
+        "_flyToPredefinedLocation": 0,
+        "_predefinedLocation": 0,
+        "_freezeRotationZ": 0,
+        "_freezeRotationXY": 0,
+        "_exactMatchCameraForward": 0,
+        "_resetToTargetPosWhenReached": 0,
+        "_resetToTracetargetMapPosV3": 0,
+        "_handleWithIBuildableTarget": 0,
+        "_forceResetToTargetPosWhenReached": 0,
+        "_fixProjectileZWhenReached": 0,
+        "_fixOnProjectileReached": 0,
+        "_onlyReachedInTime": 0.0,
+        "_moveType": 1,
+        "_moveTypeData": {
+          "data": []
+        },
+        "_speed": 10.0,
+        "_distance": 0.0,
+        "_comeBack": 0,
+        "_comeBackSpeedScale": 0.25,
+        "_delayToStart": 0.0,
+        "_delayAfterReached": 0.0,
+        "_delayToReachAfterHit": 0.0,
+        "_clearTraceTargetWhenReached": 1,
+        "_updateDelayTimeOnlyOnce": 0,
+        "_skipSmoothLerpDirection": 0,
+        "_addInertia": 0,
+        "_turnSpeed": 0.0,
+        "_useDynamicSpeed": 0,
+        "_deltaSpeedPerSec": 0.0,
+        "_finalSpeed": 0.0,
+        "_randomOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "_forceUseTargetMountPoint": 0,
+        "_rotateToTargetOnDelayToStart": 0,
+        "_drawFuncTurnAndWaveDebugLine": 0,
+        "_fixProjectileHasReached": 0
+      },
+      "projectile": -6157784580918345756,
+      "stop": {
+        "_alwaysHitTraceTargetWhenReached": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_alwaysReachInTheEnd": 0,
+        "_stopWhenSourceInvalid": 0
+      }
+    },
+    "projectile_amgoat_logic": {
+      "root": 8855183527565993921,
+      "movement": 7777214029039478721,
+      "script": {
+        "m_FileID": 1,
+        "m_PathID": -1429203677512073985
+      },
+      "script_id": "24e93061e69052d3a8d4fffb3590e907",
+      "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "profile": {
+        "_rotateToTarget": 1,
+        "_forceReachedWhenTimeup": 1,
+        "_useSourceDirection": 0,
+        "_useTargetDirection": 0,
+        "_useStartToTarget": 0,
+        "_awayFromSourceAsDirection": 0,
+        "_flyToTargetLocationOnly": 0,
+        "_useSourceDirectionRandomArcAngleStart": 0,
+        "_useSourceToTargetRandomArcAngleStart": 0,
+        "_useSourceDirectionArcAngleWithRatio": 0,
+        "_useSourceToTargetArcAngleWithRatio": 0,
+        "_sourceDirectionArcAngleRatio": 0.0,
+        "_sourceToTargetArcAngle": 0.0,
+        "_adjustSourceToTargetArcAngleBySourceFace": 0,
+        "_flyToPredefinedLocation": 0,
+        "_predefinedLocation": 0,
+        "_freezeRotationZ": 0,
+        "_freezeRotationXY": 0,
+        "_exactMatchCameraForward": 0,
+        "_resetToTargetPosWhenReached": 0,
+        "_resetToTracetargetMapPosV3": 0,
+        "_handleWithIBuildableTarget": 0,
+        "_forceResetToTargetPosWhenReached": 0,
+        "_fixProjectileZWhenReached": 0,
+        "_fixOnProjectileReached": 0,
+        "_onlyReachedInTime": 0.0,
+        "_moveType": 1,
+        "_moveTypeData": {
+          "data": []
+        },
+        "_speed": 10.0,
+        "_distance": 0.0,
+        "_comeBack": 0,
+        "_comeBackSpeedScale": 0.25,
+        "_delayToStart": 0.0,
+        "_delayAfterReached": 0.0,
+        "_delayToReachAfterHit": 0.0,
+        "_clearTraceTargetWhenReached": 1,
+        "_updateDelayTimeOnlyOnce": 0,
+        "_skipSmoothLerpDirection": 0,
+        "_addInertia": 0,
+        "_turnSpeed": 0.0,
+        "_useDynamicSpeed": 0,
+        "_deltaSpeedPerSec": 0.0,
+        "_finalSpeed": 0.0,
+        "_randomOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "_forceUseTargetMountPoint": 0,
+        "_rotateToTargetOnDelayToStart": 0,
+        "_drawFuncTurnAndWaveDebugLine": 0,
+        "_fixProjectileHasReached": 0
+      },
+      "projectile": 752421847690913729,
+      "stop": {
+        "_alwaysHitTraceTargetWhenReached": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_alwaysReachInTheEnd": 0,
+        "_stopWhenSourceInvalid": 0
+      }
+    },
+    "projectile_amgoat_s3": {
+      "root": -2586510762307012610,
+      "movement": -3997847375607482370,
+      "script": {
+        "m_FileID": 1,
+        "m_PathID": 5247176549481151122
+      },
+      "script_id": "143457e638b5e2cb72c18aae98df15a9",
+      "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "profile": {
+        "_rotateToTarget": 1,
+        "_forceReachedWhenTimeup": 1,
+        "_useSourceDirection": 0,
+        "_useTargetDirection": 0,
+        "_useStartToTarget": 0,
+        "_awayFromSourceAsDirection": 0,
+        "_flyToTargetLocationOnly": 0,
+        "_useSourceDirectionRandomArcAngleStart": 0,
+        "_useSourceToTargetRandomArcAngleStart": 0,
+        "_useSourceDirectionArcAngleWithRatio": 0,
+        "_useSourceToTargetArcAngleWithRatio": 0,
+        "_sourceDirectionArcAngleRatio": 0.0,
+        "_sourceToTargetArcAngle": 0.0,
+        "_adjustSourceToTargetArcAngleBySourceFace": 0,
+        "_flyToPredefinedLocation": 0,
+        "_predefinedLocation": 0,
+        "_freezeRotationZ": 0,
+        "_freezeRotationXY": 0,
+        "_exactMatchCameraForward": 0,
+        "_resetToTargetPosWhenReached": 0,
+        "_resetToTracetargetMapPosV3": 0,
+        "_handleWithIBuildableTarget": 0,
+        "_forceResetToTargetPosWhenReached": 0,
+        "_fixProjectileZWhenReached": 0,
+        "_fixOnProjectileReached": 0,
+        "_onlyReachedInTime": 0.0,
+        "_speed": 6.0,
+        "_raiseHeight": 0.15000000596046448,
+        "_delayAfterReached": 0,
+        "_delayTime": 0.0,
+        "_updateDelayTimeOnlyOnce": 0,
+        "_noRaiseHeightThreshold": 1.2999999523162842,
+        "_comeBack": 0,
+        "_comeBackSpeedScale": 0.25,
+        "_inverseParacurve": 0,
+        "_useRandomHeight": 0,
+        "_randomHeightRange": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "_randomInverseParacurve": 0
+      },
+      "projectile": 8183958927812605950,
+      "stop": {
+        "_alwaysHitTraceTargetWhenReached": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_alwaysReachInTheEnd": 0,
+        "_stopWhenSourceInvalid": 0
+      }
+    },
+    "projectile_amgoat_s3_logic": {
+      "root": 7052636326393024320,
+      "movement": -3310561262428287168,
+      "script": {
+        "m_FileID": 1,
+        "m_PathID": 5247176549481151122
+      },
+      "script_id": "143457e638b5e2cb72c18aae98df15a9",
+      "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "profile": {
+        "_rotateToTarget": 1,
+        "_forceReachedWhenTimeup": 1,
+        "_useSourceDirection": 0,
+        "_useTargetDirection": 0,
+        "_useStartToTarget": 0,
+        "_awayFromSourceAsDirection": 0,
+        "_flyToTargetLocationOnly": 0,
+        "_useSourceDirectionRandomArcAngleStart": 0,
+        "_useSourceToTargetRandomArcAngleStart": 0,
+        "_useSourceDirectionArcAngleWithRatio": 0,
+        "_useSourceToTargetArcAngleWithRatio": 0,
+        "_sourceDirectionArcAngleRatio": 0.0,
+        "_sourceToTargetArcAngle": 0.0,
+        "_adjustSourceToTargetArcAngleBySourceFace": 0,
+        "_flyToPredefinedLocation": 0,
+        "_predefinedLocation": 0,
+        "_freezeRotationZ": 0,
+        "_freezeRotationXY": 0,
+        "_exactMatchCameraForward": 0,
+        "_resetToTargetPosWhenReached": 0,
+        "_resetToTracetargetMapPosV3": 0,
+        "_handleWithIBuildableTarget": 0,
+        "_forceResetToTargetPosWhenReached": 0,
+        "_fixProjectileZWhenReached": 0,
+        "_fixOnProjectileReached": 0,
+        "_onlyReachedInTime": 0.0,
+        "_speed": 6.0,
+        "_raiseHeight": 0.15000000596046448,
+        "_delayAfterReached": 0,
+        "_delayTime": 0.0,
+        "_updateDelayTimeOnlyOnce": 0,
+        "_noRaiseHeightThreshold": 1.2999999523162842,
+        "_comeBack": 0,
+        "_comeBackSpeedScale": 0.25,
+        "_inverseParacurve": 0,
+        "_useRandomHeight": 0,
+        "_randomHeightRange": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "_randomInverseParacurve": 0
+      },
+      "projectile": 4450274706545577792,
+      "stop": {
+        "_alwaysHitTraceTargetWhenReached": 0,
+        "_alwaysHitTraceTargetInTheEnd": 1,
+        "_alwaysReachInTheEnd": 0,
+        "_stopWhenSourceInvalid": 0
+      }
+    }
+  },
+  "s3_slots": [
+    {
+      "concrete": "ParacurveMovement",
+      "slot": 5,
+      "id": 87129,
+      "method": "ParacurveMovement.OnTick",
+      "va": "0x2d12344",
+      "metadata_offset": 34818636
+    },
+    {
+      "concrete": "ParacurveMovement",
+      "slot": 30,
+      "id": 87130,
+      "method": "ParacurveMovement.DoCheckReached",
+      "va": "0x2d12494",
+      "metadata_offset": 34818736
+    },
+    {
+      "concrete": "ParacurveMovement",
+      "slot": 23,
+      "id": 87133,
+      "method": "ParacurveMovement.DoCheckReachedInternal",
+      "va": "0x2d12ba0",
+      "metadata_offset": 34818708
+    },
+    {
+      "concrete": "ParacurveMovement",
+      "slot": 22,
+      "id": 71225,
+      "method": "BasicMovement.DealReached",
+      "va": "0x284e474",
+      "metadata_offset": 34818704
+    }
+  ],
+  "s3_spatial_dimensions": 2,
+  "radius": 0.10000000149011612,
+  "damage_enum": {
+    "value": 2,
+    "metadata_offset": 21022656,
+    "byte": 4
+  },
+  "ordinary_delay_override": "projectile_delay_time",
+  "checks": [
+    {
+      "method": "AdvancedMovement.OnInit",
+      "id": 86746,
+      "address": "0x2cf5b54",
+      "operands": "ldr s8, [x19, #0xcc]"
+    },
+    {
+      "method": "AdvancedMovement.OnInit",
+      "id": 86746,
+      "address": "0x2cf5b74",
+      "operands": "bl #0x950ffe8"
+    },
+    {
+      "method": "AdvancedMovement.OnInit",
+      "id": 86746,
+      "address": "0x2cf5b80",
+      "operands": "ldr x8, [x8, #0x598];mov x2, x0"
+    },
+    {
+      "method": "AdvancedMovement.OnInit",
+      "id": 86746,
+      "address": "0x2cf5b98",
+      "operands": "bl #0x41f4a78;ldrb w8, [x19, #0x110];cbz w8, #0x2cf5bc0"
+    },
+    {
+      "method": "AdvancedMovement.OnInit",
+      "id": 86746,
+      "address": "0x2cf5bc0",
+      "operands": "str x0, [x19, #0x108]"
+    },
+    {
+      "method": "AdvancedMovement.DoCheckReached",
+      "id": 86740,
+      "address": "0x2cf5618",
+      "operands": "bl #0x284e804;tbz w0, #0, #0x2cf56d8"
+    },
+    {
+      "method": "AdvancedMovement.DoCheckReached",
+      "id": 86740,
+      "address": "0x2cf5648",
+      "operands": "ldr x20, [x19, #0x108]"
+    },
+    {
+      "method": "AdvancedMovement.DoCheckReached",
+      "id": 86740,
+      "address": "0x2cf5690",
+      "operands": "bl #0x950c944;tbz w0, #0, #0x2cf56e4"
+    },
+    {
+      "method": "AdvancedMovement.DoCheckReached",
+      "id": 86740,
+      "address": "0x2cf56f4",
+      "operands": "b #0x285b348"
+    },
+    {
+      "method": "Behaviour.Stop",
+      "id": 71427,
+      "address": "0x285b3a4",
+      "operands": "bl #0x2845db4;cbz x0, #0x285b3b8"
+    },
+    {
+      "method": "Behaviour.Stop",
+      "id": 71427,
+      "address": "0x285b3b4",
+      "operands": "b #0x2848210"
+    },
+    {
+      "method": "Behaviour.Reached",
+      "id": 71428,
+      "address": "0x284e7ec",
+      "operands": "bl #0x2845db4;cbz x0, #0x284e800"
+    },
+    {
+      "method": "Behaviour.Reached",
+      "id": 71428,
+      "address": "0x284e7fc",
+      "operands": "b #0x28590b4"
+    },
+    {
+      "method": "ParacurveMovement.OnTick",
+      "id": 87129,
+      "address": "0x2d12404",
+      "operands": "bl #0x2d11dcc"
+    },
+    {
+      "method": "ParacurveMovement.OnTick",
+      "id": 87129,
+      "address": "0x2d12410",
+      "operands": "bl #0x284c23c"
+    },
+    {
+      "method": "ParacurveMovement.OnTick",
+      "id": 87129,
+      "address": "0x2d1244c",
+      "operands": "bl #0x284e044"
+    },
+    {
+      "method": "ParacurveMovement.OnTick",
+      "id": 87129,
+      "address": "0x2d12470",
+      "operands": "ldr x9, [x8, #0x320];ldr x1, [x8, #0x328];blr x9"
+    },
+    {
+      "method": "ParacurveMovement.DoCheckReached",
+      "id": 87130,
+      "address": "0x2d12514",
+      "operands": "bl #0x284e804"
+    },
+    {
+      "method": "ParacurveMovement.DoCheckReachedInternal",
+      "id": 87133,
+      "address": "0x2d12c18",
+      "operands": "ldp s8, s9, [x19, #0x5c]"
+    },
+    {
+      "method": "ParacurveMovement.DoCheckReachedInternal",
+      "id": 87133,
+      "address": "0x2d12c28",
+      "operands": "bl #0x284c134"
+    },
+    {
+      "method": "ParacurveMovement.DoCheckReachedInternal",
+      "id": 87133,
+      "address": "0x2d12c44",
+      "operands": "adrp x8, #0x99db000;ldr s4, [x8, #0x49c]"
+    },
+    {
+      "method": "ParacurveMovement.DoCheckReachedInternal",
+      "id": 87133,
+      "address": "0x2d12c60",
+      "operands": "bl #0x950f14c;tbz w0, #0, #0x2d12c9c"
+    },
+    {
+      "method": "ParacurveMovement.DoCheckReachedInternal",
+      "id": 87133,
+      "address": "0x2d12c88",
+      "operands": "ldr x9, [x8, #0x2a0];ldr x1, [x8, #0x2a8];blr x9;mov w0, #1"
+    },
+    {
+      "method": "MathUtil.CheckDistance",
+      "id": 220443,
+      "address": "0x950f14c",
+      "operands": "fsub s0, s0, s2;fsub s1, s1, s3;fmul s0, s0, s0;fmul s1, s1, s1;fadd s0, s0, s1;fmul s1, s4, s4;fcmp s0, s1;cset w0, ls;ret"
+    }
+  ],
+  "verified_first_move_frame": null,
+  "verified_damage_frame": null
+}

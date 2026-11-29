@@ -1,0 +1,1537 @@
+{
+  "request": "late-panel-eben-edge-request.json",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "result": {
+    "status": "victory_projected",
+    "through_frame": 6560,
+    "final_life_bounds": [
+      3,
+      3
+    ],
+    "projected_stars": [
+      3
+    ],
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      3,
+      3
+    ],
+    "total_targets": 40,
+    "confirmed_processed_by_scenario": [
+      40
+    ],
+    "last_wave_and_targets_ready_frames": [
+      6496,
+      6496
+    ],
+    "last_enemy_recycle_projection": {
+      "fixed_wait_ticks": 30,
+      "frames": [
+        6524,
+        6525
+      ],
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override"
+      ]
+    },
+    "finish_game_projection": {
+      "frames": [
+        6524,
+        6526
+      ],
+      "within_combat_horizon": true,
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override",
+        "single_ordinary_scheduler_without_after_battle_wave_or_finish_blocker",
+        "nested_coroutines_resume_parent_on_child_completion_without_an_additional_player_loop_delay"
+      ]
+    },
+    "conditions": [
+      "default_mode_no_external_finish_blocker",
+      "ordinary_final_enemies_eventually_recycled",
+      "no_after_battle_plugin_wave"
+    ]
+  },
+  "stop": "horizon",
+  "through_frame": 6560,
+  "finishes": [
+    {
+      "instance": "w0-f0-a0-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 669,
+      "finished_by_frame": 669,
+      "scheduler_killed_by_frame": 669
+    },
+    {
+      "instance": "w0-f0-a0-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 1003,
+      "finished_by_frame": 1003,
+      "scheduler_killed_by_frame": 1003
+    },
+    {
+      "instance": "w0-f0-a1-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 1204,
+      "finished_by_frame": 1204,
+      "scheduler_killed_by_frame": 1204
+    },
+    {
+      "instance": "w0-f0-a2-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 1365,
+      "finished_by_frame": 1365,
+      "scheduler_killed_by_frame": 1365
+    },
+    {
+      "instance": "w0-f1-a0-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 1657,
+      "finished_by_frame": 1657,
+      "scheduler_killed_by_frame": 1657
+    },
+    {
+      "instance": "w0-f1-a1-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 1858,
+      "finished_by_frame": 1858,
+      "scheduler_killed_by_frame": 1858
+    },
+    {
+      "instance": "w0-f1-a0-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2001,
+      "finished_by_frame": 2001,
+      "scheduler_killed_by_frame": 2001
+    },
+    {
+      "instance": "w0-f1-a2-n0",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2164,
+      "finished_by_frame": 2164,
+      "scheduler_killed_by_frame": 2164
+    },
+    {
+      "instance": "w0-f1-a0-n2",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2172,
+      "finished_by_frame": 2172,
+      "scheduler_killed_by_frame": 2172
+    },
+    {
+      "instance": "w0-f1-a2-n1",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2499,
+      "finished_by_frame": 2499,
+      "scheduler_killed_by_frame": 2499
+    },
+    {
+      "instance": "w0-f2-a0-n0",
+      "enemy": "enemy_1355_mrfly_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2764,
+      "finished_by_frame": 2764,
+      "scheduler_killed_by_frame": 2764
+    },
+    {
+      "instance": "w0-f3-a0-n0",
+      "enemy": "enemy_1357_erob_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2764,
+      "finished_by_frame": 2764,
+      "scheduler_killed_by_frame": 2764
+    },
+    {
+      "instance": "w0-f4-a0-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2772,
+      "finished_by_frame": 2772,
+      "scheduler_killed_by_frame": 2772
+    },
+    {
+      "instance": "w0-f4-a1-n0",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 2992,
+      "finished_by_frame": 2992,
+      "scheduler_killed_by_frame": 2992
+    },
+    {
+      "instance": "w0-f4-a0-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 3203,
+      "finished_by_frame": 3203,
+      "scheduler_killed_by_frame": 3203
+    },
+    {
+      "instance": "w0-f4-a1-n1",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 3389,
+      "finished_by_frame": 3389,
+      "scheduler_killed_by_frame": 3389
+    },
+    {
+      "instance": "w0-f4-a0-n2",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 3619,
+      "finished_by_frame": 3619,
+      "scheduler_killed_by_frame": 3619
+    },
+    {
+      "instance": "w0-f4-a0-n3",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 3827,
+      "finished_by_frame": 3827,
+      "scheduler_killed_by_frame": 3827
+    },
+    {
+      "instance": "w0-f5-a5-n0",
+      "enemy": "enemy_1355_mrfly_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 4474,
+      "finished_by_frame": 4474,
+      "scheduler_killed_by_frame": 4474
+    },
+    {
+      "instance": "w0-f5-a0-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 4593,
+      "finished_by_frame": 4593,
+      "scheduler_killed_by_frame": 4593
+    },
+    {
+      "instance": "w0-f5-a2-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 4601,
+      "finished_by_frame": 4601,
+      "scheduler_killed_by_frame": 4601
+    },
+    {
+      "instance": "w0-f5-a8-n0",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 4893,
+      "finished_by_frame": 4893,
+      "scheduler_killed_by_frame": 4893
+    },
+    {
+      "instance": "w0-f5-a8-n1",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5073,
+      "finished_by_frame": 5073,
+      "scheduler_killed_by_frame": 5073
+    },
+    {
+      "instance": "w0-f5-a0-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5133,
+      "finished_by_frame": 5133,
+      "scheduler_killed_by_frame": 5133
+    },
+    {
+      "instance": "w0-f4-a2-n0",
+      "enemy": "enemy_1359_ekulsr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5141,
+      "finished_by_frame": 5141,
+      "scheduler_killed_by_frame": 5141
+    },
+    {
+      "instance": "w0-f5-a2-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5193,
+      "finished_by_frame": 5193,
+      "scheduler_killed_by_frame": 5193
+    },
+    {
+      "instance": "w0-f5-a6-n0",
+      "enemy": "enemy_1355_mrfly_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5194,
+      "finished_by_frame": 5194,
+      "scheduler_killed_by_frame": 5194
+    },
+    {
+      "instance": "w0-f5-a8-n2",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5368,
+      "finished_by_frame": 5368,
+      "scheduler_killed_by_frame": 5368
+    },
+    {
+      "instance": "w0-f5-a7-n0",
+      "enemy": "enemy_1357_erob_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5459,
+      "finished_by_frame": 5459,
+      "scheduler_killed_by_frame": 5459
+    },
+    {
+      "instance": "w0-f5-a9-n0",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5835,
+      "finished_by_frame": 5835,
+      "scheduler_killed_by_frame": 5835
+    },
+    {
+      "instance": "w0-f5-a1-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5843,
+      "finished_by_frame": 5843,
+      "scheduler_killed_by_frame": 5843
+    },
+    {
+      "instance": "w0-f5-a3-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5843,
+      "finished_by_frame": 5843,
+      "scheduler_killed_by_frame": 5843
+    },
+    {
+      "instance": "w0-f5-a8-n3",
+      "enemy": "enemy_1354_eghost_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 5895,
+      "finished_by_frame": 5895,
+      "scheduler_killed_by_frame": 5895
+    },
+    {
+      "instance": "w0-f5-a10-n0",
+      "enemy": "enemy_1359_ekulsr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6195,
+      "finished_by_frame": 6195,
+      "scheduler_killed_by_frame": 6195
+    },
+    {
+      "instance": "w0-f5-a11-n0",
+      "enemy": "enemy_1359_ekulsr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6255,
+      "finished_by_frame": 6255,
+      "scheduler_killed_by_frame": 6255
+    },
+    {
+      "instance": "w0-f5-a1-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6263,
+      "finished_by_frame": 6263,
+      "scheduler_killed_by_frame": 6263
+    },
+    {
+      "instance": "w0-f5-a3-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6375,
+      "finished_by_frame": 6375,
+      "scheduler_killed_by_frame": 6375
+    },
+    {
+      "instance": "w0-f5-a13-n0",
+      "enemy": "enemy_1357_erob_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6408,
+      "finished_by_frame": 6409,
+      "scheduler_killed_by_frame": 6409
+    },
+    {
+      "instance": "w0-f5-a12-n0",
+      "enemy": "enemy_1357_erob_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6495,
+      "finished_by_frame": 6495,
+      "scheduler_killed_by_frame": 6495
+    },
+    {
+      "instance": "w0-f5-a4-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "reason": "hp_zero",
+      "first_possible_frame": 6495,
+      "finished_by_frame": 6495,
+      "scheduler_killed_by_frame": 6495
+    }
+  ],
+  "unresolved": [],
+  "exits": [],
+  "observations": [
+    {
+      "counter": [
+        0,
+        1
+      ],
+      "pts": [
+        374768,
+        375312
+      ],
+      "displayed_between": [
+        668,
+        670
+      ],
+      "model_deaths": [
+        [
+          669,
+          669
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        1,
+        2
+      ],
+      "pts": [
+        505568,
+        506112
+      ],
+      "displayed_between": [
+        1001,
+        1004
+      ],
+      "model_deaths": [
+        [
+          1003,
+          1003
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        2,
+        3
+      ],
+      "pts": [
+        597392,
+        597936
+      ],
+      "displayed_between": [
+        1202,
+        1204
+      ],
+      "model_deaths": [
+        [
+          1204,
+          1204
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        3,
+        4
+      ],
+      "pts": [
+        766096,
+        766640
+      ],
+      "displayed_between": [
+        1364,
+        1365
+      ],
+      "model_deaths": [
+        [
+          1365,
+          1365
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        4,
+        5
+      ],
+      "pts": [
+        848848,
+        849376
+      ],
+      "displayed_between": [
+        1656,
+        1658
+      ],
+      "model_deaths": [
+        [
+          1657,
+          1657
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        5,
+        6
+      ],
+      "pts": [
+        902768,
+        903296
+      ],
+      "displayed_between": [
+        1858,
+        1860
+      ],
+      "model_deaths": [
+        [
+          1858,
+          1858
+        ]
+      ],
+      "comparison": "includes_last_frame_showing_previous_count"
+    },
+    {
+      "counter": [
+        6,
+        7
+      ],
+      "pts": [
+        958288,
+        958832
+      ],
+      "displayed_between": [
+        1999,
+        2001
+      ],
+      "model_deaths": [
+        [
+          2001,
+          2001
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        7,
+        8
+      ],
+      "pts": [
+        1025552,
+        1026096
+      ],
+      "displayed_between": [
+        2161,
+        2164
+      ],
+      "model_deaths": [
+        [
+          2164,
+          2164
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        8,
+        9
+      ],
+      "pts": [
+        1038912,
+        1039440
+      ],
+      "displayed_between": [
+        2170,
+        2173
+      ],
+      "model_deaths": [
+        [
+          2172,
+          2172
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        9,
+        10
+      ],
+      "pts": [
+        1135008,
+        1135536
+      ],
+      "displayed_between": [
+        2498,
+        2500
+      ],
+      "model_deaths": [
+        [
+          2499,
+          2499
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        10,
+        12
+      ],
+      "pts": [
+        1206000,
+        1206544
+      ],
+      "displayed_between": [
+        2763,
+        2765
+      ],
+      "model_deaths": [
+        [
+          2764,
+          2764
+        ],
+        [
+          2764,
+          2764
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        12,
+        13
+      ],
+      "pts": [
+        1208672,
+        1209216
+      ],
+      "displayed_between": [
+        2771,
+        2774
+      ],
+      "model_deaths": [
+        [
+          2772,
+          2772
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        13,
+        14
+      ],
+      "pts": [
+        1304240,
+        1304768
+      ],
+      "displayed_between": [
+        2990,
+        2993
+      ],
+      "model_deaths": [
+        [
+          2992,
+          2992
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        14,
+        15
+      ],
+      "pts": [
+        1360288,
+        1360832
+      ],
+      "displayed_between": [
+        3202,
+        3205
+      ],
+      "model_deaths": [
+        [
+          3203,
+          3203
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        15,
+        16
+      ],
+      "pts": [
+        1448912,
+        1449456
+      ],
+      "displayed_between": [
+        3388,
+        3390
+      ],
+      "model_deaths": [
+        [
+          3389,
+          3389
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        16,
+        17
+      ],
+      "pts": [
+        1514576,
+        1515120
+      ],
+      "displayed_between": [
+        3618,
+        3621
+      ],
+      "model_deaths": [
+        [
+          3619,
+          3619
+        ]
+      ],
+      "comparison": "within_display_window"
+    },
+    {
+      "counter": [
+        17,
+        18
+      ],
+      "pts": [
+        1570640,
+        1571168
+      ],
+      "displayed_between": [
+        3827,
+        3829
+      ],
+      "model_deaths": [
+        [
+          3827,
+          3827
+        ]
+      ],
+      "comparison": "includes_last_frame_showing_previous_count"
+    },
+    {
+      "counter": [
+        18,
+        19
+      ],
+      "pts": [
+        1830624,
+        1831168
+      ],
+      "displayed_between": [
+        4474,
+        4477
+      ],
+      "model_deaths": [
+        [
+          4474,
+          4474
+        ]
+      ],
+      "comparison": "includes_last_frame_showing_previous_count",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed"
+    },
+    {
+      "counter": [
+        19,
+        20
+      ],
+      "pts": [
+        1894688,
+        1895232
+      ],
+      "displayed_between": [
+        4591,
+        4597
+      ],
+      "model_deaths": [
+        [
+          4593,
+          4593
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 19,
+        "previous_pts": [
+          1830624,
+          1831168
+        ],
+        "elapsed_logic_frames": [
+          115,
+          122
+        ],
+        "model_elapsed_frames": [
+          119,
+          119
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        20,
+        21
+      ],
+      "pts": [
+        1896832,
+        1897360
+      ],
+      "displayed_between": [
+        4599,
+        4604
+      ],
+      "model_deaths": [
+        [
+          4601,
+          4601
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 20,
+        "previous_pts": [
+          1894688,
+          1895232
+        ],
+        "elapsed_logic_frames": [
+          6,
+          11
+        ],
+        "model_elapsed_frames": [
+          8,
+          8
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        21,
+        22
+      ],
+      "pts": [
+        1992384,
+        1992928
+      ],
+      "displayed_between": [
+        4895,
+        4898
+      ],
+      "model_deaths": [
+        [
+          4893,
+          4893
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 21,
+        "previous_pts": [
+          1896832,
+          1897360
+        ],
+        "elapsed_logic_frames": [
+          290,
+          295
+        ],
+        "model_elapsed_frames": [
+          292,
+          292
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        22,
+        23
+      ],
+      "pts": [
+        2159488,
+        2160032
+      ],
+      "displayed_between": [
+        5073,
+        5076
+      ],
+      "model_deaths": [
+        [
+          5073,
+          5073
+        ]
+      ],
+      "comparison": "includes_last_frame_showing_previous_count",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 22,
+        "previous_pts": [
+          1992384,
+          1992928
+        ],
+        "elapsed_logic_frames": [
+          173,
+          182
+        ],
+        "model_elapsed_frames": [
+          180,
+          180
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        23,
+        24
+      ],
+      "pts": [
+        2217152,
+        2217680
+      ],
+      "displayed_between": [
+        5136,
+        5138
+      ],
+      "model_deaths": [
+        [
+          5133,
+          5133
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 23,
+        "previous_pts": [
+          2159488,
+          2160032
+        ],
+        "elapsed_logic_frames": [
+          60,
+          65
+        ],
+        "model_elapsed_frames": [
+          60,
+          60
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        24,
+        25
+      ],
+      "pts": [
+        2220880,
+        2221424
+      ],
+      "displayed_between": [
+        5143,
+        5145
+      ],
+      "model_deaths": [
+        [
+          5141,
+          5141
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 24,
+        "previous_pts": [
+          2217152,
+          2217680
+        ],
+        "elapsed_logic_frames": [
+          6,
+          9
+        ],
+        "model_elapsed_frames": [
+          8,
+          8
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        25,
+        26
+      ],
+      "pts": [
+        2248112,
+        2248640
+      ],
+      "displayed_between": [
+        5194,
+        5196
+      ],
+      "model_deaths": [
+        [
+          5193,
+          5193
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 25,
+        "previous_pts": [
+          2220880,
+          2221424
+        ],
+        "elapsed_logic_frames": [
+          50,
+          53
+        ],
+        "model_elapsed_frames": [
+          52,
+          52
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        26,
+        27
+      ],
+      "pts": [
+        2248640,
+        2249184
+      ],
+      "displayed_between": [
+        5195,
+        5197
+      ],
+      "model_deaths": [
+        [
+          5194,
+          5194
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 26,
+        "previous_pts": [
+          2248112,
+          2248640
+        ],
+        "elapsed_logic_frames": [
+          0,
+          3
+        ],
+        "model_elapsed_frames": [
+          1,
+          1
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        27,
+        28
+      ],
+      "pts": [
+        2446176,
+        2446704
+      ],
+      "displayed_between": [
+        5367,
+        5370
+      ],
+      "model_deaths": [
+        [
+          5368,
+          5368
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 27,
+        "previous_pts": [
+          2248640,
+          2249184
+        ],
+        "elapsed_logic_frames": [
+          165,
+          177
+        ],
+        "model_elapsed_frames": [
+          174,
+          174
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        28,
+        29
+      ],
+      "pts": [
+        2494224,
+        2494752
+      ],
+      "displayed_between": [
+        5457,
+        5460
+      ],
+      "model_deaths": [
+        [
+          5459,
+          5459
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 28,
+        "previous_pts": [
+          2446176,
+          2446704
+        ],
+        "elapsed_logic_frames": [
+          89,
+          92
+        ],
+        "model_elapsed_frames": [
+          91,
+          91
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        29,
+        30
+      ],
+      "pts": [
+        2748352,
+        2748880
+      ],
+      "displayed_between": [
+        5832,
+        5835
+      ],
+      "model_deaths": [
+        [
+          5835,
+          5835
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 29,
+        "previous_pts": [
+          2494224,
+          2494752
+        ],
+        "elapsed_logic_frames": [
+          372,
+          379
+        ],
+        "model_elapsed_frames": [
+          376,
+          376
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        30,
+        32
+      ],
+      "pts": [
+        2752624,
+        2753152
+      ],
+      "displayed_between": [
+        5840,
+        5843
+      ],
+      "model_deaths": [
+        [
+          5843,
+          5843
+        ],
+        [
+          5843,
+          5843
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 30,
+        "previous_pts": [
+          2748352,
+          2748880
+        ],
+        "elapsed_logic_frames": [
+          7,
+          9
+        ],
+        "model_elapsed_frames": [
+          8,
+          8
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        32,
+        33
+      ],
+      "pts": [
+        2779840,
+        2780384
+      ],
+      "displayed_between": [
+        5891,
+        5894
+      ],
+      "model_deaths": [
+        [
+          5895,
+          5895
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 32,
+        "previous_pts": [
+          2752624,
+          2753152
+        ],
+        "elapsed_logic_frames": [
+          50,
+          53
+        ],
+        "model_elapsed_frames": [
+          52,
+          52
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        33,
+        34
+      ],
+      "pts": [
+        2889280,
+        2889824
+      ],
+      "displayed_between": [
+        6182,
+        6198
+      ],
+      "model_deaths": [
+        [
+          6195,
+          6195
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 33,
+        "previous_pts": [
+          2779840,
+          2780384
+        ],
+        "elapsed_logic_frames": [
+          290,
+          306
+        ],
+        "model_elapsed_frames": [
+          300,
+          300
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        34,
+        35
+      ],
+      "pts": [
+        2905296,
+        2905840
+      ],
+      "displayed_between": [
+        6242,
+        6258
+      ],
+      "model_deaths": [
+        [
+          6255,
+          6255
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 34,
+        "previous_pts": [
+          2889280,
+          2889824
+        ],
+        "elapsed_logic_frames": [
+          58,
+          63
+        ],
+        "model_elapsed_frames": [
+          60,
+          60
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        35,
+        36
+      ],
+      "pts": [
+        2907968,
+        2908512
+      ],
+      "displayed_between": [
+        6252,
+        6268
+      ],
+      "model_deaths": [
+        [
+          6263,
+          6263
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 35,
+        "previous_pts": [
+          2905296,
+          2905840
+        ],
+        "elapsed_logic_frames": [
+          7,
+          13
+        ],
+        "model_elapsed_frames": [
+          8,
+          8
+        ],
+        "comparison": "within_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        36,
+        37
+      ],
+      "pts": [
+        2933056,
+        2933600
+      ],
+      "displayed_between": [
+        6346,
+        6362
+      ],
+      "model_deaths": [
+        [
+          6375,
+          6375
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 36,
+        "previous_pts": [
+          2907968,
+          2908512
+        ],
+        "elapsed_logic_frames": [
+          92,
+          97
+        ],
+        "model_elapsed_frames": [
+          112,
+          112
+        ],
+        "comparison": "outside_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        37,
+        38
+      ],
+      "pts": [
+        2936800,
+        2937328
+      ],
+      "displayed_between": [
+        6360,
+        6376
+      ],
+      "model_deaths": [
+        [
+          6408,
+          6409
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 37,
+        "previous_pts": [
+          2933056,
+          2933600
+        ],
+        "elapsed_logic_frames": [
+          12,
+          17
+        ],
+        "model_elapsed_frames": [
+          33,
+          34
+        ],
+        "comparison": "outside_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        38,
+        39
+      ],
+      "pts": [
+        2961360,
+        2961888
+      ],
+      "displayed_between": [
+        6452,
+        6468
+      ],
+      "model_deaths": [
+        [
+          6495,
+          6495
+        ]
+      ],
+      "comparison": "outside_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 38,
+        "previous_pts": [
+          2936800,
+          2937328
+        ],
+        "elapsed_logic_frames": [
+          90,
+          95
+        ],
+        "model_elapsed_frames": [
+          86,
+          87
+        ],
+        "comparison": "outside_elapsed_window"
+      }
+    },
+    {
+      "counter": [
+        39,
+        40
+      ],
+      "pts": [
+        2969360,
+        2969904
+      ],
+      "displayed_between": [
+        6482,
+        6498
+      ],
+      "model_deaths": [
+        [
+          6495,
+          6495
+        ]
+      ],
+      "comparison": "within_display_window",
+      "clock_basis": "independent_spawn_anchors_and_playback_speed",
+      "since_previous_display": {
+        "previous_after": 39,
+        "previous_pts": [
+          2961360,
+          2961888
+        ],
+        "elapsed_logic_frames": [
+          28,
+          33
+        ],
+        "model_elapsed_frames": [
+          0,
+          0
+        ],
+        "comparison": "same_model_tick_across_distinct_displays"
+      }
+    }
+  ],
+  "full_replay_sha256": "a6b6a82ec49280f297c5e7e5817dc7394ff4b5752c26f2a71053b104f97996fa"
+}

@@ -1,0 +1,213 @@
+{
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "methods": {
+    "owner_locate_selects_living_elite_in_oriented_range": {
+      "0x2aec5e8": "bl #0x26f6d1c",
+      "0x3268e3c": "bl #0x2b54c34",
+      "0x3268ebc": "bl #0x2b56b7c",
+      "0x3268edc": "bl #0x27494d0",
+      "0x3268f64": "bl #0x2a2f298",
+      "0x3269068": "blr x9",
+      "0x326906c": "tbz w0, #0, #0x3268fbc",
+      "0x326907c": "bl #0x2afbc98"
+    },
+    "ordered_actor_positions_on_normal_terrain": {
+      "0x27355ac": "bl #0x268292c",
+      "0x2682a44": "bl #0x2955b3c",
+      "0x26d7244": "add w9, w9, #1",
+      "0x26d724c": "str w9, [x19, #0x18]",
+      "0x26d7274": "b #0x267eb68",
+      "0x26d691c": "ldr w0, [x0, #0x18]",
+      "0x26d6a30": "ldr w8, [x20, #0x18]",
+      "0x26d6a40": "ldr w1, [x19, #0x18]",
+      "0x26d6a44": "bl #0x9101520",
+      "0x29325dc": "bl #0x7eef7f0",
+      "0x7eef924": "b.le #0x7eef9a8",
+      "0x7eef9f8": "b #0x7518c3c",
+      "0x29329c8": "bl #0x7eef404",
+      "0x2932aa4": "add w23, w23, #1",
+      "0x2932ae0": "bl #0x75173a0",
+      "0x2932b10": "blr x9",
+      "0x2932b14": "add w21, w21, #1",
+      "0x2b0c4f8": "bl #0x2b5b464",
+      "0x26d7394": "bl #0x2b5b690",
+      "0x2b5b6cc": "bl #0x9b4d864",
+      "0x26d73b8": "bl #0x2b98e68"
+    },
+    "reached_behaviour_finds_all_bodies_before_forced_trace_hit": {
+      "0x293ba3c": "bl #0x294834c",
+      "0x293ba48": "bl #0x2b5b284",
+      "0x293ba64": "bl #0x2b5b284",
+      "0x29463ac": "bl #0x294aa48",
+      "0x2946410": "blr x9",
+      "0x2946478": "bl #0x2945fe8",
+      "0x2e145c0": "bl #0x2a1b548",
+      "0x2e14740": "bl #0x275b5a4",
+      "0x2e15218": "bl #0x29365ac",
+      "0x294b938": "cmp w8, #2",
+      "0x294b93c": "cset w0, ne"
+    },
+    "snap_before_synchronous_circle_query": {
+      "0x293b958": "bl #0x29396c4",
+      "0x293b970": "b #0x2948e64",
+      "0x2a1b94c": "bl #0x2a1bce4",
+      "0x2a1bdf8": "bl #0x2a1b310",
+      "0x2a1bedc": "bl #0x9b9b42c",
+      "0x2a1bef8": "bl #0x9b16384",
+      "0x2a1bfd0": "bl #0x9b4e6ac",
+      "0x2a1c024": "bl #0x9b9a2f0"
+    },
+    "apply_primary_debuff_before_hit_actions_then_extra_buff_at_stop": {
+      "0x2939038": "bl #0x29499d8",
+      "0x2949a80": "bl #0x2938e64",
+      "0x2949aac": "tbz w0, #0, #0x2949a3c",
+      "0x2949adc": "bl #0x2949b38",
+      "0x2949e84": "bl #0x2750314",
+      "0x2949b30": "b #0x2949a3c",
+      "0x2949a60": "b #0x294a1fc",
+      "0x29354a0": "bl #0x294a548",
+      "0x294a770": "bl #0x294a88c",
+      "0x294a8d8": "bl #0x2938e64",
+      "0x294a948": "blr x9",
+      "0x294a9f4": "bl #0x2750434"
+    }
+  },
+  "skill_prefabs": {
+    "X": {
+      "normal": "projectile_amgoat",
+      "normal_speed": 10.0,
+      "special": "projectile_amgoat_s2",
+      "speed": 10.0,
+      "radius": 1.5,
+      "action": "Attack",
+      "area_scale": 1.85,
+      "extra_scale": 1.85,
+      "debuff_ratio": -0.25,
+      "duration": 6.0
+    },
+    "Y": {
+      "normal": "projectile_amgoat",
+      "normal_speed": 10.0,
+      "special": "projectile_amgoat_s2",
+      "speed": 10.0,
+      "radius": 1.5,
+      "action": "Attack",
+      "area_scale": 1.85,
+      "extra_scale": 1.85,
+      "debuff_ratio": -0.25,
+      "duration": 6.0
+    }
+  },
+  "auto_sync_transforms": true,
+  "circle_overlap": {
+    "player_sha256": "67a42a4222dd35284d77e3b0986e6153a8e893dbc0413d96432b1bca0d80aa30",
+    "instructions": {
+      "circle_query_and_distance": {
+        "0x1733d4": "add x0, x0, #0x69e",
+        "0x1733d8": "add x1, x1, #0xc28",
+        "0x16ec9c": "bl #0x567da4",
+        "0x567e68": "bl #0x567d10",
+        "0x567d80": "bl #0x567b3c",
+        "0x567d88": "bl #0x567a3c",
+        "0x567d00": "str s0, [x0, #0x64]",
+        "0x56b980": "ldr s0, [x0, #0x64]",
+        "0x56ba90": "bl #0x588c88",
+        "0x588d00": "bl #0x588dc0",
+        "0x588d08": "mov w8, #0x35a00000"
+      }
+    },
+    "raw_circle_overlap": [
+      {
+        "centres": [
+          [
+            0,
+            0
+          ],
+          [
+            1.55,
+            0
+          ]
+        ],
+        "hit": true
+      },
+      {
+        "centres": [
+          [
+            0,
+            0
+          ],
+          [
+            1.5999999,
+            0
+          ]
+        ],
+        "hit": true
+      },
+      {
+        "centres": [
+          [
+            0,
+            0
+          ],
+          [
+            1.6,
+            0
+          ]
+        ],
+        "hit": true
+      },
+      {
+        "centres": [
+          [
+            0,
+            0
+          ],
+          [
+            1.6000005,
+            0
+          ]
+        ],
+        "hit": true
+      },
+      {
+        "centres": [
+          [
+            0,
+            0
+          ],
+          [
+            1.600002,
+            0
+          ]
+        ],
+        "hit": false
+      },
+      {
+        "centres": [
+          [
+            3,
+            2
+          ],
+          [
+            4.28,
+            2.96
+          ]
+        ],
+        "hit": true
+      },
+      {
+        "centres": [
+          [
+            3,
+            2
+          ],
+          [
+            4.28,
+            2.961
+          ]
+        ],
+        "hit": false
+      }
+    ]
+  }
+}

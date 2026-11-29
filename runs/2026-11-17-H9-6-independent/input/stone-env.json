@@ -1,0 +1,183 @@
+[
+  {
+    "path": "env_043_stone_trigger",
+    "asset": "CAB-63d3144cebdd9c7c80a7d0b4f965ca02",
+    "path_id": -4271672945286202816,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6267590709424798272
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6762243548269032029
+      },
+      "m_Name": "",
+      "_triggeredStatus": "onStoneTriggered",
+      "_triggeredEffectShowStatus": "onTriggerEffectShow",
+      "_stoneBuildDelay": 4,
+      "_tokenStoneExplodeDelay": 30,
+      "_projectileStoneExplodeDelay": 30,
+      "_validStoneId": "token_10064_wang_stone1",
+      "_triggeredLineEffectKey": "token_wang_passive_01_line"
+    }
+  },
+  {
+    "path": "env_043_stone_trigger",
+    "asset": "CAB-63d3144cebdd9c7c80a7d0b4f965ca02",
+    "path_id": -236489219556591040,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6267590709424798272
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -2081027859263501444
+      },
+      "m_Name": "",
+      "_sideType": 1,
+      "_blackboard": [],
+      "_lifeTimeSetting": {
+        "allowAutoLoad": 1,
+        "autoReleaseBehaviour": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        }
+      }
+    }
+  },
+  {
+    "path": "env_043_stone_trigger",
+    "asset": "CAB-63d3144cebdd9c7c80a7d0b4f965ca02",
+    "path_id": 211607311077718592,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6267590709424798272
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "env_043_stone_trigger",
+    "asset": "CAB-63d3144cebdd9c7c80a7d0b4f965ca02",
+    "path_id": 2797286486599252544,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6267590709424798272
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 2725922113692776348
+      },
+      "m_Name": "",
+      "_allowNotAliveTarget": 0,
+      "_envStatus": [
+        "onTriggerEffectShow"
+      ],
+      "_options": {
+        "targetSide": 7,
+        "targetMotion": 3,
+        "targetCategory": 3,
+        "enableAdvancedOptions": 0,
+        "ignoreTargetFree": 0,
+        "ignoreAllyTargetFree": 0,
+        "ignoreHealFree": 0,
+        "ignoreMotionMode": 0,
+        "ignoreTargetSide": 0,
+        "excludeSomeAbnormalFlags": 0,
+        "containSomeAbnormalFlags": 0,
+        "excludeAbnormalFlag": 0,
+        "containAbnormalFlag": 0,
+        "purposeMask": 0,
+        "professionMask": 0,
+        "checkUnitType": 0,
+        "unitTypeMask": 0,
+        "onlyIgnoreSomeOfTargetFreeCase": 0,
+        "abnormalFlag": 0,
+        "abnormalCombo": 0
+      },
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":[],\"abnormalImmunes\":[],\"abnormalAntis\":[],\"abnormalCombos\":[],\"abnormalComboImmunes\":[],\"attributeModifiers\":[]},\"buffKey\":\"wang_stone_triggered[effect]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"DEFAULT\",\"maxStackCnt\":1,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":[],\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":[],\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"TARGET\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      }
+    }
+  },
+  {
+    "path": "env_043_stone_trigger",
+    "asset": "CAB-63d3144cebdd9c7c80a7d0b4f965ca02",
+    "path_id": 3031389009193318976,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6267590709424798272
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 2725922113692776348
+      },
+      "m_Name": "",
+      "_allowNotAliveTarget": 0,
+      "_envStatus": [
+        "onStoneTriggered"
+      ],
+      "_options": {
+        "targetSide": 7,
+        "targetMotion": 3,
+        "targetCategory": 3,
+        "enableAdvancedOptions": 0,
+        "ignoreTargetFree": 0,
+        "ignoreAllyTargetFree": 0,
+        "ignoreHealFree": 0,
+        "ignoreMotionMode": 0,
+        "ignoreTargetSide": 0,
+        "excludeSomeAbnormalFlags": 0,
+        "containSomeAbnormalFlags": 0,
+        "excludeAbnormalFlag": 0,
+        "containAbnormalFlag": 0,
+        "purposeMask": 0,
+        "professionMask": 0,
+        "checkUnitType": 0,
+        "unitTypeMask": 0,
+        "onlyIgnoreSomeOfTargetFreeCase": 0,
+        "abnormalFlag": 0,
+        "abnormalCombo": 0
+      },
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":[],\"abnormalImmunes\":[],\"abnormalAntis\":[],\"abnormalCombos\":[],\"abnormalComboImmunes\":[],\"attributeModifiers\":[]},\"buffKey\":\"wang_stone_triggered\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"DEFAULT\",\"maxStackCnt\":1,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":[],\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":[],\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"TARGET\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      }
+    }
+  }
+]

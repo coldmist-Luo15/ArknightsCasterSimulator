@@ -1,0 +1,301 @@
+{
+  "native_file": "runs\\2026-11-18-cn2791-base-index\\extracted\\lib\\arm64-v8a\\libil2cpp.so",
+  "sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "threshold_floor": {
+    "virtual_address": "0x9d7fc80",
+    "bytes": "cdcc4c3d",
+    "value": 0.05000000074505806
+  },
+  "methods": {
+    "MoveCheckpoint.GetNextDirection": {
+      "interpretation": "Select and normalize a direction to a safe path node.",
+      "rows": [
+        [
+          "0x28fc83c",
+          "74000094",
+          "bl #0x28fca0c"
+        ],
+        [
+          "0x28fc8fc",
+          "4939291e",
+          "fsub s9, s10, s9"
+        ],
+        [
+          "0x28fc900",
+          "6839281e",
+          "fsub s8, s11, s8"
+        ],
+        [
+          "0x28fc934",
+          "2019211e",
+          "fdiv s0, s9, s1"
+        ],
+        [
+          "0x28fc938",
+          "0119211e",
+          "fdiv s1, s8, s1"
+        ]
+      ]
+    },
+    "MoveCheckpoint.CheckReached": {
+      "interpretation": "Distance threshold is the greater of the checkpoint field and the binary32 floor from 0x9d7fc80.",
+      "rows": [
+        [
+          "0x28fcc7c",
+          "002d40bd",
+          "ldr s0, [x8, #0x2c]"
+        ],
+        [
+          "0x28fcc80",
+          "08a403f0",
+          "adrp x8, #0x9d7f000"
+        ],
+        [
+          "0x28fcc8c",
+          "01814cbd",
+          "ldr s1, [x8, #0xc80]"
+        ],
+        [
+          "0x28fcc94",
+          "0c48211e",
+          "fmax s12, s0, s1"
+        ],
+        [
+          "0x28fccc4",
+          "841dac4e",
+          "mov v4.16b, v12.16b"
+        ],
+        [
+          "0x28fccd0",
+          "40a0be15",
+          "b #0x98a4dd0"
+        ]
+      ]
+    },
+    "MoveController._CalculateSteeringForce": {
+      "interpretation": "Current planar velocity is subtracted from desired velocity; scale and clamp the combined force in the ordinary steering branch.",
+      "rows": [
+        [
+          "0x2930884",
+          "610a472d",
+          "ldp s1, s2, [x19, #0x38]"
+        ],
+        [
+          "0x2930888",
+          "6309201e",
+          "fmul s3, s11, s0"
+        ],
+        [
+          "0x293088c",
+          "4409201e",
+          "fmul s4, s10, s0"
+        ],
+        [
+          "0x2930890",
+          "6038211e",
+          "fsub s0, s3, s1"
+        ],
+        [
+          "0x2930894",
+          "8138221e",
+          "fsub s1, s4, s2"
+        ],
+        [
+          "0x293089c",
+          "622640bd",
+          "ldr s2, [x19, #0x24]"
+        ],
+        [
+          "0x29308a0",
+          "6a1e40bd",
+          "ldr s10, [x19, #0x1c]"
+        ],
+        [
+          "0x29308ac",
+          "0008221e",
+          "fmul s0, s0, s2"
+        ],
+        [
+          "0x29308b0",
+          "2108221e",
+          "fmul s1, s1, s2"
+        ],
+        [
+          "0x29308b4",
+          "2929201e",
+          "fadd s9, s9, s0"
+        ],
+        [
+          "0x29308b8",
+          "0829211e",
+          "fadd s8, s8, s1"
+        ],
+        [
+          "0x29308d4",
+          "2009291e",
+          "fmul s0, s9, s9"
+        ],
+        [
+          "0x29308d8",
+          "0109281e",
+          "fmul s1, s8, s8"
+        ],
+        [
+          "0x29308dc",
+          "0b28211e",
+          "fadd s11, s0, s1"
+        ],
+        [
+          "0x29308e0",
+          "40092a1e",
+          "fmul s0, s10, s10"
+        ],
+        [
+          "0x29308e4",
+          "6021201e",
+          "fcmp s11, s0"
+        ],
+        [
+          "0x29308e8",
+          "adf9ff54",
+          "b.le #0x293081c"
+        ],
+        [
+          "0x2930904",
+          "60c1211e",
+          "fsqrt s0, s11"
+        ],
+        [
+          "0x2930908",
+          "2119201e",
+          "fdiv s1, s9, s0"
+        ],
+        [
+          "0x293090c",
+          "0019201e",
+          "fdiv s0, s8, s0"
+        ],
+        [
+          "0x2930910",
+          "4909211e",
+          "fmul s9, s10, s1"
+        ],
+        [
+          "0x2930914",
+          "4809201e",
+          "fmul s8, s10, s0"
+        ]
+      ]
+    },
+    "MoveController.CalculateMoveDelta": {
+      "interpretation": "Read previous planar velocity, integrate force*deltaTime, limit planar speed, store both components, output velocity*deltaTime.",
+      "rows": [
+        [
+          "0x29303b0",
+          "6b32472d",
+          "ldp s11, s12, [x19, #0x38]"
+        ],
+        [
+          "0x29303c4",
+          "67000094",
+          "bl #0x2930560"
+        ],
+        [
+          "0x29303cc",
+          "0908281e",
+          "fmul s9, s0, s8"
+        ],
+        [
+          "0x29303d0",
+          "2a08281e",
+          "fmul s10, s1, s8"
+        ],
+        [
+          "0x29303e8",
+          "6b29291e",
+          "fadd s11, s11, s9"
+        ],
+        [
+          "0x29303ec",
+          "8a292a1e",
+          "fadd s10, s12, s10"
+        ],
+        [
+          "0x293041c",
+          "60092b1e",
+          "fmul s0, s11, s11"
+        ],
+        [
+          "0x2930420",
+          "41092a1e",
+          "fmul s1, s10, s10"
+        ],
+        [
+          "0x2930424",
+          "0c28211e",
+          "fadd s12, s0, s1"
+        ],
+        [
+          "0x2930428",
+          "2009291e",
+          "fmul s0, s9, s9"
+        ],
+        [
+          "0x293042c",
+          "8021201e",
+          "fcmp s12, s0"
+        ],
+        [
+          "0x2930430",
+          "8d010054",
+          "b.le #0x2930460"
+        ],
+        [
+          "0x293044c",
+          "80c1211e",
+          "fsqrt s0, s12"
+        ],
+        [
+          "0x2930450",
+          "6119201e",
+          "fdiv s1, s11, s0"
+        ],
+        [
+          "0x2930454",
+          "4019201e",
+          "fdiv s0, s10, s0"
+        ],
+        [
+          "0x2930458",
+          "2b08291e",
+          "fmul s11, s1, s9"
+        ],
+        [
+          "0x293045c",
+          "0a08291e",
+          "fmul s10, s0, s9"
+        ],
+        [
+          "0x2930460",
+          "6b2a072d",
+          "stp s11, s10, [x19, #0x38]"
+        ],
+        [
+          "0x2930464",
+          "6009281e",
+          "fmul s0, s11, s8"
+        ],
+        [
+          "0x2930468",
+          "4109281e",
+          "fmul s1, s10, s8"
+        ]
+      ]
+    }
+  },
+  "conditions": [
+    "axis-aligned unobstructed corridor with direct target node, no avoidance, blocking or speed modifiers",
+    "This archived first_fragment projection assumes restart from rest after a WAIT/portal. The current native_wave hidden portal preserves velocity; see ../2026-11-19-volley-observations/portal-native.json.",
+    "portal handling, first-move anchor and absolute world coordinates are conditional model inputs, not video measurements"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "description": "单独核对首片段无阻挡移动与黑键几何射程；输入沿用对照局部署、出生时钟；此运行内敌人按存活经过路线。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390
+    }
+  ],
+  "end_frame": 1370,
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true
+}

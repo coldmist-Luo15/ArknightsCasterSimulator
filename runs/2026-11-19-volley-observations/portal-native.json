@@ -1,0 +1,412 @@
+{
+  "source": "runs\\2026-11-18-cn2791-base-index\\extracted\\lib\\arm64-v8a\\libil2cpp.so",
+  "sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "conditions": [
+    "ordinary unmodified ground unit on a validated clear route, no conveyor, push, stun, force, or hook changing velocity",
+    "DISAPPEAR followed only by hidden WAIT_FOR_SECONDS then APPEAR_AT_POS; same object; no intervening visible MOVE"
+  ],
+  "steering_evidence": "../2026-11-19-mode-replay/route-native.json",
+  "slot_table_columns": [
+    "type",
+    "type_id",
+    "slot",
+    "implementation"
+  ],
+  "slot_table": [
+    [
+      "Enemy",
+      11539,
+      27,
+      "Enemy.OnTick"
+    ],
+    [
+      "Enemy",
+      11539,
+      226,
+      "Enemy.get_moveCursor"
+    ],
+    [
+      "DirectionCursor",
+      10789,
+      12,
+      "DirectionCursor.GetNextDirection"
+    ]
+  ],
+  "word_columns": [
+    "virtual_address",
+    "file_offset",
+    "stored_word_hex",
+    "word_xor",
+    "instruction"
+  ],
+  "evidence": {
+    "hide_switch": {
+      "meaning": "DISAPPEAR makes the existing enemy hidden; its ordinary callback switches immediately to state 11. MoveState exit delegates to an empty base.",
+      "words": [
+        [
+          "0x28fdab8",
+          "0x28fdab8",
+          "21008052",
+          "0x0",
+          "mov w1, #1"
+        ],
+        [
+          "0x28fdac4",
+          "0x28fdac4",
+          "4164f717",
+          "0x0",
+          "b #0x26d6bc8"
+        ],
+        [
+          "0x2b0ad4c",
+          "0x2b1ad4c",
+          "7919984a",
+          "0x18",
+          "mov w1, #0xb"
+        ],
+        [
+          "0x2b0ad54",
+          "0x2b1ad54",
+          "b555148d",
+          "0x18",
+          "bl #0x6e1e408"
+        ],
+        [
+          "0x2b158a0",
+          "0x2b158a0",
+          "e00314aa",
+          "0x0",
+          "mov x0, x20"
+        ],
+        [
+          "0x2b158b8",
+          "0x2b158b8",
+          "24735e15",
+          "0x0",
+          "b #0x82b2548"
+        ],
+        [
+          "0x82b2548",
+          "0x82b2548",
+          "c0035fd6",
+          "0x0",
+          "ret "
+        ]
+      ]
+    },
+    "hidden_tick": {
+      "meaning": "DisappearState remains idle while hidden, then requests DEFAULT on the first update following the clear. The separate move-controller per-tick component only invokes conveyor handling.",
+      "words": [
+        [
+          "0x2b1ded0",
+          "0x2b1ded0",
+          "9f515e95",
+          "0x0",
+          "bl #0x82b254c"
+        ],
+        [
+          "0x82b254c",
+          "0x82b254c",
+          "c0035fd6",
+          "0x0",
+          "ret "
+        ],
+        [
+          "0x2b1dee4",
+          "0x2b1dee4",
+          "08984039",
+          "0x0",
+          "ldrb w8, [x0, #0x26]"
+        ],
+        [
+          "0x2b1dee8",
+          "0x2b1dee8",
+          "a8000034",
+          "0x0",
+          "cbz w8, #0x2b1defc"
+        ],
+        [
+          "0x2b1def8",
+          "0x2b1def8",
+          "c0035fd6",
+          "0x0",
+          "ret "
+        ],
+        [
+          "0x2b1df14",
+          "0x2b1df14",
+          "e1031f2a",
+          "0x0",
+          "mov w1, wzr"
+        ],
+        [
+          "0x2b1df1c",
+          "0x2b1df1c",
+          "8f515e15",
+          "0x0",
+          "b #0x82b2558"
+        ],
+        [
+          "0x29315fc",
+          "0x29315fc",
+          "05000094",
+          "0x0",
+          "bl #0x2931610"
+        ]
+      ]
+    },
+    "appear": {
+      "meaning": "The ordinary appearance checkpoint sets position, clears disappeared, then the enemy uses moveCursor.GetNextDirection to restore facing. No ordinary velocity setter is called during this state sequence.",
+      "words": [
+        [
+          "0x28fdc18",
+          "0x28fdc18",
+          "13760994",
+          "0x0",
+          "bl #0x2b5b464"
+        ],
+        [
+          "0x28fdc30",
+          "0x28fdc30",
+          "e1031f2a",
+          "0x0",
+          "mov w1, wzr"
+        ],
+        [
+          "0x28fdc3c",
+          "0x28fdc3c",
+          "e363f717",
+          "0x0",
+          "b #0x26d6bc8"
+        ],
+        [
+          "0x2b0ad7c",
+          "0x2b1ad7c",
+          "11a95fe1",
+          "0x18",
+          "ldr x9, [x8, #0xf60]"
+        ],
+        [
+          "0x2b0ad84",
+          "0x2b1ad84",
+          "381927ce",
+          "0x18",
+          "blr x9"
+        ],
+        [
+          "0x2b0ada8",
+          "0x2b1ada8",
+          "111959e1",
+          "0x18",
+          "ldr x9, [x8, #0x200]"
+        ],
+        [
+          "0x2b0adb0",
+          "0x2b1adb0",
+          "381927ce",
+          "0x18",
+          "blr x9"
+        ],
+        [
+          "0x2b0adb8",
+          "0x2b1adb8",
+          "0618188c",
+          "0x18",
+          "bl #0x2b0ae30"
+        ],
+        [
+          "0x2b0adcc",
+          "0x2b1adcc",
+          "b709e98f",
+          "0x18",
+          "bl #0x274f488"
+        ],
+        [
+          "0x2b157fc",
+          "0x2b157fc",
+          "1abfff97",
+          "0x0",
+          "bl #0x2b05464"
+        ],
+        [
+          "0x2b0bfdc",
+          "0x2b1bfdc",
+          "1918180c",
+          "0x18",
+          "b #0x2b0bfe0"
+        ]
+      ]
+    },
+    "position_precision": {
+      "meaning": "VisualObject storage conditionally processes the local position. The chosen vector path rounds each component to four decimal places with midpoint-to-even System.Math.Round on the promoted double.",
+      "words": [
+        [
+          "0x26d7394",
+          "0x26d7394",
+          "bf101294",
+          "0x0",
+          "bl #0x2b5b690"
+        ],
+        [
+          "0x2b5b6ac",
+          "0x2b5b6ac",
+          "ae8e188c",
+          "0x18",
+          "bl #0x2b81184"
+        ],
+        [
+          "0x2b811cc",
+          "0x2b811cc",
+          "9ea4eb97",
+          "0x0",
+          "bl #0x266a444"
+        ],
+        [
+          "0x2b811d0",
+          "0x2b811d0",
+          "c0000036",
+          "0x0",
+          "tbz w0, #0, #0x2b811e8"
+        ],
+        [
+          "0x2b811dc",
+          "0x2b811dc",
+          "d4ffff97",
+          "0x0",
+          "bl #0x2b8112c"
+        ],
+        [
+          "0x2b8114c",
+          "0x2b8114c",
+          "80008052",
+          "0x0",
+          "mov w0, #4"
+        ],
+        [
+          "0x2b81154",
+          "0x2b81154",
+          "ccffff97",
+          "0x0",
+          "bl #0x2b81084"
+        ],
+        [
+          "0x2b810f4",
+          "0x2b810f4",
+          "08c1221e",
+          "0x0",
+          "fcvt d8, s8"
+        ],
+        [
+          "0x2b8110c",
+          "0x2b8110c",
+          "e1031f2a",
+          "0x0",
+          "mov w1, wzr"
+        ],
+        [
+          "0x2b81114",
+          "0x2b81114",
+          "0f7f9595",
+          "0x0",
+          "bl #0x90e0d50"
+        ]
+      ]
+    },
+    "game_setting": {
+      "meaning": "BattleInitializer reads optional metadata from its battle input; absent input/metadata falls back to GameModeMeta.DEFAULT. EarlyInit reads bit 8 for isDeterministic. No historical battle input is available for this video.",
+      "words": [
+        [
+          "0x26adb5c",
+          "0x26adb5c",
+          "49d5fd97",
+          "0x0",
+          "bl #0x2623080"
+        ],
+        [
+          "0x26adb78",
+          "0x26adb78",
+          "ebd4fd97",
+          "0x0",
+          "bl #0x2622f24"
+        ],
+        [
+          "0x26adb90",
+          "0x26adb90",
+          "e8235639",
+          "0x0",
+          "ldrb w8, [sp, #0x588]"
+        ],
+        [
+          "0x26adb94",
+          "0x26adb94",
+          "e8000034",
+          "0x0",
+          "cbz w8, #0x26adbb0"
+        ],
+        [
+          "0x26adba0",
+          "0x26adba0",
+          "a0420a91",
+          "0x0",
+          "add x0, x21, #0x290"
+        ],
+        [
+          "0x26adba8",
+          "0x26adba8",
+          "bd2e5895",
+          "0x0",
+          "bl #0x7cb969c"
+        ],
+        [
+          "0x26adbb4",
+          "0x26adbb4",
+          "11000094",
+          "0x0",
+          "bl #0x26adbf8"
+        ],
+        [
+          "0x26adbdc",
+          "0x26adbdc",
+          "b143ff97",
+          "0x0",
+          "bl #0x267eaa0"
+        ],
+        [
+          "0x26adc74",
+          "0x26adc74",
+          "085c40f9",
+          "0x0",
+          "ldr x8, [x0, #0xb8]"
+        ],
+        [
+          "0x26adc78",
+          "0x26adc78",
+          "000540a9",
+          "0x0",
+          "ldp x0, x1, [x8]"
+        ],
+        [
+          "0x2622e78",
+          "0x2622e78",
+          "1f7d00a9",
+          "0x0",
+          "stp xzr, xzr, [x8]"
+        ],
+        [
+          "0x267eb30",
+          "0x267eb30",
+          "802248d3",
+          "0x0",
+          "ubfx x0, x20, #8, #1"
+        ],
+        [
+          "0x267eb38",
+          "0x267eb38",
+          "65aeff97",
+          "0x0",
+          "bl #0x266a4cc"
+        ]
+      ]
+    }
+  }
+}

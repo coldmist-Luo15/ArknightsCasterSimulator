@@ -1,0 +1,3221 @@
+{
+  "stage": "1-9",
+  "skill": 2,
+  "operator_id": "char_180_amgoat",
+  "module": "uniequip_003_amgoat",
+  "deployment": {
+    "operator_id": "char_180_amgoat",
+    "frame": 330,
+    "row": 2,
+    "col": 6,
+    "direction": "RIGHT",
+    "paid": 19,
+    "logic_timecode": "00:11:00",
+    "logic_time": "11秒0帧"
+  },
+  "deployments": [
+    {
+      "operator_id": "char_180_amgoat",
+      "frame": 330,
+      "row": 2,
+      "col": 6,
+      "direction": "RIGHT",
+      "paid": 19,
+      "logic_timecode": "00:11:00",
+      "logic_time": "11秒0帧"
+    }
+  ],
+  "events": [
+    {
+      "kind": "deployment",
+      "frame": 330,
+      "sp": 15,
+      "talent": {
+        "sp": 17,
+        "attack_speed": 14,
+        "caster_attack_bonus": 0.16,
+        "forced_max": false,
+        "rng": "battle_legacy_random",
+        "draws_used": 2
+      },
+      "generation": 1,
+      "logic_timecode": "00:11:00",
+      "logic_time": "11秒0帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 500,
+      "target": "w0-f0-a0-n0",
+      "sp": 10,
+      "release_frame": 521,
+      "first_unblocked_recovery": 538,
+      "logic_timecode": "00:16:20",
+      "logic_time": "16秒20帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 521,
+      "target": "w0-f0-a0-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "00:17:11",
+      "logic_time": "17秒11帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 524,
+      "target": "w0-f0-a0-n0",
+      "receiver": "w0-f0-a0-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 10,
+      "logic_timecode": "00:17:14",
+      "logic_time": "17秒14帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 567,
+      "sp": 11,
+      "logic_timecode": "00:18:27",
+      "logic_time": "18秒27帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 597,
+      "sp": 12,
+      "logic_timecode": "00:19:27",
+      "logic_time": "19秒27帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 627,
+      "sp": 13,
+      "logic_timecode": "00:20:27",
+      "logic_time": "20秒27帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 657,
+      "sp": 14,
+      "logic_timecode": "00:21:27",
+      "logic_time": "21秒27帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 687,
+      "sp": 15,
+      "logic_timecode": "00:22:27",
+      "logic_time": "22秒27帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 833,
+      "target": "w0-f0-a1-n0",
+      "sp": 10,
+      "release_frame": 854,
+      "first_unblocked_recovery": 871,
+      "logic_timecode": "00:27:23",
+      "logic_time": "27秒23帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 854,
+      "target": "w0-f0-a1-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "00:28:14",
+      "logic_time": "28秒14帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 857,
+      "target": "w0-f0-a1-n0",
+      "receiver": "w0-f0-a1-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 10,
+      "logic_timecode": "00:28:17",
+      "logic_time": "28秒17帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 900,
+      "sp": 11,
+      "logic_timecode": "00:30:00",
+      "logic_time": "30秒0帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 930,
+      "sp": 12,
+      "logic_timecode": "00:31:00",
+      "logic_time": "31秒0帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 953,
+      "target": "w0-f0-a1-n1",
+      "sp": 7,
+      "release_frame": 974,
+      "first_unblocked_recovery": 991,
+      "logic_timecode": "00:31:23",
+      "logic_time": "31秒23帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 974,
+      "target": "w0-f0-a1-n1",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "00:32:14",
+      "logic_time": "32秒14帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 977,
+      "target": "w0-f0-a1-n1",
+      "receiver": "w0-f0-a1-n1",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 7,
+      "logic_timecode": "00:32:17",
+      "logic_time": "32秒17帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 997,
+      "sp": 8,
+      "logic_timecode": "00:33:07",
+      "logic_time": "33秒7帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1027,
+      "sp": 9,
+      "logic_timecode": "00:34:07",
+      "logic_time": "34秒7帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1057,
+      "sp": 10,
+      "logic_timecode": "00:35:07",
+      "logic_time": "35秒7帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 1061,
+      "target": "w0-f0-a2-n0",
+      "sp": 5,
+      "release_frame": 1082,
+      "first_unblocked_recovery": 1099,
+      "logic_timecode": "00:35:11",
+      "logic_time": "35秒11帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1082,
+      "target": "w0-f0-a2-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "00:36:02",
+      "logic_time": "36秒2帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 1085,
+      "target": "w0-f0-a2-n0",
+      "receiver": "w0-f0-a2-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 5,
+      "logic_timecode": "00:36:05",
+      "logic_time": "36秒5帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1125,
+      "sp": 6,
+      "logic_timecode": "00:37:15",
+      "logic_time": "37秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1155,
+      "sp": 7,
+      "logic_timecode": "00:38:15",
+      "logic_time": "38秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1185,
+      "sp": 8,
+      "logic_timecode": "00:39:15",
+      "logic_time": "39秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1215,
+      "sp": 9,
+      "logic_timecode": "00:40:15",
+      "logic_time": "40秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1245,
+      "sp": 10,
+      "logic_timecode": "00:41:15",
+      "logic_time": "41秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1275,
+      "sp": 11,
+      "logic_timecode": "00:42:15",
+      "logic_time": "42秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1305,
+      "sp": 12,
+      "logic_timecode": "00:43:15",
+      "logic_time": "43秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1335,
+      "sp": 13,
+      "logic_timecode": "00:44:15",
+      "logic_time": "44秒15帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 1340,
+      "target": "w0-f0-a4-n0",
+      "sp": 8,
+      "release_frame": 1361,
+      "first_unblocked_recovery": 1378,
+      "logic_timecode": "00:44:20",
+      "logic_time": "44秒20帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1361,
+      "target": "w0-f0-a4-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "00:45:11",
+      "logic_time": "45秒11帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 1364,
+      "target": "w0-f0-a4-n0",
+      "receiver": "w0-f0-a4-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 8,
+      "logic_timecode": "00:45:14",
+      "logic_time": "45秒14帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 1391,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "00:46:11",
+      "logic_time": "46秒11帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1402,
+      "sp": 9,
+      "logic_timecode": "00:46:22",
+      "logic_time": "46秒22帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 1414,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 1423,
+      "logic_timecode": "00:47:04",
+      "logic_time": "47秒4帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 1423,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 8224862371840,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "00:47:13",
+      "logic_time": "47秒13帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1432,
+      "sp": 10,
+      "logic_timecode": "00:47:22",
+      "logic_time": "47秒22帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1462,
+      "sp": 11,
+      "logic_timecode": "00:48:22",
+      "logic_time": "48秒22帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1492,
+      "sp": 12,
+      "logic_timecode": "00:49:22",
+      "logic_time": "49秒22帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 1520,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "00:50:20",
+      "logic_time": "50秒20帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1522,
+      "sp": 13,
+      "logic_timecode": "00:50:22",
+      "logic_time": "50秒22帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 1543,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 1553,
+      "logic_timecode": "00:51:13",
+      "logic_time": "51秒13帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1552,
+      "sp": 14,
+      "logic_timecode": "00:51:22",
+      "logic_time": "51秒22帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 1553,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 7975754268672,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "00:51:23",
+      "logic_time": "51秒23帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1582,
+      "sp": 15,
+      "logic_timecode": "00:52:22",
+      "logic_time": "52秒22帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 1601,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "00:53:11",
+      "logic_time": "53秒11帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 1624,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 1632,
+      "logic_timecode": "00:54:04",
+      "logic_time": "54秒4帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 1632,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 7726646165504,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "00:54:12",
+      "logic_time": "54秒12帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 1682,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "00:56:02",
+      "logic_time": "56秒2帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 1682,
+      "target": "w0-f0-a3-n0",
+      "sp": 10,
+      "release_frame": 1703,
+      "first_unblocked_recovery": 1720,
+      "logic_timecode": "00:56:02",
+      "logic_time": "56秒2帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1703,
+      "target": "w0-f0-a3-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "00:56:23",
+      "logic_time": "56秒23帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 1705,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 1712,
+      "logic_timecode": "00:56:25",
+      "logic_time": "56秒25帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 1705,
+      "target": "w0-f0-a3-n0",
+      "receiver": "w0-f0-a3-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 10,
+      "logic_timecode": "00:56:25",
+      "logic_time": "56秒25帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 1712,
+      "source": "w0-f0-a3-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 7477538062336,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "00:57:02",
+      "logic_time": "57秒2帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1749,
+      "sp": 11,
+      "logic_timecode": "00:58:09",
+      "logic_time": "58秒9帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1779,
+      "sp": 12,
+      "logic_timecode": "00:59:09",
+      "logic_time": "59秒9帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1809,
+      "sp": 13,
+      "logic_timecode": "01:00:09",
+      "logic_time": "60秒9帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1839,
+      "sp": 14,
+      "logic_timecode": "01:01:09",
+      "logic_time": "61秒9帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 1869,
+      "sp": 15,
+      "logic_timecode": "01:02:09",
+      "logic_time": "62秒9帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2075,
+      "target": "w0-f1-a0-n0",
+      "sp": 10,
+      "release_frame": 2096,
+      "first_unblocked_recovery": 2113,
+      "logic_timecode": "01:09:05",
+      "logic_time": "69秒5帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2096,
+      "target": "w0-f1-a0-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:09:26",
+      "logic_time": "69秒26帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2099,
+      "target": "w0-f1-a0-n0",
+      "receiver": "w0-f1-a0-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 10,
+      "logic_timecode": "01:09:29",
+      "logic_time": "69秒29帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2099,
+      "target": "w0-f1-a1-n0",
+      "receiver": "w0-f1-a1-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 10,
+      "logic_timecode": "01:09:29",
+      "logic_time": "69秒29帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2142,
+      "sp": 11,
+      "logic_timecode": "01:11:12",
+      "logic_time": "71秒12帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2156,
+      "target": "w0-f1-a9-n0",
+      "sp": 6,
+      "release_frame": 2177,
+      "first_unblocked_recovery": 2194,
+      "logic_timecode": "01:11:26",
+      "logic_time": "71秒26帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2177,
+      "target": "w0-f1-a9-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:12:17",
+      "logic_time": "72秒17帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2180,
+      "target": "w0-f1-a1-n1",
+      "receiver": "w0-f1-a1-n1",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 6,
+      "logic_timecode": "01:12:20",
+      "logic_time": "72秒20帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2180,
+      "target": "w0-f1-a15-n0",
+      "receiver": "w0-f1-a15-n0",
+      "damage_q32": 5987363006138,
+      "hp_q32": 0,
+      "sp": 6,
+      "logic_timecode": "01:12:20",
+      "logic_time": "72秒20帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2180,
+      "target": "w0-f1-a9-n0",
+      "receiver": "w0-f1-a9-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 6,
+      "logic_timecode": "01:12:20",
+      "logic_time": "72秒20帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2209,
+      "sp": 7,
+      "logic_timecode": "01:13:19",
+      "logic_time": "73秒19帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2219,
+      "target": "w0-f1-a9-n1",
+      "sp": 2,
+      "release_frame": 2240,
+      "first_unblocked_recovery": 2257,
+      "logic_timecode": "01:13:29",
+      "logic_time": "73秒29帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2240,
+      "target": "w0-f1-a9-n1",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:14:20",
+      "logic_time": "74秒20帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2243,
+      "target": "w0-f1-a9-n1",
+      "receiver": "w0-f1-a9-n1",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 2,
+      "logic_timecode": "01:14:23",
+      "logic_time": "74秒23帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2243,
+      "target": "w0-f1-a15-n1",
+      "receiver": "w0-f1-a15-n1",
+      "damage_q32": 5987363006138,
+      "hp_q32": 0,
+      "sp": 2,
+      "logic_timecode": "01:14:23",
+      "logic_time": "74秒23帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2276,
+      "sp": 3,
+      "logic_timecode": "01:15:26",
+      "logic_time": "75秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2306,
+      "sp": 4,
+      "logic_timecode": "01:16:26",
+      "logic_time": "76秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2336,
+      "sp": 5,
+      "logic_timecode": "01:17:26",
+      "logic_time": "77秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2366,
+      "sp": 6,
+      "logic_timecode": "01:18:26",
+      "logic_time": "78秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2396,
+      "sp": 7,
+      "logic_timecode": "01:19:26",
+      "logic_time": "79秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2426,
+      "sp": 8,
+      "logic_timecode": "01:20:26",
+      "logic_time": "80秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2456,
+      "sp": 9,
+      "logic_timecode": "01:21:26",
+      "logic_time": "81秒26帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2462,
+      "target": "w0-f1-a10-n0",
+      "sp": 4,
+      "release_frame": 2483,
+      "first_unblocked_recovery": 2500,
+      "logic_timecode": "01:22:02",
+      "logic_time": "82秒2帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2483,
+      "target": "w0-f1-a10-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:22:23",
+      "logic_time": "82秒23帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2486,
+      "target": "w0-f1-a16-n0",
+      "receiver": "w0-f1-a16-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "01:22:26",
+      "logic_time": "82秒26帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2486,
+      "target": "w0-f1-a2-n0",
+      "receiver": "w0-f1-a2-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "01:22:26",
+      "logic_time": "82秒26帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2486,
+      "target": "w0-f1-a10-n0",
+      "receiver": "w0-f1-a10-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "01:22:26",
+      "logic_time": "82秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2523,
+      "sp": 5,
+      "logic_timecode": "01:24:03",
+      "logic_time": "84秒3帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2553,
+      "sp": 6,
+      "logic_timecode": "01:25:03",
+      "logic_time": "85秒3帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2583,
+      "sp": 7,
+      "logic_timecode": "01:26:03",
+      "logic_time": "86秒3帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2613,
+      "sp": 8,
+      "logic_timecode": "01:27:03",
+      "logic_time": "87秒3帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2643,
+      "sp": 9,
+      "logic_timecode": "01:28:03",
+      "logic_time": "88秒3帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2645,
+      "target": "w0-f1-a10-n1",
+      "sp": 4,
+      "release_frame": 2666,
+      "first_unblocked_recovery": 2683,
+      "logic_timecode": "01:28:05",
+      "logic_time": "88秒5帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2666,
+      "target": "w0-f1-a10-n1",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:28:26",
+      "logic_time": "88秒26帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2669,
+      "target": "w0-f1-a3-n0",
+      "receiver": "w0-f1-a3-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "01:28:29",
+      "logic_time": "88秒29帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 2669,
+      "target": "w0-f1-a10-n1",
+      "receiver": "w0-f1-a10-n1",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "01:28:29",
+      "logic_time": "88秒29帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2710,
+      "sp": 5,
+      "logic_timecode": "01:30:10",
+      "logic_time": "90秒10帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2740,
+      "sp": 6,
+      "logic_timecode": "01:31:10",
+      "logic_time": "91秒10帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2770,
+      "sp": 7,
+      "logic_timecode": "01:32:10",
+      "logic_time": "92秒10帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2800,
+      "sp": 8,
+      "logic_timecode": "01:33:10",
+      "logic_time": "93秒10帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 2823,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:34:03",
+      "logic_time": "94秒3帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2830,
+      "sp": 9,
+      "logic_timecode": "01:34:10",
+      "logic_time": "94秒10帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 2846,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 2855,
+      "logic_timecode": "01:34:26",
+      "logic_time": "94秒26帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 2855,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 7228429959168,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:35:05",
+      "logic_time": "95秒5帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2860,
+      "sp": 10,
+      "logic_timecode": "01:35:10",
+      "logic_time": "95秒10帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2890,
+      "sp": 11,
+      "logic_timecode": "01:36:10",
+      "logic_time": "96秒10帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 2911,
+      "source": "w0-f1-a16-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:37:01",
+      "logic_time": "97秒1帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2920,
+      "sp": 12,
+      "logic_timecode": "01:37:10",
+      "logic_time": "97秒10帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 2934,
+      "source": "w0-f1-a16-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 2947,
+      "logic_timecode": "01:37:24",
+      "logic_time": "97秒24帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 2947,
+      "source": "w0-f1-a16-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 6979321856000,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:38:07",
+      "logic_time": "98秒7帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2950,
+      "sp": 13,
+      "logic_timecode": "01:38:10",
+      "logic_time": "98秒10帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 2952,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:38:12",
+      "logic_time": "98秒12帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 2975,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 2985,
+      "logic_timecode": "01:39:05",
+      "logic_time": "99秒5帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 2980,
+      "sp": 14,
+      "logic_timecode": "01:39:10",
+      "logic_time": "99秒10帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 2985,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 6730213752832,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:39:15",
+      "logic_time": "99秒15帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2993,
+      "target": "w0-f1-a4-n0",
+      "sp": 9,
+      "release_frame": 3014,
+      "first_unblocked_recovery": 3031,
+      "logic_timecode": "01:39:23",
+      "logic_time": "99秒23帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3014,
+      "target": "w0-f1-a4-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:40:14",
+      "logic_time": "100秒14帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3017,
+      "target": "w0-f1-a16-n1",
+      "receiver": "w0-f1-a16-n1",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 9,
+      "logic_timecode": "01:40:17",
+      "logic_time": "100秒17帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3017,
+      "target": "w0-f1-a4-n0",
+      "receiver": "w0-f1-a4-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 9,
+      "logic_timecode": "01:40:17",
+      "logic_time": "100秒17帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3033,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:41:03",
+      "logic_time": "101秒3帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3047,
+      "sp": 10,
+      "logic_timecode": "01:41:17",
+      "logic_time": "101秒17帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3056,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3064,
+      "logic_timecode": "01:41:26",
+      "logic_time": "101秒26帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3064,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 6481105649664,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:42:04",
+      "logic_time": "102秒4帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3077,
+      "sp": 11,
+      "logic_timecode": "01:42:17",
+      "logic_time": "102秒17帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3095,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:43:05",
+      "logic_time": "103秒5帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3107,
+      "sp": 12,
+      "logic_timecode": "01:43:17",
+      "logic_time": "103秒17帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3113,
+      "target": "w0-f1-a11-n0",
+      "sp": 7,
+      "release_frame": 3134,
+      "first_unblocked_recovery": 3151,
+      "logic_timecode": "01:43:23",
+      "logic_time": "103秒23帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3114,
+      "source": "w0-f1-a11-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:43:24",
+      "logic_time": "103秒24帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3118,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3127,
+      "logic_timecode": "01:43:28",
+      "logic_time": "103秒28帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3127,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 6231997546496,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:44:07",
+      "logic_time": "104秒7帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3134,
+      "target": "w0-f1-a11-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:44:14",
+      "logic_time": "104秒14帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3136,
+      "target": "w0-f1-a11-n0",
+      "receiver": "w0-f1-a11-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 7,
+      "logic_timecode": "01:44:16",
+      "logic_time": "104秒16帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3136,
+      "target": "w0-f1-a5-n0",
+      "receiver": "w0-f1-a5-n0",
+      "damage_q32": 5987363006138,
+      "hp_q32": 15487473473862,
+      "sp": 7,
+      "logic_timecode": "01:44:16",
+      "logic_time": "104秒16帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3174,
+      "sp": 8,
+      "logic_timecode": "01:45:24",
+      "logic_time": "105秒24帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3204,
+      "sp": 9,
+      "logic_timecode": "01:46:24",
+      "logic_time": "106秒24帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3224,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:47:14",
+      "logic_time": "107秒14帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3234,
+      "sp": 10,
+      "logic_timecode": "01:47:24",
+      "logic_time": "107秒24帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3247,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3257,
+      "logic_timecode": "01:48:07",
+      "logic_time": "108秒7帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3257,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 5982889443328,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:48:17",
+      "logic_time": "108秒17帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3264,
+      "sp": 11,
+      "logic_timecode": "01:48:24",
+      "logic_time": "108秒24帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3294,
+      "sp": 12,
+      "logic_timecode": "01:49:24",
+      "logic_time": "109秒24帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3305,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:50:05",
+      "logic_time": "110秒5帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3324,
+      "sp": 13,
+      "logic_timecode": "01:50:24",
+      "logic_time": "110秒24帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3328,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3336,
+      "logic_timecode": "01:50:28",
+      "logic_time": "110秒28帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3336,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 5733781340160,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:51:06",
+      "logic_time": "111秒6帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3354,
+      "sp": 14,
+      "logic_timecode": "01:51:24",
+      "logic_time": "111秒24帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3356,
+      "target": "w0-f1-a5-n0",
+      "sp": 9,
+      "release_frame": 3377,
+      "first_unblocked_recovery": 3394,
+      "logic_timecode": "01:51:26",
+      "logic_time": "111秒26帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3377,
+      "target": "w0-f1-a5-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:52:17",
+      "logic_time": "112秒17帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3381,
+      "target": "w0-f1-a5-n0",
+      "receiver": "w0-f1-a5-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 9125900279840,
+      "sp": 9,
+      "logic_timecode": "01:52:21",
+      "logic_time": "112秒21帧"
+    },
+    {
+      "kind": "stop_hit",
+      "frame": 3381,
+      "target": "w0-f1-a5-n0",
+      "receiver": "w0-f1-a5-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 2764327085818,
+      "sp": 9,
+      "logic_timecode": "01:52:21",
+      "logic_time": "112秒21帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3386,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:52:26",
+      "logic_time": "112秒26帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3398,
+      "target": "w0-f1-a5-n0",
+      "sp": 4,
+      "release_frame": 3419,
+      "first_unblocked_recovery": 3436,
+      "logic_timecode": "01:53:08",
+      "logic_time": "113秒8帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3409,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3416,
+      "logic_timecode": "01:53:19",
+      "logic_time": "113秒19帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3416,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 5484673236992,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:53:26",
+      "logic_time": "113秒26帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3419,
+      "target": "w0-f1-a5-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:53:29",
+      "logic_time": "113秒29帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3422,
+      "target": "w0-f1-a5-n0",
+      "receiver": "w0-f1-a5-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "01:54:02",
+      "logic_time": "114秒2帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3440,
+      "target": "w0-f1-a11-n1",
+      "sp": 4,
+      "release_frame": 3461,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "01:54:20",
+      "logic_time": "114秒20帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3458,
+      "sp": 5,
+      "logic_timecode": "01:55:08",
+      "logic_time": "115秒8帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3461,
+      "target": "w0-f1-a11-n1",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "01:55:11",
+      "logic_time": "115秒11帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3464,
+      "target": "w0-f1-a11-n1",
+      "receiver": "w0-f1-a11-n1",
+      "damage_q32": 4045515492551,
+      "hp_q32": 2611683816249,
+      "sp": 5,
+      "logic_timecode": "01:55:14",
+      "logic_time": "115秒14帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3467,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "01:55:17",
+      "logic_time": "115秒17帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3482,
+      "target": "w0-f1-a11-n1",
+      "sp": 0,
+      "release_frame": 3503,
+      "first_unblocked_recovery": 3520,
+      "logic_timecode": "01:56:02",
+      "logic_time": "116秒2帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3490,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3497,
+      "logic_timecode": "01:56:10",
+      "logic_time": "116秒10帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3497,
+      "source": "w0-f1-a11-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 5235565133824,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "01:56:17",
+      "logic_time": "116秒17帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3503,
+      "target": "w0-f1-a11-n1",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "01:56:23",
+      "logic_time": "116秒23帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3506,
+      "target": "w0-f1-a11-n1",
+      "receiver": "w0-f1-a11-n1",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 0,
+      "logic_timecode": "01:56:26",
+      "logic_time": "116秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3525,
+      "sp": 1,
+      "logic_timecode": "01:57:15",
+      "logic_time": "117秒15帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3555,
+      "sp": 2,
+      "logic_timecode": "01:58:15",
+      "logic_time": "118秒15帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3581,
+      "target": "w0-f1-a12-n0",
+      "sp": 2,
+      "release_frame": 3602,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "01:59:11",
+      "logic_time": "119秒11帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3585,
+      "sp": 3,
+      "logic_timecode": "01:59:15",
+      "logic_time": "119秒15帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3602,
+      "target": "w0-f1-a12-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:00:02",
+      "logic_time": "120秒2帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3605,
+      "target": "w0-f1-a12-n0",
+      "receiver": "w0-f1-a12-n0",
+      "damage_q32": 3236412394041,
+      "hp_q32": 285460788679,
+      "sp": 3,
+      "logic_timecode": "02:00:05",
+      "logic_time": "120秒5帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3615,
+      "sp": 4,
+      "logic_timecode": "02:00:15",
+      "logic_time": "120秒15帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3623,
+      "target": "w0-f1-a12-n0",
+      "sp": 4,
+      "release_frame": 3644,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:00:23",
+      "logic_time": "120秒23帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3644,
+      "target": "w0-f1-a12-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:01:14",
+      "logic_time": "121秒14帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3645,
+      "sp": 5,
+      "logic_timecode": "02:01:15",
+      "logic_time": "121秒15帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3647,
+      "target": "w0-f1-a12-n0",
+      "receiver": "w0-f1-a12-n0",
+      "damage_q32": 3236412394041,
+      "hp_q32": 0,
+      "sp": 5,
+      "logic_timecode": "02:01:17",
+      "logic_time": "121秒17帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3671,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:02:11",
+      "logic_time": "122秒11帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3675,
+      "sp": 6,
+      "logic_timecode": "02:02:15",
+      "logic_time": "122秒15帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3680,
+      "target": "w0-f1-a18-n0",
+      "sp": 1,
+      "release_frame": 3701,
+      "first_unblocked_recovery": 3718,
+      "logic_timecode": "02:02:20",
+      "logic_time": "122秒20帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3694,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3703,
+      "logic_timecode": "02:03:04",
+      "logic_time": "123秒4帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3701,
+      "target": "w0-f1-a18-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "02:03:11",
+      "logic_time": "123秒11帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3703,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 4986457030656,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:03:13",
+      "logic_time": "123秒13帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3704,
+      "target": "w0-f1-a6-n0",
+      "receiver": "w0-f1-a6-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 1,
+      "logic_timecode": "02:03:14",
+      "logic_time": "123秒14帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3704,
+      "target": "w0-f1-a18-n0",
+      "receiver": "w0-f1-a18-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 1,
+      "logic_timecode": "02:03:14",
+      "logic_time": "123秒14帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3722,
+      "target": "w0-f1-a14-n0",
+      "sp": 1,
+      "release_frame": 3743,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:04:02",
+      "logic_time": "124秒2帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3742,
+      "sp": 2,
+      "logic_timecode": "02:04:22",
+      "logic_time": "124秒22帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3743,
+      "target": "w0-f1-a14-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:04:23",
+      "logic_time": "124秒23帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3747,
+      "target": "w0-f1-a14-n0",
+      "receiver": "w0-f1-a14-n0",
+      "damage_q32": 3236412394041,
+      "hp_q32": 285460788679,
+      "sp": 2,
+      "logic_timecode": "02:04:27",
+      "logic_time": "124秒27帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3764,
+      "target": "w0-f1-a14-n0",
+      "sp": 2,
+      "release_frame": 3785,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:05:14",
+      "logic_time": "125秒14帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3772,
+      "sp": 3,
+      "logic_timecode": "02:05:22",
+      "logic_time": "125秒22帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3785,
+      "target": "w0-f1-a14-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:06:05",
+      "logic_time": "126秒5帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3789,
+      "target": "w0-f1-a14-n0",
+      "receiver": "w0-f1-a14-n0",
+      "damage_q32": 3236412394041,
+      "hp_q32": 0,
+      "sp": 3,
+      "logic_timecode": "02:06:09",
+      "logic_time": "126秒9帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3800,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:06:20",
+      "logic_time": "126秒20帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3802,
+      "sp": 4,
+      "logic_timecode": "02:06:22",
+      "logic_time": "126秒22帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3806,
+      "target": "w0-f1-a6-n1",
+      "sp": 4,
+      "release_frame": 3827,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:06:26",
+      "logic_time": "126秒26帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3823,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3833,
+      "logic_timecode": "02:07:13",
+      "logic_time": "127秒13帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3827,
+      "target": "w0-f1-a6-n1",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:07:17",
+      "logic_time": "127秒17帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3830,
+      "target": "w0-f1-a6-n1",
+      "receiver": "w0-f1-a6-n1",
+      "damage_q32": 4045515492551,
+      "hp_q32": 3041180545849,
+      "sp": 4,
+      "logic_timecode": "02:07:20",
+      "logic_time": "127秒20帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3832,
+      "sp": 5,
+      "logic_timecode": "02:07:22",
+      "logic_time": "127秒22帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3833,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 4737348927488,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:07:23",
+      "logic_time": "127秒23帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3848,
+      "target": "w0-f1-a20-n0",
+      "sp": 0,
+      "release_frame": 3869,
+      "first_unblocked_recovery": 3886,
+      "logic_timecode": "02:08:08",
+      "logic_time": "128秒8帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3869,
+      "target": "w0-f1-a20-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "02:08:29",
+      "logic_time": "128秒29帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3874,
+      "target": "w0-f1-a6-n1",
+      "receiver": "w0-f1-a6-n1",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 0,
+      "logic_timecode": "02:09:04",
+      "logic_time": "129秒4帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 3874,
+      "target": "w0-f1-a20-n0",
+      "receiver": "w0-f1-a20-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 0,
+      "sp": 0,
+      "logic_timecode": "02:09:04",
+      "logic_time": "129秒4帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3881,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:09:11",
+      "logic_time": "129秒11帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3899,
+      "sp": 1,
+      "logic_timecode": "02:09:29",
+      "logic_time": "129秒29帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3904,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3912,
+      "logic_timecode": "02:10:04",
+      "logic_time": "130秒4帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3910,
+      "source": "w0-f1-a19-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:10:10",
+      "logic_time": "130秒10帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3912,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 4488240824320,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:10:12",
+      "logic_time": "130秒12帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3929,
+      "sp": 2,
+      "logic_timecode": "02:10:29",
+      "logic_time": "130秒29帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3933,
+      "source": "w0-f1-a19-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3946,
+      "logic_timecode": "02:11:03",
+      "logic_time": "131秒3帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3935,
+      "target": "w0-f1-a7-n0",
+      "sp": 2,
+      "release_frame": 3956,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:11:05",
+      "logic_time": "131秒5帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3946,
+      "source": "w0-f1-a19-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 4239132721152,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:11:16",
+      "logic_time": "131秒16帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3947,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:11:17",
+      "logic_time": "131秒17帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3956,
+      "target": "w0-f1-a7-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:11:26",
+      "logic_time": "131秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3959,
+      "sp": 3,
+      "logic_timecode": "02:11:29",
+      "logic_time": "131秒29帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 3959,
+      "target": "w0-f1-a7-n0",
+      "receiver": "w0-f1-a7-n0",
+      "damage_q32": 4045515492551,
+      "hp_q32": 3041180545849,
+      "sp": 3,
+      "logic_timecode": "02:11:29",
+      "logic_time": "131秒29帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 3962,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:12:02",
+      "logic_time": "132秒2帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3970,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3979,
+      "logic_timecode": "02:12:10",
+      "logic_time": "132秒10帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3977,
+      "target": "w0-f1-a7-n0",
+      "sp": 3,
+      "release_frame": 3998,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:12:17",
+      "logic_time": "132秒17帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3979,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 3990024617984,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:12:19",
+      "logic_time": "132秒19帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 3985,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "impact_frame": 3992,
+      "logic_timecode": "02:12:25",
+      "logic_time": "132秒25帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 3989,
+      "sp": 4,
+      "logic_timecode": "02:12:29",
+      "logic_time": "132秒29帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 3992,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 3740916514816,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:13:02",
+      "logic_time": "133秒2帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3998,
+      "target": "w0-f1-a7-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:13:08",
+      "logic_time": "133秒8帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 4001,
+      "target": "w0-f1-a7-n0",
+      "receiver": "w0-f1-a7-n0",
+      "damage_q32": 4045515492551,
+      "hp_q32": 0,
+      "sp": 4,
+      "logic_timecode": "02:13:11",
+      "logic_time": "133秒11帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4019,
+      "sp": 5,
+      "logic_timecode": "02:13:29",
+      "logic_time": "133秒29帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4019,
+      "target": "w0-f1-a13-n0",
+      "sp": 0,
+      "release_frame": 4040,
+      "first_unblocked_recovery": 4057,
+      "logic_timecode": "02:13:29",
+      "logic_time": "133秒29帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4039,
+      "source": "w0-f1-a19-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:14:19",
+      "logic_time": "134秒19帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4040,
+      "target": "w0-f1-a13-n0",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "02:14:20",
+      "logic_time": "134秒20帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4043,
+      "source": "w0-f1-a13-n0",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:14:23",
+      "logic_time": "134秒23帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 4043,
+      "target": "w0-f1-a19-n0",
+      "receiver": "w0-f1-a19-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 0,
+      "logic_timecode": "02:14:23",
+      "logic_time": "134秒23帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 4043,
+      "target": "w0-f1-a13-n0",
+      "receiver": "w0-f1-a13-n0",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 0,
+      "logic_timecode": "02:14:23",
+      "logic_time": "134秒23帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 4043,
+      "target": "w0-f1-a8-n0",
+      "receiver": "w0-f1-a8-n0",
+      "damage_q32": 5987363006138,
+      "hp_q32": 15487473473862,
+      "sp": 0,
+      "logic_timecode": "02:14:23",
+      "logic_time": "134秒23帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4076,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:15:26",
+      "logic_time": "135秒26帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4086,
+      "sp": 1,
+      "logic_timecode": "02:16:06",
+      "logic_time": "136秒6帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 4099,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 4109,
+      "logic_timecode": "02:16:19",
+      "logic_time": "136秒19帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 4109,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 3491808411648,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:16:29",
+      "logic_time": "136秒29帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4116,
+      "sp": 2,
+      "logic_timecode": "02:17:06",
+      "logic_time": "137秒6帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4146,
+      "sp": 3,
+      "logic_timecode": "02:18:06",
+      "logic_time": "138秒6帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4157,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:18:17",
+      "logic_time": "138秒17帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4176,
+      "sp": 4,
+      "logic_timecode": "02:19:06",
+      "logic_time": "139秒6帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 4180,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 4188,
+      "logic_timecode": "02:19:10",
+      "logic_time": "139秒10帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4186,
+      "source": "w0-f1-a19-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:19:16",
+      "logic_time": "139秒16帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 4188,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 3242700308480,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:19:18",
+      "logic_time": "139秒18帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4206,
+      "sp": 5,
+      "logic_timecode": "02:20:06",
+      "logic_time": "140秒6帧"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4208,
+      "target": "w0-f1-a8-n0",
+      "sp": 0,
+      "release_frame": 4229,
+      "first_unblocked_recovery": 4246,
+      "logic_timecode": "02:20:08",
+      "logic_time": "140秒8帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 4209,
+      "source": "w0-f1-a19-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 4222,
+      "logic_timecode": "02:20:09",
+      "logic_time": "140秒9帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 4222,
+      "source": "w0-f1-a19-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 2993592205312,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:20:22",
+      "logic_time": "140秒22帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4229,
+      "target": "w0-f1-a8-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat_s2",
+      "logic_timecode": "02:20:29",
+      "logic_time": "140秒29帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 4233,
+      "target": "w0-f1-a19-n1",
+      "receiver": "w0-f1-a19-n1",
+      "damage_q32": 7484203757673,
+      "hp_q32": 0,
+      "sp": 0,
+      "logic_timecode": "02:21:03",
+      "logic_time": "141秒3帧"
+    },
+    {
+      "kind": "explosion",
+      "frame": 4233,
+      "target": "w0-f1-a8-n0",
+      "receiver": "w0-f1-a8-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 9125900279840,
+      "sp": 0,
+      "logic_timecode": "02:21:03",
+      "logic_time": "141秒3帧"
+    },
+    {
+      "kind": "stop_hit",
+      "frame": 4233,
+      "target": "w0-f1-a8-n0",
+      "receiver": "w0-f1-a8-n0",
+      "damage_q32": 6361573194022,
+      "hp_q32": 2764327085818,
+      "sp": 0,
+      "logic_timecode": "02:21:03",
+      "logic_time": "141秒3帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4238,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:21:08",
+      "logic_time": "141秒8帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4250,
+      "target": "w0-f1-a8-n0",
+      "sp": 0,
+      "release_frame": 4271,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:21:20",
+      "logic_time": "141秒20帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 4261,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 4268,
+      "logic_timecode": "02:22:01",
+      "logic_time": "142秒1帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 4268,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 2744484102144,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:22:08",
+      "logic_time": "142秒8帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4271,
+      "target": "w0-f1-a8-n0",
+      "muzzle": [
+        6.37126761674881,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:22:11",
+      "logic_time": "142秒11帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4273,
+      "sp": 1,
+      "logic_timecode": "02:22:13",
+      "logic_time": "142秒13帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 4274,
+      "target": "w0-f1-a8-n0",
+      "receiver": "w0-f1-a8-n0",
+      "damage_q32": 3438688168668,
+      "hp_q32": 0,
+      "sp": 1,
+      "logic_timecode": "02:22:14",
+      "logic_time": "142秒14帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4292,
+      "target": "w0-f1-a13-n1",
+      "sp": 1,
+      "release_frame": 4313,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:23:02",
+      "logic_time": "143秒2帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4303,
+      "sp": 2,
+      "logic_timecode": "02:23:13",
+      "logic_time": "143秒13帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4313,
+      "target": "w0-f1-a13-n1",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:23:23",
+      "logic_time": "143秒23帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 4316,
+      "target": "w0-f1-a13-n1",
+      "receiver": "w0-f1-a13-n1",
+      "damage_q32": 4045515492551,
+      "hp_q32": 2611683816249,
+      "sp": 2,
+      "logic_timecode": "02:23:26",
+      "logic_time": "143秒26帧"
+    },
+    {
+      "kind": "cocktail_start",
+      "frame": 4319,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "logic_timecode": "02:23:29",
+      "logic_time": "143秒29帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4333,
+      "sp": 3,
+      "logic_timecode": "02:24:13",
+      "logic_time": "144秒13帧"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4334,
+      "target": "w0-f1-a13-n1",
+      "sp": 3,
+      "release_frame": 4355,
+      "first_unblocked_recovery": null,
+      "logic_timecode": "02:24:14",
+      "logic_time": "144秒14帧"
+    },
+    {
+      "kind": "cocktail_release",
+      "frame": 4342,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "impact_frame": 4349,
+      "logic_timecode": "02:24:22",
+      "logic_time": "144秒22帧"
+    },
+    {
+      "kind": "cocktail_hit",
+      "incoming_kind": "cocktail_hit",
+      "frame": 4349,
+      "source": "w0-f1-a13-n1",
+      "holder": "char_180_amgoat",
+      "damage_q32": 249108103168,
+      "hp_after_q32": 2495375998976,
+      "resistance_q32": 85899345920,
+      "defense_q32": 523986010112,
+      "logic_timecode": "02:24:29",
+      "logic_time": "144秒29帧"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4355,
+      "target": "w0-f1-a13-n1",
+      "muzzle": [
+        5.568732529878616,
+        2.8662060499191284,
+        -0.915574312210083
+      ],
+      "projectile": "projectile_amgoat",
+      "logic_timecode": "02:25:05",
+      "logic_time": "145秒5帧"
+    },
+    {
+      "kind": "ordinary_hit",
+      "frame": 4358,
+      "target": "w0-f1-a13-n1",
+      "receiver": "w0-f1-a13-n1",
+      "damage_q32": 4045515492551,
+      "hp_q32": 0,
+      "sp": 3,
+      "logic_timecode": "02:25:08",
+      "logic_time": "145秒8帧"
+    },
+    {
+      "kind": "natural_sp",
+      "frame": 4363,
+      "sp": 4,
+      "logic_timecode": "02:25:13",
+      "logic_time": "145秒13帧"
+    }
+  ],
+  "through_frame": 4389,
+  "stop": "stage_victory_projected",
+  "sp": 4,
+  "hp_q32": {
+    "w0-f0-a0-n0": 0,
+    "w0-f0-a1-n0": 0,
+    "w0-f0-a1-n1": 0,
+    "w0-f0-a2-n0": 0,
+    "w0-f0-a4-n0": 0,
+    "w0-f0-a3-n0": 0,
+    "w0-f1-a0-n0": 0,
+    "w0-f1-a1-n0": 0,
+    "w0-f1-a1-n1": 0,
+    "w0-f1-a15-n0": 0,
+    "w0-f1-a9-n0": 0,
+    "w0-f1-a9-n1": 0,
+    "w0-f1-a15-n1": 0,
+    "w0-f1-a16-n0": 0,
+    "w0-f1-a2-n0": 0,
+    "w0-f1-a10-n0": 0,
+    "w0-f1-a3-n0": 0,
+    "w0-f1-a16-n1": 0,
+    "w0-f1-a10-n1": 0,
+    "w0-f1-a11-n0": 0,
+    "w0-f1-a4-n0": 0,
+    "w0-f1-a11-n1": 0,
+    "w0-f1-a5-n0": 0,
+    "w0-f1-a6-n0": 0,
+    "w0-f1-a12-n0": 0,
+    "w0-f1-a18-n0": 0,
+    "w0-f1-a19-n0": 0,
+    "w0-f1-a13-n0": 0,
+    "w0-f1-a6-n1": 0,
+    "w0-f1-a20-n0": 0,
+    "w0-f1-a14-n0": 0,
+    "w0-f1-a7-n0": 0,
+    "w0-f1-a19-n1": 0,
+    "w0-f1-a13-n1": 0,
+    "w0-f1-a8-n0": 0
+  },
+  "debuff_end_frames": {
+    "w0-f0-a0-n0": 705,
+    "w0-f0-a1-n0": 1038,
+    "w0-f0-a1-n1": 1158,
+    "w0-f0-a2-n0": 1266,
+    "w0-f0-a4-n0": 1545,
+    "w0-f0-a3-n0": 1886,
+    "w0-f1-a0-n0": 2280,
+    "w0-f1-a9-n0": 2361,
+    "w0-f1-a9-n1": 2424,
+    "w0-f1-a10-n0": 2667,
+    "w0-f1-a10-n1": 2850,
+    "w0-f1-a4-n0": 3198,
+    "w0-f1-a11-n0": 3317,
+    "w0-f1-a5-n0": 3603,
+    "w0-f1-a11-n1": 3687,
+    "w0-f1-a18-n0": 3885,
+    "w0-f1-a20-n0": 4055,
+    "w0-f1-a13-n0": 4224,
+    "w0-f1-a8-n0": 4414
+  },
+  "arrival_windows": {},
+  "random_draws": 72,
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_main_01-09.json": {
+        "sha256": "80b0c18959263c7917ccd076f20882d46ddc3e3f507c75a5eb91dafa1bc27db5",
+        "bytes": 81758
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_180_amgoat_defaultskin.json": {
+        "sha256": "6e3e76e90a6cec8bc5a1eb30f1f6d36f3b6e999235586528f467b55d551d2c60",
+        "bytes": 199312
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1028_mocock.json": {
+        "sha256": "96279815ee7b0b344e20ebe224eb4f09dd3db35c14e5961a757db75096c5b620",
+        "bytes": 27898
+      },
+      "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+        "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+        "bytes": 709
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1002_nsabr.json": {
+        "sha256": "19db3ec26c9f3b180929153ffad952ec885c4a61ef8fa11a548a9aab43c5e1e9",
+        "bytes": 9096
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1000_gopro.json": {
+        "sha256": "460688c61e39f44c11928fc3fb11baaba7d881b29a863416460cba8e09e5bba7",
+        "bytes": 9093
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1030_wteeth.json": {
+        "sha256": "047e438b66a21d5aea1e4fac11bb4d4a7fce6062bc3e422117b1a03b2f98702e",
+        "bytes": 9094
+      }
+    },
+    "official_prefabs": {
+      "enemy_1002_nsabr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+        "root_path_id": 3635615807086625971,
+        "component_path_id": -5457152733756881741
+      },
+      "enemy_1000_gopro": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+        "root_path_id": 3271251570051877151,
+        "component_path_id": -1574454698181031649
+      },
+      "enemy_1028_mocock": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1028_mocock.prefab",
+        "root_path_id": -3189040954695972422,
+        "component_path_id": 1325168206258014650
+      },
+      "enemy_1030_wteeth": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1030_wteeth.prefab",
+        "root_path_id": -2880796393377609688,
+        "component_path_id": 2448696335817197608
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1002_nsabr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+        "root_path_id": 3635615807086625971,
+        "component_path_id": 9155688708999578803
+      },
+      "enemy_1000_gopro": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+        "root_path_id": 3271251570051877151,
+        "component_path_id": -2249318070340056801
+      },
+      "enemy_1028_mocock": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1028_mocock.prefab",
+        "root_path_id": -3189040954695972422,
+        "component_path_id": 4595233064805435834
+      },
+      "enemy_1030_wteeth": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1030_wteeth.prefab",
+        "root_path_id": -2880796393377609688,
+        "component_path_id": 4145818840609867816
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1002_nsabr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+        "root_path_id": 3635615807086625971,
+        "component_path_id": 877597557532492979
+      },
+      "enemy_1000_gopro": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+        "root_path_id": 3271251570051877151,
+        "component_path_id": -6719724142138259169
+      },
+      "enemy_1028_mocock": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1028_mocock.prefab",
+        "root_path_id": -3189040954695972422,
+        "component_path_id": 6573124918239005114
+      },
+      "enemy_1030_wteeth": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1030_wteeth.prefab",
+        "root_path_id": -2880796393377609688,
+        "component_path_id": 6465815957127907368
+      }
+    },
+    "stage_geometry": {
+      "archive": "scenes_obt_main_level_main_01-09_level_main_01-09.dat",
+      "member": "scenes/obt/main/level_main_01-09/level_main_01-09.ab",
+      "sha256": "963238b3b6345824f4f8479659fc30142d466c1bbb45d0618846f6aa7423f94e",
+      "official_md5": "99ce6cbf37ed050250c7c93024aefc66",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 876,
+      "tile_count": 80
+    },
+    "lin_crossbow_receiver_radius": {
+      "char_180_amgoat": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_180_amgoat.ab",
+        "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+        "official_md5": "17998f026159ccab138435682e3ccb87",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+        "root_path_id": 4757003855357789155,
+        "component_path_id": 2614804307676939235
+      }
+    },
+    "caster_prefabs": {
+      "char_180_amgoat": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_180_amgoat.ab",
+        "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+        "official_md5": "17998f026159ccab138435682e3ccb87",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+        "root_path_id": 4757003855357789155,
+        "component_path_id": -9088785073334467613
+      }
+    },
+    "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+    "character_graphic": {
+      "char_180_amgoat": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_180_amgoat.ab",
+        "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+        "official_md5": "17998f026159ccab138435682e3ccb87",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+        "root_path_id": 4757003855357789155,
+        "component_path_id": 4482676102688850915
+      }
+    },
+    "enemy_hit_mount": {
+      "enemy_1002_nsabr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+        "root_path_id": 3635615807086625971,
+        "component_path_id": -777046212822793037
+      },
+      "enemy_1000_gopro": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+        "root_path_id": 3271251570051877151,
+        "component_path_id": -8054023714078422753
+      },
+      "enemy_1028_mocock": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1028_mocock.prefab",
+        "root_path_id": -3189040954695972422,
+        "component_path_id": 795960150834383290
+      },
+      "enemy_1030_wteeth": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1030_wteeth.prefab",
+        "root_path_id": -2880796393377609688,
+        "component_path_id": 7878678491909736488
+      }
+    },
+    "enemy_projectile_height": {
+      "enemy_1002_nsabr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+        "root_path_id": 3635615807086625971,
+        "component_path_id": 9155688708999578803
+      },
+      "enemy_1000_gopro": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+        "root_path_id": 3271251570051877151,
+        "component_path_id": -2249318070340056801
+      },
+      "enemy_1028_mocock": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1028_mocock.prefab",
+        "root_path_id": -3189040954695972422,
+        "component_path_id": 4595233064805435834
+      },
+      "enemy_1030_wteeth": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1030_wteeth.prefab",
+        "root_path_id": -2880796393377609688,
+        "component_path_id": 4145818840609867816
+      }
+    },
+    "receiver_hit_pose": {
+      "enemy_1002_nsabr": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1002_nsabr.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Run_Loop_02"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": 1907241661587752115,
+        "initial_height": 0.0
+      },
+      "enemy_1000_gopro": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1000_gopro.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Run_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": -3038640145849087713,
+        "initial_height": 0.0
+      },
+      "enemy_1028_mocock": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1028_mocock.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Move"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": 6002987515164395962,
+        "initial_height": 0.0
+      },
+      "enemy_1030_wteeth": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1030_wteeth.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Move"
+          ]
+        },
+        "local_position": [
+          0.0,
+          2.200000047683716,
+          0.0
+        ],
+        "transform_id": 7729067273874393128,
+        "initial_height": 0.0
+      }
+    }
+  },
+  "remaining_life": 8,
+  "escapes": [],
+  "holder_hp_q32": 2495375998976,
+  "battle_outcome": {
+    "status": "victory_projected",
+    "through_frame": 4389,
+    "final_life_bounds": [
+      8,
+      8
+    ],
+    "projected_stars": [
+      3
+    ],
+    "finish_game_frame": null,
+    "initial_life": 8,
+    "life_bounds_at_horizon": [
+      8,
+      8
+    ],
+    "total_targets": 35,
+    "confirmed_processed_by_scenario": [
+      35
+    ],
+    "last_wave_and_targets_ready_frames": [
+      4359,
+      4359
+    ],
+    "last_enemy_recycle_projection": {
+      "fixed_wait_ticks": 30,
+      "frames": [
+        4387,
+        4388
+      ],
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override"
+      ]
+    },
+    "finish_game_projection": {
+      "frames": [
+        4387,
+        4389
+      ],
+      "within_combat_horizon": true,
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override",
+        "single_ordinary_scheduler_without_after_battle_wave_or_finish_blocker",
+        "nested_coroutines_resume_parent_on_child_completion_without_an_additional_player_loop_delay"
+      ]
+    },
+    "conditions": [
+      "default_mode_no_external_finish_blocker",
+      "ordinary_final_enemies_eventually_recycled",
+      "no_after_battle_plugin_wave"
+    ]
+  },
+  "wave_schedule_pending": null,
+  "scheduler_release_frames": {
+    "w0-f0-a0-n0": 524,
+    "w0-f0-a1-n0": 857,
+    "w0-f0-a1-n1": 977,
+    "w0-f0-a2-n0": 1085,
+    "w0-f0-a4-n0": 1364,
+    "w0-f0-a3-n0": 1705,
+    "w0-f1-a0-n0": 2099,
+    "w0-f1-a1-n0": 2099,
+    "w0-f1-a1-n1": 2180,
+    "w0-f1-a15-n0": 2180,
+    "w0-f1-a9-n0": 2180,
+    "w0-f1-a9-n1": 2243,
+    "w0-f1-a15-n1": 2243,
+    "w0-f1-a16-n0": 2486,
+    "w0-f1-a2-n0": 2486,
+    "w0-f1-a10-n0": 2486,
+    "w0-f1-a3-n0": 2669,
+    "w0-f1-a10-n1": 2669,
+    "w0-f1-a16-n1": 3017,
+    "w0-f1-a4-n0": 3017,
+    "w0-f1-a11-n0": 3136,
+    "w0-f1-a5-n0": 3422,
+    "w0-f1-a11-n1": 3506,
+    "w0-f1-a12-n0": 3647,
+    "w0-f1-a6-n0": 3704,
+    "w0-f1-a18-n0": 3704,
+    "w0-f1-a14-n0": 3789,
+    "w0-f1-a6-n1": 3874,
+    "w0-f1-a20-n0": 3874,
+    "w0-f1-a7-n0": 4001,
+    "w0-f1-a19-n0": 4043,
+    "w0-f1-a13-n0": 4043,
+    "w0-f1-a19-n1": 4233,
+    "w0-f1-a8-n0": 4274,
+    "w0-f1-a13-n1": 4358
+  },
+  "applied_rules": [
+    {
+      "kind": "rule_applied",
+      "frame": 2127,
+      "target": "obt/tutorial/level/main_01-09",
+      "rule": "skip_story_presentation_on_battle_clock"
+    }
+  ],
+  "through_timecode": "02:26:09",
+  "through_time": "146秒9帧"
+}

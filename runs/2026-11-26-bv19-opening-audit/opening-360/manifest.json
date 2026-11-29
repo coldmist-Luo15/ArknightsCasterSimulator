@@ -1,0 +1,187 @@
+{
+  "video": "E:\\project\\arkskill\\runs\\2026-11-18-phase1d\\video-media-BV19TGi64E6X\\video.mp4",
+  "sha256": "1db48895ebc1c1d0ddb37c5391792d6da65662dc20195394ff8dc7565050b927",
+  "av_version": "19.0.2",
+  "pillow_version": "13.0.0",
+  "width": 640,
+  "height": 360,
+  "average_rate": "305136000/10171199",
+  "time_base": "1/16000",
+  "start_time": 0,
+  "duration_ticks": 10171199,
+  "selection_rule": "first decoded presentation time >= requested seconds",
+  "time_origin": "stream PTS origin; not normalized; not game clock",
+  "logic_frame_mapping": null,
+  "status": "complete",
+  "frames": [
+    {
+      "requested_seconds": 0.0,
+      "pts": 0,
+      "time_base": "1/16000",
+      "actual_seconds": 0.0,
+      "file": "frame-000.png",
+      "sha256": "3e9d0275fa8a8e505893a51f8a5d93323719064cebea45a0278969436b607c24"
+    },
+    {
+      "requested_seconds": 4.0,
+      "pts": 64000,
+      "time_base": "1/16000",
+      "actual_seconds": 4.0,
+      "file": "frame-001.png",
+      "sha256": "7b47ad8a52c16da3512e2205746e167b50d7c746aae52bedbde45306555a299d"
+    },
+    {
+      "requested_seconds": 8.0,
+      "pts": 128000,
+      "time_base": "1/16000",
+      "actual_seconds": 8.0,
+      "file": "frame-002.png",
+      "sha256": "cf8f377761f05a7c8388f47d4f07eae3cbfa6d15c843e00bfacf5a26b0e207a5"
+    },
+    {
+      "requested_seconds": 12.0,
+      "pts": 192000,
+      "time_base": "1/16000",
+      "actual_seconds": 12.0,
+      "file": "frame-003.png",
+      "sha256": "07c42ed74976de0bab461cb8968a7d8d87f472251b71f4d7c7097038608b56f3"
+    },
+    {
+      "requested_seconds": 16.0,
+      "pts": 256000,
+      "time_base": "1/16000",
+      "actual_seconds": 16.0,
+      "file": "frame-004.png",
+      "sha256": "e98a5ad3c475e472ffbc996006ad349bfc54efe854c4bb5b30d3c27f82fc70bd"
+    },
+    {
+      "requested_seconds": 20.0,
+      "pts": 320000,
+      "time_base": "1/16000",
+      "actual_seconds": 20.0,
+      "file": "frame-005.png",
+      "sha256": "93dbf603deb67f450ec8bf55f3fbf40f7b1862b6fb7bff6fd329b94218f04fa6"
+    },
+    {
+      "requested_seconds": 24.0,
+      "pts": 384000,
+      "time_base": "1/16000",
+      "actual_seconds": 24.0,
+      "file": "frame-006.png",
+      "sha256": "272f01791079686a2557fc49c95385f4ad8d712b6a902f071060ea9c8c0c5dc9"
+    },
+    {
+      "requested_seconds": 28.0,
+      "pts": 448000,
+      "time_base": "1/16000",
+      "actual_seconds": 28.0,
+      "file": "frame-007.png",
+      "sha256": "aaf291ea9d7ef90ed7a3b0ab49e9d9fe2bd6b77a7d9d568dce736c93cd99c35a"
+    },
+    {
+      "requested_seconds": 32.0,
+      "pts": 512000,
+      "time_base": "1/16000",
+      "actual_seconds": 32.0,
+      "file": "frame-008.png",
+      "sha256": "e254d26c291144f996007fb63c82b85d56d295f0e85b8e70d311b19e84accf8c"
+    },
+    {
+      "requested_seconds": 36.0,
+      "pts": 576000,
+      "time_base": "1/16000",
+      "actual_seconds": 36.0,
+      "file": "frame-009.png",
+      "sha256": "0b2104344bc6b781bbecfa6fa197d1326f0c3bf4c5df74b22f98a57fe94f6575"
+    },
+    {
+      "requested_seconds": 40.0,
+      "pts": 640000,
+      "time_base": "1/16000",
+      "actual_seconds": 40.0,
+      "file": "frame-010.png",
+      "sha256": "be14d7c151bedabf62233ed1719d9f2545958bb217613ea86877cebf339c35c0"
+    },
+    {
+      "requested_seconds": 44.0,
+      "pts": 704000,
+      "time_base": "1/16000",
+      "actual_seconds": 44.0,
+      "file": "frame-011.png",
+      "sha256": "7ece5be1e99db40ecb87def4ded4338193f5bfb1e755777c410c747512749aeb"
+    },
+    {
+      "requested_seconds": 48.0,
+      "pts": 768000,
+      "time_base": "1/16000",
+      "actual_seconds": 48.0,
+      "file": "frame-012.png",
+      "sha256": "99dfe6da0c46697767f39e6c80a00ba7ef64bff76af071e8c86aa9fb1a7510f6"
+    },
+    {
+      "requested_seconds": 52.0,
+      "pts": 832000,
+      "time_base": "1/16000",
+      "actual_seconds": 52.0,
+      "file": "frame-013.png",
+      "sha256": "b6cbff5e85f489b5f1fe5acfbf009d19c70f54c747de147220627d8b1eeb1a81"
+    },
+    {
+      "requested_seconds": 56.0,
+      "pts": 896000,
+      "time_base": "1/16000",
+      "actual_seconds": 56.0,
+      "file": "frame-014.png",
+      "sha256": "c6d24484a6afe9bb73741461f773dda23a84657ed78dc14bae4f49d3191d5676"
+    },
+    {
+      "requested_seconds": 60.0,
+      "pts": 960000,
+      "time_base": "1/16000",
+      "actual_seconds": 60.0,
+      "file": "frame-015.png",
+      "sha256": "9659b7ba813abf200c1d4279ab10417d14aa2e1048364e27160afacc9bc4d486"
+    },
+    {
+      "requested_seconds": 65.0,
+      "pts": 1040000,
+      "time_base": "1/16000",
+      "actual_seconds": 65.0,
+      "file": "frame-016.png",
+      "sha256": "78f10909e9bc223a24d7d386bde4ee1cb0fae2dc761f5265c7a1b3a7ebb951a7"
+    },
+    {
+      "requested_seconds": 70.0,
+      "pts": 1120000,
+      "time_base": "1/16000",
+      "actual_seconds": 70.0,
+      "file": "frame-017.png",
+      "sha256": "5981f3b318e60f4e88eb14ee3b13cf384fc4878c3628bfac9fd66c2595a64aec"
+    },
+    {
+      "requested_seconds": 75.0,
+      "pts": 1200000,
+      "time_base": "1/16000",
+      "actual_seconds": 75.0,
+      "file": "frame-018.png",
+      "sha256": "4a8057987e744d5e9f717ec2417331e7193e7244ed6361a3601f58322cc6aa7c"
+    },
+    {
+      "requested_seconds": 80.0,
+      "pts": 1280000,
+      "time_base": "1/16000",
+      "actual_seconds": 80.0,
+      "file": "frame-019.png",
+      "sha256": "067678de78d7b4274d89e7189a1c9cad03f3d399546268ca2cdd3112a70788ba"
+    },
+    {
+      "requested_seconds": 90.0,
+      "pts": 1440000,
+      "time_base": "1/16000",
+      "actual_seconds": 90.0,
+      "file": "frame-020.png",
+      "sha256": "bb65bb77d399fecdfa188ff63b1d40dcaf671852fc2e81efa29eabc99e6ec109"
+    }
+  ],
+  "unreached_seconds": []
+}

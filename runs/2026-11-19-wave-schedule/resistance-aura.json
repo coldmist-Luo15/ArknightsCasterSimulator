@@ -1,0 +1,355 @@
+{
+  "stage": "CV-EX-7",
+  "source_request": "runs/2026-11-19-mode-replay/later-buttons-request.json",
+  "end_frame": 2470,
+  "primary_source": "https://prts.wiki/w/护障·P",
+  "native_library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "native_calls": {
+    "move_force": [
+      "0x29303c4",
+      "0x2930560"
+    ],
+    "air_passability": [
+      "0x2930fb8",
+      "0x28eeebc"
+    ],
+    "obstacle": [
+      "0x29310d4",
+      "0x28ef11c"
+    ],
+    "enter": [
+      "0x2ff9f30",
+      "0x2ffaa7c"
+    ],
+    "exit": [
+      "0x2ffa22c",
+      "0x2ffab74"
+    ],
+    "validate_receiver": [
+      "0x2ff9910",
+      "0x2ff99c8"
+    ],
+    "add_buffs": [
+      "0x2ff9688",
+      "0x2750930"
+    ],
+    "remove_buffs": [
+      "0x2ff9740",
+      "0x2750e9c"
+    ],
+    "queue_enter": [
+      "0x2ffab5c",
+      "0x267d928"
+    ],
+    "deterministic_queue": [
+      "0x267dab0",
+      "0x6d34e10"
+    ],
+    "next_fixed_frame": [
+      "0x6d35038",
+      "0x2695a58"
+    ],
+    "start_coroutine": [
+      "0x660a024",
+      "0x2688634"
+    ]
+  },
+  "finish_detach": {
+    "slots": {
+      "Enemy": {
+        "0x8a0": "Entity.ClearAbilities",
+        "0x8f0": "Enemy.OnFinish",
+        "0x3c0": "Entity.get_alive"
+      },
+      "AuraAbility": {
+        "0x350": "AuraAbility.DoDetach"
+      }
+    },
+    "instructions": {
+      "register_aura_on_source": {
+        "0x2ff8804": "bl #0x2628c6c",
+        "0x2628d04": "bl #0x27625d0",
+        "0x27625e0": "b #0x2758b38",
+        "0x2758bbc": "ldr x0, [x19, #0xe0]",
+        "0x2758bd4": "bl #0x70c33a8"
+      },
+      "finish_clears_source_abilities": {
+        "0x2757854": "bl #0x45f9750",
+        "0x2757880": "ldr x9, [x8, #0x8f0]",
+        "0x2757888": "blr x9",
+        "0x2b0fd44": "bl #0x2b51ae0",
+        "0x2b51b6c": "bl #0x2759578",
+        "0x275980c": "ldr x9, [x8, #0x8a0]",
+        "0x2759814": "blr x9",
+        "0x27582f4": "ldr x0, [x19, #0xe0]",
+        "0x2758304": "bl #0x70c311c",
+        "0x2758310": "bl #0x2628b3c",
+        "0x2628bc4": "ldr x2, [x8, #0x350]"
+      },
+      "detach_removes_receiver_modifier": {
+        "0x2ff9000": "ldrb w8, [x19, #0x12d]",
+        "0x2ff9004": "cbz w8, #0x2ff90b4",
+        "0x2ff90a0": "bl #0x2750e9c",
+        "0x2750f34": "b #0x26e9c0c",
+        "0x26e9da8": "bl #0x26e9b40",
+        "0x26e9be8": "bl #0x26dce74",
+        "0x26dcef8": "mov w1, wzr",
+        "0x26dcefc": "bl #0x26d95f8",
+        "0x26d96a4": "b #0x26d96a8",
+        "0x26d98ec": "b #0x26df838",
+        "0x26df8d0": "bl #0x269adbc"
+      },
+      "pending_entry_checks_owner_is_alive": {
+        "0x2ff9134": "bl #0x2ffa9f8",
+        "0x2ff9834": "bl #0x266a444",
+        "0x2ff9884": "bl #0x2627024",
+        "0x2ff98a8": "ldr x9, [x8, #0x3c0]",
+        "0x2ff98b4": "tbz w0, #0, #0x2ff99b0",
+        "0x2747d68": "bl #0x45f9108",
+        "0x2747d6c": "tbz w0, #0, #0x2747dd0"
+      }
+    }
+  },
+  "official_prefab": {
+    "enemy_aura_circle": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/enm_pfb_14.ab",
+      "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+      "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+      "root_path_id": 8112284244071055079,
+      "component_path_id": 2804562196327399143
+    },
+    "enemy_aura_prefab": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/enm_pfb_14.ab",
+      "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+      "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+      "root_path_id": 8112284244071055079,
+      "component_path_id": 7994130901828337383
+    },
+    "enemy_aura_validator": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/enm_pfb_14.ab",
+      "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+      "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+      "root_path_id": 8112284244071055079,
+      "component_path_id": 5184752416754466535
+    }
+  },
+  "flight_leg_active_ticks": {
+    "6": [
+      51,
+      203,
+      101,
+      153
+    ],
+    "16": [
+      51,
+      203,
+      101,
+      153
+    ],
+    "17": [
+      51,
+      153,
+      101,
+      153
+    ]
+  },
+  "first_drone": {
+    "enemy": "enemy_1355_mrfly_2",
+    "route": 6,
+    "spawn_frame": 2034,
+    "scheduler_regular_enemy": true,
+    "spawn_position": {
+      "row": 6,
+      "col": 10
+    }
+  },
+  "geometry": {
+    "enemy": "enemy_1355_mrfly_2",
+    "sources": [
+      "w0-f2-a0-n0"
+    ],
+    "radius": 2.5,
+    "resistance_bonus": 30.0,
+    "receiver_circle_radii": {
+      "enemy_1353_esabr_2": 0.10000000149011612,
+      "enemy_1357_erob_2": 0.10000000149011612,
+      "enemy_1354_eghost_2": 0.10000000149011612,
+      "enemy_1355_mrfly_2": 0.10000000149011612
+    },
+    "stacking_limit": 1,
+    "affects_self": false,
+    "physical_contacts": [
+      {
+        "frame": 2158,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f3-a0-n0",
+        "overlap": true
+      },
+      {
+        "frame": 2224,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f3-a0-n0",
+        "overlap": false
+      },
+      {
+        "frame": 2241,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f3-a0-n0",
+        "overlap": true
+      },
+      {
+        "frame": 2293,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f1-a0-n0",
+        "overlap": true
+      },
+      {
+        "frame": 2369,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f1-a2-n1",
+        "overlap": true
+      },
+      {
+        "frame": 2427,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f3-a0-n0",
+        "overlap": false
+      },
+      {
+        "frame": 2458,
+        "source": "w0-f2-a0-n0",
+        "target": "w0-f3-a0-n0",
+        "overlap": true
+      }
+    ],
+    "conditions": [
+      "centred_root_circle_overlap_including_receiver_radius",
+      "projected_positions_before_removals_from_combat",
+      "source_talent_active_without_silence",
+      "projectile_OBJECTS_checks_both_preceding_physics_samples_at_contact_edges"
+    ]
+  },
+  "entry_edge": [
+    {
+      "frame": 2368,
+      "root_distance": 2.6008796189992216,
+      "overlap": false,
+      "bonus_at_objects": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 2369,
+      "root_distance": 2.588281675445285,
+      "overlap": true,
+      "bonus_at_objects": [
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 2370,
+      "root_distance": 2.5759340290487005,
+      "overlap": true,
+      "bonus_at_objects": [
+        0,
+        30.0
+      ]
+    },
+    {
+      "frame": 2371,
+      "root_distance": 2.563840749324437,
+      "overlap": true,
+      "bonus_at_objects": [
+        30.0,
+        30.0
+      ]
+    }
+  ],
+  "lin": {
+    "impact_frame": 2223,
+    "target": "w0-f3-a0-n0",
+    "options": [
+      {
+        "resistance": 20.0,
+        "damage_q32": 10266689594880,
+        "hp_after_if_previously_full_q32": 75632656325120,
+        "lethal_if_pre_hit_hp_at_most_q32": 10266689637830
+      },
+      {
+        "resistance": 50.0,
+        "damage_q32": 6416680996800,
+        "hp_after_if_previously_full_q32": 79482664923200,
+        "lethal_if_pre_hit_hp_at_most_q32": 6416681039750
+      }
+    ]
+  },
+  "controlled_ebenholz_release": {
+    "input": {
+      "row": 6,
+      "col": 3,
+      "frame": 2368,
+      "normal_stored": 0,
+      "animation_seconds_at_key": 0.6999993324279785
+    },
+    "target": "w0-f1-a2-n1",
+    "hits": [
+      {
+        "face": "front",
+        "frame": 2372,
+        "base_or_overloaded": 10.0,
+        "effective_resistance": [
+          40.0,
+          40.0
+        ],
+        "hp_upper_after": 5989.000022597611
+      },
+      {
+        "face": "front",
+        "frame": 2372,
+        "base_or_overloaded": 40.0,
+        "effective_resistance": [
+          70.0,
+          70.0
+        ],
+        "hp_upper_after": 6494.5000112988055
+      },
+      {
+        "face": "back",
+        "frame": 2372,
+        "base_or_overloaded": 10.0,
+        "effective_resistance": [
+          40.0,
+          40.0
+        ],
+        "hp_upper_after": 5989.000022597611
+      },
+      {
+        "face": "back",
+        "frame": 2372,
+        "base_or_overloaded": 40.0,
+        "effective_resistance": [
+          70.0,
+          70.0
+        ],
+        "hp_upper_after": 6494.5000112988055
+      }
+    ],
+    "conditions": [
+      "selected_ordinary_main_packet_with_no_other_attacker",
+      "projected_route_assuming_no_external_speed_change",
+      "full_health_at_start_of_test_volley_and_no_silence"
+    ]
+  },
+  "boundary": "Geometry and HP intervals are projections. Prior deaths, overload and skill-induced motion can branch."
+}

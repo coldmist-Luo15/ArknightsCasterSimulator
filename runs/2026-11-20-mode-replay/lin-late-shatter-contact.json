@@ -1,0 +1,140 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "request": "interleaved-input-request.json",
+  "request_sha256": "6117b9d73a008ccfc6177666d1619c23a5ec80c230fb6754b8c018565e0ffad3",
+  "image": "lin-late-shatter-contact.png",
+  "crop_xyxy": [
+    548,
+    98,
+    686,
+    250
+  ],
+  "orange_row_filter": "572<=x<650, 228<=y<250, R>120, R>1.45*G, 40<G<170, G>1.35*B. Retain continuous runs of at least 24 pixels starting at x573..588.",
+  "source_rows": [
+    {
+      "pts": 2891952,
+      "rows": [
+        {
+          "y": 232,
+          "x": 580,
+          "width": 62
+        },
+        {
+          "y": 233,
+          "x": 582,
+          "width": 60
+        },
+        {
+          "y": 234,
+          "x": 582,
+          "width": 62
+        },
+        {
+          "y": 235,
+          "x": 582,
+          "width": 62
+        },
+        {
+          "y": 237,
+          "x": 582,
+          "width": 58
+        }
+      ]
+    },
+    {
+      "pts": 2892496,
+      "rows": [
+        {
+          "y": 233,
+          "x": 582,
+          "width": 24
+        },
+        {
+          "y": 234,
+          "x": 582,
+          "width": 28
+        },
+        {
+          "y": 235,
+          "x": 582,
+          "width": 28
+        }
+      ]
+    },
+    {
+      "pts": 2894096,
+      "rows": [
+        {
+          "y": 234,
+          "x": 582,
+          "width": 28
+        },
+        {
+          "y": 235,
+          "x": 582,
+          "width": 29
+        },
+        {
+          "y": 236,
+          "x": 584,
+          "width": 28
+        },
+        {
+          "y": 237,
+          "x": 582,
+          "width": 30
+        }
+      ]
+    },
+    {
+      "pts": 2897296,
+      "rows": [
+        {
+          "y": 234,
+          "x": 582,
+          "width": 27
+        },
+        {
+          "y": 235,
+          "x": 582,
+          "width": 28
+        },
+        {
+          "y": 244,
+          "x": 586,
+          "width": 56
+        },
+        {
+          "y": 246,
+          "x": 580,
+          "width": 60
+        },
+        {
+          "y": 247,
+          "x": 580,
+          "width": 62
+        }
+      ]
+    }
+  ],
+  "model": {
+    "instance": "w0-f5-a1-n1",
+    "route": 12,
+    "spawn_frame": 5741,
+    "portal_frame": 6107,
+    "first_move_after_portal_frame": 6109,
+    "end_of_frame_6198_row": 5.650000095367432,
+    "velocity_tiles_per_second": -0.45,
+    "column": 6,
+    "hit_circle_radius": 0.10000000149011612,
+    "north_edge_of_lin_cells": 5.5,
+    "max_center_row_for_intersection": 5.600000001490116,
+    "selection_uses_previous_enemy_position": true,
+    "shatter_frame": 6200,
+    "actual_joint_receivers": [
+      "w0-f5-a11-n0"
+    ]
+  },
+  "interpretation": "盾爆前约62像素的实血段在白光后约剩28至30像素，该段随后几乎停在原处。另一满血条继续下移。缩短幅度、晕眩及同列出场顺序与6000生命的持刀混混吻合。录像无法把中心位置判定到百分之一格。"
+}

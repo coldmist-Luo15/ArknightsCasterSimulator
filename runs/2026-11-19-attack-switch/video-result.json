@@ -1,0 +1,282 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 387056,
+      "dp": 11,
+      "spent": 24,
+      "event": "首轮三技能就绪面板，未收起。面板 LV90、MSC-Y、攻击1685、防御135、法抗20、生命1853/1853",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 331,
+      "cost_clock_frame": 691
+    },
+    {
+      "pts": 392928,
+      "dp": 11,
+      "spent": 24,
+      "event": "已记录的第一次选人面板收起",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 331,
+      "cost_clock_frame": 691
+    },
+    {
+      "pts": 407344,
+      "dp": 11,
+      "spent": 24,
+      "event": "技能面板显示 STOP，镜头已移到选中的黑键",
+      "width_pixels": 67.0,
+      "phase": 18,
+      "cost_units": 348,
+      "cost_clock_frame": 708
+    },
+    {
+      "pts": 409472,
+      "dp": 11,
+      "spent": 24,
+      "event": "STOP 面板仍展开；角色左上固定位置可见蓝色背景特效，没有亮蓝星点",
+      "width_pixels": 67.0,
+      "phase": 18,
+      "cost_units": 348,
+      "cost_clock_frame": 708
+    },
+    {
+      "pts": 410016,
+      "dp": 11,
+      "spent": 24,
+      "event": "同一镜头、同一角色左上固定位置首次出现亮蓝星点。技能态面板攻击2780，防御135、法抗20",
+      "width_pixels": 71.0,
+      "phase": 19,
+      "cost_units": 349,
+      "cost_clock_frame": 709
+    },
+    {
+      "pts": 415344,
+      "dp": 11,
+      "spent": 24,
+      "event": "左上星点仍亮，随后进入第二次暂停",
+      "width_pixels": 74.0,
+      "phase": 20,
+      "cost_units": 350,
+      "cost_clock_frame": 710
+    },
+    {
+      "pts": 419616,
+      "dp": 11,
+      "spent": 24,
+      "event": "暂停中的 STOP 面板，左上仍有蓝光",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 351,
+      "cost_clock_frame": 711
+    },
+    {
+      "pts": 420160,
+      "dp": 11,
+      "spent": 24,
+      "event": "已记录的 STOP 面板开始收起",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 351,
+      "cost_clock_frame": 711
+    },
+    {
+      "pts": 428160,
+      "dp": 11,
+      "spent": 24,
+      "event": "镜头已回到原作战视角，角色左上仍有蓝星",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 351,
+      "cost_clock_frame": 711
+    },
+    {
+      "pts": 429232,
+      "dp": 11,
+      "spent": 24,
+      "event": "角色右手位置出现亮蓝星，身后仍有技能特效",
+      "width_pixels": 93.0,
+      "phase": 25,
+      "cost_units": 355,
+      "cost_clock_frame": 715
+    },
+    {
+      "pts": 432432,
+      "dp": 12,
+      "spent": 24,
+      "event": "普通姿态，右手蓝星仍可见，左上没有红星",
+      "width_pixels": 26.0,
+      "phase": 7,
+      "cost_units": 367,
+      "cost_clock_frame": 727
+    },
+    {
+      "pts": 432960,
+      "dp": 12,
+      "spent": 24,
+      "event": "同一镜头、普通姿态，左上仍没有亮红星",
+      "width_pixels": 33.0,
+      "phase": 9,
+      "cost_units": 369,
+      "cost_clock_frame": 729
+    },
+    {
+      "pts": 433504,
+      "dp": 12,
+      "spent": 24,
+      "event": "普通姿态左上首次出现固定红星，右手蓝星也可见。位置与开局首次储能（PTS 314976）所见的左上普通红球位一致",
+      "width_pixels": 44.0,
+      "phase": 12,
+      "cost_units": 372,
+      "cost_clock_frame": 732
+    },
+    {
+      "pts": 435632,
+      "dp": 12,
+      "spent": 24,
+      "event": "普通姿态左上红星仍在",
+      "width_pixels": 75.0,
+      "phase": 20,
+      "cost_units": 380,
+      "cost_clock_frame": 740
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

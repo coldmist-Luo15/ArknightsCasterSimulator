@@ -1,0 +1,139 @@
+{
+  "scope": "H9-6; 望 S3 X3; 结城理 S3 Y3; 其余满配",
+  "ready_for_reproduction": false,
+  "registered_mechanisms": 30,
+  "issues": [
+    {
+      "id": "inventory",
+      "reason": "mechanism dependency inventory is not complete"
+    },
+    {
+      "id": "version",
+      "reason": "client/config/map/hotfix binding has not been verified"
+    },
+    {
+      "id": "time",
+      "reason": "30 帧组件调度、普通 Tick 阶段顺序、暂停及报错停止已实现；完整对象内部顺序、额外帧、热更新与输入语义仍未实现"
+    },
+    {
+      "id": "arithmetic",
+      "reason": "四项运算 40784 个输入、浮点到定点 13073 个输入与原生机器码对照无差异；除法、其他转换、战斗调用路径与热更新尚未验证"
+    },
+    {
+      "id": "map",
+      "reason": "坐标翻转和出生终点已检查；地形变更、全部部署条件未实现"
+    },
+    {
+      "id": "navigation",
+      "reason": "旧模使用自选 A*、碰撞半径与阻挡距离；不等同于原生运动"
+    },
+    {
+      "id": "targeting",
+      "reason": "旧模只实现部分筛选和排序；选择器执行顺序、轮询和碰撞语义未确认"
+    },
+    {
+      "id": "attacks",
+      "reason": "旧模首击与切换延迟为假设；没有完整动画事件和攻击状态机"
+    },
+    {
+      "id": "damage",
+      "reason": "旧模实现局部公式；Buff 分层、快照和同帧死亡顺序未确认"
+    },
+    {
+      "id": "buffs",
+      "reason": "未建立通用生命周期与属性合成器"
+    },
+    {
+      "id": "resources",
+      "reason": "旧模固定两次部署；未覆盖撤退/再部署与全部资源更新顺序"
+    },
+    {
+      "id": "sp",
+      "reason": "旧模按 dt 增长；原生帧顺序和技能状态关联未确认"
+    },
+    {
+      "id": "rng",
+      "reason": "旧模 Python RNG 和全闪避失败分支不等同于游戏 randomImp/randomTrivial"
+    },
+    {
+      "id": "scheduler",
+      "reason": "已抽取 121 条显式出生事件；第二波动态起点和完整结束条件未实现"
+    },
+    {
+      "id": "wang_basics",
+      "reason": "配置已取；事件时机、属性合成和伤害源传递未完全实现"
+    },
+    {
+      "id": "wang_stones",
+      "reason": "4/30/30 帧队列、重试、同截止帧排序及失败清理已实现；3384 个结果分支和 205 个排序原生对照通过。Born、连线、叠子、敌人进入格子、伤害快照及完整执行未接通；不得把引爆延迟直接从部署点击起算"
+    },
+    {
+      "id": "wang_token_card",
+      "reason": "60 帧共享再部署冷却、所选模组 2 费用、资源校验及回收不重置冷却已实现组件；120 个原生 Draw 分支对照通过。潜能/天赋/卡牌属性合成、完整库存上限、真实生成回调、费用返还和技能溢出返还尚未全部接入"
+    },
+    {
+      "id": "wang_follow",
+      "reason": "跟子拓扑、随机标记、占位变更及上限交互未确认"
+    },
+    {
+      "id": "wang_s3",
+      "reason": "旧模仅允许空库存开启以规避溢出；不能视为完整支持该技能"
+    },
+    {
+      "id": "makoto_basics",
+      "reason": "替身属性计算、致命伤切换及状态继承未完全确认"
+    },
+    {
+      "id": "makoto_s3",
+      "reason": "已绑定 S3 转形态序列和战斗动画；前摇、协程恢复、形态剩余时间继承、数值快照、返回结算和随机分支未完整执行"
+    },
+    {
+      "id": "makoto_transition_protection",
+      "reason": "已定位 switchbegin 的 INVINCIBLE/UNDEADABLE 等状态，ON_CAST_START 添加 0.99 秒延迟状态，结束链移除 switchbegin；仍未接入伤害/致命伤处理和完整逐帧状态生命周期，不输出固定无敌帧数"
+    },
+    {
+      "id": "basic_enemies",
+      "reason": "旧模可运行六类敌人，但敌方前摇、动作取消、技能等并未完整复现"
+    },
+    {
+      "id": "phalanx",
+      "reason": "旧模距离计算和逐步刷新近似；原生光环更新时机未知"
+    },
+    {
+      "id": "gargoyle",
+      "reason": "旧模在第一只石像生成时停止"
+    },
+    {
+      "id": "partners",
+      "reason": "未实现"
+    },
+    {
+      "id": "flying",
+      "reason": "未实现"
+    },
+    {
+      "id": "flamethrower",
+      "reason": "未实现"
+    },
+    {
+      "id": "fireballs",
+      "reason": "未实现；不能仅以显式出生表代替完整敌人集合"
+    },
+    {
+      "id": "mandra",
+      "reason": "未实现"
+    },
+    {
+      "id": "pillars",
+      "reason": "旧模排除了部分支柱交互；地图动态变化未实现"
+    },
+    {
+      "id": "version_hotfix",
+      "reason": "新增官方 2.7.91 资源与旧 APK 并存，已记录预制体差异及所选切换节点相等；全局版本绑定、地图配置适配和热更新覆盖仍未核对"
+    },
+    {
+      "id": "game_comparison",
+      "reason": "no matching game comparison has been recorded"
+    }
+  ]
+}

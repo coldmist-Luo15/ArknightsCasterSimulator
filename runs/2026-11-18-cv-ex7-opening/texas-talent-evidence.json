@@ -1,0 +1,248 @@
+{
+  "client": "CN Android 2.7.91",
+  "data_revision": "26-11-13-06-37-23-89286612",
+  "scope": "战术快递的初始费用修正",
+  "operator_id": "char_102_texas",
+  "sources": {
+    "charpack/char_102_texas.ab": {
+      "archive": "lpack_char.dat",
+      "bytes": 19075,
+      "sha256": "85ba062e20b876e12c2e34774928cb46e06c0040fe49a4a672bb0d564be867d5",
+      "disk_md5": "bbb377a2503a888513b8a3dc229e422e",
+      "official_md5_field": "bbb377a2503a888513b8a3dc229e422e",
+      "full_official_md5_verified": true
+    },
+    "anon/e4562f0c159b799ada716b4d12ef0003.bin": {
+      "archive": "anon_e4562f0c159b799ada716b4d12ef0003.dat",
+      "bytes": 479274,
+      "sha256": "48b437b4eb1b354d62e3edb1bb208b37a33c346014ec87d1bb1863cbf36cbf51",
+      "disk_md5": "2459635b22b7cff61e7cf8451ffbbe58",
+      "official_md5_field": "1cc3",
+      "full_official_md5_verified": false
+    }
+  },
+  "root_id": -471208200391043433,
+  "game_object_path": [
+    {
+      "name": "Talents",
+      "game_object": 8450526624177182359
+    },
+    {
+      "name": "1",
+      "game_object": -121185391952865641
+    }
+  ],
+  "components": [
+    {
+      "path_id": 573806219315566231,
+      "enabled": 1,
+      "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "script_id": 4105215586463681810,
+      "namespace": "Torappu.Battle",
+      "script": "DeckTalentToAddMaxCost",
+      "assembly": "Assembly-CSharp.dll"
+    },
+    {
+      "path_id": 3858506132114691735,
+      "enabled": 1,
+      "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+      "script_id": 4865767822664548221,
+      "namespace": "Torappu.Battle",
+      "script": "EmptyAbility",
+      "assembly": "Assembly-CSharp.dll"
+    }
+  ],
+  "character_table": {
+    "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+    "bytes": 15587745
+  },
+  "character_source": "excel/character_table.json#/char_102_texas/talents/0",
+  "candidates": [
+    {
+      "unlockCondition": {
+        "phase": "PHASE_1",
+        "level": 1
+      },
+      "requiredPotentialRank": 0,
+      "prefabKey": "1",
+      "name": "战术快递",
+      "description": "编入队伍后，额外获得1点初始部署费用",
+      "rangeId": null,
+      "blackboard": [
+        {
+          "key": "cost",
+          "value": 1.0,
+          "valueStr": null
+        }
+      ],
+      "tokenKey": null,
+      "isHideTalent": false
+    },
+    {
+      "unlockCondition": {
+        "phase": "PHASE_2",
+        "level": 1
+      },
+      "requiredPotentialRank": 0,
+      "prefabKey": "1",
+      "name": "战术快递",
+      "description": "编入队伍后，额外获得2点初始部署费用",
+      "rangeId": null,
+      "blackboard": [
+        {
+          "key": "cost",
+          "value": 2.0,
+          "valueStr": null
+        }
+      ],
+      "tokenKey": null,
+      "isHideTalent": false
+    }
+  ],
+  "metadata_index": "runs/2026-11-18-cn2791-base-index/native-index/symbols.sqlite",
+  "declared_methods": [
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "get_overrideValid",
+      "token": 100730448,
+      "source_offset": 13087176
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "set_overrideValid",
+      "token": 100730449,
+      "source_offset": 13087208
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "get_sourceCard",
+      "token": 100730450,
+      "source_offset": 13087240
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "set_sourceCard",
+      "token": 100730451,
+      "source_offset": 13087272
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "get_overrideKey",
+      "token": 100730452,
+      "source_offset": 13087304
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "get_overridePriority",
+      "token": 100730453,
+      "source_offset": 13087336
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": ".ctor",
+      "token": 100730454,
+      "source_offset": 13087368
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "Preprocess",
+      "token": 100730455,
+      "source_offset": 13087400
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "TryHookMaxMultiplier",
+      "token": 100730456,
+      "source_offset": 13087432
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "TryGetInitCostDelta",
+      "token": 100730457,
+      "source_offset": 13087464
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "TryGetMinCostDelta",
+      "token": 100730458,
+      "source_offset": 13087496
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "get_minCostExtremeSetting",
+      "token": 100730459,
+      "source_offset": 13087528
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "TryGetCardCostDelta",
+      "token": 100730460,
+      "source_offset": 13087560
+    },
+    {
+      "type_id": 10282,
+      "type": "DeckModifier",
+      "name": "TryGetDeckBuff",
+      "token": 100730461,
+      "source_offset": 13087592
+    },
+    {
+      "type_id": 11121,
+      "type": "DeckModifierToAddMaxCost",
+      "name": ".ctor",
+      "token": 100737972,
+      "source_offset": 13327944
+    },
+    {
+      "type_id": 11121,
+      "type": "DeckModifierToAddMaxCost",
+      "name": "TryGetInitCostDelta",
+      "token": 100737973,
+      "source_offset": 13327976
+    },
+    {
+      "type_id": 11122,
+      "type": "DeckTalentToAddMaxCost",
+      "name": "AssignData",
+      "token": 100737968,
+      "source_offset": 13327816
+    },
+    {
+      "type_id": 11122,
+      "type": "DeckTalentToAddMaxCost",
+      "name": "CreateDeckModifier",
+      "token": 100737969,
+      "source_offset": 13327848
+    },
+    {
+      "type_id": 11122,
+      "type": "DeckTalentToAddMaxCost",
+      "name": ".ctor",
+      "token": 100737970,
+      "source_offset": 13327880
+    },
+    {
+      "type_id": 11122,
+      "type": "DeckTalentToAddMaxCost",
+      "name": "<>xLuaBaseProxy_AssignData",
+      "token": 100737971,
+      "source_offset": 13327912
+    }
+  ],
+  "finding": "天赋表明示编队初始费用精一加1、精二加2，潜能门槛均为0。官方干员天赋对象绑定 DeckTalentToAddMaxCost。派生修正类实际声明的计算入口名为 TryGetInitCostDelta。",
+  "cap_finding": "未发现修正费用上限的声明。该派生类只有构造函数与 TryGetInitCostDelta；仍缺少本版本方法体、调用点和热修复生效条件的核对。当前计算沿用关卡 maxCost，触顶附近的行为未经此项证据验证。",
+  "validation": "离线从官方发布成员复读根对象、子节点、组件与 MonoScript；复核长度、归档索引 SHA-256 和 ZIP CRC。干员包官方完整 MD5 匹配，匿名包官方只列四位标签，完整 MD5 是本地计算。方法仅核声明。"
+}

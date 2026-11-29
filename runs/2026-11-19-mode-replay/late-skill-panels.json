@@ -1,0 +1,274 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "video": "../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "time_base": "1/16000",
+  "button_roi": [
+    685,
+    348,
+    804,
+    468
+  ],
+  "interpretation": "每组保留技能面板仍可见与首次收起的相邻原片。confirmed_action由后续姿态、技力标记或再次点选核对。满费后时钟见post-cap-clock-result.json。",
+  "observations": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "STOP",
+      "pts": [
+        1014352,
+        1014880
+      ],
+      "dp": 35,
+      "phase": [
+        20,
+        21
+      ],
+      "logic_frames_if_natural_dp": [
+        2120,
+        2121
+      ]
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "visual_button": "STOP",
+      "pts": [
+        1237504,
+        1238032
+      ],
+      "dp": 58,
+      "phase": [
+        2,
+        2
+      ],
+      "logic_frames_if_natural_dp": [
+        2792,
+        2792
+      ]
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "READY",
+      "pts": [
+        1416352,
+        1416880
+      ],
+      "dp": 76,
+      "phase": [
+        4,
+        4
+      ],
+      "logic_frames_if_natural_dp": [
+        3334,
+        3334
+      ]
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "STOP",
+      "pts": [
+        1439840,
+        1440368
+      ],
+      "dp": 77,
+      "phase": [
+        13,
+        13
+      ],
+      "logic_frames_if_natural_dp": [
+        3373,
+        3373
+      ]
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "READY",
+      "pts": [
+        1747344,
+        1747872
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "activate",
+      "confirmation_pts": [
+        1753216,
+        1819424
+      ],
+      "scene_note": "暂停中显示READY，解除暂停后黑键变为蓝色技能姿态，下次选中显示STOP。"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "STOP",
+      "pts": [
+        1819424,
+        1819952
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "stop",
+      "confirmation_pts": [
+        1824224,
+        1840768
+      ],
+      "scene_note": "面板显示STOP，收起后蓝色效果短暂停留，随后黑键回到普通姿态。"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "visual_button": "READY",
+      "pts": [
+        1886688,
+        1887216
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "activate",
+      "confirmation_pts": [
+        1893088,
+        1901104
+      ],
+      "scene_note": "就绪标记转灰、球盾隐去，林开始挥剑。"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "READY",
+      "pts": [
+        2134928,
+        2135472
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "panel_only",
+      "confirmation_pts": [
+        2124784,
+        2152544,
+        2158960,
+        2162160
+      ],
+      "scene_note": "暂停中收起已就绪的黑键面板。恢复后黄色就绪标记持续，普通外观及普通红弹可见。下一次选中仍为READY。"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "visual_button": "STOP",
+      "pts": [
+        2347952,
+        2348480
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "stop",
+      "confirmation_pts": [
+        2344208,
+        2359696,
+        2360224,
+        2380512
+      ],
+      "scene_note": "暂停前面板显示STOP且林普攻在多目标上闪光，恢复后林收剑，随后常态球盾完整。"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "READY",
+      "pts": [
+        2406144,
+        2406672
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "activate",
+      "confirmation_pts": [
+        2404000,
+        2413072,
+        2413616,
+        2421088
+      ],
+      "scene_note": "暂停前面板READY，收起后头顶变灰，恢复时黑键进入蓝色技能姿态；重选时显示STOP。"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "STOP",
+      "pts": [
+        2434432,
+        2434960
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "stop",
+      "confirmation_pts": [
+        2432304,
+        2434960,
+        2439232,
+        2444576
+      ],
+      "scene_note": "STOP收起时保留片刻蓝色动画，随后恢复普通姿态、重新发出红弹。"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "visual_button": "READY",
+      "pts": [
+        2736608,
+        2737136
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "activate",
+      "confirmation_pts": [
+        2680016,
+        2737136,
+        2745136,
+        2760096
+      ],
+      "scene_note": "选择面板从49/50升到READY。收起后林进入开技动作，黄色就绪标记转灰，随后直击喷口。"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "visual_button": "READY",
+      "pts": [
+        2874880,
+        2875408
+      ],
+      "dp": 99,
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frames_if_natural_dp": null,
+      "confirmed_action": "activate",
+      "confirmation_pts": [
+        2863120,
+        2875408,
+        2877008,
+        2880752
+      ],
+      "scene_note": "黑键READY收起后黄色标记转灰，蓝色技能特效出现，持续至后续画面。"
+    }
+  ]
+}

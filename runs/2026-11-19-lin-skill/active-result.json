@@ -1,0 +1,547 @@
+{
+  "input": "runs/2026-11-19-mode-replay/later-buttons-request.json",
+  "stage": "CV-EX-7",
+  "scope": "conditional_lin_s3_attacks",
+  "life_points": {
+    "initial": 3,
+    "through_frame": 2047,
+    "life_min": 3,
+    "life_max": 3,
+    "events": [],
+    "defeat_possible": false,
+    "conditions": [
+      "complete_reviewed_damage_until_this_frame",
+      "no_external_healing_or_damage",
+      "normal_exit_no_temp_life_or_global_modifier"
+    ]
+  },
+  "joint_operators": [
+    {
+      "through_frame": 2047,
+      "stop": "horizon",
+      "finishes": [
+        {
+          "instance": "w0-f0-a0-n0",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 669,
+          "finished_by_frame": 669,
+          "scheduler_killed_by_frame": 669
+        },
+        {
+          "instance": "w0-f0-a0-n1",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 1002,
+          "finished_by_frame": 1002,
+          "scheduler_killed_by_frame": 1002
+        },
+        {
+          "instance": "w0-f0-a1-n0",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 1203,
+          "finished_by_frame": 1203,
+          "scheduler_killed_by_frame": 1203
+        },
+        {
+          "instance": "w0-f0-a2-n0",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 1364,
+          "finished_by_frame": 1364,
+          "scheduler_killed_by_frame": 1364
+        },
+        {
+          "instance": "w0-f1-a0-n0",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 1657,
+          "finished_by_frame": 1657,
+          "scheduler_killed_by_frame": 1657
+        },
+        {
+          "instance": "w0-f1-a1-n0",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 1858,
+          "finished_by_frame": 1858,
+          "scheduler_killed_by_frame": 1858
+        },
+        {
+          "instance": "w0-f1-a0-n1",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 2001,
+          "finished_by_frame": 2001,
+          "scheduler_killed_by_frame": 2001
+        }
+      ],
+      "unresolved_enemy_finishes": [],
+      "lin_hits": [
+        {
+          "frame": 1983,
+          "phase": "COROUTINES",
+          "kind": "lin_s3_direct_hit",
+          "start_frame": 1973,
+          "receiver_updates": {
+            "w0-f1-a0-n1": {
+              "damage_q32": [
+                12833361993600,
+                12833361993600
+              ],
+              "before_q32": [
+                15367393196033,
+                15367393196033
+              ],
+              "after_q32": [
+                2534031202433,
+                2534031202433
+              ],
+              "kill": "none"
+            }
+          },
+          "device_hits": [
+            "trap_124_eradio#1",
+            "trap_124_eradio#2",
+            "trap_124_eradio#3"
+          ],
+          "kill_refresh_possible": false
+        },
+        {
+          "frame": 2043,
+          "phase": "COROUTINES",
+          "kind": "lin_s3_direct_hit",
+          "start_frame": 2033,
+          "receiver_updates": {},
+          "device_hits": [
+            "trap_124_eradio#1",
+            "trap_124_eradio#2",
+            "trap_124_eradio#3"
+          ],
+          "kill_refresh_possible": false
+        }
+      ]
+    }
+  ],
+  "lin_s3": {
+    "status": "conditional_lin_s3_attacks",
+    "profile": {
+      "status": "lin_s3_profile",
+      "ability": "MeleeAttack",
+      "range_id": "x-2",
+      "clip": "Skill_3_Attack_A",
+      "baked_event_seconds": 0.333333,
+      "ticks_to_event": 10,
+      "interval_frames": 60,
+      "target_snapshot": "cast_start",
+      "target_limit": null,
+      "target_motion": [
+        "ground",
+        "fly"
+      ],
+      "damage_type": "MAGICAL",
+      "delivery": "direct",
+      "attack_inputs": {
+        "base": 849,
+        "max_trust": 70,
+        "potential": 0,
+        "module": 77.0,
+        "skill_add_ratio": 2.0
+      },
+      "direct_attack_q32": 12833362280448,
+      "shatter_attack_q32": 12833362280448,
+      "barrier_threshold_q32": 2576980377600,
+      "stun_seconds": 1.0,
+      "stun_object_ticks": 31,
+      "broken_barrier_recovery_seconds": 8.0,
+      "kill_refresh": {
+        "refresh_seconds": 0.20000000298023224,
+        "max_refreshes_per_direct_attack": 1,
+        "when_active": "area_stun_then_arts_and_retain_barrier",
+        "when_disabled": "restore_without_area_hit",
+        "shatter_selection": "rescan_current_skill_range_at_shatter",
+        "direct_kill_trigger": "Attack",
+        "incoming_hit_priority": 0,
+        "incoming_break_order": "after_incoming_damage",
+        "explosion_can_trigger_kill_refresh": false,
+        "minimum_object_ticks_to_expiry": 7
+      }
+    },
+    "cells": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "device_sp": {
+      "conditions": [
+        "direct_lin_attacks_only_no_other_hits_including_conditional_shatters",
+        "unmodified_natural_recovery_uninterrupted_vent_channel"
+      ],
+      "devices": {
+        "trap_124_eradio#1": {
+          "casts": [
+            1501
+          ],
+          "hits": [
+            {
+              "frame": 1983,
+              "phase": "after_objects",
+              "before": 6,
+              "after": 8,
+              "stopped": false
+            },
+            {
+              "frame": 2043,
+              "phase": "after_objects",
+              "before": 10,
+              "after": 12,
+              "stopped": false
+            }
+          ],
+          "final_sp": 12,
+          "recovery_per_hit": 2.0
+        },
+        "trap_124_eradio#2": {
+          "casts": [
+            1501
+          ],
+          "hits": [
+            {
+              "frame": 1983,
+              "phase": "after_objects",
+              "before": 6,
+              "after": 8,
+              "stopped": false
+            },
+            {
+              "frame": 2043,
+              "phase": "after_objects",
+              "before": 10,
+              "after": 12,
+              "stopped": false
+            }
+          ],
+          "final_sp": 12,
+          "recovery_per_hit": 2.0
+        },
+        "trap_124_eradio#3": {
+          "casts": [
+            1501
+          ],
+          "hits": [
+            {
+              "frame": 1983,
+              "phase": "after_objects",
+              "before": 6,
+              "after": 8,
+              "stopped": false
+            },
+            {
+              "frame": 2043,
+              "phase": "after_objects",
+              "before": 10,
+              "after": 12,
+              "stopped": false
+            }
+          ],
+          "final_sp": 12,
+          "recovery_per_hit": 2.0
+        }
+      },
+      "direct_hits": [
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        }
+      ],
+      "shatter_hits": []
+    },
+    "activations": [
+      {
+        "button_frame": 1964,
+        "cast_frame": 1971,
+        "mode_buff_frame": 1972,
+        "first_search_frame": 1973,
+        "through_frame": 2047,
+        "conditional_attacks": [
+          {
+            "start_frame": 1973,
+            "selected_if_eligible": [
+              "w0-f1-a0-n1"
+            ],
+            "baked_event_frame": 1982,
+            "unlocated_possible_targets": [],
+            "persistent_device_targets": [
+              "trap_124_eradio#1",
+              "trap_124_eradio#2",
+              "trap_124_eradio#3"
+            ],
+            "impact_frame": 1983,
+            "damage_if_alive_and_selectable": {
+              "w0-f1-a0-n1": [
+                {
+                  "resistance": 0.0,
+                  "damage_q32": 12833361993600,
+                  "hp_after_if_previously_full_q32": 12936441782400,
+                  "lethal_if_pre_hit_hp_at_most_q32": 12833362036550
+                }
+              ]
+            },
+            "on_any_direct_kill": {
+              "max_refreshes": 1,
+              "delay_seconds": 0.20000000298023224,
+              "on_active": "area_stun_then_arts_and_retain_barrier",
+              "on_disabled": "restore_without_area_hit"
+            },
+            "refresh_if_direct_kill": {
+              "selection_frame": 1991,
+              "unknown_birth_order": false,
+              "impacts": [
+                {
+                  "source": "shatter",
+                  "start_frame": 1991,
+                  "impact_frame": 1991,
+                  "selected_if_eligible": [
+                    "w0-f1-a0-n1"
+                  ],
+                  "unlocated_possible_targets": [],
+                  "persistent_device_targets": []
+                },
+                {
+                  "source": "shatter",
+                  "start_frame": 1991,
+                  "impact_frame": 1992,
+                  "selected_if_eligible": [],
+                  "unlocated_possible_targets": [],
+                  "persistent_device_targets": [
+                    "trap_124_eradio#1",
+                    "trap_124_eradio#2",
+                    "trap_124_eradio#3"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "start_frame": 2033,
+            "selected_if_eligible": [],
+            "baked_event_frame": 2042,
+            "unlocated_possible_targets": [],
+            "persistent_device_targets": [
+              "trap_124_eradio#1",
+              "trap_124_eradio#2",
+              "trap_124_eradio#3"
+            ],
+            "impact_frame": 2043,
+            "damage_if_alive_and_selectable": {}
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      "maximum_trust_no_external_attack_or_speed_modifiers",
+      "selected_geometric_candidates_are_still_alive_targetable_and_not_intercepted",
+      "free_motion_is_unchanged_by_unmodeled_vent_slow_blocking_and_previous_stuns",
+      "each_cast_requires_a_persistent_device_or_surviving_selectable_candidate_at_admission",
+      "mode_and_caster_survive_to_impact",
+      "prior_hp_and_barrier_state_required_to_commit_kill_and_shatter"
+    ],
+    "joint_coverage": {
+      "through_frame": 2047,
+      "button_frame": 1964,
+      "conditions": [
+        "first_activation_agrees_across_all_lins_received_sp_branches",
+        "persistent_targetable_heat_vent",
+        "no_blocking_and_only_reviewed_enemy_abilities_on_highland",
+        "incoming_vents_do_not_break_barrier"
+      ]
+    },
+    "shared_life_through_frame": 2047
+  },
+  "source_keys": {
+    "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+    "lin_skill_animation": {
+      "archive": "lpack_crart2.dat",
+      "member": "chararts/char_4080_lin.ab",
+      "sha256": "2802c8a96c6436c106df64b67ad8e38c82e1d8ef0e57d165a475ead554afb6ba",
+      "official_md5": "def529856c625e42c5fa2bd014af338c",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/skins/character/char_4080_lin/defaultskin.prefab",
+      "root_path_id": -8514618724389882714,
+      "component_path_id": -1861021116310555482,
+      "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+      "skeletons": {
+        "front": "b3173458e00b8f0ba1dc6c2eb73241c18cdb717d6873051105274532fb281768",
+        "back": "f8b3f9fd87445c6922990fcdc91ae7555dda682b6f319c9e1019a0b20cc7556a"
+      }
+    },
+    "lin_s3_kill_refresh": {
+      "templates": {
+        "archive": "config_buff_template_holder.dat",
+        "member": "config/buff_template_holder.ab",
+        "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+        "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "skill": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]skills.ab",
+        "sha256": "1bd592399ad8b54aff029075ceb3c616c36d6bd2151f9a7fdae19bfca7846755",
+        "official_md5": "0de606ec99b3a9217a1fe791a260ce76",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "skill_selector_id": 2861647148618614254,
+      "skill_selector_name": "lin_t_1_s_3_selector"
+    },
+    "lin_target_devices": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -7838627302991765619
+      }
+    },
+    "lin_target_device_talent": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -2981399925274812531
+      }
+    },
+    "lin_target_device_radius": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -101048380401033331
+      }
+    }
+  }
+}

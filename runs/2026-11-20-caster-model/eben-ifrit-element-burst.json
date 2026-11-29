@@ -1,0 +1,1283 @@
+{
+  "loadout": {
+    "operator_id": "char_4046_ebnhlz",
+    "name": "黑键",
+    "branch": "mystic",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 3,
+    "skill_id": "skchr_ebnhlz_3",
+    "skill_level": 10,
+    "skill_row": {
+      "name": "寂静之声",
+      "rangeId": null,
+      "description": "攻击速度<@ba.vup>+{attack_speed}</>，攻击力<@ba.vup>+{atk:0%}</>，只以精英或领袖敌人为攻击目标，第一天赋的伤害加成提升至原本的<@ba.vup>{talent_scale_multiplier:0%}</>\\n<@ba.rem>可主动关闭技能（期间可随时停止技能）</>",
+      "skillType": "MANUAL",
+      "durationType": "NONE",
+      "spData": {
+        "spType": "INCREASE_WITH_TIME",
+        "levelUpCost": null,
+        "maxChargeTime": 1,
+        "spCost": 20,
+        "initSp": 10,
+        "increment": 1.0
+      },
+      "prefabId": "skchr_ebnhlz_3",
+      "duration": 30.0,
+      "blackboard": [
+        {
+          "key": "attack_speed",
+          "value": 80.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 0.65,
+          "valueStr": null
+        },
+        {
+          "key": "talent_scale_multiplier",
+          "value": 1.4,
+          "valueStr": null
+        }
+      ]
+    },
+    "skill_binding": {
+      "skillId": "skchr_ebnhlz_3",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 28800,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 8,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31044",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31023",
+              "count": 7,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 57600,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 12,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30094",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30074",
+              "count": 9,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 86400,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 15,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30145",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31044",
+              "count": 4,
+              "type": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_2",
+        "level": 1
+      }
+    },
+    "base_range": {
+      "id": "3-14",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 1,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": -1,
+          "col": 1
+        },
+        {
+          "row": -1,
+          "col": 2
+        },
+        {
+          "row": -1,
+          "col": 3
+        }
+      ]
+    },
+    "skill_range": null,
+    "base_talents": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 0,
+        "prefabKey": "1",
+        "name": "强弱法",
+        "description": "储存的攻击能量造成的伤害提升至135%，可额外储存1份只用于攻击精英或领袖敌人的攻击能量",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "atk_scale",
+            "value": 1.35,
+            "valueStr": null
+          },
+          {
+            "key": "times_2",
+            "value": 1.0,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      },
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 4,
+        "prefabKey": "2",
+        "name": "倚音",
+        "description": "若攻击目标周围没有其他敌人，攻击对其额外造成相当于攻击力17%<@ba.talpu>（+2%）</>的法术伤害",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "atk_scale",
+            "value": 0.17,
+            "valueStr": null
+          },
+          {
+            "key": "cnt",
+            "value": 0.0,
+            "valueStr": null
+          },
+          {
+            "key": "range_radius",
+            "value": 1.1,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      }
+    ],
+    "base_traits": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_0",
+          "level": 1
+        },
+        "requiredPotentialRank": 0,
+        "blackboard": [
+          {
+            "key": "times",
+            "value": 3.0,
+            "valueStr": null
+          }
+        ],
+        "overrideDescripton": null,
+        "prefabKey": null,
+        "rangeId": null
+      }
+    ],
+    "base_attributes": {
+      "atk": 1602.0,
+      "def": 135,
+      "maxHp": 1678,
+      "magicResistance": 20.0,
+      "attackSpeed": 100.0,
+      "cost": 23.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 3.0,
+      "blockCnt": 1
+    },
+    "panel_attributes": {
+      "atk": 1726.0,
+      "def": 135,
+      "maxHp": 1678,
+      "magicResistance": 25.0,
+      "attackSpeed": 100.0,
+      "cost": 23.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 3.0,
+      "blockCnt": 1
+    },
+    "module": "uniequip_004_ebnhlz",
+    "module_level": 3,
+    "module_ids": [
+      "uniequip_004_ebnhlz"
+    ],
+    "module_phase": {
+      "equipLevel": 3,
+      "parts": [
+        {
+          "resKey": null,
+          "target": "DISPLAY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": null
+          },
+          "overrideTraitDataBundle": {
+            "candidates": [
+              {
+                "additionalDescription": "造成法术伤害时附带相当于<@ba.vup>8%</>伤害的<$ba.dt.apoptosis2>凋亡损伤</>",
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "blackboard": [],
+                "overrideDescripton": null,
+                "prefabKey": null,
+                "rangeId": null
+              }
+            ]
+          }
+        },
+        {
+          "resKey": "ebnhlz_equip_3_3_p1",
+          "target": "TALENT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "",
+                "talentIndex": -1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "10",
+                "name": null,
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "ep_damage_ratio",
+                    "value": 0.08,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": true
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        },
+        {
+          "resKey": "ebnhlz_equip_3_3_p2",
+          "target": "TALENT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "若攻击目标周围没有其他敌人，攻击对其额外造成相当于攻击力30%的法术伤害；若攻击目标处于<$ba.dt.apoptosis2>凋亡损伤</>爆发期间，攻击对其额外造成相当于攻击力30%的元素伤害",
+                "talentIndex": 1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "2",
+                "name": "倚音",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk_scale",
+                    "value": 0.3,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "cnt",
+                    "value": 0.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "range_radius",
+                    "value": 1.1,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "element_atk_scale",
+                    "value": 0.3,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              },
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "若攻击目标周围没有其他敌人，攻击对其额外造成相当于攻击力32%<@ba.talpu>（+2%）</>的法术伤害；若攻击目标处于<$ba.dt.apoptosis2>凋亡损伤</>爆发期间，攻击对其额外造成相当于攻击力30%的元素伤害",
+                "talentIndex": 1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 4,
+                "prefabKey": "2",
+                "name": "倚音",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk_scale",
+                    "value": 0.32,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "cnt",
+                    "value": 0.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "range_radius",
+                    "value": 1.1,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "element_atk_scale",
+                    "value": 0.3,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        }
+      ],
+      "attributeBlackboard": [
+        {
+          "key": "atk",
+          "value": 124.0,
+          "valueStr": null
+        },
+        {
+          "key": "magic_resistance",
+          "value": 5.0,
+          "valueStr": null
+        }
+      ],
+      "tokenAttributeBlackboard": {}
+    },
+    "module_info": {
+      "uniEquipId": "uniequip_004_ebnhlz",
+      "uniEquipName": "朽坏传承",
+      "uniEquipIcon": "uniequip_004_ebnhlz",
+      "uniEquipDesc": "“你对这地方就这么留恋？”\n阳光穿透窗户投射进来，玻璃把它的暖意过滤得干净，把它变得和自己一样冰冷又肮脏。\n“这间前厅和我印象里一样，不算很大，只不过现在这里的霉味比之前更加难闻，不是吗？”\n黑键走过空荡荡的前厅。厅中值钱的家具陈设，要么已经被逃离高塔的仆从们偷走变卖，要么因为实在太贵重而被弃置。黑键看出曾有人试图搬动那台大得夸张的钢琴，但不知为何最终作罢，他的尝试在地板上留下了明显的划痕。滑稽，可恨。墙上布满灰尘和霉斑，已经看不见底下的图案。唯一熟悉的是嵌在墙上的壁炉。柴薪的灰烬上覆盖着一层新的尘埃，仍然堆在炉中，就像黑键离开的时候那样。\n“在你走之后，炉火已经很久没有再燃起，所以浮尘和朽坏很轻松地占领了这个地方。这就是你走之后，这里发生的事情。”\n黑键走到了壁炉前，他好像还记得壁炉里曾经燃烧着的样子，这里曾经有火，曾经有温暖，但现在它是丑陋的巨口，吞吐的只有黑暗。黑键扬起手，拨开面前的浊气，为自己争取了短暂的清新。\n“这样有用吗？再过五秒、十秒，污浊的空气又会重新充满你的鼻腔。”\n黑键抽出法杖。源石骰子漂浮起来，飞旋形成稳定的轨道，散发出光和热。\n“你当然可以这么做。扬起一阵风、召来一团火对你来说都不算什么难事，它们能帮你吹散浮尘、烧却腐朽，你已经在试着这么做了，你已经取得了一些成效。”\n黑键沉默，他收起法杖，源石骰子落回手心。他俯身，壁炉中的黑暗凝视着他。\n“但它们还是会回来，不是吗？你可以抵抗，你可以拒绝，你可以拼尽全力让黑暗不能再靠近你，你已经和它们战斗了太长时间。你可以选择拨开浊气，你可以选择离开乌提卡，你可以选择躲得越远越好。你可以点起无数次微光，但永远无法把长夜变成白昼。”\n黑键伸手探进灰烬当中，他拾起一段未燃尽的枯枝。\n“衰朽正慢慢爬满这间前厅，直到攀上你的身体和精神，就像它们侵蚀你的父母，还有他们之前、这座高塔的每一个主人一样。”\n“不！”从大脑深处诞生的晕眩瞬间占据了所有的意识，黑键视野模糊，那个声音嘲笑得响亮。\n焦黑的枯枝抽出同样焦黑的新芽，它穿过黑键的手掌，绕过黑键的手腕，缠上黑键的手臂。它生出刺，刺穿皮肤，刺进黑键的骨髓。鲜血涌出，顺着枯枝淌下，跌进黑暗，渗入余烬。\n“乌提卡的血脉是黑暗中的枯枝，衰朽和枯萎终要到来。你挣脱不了。”\n黑键睁开双眼，枯枝不在手中，手臂上落了一层薄薄的灰，没有伤口，鲜血仍在皮肤之下流动。脉搏的鼓动似乎提示着刚才的一切都是幻象。幻象，不要再给我更多幻象。\n“不。”黑键终于不再沉默，“我知道衰朽和枯萎终将占据乌提卡的枝与叶，我知道只要你还借着我的身体阴魂不散，这噩梦就永远不会结束。\n“但这些腐朽，这些早该灭亡的陈词滥调已经流连了太久。”\n黑键凝视壁炉中的黑暗。那段焦黑的枯枝躺在面前的余烬上，它沾满鲜血，它浸润黑土壤。鲜血沁入干裂的缝隙，先是热，然后是火星，接着火花在干枯的枝头噼啪作响。顷刻之间，火花汇聚成了黑色的火苗，吞噬了整根枯枝。余烬重新开始燃烧。\n“它将如此终结。它将如此画上句号。”\n壁炉中燃起了比黑暗更深邃的黑色火焰，焦黑的枯枝发出的光芒蔓延在整个前厅。那个声音终于不再嘲弄，那个声音终于不再作答。\n“让我去会一会那所谓的无情权威。”",
+      "typeIcon": "msc-d",
+      "typeName1": "MSC",
+      "typeName2": "D",
+      "equipShiningColor": "red",
+      "showEvolvePhase": "PHASE_2",
+      "unlockEvolvePhase": "PHASE_2",
+      "charId": "char_4046_ebnhlz",
+      "tmplId": null,
+      "showLevel": 1,
+      "unlockLevel": 60,
+      "missionList": [
+        "uniequip_004_ebnhlz_1",
+        "uniequip_004_ebnhlz_2"
+      ],
+      "unlockFavors": {
+        "1": 0,
+        "2": 2732,
+        "3": 10070
+      },
+      "itemCost": {
+        "1": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30115",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 80000,
+            "type": "GOLD"
+          }
+        ],
+        "2": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_1",
+            "count": 60,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30145",
+            "count": 3,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 100000,
+            "type": "GOLD"
+          }
+        ],
+        "3": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_2",
+            "count": 20,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30125",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 120000,
+            "type": "GOLD"
+          }
+        ]
+      },
+      "type": "ADVANCED",
+      "uniEquipGetTime": 1696737600,
+      "uniEquipShowEnd": 1698811200,
+      "charEquipOrder": 3,
+      "hasUnlockMission": true,
+      "isSpecialEquip": false,
+      "specialEquipDesc": null,
+      "specialEquipColor": null,
+      "charColor": "#ae141d"
+    }
+  },
+  "prts": {
+    "name": "黑键",
+    "source": {
+      "title": "黑键",
+      "revision": 450494,
+      "page_id": 41752,
+      "url": "https://prts.wiki/api.php?action=parse&page=%E9%BB%91%E9%94%AE&prop=text%7Crevid&format=json&formatversion=2",
+      "sha256": "45bf27df2e2c208233d83db86bf55b24df038d78ac923699dc361b1f780b3f21",
+      "snapshot": "runs/2026-11-18-phase1d/prts/char_4046_ebnhlz/response.json",
+      "permalink": "https://prts.wiki/index.php?oldid=450494",
+      "retrieved_at": "2026-11-18T01:28:19.622510+00:00"
+    },
+    "branch": "秘术师",
+    "trait": "攻击造成法术伤害，在找不到攻击目标时可以将攻击能量储存起来之后一齐发射（最多3个）",
+    "branch_notes": [
+      "可对空。 能量储存与攻击占用相同的攻击间隔：在进行攻击判定时，若范围内存在有效目标，则进行普通攻击；若无有效目标且能量储存数未满，则改为储存一份攻击能量（属于攻击行为）；仅没有有效目标，且能量储存数已满的情况下才进入待机状态。 攻击被打断且弹道未能成功生成的情况下，储存的能量不会被消耗。 由储存能量形成的弹道造成攻击力100%的法术普通伤害"
+    ],
+    "talent_notes": {
+      "第一天赋": [
+        "通常情况下此“额外攻击能量”将在特性能量全部储存完毕后再尝试储存"
+      ],
+      "第二天赋": [
+        "判定范围半径1.1（按中点判定），主攻击与每个攻击能量分别独立触发；可以攻击的装置类不影响判定。",
+        "<Y模组>天赋判定范围内有其他敌人的场合，额外伤害的影响对象不包括主目标",
+        "<Δ模组>模组额外效果后于天赋原有的法术伤害效果处理"
+      ]
+    },
+    "skill": {
+      "id": "skchr_ebnhlz_3",
+      "name": "寂静之声",
+      "description_m3": "攻击速度+80，攻击力+65%，只以精英或领袖敌人为攻击目标，第一天赋的伤害加成提升至原本的140% 可主动关闭技能（期间可随时停止技能）",
+      "notes": [
+        "技能开始时将所有攻击能量转换为精英攻击能量，技能期间只生成精英攻击能量；技能结束时精英攻击能量会保留最多1份，溢出部分转换为普通的攻击能量",
+        "天赋伤害加成与第一天赋数值直接做乘法计算"
+      ],
+      "footnotes": []
+    },
+    "module": {
+      "id": "uniequip_004_ebnhlz",
+      "name": "朽坏传承",
+      "level": 3,
+      "stage_changes_before_potential": {
+        "1": "特性追加：造成法术伤害时附带相当于8%伤害的凋亡损伤 ※旧日残影造成的伤害也可以附加相应的凋亡损伤",
+        "2": "天赋【倚音】更新 若攻击目标周围没有其他敌人，攻击对其额外造成相当于攻击力24%的法术伤害；若攻击目标处于凋亡损伤爆发期间，攻击对其额外造成相当于攻击力20%的元素伤害",
+        "3": "天赋【倚音】更新 若攻击目标周围没有其他敌人，攻击对其额外造成相当于攻击力30%的法术伤害；若攻击目标处于凋亡损伤爆发期间，攻击对其额外造成相当于攻击力30%的元素伤害"
+      }
+    }
+  },
+  "events": [
+    {
+      "input": {
+        "kind": "enemy_elements",
+        "frame": 11,
+        "end_frame": 13,
+        "receiver_object_uid": 20,
+        "enemy": {
+          "enemy_level": "ELITE",
+          "hp_q32": 214748364800000,
+          "base_arts_resistance_q32": 0
+        },
+        "source_loadouts": {
+          "伊芙利特": {
+            "operator": "伊芙利特",
+            "skill": 2,
+            "module": "D"
+          }
+        },
+        "hits": [
+          {
+            "frame": 11,
+            "tick_owner_uid": 30,
+            "source": "char_4046_ebnhlz",
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 4209067950080
+          },
+          {
+            "frame": 11,
+            "tick_owner_uid": 30,
+            "source": "伊芙利特",
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 4209067950080
+          },
+          {
+            "frame": 12,
+            "phase": "coroutines",
+            "source": "伊芙利特",
+            "kind": "ifrit_delta_hit",
+            "ability": "attack_hit",
+            "actual_attack_q32": 4660039516160,
+            "arts_resistance_before_fire_q32": 0
+          },
+          {
+            "tick_owner_uid": 31,
+            "source": "char_4046_ebnhlz",
+            "kind": "eben_delta_projectile",
+            "mode": "Default",
+            "projectile": "main",
+            "target_center": [
+              1,
+              3
+            ],
+            "other_living_centers": [],
+            "flight": {
+              "launch_frame": 9,
+              "origin": [
+                2,
+                1.15,
+                0
+              ],
+              "target_mounts": [
+                [
+                  3,
+                  1.15,
+                  0
+                ],
+                [
+                  3,
+                  1.15,
+                  0
+                ],
+                [
+                  3,
+                  1.15,
+                  0
+                ],
+                [
+                  3,
+                  1.15,
+                  0
+                ]
+              ],
+              "round_position": true
+            }
+          }
+        ]
+      },
+      "result": {
+        "events": [
+          {
+            "frame": 11,
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 4209067950080,
+            "remaining_ep_q32": 85899345920,
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 0
+          },
+          {
+            "frame": 11,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 4209067950080,
+            "remaining_ep_q32": 85899345920,
+            "packet_source": "伊芙利特",
+            "packet_index": 1
+          },
+          {
+            "frame": 12,
+            "kind": "arts_hp",
+            "damage_q32": 2372196230881,
+            "hp_after_q32": 212376168569119,
+            "source": "ebnhlz_t_2",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 12,
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 189775694228,
+            "remaining_ep_q32": 0,
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 12,
+            "kind": "burst_start",
+            "element": "DARK",
+            "duration_q32": 64424509440,
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 12,
+            "kind": "elemental_hp",
+            "source": "ebnhlz_e_004[t_2_ele]",
+            "base_q32": 2223934154240,
+            "damage_q32": 2223934104531,
+            "hp_after_q32": 210152234464588,
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 12,
+            "kind": "arts_hp",
+            "damage_q32": 7413113387200,
+            "hp_after_q32": 202739121077388,
+            "source": "projectile_chr_ebnhlz",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 12,
+            "kind": "buildup_blocked",
+            "element": "DARK",
+            "reason": "break_recovery",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 12,
+            "kind": "arts_hp",
+            "damage_q32": 11650098530000,
+            "hp_after_q32": 191089022547388,
+            "packet_source": "伊芙利特",
+            "packet_index": 2
+          },
+          {
+            "frame": 12,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "break_recovery",
+            "packet_source": "伊芙利特",
+            "packet_index": 2
+          },
+          {
+            "frame": 13,
+            "kind": "elemental_hp",
+            "source": "DARK",
+            "base_q32": 3435973836800,
+            "damage_q32": 3435973760000,
+            "hp_after_q32": 187653048787388
+          }
+        ],
+        "receiver": {
+          "hp_q32": 187653048787388,
+          "max_ep_q32": 4294967296000,
+          "remaining_ep_q32": {
+            "SANITY": 9544363000,
+            "WATER": 9544363000,
+            "FIRE": 9544363000,
+            "DARK": 9544363000,
+            "ANGER": 9544363000
+          },
+          "min_ep_type": "SANITY",
+          "burst": "DARK",
+          "def_add_q32": 0,
+          "arts_resistance_add_q32": 0,
+          "atk_ratio_q32": -2147483648,
+          "attack_speed_add_q32": 0
+        },
+        "sources": {
+          "server": "zh_CN",
+          "source": "Kengxxiao/ArknightsGameData community CN data export",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+          "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+          "files": {
+            "zh_CN/gamedata/excel/character_table.json": {
+              "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+              "bytes": 15587745
+            },
+            "zh_CN/gamedata/excel/skill_table.json": {
+              "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+              "bytes": 11823193
+            },
+            "zh_CN/gamedata/excel/uniequip_table.json": {
+              "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+              "bytes": 3446627
+            },
+            "zh_CN/gamedata/excel/battle_equip_table.json": {
+              "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+              "bytes": 5875734
+            },
+            "zh_CN/gamedata/excel/range_table.json": {
+              "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+              "bytes": 53865
+            },
+            "zh_CN/gamedata/bakemuzzledata/character/char_4046_ebnhlz_defaultskin.json": {
+              "sha256": "392c63d7fb480c48d324b33d6a49007e8af59d5a126fafdc17148a7a441963c9",
+              "bytes": 1105066
+            },
+            "zh_CN/gamedata/battle/buff_template_data.json": {
+              "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+              "bytes": 30929934
+            },
+            "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+              "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+              "bytes": 709
+            },
+            "zh_CN/gamedata/buff_table.json": {
+              "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+              "bytes": 179395
+            },
+            "zh_CN/gamedata/bakemuzzledata/character/char_134_ifrit_defaultskin.json": {
+              "sha256": "1dc1a09ce867c8c648905554481beb7529d027cde7ea3e385c90c59044e306a0",
+              "bytes": 89368
+            }
+          },
+          "official_prefabs": {},
+          "time_manager": {
+            "member": "assets/bin/Data/globalgamemanagers",
+            "path_id": 8,
+            "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+          },
+          "mystic_main_damage_Default": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": -1072699159664382092
+            }
+          },
+          "mystic_stored_damage_Default": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": 7662485925147127668
+            }
+          },
+          "mystic_base_hit_attachment": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": -2693425147159302284
+            }
+          },
+          "mystic_damage_dataflow": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": 8125442981595459444
+            }
+          },
+          "ordinary_projectiles": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/prefabs/[uc]projectiles.ab",
+            "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+            "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+          }
+        },
+        "conditions": [
+          "ordinary_initialized_enemy",
+          "no_other_hp_or_element_modifiers",
+          "normal_break_recovery_speed",
+          "native_object_tick_order"
+        ],
+        "projectile_trajectories": [
+          {
+            "packet_index": 3,
+            "source": "char_4046_ebnhlz",
+            "status": "reached",
+            "scope": "active_movement_until_spatial_reach",
+            "projectile": "projectile_chr_ebnhlz",
+            "movement": "AdvancedMovement",
+            "speed": 10.0,
+            "first_move_frame": 10,
+            "reach_frame": 12,
+            "conditions": [
+              "valid_target_and_source",
+              "no_speed_modifier_timeout_stop_or_early_collision"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "kind": "enemy_elements",
+        "frame": 11,
+        "end_frame": 13,
+        "receiver_object_uid": 20,
+        "enemy": {
+          "enemy_level": "ELITE",
+          "hp_q32": 214748364800000,
+          "base_arts_resistance_q32": 0
+        },
+        "source_loadouts": {
+          "伊芙利特": {
+            "operator": "伊芙利特",
+            "skill": 2,
+            "module": "D"
+          }
+        },
+        "hits": [
+          {
+            "frame": 11,
+            "tick_owner_uid": 30,
+            "source": "char_4046_ebnhlz",
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 4209067950080
+          },
+          {
+            "frame": 11,
+            "tick_owner_uid": 30,
+            "source": "伊芙利特",
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 4209067950080
+          },
+          {
+            "frame": 12,
+            "phase": "coroutines",
+            "source": "伊芙利特",
+            "kind": "ifrit_delta_hit",
+            "ability": "attack_hit",
+            "actual_attack_q32": 4660039516160,
+            "arts_resistance_before_fire_q32": 0
+          },
+          {
+            "tick_owner_uid": 31,
+            "source": "char_4046_ebnhlz",
+            "kind": "eben_delta_projectile",
+            "mode": "Default",
+            "projectile": "main",
+            "target_center": [
+              1,
+              3
+            ],
+            "other_living_centers": [],
+            "flight": {
+              "launch_frame": 9,
+              "origin": [
+                1.65,
+                1.15,
+                0
+              ],
+              "target_mounts": [
+                [
+                  3,
+                  1.15,
+                  0
+                ],
+                [
+                  3,
+                  1.15,
+                  0
+                ],
+                [
+                  3,
+                  1.15,
+                  0
+                ],
+                [
+                  3,
+                  1.15,
+                  0
+                ]
+              ],
+              "round_position": true
+            }
+          }
+        ]
+      },
+      "result": {
+        "events": [
+          {
+            "frame": 11,
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 4209067950080,
+            "remaining_ep_q32": 85899345920,
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 0
+          },
+          {
+            "frame": 11,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 4209067950080,
+            "remaining_ep_q32": 85899345920,
+            "packet_source": "伊芙利特",
+            "packet_index": 1
+          },
+          {
+            "frame": 12,
+            "kind": "arts_hp",
+            "damage_q32": 11650098530000,
+            "hp_after_q32": 203098266270000,
+            "packet_source": "伊芙利特",
+            "packet_index": 2
+          },
+          {
+            "frame": 12,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 932007861568,
+            "remaining_ep_q32": 0,
+            "packet_source": "伊芙利特",
+            "packet_index": 2
+          },
+          {
+            "frame": 12,
+            "kind": "burst_start",
+            "element": "FIRE",
+            "duration_q32": 42949672960,
+            "packet_source": "伊芙利特",
+            "packet_index": 2
+          },
+          {
+            "frame": 12,
+            "kind": "elemental_hp",
+            "source": "FIRE",
+            "base_q32": 30064771072000,
+            "damage_q32": 30064770400000,
+            "hp_after_q32": 173033495870000,
+            "packet_source": "伊芙利特",
+            "packet_index": 2
+          },
+          {
+            "frame": 13,
+            "kind": "arts_hp",
+            "damage_q32": 2372196230881,
+            "hp_after_q32": 170661299639119,
+            "source": "ebnhlz_t_2",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 13,
+            "kind": "buildup_blocked",
+            "element": "DARK",
+            "reason": "break_recovery",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 13,
+            "kind": "arts_hp",
+            "damage_q32": 7413113387200,
+            "hp_after_q32": 163248186251919,
+            "source": "projectile_chr_ebnhlz",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          },
+          {
+            "frame": 13,
+            "kind": "buildup_blocked",
+            "element": "DARK",
+            "reason": "break_recovery",
+            "packet_source": "char_4046_ebnhlz",
+            "packet_index": 3
+          }
+        ],
+        "receiver": {
+          "hp_q32": 163248186251919,
+          "max_ep_q32": 4294967296000,
+          "remaining_ep_q32": {
+            "SANITY": 14316544000,
+            "WATER": 14316544000,
+            "FIRE": 14316544000,
+            "DARK": 14316544000,
+            "ANGER": 14316544000
+          },
+          "min_ep_type": "SANITY",
+          "burst": "FIRE",
+          "def_add_q32": 0,
+          "arts_resistance_add_q32": -85899345920,
+          "atk_ratio_q32": 0,
+          "attack_speed_add_q32": 0
+        },
+        "sources": {
+          "server": "zh_CN",
+          "source": "Kengxxiao/ArknightsGameData community CN data export",
+          "commit": "7e560050b03c34661db1d322d008733072352b2a",
+          "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+          "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+          "files": {
+            "zh_CN/gamedata/excel/character_table.json": {
+              "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+              "bytes": 15587745
+            },
+            "zh_CN/gamedata/excel/skill_table.json": {
+              "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+              "bytes": 11823193
+            },
+            "zh_CN/gamedata/excel/uniequip_table.json": {
+              "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+              "bytes": 3446627
+            },
+            "zh_CN/gamedata/excel/battle_equip_table.json": {
+              "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+              "bytes": 5875734
+            },
+            "zh_CN/gamedata/excel/range_table.json": {
+              "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+              "bytes": 53865
+            },
+            "zh_CN/gamedata/bakemuzzledata/character/char_4046_ebnhlz_defaultskin.json": {
+              "sha256": "392c63d7fb480c48d324b33d6a49007e8af59d5a126fafdc17148a7a441963c9",
+              "bytes": 1105066
+            },
+            "zh_CN/gamedata/battle/buff_template_data.json": {
+              "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+              "bytes": 30929934
+            },
+            "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+              "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+              "bytes": 709
+            },
+            "zh_CN/gamedata/buff_table.json": {
+              "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+              "bytes": 179395
+            },
+            "zh_CN/gamedata/bakemuzzledata/character/char_134_ifrit_defaultskin.json": {
+              "sha256": "1dc1a09ce867c8c648905554481beb7529d027cde7ea3e385c90c59044e306a0",
+              "bytes": 89368
+            }
+          },
+          "official_prefabs": {},
+          "time_manager": {
+            "member": "assets/bin/Data/globalgamemanagers",
+            "path_id": 8,
+            "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+          },
+          "mystic_main_damage_Default": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": -1072699159664382092
+            }
+          },
+          "mystic_stored_damage_Default": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": 7662485925147127668
+            }
+          },
+          "mystic_base_hit_attachment": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": -2693425147159302284
+            }
+          },
+          "mystic_damage_dataflow": {
+            "char_4046_ebnhlz": {
+              "archive": "lpack_char.dat",
+              "member": "charpack/char_4046_ebnhlz.ab",
+              "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+              "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+              "root_path_id": -1472800317542879372,
+              "component_path_id": 8125442981595459444
+            }
+          },
+          "ordinary_projectiles": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/prefabs/[uc]projectiles.ab",
+            "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+            "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+          }
+        },
+        "conditions": [
+          "ordinary_initialized_enemy",
+          "no_other_hp_or_element_modifiers",
+          "normal_break_recovery_speed",
+          "native_object_tick_order"
+        ],
+        "projectile_trajectories": [
+          {
+            "packet_index": 3,
+            "source": "char_4046_ebnhlz",
+            "status": "reached",
+            "scope": "active_movement_until_spatial_reach",
+            "projectile": "projectile_chr_ebnhlz",
+            "movement": "AdvancedMovement",
+            "speed": 10.0,
+            "first_move_frame": 10,
+            "reach_frame": 13,
+            "conditions": [
+              "valid_target_and_source",
+              "no_speed_modifier_timeout_stop_or_early_collision"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "configuration_and_independent_combat_callbacks",
+  "projectile_assets": [
+    "projectile_chr_ebnhlz",
+    "projectile_chr_ebnhlz_charge",
+    "projectile_chr_ebnhlz_elite",
+    "projectile_chr_ebnhlz_s1",
+    "projectile_chr_ebnhlz_s1_charge",
+    "projectile_chr_ebnhlz_s1_elite",
+    "projectile_chr_ebnhlz_s3_elite",
+    "projectile_chr_ebnhlz_s3_elite_charge"
+  ],
+  "unresolved_assets": []
+}

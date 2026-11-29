@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "metadata_structure_and_member_ownership": true,
+    "altered_source_rejected": true,
+    "BattleController.ManualFrameTick": true,
+    "WangStoneTriggerManager._DoStoneExplode": true,
+    "check_coverage.py_strict_cli_rejected": true,
+    "model.py_strict_cli_rejected": true,
+    "strict_api_rejected": true,
+    "exploratory_stopped_before_unsupported_enemy": true
+  },
+  "verified_layer": "research tooling, source integrity and explicit coverage stops",
+  "game_validation": false,
+  "simulation": {
+    "t": 135.3,
+    "kills": 58,
+    "spawned": 59,
+    "leaks": 0,
+    "alive": 1,
+    "coverage_stop": {
+      "reason": "unsupported_enemy",
+      "t": 135.3,
+      "key": "enemy_1172_dugago_2"
+    },
+    "validation_layer": "exploratory"
+  },
+  "source_hashes": {
+    "tools\\index_metadata.py": "af9d8b9019cb7b6288d66a7e4b597ce9f63ab8202d7b8420eb498f43c7e33e17",
+    "tools\\check_coverage.py": "4fa51d42261f01297f924ad50dcd97c4414a7e12e449bf13cf5ba8d1c80715e0",
+    "tools\\verify_research.py": "4a8419669219072751a774eb3eed68cbe89aef48bf3e45e310eb899a403e7b83",
+    "runs\\2026-11-17-H9-6-independent\\model.py": "534b9509d55daea1164ec6a184d4a4f9078d83baa104d58c12767a354efbd36c"
+  }
+}

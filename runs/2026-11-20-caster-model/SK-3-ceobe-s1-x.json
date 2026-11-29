@@ -1,0 +1,3895 @@
+{
+  "stage": "SK-3",
+  "deployment": {
+    "operator_id": "char_2013_cerber",
+    "row": 4,
+    "col": 5,
+    "direction": "DOWN",
+    "cost_before": 20,
+    "cost_after": 1,
+    "paid": 19,
+    "cost_units_before": 601,
+    "cost_units_after": 31,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 301,
+    "phase": "INPUT",
+    "order": 11,
+    "kind": "deployed"
+  },
+  "spawns": {
+    "w0-f0-a0-n0": {
+      "enemy": "enemy_1029_shdsbr",
+      "frame": 392,
+      "route": 0
+    },
+    "w0-f0-a0-n1": {
+      "enemy": "enemy_1029_shdsbr",
+      "frame": 665,
+      "route": 0
+    },
+    "w0-f0-a1-n0": {
+      "enemy": "enemy_1029_shdsbr",
+      "frame": 696,
+      "route": 1
+    },
+    "w0-f0-a2-n0": {
+      "enemy": "enemy_1029_shdsbr",
+      "frame": 937,
+      "route": 2
+    },
+    "w0-f0-a3-n0": {
+      "enemy": "enemy_1029_shdsbr",
+      "frame": 968,
+      "route": 3
+    },
+    "w0-f1-a0-n0": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 1510,
+      "route": 4
+    },
+    "w0-f1-a1-n0": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 1541,
+      "route": 5
+    },
+    "w0-f1-a0-n1": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 1782,
+      "route": 4
+    },
+    "w0-f1-a1-n1": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 1813,
+      "route": 5
+    },
+    "w0-f1-a2-n0": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 2174,
+      "route": 6
+    },
+    "w0-f1-a3-n0": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 2205,
+      "route": 7
+    },
+    "w0-f1-a2-n1": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 2356,
+      "route": 6
+    },
+    "w0-f1-a3-n1": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 2387,
+      "route": 7
+    },
+    "w0-f1-a2-n2": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 2538,
+      "route": 6
+    },
+    "w0-f1-a3-n2": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 2569,
+      "route": 7
+    },
+    "w0-f2-a0-n0": {
+      "enemy": "enemy_1006_shield",
+      "frame": 3111,
+      "route": 8
+    },
+    "w0-f2-a1-n0": {
+      "enemy": "enemy_1006_shield",
+      "frame": 3172,
+      "route": 9
+    },
+    "w0-f2-a2-n0": {
+      "enemy": "enemy_1006_shield",
+      "frame": 3503,
+      "route": 10
+    },
+    "w0-f2-a4-n0": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 3534,
+      "route": 12
+    },
+    "w0-f2-a3-n0": {
+      "enemy": "enemy_1006_shield",
+      "frame": 3565,
+      "route": 11
+    },
+    "w0-f2-a5-n0": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 3596,
+      "route": 13
+    },
+    "w0-f2-a4-n1": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 3717,
+      "route": 12
+    },
+    "w0-f2-a2-n1": {
+      "enemy": "enemy_1006_shield",
+      "frame": 3718,
+      "route": 10
+    },
+    "w0-f2-a5-n1": {
+      "enemy": "enemy_1029_shdsbr_2",
+      "frame": 3779,
+      "route": 13
+    },
+    "w0-f2-a3-n1": {
+      "enemy": "enemy_1006_shield",
+      "frame": 3780,
+      "route": 11
+    },
+    "w0-f2-a7-n0": {
+      "enemy": "enemy_1035_haxe",
+      "frame": 4141,
+      "route": 15
+    },
+    "w0-f2-a8-n0": {
+      "enemy": "enemy_1035_haxe",
+      "frame": 4263,
+      "route": 16
+    }
+  },
+  "status": "ceobe_replacement_battle",
+  "through_frame": 4792,
+  "mode_start": null,
+  "period_frames": 44,
+  "stop": "stage_defeat",
+  "final_atk_q32": 3938141406528,
+  "lone_talent_active": true,
+  "lone_talent_clock": "current",
+  "events": [
+    {
+      "frame": 301,
+      "kind": "deploy",
+      "sp": 0
+    },
+    {
+      "frame": 481,
+      "kind": "first_ready",
+      "sp": 6
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 662,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 662,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 662,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 662,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 665,
+      "target": "w0-f0-a0-n0",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.470833333333324
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 692,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 702,
+      "target": "w0-f0-a0-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 702,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 579820608000,
+        "damage_q32": 579820595039,
+        "hp_after_q32": 8224862361761
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 702,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        1.0,
+        5.104166666666655
+      ],
+      "release_frame": 692
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 934,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 934,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 934,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 934,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 934,
+      "target": "w0-f0-a0-n1",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.404166666666658
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 961,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f0-a0-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 971,
+      "target": "w0-f0-a0-n1",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 971,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 579820608000,
+        "damage_q32": 579820595039,
+        "hp_after_q32": 8224862361761
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 971,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        1.0,
+        5.037499999999989
+      ],
+      "release_frame": 961
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 1206,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 1206,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 1206,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 1206,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1206,
+      "target": "w0-f0-a2-n0",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.404166666666658
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1233,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f0-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 1243,
+      "target": "w0-f0-a2-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 1243,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 579820608000,
+        "damage_q32": 579820595039,
+        "hp_after_q32": 8224862361761
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 1243,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        1.0,
+        5.037499999999989
+      ],
+      "release_frame": 1233
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 1385,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 1385,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 1385,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 1385,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1385,
+      "target": "w0-f0-a1-n0",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        6.593599796295166
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1412,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 1416,
+      "target": "w0-f0-a1-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 1416,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 579820608000,
+        "damage_q32": 579820595039,
+        "hp_after_q32": 8224862361761
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 1416,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        6.059199810028076
+      ],
+      "release_frame": 1412
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 1657,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 1657,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 1657,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 1657,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1657,
+      "target": "w0-f0-a3-n0",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        6.593599796295166
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1684,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f0-a3-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 1688,
+      "target": "w0-f0-a3-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 1688,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 579820608000,
+        "damage_q32": 579820595039,
+        "hp_after_q32": 8224862361761
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 1688,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        6.059199810028076
+      ],
+      "release_frame": 1684
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 1812,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 1812,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 1812,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 1812,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1812,
+      "target": "w0-f1-a1-n0",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.437499999999991
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1839,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 1849,
+      "target": "w0-f1-a1-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 1849,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 1849,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 3919020780667
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3919020780667,
+      "impact_position": [
+        1.0,
+        5.070833333333322
+      ],
+      "release_frame": 1839
+    },
+    {
+      "kind": "root_applied",
+      "frame": 1849,
+      "target": "w0-f1-a1-n0",
+      "expiry_frame": 1940
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 1856,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 1856,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 1856,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 1856,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1856,
+      "target": "w0-f1-a1-n0",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        5.070833333333322
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1883,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 1893,
+      "target": "w0-f1-a1-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 1893,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 3158811543260
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 1893,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        1.0,
+        5.070833333333322
+      ],
+      "release_frame": 1883
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 2083,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 2083,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 2083,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 2083,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2083,
+      "target": "w0-f1-a1-n1",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.4208333333333245
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2110,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a1-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 2120,
+      "target": "w0-f1-a1-n1",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2120,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2120,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 3919020780667
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3919020780667,
+      "impact_position": [
+        1.0,
+        5.054166666666656
+      ],
+      "release_frame": 2110
+    },
+    {
+      "kind": "root_applied",
+      "frame": 2120,
+      "target": "w0-f1-a1-n1",
+      "expiry_frame": 2211
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2127,
+      "target": "w0-f1-a1-n1",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        5.054166666666656
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2147,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a1-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 2157,
+      "target": "w0-f1-a1-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2157,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 3158811543260
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2157,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        1.0,
+        5.054166666666656
+      ],
+      "release_frame": 2147
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2201,
+      "target": "w0-f1-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        6.560200214385986
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2221,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 2225,
+      "target": "w0-f1-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2225,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2225,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        2.9965999126434326,
+        6.1427001953125
+      ],
+      "release_frame": 2221
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2245,
+      "target": "w0-f1-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        5.825399875640869
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2265,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 2269,
+      "target": "w0-f1-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2269,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2269,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        2.9965999126434326,
+        5.407899856567383
+      ],
+      "release_frame": 2265
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 2283,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 2283,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 2283,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 2283,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2289,
+      "target": "w0-f1-a0-n0",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        5.09060001373291
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2316,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 2321,
+      "target": "w0-f1-a0-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2321,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 824633779200,
+        "damage_q32": 824633760767,
+        "hp_after_q32": 2727991538773
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2321,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        4.5395002365112305
+      ],
+      "release_frame": 2316
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2471,
+      "target": "w0-f1-a0-n1",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        6.593599796295166
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2491,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a0-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 2495,
+      "target": "w0-f1-a0-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2495,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2495,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        2.9965999126434326,
+        6.17609977722168
+      ],
+      "release_frame": 2491
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 2507,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 2507,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 2507,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 2507,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2515,
+      "target": "w0-f1-a0-n1",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        5.858799934387207
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2542,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a0-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 2546,
+      "target": "w0-f1-a0-n1",
+      "skill_attack": true,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2546,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2546,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        5.324399948120117
+      ],
+      "release_frame": 2542
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2658,
+      "target": "w0-f1-a3-n1",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        4.437499999999991
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2678,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a3-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 2688,
+      "target": "w0-f1-a3-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2688,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2688,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        1.0,
+        4.954166666666656
+      ],
+      "release_frame": 2678
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2702,
+      "target": "w0-f1-a3-n1",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        5.170833333333322
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2722,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a3-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 2732,
+      "target": "w0-f1-a3-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2732,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2732,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        1.0,
+        5.687499999999987
+      ],
+      "release_frame": 2722
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 2838,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 2838,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 2838,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 2838,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2841,
+      "target": "w0-f1-a3-n2",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.454166666666658
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2868,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a3-n2"
+    },
+    {
+      "kind": "impact",
+      "frame": 2878,
+      "target": "w0-f1-a3-n2",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2878,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2878,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 3919020780667
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3919020780667,
+      "impact_position": [
+        1.0,
+        5.087499999999989
+      ],
+      "release_frame": 2868
+    },
+    {
+      "kind": "root_applied",
+      "frame": 2878,
+      "target": "w0-f1-a3-n2",
+      "expiry_frame": 2969
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2885,
+      "target": "w0-f1-a2-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        6.226200103759766
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2905,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 2909,
+      "target": "w0-f1-a2-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2909,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2909,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        2.9965999126434326,
+        5.808700084686279
+      ],
+      "release_frame": 2905
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2929,
+      "target": "w0-f1-a2-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        5.491399765014648
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2949,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 2953,
+      "target": "w0-f1-a2-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 2953,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 2953,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        2.9965999126434326,
+        5.07390022277832
+      ],
+      "release_frame": 2949
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 2957,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 2957,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 2957,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 2957,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "root_expired",
+      "frame": 2969,
+      "target": "w0-f1-a3-n2",
+      "first_unbound_move_tick": 2970
+    },
+    {
+      "kind": "first_walk_after_root",
+      "frame": 2970,
+      "target": "w0-f1-a3-n2",
+      "route_frame": 2879,
+      "previous_position": [
+        1.0,
+        5.087499999999989
+      ],
+      "position": [
+        1.0,
+        5.104166666666655
+      ]
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2973,
+      "target": "w0-f1-a2-n0",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        4.7565999031066895
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3000,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3004,
+      "target": "w0-f1-a2-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3004,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 824633779200,
+        "damage_q32": 824633760767,
+        "hp_after_q32": 2727991538773
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3004,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        4.2221999168396
+      ],
+      "release_frame": 3000
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3017,
+      "target": "w0-f1-a3-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0034000873565674,
+        4.5395002365112305
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3037,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a3-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3041,
+      "target": "w0-f1-a3-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3041,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3041,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        3.0034000873565674,
+        4.122000217437744
+      ],
+      "release_frame": 3037
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3061,
+      "target": "w0-f1-a3-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0023999214172363,
+        3.8046998977661133
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3081,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a3-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3086,
+      "target": "w0-f1-a3-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3086,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3086,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        3.0011000633239746,
+        3.370500087738037
+      ],
+      "release_frame": 3081
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3105,
+      "target": "w0-f1-a2-n1",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        5.591599941253662
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3125,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 3129,
+      "target": "w0-f1-a2-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3129,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3129,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        2.9965999126434326,
+        5.174099922180176
+      ],
+      "release_frame": 3125
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3149,
+      "target": "w0-f1-a2-n1",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        4.856800079345703
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3169,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 3173,
+      "target": "w0-f1-a2-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3173,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3173,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        2.9965999126434326,
+        4.439300060272217
+      ],
+      "release_frame": 3169
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 3182,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 3182,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 3182,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 3182,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3193,
+      "target": "w0-f1-a2-n1",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        4.122000217437744
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3220,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a2-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 3225,
+      "target": "w0-f1-a2-n1",
+      "skill_attack": true,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3225,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 824633779200,
+        "damage_q32": 824633760767,
+        "hp_after_q32": 2727991538773
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3225,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.998300075531006,
+        3.5708999633789062
+      ],
+      "release_frame": 3220
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3237,
+      "target": "w0-f1-a3-n1",
+      "skill_attack": false,
+      "selection_position": [
+        3.0027999877929688,
+        3.904900074005127
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3257,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a3-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 3262,
+      "target": "w0-f1-a3-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3262,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 2856840585493
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3262,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        3.0013999938964844,
+        3.4707000255584717
+      ],
+      "release_frame": 3257
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3281,
+      "target": "w0-f1-a2-n2",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        5.691800117492676
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3301,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n2"
+    },
+    {
+      "kind": "impact",
+      "frame": 3305,
+      "target": "w0-f1-a2-n2",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3305,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3305,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        2.9965999126434326,
+        5.2743000984191895
+      ],
+      "release_frame": 3301
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3325,
+      "target": "w0-f1-a2-n2",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        4.956999778747559
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3345,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n2"
+    },
+    {
+      "kind": "impact",
+      "frame": 3349,
+      "target": "w0-f1-a2-n2",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3349,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3349,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        2.9965999126434326,
+        4.5395002365112305
+      ],
+      "release_frame": 3345
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3369,
+      "target": "w0-f1-a2-n2",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        4.2221999168396
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3389,
+      "projectile": "projectile_cerber",
+      "target": "w0-f1-a2-n2"
+    },
+    {
+      "kind": "impact",
+      "frame": 3393,
+      "target": "w0-f1-a2-n2",
+      "skill_attack": false,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3393,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 824633779200,
+        "damage_q32": 824633760767,
+        "hp_after_q32": 2727991538773
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3393,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9976000785827637,
+        3.8046998977661133
+      ],
+      "release_frame": 3389
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 3408,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 3408,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 3408,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 3408,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3413,
+      "target": "w0-f1-a3-n2",
+      "skill_attack": true,
+      "selection_position": [
+        3.0034000873565674,
+        5.524799823760986
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3440,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f1-a3-n2"
+    },
+    {
+      "kind": "impact",
+      "frame": 3444,
+      "target": "w0-f1-a3-n2",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3444,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 3223236066620
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3444,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        3.0034000873565674,
+        4.9903998374938965
+      ],
+      "release_frame": 3440
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3469,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        4.415625000000031
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3489,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3498,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3498,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 1855425945600,
+        "damage_q32": 1855425904127,
+        "hp_after_q32": 23914377871873
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3498,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 19976236553370
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 19976236553370,
+      "impact_position": [
+        1.0,
+        4.790625000000037
+      ],
+      "release_frame": 3489
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3513,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        4.965625000000039
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3533,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3543,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3543,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2027224678400,
+        "damage_q32": 2027224633087,
+        "hp_after_q32": 17949011920283
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3543,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 14010870601780
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 14010870601780,
+      "impact_position": [
+        1.0,
+        5.353125000000045
+      ],
+      "release_frame": 3533
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3557,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        5.515625000000047
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3577,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3586,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3586,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2199023411200,
+        "damage_q32": 2199023362047,
+        "hp_after_q32": 11811847239733
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3586,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 7873705921230
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 7873705921230,
+      "impact_position": [
+        1.0,
+        5.890625000000052
+      ],
+      "release_frame": 3577
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 3805,
+      "source": "before_attack",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 3805,
+      "trigger": "SelectorTrigger",
+      "force": true,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 3805,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 3805,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3805,
+      "target": "w0-f2-a4-n0",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.437499999999991
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3832,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f2-a4-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3842,
+      "target": "w0-f2-a4-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3842,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3842,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 3919020780667
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3919020780667,
+      "impact_position": [
+        1.0,
+        5.070833333333322
+      ],
+      "release_frame": 3832
+    },
+    {
+      "kind": "root_applied",
+      "frame": 3842,
+      "target": "w0-f2-a4-n0",
+      "expiry_frame": 3933
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3849,
+      "target": "w0-f2-a4-n0",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        5.070833333333322
+      ]
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 3858,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 3858,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 3858,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 3858,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3869,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a4-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3879,
+      "target": "w0-f2-a4-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3879,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 3158811543260
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3879,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        1.0,
+        5.070833333333322
+      ],
+      "release_frame": 3869
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3893,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": true,
+      "selection_position": [
+        1.0,
+        4.815625000000037
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3920,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3929,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3929,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 1855425945600,
+        "damage_q32": 1855425904127,
+        "hp_after_q32": 23914377871873
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3929,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 15644281478587
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 15644281478587,
+      "impact_position": [
+        1.0,
+        5.278125000000044
+      ],
+      "release_frame": 3920
+    },
+    {
+      "kind": "root_applied",
+      "frame": 3929,
+      "target": "w0-f2-a2-n0",
+      "expiry_frame": 4020
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3937,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        5.278125000000044
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3957,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 3966,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 3966,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2027224678400,
+        "damage_q32": 2027224633087,
+        "hp_after_q32": 13617056845500
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 3966,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 9678915526997
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 9678915526997,
+      "impact_position": [
+        1.0,
+        5.278125000000044
+      ],
+      "release_frame": 3957
+    },
+    {
+      "kind": "attack_start",
+      "frame": 3981,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": false,
+      "selection_position": [
+        1.0,
+        5.278125000000044
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4001,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4010,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4010,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2199023411200,
+        "damage_q32": 2199023362047,
+        "hp_after_q32": 7479892164950
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4010,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3541750846447
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3541750846447,
+      "impact_position": [
+        1.0,
+        5.278125000000044
+      ],
+      "release_frame": 4001
+    },
+    {
+      "kind": "root_expired",
+      "frame": 4020,
+      "target": "w0-f2-a2-n0",
+      "first_unbound_move_tick": 4021
+    },
+    {
+      "kind": "first_walk_after_root",
+      "frame": 4021,
+      "target": "w0-f2-a2-n0",
+      "route_frame": 3930,
+      "previous_position": [
+        1.0,
+        5.278125000000044
+      ],
+      "position": [
+        1.0,
+        5.290625000000044
+      ]
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4025,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9886999130249023,
+        6.609099864959717
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4045,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4049,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4049,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 1855425945600,
+        "damage_q32": 1855425904127,
+        "hp_after_q32": 6018280017103
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4049,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 2080138698600
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 2080138698600,
+      "impact_position": [
+        2.9886999130249023,
+        6.296599864959717
+      ],
+      "release_frame": 4045
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4069,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9886999130249023,
+        6.059100151062012
+      ]
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 4081,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 4081,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 4081,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 4081,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4089,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4092,
+      "target": "w0-f2-a0-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4092,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2027224678400,
+        "damage_q32": 2027224633087,
+        "hp_after_q32": 52914065513
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4092,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.988800048828125,
+        5.759099960327148
+      ],
+      "release_frame": 4089
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4113,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": true,
+      "selection_position": [
+        3.0113000869750977,
+        6.271599769592285
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4140,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4143,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4143,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 1855425945600,
+        "damage_q32": 1855425904127,
+        "hp_after_q32": 23914377871873
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4143,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 15644281478587
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 15644281478587,
+      "impact_position": [
+        3.0113000869750977,
+        5.884099960327148
+      ],
+      "release_frame": 4140
+    },
+    {
+      "kind": "root_applied",
+      "frame": 4143,
+      "target": "w0-f2-a1-n0",
+      "expiry_frame": 4234
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4157,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0113000869750977,
+        5.884099960327148
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4177,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4180,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4180,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2027224678400,
+        "damage_q32": 2027224633087,
+        "hp_after_q32": 13617056845500
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4180,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 9678915526997
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 9678915526997,
+      "impact_position": [
+        3.0113000869750977,
+        5.884099960327148
+      ],
+      "release_frame": 4177
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4201,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0113000869750977,
+        5.884099960327148
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4221,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4224,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4224,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2199023411200,
+        "damage_q32": 2199023362047,
+        "hp_after_q32": 7479892164950
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4224,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3541750846447
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3541750846447,
+      "impact_position": [
+        3.0113000869750977,
+        5.884099960327148
+      ],
+      "release_frame": 4221
+    },
+    {
+      "kind": "root_expired",
+      "frame": 4234,
+      "target": "w0-f2-a1-n0",
+      "first_unbound_move_tick": 4235
+    },
+    {
+      "kind": "first_walk_after_root",
+      "frame": 4235,
+      "target": "w0-f2-a1-n0",
+      "route_frame": 4144,
+      "previous_position": [
+        3.0113000869750977,
+        5.884099960327148
+      ],
+      "position": [
+        3.0113000869750977,
+        5.871600151062012
+      ]
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4245,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.011199951171875,
+        5.759099960327148
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4265,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4268,
+      "target": "w0-f2-a1-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.690000057220459,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4268,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2370822144000,
+        "damage_q32": 2370822091007,
+        "hp_after_q32": 1170928755440
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4268,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        3.0099000930786133,
+        5.459099769592285
+      ],
+      "release_frame": 4265
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4289,
+      "target": "w0-f2-a5-n0",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        6.526800155639648
+      ]
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 4307,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 4307,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 4307,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 4307,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4309,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a5-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4313,
+      "target": "w0-f2-a5-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4313,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4313,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        2.9965999126434326,
+        6.109300136566162
+      ],
+      "release_frame": 4309
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4333,
+      "target": "w0-f2-a5-n0",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        5.791999816894531
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4360,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f2-a5-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4364,
+      "target": "w0-f2-a5-n0",
+      "skill_attack": true,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4364,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4364,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        5.257599830627441
+      ],
+      "release_frame": 4360
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4407,
+      "target": "w0-f2-a4-n1",
+      "skill_attack": false,
+      "selection_position": [
+        3.0034000873565674,
+        6.576900005340576
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4427,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a4-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 4431,
+      "target": "w0-f2-a4-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4431,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4431,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 8250975855450
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 8250975855450,
+      "impact_position": [
+        3.0034000873565674,
+        6.15939998626709
+      ],
+      "release_frame": 4427
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4451,
+      "target": "w0-f2-a4-n1",
+      "skill_attack": false,
+      "selection_position": [
+        3.0034000873565674,
+        5.842100143432617
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4471,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a4-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 4475,
+      "target": "w0-f2-a4-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4475,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 7490766618043
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4475,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 3552625299540
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3552625299540,
+      "impact_position": [
+        3.0034000873565674,
+        5.424600124359131
+      ],
+      "release_frame": 4471
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4495,
+      "target": "w0-f2-a4-n1",
+      "skill_attack": false,
+      "selection_position": [
+        3.0034000873565674,
+        5.1072998046875
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4515,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a4-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 4520,
+      "target": "w0-f2-a4-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4520,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 824633779200,
+        "damage_q32": 824633760767,
+        "hp_after_q32": 2727991538773
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4520,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        3.0034000873565674,
+        4.673099994659424
+      ],
+      "release_frame": 4515
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 4533,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 4533,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 4533,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 4533,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4539,
+      "target": "w0-f2-a5-n1",
+      "skill_attack": true,
+      "selection_position": [
+        2.9965999126434326,
+        5.407899856567383
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4566,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f2-a5-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 4570,
+      "target": "w0-f2-a5-n1",
+      "skill_attack": true,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4570,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 695784729600,
+        "damage_q32": 695784714047,
+        "hp_after_q32": 12189117173953
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4570,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 8270096578138,
+        "damage_q32": 8270096393286,
+        "hp_after_q32": 3919020780667
+      },
+      "silence_seconds": 0,
+      "root_seconds": 3.0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 3919020780667,
+      "impact_position": [
+        2.9965999126434326,
+        4.873499870300293
+      ],
+      "release_frame": 4566
+    },
+    {
+      "kind": "root_applied",
+      "frame": 4570,
+      "target": "w0-f2-a5-n1",
+      "expiry_frame": 4661
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4583,
+      "target": "w0-f2-a5-n1",
+      "skill_attack": false,
+      "selection_position": [
+        2.9965999126434326,
+        4.873499870300293
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4603,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a5-n1"
+    },
+    {
+      "kind": "impact",
+      "frame": 4607,
+      "target": "w0-f2-a5-n1",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4607,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 760209254400,
+        "damage_q32": 760209237407,
+        "hp_after_q32": 3158811543260
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4607,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 0
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 0,
+      "impact_position": [
+        2.9965999126434326,
+        4.873499870300293
+      ],
+      "release_frame": 4603
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4627,
+      "target": "w0-f2-a3-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0071001052856445,
+        4.759099960327148
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4647,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a3-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4650,
+      "target": "w0-f2-a3-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5400000214576721,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4650,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 1855425945600,
+        "damage_q32": 1855425904127,
+        "hp_after_q32": 23914377871873
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4650,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 19976236553370
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 19976236553370,
+      "impact_position": [
+        3.0058000087738037,
+        4.459099769592285
+      ],
+      "release_frame": 4647
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4671,
+      "target": "w0-f2-a3-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0048999786376953,
+        4.209099769592285
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4691,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a3-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4694,
+      "target": "w0-f2-a3-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.5900000333786011,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4694,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2027224678400,
+        "damage_q32": 2027224633087,
+        "hp_after_q32": 17949011920283
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4694,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 14010870601780
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 14010870601780,
+      "impact_position": [
+        3.0035998821258545,
+        3.90910005569458
+      ],
+      "release_frame": 4691
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4715,
+      "target": "w0-f2-a3-n0",
+      "skill_attack": false,
+      "selection_position": [
+        3.0025999546051025,
+        3.65910005569458
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4735,
+      "projectile": "projectile_cerber",
+      "target": "w0-f2-a3-n0"
+    },
+    {
+      "kind": "impact",
+      "frame": 4739,
+      "target": "w0-f2-a3-n0",
+      "skill_attack": false,
+      "peel_ratio": 0.64000004529953,
+      "peel": {
+        "kind": "ordinary_hit",
+        "frame": 4739,
+        "source": "peel",
+        "damage_type": "arts",
+        "attack_q32": 2199023411200,
+        "damage_q32": 2199023362047,
+        "hp_after_q32": 11811847239733
+      },
+      "main": {
+        "kind": "ordinary_hit",
+        "frame": 4739,
+        "source": "attack",
+        "damage_type": "arts",
+        "attack_q32": 3938141406528,
+        "damage_q32": 3938141318503,
+        "hp_after_q32": 7873705921230
+      },
+      "silence_seconds": 0,
+      "root_seconds": 0,
+      "module_sp_credit": 0,
+      "hp_after_q32": 7873705921230,
+      "impact_position": [
+        3.0013999938964844,
+        3.34660005569458
+      ],
+      "release_frame": 4735
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 4757,
+      "source": "auto_tick",
+      "phase": "before_coroutines"
+    },
+    {
+      "kind": "trigger_search",
+      "frame": 4757,
+      "trigger": "SelectorTrigger",
+      "force": false,
+      "success": true
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 4757,
+      "cost": 6
+    },
+    {
+      "kind": "register_attack_replacement",
+      "frame": 4757,
+      "ability": "RangedAttack"
+    },
+    {
+      "kind": "attack_start",
+      "frame": 4760,
+      "target": "w0-f2-a2-n0",
+      "skill_attack": true,
+      "selection_position": [
+        2.998199939727783,
+        3.4591000080108643
+      ]
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4787,
+      "projectile": "projectile_cerber_s1",
+      "target": "w0-f2-a2-n0"
+    }
+  ],
+  "sp": 0,
+  "remaining_hp_q32": {
+    "w0-f0-a0-n0": 0,
+    "w0-f0-a0-n1": 0,
+    "w0-f0-a1-n0": 0,
+    "w0-f0-a2-n0": 0,
+    "w0-f0-a3-n0": 0,
+    "w0-f1-a0-n0": 0,
+    "w0-f1-a1-n0": 0,
+    "w0-f1-a0-n1": 0,
+    "w0-f1-a1-n1": 0,
+    "w0-f1-a2-n0": 0,
+    "w0-f1-a3-n0": 3552625299540,
+    "w0-f1-a2-n1": 0,
+    "w0-f1-a3-n1": 0,
+    "w0-f1-a2-n2": 0,
+    "w0-f1-a3-n2": 0,
+    "w0-f2-a0-n0": 0,
+    "w0-f2-a1-n0": 0,
+    "w0-f2-a2-n0": 3541750846447,
+    "w0-f2-a4-n0": 0,
+    "w0-f2-a3-n0": 7873705921230,
+    "w0-f2-a5-n0": 0,
+    "w0-f2-a4-n1": 0,
+    "w0-f2-a2-n1": 25769803776000,
+    "w0-f2-a5-n1": 0,
+    "w0-f2-a3-n1": 25769803776000,
+    "w0-f2-a7-n0": 51539607552000,
+    "w0-f2-a8-n0": 51539607552000
+  },
+  "conditions": [
+    "ordinary_wave_positions_in_object_order",
+    "native_remaining_route_priority",
+    "post_deployment_adjacency_stable_before_target_entry",
+    "ordinary_hp_no_external_modifiers",
+    "default_skin"
+  ],
+  "remaining_life": 0,
+  "escapes": [
+    {
+      "instance": "w0-f1-a3-n0",
+      "frame": 3106,
+      "scheduler_release_window": [
+        3106,
+        3106
+      ],
+      "outcomes": [
+        "reached_exit"
+      ],
+      "life_loss_min": 1,
+      "life_loss_max": 1
+    },
+    {
+      "instance": "w0-f2-a3-n0",
+      "frame": 4763,
+      "scheduler_release_window": [
+        4763,
+        4763
+      ],
+      "outcomes": [
+        "reached_exit"
+      ],
+      "life_loss_min": 1,
+      "life_loss_max": 1
+    },
+    {
+      "instance": "w0-f2-a2-n0",
+      "frame": 4792,
+      "scheduler_release_window": [
+        4792,
+        4792
+      ],
+      "outcomes": [
+        "reached_exit"
+      ],
+      "life_loss_min": 1,
+      "life_loss_max": 1
+    }
+  ],
+  "battle_outcome": {
+    "status": "defeat",
+    "through_frame": 4792,
+    "final_life_bounds": [
+      0,
+      0
+    ],
+    "projected_stars": null,
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      0,
+      0
+    ],
+    "first_possible_defeat_frame": 4792,
+    "all_scenarios_defeated_by_frame": 4792,
+    "total_targets": 27,
+    "confirmed_processed_by_scenario": [
+      23
+    ]
+  },
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/weekly/level_weekly_armor_3.json": {
+        "sha256": "b32a9c3e9e9623b22542b210318860e3249e54e1339f8831119cd749a4051a6d",
+        "bytes": 50606
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_2013_cerber_defaultskin.json": {
+        "sha256": "a534716b068e981a47787ac9db858f173bddda0224526eecf8a749a3b1a19b3d",
+        "bytes": 183748
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+        "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+        "bytes": 709
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1029_shdsbr.json": {
+        "sha256": "d173eb757cad1e4a978828dfcf69586c892f9e1f7367a4e88720dc9383c9f47d",
+        "bytes": 9093
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1029_shdsbr_2.json": {
+        "sha256": "6b6a75fc3b5e9105b232ba516ab8d18757c0f26f7108dce09c0efe075da13535",
+        "bytes": 9093
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1006_shield.json": {
+        "sha256": "77e58320c84c6d42385ea3f0d0a5f78e119b986d97cf8c34debadbe7542535ac",
+        "bytes": 9099
+      }
+    },
+    "official_prefabs": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": 9030650552226314241
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -6293852394274541148
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 4772326392019874804
+      },
+      "enemy_1035_haxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1035_haxe.prefab",
+        "root_path_id": 3965273782806952753,
+        "component_path_id": -4644538411987059919
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -4542145634182334463
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -2569664773016374876
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 6914104336098980852
+      },
+      "enemy_1035_haxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1035_haxe.prefab",
+        "root_path_id": 3965273782806952753,
+        "component_path_id": 920127953857592113
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -744687029795325951
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -3349478447856799324
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 8279318307604722676
+      },
+      "enemy_1035_haxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1035_haxe.prefab",
+        "root_path_id": 3965273782806952753,
+        "component_path_id": 7766567934917393201
+      }
+    },
+    "stage_geometry": {
+      "archive": "lpack_scene5.dat",
+      "member": "scenes/obt/weekly/level_weekly_armor_3/level_weekly_armor_3.ab",
+      "sha256": "49b49e9453338983d75ad63be895c00c2a996305645cbd22e3215246ce5bad6f",
+      "official_md5": "bf1994de0e9729a0a84a4fea08fe3c35",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 976,
+      "tile_count": 70
+    },
+    "character_graphic": {
+      "char_2013_cerber": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_2013_cerber.ab",
+        "sha256": "b0566af09a335c245ea3baa2ff9e1197b5fa368cd4c5fd92e3c51f44ee0485ad",
+        "official_md5": "9e8716bfd059012e8c1f1b7f49aa644f",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_2013_cerber.prefab",
+        "root_path_id": -1884499203909366194,
+        "component_path_id": 4313380737850658382
+      }
+    },
+    "enemy_hit_mount": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -2138638710512453631
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -3685958157067406940
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 93524315538977780
+      }
+    },
+    "enemy_projectile_height": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -4542145634182334463
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -2569664773016374876
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 6914104336098980852
+      }
+    },
+    "receiver_hit_pose": {
+      "enemy_1029_shdsbr": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1029_shdsbr.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Run_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": 8148723038176638977,
+        "initial_height": 0.0
+      },
+      "enemy_1029_shdsbr_2": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1029_shdsbr_2.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Run_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": 2571995475207664036,
+        "initial_height": 0.0
+      },
+      "enemy_1006_shield": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1006_shield.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Move_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          2.200000047683716,
+          0.0
+        ],
+        "transform_id": 2347279932338926580,
+        "initial_height": 0.0
+      }
+    }
+  }
+}

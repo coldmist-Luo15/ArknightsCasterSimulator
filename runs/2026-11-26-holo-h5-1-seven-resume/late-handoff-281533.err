@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\late_handoff.py", line 410, in <module>
+    mode,tag,n=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
+                                            ~~~^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'marcille-anchor'

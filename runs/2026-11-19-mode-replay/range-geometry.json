@@ -1,0 +1,206 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "player_settings_sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9",
+  "range_id": "3-14",
+  "cells": [
+    {
+      "row": 1,
+      "col": 1
+    },
+    {
+      "row": 1,
+      "col": 2
+    },
+    {
+      "row": 1,
+      "col": 3
+    },
+    {
+      "row": 0,
+      "col": 0
+    },
+    {
+      "row": 0,
+      "col": 1
+    },
+    {
+      "row": 0,
+      "col": 2
+    },
+    {
+      "row": 0,
+      "col": 3
+    },
+    {
+      "row": -1,
+      "col": 1
+    },
+    {
+      "row": -1,
+      "col": 2
+    },
+    {
+      "row": -1,
+      "col": 3
+    }
+  ],
+  "native_rectangles_xywh_per_probe_order": [
+    [
+      [
+        -0.5,
+        -0.5,
+        4.0,
+        1.0
+      ],
+      [
+        0.5,
+        0.5,
+        3.0,
+        1.0
+      ],
+      [
+        0.5,
+        -1.5,
+        3.0,
+        3.0
+      ]
+    ],
+    [
+      [
+        2.5,
+        -1.5,
+        1.0,
+        3.0
+      ],
+      [
+        1.5,
+        -1.5,
+        2.0,
+        3.0
+      ],
+      [
+        0.5,
+        -1.5,
+        3.0,
+        3.0
+      ],
+      [
+        -0.5,
+        -0.5,
+        4.0,
+        1.0
+      ]
+    ]
+  ],
+  "range_source": {
+    "archive": "lpack_char.dat",
+    "member": "charpack/char_4046_ebnhlz.ab",
+    "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+    "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+    "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+    "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+    "root_path_id": -1472800317542879372,
+    "component_path_id": -3411108304462467212
+  },
+  "range_script": {
+    "assembly": "Assembly-CSharp.dll",
+    "namespace": "Torappu.Battle",
+    "name": "AutoLoadBoxRange",
+    "path_id": 4311
+  },
+  "selector": {
+    "_targetSide": 2,
+    "_ignoreHitRange": 0
+  },
+  "enemy_collider_source": {
+    "archive": "lpack_init3.dat",
+    "member": "battle/enm_pfb_14.ab",
+    "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+    "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+    "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+    "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+    "root_path_id": -1874072975669728981,
+    "component_path_id": -5459259318664632021
+  },
+  "enemy_layer": 9,
+  "root_circle_radius": 0.10000000149011612,
+  "auto_sync_transforms": true,
+  "queries_hit_triggers": true,
+  "instructions": {
+    "0x4405aa0": "b #0x4405aa4",
+    "0x440607c": "bl #0x44061a8",
+    "0x44063c4": "fmov s2, #-0.50000000",
+    "0x440642c": "ldp s1, s3, [x8, #8]",
+    "0x9b3b098": "fmov v0.2s, #1.00000000",
+    "0x9b3b0b0": "str d0, [x9, #8]",
+    "0x4123594": "str x10, [x9, #0x10]",
+    "0x41235a0": "str x10, [x9, #0x18]",
+    "0x2a15f1c": "bl #0x44067e8",
+    "0x2a15f28": "bl #0x9b9b3a0",
+    "0x2a15f34": "bl #0x44068f0",
+    "0x2a15f40": "bl #0x9b9be30",
+    "0x2a63ed0": "bl #0x2a64e44",
+    "0x2a63f0c": "bl #0x2a34c74",
+    "0x2a26b3c": "bl #0x2a1b548",
+    "0x2a1b668": "bl #0x2a79334",
+    "0x2a7933c": "b #0x2b7bea4",
+    "0x2b7bf38": "ldr w20, [x8, #0x34]",
+    "0x2a1b94c": "bl #0x2a1bce4",
+    "0x2a1bf0c": "bl #0x9b9b42c",
+    "0x2a1bf28": "bl #0x9b16524",
+    "0x2a1bf40": "bl #0x9b9b42c",
+    "0x2a1bf5c": "bl #0x9b16594",
+    "0x2a1bfb4": "bl #0x9b9a3c4",
+    "0x9b9a488": "bl #0x9b99280",
+    "0x9b992ec": "fmov s2, #0.50000000",
+    "0x9b992fc": "fabd s12, s13, s12",
+    "0x9b99310": "fabd s3, s9, s8",
+    "0x9b99314": "fmov s4, wzr",
+    "0x9b99348": "bl #0x9b99160",
+    "0x2a1baec": "bl #0x2a750c0",
+    "0x2a1bb08": "blr x8",
+    "0x2a38d5c": "bl #0x2a79c74",
+    "0x2a79e34": "ldr x9, [x8, #0x9b0]",
+    "0x275e8d8": "bl #0x2762ed4",
+    "0x2b0c4e4": "bl #0x2b5b284",
+    "0x2b0c4f8": "bl #0x2b5b464",
+    "0x26d7394": "bl #0x2b5b690",
+    "0x2b5b6ac": "bl #0x2b81184",
+    "0x2b811dc": "bl #0x2b8112c",
+    "0x2b81138": "mov w0, #4",
+    "0x2b8110c": "mov w1, wzr",
+    "0x2b81114": "bl #0x90e0d50",
+    "0x2b5b6cc": "bl #0x9b4d864",
+    "0x267e270": "bl #0x29328c0",
+    "0x267e300": "bl #0x268f258",
+    "0x267e310": "bl #0x98dc608",
+    "0x267e314": "tbnz w0, #0, #0x267e414",
+    "0x267e338": "bl #0x9b994b8"
+  },
+  "position_writeback_probe": {
+    "route_index": 0,
+    "exit": {
+      "row": 7,
+      "col": 6
+    },
+    "initial_velocity": [
+      0,
+      0
+    ],
+    "contact": {
+      "float_writeback": {
+        "active_ticks": 163,
+        "row": 4.596267223358154,
+        "col": 6.0,
+        "speed": 0.44999995827674866
+      },
+      "four_decimal_writeback": {
+        "active_ticks": 163,
+        "row": 4.596199989318848,
+        "col": 6.0,
+        "speed": 0.44999995827674866
+      }
+    }
+  },
+  "scope": "两种遍历顺序的重建都覆盖完整十格。查询封装把世界包围盒还原为零旋转矩形后查询碰撞体，继续按目标选项和回调验证。first_contact 仍指条件路线投影上的圆与方格首次相交；具体物理引擎接触边界、角色搜索时读到的敌人坐标、动态命中许可及录像帧没有由这个静态检查实测。"
+}

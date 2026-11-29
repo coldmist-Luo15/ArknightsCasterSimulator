@@ -1,0 +1,568 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "selectors": {
+    "Default": {
+      "_postFilter": 4,
+      "_limitTargetNum": 1,
+      "_maxNum": 1,
+      "_sortByTauntAtLast": 0
+    },
+    "S3": {
+      "_postFilter": 4,
+      "_limitTargetNum": 1,
+      "_maxNum": 1,
+      "_sortByTauntAtLast": 0
+    }
+  },
+  "handler": "FilterUtil._Filter_HatredDes",
+  "distance_clamp": [
+    -100000000.0,
+    100000000.0
+  ],
+  "gap": 0.10000000149011612,
+  "controlled_routes": {
+    "prefabs": {
+      "enemy_1353_esabr_2": {
+        "script": "Enemy",
+        "taunt": {
+          "m_defined": false,
+          "m_value": 0
+        },
+        "talent_keys": [
+          "over_energy.duration",
+          "over_energy.attack_speed",
+          "over_energy.def",
+          "over_energy.magic_resistance",
+          "blacksteel_energy.max_stack_cnt"
+        ]
+      },
+      "enemy_1354_eghost_2": {
+        "script": "Enemy",
+        "taunt": {
+          "m_defined": false,
+          "m_value": 0
+        },
+        "talent_keys": [
+          "over_energy.duration",
+          "over_energy.attack_speed",
+          "over_energy.def",
+          "over_energy.magic_resistance",
+          "blacksteel_energy.max_stack_cnt"
+        ]
+      },
+      "enemy_1357_erob_2": {
+        "script": "Enemy",
+        "taunt": {
+          "m_defined": false,
+          "m_value": 0
+        },
+        "talent_keys": [
+          "over_energy.duration",
+          "over_energy.attack_speed",
+          "over_energy.def",
+          "over_energy.magic_resistance",
+          "blacksteel_energy.max_stack_cnt",
+          "steal_energy.interval",
+          "steal_energy.range_radius",
+          "steal_energy.steal_count"
+        ]
+      },
+      "enemy_1359_ekulsr_2": {
+        "script": "Enemy",
+        "taunt": {
+          "m_defined": false,
+          "m_value": 0
+        },
+        "talent_keys": [
+          "over_energy.duration",
+          "over_energy.attack_speed",
+          "over_energy.def",
+          "over_energy.magic_resistance",
+          "blacksteel_energy.max_stack_cnt",
+          "dec_energy.dec_count",
+          "dec_energy.interval",
+          "blacksteel_energy.init_stack_cnt"
+        ]
+      },
+      "enemy_1355_mrfly_2": {
+        "script": "Enemy",
+        "taunt": {
+          "m_defined": false,
+          "m_value": 0
+        },
+        "talent_keys": [
+          "magdef_add.magic_resistance"
+        ]
+      }
+    },
+    "actors": {
+      "w0-f2-a0-n0": {
+        "enemy": "enemy_1355_mrfly_2",
+        "route": 6,
+        "spawn_frame": 2034
+      },
+      "w0-f3-a0-n0": {
+        "enemy": "enemy_1357_erob_2",
+        "route": 7,
+        "spawn_frame": 2158
+      },
+      "w0-f4-a2-n0": {
+        "enemy": "enemy_1359_ekulsr_2",
+        "route": 10,
+        "spawn_frame": 2556
+      }
+    },
+    "conditional_stun": {
+      "target": "w0-f3-a0-n0",
+      "frame": 2171,
+      "held_ticks": 31
+    },
+    "scope": "给定可选候选集合，比较自由飞行、路线等待和受眩晕暂停的直线路段。",
+    "cases": [
+      {
+        "frame": 2170,
+        "target": "w0-f3-a0-n0",
+        "filter": "HATRED_DES",
+        "basis": "checkpoint_distance_and_creation_order",
+        "candidate_distances_to_exit": {
+          "w0-f2-a0-n0": [
+            9.035099983215332,
+            9.035099983215332
+          ],
+          "w0-f3-a0-n0": [
+            6.926262855529785,
+            6.916593074798584
+          ]
+        },
+        "candidate_weight_bucket_and_spawn_frame": {
+          "w0-f2-a0-n0": [
+            [
+              90,
+              2034
+            ],
+            [
+              90,
+              2034
+            ]
+          ],
+          "w0-f3-a0-n0": [
+            [
+              69,
+              2158
+            ],
+            [
+              69,
+              2158
+            ]
+          ]
+        }
+      },
+      {
+        "frame": 2190,
+        "target": "w0-f3-a0-n0",
+        "filter": "HATRED_DES",
+        "basis": "checkpoint_distance_and_creation_order",
+        "candidate_distances_to_exit": {
+          "w0-f2-a0-n0": [
+            9.035099983215332,
+            9.035099983215332
+          ],
+          "w0-f3-a0-n0": [
+            6.916593074798584,
+            6.916593074798584
+          ]
+        },
+        "candidate_weight_bucket_and_spawn_frame": {
+          "w0-f2-a0-n0": [
+            [
+              90,
+              2034
+            ],
+            [
+              90,
+              2034
+            ]
+          ],
+          "w0-f3-a0-n0": [
+            [
+              69,
+              2158
+            ],
+            [
+              69,
+              2158
+            ]
+          ]
+        }
+      },
+      {
+        "frame": 2480,
+        "target": "w0-f2-a0-n0",
+        "filter": "HATRED_DES",
+        "basis": "checkpoint_distance_and_creation_order",
+        "candidate_distances_to_exit": {
+          "w0-f2-a0-n0": [
+            4.255099773406982,
+            4.235099792480469
+          ],
+          "w0-f3-a0-n0": [
+            6.0,
+            6.0
+          ]
+        },
+        "candidate_weight_bucket_and_spawn_frame": {
+          "w0-f2-a0-n0": [
+            [
+              42,
+              2034
+            ],
+            [
+              42,
+              2034
+            ]
+          ],
+          "w0-f3-a0-n0": [
+            [
+              59,
+              2158
+            ],
+            [
+              59,
+              2158
+            ]
+          ]
+        }
+      },
+      {
+        "frame": 2610,
+        "target": "w0-f2-a0-n0",
+        "filter": "HATRED_DES",
+        "basis": "checkpoint_distance_and_creation_order",
+        "candidate_distances_to_exit": {
+          "w0-f2-a0-n0": [
+            3.035099983215332,
+            3.035099983215332
+          ],
+          "w0-f3-a0-n0": [
+            5.0,
+            5.0
+          ],
+          "w0-f4-a2-n0": [
+            21.50749969482422,
+            21.497499465942383
+          ]
+        },
+        "candidate_weight_bucket_and_spawn_frame": {
+          "w0-f2-a0-n0": [
+            [
+              30,
+              2034
+            ],
+            [
+              30,
+              2034
+            ]
+          ],
+          "w0-f3-a0-n0": [
+            [
+              49,
+              2158
+            ],
+            [
+              49,
+              2158
+            ]
+          ],
+          "w0-f4-a2-n0": [
+            [
+              215,
+              2556
+            ],
+            [
+              214,
+              2556
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "sources": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/activities/act28side/level_act28side_ex07.json": {
+        "sha256": "25b51a7cc8b18e607561b216efc8d28b38a585f2b744222060649c9747a93e8f",
+        "bytes": 117513
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      }
+    },
+    "official_prefabs": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -7838627302991765619
+      },
+      "enemy_1355_mrfly_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+        "root_path_id": 8112284244071055079,
+        "component_path_id": -824695463191544089
+      },
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 6361970574422855754
+      },
+      "enemy_1359_ekulsr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1359_ekulsr_2.prefab",
+        "root_path_id": 8929443117816749445,
+        "component_path_id": -1996214104446395003
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1353_esabr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": 522065726612826411
+      },
+      "enemy_1354_eghost_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1354_eghost_2.prefab",
+        "root_path_id": -2673613574836837082,
+        "component_path_id": 5297277823640085798
+      },
+      "enemy_1355_mrfly_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+        "root_path_id": 8112284244071055079,
+        "component_path_id": 5962413733478432487
+      },
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 409671367884165194
+      },
+      "enemy_1359_ekulsr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1359_ekulsr_2.prefab",
+        "root_path_id": 8929443117816749445,
+        "component_path_id": -1024596917837554299
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1355_mrfly_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+        "root_path_id": 8112284244071055079,
+        "component_path_id": -7160197177965183257
+      },
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 9086706328240410698
+      },
+      "enemy_1359_ekulsr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1359_ekulsr_2.prefab",
+        "root_path_id": 8929443117816749445,
+        "component_path_id": -5306393244572967547
+      }
+    },
+    "priority_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -8952170564341900
+      }
+    },
+    "priority_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 575062509360394100
+      }
+    }
+  },
+  "instructions": {
+    "post_filter": {
+      "0x2a388f0": "ldrb w25, [x20, #0x105]",
+      "0x2a38900": "ldr w20, [x20, #0xc4]",
+      "0x2a38908": "cbz w25, #0x2a3895c",
+      "0x2a38980": "bl #0x2a3efd4",
+      "0x2a56c50": "adrp x8, #0xcac6000",
+      "0x2a56c54": "ldr x8, [x8, #0xc28]",
+      "0x2a56c68": "bl #0x2a619a0",
+      "0x2a56c70": "mov w1, #4",
+      "0x2a56c7c": "bl #0x8c3d3f8",
+      "0x2a58f28": "ldr x9, [x8, #0x440]",
+      "0x2a58f54": "bl #0x98a7b2c"
+    },
+    "weight_and_gap": {
+      "0x2afd4d4": "bl #0x2afc81c",
+      "0x2afd4ec": "fneg s0, s8",
+      "0x2afd54c": "bl #0x98aa15c",
+      "0x2afd55c": "bl #0x274d974",
+      "0x2afd564": "fmul s0, s0, s8",
+      "0x2afd58c": "b #0x98a6d98",
+      "0x2a3f0b4": "bl #0x2a565c4",
+      "0x2a56670": "mov w10, #0xd0",
+      "0x2a56680": "b.eq #0x2a566a0",
+      "0x2a56698": "ldr x0, [x9, #8]",
+      "0x2a60824": "ldr s8, [x8, #0x6cc]",
+      "0x2a60854": "str x0, [x9, #8]"
+    },
+    "ordinary_weight_comparison": {
+      "0x84c1f34": "bl #0x98a7454",
+      "0x84c1f38": "cbnz w0, #0x84c2514",
+      "0x84c1f68": "bl #0x98aa618",
+      "0x84c2280": "bl #0x98a7fd0",
+      "0x84c2310": "bl #0x98a7fd0",
+      "0x84c23a8": "bl #0x98a6fa4",
+      "0x84c23cc": "bl #0x98aa510",
+      "0x84c2410": "bl #0x98a6fa4",
+      "0x84c2418": "bl #0x98aa510",
+      "0x84c243c": "bl #0x98a2fbc",
+      "0x84c2440": "tbz w0, #0, #0x84c24d4",
+      "0x84c24f0": "bl #0x98a7454",
+      "0x26d6a30": "ldr w8, [x20, #0x18]",
+      "0x26d6a40": "ldr w1, [x19, #0x18]",
+      "0x26d6a44": "bl #0x9101520"
+    },
+    "cursor_estimate": {
+      "0x2afc8a4": "ldr x9, [x8, #0xf60]",
+      "0x2afc8fc": "ldp x2, x1, [x8, #0x1b0]",
+      "0x28f9f08": "bl #0x28f9b74",
+      "0x28fa02c": "b #0x28fce88",
+      "0x28fcf8c": "bl #0x28fc994",
+      "0x28fcf98": "ldr w19, [sp, #0x28]",
+      "0x28fcfb0": "bl #0x4122e2c",
+      "0x28fcfc0": "bl #0x28fd080",
+      "0x28fcfcc": "fadd s0, s0, s1",
+      "0x28fcfd4": "fadd s0, s0, s1",
+      "0x2904464": "bl #0x291a490",
+      "0x29044b8": "add w8, w8, w24",
+      "0x29044d4": "stur w8, [x9, #-8]",
+      "0x2906dfc": "ldr w9, [x8, #0x44]",
+      "0x2906e00": "add w9, w9, w21",
+      "0x2906e04": "str w9, [x8, #0x48]",
+      "0x29153b0": "mov w8, #0x3e8",
+      "0x29153b4": "csinc w0, w8, wzr, ne"
+    },
+    "waiting_cursor_and_aerial_cost": {
+      "0x28f9fa8": "cmp x8, x1",
+      "0x28f9fac": "b.eq #0x28fa008",
+      "0x28f9fb0": "add w21, w21, #1",
+      "0x28f9fe8": "bl #0x2906e40",
+      "0x290697c": "ldr w25, [x8, #0x10]",
+      "0x29069dc": "str w25, [sp, #0x10]",
+      "0x29069f0": "bl #0x2903c6c",
+      "0x2903e00": "bl #0x2903fdc",
+      "0x29040d4": "ldr w8, [x21, #8]",
+      "0x29040e0": "str w8, [sp, #4]",
+      "0x2904430": "ldr w8, [sp, #4]",
+      "0x2904434": "cmp w8, #1",
+      "0x2904438": "b.ne #0x2904444",
+      "0x290443c": "mov w24, #1",
+      "0x2904440": "b #0x290446c"
+    },
+    "checkpoint_cell_without_next_node": {
+      "0x2904188": "strb wzr, [x24, #0x18]",
+      "0x2904250": "str wzr, [x8, #0x44]",
+      "0x2904694": "ldr w9, [x8, #0x44]",
+      "0x29046a0": "str w9, [x8, #0x48]",
+      "0x29046b4": "cbz w8, #0x29047f4",
+      "0x28fd0c0": "ldrb w8, [x19, #0x20]",
+      "0x28fd0c4": "cbz w8, #0x28fd178",
+      "0x28fd1a8": "ldp s0, s1, [x8]"
+    }
+  },
+  "scope": "相同嘲讽、普通权重的直线路段。不同路线分别累计剩余路段，两次相邻位置采样排序相同时可选定目标。同档时依据创建顺序。"
+}

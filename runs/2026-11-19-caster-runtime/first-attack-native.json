@@ -1,0 +1,149 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "minimum_animation_scale": 0.10000000149011612,
+  "stage_cases": [
+    {
+      "operator": "char_501_durin",
+      "status": "conditional_first_arts_projectile",
+      "launches": [
+        398
+      ]
+    },
+    {
+      "operator": "char_210_stward",
+      "status": "conditional_first_arts_projectile",
+      "launches": [
+        390
+      ]
+    },
+    {
+      "operator": "char_411_tomimi",
+      "status": "conditional_first_arts_projectile",
+      "launches": [
+        392
+      ]
+    },
+    {
+      "operator": "char_002_amiya",
+      "status": "unresolved",
+      "launches": []
+    }
+  ],
+  "damage_cases": [
+    {
+      "operator": "char_501_durin",
+      "first_attack_q32": 1589137899520,
+      "repeat_ready_frame": 422,
+      "arrivals_and_target_hp": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 402,
+            "hp_lower_q32": 12154757483200,
+            "hp_upper_q32": 12154757483200
+          },
+          {
+            "frame": 448,
+            "hp_lower_q32": 10565619619200,
+            "hp_upper_q32": 10565619619200
+          }
+        ]
+      }
+    },
+    {
+      "operator": "char_210_stward",
+      "first_attack_q32": 2472097273104,
+      "repeat_ready_frame": 422,
+      "arrivals_and_target_hp": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 394,
+            "hp_lower_q32": 11271798129352,
+            "hp_upper_q32": 11271798129352
+          },
+          {
+            "frame": 441,
+            "hp_lower_q32": 8799700911504,
+            "hp_upper_q32": 8799700911504
+          }
+        ]
+      }
+    },
+    {
+      "operator": "char_411_tomimi",
+      "first_attack_q32": 2727304232960,
+      "repeat_ready_frame": 422,
+      "arrivals_and_target_hp": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 395,
+            "hp_lower_q32": 11016591175200,
+            "hp_upper_q32": 11016591175200
+          },
+          {
+            "frame": 442,
+            "hp_lower_q32": 8289287003200,
+            "hp_upper_q32": 8289287003200
+          }
+        ]
+      }
+    }
+  ],
+  "mechanics_references": [
+    "https://prts.wiki/w/史都华德",
+    "https://prts.wiki/w/特米米",
+    "https://prts.wiki/w/杜林"
+  ],
+  "instructions": {
+    "idle_and_selector": {
+      "0x2af335c": "bl #0x2ae9cbc",
+      "0x2ae9dd4": "bl #0x2a030fc",
+      "0x2ae9e14": "bl #0x29f158c",
+      "0x2ae9e60": "mov w1, wzr",
+      "0x2ae9e64": "ldr x9, [x8, #0x210]",
+      "0x2ae9e6c": "blr x9",
+      "0x2ac44c0": "bl #0x2929cf0",
+      "0x2ac44c4": "tbnz w0, #0, #0x2ac44d4",
+      "0x2ac44e8": "bl #0x292a344",
+      "0x2ac4524": "bl #0x2a79ae4"
+    },
+    "three_frame_ticker": {
+      "0x2ac48e4": "mov w1, #3",
+      "0x2ac48e8": "mov w2, wzr",
+      "0x2ac48f4": "bl #0x2929dd0",
+      "0x2ac42a0": "tbnz w21, #0x1f, #0x2ac42d0",
+      "0x2ac42e8": "mov w2, wzr",
+      "0x2ac42f4": "b #0x292a13c",
+      "0x2929c58": "mov w8, wzr",
+      "0x2929c5c": "str w8, [x19, #0x14]",
+      "0x2929b08": "bl #0x266d684",
+      "0x2929b18": "cset w0, hs",
+      "0x2929cc4": "bl #0x266d684",
+      "0x2929ccc": "add w8, w8, w0",
+      "0x2929cd4": "str w8, [x19, #0x14]",
+      "0x3e38234": "ldr w8, [x0, #0x10]",
+      "0x3e38238": "str w8, [x0, #0x14]"
+    },
+    "playback_and_baked_event": {
+      "0x2ff4d9c": "bl #0x98a6a98",
+      "0x2ff4db0": "fdiv s0, s0, s9",
+      "0x2ff4db4": "fmaxnm s10, s0, s1",
+      "0x2ff4dc0": "b.lt #0x2ff4e24",
+      "0x2ff4e18": "fcmp s10, s8",
+      "0x2ff4e1c": "fcsel s10, s10, s8, mi",
+      "0x2ff4ec0": "fdiv s0, s2, s0",
+      "0x2ff4ec4": "fmul s0, s0, s1",
+      "0x269f2d0": "fmul s0, s9, s0",
+      "0x269f2d4": "fadd s0, s10, s0",
+      "0x269f9f0": "b.le #0x269fa60"
+    },
+    "ready_and_repeat": {
+      "0x2af6898": "ldr x9, [x8, #0x270]",
+      "0x2af68a4": "tbz w0, #0, #0x2af6790",
+      "0x2af68b8": "b #0x2af6a08",
+      "0x2af6aac": "bl #0x2ae9cbc",
+      "0x2af6abc": "bl #0x2af6494",
+      "0x3e38334": "b #0x98a2e68",
+      "0x3e38a6c": "bl #0x98a2800"
+    }
+  }
+}

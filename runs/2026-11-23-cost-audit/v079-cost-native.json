@@ -1,0 +1,229 @@
+{
+  "build": "国服 2.7.91 V079",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "method_bindings": {
+    "BattleCostManager.get_isCostLocked": {
+      "token": "0x6010154",
+      "method_id": 65875,
+      "native_pointer_file_offset": "0xcd53850",
+      "body": "0x26a8d44"
+    },
+    "BattleCostManager.GetCost": {
+      "token": "0x6010158",
+      "method_id": 65879,
+      "native_pointer_file_offset": "0xcd53870",
+      "body": "0x26a9018"
+    },
+    "BattleCostManager.GetMaxCost": {
+      "token": "0x601015b",
+      "method_id": 65882,
+      "native_pointer_file_offset": "0xcd53888",
+      "body": "0x26a9150"
+    },
+    "BattleCostManager.SetCost": {
+      "token": "0x6010159",
+      "method_id": 65880,
+      "native_pointer_file_offset": "0xcd53878",
+      "body": "0x26a92e4"
+    },
+    "BattleCostManager.GetCostTimer": {
+      "token": "0x6010161",
+      "method_id": 65888,
+      "native_pointer_file_offset": "0xcd538b8",
+      "body": "0x26a9d94"
+    },
+    "BattleCostManager.GetNegativeRecoveryMultiplier": {
+      "token": "0x6010165",
+      "method_id": 65892,
+      "native_pointer_file_offset": "0xcd538d8",
+      "body": "0x26aa2e8"
+    },
+    "BattleCostManager.UpdateCost": {
+      "token": "0x601016d",
+      "method_id": 65900,
+      "native_pointer_file_offset": "0xcd53918",
+      "body": "0x26aab28"
+    },
+    "BattleCostManager.InitCostForSide": {
+      "token": "0x601016e",
+      "method_id": 65901,
+      "native_pointer_file_offset": "0xcd53920",
+      "body": "0x26aacec"
+    },
+    "PeriodicTimer.get_isValid": {
+      "token": "0x6006736",
+      "method_id": 26421,
+      "native_pointer_file_offset": "0xcd06760",
+      "body": "0x3e38244"
+    },
+    "PeriodicTimer.Reset": {
+      "token": "0x600673e",
+      "method_id": 26429,
+      "native_pointer_file_offset": "0xcd067a0",
+      "body": "0x3e385a4"
+    },
+    "PrecisePeriodicTimer..ctor": {
+      "token": "0x6006748",
+      "method_id": 26439,
+      "native_pointer_file_offset": "0xcd067f0",
+      "body": "0x3e38bc8"
+    },
+    "PrecisePeriodicTimer.get_isReady": {
+      "token": "0x6006747",
+      "method_id": 26438,
+      "native_pointer_file_offset": "0xcd067e8",
+      "body": "0x3e38b30",
+      "virtual_slot": 4,
+      "klass_offset": "0x180"
+    },
+    "PrecisePeriodicTimer.Update": {
+      "token": "0x600674a",
+      "method_id": 26441,
+      "native_pointer_file_offset": "0xcd06800",
+      "body": "0x3e38c2c",
+      "virtual_slot": 5,
+      "klass_offset": "0x190"
+    },
+    "PrecisePeriodicTimer.Next": {
+      "token": "0x600674b",
+      "method_id": 26442,
+      "native_pointer_file_offset": "0xcd06808",
+      "body": "0x3e38cc4",
+      "virtual_slot": 7,
+      "klass_offset": "0x1b0"
+    }
+  },
+  "instructions": {
+    "ordinary_tick_and_early_returns": {
+      "0x267e1d4": "bl #0x26aab28",
+      "0x267e300": "bl #0x268f258",
+      "0x26aabb8": "bl #0x26a8d44",
+      "0x26a8d9c": "ldr w8, [x19, #0x3c]",
+      "0x26a8da8": "cset w0, ne",
+      "0x26aabbc": "tbnz w0, #0, #0x26aacd0",
+      "0x26aabc8": "bl #0x26a9018",
+      "0x26aabcc": "mov w23, w0",
+      "0x26aabd8": "bl #0x26a9150",
+      "0x26aabdc": "cmp w23, w0",
+      "0x26aabe0": "b.ge #0x26aacd0",
+      "0x26aabec": "bl #0x26a9d94",
+      "0x26aabfc": "bl #0x3e38244",
+      "0x26aac00": "tbz w0, #0, #0x26aacd0",
+      "0x26aace4": "ret"
+    },
+    "negative_cost_delta": {
+      "0x26aac04": "tbz w23, #0x1f, #0x26aac44",
+      "0x26aac10": "ldr s8, [x20, #0x40]",
+      "0x26aa340": "ldr s0, [x19, #0x40]",
+      "0x26aac2c": "bl #0x98a6c6c",
+      "0x98a6c78": "fcvtzs x9, s0, #0x20",
+      "0x26aac34": "mov x0, x22",
+      "0x26aac3c": "bl #0x98a6ee4",
+      "0x26aac40": "mov x22, x0"
+    },
+    "virtual_update_ready_next_loop": {
+      "0x26aac64": "mov x1, x22",
+      "0x26aac68": "ldp x9, x2, [x8, #0x190]",
+      "0x26aac6c": "blr x9",
+      "0x26aac70": "add w22, w23, #1",
+      "0x26aac8c": "ldp x9, x1, [x8, #0x180]",
+      "0x26aac90": "blr x9",
+      "0x26aac94": "tbz w0, #0, #0x26aacd0",
+      "0x26aaca4": "bl #0x26a92e4",
+      "0x26aacc0": "ldp x9, x1, [x8, #0x1b0]",
+      "0x26aacc4": "blr x9",
+      "0x26aacc8": "add w22, w22, #1",
+      "0x26aaccc": "b #0x26aac74"
+    },
+    "side_timer_constructor_dictionary_reset": {
+      "0x26aaf24": "ldr x21, [x19, #0x28]",
+      "0x26aaf28": "bl #0x243bb10",
+      "0x26aaf34": "mov x22, x0",
+      "0x26aaf38": "bl #0x3e38bc8",
+      "0x26aaf4c": "mov w1, w20",
+      "0x26aaf50": "mov x2, x22",
+      "0x26aaf58": "bl #0x7054fa4",
+      "0x26aaf60": "str s8, [x19, #0x18]",
+      "0x26aaf80": "bl #0x7054f00",
+      "0x26aafa8": "bl #0x98a6c6c",
+      "0x26aafb0": "mov x1, x0",
+      "0x26aafb4": "mov w2, #1",
+      "0x26aafc0": "bl #0x3e385a4",
+      "0x26a9e08": "ldr x0, [x20, #0x28]",
+      "0x26a9e2c": "b #0x7054f00"
+    }
+  },
+  "timer_arm64_cases": [
+    {
+      "case": "ordinary_340_ticks",
+      "updates": 340,
+      "trigger_ticks": [
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81,
+        90,
+        99,
+        108,
+        117,
+        126,
+        135,
+        144,
+        153,
+        162,
+        171,
+        180,
+        189,
+        198,
+        207,
+        216,
+        225,
+        234,
+        243,
+        252,
+        261,
+        270,
+        279,
+        288,
+        297,
+        307,
+        316,
+        325,
+        334
+      ],
+      "last_remaining_q32": 286379520
+    },
+    {
+      "case": "strict_epsilon_boundary",
+      "updates": 2,
+      "trigger_ticks": [
+        2
+      ],
+      "last_remaining_q32": 1288533189
+    },
+    {
+      "case": "multi_period_delta_then_zero",
+      "updates": 3,
+      "trigger_ticks": [
+        1,
+        2,
+        3
+      ],
+      "last_remaining_q32": 1288490240
+    }
+  ],
+  "tick_q32": 143165440,
+  "ready_epsilon_q32": 42950,
+  "conclusions": [
+    "锁费或当前费用大于等于上限时，在更新计时器前返回；保留计时器余量。",
+    "费用为负时先将本帧步长乘负费回复倍率；再更新精确计时器一次。",
+    "每次就绪请求余额加一并 Next，直到不再就绪；InitCostForSide 按阵营构造相同类型并以所给周期 Reset。"
+  ],
+  "scope": "费用管理器普通非热修分支经静态指令和同版方法槽位验证；ARM64 用例执行计时器体，未执行完整战斗管理器。"
+}

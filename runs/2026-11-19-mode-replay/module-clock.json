@@ -1,0 +1,328 @@
+{
+  "build": "CN V079 / 2.7.91",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "scope": "同版普通原生分支、资源绑定及周期函数执行",
+  "assets": {
+    "candidate": {
+      "displayRangeId": false,
+      "upgradeDescription": "",
+      "talentIndex": -1,
+      "validModeIndices": null,
+      "unlockCondition": {
+        "phase": "PHASE_2",
+        "level": 60
+      },
+      "requiredPotentialRank": 0,
+      "prefabKey": "10",
+      "name": null,
+      "description": null,
+      "rangeId": null,
+      "blackboard": [
+        {
+          "key": "attack_speed",
+          "value": 30.0,
+          "valueStr": null
+        }
+      ],
+      "tokenKey": null,
+      "isHideTalent": true
+    },
+    "target": "TALENT",
+    "prefab": "ebnhlz_equip_2_3_p1",
+    "mode_bodies": [
+      {
+        "mode_id": -399865072187658380,
+        "body_id": 1761154433623142260,
+        "body_path": "/char_4046_ebnhlz/Modes/Default/Body"
+      },
+      {
+        "mode_id": -8463421283416920204,
+        "body_id": -7512336483021410444,
+        "body_path": "/char_4046_ebnhlz/Modes/S1/Body"
+      },
+      {
+        "mode_id": -4811409738312896652,
+        "body_id": -7191433714776395916,
+        "body_path": "/char_4046_ebnhlz/Modes/S3/Body"
+      }
+    ],
+    "original_talents": [
+      "/char_4046_ebnhlz/Talents/1",
+      "/char_4046_ebnhlz/Talents/2"
+    ],
+    "components": {
+      "Talent": 883659277785141389,
+      "PassiveBuffAbility": -3655486577322848115
+    },
+    "module_trigger": {
+      "status": "periodic_storage_speed",
+      "event": "ON_BUFF_TRIGGER",
+      "event_key": 2,
+      "trigger_interval_seconds": 0.30000001192092896,
+      "wait_first_trigger_interval": true,
+      "first_trigger_interval_seconds": -1.0,
+      "ordinary_charge_qualifies": true,
+      "extra_charge_qualifies": true,
+      "derived_buff": "ebnhlz_e_003_trait[attr]"
+    },
+    "official_character": {
+      "archive": "lpack_char.dat",
+      "member": "charpack/char_4046_ebnhlz.ab",
+      "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+      "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "official_equip": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]equips.ab",
+      "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+      "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "official_trigger": {
+      "equip": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]equips.ab",
+        "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+        "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "prefabs": [
+        "ebnhlz_equip_2_3_p1"
+      ],
+      "template_bundle": {
+        "archive": "config_buff_template_holder.dat",
+        "member": "config/buff_template_holder.ab",
+        "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+        "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "template": "ebnhlz_e_003_trait"
+    },
+    "indexed_files": {
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      }
+    }
+  },
+  "metadata": {
+    "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+    "literals": {
+      "0xcb7b180": "_root",
+      "0xcb2e250": "e"
+    },
+    "virtual_slots": {
+      "Talent": {
+        "0x1a0": "BasicTalent.get_isAttached",
+        "0x310": "BasicTalent.DoAttach",
+        "0x320": "BasicTalent.DoDetach"
+      },
+      "PassiveBuffAbility": {
+        "0x340": "Ability.DoAttach",
+        "0x350": "Ability.DoDetach",
+        "0x420": "PassiveBuffAbility.GetPassiveBuffs",
+        "0x560": "Ability.AddPassiveBuffs"
+      },
+      "Character": {
+        "0xfe0": "Character.LocateOnTile",
+        "0x2c0": "Character.Born",
+        "0x320": "Character.OnInit",
+        "0x330": "Unit.OnPostInit",
+        "0x2f0": "Character.OnTick"
+      },
+      "ActiveBuffAbility": {
+        "0x4b0": "EasyToStartAbility.OnCastEnd",
+        "0x550": "Ability.FinishIfNot"
+      }
+    }
+  },
+  "instructions": {
+    "new_mode_talent": {
+      "0x2aee900": "bl #0x2af00e0",
+      "0x2af0270": "bl #0x2f42318",
+      "0x2f425d8": "bl #0x2f3fee8",
+      "0x2f42614": "add x1, sp, #0xa4",
+      "0x2f4261c": "bl #0x2f4316c",
+      "0x2f43204": "ldr x21, [x21, #0x180]",
+      "0x2f43214": "bl #0x8f1db9c",
+      "0x2f43218": "tbz w0, #0, #0x2f43250",
+      "0x2f43220": "strb w8, [x20]",
+      "0x2f43250": "strb wzr, [x20]",
+      "0x2f43274": "b #0x8f11534",
+      "0x2f42704": "tbz w0, #0, #0x2f42848",
+      "0x2f42b20": "tbnz w23, #0, #0x2f42f54",
+      "0x2f42b24": "ldrb w8, [sp, #0xa4]",
+      "0x2f42b28": "cbz w8, #0x2f42c00",
+      "0x2f42c34": "ldr x20, [x8, #0x20]",
+      "0x2f42c40": "ldr w21, [x20, #0xb0]",
+      "0x2f42c50": "bl #0x6635f2c",
+      "0x6635f44": "cbz x19, #0x6635fc8",
+      "0x6635fc8": "mov w0, #1",
+      "0x2f42c54": "tbnz w0, #0, #0x2f42c74",
+      "0x2f42cdc": "ldr x21, [x20, #0x18]",
+      "0x2f42d18": "ldr x21, [x20, #0x18]",
+      "0x2f42d38": "mov x0, x21",
+      "0x2f42d44": "bl #0x2f4338c",
+      "0x2b58fa4": "ldr x0, [x0, #0x18]",
+      "0x2f433c4": "mov x24, x0",
+      "0x2f434d0": "mov x2, x24",
+      "0x2f434e0": "bl #0x2956f4c",
+      "0x2956f74": "mov x21, x2",
+      "0x2957048": "bl #0x9b50768",
+      "0x2957128": "mov x1, x21",
+      "0x2957130": "bl #0x9b4f3f0"
+    },
+    "parent_assignment_and_switch": {
+      "0x2f43000": "bl #0x2b59730",
+      "0x2b59730": "b #0x2b5904c",
+      "0x2b59084": "mov w1, #1",
+      "0x2b59088": "mov x0, x19",
+      "0x2b5908c": "bl #0x6665e20",
+      "0x6665e4c": "bl #0x9b3fb80",
+      "0x6665e88": "b #0x66f43e4",
+      "0x66f4454": "mov w2, #1",
+      "0x66f4458": "mov w3, #1",
+      "0x66f4460": "mov w5, wzr",
+      "0x66f446c": "bl #0x9b41020",
+      "0x2b59094": "str x0, [x20, #0xc8]!",
+      "0x2b590d0": "mov x1, x19",
+      "0x2b590d8": "bl #0x29f9514",
+      "0x29f9590": "b #0x29f8664",
+      "0x2b4ed68": "ldr x8, [x19, #0xc8]",
+      "0x2b4ed8c": "bl #0x29f9094",
+      "0x2b4eee8": "bl #0x29f9164",
+      "0x2b4eeec": "ldr x8, [x19, #0xc8]"
+    },
+    "attach_and_first_eligible_update": {
+      "0x27355ac": "bl #0x268292c",
+      "0x26d7274": "b #0x267eb68",
+      "0x267ec08": "b #0x2932568",
+      "0x2682a44": "bl #0x2955b3c",
+      "0x2682d84": "bl #0x2ae0ee4",
+      "0x2682d9c": "bl #0x291d940",
+      "0x2ae10dc": "bl #0x2ae1104",
+      "0x2ae1338": "bl #0x2ae1f74",
+      "0x2ae2080": "bl #0x2aee894",
+      "0x2ae20a8": "bl #0x2aeea40",
+      "0x2ae144c": "bl #0x2755d44",
+      "0x275638c": "bl #0x26d6c74",
+      "0x26d6cb8": "ldr x9, [x8, #0x320]",
+      "0x26d6cc0": "blr x9",
+      "0x26d6cdc": "ldr x9, [x8, #0x330]",
+      "0x26d6ce4": "blr x9",
+      "0x26d6cec": "strb w8, [x19, #0x24]",
+      "0x2aeb7cc": "bl #0x29f966c",
+      "0x2aeb7dc": "bl #0x2b496fc",
+      "0x2aeb7e0": "tbz w0, #0, #0x2aeb808",
+      "0x2aeb814": "bl #0x29f9094",
+      "0x29f9150": "ldr x2, [x8, #0x310]",
+      "0x29f7484": "b #0x2628a7c",
+      "0x2628e58": "ldr x9, [x8, #0x560]",
+      "0x262a700": "bl #0x2750434",
+      "0x2750518": "bl #0x2750314",
+      "0x275042c": "b #0x26e8778",
+      "0x26e8950": "bl #0x26da328",
+      "0x26e89fc": "bl #0x8aacf68",
+      "0x26e8a0c": "ldrb w8, [x0, #0x24]",
+      "0x26e8a10": "cbz w8, #0x26e8a1c",
+      "0x26e8a18": "bl #0x26df92c",
+      "0x26e8a88": "bl #0x26d95f8",
+      "0x291da90": "ldr x9, [x8, #0xfe0]",
+      "0x291da9c": "blr x9",
+      "0x2ae34c4": "ldr x9, [x8, #0x2c0]",
+      "0x2ae34d0": "blr x9",
+      "0x2ae1b54": "bl #0x26d6b84",
+      "0x26d6bbc": "strb w8, [x19, #0x25]",
+      "0x267e270": "bl #0x29328c0",
+      "0x267e300": "bl #0x268f258",
+      "0x267e44c": "bl #0x2696c48",
+      "0x29329d4": "bl #0x26d6984",
+      "0x26d6984": "ldrb w8, [x0, #0x25]",
+      "0x2932b08": "ldr x9, [x8, #0x2f0]",
+      "0x2932b10": "blr x9",
+      "0x2aeaf90": "bl #0x2b52eac",
+      "0x2b52f34": "bl #0x275ce70",
+      "0x275cf54": "bl #0x26f3b70",
+      "0x26f3d88": "bl #0x26dfb60",
+      "0x26dfc00": "bl #0x26df92c",
+      "0x26dfc50": "bl #0x26d9580",
+      "0x26dfca8": "blr x9",
+      "0x26dfcd4": "blr x9",
+      "0x26dfcdc": "bl #0x26dccd8"
+    },
+    "detach_and_finish": {
+      "0x29f91dc": "ldr x9, [x8, #0x320]",
+      "0x29f763c": "b #0x2628b3c",
+      "0x262902c": "bl #0x2629090",
+      "0x2629144": "ldr x1, [x19, #0x78]",
+      "0x262914c": "bl #0x2750e9c",
+      "0x2750f34": "b #0x26e9c0c",
+      "0x26e9da8": "bl #0x26e9b40",
+      "0x26e9be8": "bl #0x26dce74",
+      "0x26dcefc": "bl #0x26d95f8",
+      "0x26dcf10": "bl #0x26dcf3c",
+      "0x26dd0a4": "bl #0x26dce74",
+      "0x26d96a4": "b #0x26d96a8",
+      "0x26d98ec": "b #0x26df838",
+      "0x26df8d0": "bl #0x269adbc",
+      "0x2fc43e0": "bl #0x2750f3c",
+      "0x275116c": "bl #0x26e9b40",
+      "0x2fc440c": "ldr x9, [x8, #0x550]",
+      "0x2fc4414": "blr x9",
+      "0x262a3fc": "bl #0x2627d58",
+      "0x262a400": "tbz w0, #0, #0x262a4bc",
+      "0x262a450": "ldr x9, [x8, #0x4b0]",
+      "0x262a458": "blr x9",
+      "0x2ff44a0": "bl #0x2631198",
+      "0x2631594": "bl #0x275cbac",
+      "0x275cc40": "bl #0x2702450",
+      "0x2702698": "mov w24, #5",
+      "0x270271c": "b.eq #0x2702724",
+      "0x26e885c": "bl #0x26e8ae4",
+      "0x26f3fe8": "bl #0x26e8ae4",
+      "0x270274c": "bl #0x26e8ae4",
+      "0x26e8d18": "bl #0x26e9a68",
+      "0x26e9b38": "b #0x26f4a10",
+      "0x26f4ad4": "bl #0x26dfa20",
+      "0x26dfad4": "bl #0x26df51c"
+    }
+  },
+  "conclusions": {
+    "parent_mode": "Default/S1/S3 各自的 Body 下新增 e10，各实例 parentMode 指向相应 UnitMode",
+    "on_switch": "离开时卸载旧实例及其主 Buff，进入时添加新主 Buff 并重置独立周期",
+    "derived": "主 Buff 执行 MarkFinish 时递归禁用其派生实例；已启用的攻速加成经 OnDisable 移除",
+    "first_tick": "首扣在挂载后第一次有效的角色 Buff.OnTick；单独的 Buff.OnStart 不扣时",
+    "stop": "普通手动停止且仍在施法时，StopAffect 标记结束；同步 FinishIfNot→OnCastEnd→OnAbilityFinish 清理后 ON_BUFF_FINISH 恢复普通模式",
+    "observation": "录像未逐帧读取客户端 Buff、属性或角色对象列表"
+  },
+  "conditional_examples": [
+    {
+      "first_tick": 391,
+      "first_checks": [
+        399,
+        408,
+        417
+      ],
+      "condition": "390 INPUT 正常部署后下一帧首扣"
+    },
+    {
+      "first_tick": 692,
+      "first_checks": [
+        700,
+        709,
+        718
+      ],
+      "condition": "691 对象阶段后开启三技能"
+    },
+    {
+      "first_tick": 712,
+      "first_checks": [
+        720,
+        729,
+        738
+      ],
+      "condition": "711 INPUT 成功停止正在持续施放的技能，同步恢复默认模式"
+    }
+  ]
+}

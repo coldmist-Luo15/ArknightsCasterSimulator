@@ -1,0 +1,874 @@
+; Candidate static view; columns: virtual address, little-endian uint32 word, selected operands.
+; Register 31 denotes SP or ZR per encoding. .word = not decoded here. No instructions executed.
+
+; AbstractBasicAttack.DoSetData (90314); [0x2e3da24,0x2e3da90)
+02e3da24 f9410268  ldr x8, [x19, #0x200]
+02e3da28 b4002148  cbz x8 0x2e3de50
+02e3da2c 29432502  ldp w2, w9, [x8, #0x18]
+02e3da30 11000529  add w9, w9, #0x1
+02e3da34 7100045f  subs w31, w2, #0x1
+02e3da38 2903251f  stp w31, w9, [x8, #0x18]
+02e3da3c 540000ab  b.lt 0x2e3da50
+02e3da40 f9400900  ldr x0, [x8, #0x10]
+02e3da44 2a1f03e1  mov w1, w31
+02e3da48 aa1f03e3  mov x3, x31
+02e3da4c 957cf2db  bl 0x8d7a5b8
+02e3da50 d004c1da  adrp x26, 0xc677000
+02e3da54 f9436b5a  ldr x26, [x26, #0x6d0]
+02e3da58 39400348  ldrb w8, [x26, #0x0]
+02e3da5c 34000068  cbz w8 0x2e3da68
+02e3da60 f9400260  ldr x0, [x19, #0x0]
+02e3da64 97d6305f  bl 0x23c9be0
+02e3da68 f9400268  ldr x8, [x19, #0x0]
+02e3da6c d004c278  adrp x24, 0xc68b000
+02e3da70 d004bd79  adrp x25, 0xc5eb000
+02e3da74 aa1303e0  mov x0, x19
+02e3da78 f9442909  ldr x9, [x8, #0x850]
+02e3da7c f9442d01  ldr x1, [x8, #0x858]
+02e3da80 f944cb18  ldr x24, [x24, #0x990]
+02e3da84 f943e739  ldr x25, [x25, #0x7c8]
+02e3da88 d63f0120  blr x9
+02e3da8c 34000bc0  cbz w0 0x2e3dc04
+
+; AbstractBasicAttack.DoSetData (90314); [0x2e3dc04,0x2e3dca8)
+02e3dc04 39400348  ldrb w8, [x26, #0x0]
+02e3dc08 f9410274  ldr x20, [x19, #0x200]
+02e3dc0c 34000068  cbz w8 0x2e3dc18
+02e3dc10 f9400260  ldr x0, [x19, #0x0]
+02e3dc14 97d62ff3  bl 0x23c9be0
+02e3dc18 f9400268  ldr x8, [x19, #0x0]
+02e3dc1c aa1303e0  mov x0, x19
+02e3dc20 f9442109  ldr x9, [x8, #0x840]
+02e3dc24 f9442501  ldr x1, [x8, #0x848]
+02e3dc28 d63f0120  blr x9
+02e3dc2c 39400348  ldrb w8, [x26, #0x0]
+02e3dc30 f940fa75  ldr x21, [x19, #0x1f0]
+02e3dc34 2a0003f6  mov w22, w0
+02e3dc38 34000068  cbz w8 0x2e3dc44
+02e3dc3c f9400260  ldr x0, [x19, #0x0]
+02e3dc40 97d62fe8  bl 0x23c9be0
+02e3dc44 f9400268  ldr x8, [x19, #0x0]
+02e3dc48 aa1303e0  mov x0, x19
+02e3dc4c 2a1603e1  mov w1, w22
+02e3dc50 aa1503e2  mov x2, x21
+02e3dc54 f943f109  ldr x9, [x8, #0x7e0]
+02e3dc58 f943f503  ldr x3, [x8, #0x7e8]
+02e3dc5c d63f0120  blr x9
+02e3dc60 b4000f94  cbz x20 0x2e3de50
+02e3dc64 b9401e89  ldr w9, [x20, #0x1c]
+02e3dc68 f9400a88  ldr x8, [x20, #0x10]
+02e3dc6c f9400316  ldr x22, [x24, #0x0]
+02e3dc70 11000529  add w9, w9, #0x1
+02e3dc74 b9001e89  str w9, [x20, #0x1c]
+02e3dc78 b4000ec8  cbz x8 0x2e3de50
+02e3dc7c b9801a89  .word
+02e3dc80 b940190a  ldr w10, [x8, #0x18]
+02e3dc84 aa0003f5  mov x21, x0
+02e3dc88 6b0a013f  .word
+02e3dc8c 54000102  b.cs 0x2e3dcac
+02e3dc90 1100052a  add w10, w9, #0x1
+02e3dc94 8b090d00  .word
+02e3dc98 b9001a8a  str w10, [x20, #0x18]
+02e3dc9c f8020c15  .word
+02e3dca0 aa1503e1  mov x1, x21
+02e3dca4 97d5011c  bl 0x237e114
+
+; AbstractBasicAttack.DoSetData (90314); [0x2e3dcd4,0x2e3dcec)
+02e3dcd4 aa1403e0  mov x0, x20
+02e3dcd8 aa1503e1  mov x1, x21
+02e3dcdc 950de8db  bl 0x71b8048
+02e3dce0 b941e668  ldr w8, [x19, #0x1e4]
+02e3dce4 b9020a68  str w8, [x19, #0x208]
+02e3dce8 34ffdee8  cbz w8 0x2e3d8c4
+
+; RangedAttack.get_damageType (90809); [0x2e56a28,0x2e56a38)
+02e56a28 b9422a60  ldr w0, [x19, #0x228]
+02e56a2c a9417bf3  ldp x19, x30, [x31, #0x10]
+02e56a30 a8c253f5  .word
+02e56a34 d65f03c0  ret
+
+; RangedAttack.get_extraDamageType (90810); [0x2e56a90,0x2e56aa0)
+02e56a90 b9423e60  ldr w0, [x19, #0x23c]
+02e56a94 a9417bf3  ldp x19, x30, [x31, #0x10]
+02e56a98 a8c253f5  .word
+02e56a9c d65f03c0  ret
+
+; RangedAttack.get_useCachedAtkOnly (90811); [0x2e56af8,0x2e56b08)
+02e56af8 39490a60  ldrb w0, [x19, #0x242]
+02e56afc a9417bf3  ldp x19, x30, [x31, #0x10]
+02e56b00 a8c253f5  .word
+02e56b04 d65f03c0  ret
+
+; AbstractAnimatedAbility.CreateDamageNode (91796); [0x2ea7898,0x2ea78d8)
+02ea7898 f9400268  ldr x8, [x19, #0x0]
+02ea789c aa1303e0  mov x0, x19
+02ea78a0 2a1503e1  mov w1, w21
+02ea78a4 aa1403e2  mov x2, x20
+02ea78a8 f943f909  ldr x9, [x8, #0x7f0]
+02ea78ac f943fd03  ldr x3, [x8, #0x7f8]
+02ea78b0 d63f0120  blr x9
+02ea78b4 aa0003e1  mov x1, x0
+02ea78b8 91070260  add x0, x19, #0x1c0
+02ea78bc f900e261  str x1, [x19, #0x1c0]
+02ea78c0 97d35a15  bl 0x237e114
+02ea78c4 f940e260  ldr x0, [x19, #0x1c0]
+02ea78c8 a9427bf3  ldp x19, x30, [x31, #0x20]
+02ea78cc a94153f5  ldp x21, x20, [x31, #0x10]
+02ea78d0 a8c35bf7  .word
+02ea78d4 d65f03c0  ret
+
+; RangedAttack.NewDamageNode (90829); [0x2e57200,0x2e57208)
+02e57200 39490aa8  ldrb w8, [x21, #0x242]
+02e57204 34000708  cbz w8 0x2e572e4
+
+; RangedAttack.NewDamageNode (90829); [0x2e572c8,0x2e57308)
+02e572c8 9406c6fd  bl 0x3008ebc ApplyCacheAtkDamageFromProjectile..ctor
+02e572cc aa1503e0  mov x0, x21
+02e572d0 a9437bf3  ldp x19, x30, [x31, #0x30]
+02e572d4 a94253f5  ldp x21, x20, [x31, #0x20]
+02e572d8 a9415bf7  ldp x23, x22, [x31, #0x10]
+02e572dc a8c463f9  .word
+02e572e0 d65f03c0  ret
+02e572e4 aa1503e0  mov x0, x21
+02e572e8 2a1403e1  mov w1, w20
+02e572ec aa1303e2  mov x2, x19
+02e572f0 a9437bf3  ldp x19, x30, [x31, #0x30]
+02e572f4 a94253f5  ldp x21, x20, [x31, #0x20]
+02e572f8 a9415bf7  ldp x23, x22, [x31, #0x10]
+02e572fc aa1f03e3  mov x3, x31
+02e57300 a8c463f9  .word
+02e57304 14014175  b 0x2ea78d8 AbstractAnimatedAbility.NewDamageNode
+
+; AbstractAnimatedAbility.NewDamageNode (91797); [0x2ea7a0c,0x2ea7a50)
+02ea7a0c 97d35a1a  bl 0x237e274
+02ea7a10 b4000200  cbz x0 0x2ea7a50
+02ea7a14 12000325  .word
+02ea7a18 2a1403e1  mov w1, w20
+02ea7a1c 2a1603e2  mov w2, w22
+02ea7a20 aa1303e3  mov x3, x19
+02ea7a24 2a1703e4  mov w4, w23
+02ea7a28 aa1503e6  mov x6, x21
+02ea7a2c aa1f03e7  mov x7, x31
+02ea7a30 aa0003f8  mov x24, x0
+02ea7a34 9405837f  bl 0x3008830 ApplyDamage..ctor
+02ea7a38 a9437bf3  ldp x19, x30, [x31, #0x30]
+02ea7a3c a94253f5  ldp x21, x20, [x31, #0x20]
+02ea7a40 a9415bf7  ldp x23, x22, [x31, #0x10]
+02ea7a44 aa1803e0  mov x0, x24
+02ea7a48 a8c463f9  .word
+02ea7a4c d65f03c0  ret
+
+; ApplyDamage..ctor (96830); [0x30088f4,0x300892c)
+030088f4 12800000  movn w0, #0x0
+030088f8 aa1f03e1  mov x1, x31
+030088fc 95942294  bl 0x951134c FP.op_Implicit
+03008900 f9001720  str x0, [x25, #0x28]
+03008904 aa1903e0  mov x0, x25
+03008908 aa1f03e1  mov x1, x31
+0300890c 97fd6fd5  bl 0x2f64860 ActionNode..ctor
+03008910 aa1a03e0  mov x0, x26
+03008914 aa1303e1  mov x1, x19
+03008918 f9001b35  str x21, [x25, #0x30]
+0300891c 29025b38  stp w24, w22, [x25, #0x10]
+03008920 b9001b34  str w20, [x25, #0x18]
+03008924 3900733b  strb w27, [x25, #0x1c]
+03008928 f9001333  str x19, [x25, #0x20]
+
+; ActionController.Init (71441); [0x285392c,0x2853950)
+0285392c aa1f03f6  mov x22, x31
+02853930 f9401668  ldr x8, [x19, #0x28]
+02853934 b4000648  cbz x8 0x28539fc
+02853938 b9401909  ldr w9, [x8, #0x18]
+0285393c eb0902df  .word
+02853940 540005c2  b.cs 0x28539f8
+02853944 8b160d08  .word
+02853948 f9401108  ldr x8, [x8, #0x20]
+0285394c b4000148  cbz x8 0x2853974
+
+; ActionController.Init (71441); [0x2853984,0x28539c0)
+02853984 f94002a8  ldr x8, [x21, #0x0]
+02853988 aa1503e0  mov x0, x21
+0285398c 2a1603e1  mov w1, w22
+02853990 aa1403e2  mov x2, x20
+02853994 f9421109  ldr x9, [x8, #0x420]
+02853998 f9421503  ldr x3, [x8, #0x428]
+0285399c d63f0120  blr x9
+028539a0 aa0003e2  mov x2, x0
+028539a4 52800023  movz w3, #0x1
+028539a8 aa1303e0  mov x0, x19
+028539ac 2a1603e1  mov w1, w22
+028539b0 94000898  bl 0x2855c10 ActionController.RegisterActions
+028539b4 910006d6  add x22, x22, #0x1
+028539b8 f1001edf  subs x31, x22, #0x7
+028539bc 54fffba1  b.ne 0x2853930
+
+; ActionController.RegisterActions (71443); [0x2855c80,0x2855ce4)
+02855c80 f9402ea0  ldr x0, [x21, #0x58]
+02855c84 b4000940  cbz x0 0x2855dac
+02855c88 97ffc8d8  bl 0x2847fe8 Projectile.get_type
+02855c8c 7100081f  subs w31, w0, #0x2
+02855c90 540000e0  b.eq 0x2855cac
+02855c94 f004f328  adrp x8, 0xc6bc000
+02855c98 f946e508  ldr x8, [x8, #0xdc8]
+02855c9c aa1303e0  mov x0, x19
+02855ca0 f9400101  ldr x1, [x8, #0x0]
+02855ca4 94ed1195  bl 0x639a2f8
+02855ca8 360000c0  tbz w0 #0 0x2855cc0
+02855cac a9437bf3  ldp x19, x30, [x31, #0x30]
+02855cb0 a94253f5  ldp x21, x20, [x31, #0x20]
+02855cb4 a9415bf7  ldp x23, x22, [x31, #0x10]
+02855cb8 a8c463f9  .word
+02855cbc d65f03c0  ret
+02855cc0 f94016b9  ldr x25, [x21, #0x28]
+02855cc4 b4000759  cbz x25 0x2855dac
+02855cc8 b9401b28  ldr w8, [x25, #0x18]
+02855ccc 6b14011f  .word
+02855cd0 54000709  b.ls 0x2855db0
+02855cd4 93407e98  .word
+02855cd8 8b180f37  .word
+02855cdc f8420ee8  .word
+02855ce0 b4000188  cbz x8 0x2855d10
+
+; ActionController.RegisterActions (71443); [0x2855d54,0x2855dac)
+02855d54 540002e9  b.ls 0x2855db0
+02855d58 aa1703e0  mov x0, x23
+02855d5c aa1603e1  mov x1, x22
+02855d60 f90002f6  str x22, [x23, #0x0]
+02855d64 97eca0ec  bl 0x237e114
+02855d68 f94016a8  ldr x8, [x21, #0x28]
+02855d6c b4000208  cbz x8 0x2855dac
+02855d70 b9401909  ldr w9, [x8, #0x18]
+02855d74 6b14013f  .word
+02855d78 540001c9  b.ls 0x2855db0
+02855d7c 8b180d08  .word
+02855d80 f9401100  ldr x0, [x8, #0x20]
+02855d84 b4000140  cbz x0 0x2855dac
+02855d88 9004ee68  adrp x8, 0xc621000
+02855d8c f943cd08  ldr x8, [x8, #0x798]
+02855d90 aa1303e1  mov x1, x19
+02855d94 a9437bf3  ldp x19, x30, [x31, #0x30]
+02855d98 a94253f5  ldp x21, x20, [x31, #0x20]
+02855d9c f9400102  ldr x2, [x8, #0x0]
+02855da0 a9415bf7  ldp x23, x22, [x31, #0x10]
+02855da4 a8c463f9  .word
+02855da8 1525894b  b 0x71b82d4
+
+; RangedAttack.GetProjectileActions (90822); [0x2e519f8,0x2e51a50)
+02e519f8 148595a7  b 0x4fb7094 DelegateBridge.__Gen_Delegate_Imp2624
+02e519fc 34000075  cbz w21 0x2e51a08
+02e51a00 aa1f03e0  mov x0, x31
+02e51a04 1400000f  b 0x2e51a40
+02e51a08 d004c128  adrp x8, 0xc677000
+02e51a0c f9436908  ldr x8, [x8, #0x6d0]
+02e51a10 f9410274  ldr x20, [x19, #0x200]
+02e51a14 39400108  ldrb w8, [x8, #0x0]
+02e51a18 34000068  cbz w8 0x2e51a24
+02e51a1c f9400260  ldr x0, [x19, #0x0]
+02e51a20 97d5e070  bl 0x23c9be0
+02e51a24 f9400268  ldr x8, [x19, #0x0]
+02e51a28 aa1303e0  mov x0, x19
+02e51a2c aa1403e1  mov x1, x20
+02e51a30 f942b109  ldr x9, [x8, #0x560]
+02e51a34 f942b502  ldr x2, [x8, #0x568]
+02e51a38 d63f0120  blr x9
+02e51a3c f9410260  ldr x0, [x19, #0x200]
+02e51a40 a9427bf3  ldp x19, x30, [x31, #0x20]
+02e51a44 a94153f5  ldp x21, x20, [x31, #0x10]
+02e51a48 a8c35bf7  .word
+02e51a4c d65f03c0  ret
+
+; Ability.PreprocessActionsForProjectile (63106); [0x2552a48,0x2552aa0)
+02552a48 90050a75  adrp x21, 0xc69e000
+02552a4c f942b2b5  ldr x21, [x21, #0x560]
+02552a50 aa1403e0  mov x0, x20
+02552a54 97fff23a  bl 0x254f33c Ability.get_owner
+02552a58 f94002a8  ldr x8, [x21, #0x0]
+02552a5c aa0003f4  mov x20, x0
+02552a60 b940e109  ldr w9, [x8, #0xe0]
+02552a64 35000069  cbnz w9 0x2552a70
+02552a68 aa0803e0  mov x0, x8
+02552a6c 97f8adfd  bl 0x237e260
+02552a70 aa1403e0  mov x0, x20
+02552a74 aa1f03e1  mov x1, x31
+02552a78 aa1f03e2  mov x2, x31
+02552a7c 95c93697  bl 0x97a04d8 Object.op_Inequality
+02552a80 36002a40  tbz w0 #0 0x2552fc8
+02552a84 90050e68  adrp x8, 0xc71e000
+02552a88 f9444908  ldr x8, [x8, #0x890]
+02552a8c aa1303e0  mov x0, x19
+02552a90 f9400101  ldr x1, [x8, #0x0]
+02552a94 94f95b49  bl 0x63a97b8
+02552a98 7100041f  subs w31, w0, #0x1
+02552a9c 5400296b  b.lt 0x2552fc8
+
+; Ability.PreprocessActionsForProjectile (63106); [0x2552abc,0x2552ad4)
+02552abc b003a459  adrp x25, 0x99db000
+02552ac0 b003a45d  adrp x29, 0x99db000
+02552ac4 2a0003f5  mov w21, w0
+02552ac8 2a1f03f6  mov w22, w31
+02552acc 912fe339  add x25, x25, #0xbf8
+02552ad0 913007bd  add x29, x29, #0xc01
+
+; Ability.PreprocessActionsForProjectile (63106); [0x2552bdc,0x2552c20)
+02552bdc f9400018  ldr x24, [x0, #0x0]
+02552be0 aa0003f7  mov x23, x0
+02552be4 b9411f08  ldr w8, [x24, #0x11c]
+02552be8 7128291f  subs w31, w8, #0xa0a
+02552bec 540001ad  b.le 0x2552c20
+02552bf0 51282d08  sub w8, w8, #0xa0b
+02552bf4 7100811f  subs w31, w8, #0x20
+02552bf8 540019c8  b.hi 0x2552f30
+02552bfc 10000089  .word
+02552c00 38686baa  .word
+02552c04 8b0a0929  .word
+02552c08 d61f0120  br x9
+02552c0c aa1703e0  mov x0, x23
+02552c10 aa1403e1  mov x1, x20
+02552c14 aa1f03e2  mov x2, x31
+02552c18 942ad82b  bl 0x3008cc4 ApplyDamage.PreprocessForProjectile
+02552c1c 140000e8  b 0x2552fbc
+
+; ApplyDamage.PreprocessForProjectile (96835); [0x3008d5c,0x3008dc4)
+03008d5c aa1403e0  mov x0, x20
+03008d60 aa1f03e1  mov x1, x31
+03008d64 aa1f03e2  mov x2, x31
+03008d68 959e5ddc  bl 0x97a04d8 Object.op_Inequality
+03008d6c 360000e0  tbz w0 #0 0x3008d88
+03008d70 b40002b4  cbz x20 0x3008dc4
+03008d74 aa1403e0  mov x0, x20
+03008d78 aa1f03e1  mov x1, x31
+03008d7c 97d996da  bl 0x266e8e4 Entity.get_atk
+03008d80 b5000193  cbnz x19 0x3008db0
+03008d84 14000010  b 0x3008dc4
+03008d88 9004b288  adrp x8, 0xc658000
+03008d8c f943f508  ldr x8, [x8, #0x7e8]
+03008d90 f9400100  ldr x0, [x8, #0x0]
+03008d94 b940e008  ldr w8, [x0, #0xe0]
+03008d98 35000048  cbnz w8 0x3008da0
+03008d9c 97cdd531  bl 0x237e260
+03008da0 12800000  movn w0, #0x0
+03008da4 aa1f03e1  mov x1, x31
+03008da8 95942169  bl 0x951134c FP.op_Implicit
+03008dac b40000d3  cbz x19 0x3008dc4
+03008db0 f9001660  str x0, [x19, #0x28]
+03008db4 a9427bf3  ldp x19, x30, [x31, #0x20]
+03008db8 a94153f5  ldp x21, x20, [x31, #0x10]
+03008dbc f84307f6  .word
+03008dc0 d65f03c0  ret
+
+; ActionController.OnHitTarget (71446); [0x28498a0,0x28498f4)
+028498a0 f9402e80  ldr x0, [x20, #0x58]
+028498a4 b40008a0  cbz x0 0x28499b8
+028498a8 97fff9d0  bl 0x2847fe8 Projectile.get_type
+028498ac 7100081f  subs w31, w0, #0x2
+028498b0 540000a1  b.ne 0x28498c4
+028498b4 a9427bf3  ldp x19, x30, [x31, #0x20]
+028498b8 a94153f5  ldp x21, x20, [x31, #0x10]
+028498bc f84307f6  .word
+028498c0 d65f03c0  ret
+028498c4 39405288  ldrb w8, [x20, #0x14]
+028498c8 34000168  cbz w8 0x28498f4
+028498cc aa1403e0  mov x0, x20
+028498d0 aa1303e1  mov x1, x19
+028498d4 940048db  bl 0x285bc40 ActionController._AttachExtraBuffWhenStopHit
+028498d8 aa1403e0  mov x0, x20
+028498dc aa1303e2  mov x2, x19
+028498e0 a9427bf3  ldp x19, x30, [x31, #0x20]
+028498e4 a94153f5  ldp x21, x20, [x31, #0x10]
+028498e8 2a1f03e1  mov w1, w31
+028498ec f84307f6  .word
+028498f0 14004927  b 0x285bd8c ActionController._RunActions
+
+; ActionController._RunActions (71454); [0x285bdf4,0x285bec8)
+0285bdf4 97f791ce  bl 0x264052c ChangeGuard.set_projectile
+0285bdf8 f9402e80  ldr x0, [x20, #0x58]
+0285bdfc b4000980  cbz x0 0x285bf2c
+0285be00 97ffb094  bl 0x2848050 Projectile.get_source
+0285be04 aa0003e1  mov x1, x0
+0285be08 9103e3e0  add x0, x31, #0xf8
+0285be0c aa1f03e2  mov x2, x31
+0285be10 97f79091  bl 0x2640054 ChangeGuard.set_source
+0285be14 f004f208  adrp x8, 0xc69e000
+0285be18 f942b108  ldr x8, [x8, #0x560]
+0285be1c f9400100  ldr x0, [x8, #0x0]
+0285be20 b940e008  ldr w8, [x0, #0xe0]
+0285be24 35000048  cbnz w8 0x285be2c
+0285be28 97ec890e  bl 0x237e260
+0285be2c aa1503e0  mov x0, x21
+0285be30 aa1f03e1  mov x1, x31
+0285be34 aa1f03e2  mov x2, x31
+0285be38 95bd21b4  bl 0x97a4508 Object.op_Equality
+0285be3c 360000a0  tbz w0 #0 0x285be50
+0285be40 f9402e80  ldr x0, [x20, #0x58]
+0285be44 b40007e0  cbz x0 0x285bf40
+0285be48 97ffbedc  bl 0x284b9b8 Projectile.get_traceTarget
+0285be4c aa0003f5  mov x21, x0
+0285be50 9103e3e0  add x0, x31, #0xf8
+0285be54 aa1503e1  mov x1, x21
+0285be58 aa1f03e2  mov x2, x31
+0285be5c 97f790b7  bl 0x2640138 ChangeGuard.set_target
+0285be60 f9402e80  ldr x0, [x20, #0x58]
+0285be64 b4000660  cbz x0 0x285bf30
+0285be68 97ffbed4  bl 0x284b9b8 Projectile.get_traceTarget
+0285be6c aa0003e1  mov x1, x0
+0285be70 9103e3e0  add x0, x31, #0xf8
+0285be74 aa1f03e2  mov x2, x31
+0285be78 97f7926e  bl 0x2640830 ChangeGuard.set_mainTarget
+0285be7c f9402e80  ldr x0, [x20, #0x58]
+0285be80 b40005a0  cbz x0 0x285bf34
+0285be84 97ffa6f3  bl 0x2845a50 Projectile.get_ability
+0285be88 aa0003e1  mov x1, x0
+0285be8c 9103e3e0  add x0, x31, #0xf8
+0285be90 aa1f03e2  mov x2, x31
+0285be94 97f7911b  bl 0x2640300 ChangeGuard.set_ability
+0285be98 f9401688  ldr x8, [x20, #0x28]
+0285be9c b40004e8  cbz x8 0x285bf38
+0285bea0 b9401909  ldr w9, [x8, #0x18]
+0285bea4 6b13013f  .word
+0285bea8 540004a9  b.ls 0x285bf3c
+0285beac 8b33cd08  .word
+0285beb0 f9401100  ldr x0, [x8, #0x20]
+0285beb4 f9402a82  ldr x2, [x20, #0x50]
+0285beb8 910023e8  add x8, x31, #0x8
+0285bebc 52800081  movz w1, #0x4
+0285bec0 aa1f03e3  mov x3, x31
+0285bec4 94243a97  bl 0x316a920 ActionUtil.RunActions
+
+; Projectile.get_source (71298); [0x28480b4,0x28480d0)
+028480b4 9004f748  adrp x8, 0xc730000
+028480b8 f946ad08  ldr x8, [x8, #0xd58]
+028480bc 9103e260  add x0, x19, #0xf8
+028480c0 a9417bf3  ldp x19, x30, [x31, #0x10]
+028480c4 f9400101  ldr x1, [x8, #0x0]
+028480c8 a8c253f5  .word
+028480cc 154ab89d  b 0x7af6340
+
+; Projectile.get_traceTarget (71301); [0x284ba1c,0x284ba38)
+0284ba1c b004f728  adrp x8, 0xc730000
+0284ba20 f946ad08  ldr x8, [x8, #0xd58]
+0284ba24 91046260  add x0, x19, #0x118
+0284ba28 a9417bf3  ldp x19, x30, [x31, #0x10]
+0284ba2c f9400101  ldr x1, [x8, #0x0]
+0284ba30 a8c253f5  .word
+0284ba34 154aaa43  b 0x7af6340
+
+; shared handle helper (address only) (None); [0x7af635c,0x7af637c)
+07af635c aa1303e0  mov x0, x19
+07af6360 97fffe75  bl 0x7af5d34
+07af6364 36000060  tbz w0 #0 0x7af6370
+07af6368 f9400260  ldr x0, [x19, #0x0]
+07af636c 14000002  b 0x7af6374
+07af6370 aa1f03e0  mov x0, x31
+07af6374 a8c17bf3  .word
+07af6378 d65f03c0  ret
+
+; shared handle helper (address only) (None); [0x7af5d80,0x7af5db4)
+07af5d80 aa1403e0  mov x0, x20
+07af5d84 aa1f03e1  mov x1, x31
+07af5d88 9468184c  bl 0x94fbeb8 ObjectExtensions.IsDestroyedOrNull
+07af5d8c 36000060  tbz w0 #0 0x7af5d98
+07af5d90 2a1f03e0  mov w0, w31
+07af5d94 14000069  b 0x7af5f38
+07af5d98 f9400274  ldr x20, [x19, #0x0]
+07af5d9c b4000d74  cbz x20 0x7af5f48
+07af5da0 f9400295  ldr x21, [x20, #0x0]
+07af5da4 b9411ea8  ldr w8, [x21, #0x11c]
+07af5da8 51012908  sub w8, w8, #0x4a
+07af5dac 7102651f  subs w31, w8, #0x99
+07af5db0 540006e8  b.hi 0x7af5e8c
+
+; shared handle helper (address only) (None); [0x7af5f2c,0x7af5f48)
+07af5f2c b9400a68  ldr w8, [x19, #0x8]
+07af5f30 6b08001f  cmp w0, w8
+07af5f34 1a9f17e0  cset w0, eq
+07af5f38 a9427bf3  ldp x19, x30, [x31, #0x20]
+07af5f3c a94153f5  ldp x21, x20, [x31, #0x10]
+07af5f40 f84307f6  .word
+07af5f44 d65f03c0  ret
+
+; Context.get_source (65679); [0x263f404,0x263f40c)
+0263f404 f9400800  ldr x0, [x0, #0x10]
+0263f408 d65f03c0  ret
+
+; Context.get_target (65680); [0x263f40c,0x263f414)
+0263f40c f9400c00  ldr x0, [x0, #0x18]
+0263f410 d65f03c0  ret
+
+; Context.TakeSnapshot (65689); [0x263f4f4,0x263f540)
+0263f4f4 f9400a80  ldr x0, [x20, #0x10]
+0263f4f8 b4000f80  cbz x0 0x263f6e8
+0263f4fc 900502b5  adrp x21, 0xc693000
+0263f500 f9454eb5  ldr x21, [x21, #0xa98]
+0263f504 f94002a1  ldr x1, [x21, #0x0]
+0263f508 95768312  bl 0x83e0150
+0263f50c aa0003e1  mov x1, x0
+0263f510 f900a3e0  str x0, [x31, #0x140]
+0263f514 910503e0  add x0, x31, #0x140
+0263f518 910503f6  add x22, x31, #0x140
+0263f51c 97f4fafe  bl 0x237e114
+0263f520 f9400e80  ldr x0, [x20, #0x18]
+0263f524 b4000e20  cbz x0 0x263f6e8
+0263f528 f94002a1  ldr x1, [x21, #0x0]
+0263f52c 95768309  bl 0x83e0150
+0263f530 aa0003e1  mov x1, x0
+0263f534 910022c0  add x0, x22, #0x8
+0263f538 f900a7e1  str x1, [x31, #0x148]
+0263f53c 97f4faf6  bl 0x237e114
+
+; ActionUtil.RunActions (100614); [0x316a9c4,0x316aa08)
+0316a9c4 9536a892  bl 0x7f14c0c
+0316a9c8 b4000340  cbz x0 0x316aa30
+0316a9cc aa1f03e1  mov x1, x31
+0316a9d0 97d0ac2f  bl 0x2595a8c BattleController.get_context
+0316a9d4 b40002e0  cbz x0 0x316aa30
+0316a9d8 910003e8  add x8, x31, #0x0
+0316a9dc aa1f03e1  mov x1, x31
+0316a9e0 97d3529d  bl 0x263f454 Context.TakeSnapshot
+0316a9e4 9103c3e0  add x0, x31, #0xf0
+0316a9e8 910003e1  add x1, x31, #0x0
+0316a9ec 52801e02  movz w2, #0xf0
+0316a9f0 97af8688  bl 0x1d4c410
+0316a9f4 9103c3e3  add x3, x31, #0xf0
+0316a9f8 aa1603e0  mov x0, x22
+0316a9fc 2a1503e1  mov w1, w21
+0316aa00 aa1403e2  mov x2, x20
+0316aa04 97fffef4  bl 0x316a5d4 ActionUtil.RunActions
+
+; ActionUtil.RunActions (100613); [0x316a6f0,0x316a6f8)
+0316a6f0 2a1f03f7  mov w23, w31
+0316a6f4 52800038  movz w24, #0x1
+
+; ActionUtil.RunActions (100613); [0x316a7f4,0x316a854)
+0316a7f4 f9400328  ldr x8, [x25, #0x0]
+0316a7f8 aa1903e0  mov x0, x25
+0316a7fc a9580509  ldp x9, x1, [x8, #0x180]
+0316a800 d63f0120  blr x9
+0316a804 6a20029f  bics wzr, w20, w0
+0316a808 54000261  b.ne 0x316a854
+0316a80c 12000301  .word
+0316a810 aa1903e0  mov x0, x25
+0316a814 97ffff3b  bl 0x316a500 ActionUtil.CheckExecute
+0316a818 360006e0  tbz w0 #0 0x316a8f4
+0316a81c 39400368  ldrb w8, [x27, #0x0]
+0316a820 34000068  cbz w8 0x316a82c
+0316a824 f9400320  ldr x0, [x25, #0x0]
+0316a828 97c97cee  bl 0x23c9be0
+0316a82c f9400328  ldr x8, [x25, #0x0]
+0316a830 aa1903e0  mov x0, x25
+0316a834 aa1503e1  mov x1, x21
+0316a838 2a1403e2  mov w2, w20
+0316a83c a95a1109  ldp x9, x4, [x8, #0x1a0]
+0316a840 aa1303e3  mov x3, x19
+0316a844 d63f0120  blr x9
+0316a848 2a0003f8  mov w24, w0
+0316a84c 110006f7  add w23, w23, #0x1
+0316a850 17ffffaa  b 0x316a6f8
+
+; ActionUtil.CheckExecute (100612); [0x316a584,0x316a5c0)
+0316a584 f9400288  ldr x8, [x20, #0x0]
+0316a588 aa1403e0  mov x0, x20
+0316a58c a9590509  ldp x9, x1, [x8, #0x190]
+0316a590 d63f0120  blr x9
+0316a594 7100081f  subs w31, w0, #0x2
+0316a598 540000c0  b.eq 0x316a5b0
+0316a59c 7100041f  subs w31, w0, #0x1
+0316a5a0 540000e0  b.eq 0x316a5bc
+0316a5a4 350000a0  cbnz w0 0x316a5b8
+0316a5a8 52800033  movz w19, #0x1
+0316a5ac 14000004  b 0x316a5bc
+0316a5b0 52000273  .word
+0316a5b4 14000002  b 0x316a5bc
+0316a5b8 2a1f03f3  mov w19, w31
+0316a5bc 12000260  .word
+
+; ActionNode.get_executeCondition (95120); [0x2f647b0,0x2f647c0)
+02f647b0 a9417bf3  ldp x19, x30, [x31, #0x10]
+02f647b4 52800020  movz w0, #0x1
+02f647b8 a8c253f5  .word
+02f647bc d65f03c0  ret
+
+; ApplyDamage.get_allowedSource (96822); [0x30081b8,0x30081c8)
+030081b8 a9417bf3  ldp x19, x30, [x31, #0x10]
+030081bc 528007e0  movz w0, #0x3f
+030081c0 a8c253f5  .word
+030081c4 d65f03c0  ret
+
+; ApplyDamage.Execute (96828); [0x3008408,0x3008418)
+03008408 aa0303f3  mov x19, x3
+0300840c 2a0203f6  mov w22, w2
+03008410 aa0103f5  mov x21, x1
+03008414 aa0003f4  mov x20, x0
+
+; ApplyDamage.Execute (96828); [0x3008490,0x3008584)
+03008490 d004b4b7  adrp x23, 0xc69e000
+03008494 f942b2f7  ldr x23, [x23, #0x560]
+03008498 f9400676  ldr x22, [x19, #0x8]
+0300849c f94002e0  ldr x0, [x23, #0x0]
+030084a0 b940e008  ldr w8, [x0, #0xe0]
+030084a4 35000048  cbnz w8 0x30084ac
+030084a8 97cdd76e  bl 0x237e260
+030084ac aa1603e0  mov x0, x22
+030084b0 aa1f03e1  mov x1, x31
+030084b4 aa1f03e2  mov x2, x31
+030084b8 959e7014  bl 0x97a4508 Object.op_Equality
+030084bc 36000060  tbz w0 #0 0x30084c8
+030084c0 2a1f03e0  mov w0, w31
+030084c4 14000057  b 0x3008620
+030084c8 f94002e0  ldr x0, [x23, #0x0]
+030084cc f9400276  ldr x22, [x19, #0x0]
+030084d0 b940e008  ldr w8, [x0, #0xe0]
+030084d4 35000048  cbnz w8 0x30084dc
+030084d8 97cdd762  bl 0x237e260
+030084dc aa1603e0  mov x0, x22
+030084e0 aa1f03e1  mov x1, x31
+030084e4 aa1f03e2  mov x2, x31
+030084e8 959e7008  bl 0x97a4508 Object.op_Equality
+030084ec 36000240  tbz w0 #0 0x3008534
+030084f0 9004b288  adrp x8, 0xc658000
+030084f4 f943f508  ldr x8, [x8, #0x7e8]
+030084f8 f9401696  ldr x22, [x20, #0x28]
+030084fc f9400100  ldr x0, [x8, #0x0]
+03008500 b940e008  ldr w8, [x0, #0xe0]
+03008504 35000048  cbnz w8 0x300850c
+03008508 97cdd756  bl 0x237e260
+0300850c 2a1f03e0  mov w0, w31
+03008510 aa1f03e1  mov x1, x31
+03008514 9594238e  bl 0x951134c FP.op_Implicit
+03008518 aa0003e1  mov x1, x0
+0300851c aa1603e0  mov x0, x22
+03008520 aa1f03e2  mov x2, x31
+03008524 95942286  bl 0x9510f3c FP.op_LessThan
+03008528 2a0003e8  mov w8, w0
+0300852c 2a1f03e0  mov w0, w31
+03008530 37000788  tbnz w8 #0 0x3008620
+03008534 f9400661  ldr x1, [x19, #0x8]
+03008538 f9405e62  ldr x2, [x19, #0xb8]
+0300853c aa1403e0  mov x0, x20
+03008540 94000040  bl 0x3008640 ApplyDamage._SetAttackTypeByMainTarget
+03008544 f004b368  adrp x8, 0xc677000
+03008548 f9436908  ldr x8, [x8, #0x6d0]
+0300854c a9405a77  ldp x23, x22, [x19, #0x0]
+03008550 39400108  ldrb w8, [x8, #0x0]
+03008554 34000068  cbz w8 0x3008560
+03008558 f9400280  ldr x0, [x20, #0x0]
+0300855c 97cf05a1  bl 0x23c9be0
+03008560 f9400288  ldr x8, [x20, #0x0]
+03008564 f004b238  adrp x24, 0xc64f000
+03008568 aa1403e0  mov x0, x20
+0300856c aa1703e1  mov x1, x23
+03008570 a95d0d09  ldp x9, x3, [x8, #0x1d0]
+03008574 f9440718  ldr x24, [x24, #0x808]
+03008578 910003e8  add x8, x31, #0x0
+0300857c aa1603e2  mov x2, x22
+03008580 d63f0120  blr x9
+
+; ApplyDamage.Execute (96828); [0x3008608,0x300863c)
+03008608 f9400660  ldr x0, [x19, #0x8]
+0300860c b4000180  cbz x0 0x300863c
+03008610 910223e1  add x1, x31, #0x88
+03008614 2a1f03e2  mov w2, w31
+03008618 aa1f03e3  mov x3, x31
+0300861c 97d9cd00  bl 0x267ba1c Entity.ApplyModifier
+03008620 a9547bf3  ldp x19, x30, [x31, #0x140]
+03008624 a95353f5  ldp x21, x20, [x31, #0x130]
+03008628 a9525bf7  ldp x23, x22, [x31, #0x120]
+0300862c a95163fc  ldp x28, x24, [x31, #0x110]
+03008630 12000000  .word
+03008634 910543ff  add x31, x31, #0x150
+03008638 d65f03c0  ret
+
+; ApplyDamage.CreateDamageModifier (96831); [0x30089ac,0x30089b8)
+030089ac aa0203f4  mov x20, x2
+030089b0 aa0103f6  mov x22, x1
+030089b4 aa0003f5  mov x21, x0
+
+; ApplyDamage.CreateDamageModifier (96831); [0x3008a24,0x3008b18)
+03008a24 d004b4a8  adrp x8, 0xc69e000
+03008a28 f942b108  ldr x8, [x8, #0x560]
+03008a2c f9400100  ldr x0, [x8, #0x0]
+03008a30 b940e008  ldr w8, [x0, #0xe0]
+03008a34 35000048  cbnz w8 0x3008a3c
+03008a38 97cdd60a  bl 0x237e260
+03008a3c aa1603e0  mov x0, x22
+03008a40 aa1f03e1  mov x1, x31
+03008a44 aa1f03e2  mov x2, x31
+03008a48 959e5ea4  bl 0x97a04d8 Object.op_Inequality
+03008a4c 360001e0  tbz w0 #0 0x3008a88
+03008a50 294266b8  ldp w24, w25, [x21, #0x10]
+03008a54 aa1503e0  mov x0, x21
+03008a58 97fffdf6  bl 0x3008230 ApplyDamage.get_atkScale
+03008a5c b9401aa5  ldr w5, [x21, #0x18]
+03008a60 aa0003e4  mov x4, x0
+03008a64 910023e8  add x8, x31, #0x8
+03008a68 aa1603e0  mov x0, x22
+03008a6c aa1403e1  mov x1, x20
+03008a70 2a1803e2  mov w2, w24
+03008a74 2a1903e3  mov w3, w25
+03008a78 aa1f03e6  mov x6, x31
+03008a7c 910023f7  add x23, x31, #0x8
+03008a80 97e9c373  bl 0x2a7984c BattleUtil.CalculateDamageBySource
+03008a84 14000025  b 0x3008b18
+03008a88 9004b288  adrp x8, 0xc658000
+03008a8c f943f508  ldr x8, [x8, #0x7e8]
+03008a90 f004af97  adrp x23, 0xc5fb000
+03008a94 f94016b6  ldr x22, [x21, #0x28]
+03008a98 f9400100  ldr x0, [x8, #0x0]
+03008a9c b940e008  ldr w8, [x0, #0xe0]
+03008aa0 f947daf7  ldr x23, [x23, #0xfb0]
+03008aa4 35000048  cbnz w8 0x3008aac
+03008aa8 97cdd5ee  bl 0x237e260
+03008aac 2a1f03e0  mov w0, w31
+03008ab0 aa1f03e1  mov x1, x31
+03008ab4 95942226  bl 0x951134c FP.op_Implicit
+03008ab8 f94002e8  ldr x8, [x23, #0x0]
+03008abc aa0003f7  mov x23, x0
+03008ac0 b940e109  ldr w9, [x8, #0xe0]
+03008ac4 35000069  cbnz w9 0x3008ad0
+03008ac8 aa0803e0  mov x0, x8
+03008acc 97cdd5e5  bl 0x237e260
+03008ad0 aa1603e0  mov x0, x22
+03008ad4 aa1703e1  mov x1, x23
+03008ad8 aa1f03e2  mov x2, x31
+03008adc 95942a2a  bl 0x9513384 TSMath.Max
+03008ae0 294262b6  ldp w22, w24, [x21, #0x10]
+03008ae4 aa0003f9  mov x25, x0
+03008ae8 aa1503e0  mov x0, x21
+03008aec 97fffdd1  bl 0x3008230 ApplyDamage.get_atkScale
+03008af0 b9401aa5  ldr w5, [x21, #0x18]
+03008af4 aa0003e4  mov x4, x0
+03008af8 910023e8  add x8, x31, #0x8
+03008afc aa1903e0  mov x0, x25
+03008b00 aa1403e1  mov x1, x20
+03008b04 2a1603e2  mov w2, w22
+03008b08 2a1803e3  mov w3, w24
+03008b0c aa1f03e6  mov x6, x31
+03008b10 910023f7  add x23, x31, #0x8
+03008b14 97e9c3dc  bl 0x2a79a84 BattleUtil.CalculateDamageByAtkNoSource
+
+; Object.op_Equality (272979); [0x97a4554,0x97a456c)
+097a4554 aa1403e0  mov x0, x20
+097a4558 aa1303e1  mov x1, x19
+097a455c a9427bf3  ldp x19, x30, [x31, #0x20]
+097a4560 a94153f5  ldp x21, x20, [x31, #0x10]
+097a4564 f84307f6  .word
+097a4568 14000001  b 0x97a456c Object.CompareBaseObjects
+
+; Object.op_Inequality (272980); [0x97a0524,0x97a0548)
+097a0524 aa1403e0  mov x0, x20
+097a0528 aa1303e1  mov x1, x19
+097a052c 94001010  bl 0x97a456c Object.CompareBaseObjects
+097a0530 a9427bf3  ldp x19, x30, [x31, #0x20]
+097a0534 a94153f5  ldp x21, x20, [x31, #0x10]
+097a0538 2a2003e8  .word
+097a053c 12000100  .word
+097a0540 f84307f6  .word
+097a0544 d65f03c0  ret
+
+; BattleUtil.CalculateDamageBySource (78247); [0x2a79924,0x2a799d4)
+02a79924 b4000af7  cbz x23 0x2a79a80
+02a79928 f004defa  adrp x26, 0xc658000
+02a7992c b004db7b  adrp x27, 0xc5e6000
+02a79930 f943f75a  ldr x26, [x26, #0x7e8]
+02a79934 f9438f7b  ldr x27, [x27, #0x718]
+02a79938 aa1703e0  mov x0, x23
+02a7993c aa1f03e1  mov x1, x31
+02a79940 97efd3e9  bl 0x266e8e4 Entity.get_atk
+02a79944 aa0003e1  mov x1, x0
+02a79948 910343e0  add x0, x31, #0xd0
+02a7994c 2a1803e2  mov w2, w24
+02a79950 aa1903e3  mov x3, x25
+02a79954 aa1f03e4  mov x4, x31
+02a79958 97ed5e95  bl 0x25d13ac AttackInfo..ctor
+02a7995c aa1703e0  mov x0, x23
+02a79960 aa1f03e1  mov x1, x31
+02a79964 97efd3e0  bl 0x266e8e4 Entity.get_atk
+02a79968 f9400348  ldr x8, [x26, #0x0]
+02a7996c aa0003f9  mov x25, x0
+02a79970 b940e109  ldr w9, [x8, #0xe0]
+02a79974 35000089  cbnz w9 0x2a79984
+02a79978 aa0803e0  mov x0, x8
+02a7997c 97e41239  bl 0x237e260
+02a79980 f9400348  ldr x8, [x26, #0x0]
+02a79984 f9405d08  ldr x8, [x8, #0xb8]
+02a79988 d004deba  adrp x26, 0xc64f000
+02a7998c 910283e0  add x0, x31, #0xa0
+02a79990 aa1903e1  mov x1, x25
+02a79994 f9401103  ldr x3, [x8, #0x20]
+02a79998 f944075a  ldr x26, [x26, #0x808]
+02a7999c 2a1803e2  mov w2, w24
+02a799a0 aa1f03e4  mov x4, x31
+02a799a4 97ed5e82  bl 0x25d13ac AttackInfo..ctor
+02a799a8 f9400360  ldr x0, [x27, #0x0]
+02a799ac b940e008  ldr w8, [x0, #0xe0]
+02a799b0 35000048  cbnz w8 0x2a799b8
+02a799b4 97e4122b  bl 0x237e260
+02a799b8 910343e4  add x4, x31, #0xd0
+02a799bc 52800022  movz w2, #0x1
+02a799c0 52800023  movz w3, #0x1
+02a799c4 aa1603e0  mov x0, x22
+02a799c8 aa1703e1  mov x1, x23
+02a799cc aa1f03e5  mov x5, x31
+02a799d0 97ed5b64  bl 0x25d0760 BattleFormula.CalculateDamage
+
+; BattleUtil.CalculateDamageByAtkNoSource (78248); [0x2a79b48,0x2a79b9c)
+02a79b48 b004db7b  adrp x27, 0xc5e6000
+02a79b4c d004deba  adrp x26, 0xc64f000
+02a79b50 f9438f7b  ldr x27, [x27, #0x718]
+02a79b54 f944075a  ldr x26, [x26, #0x808]
+02a79b58 910243e0  add x0, x31, #0x90
+02a79b5c aa1903e1  mov x1, x25
+02a79b60 2a1803e2  mov w2, w24
+02a79b64 aa1703e3  mov x3, x23
+02a79b68 aa1f03e4  mov x4, x31
+02a79b6c 97ed5e10  bl 0x25d13ac AttackInfo..ctor
+02a79b70 f9400360  ldr x0, [x27, #0x0]
+02a79b74 b940e008  ldr w8, [x0, #0xe0]
+02a79b78 35000048  cbnz w8 0x2a79b80
+02a79b7c 97e411b9  bl 0x237e260
+02a79b80 910243e4  add x4, x31, #0x90
+02a79b84 52800022  movz w2, #0x1
+02a79b88 aa1603e0  mov x0, x22
+02a79b8c aa1f03e1  mov x1, x31
+02a79b90 2a1f03e3  mov w3, w31
+02a79b94 aa1f03e5  mov x5, x31
+02a79b98 97ed5af2  bl 0x25d0760 BattleFormula.CalculateDamage
+
+; Entity.ApplyModifier (66670); [0x267bae8,0x267bb28)
+0267bae8 f9400288  ldr x8, [x20, #0x0]
+0267baec aa1403e0  mov x0, x20
+0267baf0 f941e109  ldr x9, [x8, #0x3c0]
+0267baf4 f941e501  ldr x1, [x8, #0x3c8]
+0267baf8 d63f0120  blr x9
+0267bafc 36001880  tbz w0 #0 0x267be0c
+0267bb00 9004feb9  adrp x25, 0xc64f000
+0267bb04 f9440739  ldr x25, [x25, #0x808]
+0267bb08 f9400320  ldr x0, [x25, #0x0]
+0267bb0c b940e008  ldr w8, [x0, #0xe0]
+0267bb10 35000048  cbnz w8 0x267bb18
+0267bb14 97f409d3  bl 0x237e260
+0267bb18 aa1303e0  mov x0, x19
+0267bb1c aa1f03e1  mov x1, x31
+0267bb20 940704bc  bl 0x283ce10 Modifier.get_isCancelled
+0267bb24 37001740  tbnz w0 #0 0x267be0c
+
+; Entity.ApplyModifier (66670); [0x267bb74,0x267bba0)
+0267bb74 aa1403e0  mov x0, x20
+0267bb78 aa1303e1  mov x1, x19
+0267bb7c 940000ac  bl 0x267be2c Entity._OnBeforeApplyingModifier
+0267bb80 f9400320  ldr x0, [x25, #0x0]
+0267bb84 b940e008  ldr w8, [x0, #0xe0]
+0267bb88 35000048  cbnz w8 0x267bb90
+0267bb8c 97f409b5  bl 0x237e260
+0267bb90 aa1303e0  mov x0, x19
+0267bb94 aa1f03e1  mov x1, x31
+0267bb98 9407049e  bl 0x283ce10 Modifier.get_isCancelled
+0267bb9c 36000140  tbz w0 #0 0x267bbc4
+
+; Entity.ApplyModifier (66670); [0x267be0c,0x267be28)
+0267be0c 2a1f03e0  mov w0, w31
+0267be10 a9447bf3  ldp x19, x30, [x31, #0x40]
+0267be14 a94353f5  ldp x21, x20, [x31, #0x30]
+0267be18 a9425bf7  ldp x23, x22, [x31, #0x20]
+0267be1c a94163f9  ldp x25, x24, [x31, #0x10]
+0267be20 f84507fa  .word
+0267be24 d65f03c0  ret

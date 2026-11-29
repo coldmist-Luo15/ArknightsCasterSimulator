@@ -1,0 +1,2290 @@
+{
+  "scope": "frozen baseline; static reads + Python component fixtures; no native execution",
+  "runtime_verified": false,
+  "apk": {
+    "resolved_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/78.0/package/1/1/Android/78.0.0_JUx7W5FdXjUAfFDx/arknights-hg-2781.apk",
+    "etag": "\"2350854EA43B876EFAA31C2DC1A22FF6-400\"",
+    "package_bytes": 1861585573,
+    "entry_count": 3852
+  },
+  "entry_sha256": {
+    "assets/AB/Android/battle/prefabs/[uc]projectiles.ab": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+    "assets/AB/Android/battle/enm_pfb_base_0.ab": "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+    "assets/bin/Data/globalgamemanagers": "6d1ffcec028d346f6c1de06c4a6764d848fb6f272e59a189d9597dbda162220f",
+    "assets/bin/Data/Managed/Metadata/global-metadata.dat": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+    "lib/arm64-v8a/libil2cpp.so": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b"
+  },
+  "tools": {
+    "verify_crossbow_motion.py": "7bc09565a42061bd74edf337fd46f10b1e443cb2b527aa0adba41006079fbb6d",
+    "disassemble_battle.py": "02ae328a12d74e3af11a0b0301f29ed9da6ee5849fc353c1f084a87917c1a1c4",
+    "native_code_view.py": "e0d3121300f52eb138a883282dbfe5914ad225efc0a54559a9025d2a94101998",
+    "index_metadata.py": "af9d8b9019cb7b6288d66a7e4b597ce9f63ab8202d7b8420eb498f43c7e33e17",
+    "extract_operator_timing.py": "6708703233826277b6766ff2f22ad5814c85b6cee8ffc9f23ac0fe35bc4f733f",
+    "export_unity.py": "7a10325613243af4cc03e7717acce8c5acc104cec2fe1e7f9bd9e3a10cdfaff3",
+    "vendor/lz4ak.py": "7647091ae5270f0af53a8c7947a1237215ebad9004d9fa10cce0c8491238678f"
+  },
+  "packages": {
+    "UnityPy": "1.25.4",
+    "capstone": "5.0.6"
+  },
+  "assets": {
+    "enemy": {
+      "container": "dyn/battle/prefabs/enemies/enemy_1003_ncbow.prefab",
+      "path_ids": [
+        -1771144562787886515,
+        -3567012757720671667,
+        -5413812854122161587,
+        -1023660205554673075
+      ],
+      "attack_component": 1607977390229740109,
+      "projectile_key": "projectile_crossbow"
+    },
+    "projectiles": {
+      "dyn/battle/prefabs/[uc]projectiles/projectile_crossbow.prefab": {
+        "root": 4059335360472138672,
+        "projectile": 5238304719443313584,
+        "projectile_script": {
+          "m_FileID": 1,
+          "m_PathID": -8797129986015012478
+        },
+        "projectile_field_signature": "f9ce04cd45e82355e3199f61004b829e22154a540db633e182af7888c944b33b",
+        "movement": -2310959377298832464,
+        "script": {
+          "m_FileID": 1,
+          "m_PathID": -1429203677512073985
+        },
+        "script_id": "24e93061e69052d3a8d4fffb3590e907",
+        "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a"
+      },
+      "dyn/battle/prefabs/[uc]projectiles/projectile_crossbow_logic.prefab": {
+        "root": -1604394424664199584,
+        "projectile": 5817916136774037088,
+        "projectile_script": {
+          "m_FileID": 1,
+          "m_PathID": -8797129986015012478
+        },
+        "projectile_field_signature": "f9ce04cd45e82355e3199f61004b829e22154a540db633e182af7888c944b33b",
+        "movement": -5354178854122688928,
+        "script": {
+          "m_FileID": 1,
+          "m_PathID": -1429203677512073985
+        },
+        "script_id": "24e93061e69052d3a8d4fffb3590e907",
+        "external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a"
+      }
+    },
+    "profile": {
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 0,
+      "_onlyReachedInTime": 0.0,
+      "_moveType": 1,
+      "_moveTypeData": {
+        "data": []
+      },
+      "_speed": 10.0,
+      "_distance": 0.0,
+      "_comeBack": 0,
+      "_comeBackSpeedScale": 0.25,
+      "_delayToStart": 0.0,
+      "_delayAfterReached": 0.0,
+      "_delayToReachAfterHit": 0.0,
+      "_clearTraceTargetWhenReached": 1,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_skipSmoothLerpDirection": 0,
+      "_addInertia": 0,
+      "_turnSpeed": 0.0,
+      "_useDynamicSpeed": 0,
+      "_deltaSpeedPerSec": 0.0,
+      "_finalSpeed": 0.0,
+      "_randomOffset": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "_forceUseTargetMountPoint": 0,
+      "_rotateToTargetOnDelayToStart": 0,
+      "_drawFuncTurnAndWaveDebugLine": 0,
+      "_fixProjectileHasReached": 0
+    },
+    "time_manager": {
+      "Fixed Timestep": 0.03333330154418945,
+      "Maximum Allowed Timestep": 0.3333333432674408,
+      "m_TimeScale": 1.0,
+      "Maximum Particle Timestep": 0.03333330154418945
+    }
+  },
+  "static": {
+    "move_type": {
+      "value": 1,
+      "metadata_offset": 21045204,
+      "byte": 2
+    },
+    "field_offsets": {
+      "_rotateToTarget": 36,
+      "_forceReachedWhenTimeup": 37,
+      "_useSourceDirection": 38,
+      "_useTargetDirection": 39,
+      "_useStartToTarget": 40,
+      "_awayFromSourceAsDirection": 41,
+      "_flyToTargetLocationOnly": 42,
+      "_useSourceDirectionRandomArcAngleStart": 43,
+      "_useSourceToTargetRandomArcAngleStart": 44,
+      "_useSourceDirectionArcAngleWithRatio": 45,
+      "_useSourceToTargetArcAngleWithRatio": 46,
+      "_sourceDirectionArcAngleRatio": 48,
+      "_sourceToTargetArcAngle": 52,
+      "_adjustSourceToTargetArcAngleBySourceFace": 56,
+      "_flyToPredefinedLocation": 57,
+      "_predefinedLocation": 60,
+      "_freezeRotationZ": 64,
+      "_freezeRotationXY": 65,
+      "_exactMatchCameraForward": 66,
+      "_resetToTargetPosWhenReached": 67,
+      "_resetToTracetargetMapPosV3": 68,
+      "_handleWithIBuildableTarget": 69,
+      "_forceResetToTargetPosWhenReached": 70,
+      "_fixProjectileZWhenReached": 71,
+      "_fixOnProjectileReached": 72,
+      "_onlyReachedInTime": 76,
+      "m_originPos": 80,
+      "m_targetPos": 92,
+      "m_reachedTarget": 104,
+      "m_targetMountPoint": 112,
+      "m_startMountPoint": 120,
+      "m_doHandleWithIBuildableTarget": 128,
+      "m_cachedTargetMapPos": 132,
+      "m_movementModifiers": 144,
+      "<moveScale>k__BackingField": 152,
+      "<direction>k__BackingField": 160,
+      "_moveType": 172,
+      "_moveTypeData": 176,
+      "_speed": 184,
+      "_distance": 188,
+      "_comeBack": 192,
+      "_comeBackSpeedScale": 196,
+      "_delayToStart": 200,
+      "_delayAfterReached": 204,
+      "_delayToReachAfterHit": 208,
+      "_clearTraceTargetWhenReached": 212,
+      "_updateDelayTimeOnlyOnce": 213,
+      "_skipSmoothLerpDirection": 214,
+      "_addInertia": 215,
+      "_turnSpeed": 216,
+      "_useDynamicSpeed": 220,
+      "_deltaSpeedPerSec": 224,
+      "_finalSpeed": 228,
+      "_randomOffset": 232,
+      "_forceUseTargetMountPoint": 244,
+      "_rotateToTargetOnDelayToStart": 245,
+      "_drawFuncTurnAndWaveDebugLine": 246,
+      "_fixProjectileHasReached": 247,
+      "m_hasTarget": 248,
+      "m_delayToStart": 252,
+      "m_estimatedTime": 256,
+      "m_delayAfterReached": 264,
+      "m_isComeBack": 272,
+      "m_turnSpeed": 280,
+      "m_movementCalculatorDict": 288,
+      "m_runtimeMoveTypeData": 296,
+      "m_alreadyUpdateAfterDelay": 304,
+      "m_reachAfterDelayId": 312,
+      "m_stopCoroutineId": 328,
+      "m_delayToStartWarned": 344,
+      "m_speed": 348
+    },
+    "vslots": {
+      "AdvancedMovement": {
+        "5": {
+          "method_id": 86739,
+          "name": "OnTick",
+          "word": "0x6002a5a7",
+          "native_offset": "0x190"
+        },
+        "14": {
+          "method_id": 71219,
+          "name": "GetTimeScale",
+          "word": "0x60022c67",
+          "native_offset": "0x220"
+        },
+        "20": {
+          "method_id": 86740,
+          "name": "DoCheckReached",
+          "word": "0x6002a5a9",
+          "native_offset": "0x280"
+        },
+        "22": {
+          "method_id": 71225,
+          "name": "DealReached",
+          "word": "0x60022c73",
+          "native_offset": "0x2a0"
+        },
+        "23": {
+          "method_id": 86747,
+          "name": "DoCheckReachedInternal",
+          "word": "0x6002a5b7",
+          "native_offset": "0x2b0"
+        },
+        "24": {
+          "method_id": 71228,
+          "name": "GetTraceTargetMapPosition",
+          "word": "0x60022c79",
+          "native_offset": "0x2c0"
+        }
+      },
+      "SimpleProjectile": {
+        "5": {
+          "method_id": 77872,
+          "name": "get_mapPositionV3",
+          "word": "0x60026061",
+          "native_offset": "0x190"
+        },
+        "13": {
+          "method_id": 65049,
+          "name": "_AssignLocalPosInternal",
+          "word": "0x6001fc33",
+          "native_offset": "0x210"
+        }
+      }
+    },
+    "modules": {
+      "Assembly-CSharp.dll": {
+        "count": 219726,
+        "table": "0xc831d40",
+        "binding": "method count / executable table candidate"
+      },
+      "Torappu.Common.dll": {
+        "count": 5782,
+        "table": "0xce452b0",
+        "binding": "plain name"
+      },
+      "mscorlib.dll": {
+        "count": 13553,
+        "table": "0xcde7bb0",
+        "binding": "method count / executable table candidate"
+      },
+      "UnityEngine.CoreModule.dll": {
+        "count": 4043,
+        "table": "0xce678c0",
+        "binding": "plain name"
+      }
+    },
+    "windows": [
+      {
+        "method": "AdvancedMovement.Init",
+        "metadata_id": 86738,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4120",
+        "start": "0x2cf41d4",
+        "end_exclusive": "0x2cf4210",
+        "sha256": "e7b67b0b1c777c7d32aba2fc8674c43f4f83e4ced8c8a19736933cfa6f7fc113",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf41d4",
+            "source_virtual_start": "0x2cf41d4",
+            "source_file_offset": 47137236,
+            "bytes": 60,
+            "xor": 0,
+            "source_sha256": "e7b67b0b1c777c7d32aba2fc8674c43f4f83e4ced8c8a19736933cfa6f7fc113"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnInit",
+        "metadata_id": 86746,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf5a58",
+        "start": "0x2cf5c28",
+        "end_exclusive": "0x2cf5ca4",
+        "sha256": "d926795a3315a4fa48a728d45d954dbbe77a06b4d16dc59294e329d8b2c2fba4",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf5c28",
+            "source_virtual_start": "0x2cf5c28",
+            "source_file_offset": 47143976,
+            "bytes": 124,
+            "xor": 0,
+            "source_sha256": "d926795a3315a4fa48a728d45d954dbbe77a06b4d16dc59294e329d8b2c2fba4"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf45c8",
+        "end_exclusive": "0x2cf45e4",
+        "sha256": "ab9637b3f011b7d93f4e109888333eb21f6e3133470832ce1864fb57e68f587d",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf45c8",
+            "source_virtual_start": "0x2cf45c8",
+            "source_file_offset": 47138248,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "ab9637b3f011b7d93f4e109888333eb21f6e3133470832ce1864fb57e68f587d"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf460c",
+        "end_exclusive": "0x2cf4664",
+        "sha256": "a36a6b221f46caaa215011e668219049ad750d3a1b1c3484010ad75d036f18cf",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf460c",
+            "source_virtual_start": "0x2cf460c",
+            "source_file_offset": 47138316,
+            "bytes": 88,
+            "xor": 0,
+            "source_sha256": "a36a6b221f46caaa215011e668219049ad750d3a1b1c3484010ad75d036f18cf"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4874",
+        "end_exclusive": "0x2cf493c",
+        "sha256": "f0cbab3843590db2cd57b79f3dc8de7b0146faa7730aa58ca0e5f3b68bec12e2",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4874",
+            "source_virtual_start": "0x2cf4874",
+            "source_file_offset": 47138932,
+            "bytes": 200,
+            "xor": 0,
+            "source_sha256": "f0cbab3843590db2cd57b79f3dc8de7b0146faa7730aa58ca0e5f3b68bec12e2"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4ad0",
+        "end_exclusive": "0x2cf4aec",
+        "sha256": "36e4abd8cafc67003efa4a8fc0a00b535fbdf66f58aa1be71d36e26ecc62bf93",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4ad0",
+            "source_virtual_start": "0x2cf4ad0",
+            "source_file_offset": 47139536,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "36e4abd8cafc67003efa4a8fc0a00b535fbdf66f58aa1be71d36e26ecc62bf93"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4b64",
+        "end_exclusive": "0x2cf4b98",
+        "sha256": "34ccd4e72c301d9c99466b113c87591957106bba7b8f7404c12a4836a1fdbd4f",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4b64",
+            "source_virtual_start": "0x2cf4b64",
+            "source_file_offset": 47139684,
+            "bytes": 52,
+            "xor": 0,
+            "source_sha256": "34ccd4e72c301d9c99466b113c87591957106bba7b8f7404c12a4836a1fdbd4f"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4c80",
+        "end_exclusive": "0x2cf4ca4",
+        "sha256": "52a80958cc16d156eb9325fa0560a931a4a64260730a69b94c7efb3151efe3b9",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4c80",
+            "source_virtual_start": "0x2cf4c80",
+            "source_file_offset": 47139968,
+            "bytes": 36,
+            "xor": 0,
+            "source_sha256": "52a80958cc16d156eb9325fa0560a931a4a64260730a69b94c7efb3151efe3b9"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4cd8",
+        "end_exclusive": "0x2cf4d30",
+        "sha256": "d752e767a1b16770528577638fe4e108d51151123bccd252d5a27cd58c73117e",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4cd8",
+            "source_virtual_start": "0x2cf4cd8",
+            "source_file_offset": 47140056,
+            "bytes": 88,
+            "xor": 0,
+            "source_sha256": "d752e767a1b16770528577638fe4e108d51151123bccd252d5a27cd58c73117e"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4efc",
+        "end_exclusive": "0x2cf4f08",
+        "sha256": "6e855993513669cef25897f1dd8d5ac7c29bd0062438ee3bf3bfd26ed61d5a3a",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4efc",
+            "source_virtual_start": "0x2cf4efc",
+            "source_file_offset": 47140604,
+            "bytes": 12,
+            "xor": 0,
+            "source_sha256": "6e855993513669cef25897f1dd8d5ac7c29bd0062438ee3bf3bfd26ed61d5a3a"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf47d8",
+        "end_exclusive": "0x2cf47e0",
+        "sha256": "72243fc1976fc9a939cf322d428f9435442d19761f77216fb8b8225725596203",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf47d8",
+            "source_virtual_start": "0x2cf47d8",
+            "source_file_offset": 47138776,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "72243fc1976fc9a939cf322d428f9435442d19761f77216fb8b8225725596203"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4868",
+        "end_exclusive": "0x2cf4874",
+        "sha256": "2619eae1529f82046e05801c13a3d8895e280b8a107d021caf0e46bb3c8c8bce",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4868",
+            "source_virtual_start": "0x2cf4868",
+            "source_file_offset": 47138920,
+            "bytes": 12,
+            "xor": 0,
+            "source_sha256": "2619eae1529f82046e05801c13a3d8895e280b8a107d021caf0e46bb3c8c8bce"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.OnTick",
+        "metadata_id": 86739,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4524",
+        "start": "0x2cf4e60",
+        "end_exclusive": "0x2cf4ed0",
+        "sha256": "ec38c4572a2c0a908d704451837ba72c3da326352b090265d70ecc28efe4c67c",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4e60",
+            "source_virtual_start": "0x2cf4e60",
+            "source_file_offset": 47140448,
+            "bytes": 112,
+            "xor": 0,
+            "source_sha256": "ec38c4572a2c0a908d704451837ba72c3da326352b090265d70ecc28efe4c67c"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.CheckStartTick",
+        "metadata_id": 86751,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf4f0c",
+        "start": "0x2cf4f80",
+        "end_exclusive": "0x2cf500c",
+        "sha256": "e28e1d8298c8445223f3196be345ace6375a782fb192069bd06c86c2f531beac",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf4f80",
+            "source_virtual_start": "0x2cf4f80",
+            "source_file_offset": 47140736,
+            "bytes": 140,
+            "xor": 0,
+            "source_sha256": "e28e1d8298c8445223f3196be345ace6375a782fb192069bd06c86c2f531beac"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.get_speed",
+        "metadata_id": 86731,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf3b2c",
+        "start": "0x2cf3b84",
+        "end_exclusive": "0x2cf3b94",
+        "sha256": "6f25c11a6b6cecd1f74b17683c6243f27f201cbc8ebaf4cbcccc83ba72f7dac5",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf3b84",
+            "source_virtual_start": "0x2cf3b84",
+            "source_file_offset": 47135620,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "6f25c11a6b6cecd1f74b17683c6243f27f201cbc8ebaf4cbcccc83ba72f7dac5"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.GetSpeed",
+        "metadata_id": 86749,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf51f4",
+        "start": "0x2cf5264",
+        "end_exclusive": "0x2cf5278",
+        "sha256": "d9bcd4c55ea77f3ca999faaad0e5765c088a0a680e58be54d28f454a46750fc2",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf5264",
+            "source_virtual_start": "0x2cf5264",
+            "source_file_offset": 47141476,
+            "bytes": 20,
+            "xor": 0,
+            "source_sha256": "d9bcd4c55ea77f3ca999faaad0e5765c088a0a680e58be54d28f454a46750fc2"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.GetTraceTargetMapPosition",
+        "metadata_id": 71228,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284ead0",
+        "start": "0x284eb30",
+        "end_exclusive": "0x284eb98",
+        "sha256": "90cb4a1e397634a1b2ecca23d4142a3aa7654db99ab239d3442aa38157bcab1d",
+        "source_spans": [
+          {
+            "virtual_start": "0x284eb30",
+            "source_virtual_start": "0x284eb30",
+            "source_file_offset": 42265392,
+            "bytes": 104,
+            "xor": 0,
+            "source_sha256": "90cb4a1e397634a1b2ecca23d4142a3aa7654db99ab239d3442aa38157bcab1d"
+          }
+        ]
+      },
+      {
+        "method": "MountPoint.get_mapPositionV3",
+        "metadata_id": 71045,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284108c",
+        "start": "0x28410c0",
+        "end_exclusive": "0x2841118",
+        "sha256": "515ca5ff604a1a6619eee717dd98aab3cef1b1273f699721c408146d6c9f238e",
+        "source_spans": [
+          {
+            "virtual_start": "0x28410c0",
+            "source_virtual_start": "0x28410c0",
+            "source_file_offset": 42209472,
+            "bytes": 88,
+            "xor": 0,
+            "source_sha256": "515ca5ff604a1a6619eee717dd98aab3cef1b1273f699721c408146d6c9f238e"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.set_direction",
+        "metadata_id": 71207,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284c098",
+        "start": "0x284c118",
+        "end_exclusive": "0x284c134",
+        "sha256": "c3b2603c31f7f799164b21a8cc036eaaf23f77ba3da6bf4db9b258f5bdb461c2",
+        "source_spans": [
+          {
+            "virtual_start": "0x284c118",
+            "source_virtual_start": "0x288c118",
+            "source_file_offset": 42516760,
+            "bytes": 28,
+            "xor": 173,
+            "source_sha256": "e9cc452ee915513ccb9d1c19bd3c6235a00157556f2064575a1fc06857ad8afd"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.get_useWorldPosition",
+        "metadata_id": 71210,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284c1d4",
+        "start": "0x284c22c",
+        "end_exclusive": "0x284c23c",
+        "sha256": "4c8fbf82a5bf4f99a3ab88046eb34a546a1e80e809f5ea93d542efaa5ef81f91",
+        "source_spans": [
+          {
+            "virtual_start": "0x284c22c",
+            "source_virtual_start": "0x288c22c",
+            "source_file_offset": 42517036,
+            "bytes": 16,
+            "xor": 173,
+            "source_sha256": "b45007848ed9f7b6cb88af43fa6502ff14cb3ed7e562bc8d157afc1874d7d332"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.get_position",
+        "metadata_id": 71208,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284c134",
+        "start": "0x284c18c",
+        "end_exclusive": "0x284c1d0",
+        "sha256": "390344cd3e97a8443b0b19a5d3cde7953be60590a95f3011e25a4945365e3d4e",
+        "source_spans": [
+          {
+            "virtual_start": "0x284c18c",
+            "source_virtual_start": "0x288c18c",
+            "source_file_offset": 42516876,
+            "bytes": 68,
+            "xor": 173,
+            "source_sha256": "c5dc417461f3d08c733c63260fc16fbec9e40411cf3046c6cf2bb8a16a6d514f"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.set_position",
+        "metadata_id": 71209,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284c23c",
+        "start": "0x284c2bc",
+        "end_exclusive": "0x284c32c",
+        "sha256": "5aaa407bd706a5858b68b9bc3bb99b2caaae8ca557548830acd8e2d3582b6e23",
+        "source_spans": [
+          {
+            "virtual_start": "0x284c2bc",
+            "source_virtual_start": "0x288c2bc",
+            "source_file_offset": 42517180,
+            "bytes": 112,
+            "xor": 173,
+            "source_sha256": "dce8b910c8b6aba5fec05218db1660c370547ca79cceb38b17e1287d80f462fa"
+          }
+        ]
+      },
+      {
+        "method": "VisualObject.get_mapPositionV3",
+        "metadata_id": 77872,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2a5bfd4",
+        "start": "0x2a5bfd4",
+        "end_exclusive": "0x2a5bff0",
+        "sha256": "30ddf2a3832cca8df9e12944061a051c56d750924742826079ecadcab56a4c37",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a5bfd4",
+            "source_virtual_start": "0x2a5bfd4",
+            "source_file_offset": 44416980,
+            "bytes": 28,
+            "xor": 173,
+            "source_sha256": "917e2a72889b0a81fe75224acb8f83623ece36d7ea5f53ee897ab0c975b280c9"
+          }
+        ]
+      },
+      {
+        "method": "VisualObject.SetPositionV3",
+        "metadata_id": 77886,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2a5c20c",
+        "start": "0x2a5c240",
+        "end_exclusive": "0x2a5c26c",
+        "sha256": "556bc5887fe2b81a99bc7d5f86c86d00c43e0b73c59080985ebfc96447789c70",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a5c240",
+            "source_virtual_start": "0x2a5c240",
+            "source_file_offset": 44417600,
+            "bytes": 44,
+            "xor": 173,
+            "source_sha256": "30e379a15f9b4b7214bd8c3a08d5d1e051bbc812ab1f6aa8d29b770a9b41c0b3"
+          }
+        ]
+      },
+      {
+        "method": "BObject._AssignLocalPosInternal",
+        "metadata_id": 65049,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x25d8f74",
+        "start": "0x25d8fd8",
+        "end_exclusive": "0x25d8ff0",
+        "sha256": "ff55bf400450615ef8bf1655819330f67c88f9a1d112271f1cd38da39d64f632",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d8fd8",
+            "source_virtual_start": "0x25d8fd8",
+            "source_file_offset": 39686104,
+            "bytes": 24,
+            "xor": 0,
+            "source_sha256": "ff55bf400450615ef8bf1655819330f67c88f9a1d112271f1cd38da39d64f632"
+          }
+        ]
+      },
+      {
+        "method": "VisualObject._AssignLocalPosInternal",
+        "metadata_id": 77890,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2a5c3c0",
+        "start": "0x2a5c3c0",
+        "end_exclusive": "0x2a5c400",
+        "sha256": "59dda7718eb91821bdd5007b85c72fd32c122e41050b59d9fbee98c3c68c41c9",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a5c3c0",
+            "source_virtual_start": "0x2a5c3c0",
+            "source_file_offset": 44417984,
+            "bytes": 64,
+            "xor": 173,
+            "source_sha256": "3f5092a72fa4725918fb25acbaffc8b81e2c800b3fb408826fcdfa3e6523a34c"
+          }
+        ]
+      },
+      {
+        "method": "DeterministicUtil.ProcessVectorByDeterministic",
+        "metadata_id": 78286,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2a7df54",
+        "start": "0x2a7df98",
+        "end_exclusive": "0x2a7dfc4",
+        "sha256": "e4df0197ffaeee3dbb23d9c35ba91edc13c74308ddd9a7a8d9e3d6e519f2f668",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a7df98",
+            "source_virtual_start": "0x2a4df98",
+            "source_file_offset": 44359576,
+            "bytes": 44,
+            "xor": 173,
+            "source_sha256": "7c2836787aa369602034965f54c42220baa90fba9be9079c14327ec44333686f"
+          }
+        ]
+      },
+      {
+        "method": "DeterministicUtil.TruncateLocalPos",
+        "metadata_id": 78285,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2a7defc",
+        "start": "0x2a7defc",
+        "end_exclusive": "0x2a7df54",
+        "sha256": "97c930cf9b513bdc9062206fc0c033d5baf6958d265464dd77fb2869ab536cf9",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a7defc",
+            "source_virtual_start": "0x2a4defc",
+            "source_file_offset": 44359420,
+            "bytes": 88,
+            "xor": 173,
+            "source_sha256": "1dfc3f7fd996041900f47332286b6aaeaa42f2b296287da4c6c1c51bddafc1da"
+          }
+        ]
+      },
+      {
+        "method": "DeterministicUtil._TruncateInternal",
+        "metadata_id": 78288,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2a7de54",
+        "start": "0x2a7dec0",
+        "end_exclusive": "0x2a7defc",
+        "sha256": "391ba4cc5acc629c64e58566f4d4c11a5ceaf6edbf38e34d5a0a88fdcabe033c",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a7dec0",
+            "source_virtual_start": "0x2a4dec0",
+            "source_file_offset": 44359360,
+            "bytes": 60,
+            "xor": 173,
+            "source_sha256": "e84586088e116c2a24b3928e5795e7c8bdb0f1c3e078f88b50dd1c8af679487f"
+          }
+        ]
+      },
+      {
+        "method": "Math.Round",
+        "metadata_id": 240696,
+        "image": "mscorlib.dll",
+        "entry": "0x8d532d8",
+        "start": "0x8d53344",
+        "end_exclusive": "0x8d533a4",
+        "sha256": "bff0ad0aa1f1ec54a28dd2dd5c7b41d2378da3860cabdc1a564e6db8ef744c36",
+        "source_spans": [
+          {
+            "virtual_start": "0x8d53344",
+            "source_virtual_start": "0x8d53344",
+            "source_file_offset": 148190020,
+            "bytes": 96,
+            "xor": 0,
+            "source_sha256": "bff0ad0aa1f1ec54a28dd2dd5c7b41d2378da3860cabdc1a564e6db8ef744c36"
+          }
+        ]
+      },
+      {
+        "method": "Math.Round",
+        "metadata_id": 240696,
+        "image": "mscorlib.dll",
+        "entry": "0x8d532d8",
+        "start": "0x8d533ec",
+        "end_exclusive": "0x8d53464",
+        "sha256": "2bf25099dd61e9f1567d938bc016145cfe12009840619f5d0500ae4ceb020cca",
+        "source_spans": [
+          {
+            "virtual_start": "0x8d533ec",
+            "source_virtual_start": "0x8d533ec",
+            "source_file_offset": 148190188,
+            "bytes": 120,
+            "xor": 0,
+            "source_sha256": "2bf25099dd61e9f1567d938bc016145cfe12009840619f5d0500ae4ceb020cca"
+          }
+        ]
+      },
+      {
+        "method": "Math..cctor",
+        "metadata_id": 240720,
+        "image": "mscorlib.dll",
+        "entry": "0x8d536e8",
+        "start": "0x8d536f4",
+        "end_exclusive": "0x8d53714",
+        "sha256": "d2431b07c36a088a2f677e03cd90c501f76449f6f1661960e22f8ac971dc7ee5",
+        "source_spans": [
+          {
+            "virtual_start": "0x8d536f4",
+            "source_virtual_start": "0x8d536f4",
+            "source_file_offset": 148190964,
+            "bytes": 32,
+            "xor": 0,
+            "source_sha256": "d2431b07c36a088a2f677e03cd90c501f76449f6f1661960e22f8ac971dc7ee5"
+          }
+        ]
+      },
+      {
+        "method": "Math..cctor",
+        "metadata_id": 240720,
+        "image": "mscorlib.dll",
+        "entry": "0x8d536e8",
+        "start": "0x8d53744",
+        "end_exclusive": "0x8d5378c",
+        "sha256": "479cb7a79706570e74eb104b792ded4f601634d6154d3d72c1bb5a0bdae7a94f",
+        "source_spans": [
+          {
+            "virtual_start": "0x8d53744",
+            "source_virtual_start": "0x8d53744",
+            "source_file_offset": 148191044,
+            "bytes": 72,
+            "xor": 0,
+            "source_sha256": "479cb7a79706570e74eb104b792ded4f601634d6154d3d72c1bb5a0bdae7a94f"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.DoCheckReached",
+        "metadata_id": 86740,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf55a0",
+        "start": "0x2cf5610",
+        "end_exclusive": "0x2cf5620",
+        "sha256": "d2b2a9bae4405062559a319fb3d63821c20494690c2487a4b633a8faf48a02b4",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf5610",
+            "source_virtual_start": "0x2cf5610",
+            "source_file_offset": 47142416,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "d2b2a9bae4405062559a319fb3d63821c20494690c2487a4b633a8faf48a02b4"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.CheckReached",
+        "metadata_id": 71226,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284e804",
+        "start": "0x284e85c",
+        "end_exclusive": "0x284e8ac",
+        "sha256": "6cef83c87ea548532ad5b2371a982a4169f4856921fcaf9f934b8f66dd38d942",
+        "source_spans": [
+          {
+            "virtual_start": "0x284e85c",
+            "source_virtual_start": "0x284e85c",
+            "source_file_offset": 42264668,
+            "bytes": 80,
+            "xor": 0,
+            "source_sha256": "6cef83c87ea548532ad5b2371a982a4169f4856921fcaf9f934b8f66dd38d942"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.DoCheckReachedInternal",
+        "metadata_id": 86747,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf62c4",
+        "start": "0x2cf6340",
+        "end_exclusive": "0x2cf6360",
+        "sha256": "3a995939c2c9272fec20f0be21ae4a7653a6bf7e6620492595c32e95a5bbcf02",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf6340",
+            "source_virtual_start": "0x2cf6340",
+            "source_file_offset": 47145792,
+            "bytes": 32,
+            "xor": 0,
+            "source_sha256": "3a995939c2c9272fec20f0be21ae4a7653a6bf7e6620492595c32e95a5bbcf02"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.DoCheckReachedInternal",
+        "metadata_id": 86747,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf62c4",
+        "start": "0x2cf63b0",
+        "end_exclusive": "0x2cf6440",
+        "sha256": "03c2279e608680e798a2b2369027c6f528e92a81a69d97410b6da615d0ee50df",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf63b0",
+            "source_virtual_start": "0x2cf63b0",
+            "source_file_offset": 47145904,
+            "bytes": 144,
+            "xor": 0,
+            "source_sha256": "03c2279e608680e798a2b2369027c6f528e92a81a69d97410b6da615d0ee50df"
+          }
+        ]
+      },
+      {
+        "method": "MathUtil.CheckDistance",
+        "metadata_id": 220445,
+        "image": "Torappu.Common.dll",
+        "entry": "0x950f220",
+        "start": "0x950f220",
+        "end_exclusive": "0x950f250",
+        "sha256": "6652d7f5fc3ef7ec721725722c6496a294cb38fa1e939578994dfa1401e14347",
+        "source_spans": [
+          {
+            "virtual_start": "0x950f220",
+            "source_virtual_start": "0x950f220",
+            "source_file_offset": 156299808,
+            "bytes": 48,
+            "xor": 0,
+            "source_sha256": "6652d7f5fc3ef7ec721725722c6496a294cb38fa1e939578994dfa1401e14347"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.DealReached",
+        "metadata_id": 71225,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284e474",
+        "start": "0x284e4e0",
+        "end_exclusive": "0x284e508",
+        "sha256": "c11c856aa2c545f2c61cf41f71f360215ae2573ce7e171824ce7dacdff3d4a65",
+        "source_spans": [
+          {
+            "virtual_start": "0x284e4e0",
+            "source_virtual_start": "0x284e4e0",
+            "source_file_offset": 42263776,
+            "bytes": 40,
+            "xor": 0,
+            "source_sha256": "c11c856aa2c545f2c61cf41f71f360215ae2573ce7e171824ce7dacdff3d4a65"
+          }
+        ]
+      },
+      {
+        "method": "FP.AsFloat",
+        "metadata_id": 220528,
+        "image": "Torappu.Common.dll",
+        "entry": "0x950fe14",
+        "start": "0x950fe5c",
+        "end_exclusive": "0x950fe78",
+        "sha256": "dcdd7bb121f2189323b5981ac92b730c7575726af159ee14a2fa9f7fa682b96b",
+        "source_spans": [
+          {
+            "virtual_start": "0x950fe5c",
+            "source_virtual_start": "0x950fe5c",
+            "source_file_offset": 156302940,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "dcdd7bb121f2189323b5981ac92b730c7575726af159ee14a2fa9f7fa682b96b"
+          }
+        ]
+      },
+      {
+        "method": "Projectile.OnTick",
+        "metadata_id": 71349,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284b3b0",
+        "start": "0x284b5cc",
+        "end_exclusive": "0x284b5fc",
+        "sha256": "c771442469be6bc9a45ea4c180722c50d602fdc589bfd1afb5af3f80fc445be6",
+        "source_spans": [
+          {
+            "virtual_start": "0x284b5cc",
+            "source_virtual_start": "0x288b5cc",
+            "source_file_offset": 42513868,
+            "bytes": 48,
+            "xor": 173,
+            "source_sha256": "7f0fdcc9dada5de6c5bd7fe17882c424ebe9fe40fae0c38bffd278a04f825aa8"
+          }
+        ]
+      },
+      {
+        "method": "Projectile.OnTick",
+        "metadata_id": 71349,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284b3b0",
+        "start": "0x284b610",
+        "end_exclusive": "0x284b620",
+        "sha256": "f40d4c98013a676c2b942cbf5753443fac4e75d93d4b9df32d6c91fee54baab4",
+        "source_spans": [
+          {
+            "virtual_start": "0x284b610",
+            "source_virtual_start": "0x288b610",
+            "source_file_offset": 42513936,
+            "bytes": 16,
+            "xor": 173,
+            "source_sha256": "a61a11094ae1a5836002013fb6a676886b5bfb1e99a94e6cb043904fbeacb227"
+          }
+        ]
+      },
+      {
+        "method": "Projectile.OnTick",
+        "metadata_id": 71349,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284b3b0",
+        "start": "0x284b650",
+        "end_exclusive": "0x284b664",
+        "sha256": "a31467eeeea977eca8b30caac4ffdb49ab9746d3954954ae9919621c4c77ec94",
+        "source_spans": [
+          {
+            "virtual_start": "0x284b650",
+            "source_virtual_start": "0x288b650",
+            "source_file_offset": 42514000,
+            "bytes": 20,
+            "xor": 173,
+            "source_sha256": "ac4513f70481cf58da10401cef8efce879605d9a84b4410bfd84c1c697c831d6"
+          }
+        ]
+      },
+      {
+        "method": "BasicMovement.GetTimeScale",
+        "metadata_id": 71219,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x284dfdc",
+        "start": "0x284e034",
+        "end_exclusive": "0x284e044",
+        "sha256": "8ad0a531fa7621e2c264e65be9037cad855980373178aa366e40b504dd97f806",
+        "source_spans": [
+          {
+            "virtual_start": "0x284e034",
+            "source_virtual_start": "0x284e034",
+            "source_file_offset": 42262580,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "8ad0a531fa7621e2c264e65be9037cad855980373178aa366e40b504dd97f806"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.get_addInertia",
+        "metadata_id": 86718,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf34c8",
+        "start": "0x2cf3520",
+        "end_exclusive": "0x2cf3530",
+        "sha256": "2e0dd949b2d4cbb7657417d4798f830ed6907db06f709e92dc8019c84907ca3b",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf3520",
+            "source_virtual_start": "0x2cf3520",
+            "source_file_offset": 47133984,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "2e0dd949b2d4cbb7657417d4798f830ed6907db06f709e92dc8019c84907ca3b"
+          }
+        ]
+      },
+      {
+        "method": "AdvancedMovement.get_useDynamicSpeed",
+        "metadata_id": 86720,
+        "image": "Assembly-CSharp.dll",
+        "entry": "0x2cf35ac",
+        "start": "0x2cf3604",
+        "end_exclusive": "0x2cf3614",
+        "sha256": "fd18735e005c1dbde68faa253c746c64bed55dd59a6f67f6189dff4a7ffd7494",
+        "source_spans": [
+          {
+            "virtual_start": "0x2cf3604",
+            "source_virtual_start": "0x2cf3604",
+            "source_file_offset": 47134212,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "fd18735e005c1dbde68faa253c746c64bed55dd59a6f67f6189dff4a7ffd7494"
+          }
+        ]
+      }
+    ],
+    "dispatch": {
+      "0x99e35be": {
+        "byte": 132,
+        "target": "0x2cf4874"
+      },
+      "0x99e35c7": {
+        "byte": 0,
+        "target": "0x2cf5c68"
+      }
+    },
+    "radius": 0.10000000149011612,
+    "normalization_epsilon": 9.999999747378752e-06,
+    "round4": {
+      "field_id": 334877,
+      "metadata_offset": 26151360,
+      "index": 4,
+      "factor": 10000.0
+    }
+  },
+  "python": {
+    "input_dt_raw": 143165440,
+    "delta_seconds": 0.03333330154418945,
+    "step": 0.33333301544189453,
+    "post_write_radius_z_probes": [
+      {
+        "dz": 0.09999999403953552,
+        "float_bits": "0x3dcccccc",
+        "reached": true
+      },
+      {
+        "dz": 0.10000000149011612,
+        "float_bits": "0x3dcccccd",
+        "reached": true
+      },
+      {
+        "dz": 0.10000000894069672,
+        "float_bits": "0x3dccccce",
+        "reached": false
+      }
+    ],
+    "fixtures": [
+      {
+        "case": "inside_before_snap",
+        "deterministic": false,
+        "first_reached_tick": 3,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5575116276741028,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.17084500193595886,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.006400159560143948,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "inside_before_snap",
+        "deterministic": true,
+        "first_reached_tick": 3,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33329999446868896,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5575609803199768,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666330099105835,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6665999889373779,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.17089959979057312,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999330043792725,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9998999834060669,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.006416019517928362,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "outside_then_snap",
+        "deterministic": false,
+        "first_reached_tick": 4,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.6032116413116455,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.19654501974582672,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.012100213207304478,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 0.0,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "outside_then_snap",
+        "deterministic": true,
+        "first_reached_tick": 4,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33329999446868896,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.6032629013061523,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666330099105835,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6665999889373779,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.19660358130931854,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999330043792725,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9998999834060669,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.0121220164000988,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.1100000143051147,
+              0.0,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 0.0,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "position_write_boundary",
+        "deterministic": false,
+        "first_reached_tick": 3,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5877015590667725,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.1877349615097046,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.00999018456786871,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "position_write_boundary",
+        "deterministic": true,
+        "first_reached_tick": 4,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33329999446868896,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5877521634101868,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666330099105835,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6665999889373779,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.18779219686985016,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999330043792725,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9998999834060669,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.010009996592998505,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.0999499559402466,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.0999000072479248,
+              0.0,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 2.494871864655579e-09,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "height_only",
+        "deterministic": false,
+        "first_reached_tick": 3,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              0.0,
+              0.0,
+              1.0800000429153442
+            ],
+            "proposal": [
+              0.0,
+              0.0,
+              0.33333301544189453
+            ],
+            "position_at_check": [
+              0.0,
+              0.0,
+              0.33333301544189453
+            ],
+            "snap": false,
+            "residual_squared": 0.5575116276741028,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              0.0,
+              0.0,
+              1.0800000429153442
+            ],
+            "proposal": [
+              0.0,
+              0.0,
+              0.6666660308837891
+            ],
+            "position_at_check": [
+              0.0,
+              0.0,
+              0.6666660308837891
+            ],
+            "snap": false,
+            "residual_squared": 0.17084500193595886,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              0.0,
+              0.0,
+              1.0800000429153442
+            ],
+            "proposal": [
+              0.0,
+              0.0,
+              0.9999990463256836
+            ],
+            "position_at_check": [
+              0.0,
+              0.0,
+              0.9999990463256836
+            ],
+            "snap": false,
+            "residual_squared": 0.006400159560143948,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "height_only",
+        "deterministic": true,
+        "first_reached_tick": 3,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              0.0,
+              0.0,
+              1.0800000429153442
+            ],
+            "proposal": [
+              0.0,
+              0.0,
+              0.33333301544189453
+            ],
+            "position_at_check": [
+              0.0,
+              0.0,
+              0.33329999446868896
+            ],
+            "snap": false,
+            "residual_squared": 0.5575609803199768,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              0.0,
+              0.0,
+              1.0800000429153442
+            ],
+            "proposal": [
+              0.0,
+              0.0,
+              0.6666330099105835
+            ],
+            "position_at_check": [
+              0.0,
+              0.0,
+              0.6665999889373779
+            ],
+            "snap": false,
+            "residual_squared": 0.17089959979057312,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              0.0,
+              0.0,
+              1.0800000429153442
+            ],
+            "proposal": [
+              0.0,
+              0.0,
+              0.9999330043792725
+            ],
+            "position_at_check": [
+              0.0,
+              0.0,
+              0.9998999834060669
+            ],
+            "snap": false,
+            "residual_squared": 0.006416019517928362,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "moving_mount",
+        "deterministic": false,
+        "first_reached_tick": 5,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5575116276741028,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6666660308837891,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.6944454908370972,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9999990463256836,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.2500009536743164,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.3333320617675781,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.3333320617675781,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.027778200805187225,
+            "reached": false
+          },
+          {
+            "tick": 5,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 0.0,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "moving_mount",
+        "deterministic": true,
+        "first_reached_tick": 5,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33329999446868896,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5575609803199768,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.6666330099105835,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.6665999889373779,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.6945555806159973,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.9999330043792725,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.9998999834060669,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.2501000165939331,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.3332329988479614,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.3331999778747559,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.02782224677503109,
+            "reached": false
+          },
+          {
+            "tick": 5,
+            "target": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              1.5,
+              0.0,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 0.0,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "turning_mount",
+        "deterministic": false,
+        "first_reached_tick": 5,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5575116276741028,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.23502831161022186,
+              0.3185075521469116,
+              0.0
+            ],
+            "position_at_check": [
+              0.23502831161022186,
+              0.3185075521469116,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.6351091265678406,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.1367236077785492,
+              0.6370151042938232,
+              0.0
+            ],
+            "position_at_check": [
+              0.1367236077785492,
+              0.6370151042938232,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.21492899954319,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.03841889649629593,
+              0.9555226564407349,
+              0.0
+            ],
+            "position_at_check": [
+              0.03841889649629593,
+              0.9555226564407349,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.01697063073515892,
+            "reached": false
+          },
+          {
+            "tick": 5,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "position_at_check": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 0.0,
+            "reached": true
+          }
+        ]
+      },
+      {
+        "case": "turning_mount",
+        "deterministic": true,
+        "first_reached_tick": 5,
+        "ticks": [
+          {
+            "tick": 1,
+            "target": [
+              1.0800000429153442,
+              0.0,
+              0.0
+            ],
+            "proposal": [
+              0.33333301544189453,
+              0.0,
+              0.0
+            ],
+            "position_at_check": [
+              0.33329999446868896,
+              0.0,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.5575609803199768,
+            "reached": false
+          },
+          {
+            "tick": 2,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.23500417172908783,
+              0.31851035356521606,
+              0.0
+            ],
+            "position_at_check": [
+              0.23499999940395355,
+              0.31850001215934753,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.6351072788238525,
+            "reached": false
+          },
+          {
+            "tick": 3,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.13670697808265686,
+              0.6370111703872681,
+              0.0
+            ],
+            "position_at_check": [
+              0.13670000433921814,
+              0.6370000243186951,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.21493591368198395,
+            "reached": false
+          },
+          {
+            "tick": 4,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.038413845002651215,
+              0.9555133581161499,
+              0.0
+            ],
+            "position_at_check": [
+              0.03840000182390213,
+              0.9555000066757202,
+              0.0
+            ],
+            "snap": false,
+            "residual_squared": 0.01697481796145439,
+            "reached": false
+          },
+          {
+            "tick": 5,
+            "target": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "proposal": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "position_at_check": [
+              0.0,
+              1.0800000429153442,
+              0.0
+            ],
+            "snap": true,
+            "residual_squared": 0.0,
+            "reached": true
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "script class structurally bound by ordered serialized fields; external MonoScript not read",
+    "candidate native symbol bindings; no runtime or hotfix validation",
+    "fixture mount positions and effective dt supplied; no inference of level coordinates, birth tick, timeout or downstream effects",
+    "positions are sampled for the reach predicate, before DealReached handling"
+  ]
+}

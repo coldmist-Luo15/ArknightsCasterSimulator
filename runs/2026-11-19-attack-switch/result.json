@@ -1,0 +1,4622 @@
+{
+  "stage_id": "act28side_ex07",
+  "code": "CV-EX-7",
+  "fps": 30,
+  "initial": {
+    "base_cost": 10,
+    "squad_bonus": 0,
+    "cost": 10,
+    "cost_cap": 99,
+    "cost_interval_seconds": 1.0,
+    "deployment_limit": 8,
+    "free_slots": 8,
+    "life": 3,
+    "map_rows": 8,
+    "map_cols": 12,
+    "route_count": 25,
+    "enemy_types": [
+      "enemy_1353_esabr_2",
+      "enemy_1354_eghost_2",
+      "enemy_1357_erob_2",
+      "enemy_1359_ekulsr_2",
+      "enemy_1355_mrfly_2"
+    ],
+    "predefines": [
+      {
+        "position": {
+          "row": 5,
+          "col": 8
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#1",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 4,
+          "col": 9
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#2",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 3,
+          "col": 9
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#3",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      }
+    ],
+    "cards": {
+      "char_4046_ebnhlz": {
+        "operator_id": "char_4046_ebnhlz",
+        "name": "黑键",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 3,
+        "skill_id": "skchr_ebnhlz_3",
+        "module": "MSC-Y",
+        "module_level": 3,
+        "module_ids": [
+          "uniequip_003_ebnhlz"
+        ],
+        "base_cost": 25,
+        "cost": 23,
+        "cost_options": [
+          23
+        ],
+        "initial_cost_bonus": 0,
+        "initial_cost_bonus_options": [
+          0
+        ],
+        "talent_cost_refs": [],
+        "skill_level": 10,
+        "skin_id": "char_4046_ebnhlz@boc#6",
+        "battle_skin": "char_4046_ebnhlz_boc#6",
+        "position": "RANGED",
+        "slots": 1,
+        "needs_direction": true
+      },
+      "char_4080_lin": {
+        "operator_id": "char_4080_lin",
+        "name": "林",
+        "elite": 2,
+        "level": 90,
+        "potential": null,
+        "skill": 3,
+        "skill_id": "skchr_lin_3",
+        "module": "PLX-X",
+        "module_level": null,
+        "module_ids": [
+          "uniequip_002_lin"
+        ],
+        "base_cost": 24,
+        "cost": null,
+        "cost_options": [
+          22,
+          23,
+          24
+        ],
+        "initial_cost_bonus": 0,
+        "initial_cost_bonus_options": [
+          0
+        ],
+        "talent_cost_refs": [],
+        "position": "RANGED",
+        "slots": 1,
+        "needs_direction": true
+      }
+    },
+    "cost_units": 300
+  },
+  "relative_schedule": [
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 390,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 6,
+        "col": 1
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 450,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 600,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 2,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/2",
+      "route_index": 2,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a2-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    }
+  ],
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/activities/act28side/level_act28side_ex07.json": {
+        "sha256": "25b51a7cc8b18e607561b216efc8d28b38a585f2b744222060649c9747a93e8f",
+        "bytes": 117513
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/excel/skin_table.json": {
+        "sha256": "6bcaa2ade4f6fffb43a5dc3e1aee8ae220c18c177c4f13afcdfd88d57dc2fb14",
+        "bytes": 3945749
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/excel/range_table.json": {
+        "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+        "bytes": 53865
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_4046_ebnhlz_char_4046_ebnhlz_boc#6.json": {
+        "sha256": "5283e120eddc0ab911eda0d4bef4549a41cea0a87810713d659c96d448569fec",
+        "bytes": 1097423
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1353_esabr_2.json": {
+        "sha256": "c8d07e719f3b18600824a24831bb91e7a6f6cade8129efe228fc737abe9b212b",
+        "bytes": 24734
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      }
+    },
+    "official_prefabs": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -7838627302991765619
+      },
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      },
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": -7094793000922053507
+      },
+      "enemy_1353_esabr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": -6993612159381280469
+      }
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1353_esabr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": 522065726612826411
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1353_esabr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": -5459259318664632021
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "mystic_attack_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "manual_skill_prefabs": {
+      "skchr_ebnhlz_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]skills.ab",
+        "sha256": "1bd592399ad8b54aff029075ceb3c616c36d6bd2151f9a7fdae19bfca7846755",
+        "official_md5": "0de606ec99b3a9217a1fe791a260ce76",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]skills/skchr_ebnhlz_3.prefab",
+        "root_id": -897897848176568893,
+        "scripts": [
+          {
+            "component": -8318615678991854141,
+            "properties_hash": "cab6eb8f8f3c961def27aefd719b9c32",
+            "assembly": "Assembly-CSharp.dll",
+            "namespace": "Torappu.Battle",
+            "name": "CastSkillWithSuspendable",
+            "path_id": 12281
+          },
+          {
+            "component": -5274276817588382269,
+            "properties_hash": "445c4b83bbb3c3e3ae13a175af8d4fd8",
+            "assembly": "Assembly-CSharp.dll",
+            "namespace": "Torappu.Battle.Abilities",
+            "name": "ActiveBuffAbility",
+            "path_id": 16937
+          }
+        ],
+        "player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91"
+      }
+    },
+    "character_birth_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      }
+    },
+    "mystic_storage_binding": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "mystic_storage_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "ordinary_animation_skins": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_misc8.dat",
+        "member": "skinpack/char_4046_ebnhlz.ab",
+        "sha256": "56b6e8fd1f270631b8e719a2862bbf8bcd0ea65a953dc23a3ae60e17a3513bd0",
+        "official_md5": "a414367e585a30796fd11df0e43fc852",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/char_4046_ebnhlz_boc#6.prefab",
+        "root_path_id": 6202028015076920894,
+        "component_path_id": -219998895357997506,
+        "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+        "skeletons": {
+          "front": "ad979a8fa2c3d826464c337fedd80c38f23490d99bd2f11aeeed7a121b28ecd3",
+          "back": "1f39cf3f833df7053c4cc0aceda3ca7784a5b6877aa1ceb399731220b0863580"
+        }
+      }
+    },
+    "character_graphic": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1521960452546875532
+      }
+    },
+    "switch_attack_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "switch_attack_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7812701761376735372
+      }
+    },
+    "switch_stored_attack": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "switch_animation": {
+      "archive": "lpack_misc8.dat",
+      "member": "skinpack/char_4046_ebnhlz.ab",
+      "sha256": "56b6e8fd1f270631b8e719a2862bbf8bcd0ea65a953dc23a3ae60e17a3513bd0",
+      "official_md5": "a414367e585a30796fd11df0e43fc852",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/char_4046_ebnhlz_boc#6.prefab",
+      "root_path_id": 6202028015076920894,
+      "component_path_id": -219998895357997506,
+      "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+    },
+    "charge_capacity_flow": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 8125442981595459444
+      }
+    },
+    "charge_capacity_group": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7497024810771599500
+      }
+    },
+    "charge_trait_root": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      }
+    },
+    "charge_counter_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "charge_owner_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "charge_counter_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 4731054685143183220
+      }
+    },
+    "charge_owner_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7812701761376735372
+      }
+    },
+    "storage_speed_trigger": {
+      "equip": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]equips.ab",
+        "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+        "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "prefabs": [
+        "ebnhlz_equip_2_3_p1"
+      ],
+      "template_bundle": {
+        "archive": "config_buff_template_holder.dat",
+        "member": "config/buff_template_holder.ab",
+        "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+        "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "template": "ebnhlz_e_003_trait"
+    },
+    "stage_geometry": {
+      "archive": "lpack_scene2.dat",
+      "member": "scenes/activities/act28side/level_act28side_ex07/level_act28side_ex07.ab",
+      "sha256": "0b5c7ebf66a7f400cc31ecece6cdf9bc9be75dec36759c4288cbbcd52240392b",
+      "official_md5": "458ac69c1d48fcc2b7828992b54a433e",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 1312,
+      "tile_count": 96
+    },
+    "ordinary_projectiles": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "enemy_hit_mount": {
+      "enemy_1353_esabr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": -3722312611407468245
+      }
+    },
+    "mystic_main_damage": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "mystic_stored_damage": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    }
+  },
+  "scope": "opening_economy_first_manual_deploy_and_first_fragment_births",
+  "volley_damage": {
+    "status": "conditional_target_hp_upper_bounds",
+    "profiles": {
+      "enemy_1353_esabr_2": {
+        "status": "conditional_ordinary_damage_inputs",
+        "damage_type": "magical",
+        "attack": 1737,
+        "attack_terms": {
+          "level": 1400,
+          "maximum_trust": 150,
+          "potential": 52,
+          "module": 135
+        },
+        "main_scale": 1.0,
+        "stored_scale": 1.35,
+        "main_projectile": "projectile_chr_ebnhlz",
+        "stored_projectile": "projectile_chr_ebnhlz_charge",
+        "isolated_scale": 0.22,
+        "splash_scale": 0.36,
+        "talent_radius": 1.1,
+        "splash_excludes_original_target": true,
+        "base_hp": 6000,
+        "base_res": 0.0,
+        "overloaded_resistance_bonus": 30.0,
+        "conditions": [
+          "maximum_trust_bonus",
+          "ordinary_mode_no_external_attack_modifier",
+          "normal_stored_charges_only",
+          "receiver_uses_base_stats_except_explicit_overload"
+        ],
+        "unresolved": [
+          "additional_talent_applications_and_receiver_set_at_hit"
+        ]
+      }
+    },
+    "scenarios": [
+      {
+        "target": "w0-f0-a0-n0",
+        "enemy": "enemy_1353_esabr_2",
+        "launch_frame": 660,
+        "face": "front",
+        "x_sign": 1,
+        "receiver_sample_lag": 0,
+        "resistance_cases": [
+          {
+            "resistance": 0.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 18309445749600,
+                "hp_upper_after": 4263.0000388249755
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 18309445749600,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          },
+          {
+            "resistance": 30.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 20547553157520,
+                "hp_upper_after": 4784.100027177483
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 20547553157520,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          }
+        ]
+      },
+      {
+        "target": "w0-f0-a0-n0",
+        "enemy": "enemy_1353_esabr_2",
+        "launch_frame": 660,
+        "face": "front",
+        "x_sign": 1,
+        "receiver_sample_lag": 1,
+        "resistance_cases": [
+          {
+            "resistance": 0.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 18309445749600,
+                "hp_upper_after": 4263.0000388249755
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 18309445749600,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          },
+          {
+            "resistance": 30.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 20547553157520,
+                "hp_upper_after": 4784.100027177483
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 20547553157520,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          }
+        ]
+      },
+      {
+        "target": "w0-f0-a0-n0",
+        "enemy": "enemy_1353_esabr_2",
+        "launch_frame": 660,
+        "face": "back",
+        "x_sign": 1,
+        "receiver_sample_lag": 0,
+        "resistance_cases": [
+          {
+            "resistance": 0.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 18309445749600,
+                "hp_upper_after": 4263.0000388249755
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 18309445749600,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          },
+          {
+            "resistance": 30.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 20547553157520,
+                "hp_upper_after": 4784.100027177483
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 20547553157520,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          }
+        ]
+      },
+      {
+        "target": "w0-f0-a0-n0",
+        "enemy": "enemy_1353_esabr_2",
+        "launch_frame": 660,
+        "face": "back",
+        "x_sign": 1,
+        "receiver_sample_lag": 1,
+        "resistance_cases": [
+          {
+            "resistance": 0.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 18309445749600,
+                "hp_upper_after": 4263.0000388249755
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 18309445749600,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          },
+          {
+            "resistance": 30.0,
+            "frames": [
+              {
+                "frame": 668,
+                "arrivals": [
+                  "projectile_chr_ebnhlz"
+                ],
+                "hp_upper_before_q32": 25769803776000,
+                "hp_upper_after_q32": 20547553157520,
+                "hp_upper_after": 4784.100027177483
+              },
+              {
+                "frame": 669,
+                "arrivals": [
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge",
+                  "projectile_chr_ebnhlz_charge"
+                ],
+                "hp_upper_before_q32": 20547553157520,
+                "hp_upper_after_q32": 0,
+                "hp_upper_after": 0.0
+              }
+            ],
+            "not_alive_by_frame": 669,
+            "pending": []
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      "ordinary_magic_resistance_formula_branch",
+      "accepted_hits_at_projected_arrival",
+      "full_hp_before_first_hit_no_heal_shield_dodge_or_death_prevention",
+      "unchanged_negative_hp_modifier_and_constant_resistance_during_volley",
+      "additional_talent_damage_omitted_for_upper_bound"
+    ],
+    "scope": "first_volley_hp_predicate_only"
+  },
+  "movement": {
+    "profiles": {
+      "enemy_1353_esabr_2/route/0": {
+        "route": {
+          "route_index": 0,
+          "enemy_id": "enemy_1353_esabr_2",
+          "source": "/routes/0",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 2
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/0",
+              "target": {
+                "row": 1,
+                "col": 2
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "DISAPPEAR",
+              "source": "/routes/0/checkpoints/1"
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/0/checkpoints/2",
+              "seconds": 1.0
+            },
+            {
+              "kind": "APPEAR_AT_POS",
+              "source": "/routes/0/checkpoints/3",
+              "target": {
+                "row": 7,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/0/endPosition",
+              "target": {
+                "row": 1,
+                "col": 6
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1353_esabr_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/0/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 330,
+          "arrival_ticks": 333,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 2,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 5.996,
+              "col": 2.0,
+              "speed": 0.12000000000000001
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.591246246237979,
+              "col": 2.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.141249999658407,
+              "col": 2.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 4.691249999999969,
+              "col": 2.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 4.241250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 3.791250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 3.3412499999999974,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 2.8912499999999937,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 2.4412499999999904,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 270,
+              "row": 1.9912499999999866,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 300,
+              "row": 1.5412499999999962,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 330,
+              "row": 1.0912500000000058,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 333,
+              "row": 1.0462500000000068,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": {
+            "kind": "DISAPPEAR",
+            "source": "/routes/0/checkpoints/1"
+          }
+        },
+        "birth_fields": {
+          "_delayToBorn": 0.0,
+          "_onlyDelayToBornOnTileStart": 0,
+          "_idleWhenBorn": 0
+        },
+        "birth_timer": {
+          "status": "conditional_projection",
+          "timer_seconds": 0,
+          "first_default_request_update": 1,
+          "first_move_frame": null
+        },
+        "checkpoints": {
+          "origin": "first_move_checkpoint_accepted",
+          "events": [
+            {
+              "offset": 0,
+              "event": "checkpoint_begin",
+              "command": "DISAPPEAR",
+              "source": "/routes/0/checkpoints/1",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 1,
+              "event": "checkpoint_reached",
+              "command": "DISAPPEAR",
+              "source": "/routes/0/checkpoints/1",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 1,
+              "event": "checkpoint_begin",
+              "command": "WAIT_FOR_SECONDS",
+              "source": "/routes/0/checkpoints/2",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 31,
+              "event": "checkpoint_reached",
+              "command": "WAIT_FOR_SECONDS",
+              "source": "/routes/0/checkpoints/2",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 31,
+              "event": "checkpoint_begin",
+              "command": "APPEAR_AT_POS",
+              "source": "/routes/0/checkpoints/3",
+              "position": {
+                "row": 7.0,
+                "col": 6.0
+              },
+              "disappeared": false
+            },
+            {
+              "offset": 32,
+              "event": "disappear_default_requested",
+              "command": "APPEAR_AT_POS",
+              "source": "/routes/0/checkpoints/3",
+              "position": {
+                "row": 7.0,
+                "col": 6.0
+              },
+              "disappeared": false,
+              "state": "DEFAULT"
+            },
+            {
+              "offset": 32,
+              "event": "checkpoint_reached",
+              "command": "APPEAR_AT_POS",
+              "source": "/routes/0/checkpoints/3",
+              "position": {
+                "row": 7.0,
+                "col": 6.0
+              },
+              "disappeared": false
+            }
+          ],
+          "next_command": {
+            "kind": "END",
+            "source": "/routes/0/endPosition",
+            "target": {
+              "row": 1,
+              "col": 6
+            }
+          },
+          "next_offset": 32,
+          "timebase": "eligible_cursor_updates_at_nominal_30Hz"
+        },
+        "exit_leg": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/0/endPosition",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 397,
+          "arrival_ticks": 400,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 7,
+              "col": 6,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 6.996,
+              "col": 6.0,
+              "speed": 0.12000000000000001
+            },
+            {
+              "active_ticks": 30,
+              "row": 6.591246246237979,
+              "col": 6.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 6.141249999658407,
+              "col": 6.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 5.691249999999969,
+              "col": 6.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 5.241250000000001,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 4.791250000000002,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 4.341249999999997,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 3.8912499999999937,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 3.44124999999999,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 270,
+              "row": 2.9912499999999866,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 300,
+              "row": 2.5412499999999962,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 330,
+              "row": 2.091250000000006,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 360,
+              "row": 1.6412500000000163,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 390,
+              "row": 1.191250000000025,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 400,
+              "row": 1.041250000000029,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": null
+        },
+        "circle_radius": 0.10000000149011612
+      },
+      "enemy_1353_esabr_2/route/1": {
+        "route": {
+          "route_index": 1,
+          "enemy_id": "enemy_1353_esabr_2",
+          "source": "/routes/1",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 1
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 1
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/1/checkpoints/1",
+              "seconds": 2.5
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/2",
+              "target": {
+                "row": 1,
+                "col": 1
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "DISAPPEAR",
+              "source": "/routes/1/checkpoints/3"
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/1/checkpoints/4",
+              "seconds": 1.0
+            },
+            {
+              "kind": "APPEAR_AT_POS",
+              "source": "/routes/1/checkpoints/5",
+              "target": {
+                "row": 7,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/6",
+              "target": {
+                "row": 6,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/7",
+              "target": {
+                "row": 6,
+                "col": 4
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/8",
+              "target": {
+                "row": 2,
+                "col": 4
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/9",
+              "target": {
+                "row": 2,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/1/endPosition",
+              "target": {
+                "row": 1,
+                "col": 5
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1353_esabr_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/1/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 64,
+          "arrival_ticks": 67,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 1,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 5.996,
+              "col": 1.0,
+              "speed": 0.12000000000000001
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.591246246237979,
+              "col": 1.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.141249999658407,
+              "col": 1.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 67,
+              "row": 5.03624999996104,
+              "col": 1.0,
+              "speed": 0.4499999995749813
+            }
+          ],
+          "next_command": {
+            "kind": "WAIT_FOR_SECONDS",
+            "source": "/routes/1/checkpoints/1",
+            "seconds": 2.5
+          }
+        },
+        "birth_fields": {
+          "_delayToBorn": 0.0,
+          "_onlyDelayToBornOnTileStart": 0,
+          "_idleWhenBorn": 0
+        },
+        "birth_timer": {
+          "status": "conditional_projection",
+          "timer_seconds": 0,
+          "first_default_request_update": 1,
+          "first_move_frame": null
+        },
+        "checkpoints": {
+          "origin": "first_move_checkpoint_accepted",
+          "events": [
+            {
+              "offset": 0,
+              "event": "checkpoint_begin",
+              "command": "WAIT_FOR_SECONDS",
+              "source": "/routes/1/checkpoints/1",
+              "position": {
+                "row": 5.03624999996104,
+                "col": 1.0
+              },
+              "disappeared": false
+            },
+            {
+              "offset": 75,
+              "event": "checkpoint_reached",
+              "command": "WAIT_FOR_SECONDS",
+              "source": "/routes/1/checkpoints/1",
+              "position": {
+                "row": 5.03624999996104,
+                "col": 1.0
+              },
+              "disappeared": false
+            }
+          ],
+          "next_command": {
+            "kind": "MOVE",
+            "source": "/routes/1/checkpoints/2",
+            "target": {
+              "row": 1,
+              "col": 1
+            },
+            "reach_offset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "randomize_reach_offset": false,
+            "reach_distance": 0.0
+          },
+          "next_offset": 75,
+          "timebase": "eligible_cursor_updates_at_nominal_30Hz"
+        },
+        "circle_radius": 0.10000000149011612,
+        "post_wait_leg": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/1/checkpoints/2",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 266,
+          "arrival_ticks": 269,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 5.03624999996104,
+              "col": 1.0,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 5.03224999996104,
+              "col": 1.0,
+              "speed": 0.12000000000000001
+            },
+            {
+              "active_ticks": 30,
+              "row": 4.627496246199019,
+              "col": 1.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 4.177499999619447,
+              "col": 1.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 3.727499999961009,
+              "col": 1.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 3.277499999961041,
+              "col": 1.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 2.827499999961041,
+              "col": 1.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 2.3774999999610373,
+              "col": 1.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 1.9274999999610336,
+              "col": 1.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 1.4774999999610299,
+              "col": 1.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 269,
+              "row": 1.0424999999610258,
+              "col": 1.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": {
+            "kind": "DISAPPEAR",
+            "source": "/routes/1/checkpoints/3"
+          }
+        }
+      },
+      "enemy_1353_esabr_2/route/2": {
+        "route": {
+          "route_index": 2,
+          "enemy_id": "enemy_1353_esabr_2",
+          "source": "/routes/2",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 2
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/2/checkpoints/0",
+              "target": {
+                "row": 1,
+                "col": 2
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "DISAPPEAR",
+              "source": "/routes/2/checkpoints/1"
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/2/checkpoints/2",
+              "seconds": 1.0
+            },
+            {
+              "kind": "APPEAR_AT_POS",
+              "source": "/routes/2/checkpoints/3",
+              "target": {
+                "row": 7,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/2/endPosition",
+              "target": {
+                "row": 1,
+                "col": 6
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1353_esabr_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/2/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 330,
+          "arrival_ticks": 333,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 2,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 5.996,
+              "col": 2.0,
+              "speed": 0.12000000000000001
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.591246246237979,
+              "col": 2.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.141249999658407,
+              "col": 2.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 4.691249999999969,
+              "col": 2.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 4.241250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 3.791250000000001,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 3.3412499999999974,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 2.8912499999999937,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 2.4412499999999904,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 270,
+              "row": 1.9912499999999866,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 300,
+              "row": 1.5412499999999962,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 330,
+              "row": 1.0912500000000058,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 333,
+              "row": 1.0462500000000068,
+              "col": 2.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": {
+            "kind": "DISAPPEAR",
+            "source": "/routes/2/checkpoints/1"
+          }
+        },
+        "birth_fields": {
+          "_delayToBorn": 0.0,
+          "_onlyDelayToBornOnTileStart": 0,
+          "_idleWhenBorn": 0
+        },
+        "birth_timer": {
+          "status": "conditional_projection",
+          "timer_seconds": 0,
+          "first_default_request_update": 1,
+          "first_move_frame": null
+        },
+        "checkpoints": {
+          "origin": "first_move_checkpoint_accepted",
+          "events": [
+            {
+              "offset": 0,
+              "event": "checkpoint_begin",
+              "command": "DISAPPEAR",
+              "source": "/routes/2/checkpoints/1",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 1,
+              "event": "checkpoint_reached",
+              "command": "DISAPPEAR",
+              "source": "/routes/2/checkpoints/1",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 1,
+              "event": "checkpoint_begin",
+              "command": "WAIT_FOR_SECONDS",
+              "source": "/routes/2/checkpoints/2",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 31,
+              "event": "checkpoint_reached",
+              "command": "WAIT_FOR_SECONDS",
+              "source": "/routes/2/checkpoints/2",
+              "position": {
+                "row": 1.0462500000000068,
+                "col": 2.0
+              },
+              "disappeared": true
+            },
+            {
+              "offset": 31,
+              "event": "checkpoint_begin",
+              "command": "APPEAR_AT_POS",
+              "source": "/routes/2/checkpoints/3",
+              "position": {
+                "row": 7.0,
+                "col": 6.0
+              },
+              "disappeared": false
+            },
+            {
+              "offset": 32,
+              "event": "disappear_default_requested",
+              "command": "APPEAR_AT_POS",
+              "source": "/routes/2/checkpoints/3",
+              "position": {
+                "row": 7.0,
+                "col": 6.0
+              },
+              "disappeared": false,
+              "state": "DEFAULT"
+            },
+            {
+              "offset": 32,
+              "event": "checkpoint_reached",
+              "command": "APPEAR_AT_POS",
+              "source": "/routes/2/checkpoints/3",
+              "position": {
+                "row": 7.0,
+                "col": 6.0
+              },
+              "disappeared": false
+            }
+          ],
+          "next_command": {
+            "kind": "END",
+            "source": "/routes/2/endPosition",
+            "target": {
+              "row": 1,
+              "col": 6
+            }
+          },
+          "next_offset": 32,
+          "timebase": "eligible_cursor_updates_at_nominal_30Hz"
+        },
+        "exit_leg": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/2/endPosition",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.45,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 397,
+          "arrival_ticks": 400,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 7,
+              "col": 6,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 6.996,
+              "col": 6.0,
+              "speed": 0.12000000000000001
+            },
+            {
+              "active_ticks": 30,
+              "row": 6.591246246237979,
+              "col": 6.0,
+              "speed": 0.4499590498688643
+            },
+            {
+              "active_ticks": 60,
+              "row": 6.141249999658407,
+              "col": 6.0,
+              "speed": 0.44999999627352616
+            },
+            {
+              "active_ticks": 90,
+              "row": 5.691249999999969,
+              "col": 6.0,
+              "speed": 0.4499999999996609
+            },
+            {
+              "active_ticks": 120,
+              "row": 5.241250000000001,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 150,
+              "row": 4.791250000000002,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 180,
+              "row": 4.341249999999997,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 210,
+              "row": 3.8912499999999937,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 240,
+              "row": 3.44124999999999,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 270,
+              "row": 2.9912499999999866,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 300,
+              "row": 2.5412499999999962,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 330,
+              "row": 2.091250000000006,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 360,
+              "row": 1.6412500000000163,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 390,
+              "row": 1.191250000000025,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            },
+            {
+              "active_ticks": 400,
+              "row": 1.041250000000029,
+              "col": 6.0,
+              "speed": 0.44999999999999996
+            }
+          ],
+          "next_command": null
+        },
+        "circle_radius": 0.10000000149011612
+      }
+    },
+    "instance_profiles": {
+      "w0-f0-a0-n0": "enemy_1353_esabr_2/route/0",
+      "w0-f0-a1-n0": "enemy_1353_esabr_2/route/1",
+      "w0-f0-a0-n1": "enemy_1353_esabr_2/route/0",
+      "w0-f0-a2-n0": "enemy_1353_esabr_2/route/2"
+    },
+    "unresolved_profiles": [],
+    "pending_route_ends": {
+      "enemy_1353_esabr_2/route/1": {
+        "command": "DISAPPEAR",
+        "source": "/routes/1/checkpoints/3",
+        "reason": "subsequent_leg_unmodeled"
+      }
+    },
+    "timebase": "consecutive_active_MOVE_ticks",
+    "checkpoint_conditions": [
+      "ordinary_sequential_cursor_without_skips",
+      "one_eligible_cursor_update_per_frame_at_nominal_30Hz",
+      "no_external_displacement_or_visibility_effects",
+      "DisappearState_active_until_first_state_update_after_flag_clears",
+      "anchored_replay_checks_first_move_on_arrival_frame",
+      "direct_exit_leg_starts_from_rest_one_update_after_appear_reached"
+    ],
+    "first_move_delay_frames": null,
+    "first_born_tick_delay_frames": 1,
+    "birth_clock_conditions": [
+      "ordinary_BORN_updates_each_frame",
+      "DEFAULT_request_accepted_as_MOVE",
+      "free_walk_starts_on_next_update"
+    ]
+  },
+  "description": "满潜黑键首轮普通术伤与三技能开关，使用参考录像的外观和两个按钮帧",
+  "first_affordable_frames": {
+    "char_4046_ebnhlz": 390,
+    "char_4080_lin": null
+  },
+  "attack_range": {
+    "scope": "first_fragment_ordinary_base_range_geometry",
+    "range_id": "3-14",
+    "cells": [
+      {
+        "row": 4,
+        "col": 4
+      },
+      {
+        "row": 4,
+        "col": 5
+      },
+      {
+        "row": 4,
+        "col": 6
+      },
+      {
+        "row": 3,
+        "col": 3
+      },
+      {
+        "row": 3,
+        "col": 4
+      },
+      {
+        "row": 3,
+        "col": 5
+      },
+      {
+        "row": 3,
+        "col": 6
+      },
+      {
+        "row": 2,
+        "col": 4
+      },
+      {
+        "row": 2,
+        "col": 5
+      },
+      {
+        "row": 2,
+        "col": 6
+      }
+    ],
+    "first_contact": {
+      "frame": 619,
+      "instance_id": "w0-f0-a0-n0",
+      "earlier_tracks_complete": true
+    },
+    "unknown_instances": {},
+    "operator_id": "char_4046_ebnhlz"
+  },
+  "skill_points": {
+    "status": "conditional_natural_recovery",
+    "skill_id": "skchr_ebnhlz_3",
+    "skill_level": 10,
+    "skill_type": "MANUAL",
+    "sp_type": "INCREASE_WITH_TIME",
+    "initial_sp": 10,
+    "cost": 20,
+    "step_q32": 143165440,
+    "period_q32": 4294967296,
+    "ready_epsilon_q32": 42950,
+    "deployment_frame": 390,
+    "first_recovery_tick": 391,
+    "first_ready_frame": 690,
+    "ready_frames": [
+      690
+    ],
+    "credits": [
+      {
+        "frame": 420,
+        "sp": 11
+      },
+      {
+        "frame": 450,
+        "sp": 12
+      },
+      {
+        "frame": 480,
+        "sp": 13
+      },
+      {
+        "frame": 510,
+        "sp": 14
+      },
+      {
+        "frame": 540,
+        "sp": 15
+      },
+      {
+        "frame": 570,
+        "sp": 16
+      },
+      {
+        "frame": 600,
+        "sp": 17
+      },
+      {
+        "frame": 630,
+        "sp": 18
+      },
+      {
+        "frame": 660,
+        "sp": 19
+      },
+      {
+        "frame": 690,
+        "sp": 20
+      },
+      {
+        "frame": 743,
+        "sp": 1
+      }
+    ],
+    "samples": [
+      {
+        "frame": 390,
+        "sp": 10,
+        "ready": false,
+        "timer_remaining_q32": 4294967296,
+        "ready_gauge_q32": 2147483648,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 420,
+        "sp": 11,
+        "ready": false,
+        "timer_remaining_q32": 4294971392,
+        "ready_gauge_q32": 2362232013,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 660,
+        "sp": 19,
+        "ready": false,
+        "timer_remaining_q32": 4295004160,
+        "ready_gauge_q32": 4080218931,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 689,
+        "sp": 19,
+        "ready": false,
+        "timer_remaining_q32": 143206400,
+        "ready_gauge_q32": 4287806976,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 690,
+        "sp": 20,
+        "ready": true,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 4294967296,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 691,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": true,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 692,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": true,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 708,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": true,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 710,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": true,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 711,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": false,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 712,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 713,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4151842816,
+        "ready_gauge_q32": 7156224,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 741,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 143210496,
+        "ready_gauge_q32": 207587840,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 742,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 45056,
+        "ready_gauge_q32": 214746112,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 743,
+        "sp": 1,
+        "ready": false,
+        "timer_remaining_q32": 4151846912,
+        "ready_gauge_q32": 221904384,
+        "affecting": false,
+        "recovery_stopped": false
+      }
+    ],
+    "buttons": [
+      {
+        "frame": 691,
+        "before": 20,
+        "scheduled_end": 1591,
+        "outcome": "activated",
+        "after": 0
+      },
+      {
+        "frame": 711,
+        "before": 0,
+        "outcome": "stopped",
+        "after": 0
+      }
+    ],
+    "modifier_changes": [
+      {
+        "frame": 691,
+        "stopped": true
+      },
+      {
+        "frame": 712,
+        "stopped": false
+      }
+    ],
+    "conditions": [
+      "ordinary_living_deployed_operator",
+      "base_rate_without_modifiers_or_external_sp",
+      "no_unlisted_skill_use_or_external_recovery_stop",
+      "uninterrupted_deterministic_coroutine_from_button_frame_with_base_duration"
+    ],
+    "final": {
+      "frame": 743,
+      "sp": 1,
+      "ready": false,
+      "timer_remaining_q32": 4151846912,
+      "ready_gauge_q32": 221904384,
+      "affecting": false,
+      "recovery_stopped": false
+    },
+    "button_profile": {
+      "supported": true,
+      "recover_sp_when_affecting": false,
+      "manual_stop_limit": -1,
+      "timed_cast": true,
+      "mode_buff": {
+        "template": "switch_mode_restart_fsm",
+        "blackboard": {
+          "mode": 2.0
+        },
+        "reset_ability_cooldown_when_cast_end": false
+      }
+    }
+  },
+  "mystic_attack": {
+    "status": "conditional_ordinary_attack_timing",
+    "prefab": {
+      "_chargeAnimKey": "Attack_Charge",
+      "_timeMode": 0,
+      "_resetCdStrategy": 1,
+      "_waitForAttackEvent": 1,
+      "_projectileKey": "projectile_chr_ebnhlz",
+      "_mountPointType": 2,
+      "_useMountGroup": 0,
+      "_projectileDestination": 0
+    },
+    "cooldown_condition": "unchanged_period_at_cast_end_and_normal_attack_update",
+    "empty": {
+      "attack_speed": 100,
+      "nominal_frames": "90",
+      "fixed_wait_frames": 90,
+      "steady_cooldown_frames": 90
+    },
+    "stored": {
+      "attack_speed": 130,
+      "nominal_frames": "900/13",
+      "fixed_wait_frames": 69,
+      "steady_cooldown_frames": 69
+    },
+    "stored_speed_bonus": 30,
+    "on_speed_change": "reset_cooldown_preserving_progress",
+    "on_empty_cast_with_space": "store_energy_and_occupy_attack_cycle",
+    "first_targeted_cast_frame": null
+  },
+  "ordinary_attack": {
+    "profile": {
+      "status": "ordinary_profile",
+      "battle_skin": "char_4046_ebnhlz_boc#6",
+      "bake_file": "bakemuzzledata/character/char_4046_ebnhlz_char_4046_ebnhlz_boc#6.json",
+      "step_seconds": 0.03333330154418945,
+      "step_q32": 143165440,
+      "birth_seconds": 1,
+      "birth_updates": 31,
+      "charge_action": "Attack_Charge",
+      "actions": {
+        "Attack_Charge": {
+          "clip": "Attack_Charge",
+          "key_seconds": 0.666667,
+          "duration_seconds": 3
+        },
+        "Attack": {
+          "clip": "Attack",
+          "key_seconds": 0.4,
+          "duration_seconds": 3
+        }
+      },
+      "ordinary_capacity": 3,
+      "ordinary_projectile": "projectile_chr_ebnhlz",
+      "stored_projectile": "projectile_chr_ebnhlz_charge",
+      "ordinary_mount": 2,
+      "stored_mounts": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "mount_parents": {
+        "front": [
+          {
+            "path_id": -7070520497020252610,
+            "object": "Front",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          {
+            "path_id": -4877248618429329858,
+            "object": "FaceSwitcher",
+            "position": {
+              "x": 0.0,
+              "y": -0.1599999964237213,
+              "z": -0.10000000149011612
+            },
+            "rotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -3.102349310779573e-08,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 0.27000001072883606,
+              "y": 0.27000001072883606,
+              "z": 0.27000001072883606
+            }
+          },
+          {
+            "path_id": 1642961208745479742,
+            "object": "char_4046_ebnhlz_boc#6",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        ],
+        "back": [
+          {
+            "path_id": -2539588313001800130,
+            "object": "Back",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          {
+            "path_id": -4877248618429329858,
+            "object": "FaceSwitcher",
+            "position": {
+              "x": 0.0,
+              "y": -0.1599999964237213,
+              "z": -0.10000000149011612
+            },
+            "rotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -3.102349310779573e-08,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 0.27000001072883606,
+              "y": 0.27000001072883606,
+              "z": 0.27000001072883606
+            }
+          },
+          {
+            "path_id": 1642961208745479742,
+            "object": "char_4046_ebnhlz_boc#6",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        ]
+      },
+      "graphic_parent": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": -0.2588190734386444,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.9659258723258972
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    "conditions": [
+      "actor_first_BORN_update_on_frame_after_input",
+      "ordinary_reset_step_and_one_animation_second_BORN_timer",
+      "first_idle_search_on_next_actor_update_and_immediate_attack_entry",
+      "valid_baked_track_starts_at_zero_and_uses_latched_cast_speed",
+      "all_in_range_instances_selectable_and_previous_motion_sample_available",
+      "no_skill_buff_interrupt_or_external_target_change",
+      "continued_cast_starts_when_post_delay_ends_and_cooldown_is_ready",
+      "animation_event_polled_in_same_frame_coroutine_pass"
+    ],
+    "born_timer_due_frame": 421,
+    "scenarios": [
+      {
+        "first_bake_tick_delay": 0,
+        "casts": [
+          {
+            "start_frame": 422,
+            "action": "Attack_Charge",
+            "target": null,
+            "ordinary_stored_at_start": 0,
+            "attack_speed": 100,
+            "fixed_wait_frames": 90,
+            "first_bake_tick_delay": 0,
+            "ticks_to_key": 21,
+            "animation_seconds_at_key": 0.6999993324279785,
+            "on_attack_frame": 442,
+            "ordinary_stored_after_charge": 1
+          },
+          {
+            "start_frame": 512,
+            "action": "Attack_Charge",
+            "target": null,
+            "ordinary_stored_at_start": 1,
+            "attack_speed": 130,
+            "fixed_wait_frames": 69,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 16,
+            "animation_seconds_at_key": 0.6933326721191406,
+            "on_attack_frame": 528,
+            "ordinary_stored_after_charge": 2
+          },
+          {
+            "start_frame": 581,
+            "action": "Attack_Charge",
+            "target": null,
+            "ordinary_stored_at_start": 2,
+            "attack_speed": 130,
+            "fixed_wait_frames": 69,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 16,
+            "animation_seconds_at_key": 0.6933326721191406,
+            "on_attack_frame": 597,
+            "ordinary_stored_after_charge": 3
+          },
+          {
+            "start_frame": 650,
+            "action": "Attack",
+            "target": "w0-f0-a0-n0",
+            "ordinary_stored_at_start": 3,
+            "attack_speed": 130,
+            "fixed_wait_frames": 69,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 10,
+            "animation_seconds_at_key": 0.4333329200744629,
+            "on_attack_frame": 660,
+            "ordinary_stored_available_for_volley": 3
+          }
+        ],
+        "stop": "first_targeted_on_attack"
+      },
+      {
+        "first_bake_tick_delay": 1,
+        "casts": [
+          {
+            "start_frame": 422,
+            "action": "Attack_Charge",
+            "target": null,
+            "ordinary_stored_at_start": 0,
+            "attack_speed": 100,
+            "fixed_wait_frames": 90,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 21,
+            "animation_seconds_at_key": 0.6999993324279785,
+            "on_attack_frame": 443,
+            "ordinary_stored_after_charge": 1
+          },
+          {
+            "start_frame": 512,
+            "action": "Attack_Charge",
+            "target": null,
+            "ordinary_stored_at_start": 1,
+            "attack_speed": 130,
+            "fixed_wait_frames": 69,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 16,
+            "animation_seconds_at_key": 0.6933326721191406,
+            "on_attack_frame": 528,
+            "ordinary_stored_after_charge": 2
+          },
+          {
+            "start_frame": 581,
+            "action": "Attack_Charge",
+            "target": null,
+            "ordinary_stored_at_start": 2,
+            "attack_speed": 130,
+            "fixed_wait_frames": 69,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 16,
+            "animation_seconds_at_key": 0.6933326721191406,
+            "on_attack_frame": 597,
+            "ordinary_stored_after_charge": 3
+          },
+          {
+            "start_frame": 650,
+            "action": "Attack",
+            "target": "w0-f0-a0-n0",
+            "ordinary_stored_at_start": 3,
+            "attack_speed": 130,
+            "fixed_wait_frames": 69,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 10,
+            "animation_seconds_at_key": 0.4333329200744629,
+            "on_attack_frame": 660,
+            "ordinary_stored_available_for_volley": 3
+          }
+        ],
+        "stop": "first_targeted_on_attack"
+      }
+    ]
+  },
+  "attack_mode_switch": {
+    "status": "conditional_mode_switch",
+    "modes": {
+      "Default": {
+        "_projectileKey": "projectile_chr_ebnhlz",
+        "_chargeAnimKey": "Attack_Charge",
+        "_waitForAttackEvent": 1,
+        "_waitForProjectileInvalid": 0,
+        "_notClearProjectileWhenCastEnd": 0,
+        "_interruptAbilityOnDetach": 0
+      },
+      "S3": {
+        "_projectileKey": "projectile_chr_ebnhlz_s3_elite",
+        "_chargeAnimKey": "Skill_3_Charge",
+        "_waitForAttackEvent": 1,
+        "_waitForProjectileInvalid": 0,
+        "_notClearProjectileWhenCastEnd": 0,
+        "_interruptAbilityOnDetach": 0
+      }
+    },
+    "buttons": [
+      {
+        "input_frame": 691,
+        "input": "activated",
+        "effect_event": "ON_BUFF_START",
+        "destination_mode": "S3",
+        "restart_running_state_machine": true,
+        "charge_if_first_sample_next_frame": [
+          {
+            "module_speed_bonus_active": false,
+            "attack_speed": 180.0,
+            "clip_seconds": 1.6666666269302368,
+            "key_seconds": 0.566667,
+            "samples_to_key": 18,
+            "action_frames": 50,
+            "key_frame": 709
+          },
+          {
+            "module_speed_bonus_active": true,
+            "attack_speed": 210.0,
+            "clip_seconds": 1.6666666269302368,
+            "key_seconds": 0.566667,
+            "samples_to_key": 15,
+            "action_frames": 43,
+            "key_frame": 706
+          }
+        ],
+        "ordinary_cast_at_input": [
+          {
+            "first_bake_tick_delay": 0,
+            "phase": "after_attack_key",
+            "action": "Attack",
+            "start": 650,
+            "nominal_key": 660,
+            "nominal_end": 719,
+            "nominal_frames_remaining": 28
+          },
+          {
+            "first_bake_tick_delay": 1,
+            "phase": "after_attack_key",
+            "action": "Attack",
+            "start": 650,
+            "nominal_key": 660,
+            "nominal_end": 719,
+            "nominal_frames_remaining": 28
+          }
+        ],
+        "module_checks_if_continuous_from_deploy_next_tick": {
+          "previous": 687,
+          "next": 697
+        }
+      },
+      {
+        "input_frame": 711,
+        "input": "stopped",
+        "effect_event": "ON_BUFF_FINISH",
+        "destination_mode": "Default",
+        "restart_running_state_machine": true,
+        "charge_if_first_sample_next_frame": [
+          {
+            "module_speed_bonus_active": false,
+            "attack_speed": 100,
+            "clip_seconds": 3,
+            "key_seconds": 0.666667,
+            "samples_to_key": 21,
+            "action_frames": 90,
+            "key_frame": 732
+          },
+          {
+            "module_speed_bonus_active": true,
+            "attack_speed": 130,
+            "clip_seconds": 3,
+            "key_seconds": 0.666667,
+            "samples_to_key": 16,
+            "action_frames": 69,
+            "key_frame": 727
+          }
+        ],
+        "module_checks_if_continuous_from_deploy_next_tick": {
+          "previous": 706,
+          "next": 715
+        }
+      }
+    ],
+    "charge_limits": {
+      "status": "conditional_charge_limits",
+      "modes": {
+        "Default": {
+          "normal_limit": 3,
+          "extra_limit": 1,
+          "force_ex_charge": false
+        },
+        "S3": {
+          "normal_limit": 0,
+          "extra_limit": 4,
+          "force_ex_charge": true
+        }
+      },
+      "group_component": -7497024810771599500
+    },
+    "first_switch_storage": {
+      "cases": [
+        {
+          "ordinary_before_switch": 0,
+          "on_entry": {
+            "normal": 0,
+            "extra": 0
+          },
+          "on_manual_return_if_uninterrupted_charge": [
+            {
+              "module_speed_bonus_active": false,
+              "normal": 0,
+              "extra": 1
+            },
+            {
+              "module_speed_bonus_active": true,
+              "normal": 0,
+              "extra": 1
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        "ordinary_volley_releases_all_stored_on_key",
+        "no_extra_charge_before_first_projected_target",
+        "no_eligible_skill_target_and_charge_starts_on_switch_with_next_frame_first_sample",
+        "no_other_charge_or_spend_during_short_toggle"
+      ]
+    },
+    "module_speed_trigger": {
+      "status": "periodic_storage_speed",
+      "event": "ON_BUFF_TRIGGER",
+      "event_key": 2,
+      "trigger_interval_seconds": 0.30000001192092896,
+      "wait_first_trigger_interval": true,
+      "first_trigger_interval_seconds": -1.0,
+      "ordinary_charge_qualifies": true,
+      "extra_charge_qualifies": true,
+      "derived_buff": "ebnhlz_e_003_trait[attr]"
+    },
+    "clear_issued_on_ordinary_cast_end": {
+      "main": false,
+      "stored": false
+    },
+    "natural_returns_to_default": [],
+    "reattached_cooldown": {
+      "remaining_q32_if_period_unchanged": 0,
+      "conditions": [
+        "previously_detached_ability",
+        "normal_in_battle_attach_and_reset",
+        "same_period_at_reset_and_final_recalculation",
+        "no_later_override"
+      ]
+    },
+    "conditions": [
+      "successful_buff_start_or_finish",
+      "normal_native_path_running_state_machine",
+      "charge_example_requires_eligible_charge_and_latched_listed_speed",
+      "first_animation_sample_one_frame_after_input_for_example_only"
+    ],
+    "next_attack_start_frame": null,
+    "unresolved": [
+      "new_mode_readiness_and_first_cast_update"
+    ]
+  },
+  "ordinary_projectiles": {
+    "status": "conditional_projectile_reach",
+    "conditions": [
+      "main_and_stored_abilities_release_together_on_targeted_key",
+      "no_animation_mixing_or_runtime_graphic_transform_override",
+      "ordinary_tile_locate_height_and_zero_receiver_height_offset",
+      "first_effective_movement_on_next_object_update_without_delay",
+      "valid_trace_target_no_early_stop_or_interception",
+      "ordinary_speed_10_mover_with_default_deterministic_rounding",
+      "already_issued_volley_no_other_projectile_disposal_on_mode_change"
+    ],
+    "prefabs": {
+      "projectile_chr_ebnhlz": {
+        "projectile_chr_ebnhlz": {
+          "root_id": -6700611753214356746,
+          "lifecycle": {
+            "_randomDelayToBorn": 0.0,
+            "_randomDelayToBornKey": "",
+            "_alwaysHitTraceTargetInTheEnd": 1,
+            "_alwaysHitTraceTargetWhenReached": 0,
+            "_alwaysReachInTheEnd": 0,
+            "_lifeTime": 10.0,
+            "_stopWhenSourceInvalid": 0
+          },
+          "projectile_id": -288045621112876298,
+          "movement": {
+            "_moveType": 1,
+            "_speed": 10.0,
+            "_speedKey": "",
+            "_delayToStart": 0.0,
+            "_delayAfterReached": 0.0,
+            "_onlyReachedInTime": 0.0,
+            "_addInertia": 0,
+            "_useDynamicSpeed": 0,
+            "_flyToPredefinedLocation": 0,
+            "_flyToTargetLocationOnly": 0,
+            "_comeBack": 0,
+            "_forceUseTargetMountPoint": 0
+          },
+          "movement_id": -853498090942377226,
+          "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+        },
+        "projectile_chr_ebnhlz_logic": {
+          "root_id": -3287855144173380322,
+          "lifecycle": {
+            "_randomDelayToBorn": 0.0,
+            "_randomDelayToBornKey": "",
+            "_alwaysHitTraceTargetInTheEnd": 1,
+            "_alwaysHitTraceTargetWhenReached": 0,
+            "_alwaysReachInTheEnd": 0,
+            "_lifeTime": 10.0,
+            "_stopWhenSourceInvalid": 0
+          },
+          "projectile_id": 2985583045320432926,
+          "movement": {
+            "_moveType": 1,
+            "_speed": 10.0,
+            "_speedKey": "",
+            "_delayToStart": 0.0,
+            "_delayAfterReached": 0.0,
+            "_onlyReachedInTime": 0.0,
+            "_addInertia": 0,
+            "_useDynamicSpeed": 0,
+            "_flyToPredefinedLocation": 0,
+            "_flyToTargetLocationOnly": 0,
+            "_comeBack": 0,
+            "_forceUseTargetMountPoint": 0
+          },
+          "movement_id": 2408624488662621470,
+          "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+        }
+      },
+      "projectile_chr_ebnhlz_charge": {
+        "projectile_chr_ebnhlz_charge": {
+          "root_id": 2447343095489952379,
+          "lifecycle": {
+            "_randomDelayToBorn": 0.0,
+            "_randomDelayToBornKey": "",
+            "_alwaysHitTraceTargetInTheEnd": 1,
+            "_alwaysHitTraceTargetWhenReached": 0,
+            "_alwaysReachInTheEnd": 0,
+            "_lifeTime": 10.0,
+            "_stopWhenSourceInvalid": 0
+          },
+          "projectile_id": 1126164174008220283,
+          "movement": {
+            "_moveType": 1,
+            "_speed": 10.0,
+            "_speedKey": "",
+            "_delayToStart": 0.0,
+            "_delayAfterReached": 0.0,
+            "_onlyReachedInTime": 0.0,
+            "_addInertia": 0,
+            "_useDynamicSpeed": 0,
+            "_flyToPredefinedLocation": 0,
+            "_flyToTargetLocationOnly": 0,
+            "_comeBack": 0,
+            "_forceUseTargetMountPoint": 0
+          },
+          "movement_id": -3805230610000577925,
+          "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+        },
+        "projectile_chr_ebnhlz_charge_logic": {
+          "root_id": 8665615055982016974,
+          "lifecycle": {
+            "_randomDelayToBorn": 0.0,
+            "_randomDelayToBornKey": "",
+            "_alwaysHitTraceTargetInTheEnd": 1,
+            "_alwaysHitTraceTargetWhenReached": 0,
+            "_alwaysReachInTheEnd": 0,
+            "_lifeTime": 10.0,
+            "_stopWhenSourceInvalid": 0
+          },
+          "projectile_id": 7272055771665250766,
+          "movement": {
+            "_moveType": 1,
+            "_speed": 10.0,
+            "_speedKey": "",
+            "_delayToStart": 0.0,
+            "_delayAfterReached": 0.0,
+            "_onlyReachedInTime": 0.0,
+            "_addInertia": 0,
+            "_useDynamicSpeed": 0,
+            "_flyToPredefinedLocation": 0,
+            "_flyToTargetLocationOnly": 0,
+            "_comeBack": 0,
+            "_forceUseTargetMountPoint": 0
+          },
+          "movement_id": 7589662464973060558,
+          "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+        }
+      }
+    },
+    "scenarios": [
+      {
+        "target": "w0-f0-a0-n0",
+        "launch_frame": 660,
+        "face": "front",
+        "x_sign": 1,
+        "shots": [
+          {
+            "key": "projectile_chr_ebnhlz",
+            "mount": 2,
+            "origin_map_xyz": [
+              3.6301530599594116,
+              3.3370786607265472,
+              -0.7400825619697571
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 668,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 668,
+                "stop": "ordinary_reach"
+              }
+            ]
+          },
+          {
+            "key": "projectile_chr_ebnhlz_charge",
+            "mount": 5,
+            "origin_map_xyz": [
+              3.1788083612918854,
+              3.3163207173347473,
+              -0.7280979454517365
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              }
+            ]
+          },
+          {
+            "key": "projectile_chr_ebnhlz_charge",
+            "mount": 6,
+            "origin_map_xyz": [
+              3.327349931001663,
+              3.315463751554489,
+              -0.7276031970977783
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              }
+            ]
+          },
+          {
+            "key": "projectile_chr_ebnhlz_charge",
+            "mount": 8,
+            "origin_map_xyz": [
+              3.179231971502304,
+              3.242296054959297,
+              -0.68535977602005
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "w0-f0-a0-n0",
+        "launch_frame": 660,
+        "face": "back",
+        "x_sign": 1,
+        "shots": [
+          {
+            "key": "projectile_chr_ebnhlz",
+            "mount": 2,
+            "origin_map_xyz": [
+              3.6301530599594116,
+              3.3370786607265472,
+              -0.7400825619697571
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 668,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 668,
+                "stop": "ordinary_reach"
+              }
+            ]
+          },
+          {
+            "key": "projectile_chr_ebnhlz_charge",
+            "mount": 5,
+            "origin_map_xyz": [
+              3.1788148283958435,
+              3.3175043761730194,
+              -0.7287813425064087
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              }
+            ]
+          },
+          {
+            "key": "projectile_chr_ebnhlz_charge",
+            "mount": 6,
+            "origin_map_xyz": [
+              3.3273596465587616,
+              3.3166488111019135,
+              -0.7282873690128326
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              }
+            ]
+          },
+          {
+            "key": "projectile_chr_ebnhlz_charge",
+            "mount": 8,
+            "origin_map_xyz": [
+              3.179233595728874,
+              3.243475005030632,
+              -0.686040461063385
+            ],
+            "arrivals": [
+              {
+                "receiver_sample_lag": 0,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              },
+              {
+                "receiver_sample_lag": 1,
+                "frame": 669,
+                "stop": "ordinary_reach"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "first_cost_frame": 30,
+    "cost_units_per_point": 30
+  },
+  "status": "conditional_projection",
+  "stop": null,
+  "last_frame": 743,
+  "events": [
+    {
+      "before": 10,
+      "after": 11,
+      "frame": 30,
+      "phase": "COST",
+      "order": 0,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 11,
+      "after": 12,
+      "frame": 60,
+      "phase": "COST",
+      "order": 1,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 12,
+      "after": 13,
+      "frame": 90,
+      "phase": "COST",
+      "order": 2,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 90,
+      "phase": "LEVEL_EVENTS",
+      "order": 3,
+      "kind": "spawn"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 0,
+      "row": 6,
+      "col": 2,
+      "speed": 0.0,
+      "frame": 90,
+      "phase": "LATE_OBJECTS",
+      "order": 4,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "state": "DEFAULT",
+      "frame": 91,
+      "phase": "LATE_OBJECTS",
+      "order": 5,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 1,
+      "row": 5.996,
+      "col": 2.0,
+      "speed": 0.12000000000000001,
+      "frame": 92,
+      "phase": "LATE_OBJECTS",
+      "order": 6,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 13,
+      "after": 14,
+      "frame": 120,
+      "phase": "COST",
+      "order": 7,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 30,
+      "row": 5.591246246237979,
+      "col": 2.0,
+      "speed": 0.4499590498688643,
+      "frame": 121,
+      "phase": "LATE_OBJECTS",
+      "order": 8,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 14,
+      "after": 15,
+      "frame": 150,
+      "phase": "COST",
+      "order": 9,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 60,
+      "row": 5.141249999658407,
+      "col": 2.0,
+      "speed": 0.44999999627352616,
+      "frame": 151,
+      "phase": "LATE_OBJECTS",
+      "order": 10,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 15,
+      "after": 16,
+      "frame": 180,
+      "phase": "COST",
+      "order": 11,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 90,
+      "row": 4.691249999999969,
+      "col": 2.0,
+      "speed": 0.4499999999996609,
+      "frame": 181,
+      "phase": "LATE_OBJECTS",
+      "order": 12,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 16,
+      "after": 17,
+      "frame": 210,
+      "phase": "COST",
+      "order": 13,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 120,
+      "row": 4.241250000000001,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 211,
+      "phase": "LATE_OBJECTS",
+      "order": 14,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 17,
+      "after": 18,
+      "frame": 240,
+      "phase": "COST",
+      "order": 15,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 150,
+      "row": 3.791250000000001,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 241,
+      "phase": "LATE_OBJECTS",
+      "order": 16,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 18,
+      "after": 19,
+      "frame": 270,
+      "phase": "COST",
+      "order": 17,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 180,
+      "row": 3.3412499999999974,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 271,
+      "phase": "LATE_OBJECTS",
+      "order": 18,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 19,
+      "after": 20,
+      "frame": 300,
+      "phase": "COST",
+      "order": 19,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 210,
+      "row": 2.8912499999999937,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 301,
+      "phase": "LATE_OBJECTS",
+      "order": 20,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "frame": 330,
+      "phase": "COST",
+      "order": 21,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 240,
+      "row": 2.4412499999999904,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 331,
+      "phase": "LATE_OBJECTS",
+      "order": 22,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 21,
+      "after": 22,
+      "frame": 360,
+      "phase": "COST",
+      "order": 23,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 270,
+      "row": 1.9912499999999866,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 361,
+      "phase": "LATE_OBJECTS",
+      "order": 24,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "frame": 390,
+      "phase": "COST",
+      "order": 25,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 390,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 6,
+        "col": 1
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 390,
+      "phase": "LEVEL_EVENTS",
+      "order": 26,
+      "kind": "spawn"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "cost_before": 23,
+      "cost_after": 0,
+      "paid": 23,
+      "cost_units_before": 690,
+      "cost_units_after": 0,
+      "slots_before": 8,
+      "slots_after": 7,
+      "frame": 390,
+      "phase": "INPUT",
+      "order": 27,
+      "kind": "deployed"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 0,
+      "row": 6,
+      "col": 1,
+      "speed": 0.0,
+      "frame": 390,
+      "phase": "LATE_OBJECTS",
+      "order": 28,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 300,
+      "row": 1.5412499999999962,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 391,
+      "phase": "LATE_OBJECTS",
+      "order": 29,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "state": "DEFAULT",
+      "frame": 391,
+      "phase": "LATE_OBJECTS",
+      "order": 30,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 1,
+      "row": 5.996,
+      "col": 1.0,
+      "speed": 0.12000000000000001,
+      "frame": 392,
+      "phase": "LATE_OBJECTS",
+      "order": 31,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 0,
+      "after": 1,
+      "frame": 420,
+      "phase": "COST",
+      "order": 32,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 11,
+      "frame": 420,
+      "phase": "OBJECTS",
+      "order": 33,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 330,
+      "row": 1.0912500000000058,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 421,
+      "phase": "LATE_OBJECTS",
+      "order": 34,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 30,
+      "row": 5.591246246237979,
+      "col": 1.0,
+      "speed": 0.4499590498688643,
+      "frame": 421,
+      "phase": "LATE_OBJECTS",
+      "order": 35,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 333,
+      "row": 1.0462500000000068,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 424,
+      "phase": "LATE_OBJECTS",
+      "order": 36,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "DISAPPEAR",
+      "source": "/routes/0/checkpoints/1",
+      "position": {
+        "row": 1.0462500000000068,
+        "col": 2.0
+      },
+      "disappeared": true,
+      "frame": 424,
+      "phase": "LATE_OBJECTS",
+      "order": 37,
+      "kind": "checkpoint_begin"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "DISAPPEAR",
+      "source": "/routes/0/checkpoints/1",
+      "position": {
+        "row": 1.0462500000000068,
+        "col": 2.0
+      },
+      "disappeared": true,
+      "frame": 425,
+      "phase": "LATE_OBJECTS",
+      "order": 38,
+      "kind": "checkpoint_reached"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "WAIT_FOR_SECONDS",
+      "source": "/routes/0/checkpoints/2",
+      "position": {
+        "row": 1.0462500000000068,
+        "col": 2.0
+      },
+      "disappeared": true,
+      "frame": 425,
+      "phase": "LATE_OBJECTS",
+      "order": 39,
+      "kind": "checkpoint_begin"
+    },
+    {
+      "before": 1,
+      "after": 2,
+      "frame": 450,
+      "phase": "COST",
+      "order": 40,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 12,
+      "frame": 450,
+      "phase": "OBJECTS",
+      "order": 41,
+      "kind": "natural_sp"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 450,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 450,
+      "phase": "LEVEL_EVENTS",
+      "order": 42,
+      "kind": "spawn"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 0,
+      "row": 6,
+      "col": 2,
+      "speed": 0.0,
+      "frame": 450,
+      "phase": "LATE_OBJECTS",
+      "order": 43,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 60,
+      "row": 5.141249999658407,
+      "col": 1.0,
+      "speed": 0.44999999627352616,
+      "frame": 451,
+      "phase": "LATE_OBJECTS",
+      "order": 44,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "state": "DEFAULT",
+      "frame": 451,
+      "phase": "LATE_OBJECTS",
+      "order": 45,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 1,
+      "row": 5.996,
+      "col": 2.0,
+      "speed": 0.12000000000000001,
+      "frame": 452,
+      "phase": "LATE_OBJECTS",
+      "order": 46,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "WAIT_FOR_SECONDS",
+      "source": "/routes/0/checkpoints/2",
+      "position": {
+        "row": 1.0462500000000068,
+        "col": 2.0
+      },
+      "disappeared": true,
+      "frame": 455,
+      "phase": "LATE_OBJECTS",
+      "order": 47,
+      "kind": "checkpoint_reached"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "APPEAR_AT_POS",
+      "source": "/routes/0/checkpoints/3",
+      "position": {
+        "row": 7.0,
+        "col": 6.0
+      },
+      "disappeared": false,
+      "frame": 455,
+      "phase": "LATE_OBJECTS",
+      "order": 48,
+      "kind": "checkpoint_begin"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "APPEAR_AT_POS",
+      "source": "/routes/0/checkpoints/3",
+      "position": {
+        "row": 7.0,
+        "col": 6.0
+      },
+      "disappeared": false,
+      "state": "DEFAULT",
+      "frame": 456,
+      "phase": "LATE_OBJECTS",
+      "order": 49,
+      "kind": "disappear_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "command": "APPEAR_AT_POS",
+      "source": "/routes/0/checkpoints/3",
+      "position": {
+        "row": 7.0,
+        "col": 6.0
+      },
+      "disappeared": false,
+      "frame": 456,
+      "phase": "LATE_OBJECTS",
+      "order": 50,
+      "kind": "checkpoint_reached"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 0,
+      "row": 7,
+      "col": 6,
+      "speed": 0.0,
+      "frame": 456,
+      "phase": "LATE_OBJECTS",
+      "order": 51,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 1,
+      "row": 6.996,
+      "col": 6.0,
+      "speed": 0.12000000000000001,
+      "frame": 457,
+      "phase": "LATE_OBJECTS",
+      "order": 52,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 67,
+      "row": 5.03624999996104,
+      "col": 1.0,
+      "speed": 0.4499999995749813,
+      "frame": 458,
+      "phase": "LATE_OBJECTS",
+      "order": 53,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "command": "WAIT_FOR_SECONDS",
+      "source": "/routes/1/checkpoints/1",
+      "position": {
+        "row": 5.03624999996104,
+        "col": 1.0
+      },
+      "disappeared": false,
+      "frame": 458,
+      "phase": "LATE_OBJECTS",
+      "order": 54,
+      "kind": "checkpoint_begin"
+    },
+    {
+      "before": 2,
+      "after": 3,
+      "frame": 480,
+      "phase": "COST",
+      "order": 55,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 13,
+      "frame": 480,
+      "phase": "OBJECTS",
+      "order": 56,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 30,
+      "row": 5.591246246237979,
+      "col": 2.0,
+      "speed": 0.4499590498688643,
+      "frame": 481,
+      "phase": "LATE_OBJECTS",
+      "order": 57,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 30,
+      "row": 6.591246246237979,
+      "col": 6.0,
+      "speed": 0.4499590498688643,
+      "frame": 486,
+      "phase": "LATE_OBJECTS",
+      "order": 58,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "before": 3,
+      "after": 4,
+      "frame": 510,
+      "phase": "COST",
+      "order": 59,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 14,
+      "frame": 510,
+      "phase": "OBJECTS",
+      "order": 60,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 60,
+      "row": 5.141249999658407,
+      "col": 2.0,
+      "speed": 0.44999999627352616,
+      "frame": 511,
+      "phase": "LATE_OBJECTS",
+      "order": 61,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 60,
+      "row": 6.141249999658407,
+      "col": 6.0,
+      "speed": 0.44999999627352616,
+      "frame": 516,
+      "phase": "LATE_OBJECTS",
+      "order": 62,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "command": "WAIT_FOR_SECONDS",
+      "source": "/routes/1/checkpoints/1",
+      "position": {
+        "row": 5.03624999996104,
+        "col": 1.0
+      },
+      "disappeared": false,
+      "frame": 533,
+      "phase": "LATE_OBJECTS",
+      "order": 63,
+      "kind": "checkpoint_reached"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 0,
+      "row": 5.03624999996104,
+      "col": 1.0,
+      "speed": 0.0,
+      "frame": 533,
+      "phase": "LATE_OBJECTS",
+      "order": 64,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 1,
+      "row": 5.03224999996104,
+      "col": 1.0,
+      "speed": 0.12000000000000001,
+      "frame": 534,
+      "phase": "LATE_OBJECTS",
+      "order": 65,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 4,
+      "after": 5,
+      "frame": 540,
+      "phase": "COST",
+      "order": 66,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 15,
+      "frame": 540,
+      "phase": "OBJECTS",
+      "order": 67,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 90,
+      "row": 4.691249999999969,
+      "col": 2.0,
+      "speed": 0.4499999999996609,
+      "frame": 541,
+      "phase": "LATE_OBJECTS",
+      "order": 68,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 90,
+      "row": 5.691249999999969,
+      "col": 6.0,
+      "speed": 0.4499999999996609,
+      "frame": 546,
+      "phase": "LATE_OBJECTS",
+      "order": 69,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 30,
+      "row": 4.627496246199019,
+      "col": 1.0,
+      "speed": 0.4499590498688643,
+      "frame": 563,
+      "phase": "LATE_OBJECTS",
+      "order": 70,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 5,
+      "after": 6,
+      "frame": 570,
+      "phase": "COST",
+      "order": 71,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 16,
+      "frame": 570,
+      "phase": "OBJECTS",
+      "order": 72,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 120,
+      "row": 4.241250000000001,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 571,
+      "phase": "LATE_OBJECTS",
+      "order": 73,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 120,
+      "row": 5.241250000000001,
+      "col": 6.0,
+      "speed": 0.44999999999999996,
+      "frame": 576,
+      "phase": "LATE_OBJECTS",
+      "order": 74,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 60,
+      "row": 4.177499999619447,
+      "col": 1.0,
+      "speed": 0.44999999627352616,
+      "frame": 593,
+      "phase": "LATE_OBJECTS",
+      "order": 75,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 6,
+      "after": 7,
+      "frame": 600,
+      "phase": "COST",
+      "order": 76,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 17,
+      "frame": 600,
+      "phase": "OBJECTS",
+      "order": 77,
+      "kind": "natural_sp"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 600,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 2,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/2",
+      "route_index": 2,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a2-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 600,
+      "phase": "LEVEL_EVENTS",
+      "order": 78,
+      "kind": "spawn"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "active_ticks": 0,
+      "row": 6,
+      "col": 2,
+      "speed": 0.0,
+      "frame": 600,
+      "phase": "LATE_OBJECTS",
+      "order": 79,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 150,
+      "row": 3.791250000000001,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 601,
+      "phase": "LATE_OBJECTS",
+      "order": 80,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "state": "DEFAULT",
+      "frame": 601,
+      "phase": "LATE_OBJECTS",
+      "order": 81,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "active_ticks": 1,
+      "row": 5.996,
+      "col": 2.0,
+      "speed": 0.12000000000000001,
+      "frame": 602,
+      "phase": "LATE_OBJECTS",
+      "order": 82,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 150,
+      "row": 4.791250000000002,
+      "col": 6.0,
+      "speed": 0.44999999999999996,
+      "frame": 606,
+      "phase": "LATE_OBJECTS",
+      "order": 83,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "operator_id": "char_4046_ebnhlz",
+      "position": {
+        "row": 4.5962499999999995,
+        "col": 6.0
+      },
+      "frame": 619,
+      "phase": "LATE_OBJECTS",
+      "order": 84,
+      "kind": "attack_range_enter"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 90,
+      "row": 3.727499999961009,
+      "col": 1.0,
+      "speed": 0.4499999999996609,
+      "frame": 623,
+      "phase": "LATE_OBJECTS",
+      "order": 85,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 7,
+      "after": 8,
+      "frame": 630,
+      "phase": "COST",
+      "order": 86,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 18,
+      "frame": 630,
+      "phase": "OBJECTS",
+      "order": 87,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 180,
+      "row": 3.3412499999999974,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 631,
+      "phase": "LATE_OBJECTS",
+      "order": 88,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "active_ticks": 30,
+      "row": 5.591246246237979,
+      "col": 2.0,
+      "speed": 0.4499590498688643,
+      "frame": 631,
+      "phase": "LATE_OBJECTS",
+      "order": 89,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 180,
+      "row": 4.341249999999997,
+      "col": 6.0,
+      "speed": 0.44999999999999996,
+      "frame": 636,
+      "phase": "LATE_OBJECTS",
+      "order": 90,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 120,
+      "row": 3.277499999961041,
+      "col": 1.0,
+      "speed": 0.44999999999999996,
+      "frame": 653,
+      "phase": "LATE_OBJECTS",
+      "order": 91,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 8,
+      "after": 9,
+      "frame": 660,
+      "phase": "COST",
+      "order": 92,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 19,
+      "frame": 660,
+      "phase": "OBJECTS",
+      "order": 93,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 210,
+      "row": 2.8912499999999937,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 661,
+      "phase": "LATE_OBJECTS",
+      "order": 94,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "active_ticks": 60,
+      "row": 5.141249999658407,
+      "col": 2.0,
+      "speed": 0.44999999627352616,
+      "frame": 661,
+      "phase": "LATE_OBJECTS",
+      "order": 95,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 210,
+      "row": 3.8912499999999937,
+      "col": 6.0,
+      "speed": 0.44999999999999996,
+      "frame": 666,
+      "phase": "LATE_OBJECTS",
+      "order": 96,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 150,
+      "row": 2.827499999961041,
+      "col": 1.0,
+      "speed": 0.44999999999999996,
+      "frame": 683,
+      "phase": "LATE_OBJECTS",
+      "order": 97,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 9,
+      "after": 10,
+      "frame": 690,
+      "phase": "COST",
+      "order": 98,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 20,
+      "frame": 690,
+      "phase": "OBJECTS",
+      "order": 99,
+      "kind": "natural_sp"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "frame": 690,
+      "phase": "OBJECTS",
+      "order": 100,
+      "kind": "skill_sp_ready"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "before": 20,
+      "scheduled_end": 1591,
+      "outcome": "activated",
+      "after": 0,
+      "frame": 691,
+      "phase": "INPUT",
+      "order": 101,
+      "kind": "skill_button"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 240,
+      "row": 2.4412499999999904,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 691,
+      "phase": "LATE_OBJECTS",
+      "order": 102,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "active_ticks": 90,
+      "row": 4.691249999999969,
+      "col": 2.0,
+      "speed": 0.4499999999996609,
+      "frame": 691,
+      "phase": "LATE_OBJECTS",
+      "order": 103,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 240,
+      "row": 3.44124999999999,
+      "col": 6.0,
+      "speed": 0.44999999999999996,
+      "frame": 696,
+      "phase": "LATE_OBJECTS",
+      "order": 104,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "before": 0,
+      "outcome": "stopped",
+      "after": 0,
+      "frame": 711,
+      "phase": "INPUT",
+      "order": 105,
+      "kind": "skill_button"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 180,
+      "row": 2.3774999999610373,
+      "col": 1.0,
+      "speed": 0.44999999999999996,
+      "frame": 713,
+      "phase": "LATE_OBJECTS",
+      "order": 106,
+      "kind": "post_wait_motion_sample"
+    },
+    {
+      "before": 10,
+      "after": 11,
+      "frame": 720,
+      "phase": "COST",
+      "order": 107,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 270,
+      "row": 1.9912499999999866,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 721,
+      "phase": "LATE_OBJECTS",
+      "order": 108,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a2-n0",
+      "active_ticks": 120,
+      "row": 4.241250000000001,
+      "col": 2.0,
+      "speed": 0.44999999999999996,
+      "frame": 721,
+      "phase": "LATE_OBJECTS",
+      "order": 109,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 270,
+      "row": 2.9912499999999866,
+      "col": 6.0,
+      "speed": 0.44999999999999996,
+      "frame": 726,
+      "phase": "LATE_OBJECTS",
+      "order": 110,
+      "kind": "exit_motion_sample"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 1,
+      "frame": 743,
+      "phase": "OBJECTS",
+      "order": 111,
+      "kind": "natural_sp"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 210,
+      "row": 1.9274999999610336,
+      "col": 1.0,
+      "speed": 0.44999999999999996,
+      "frame": 743,
+      "phase": "LATE_OBJECTS",
+      "order": 112,
+      "kind": "post_wait_motion_sample"
+    }
+  ],
+  "final": {
+    "cost": 11,
+    "cost_units": 353,
+    "free_slots": 7,
+    "first_deployment": {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390,
+      "first_affordable_frame": 390,
+      "frames_after_first_affordable": 0,
+      "protection_end_exclusive": 420
+    },
+    "first_fragment_birth_records": {
+      "w0-f0-a0-n0": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 0,
+        "spawn_position": {
+          "row": 6,
+          "col": 2
+        }
+      },
+      "w0-f0-a1-n0": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 1,
+        "spawn_position": {
+          "row": 6,
+          "col": 1
+        }
+      },
+      "w0-f0-a0-n1": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 0,
+        "spawn_position": {
+          "row": 6,
+          "col": 2
+        }
+      },
+      "w0-f0-a2-n0": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 2,
+        "spawn_position": {
+          "row": 6,
+          "col": 2
+        }
+      }
+    }
+  }
+}

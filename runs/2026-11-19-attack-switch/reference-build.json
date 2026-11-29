@@ -1,0 +1,249 @@
+{
+  "panel": {
+    "pts": 387056,
+    "hp": 1853,
+    "def": 135,
+    "attack": 1685,
+    "module": "MSC-Y",
+    "level": 90
+  },
+  "base": {
+    "maxHp": 1678,
+    "def": 135,
+    "atk": 1400
+  },
+  "y_equip_stats": [
+    {
+      "level": 1,
+      "attributes": [
+        {
+          "key": "max_hp",
+          "value": 80.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 88.0,
+          "valueStr": null
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "attributes": [
+        {
+          "key": "max_hp",
+          "value": 120.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 112.0,
+          "valueStr": null
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "attributes": [
+        {
+          "key": "max_hp",
+          "value": 175.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 135.0,
+          "valueStr": null
+        }
+      ]
+    }
+  ],
+  "favor_gate": {
+    "level": 10070,
+    "data": {
+      "favorPoint": 10070,
+      "percent": 100,
+      "battlePhase": 50
+    }
+  },
+  "trust_stats_at_max": {
+    "maxHp": 0,
+    "def": 0,
+    "atk": 150
+  },
+  "matched_configurations": [
+    {
+      "potential": 2,
+      "cost": 24,
+      "attack": 1685,
+      "isolated_scale": 0.2,
+      "relevant_base_hit_profile": {
+        "status": "conditional_ordinary_damage_inputs",
+        "damage_type": "magical",
+        "attack": 1685,
+        "attack_terms": {
+          "level": 1400,
+          "maximum_trust": 150,
+          "potential": 0,
+          "module": 135
+        },
+        "main_scale": 1.0,
+        "stored_scale": 1.35,
+        "main_projectile": "projectile_chr_ebnhlz",
+        "stored_projectile": "projectile_chr_ebnhlz_charge",
+        "isolated_scale": 0.2,
+        "splash_scale": 0.36,
+        "talent_radius": 1.1,
+        "splash_excludes_original_target": true,
+        "base_hp": 6000,
+        "base_res": 0.0,
+        "overloaded_resistance_bonus": 30.0,
+        "conditions": [
+          "maximum_trust_bonus",
+          "ordinary_mode_no_external_attack_modifier",
+          "normal_stored_charges_only",
+          "receiver_uses_base_stats_except_explicit_overload"
+        ],
+        "unresolved": [
+          "additional_talent_applications_and_receiver_set_at_hit"
+        ]
+      }
+    },
+    {
+      "potential": 3,
+      "cost": 24,
+      "attack": 1685,
+      "isolated_scale": 0.2,
+      "relevant_base_hit_profile": {
+        "status": "conditional_ordinary_damage_inputs",
+        "damage_type": "magical",
+        "attack": 1685,
+        "attack_terms": {
+          "level": 1400,
+          "maximum_trust": 150,
+          "potential": 0,
+          "module": 135
+        },
+        "main_scale": 1.0,
+        "stored_scale": 1.35,
+        "main_projectile": "projectile_chr_ebnhlz",
+        "stored_projectile": "projectile_chr_ebnhlz_charge",
+        "isolated_scale": 0.2,
+        "splash_scale": 0.36,
+        "talent_radius": 1.1,
+        "splash_excludes_original_target": true,
+        "base_hp": 6000,
+        "base_res": 0.0,
+        "overloaded_resistance_bonus": 30.0,
+        "conditions": [
+          "maximum_trust_bonus",
+          "ordinary_mode_no_external_attack_modifier",
+          "normal_stored_charges_only",
+          "receiver_uses_base_stats_except_explicit_overload"
+        ],
+        "unresolved": [
+          "additional_talent_applications_and_receiver_set_at_hit"
+        ]
+      }
+    }
+  ],
+  "conditional": "编队画面助战位空，且在无额外属性修正条件下。1678+175生命对应Y3，自身干员需10070信赖点方可解锁三级，信赖攻击力已封顶。防御135不单独区分潜能、模组或信赖。24部署费排除潜1与6；1685攻击排除潜4与5。",
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/skin_table.json": {
+        "sha256": "6bcaa2ade4f6fffb43a5dc3e1aee8ae220c18c177c4f13afcdfd88d57dc2fb14",
+        "bytes": 3945749
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      },
+      "zh_CN/gamedata/excel/favor_table.json": {
+        "sha256": "7c67710e5ecfb2abc6f2fcbf871de544e5c45717b427e4d8dd8232c91db76ea3",
+        "bytes": 27377
+      }
+    },
+    "official_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      }
+    },
+    "mystic_main_damage": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "mystic_stored_damage": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "storage_speed_trigger": {
+      "equip": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]equips.ab",
+        "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+        "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "prefabs": [
+        "ebnhlz_equip_2_3_p1"
+      ],
+      "template_bundle": {
+        "archive": "config_buff_template_holder.dat",
+        "member": "config/buff_template_holder.ab",
+        "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+        "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "template": "ebnhlz_e_003_trait"
+    }
+  }
+}

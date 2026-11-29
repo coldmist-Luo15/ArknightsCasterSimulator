@@ -1,0 +1,743 @@
+{
+  "status": "DEF arithmetic block verified; PHYSICAL dispatch NOT closed",
+  "scope": "CN 78.0 projectile_crossbow 普通 ApplyDamage，已决定走无来源回退；只讨论同一冻结基线、无热更/额外减伤、普通倍率。没有读取关卡、录像或调用游戏代码。",
+  "inputs": "由调用方给定有效 cachedAtk>=0、atkScale=1、目标的命中时 DEF。CalculateDamageByAtkNoSource 传 target, null, triggerTargetEvent=true, triggerSourceEvent=false；所以仍须假定 OnBeingCalculateDamage 不改 AttackInfo，不能把“无来源”理解为无目标回调。",
+  "pre_dispatch": "无来源跳过 CalculatePenetrateRatio/Fixed，二者取 FP 静态+0x38 的零。AttackInfo 构造把 atk/scale 放 +0x10/+0x18、加值 +0x20=0；GetFinalAtk 将乘积加加值再与零取大，此条件等于给定 ATK。",
+  "first_gap": "PHYSICAL=1 的索引是 0。CalculateDamageInternal 在 0x25d0de0 从 0x99dd6c9 读无符号字节，乘 4 加基址 0x25d0d90 后跳转。文件首字节 ee 会落到 0x25d1148（异常构造块中段），并非读 DEF 的块。要进入唯一直接读取 Entity.get_def 的块 0x25d0df4，需要表项 19；它不是从冻结文件核实出的明文。未把猜测字节写回，更不能用“预期是物理公式”反证表项。给定 ATK/DEF 仍不能无条件报普通物理实伤。",
+  "def_block_only": "若进入 0x25d0df4，先乘 BattleFormula 静态因子求 floorTerm（不是向整数取整）；再读 Entity.get_def，算 max(0,DEF-固定穿透)*(1-比例穿透)，以最终 ATK 减之；返回两个候选的较大者。此处无来源/倍率1故化为 max(mulQ32(ATK,k), ATK-max(0,DEF))。",
+  "precision": "k 来自 float32 0x3d4ccccd，经 FCVTZS #32 转为 Q32 raw 214748368，不是数学上精确的 1/20。乘法舍去低32位；正常范围内加减/取大不另做整数 HP 取整。新建 modifier 的 set_value 在 0x10000 共享标记未置时原样 STR 该 FP 到 +0x20，get_value 从同址读回。这里只判 modifier.value，不判 UI 显示。",
+  "reproducible": "项目根：python -I -S -B tools/crossbow_formula_physical.py --compare runs/2026-11-18-projectiles/crossbow_formula_physical.json（--out 仅创建新文件）",
+  "prior_evidence": {
+    "crossbow-cache-hp/evidence.json": "911f868fbb89c8f721055d228e644e5ef21b060e45260781d0fd2f6a82cfcc9c"
+  },
+  "lib_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "metadata_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+  "proof": {
+    "physical_enum_offset": 21022655,
+    "anchor": "0x25d0d90",
+    "table": "0x99dd6c9",
+    "file_bytes": "ee6eb5e615",
+    "physical_file_byte": "0xee",
+    "file_destination": "0x25d1148",
+    "def_block": "0x25d0df4",
+    "required_but_unverified": "0x19",
+    "factor_literal_va": "0x99dc9a0",
+    "factor_literal_hex": "cdcc4c3d",
+    "factor_float_exact": "13421773/268435456",
+    "factor_raw": 214748368,
+    "zero_literal_va": "0x9c49988",
+    "windows_sha256": "7104375bc3f4912532571a303d9974c042da2f7a098a35f8e4856c072d7c00b8",
+    "windows": [
+      {
+        "id": 78248,
+        "method": "BattleUtil.CalculateDamageByAtkNoSource",
+        "start": "0x2a79ab4",
+        "end": "0x2a79acc",
+        "sha256": "8e391c4e835270a5be434ec878626bd1d8e2ee6a75fb5d0eea7d8b8bb3b35f7c",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a79ab4",
+            "source_virtual_start": "0x2a79ab4",
+            "source_file_offset": 44538548,
+            "bytes": 24,
+            "xor": 0,
+            "source_sha256": "8e391c4e835270a5be434ec878626bd1d8e2ee6a75fb5d0eea7d8b8bb3b35f7c"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 78248,
+        "method": "BattleUtil.CalculateDamageByAtkNoSource",
+        "start": "0x2a79b48",
+        "end": "0x2a79bf4",
+        "sha256": "0e96a5f9a7d4e1ab6d89ebaf0598c9cd8dc85b439a945be1cb55d4d88baf87f2",
+        "source_spans": [
+          {
+            "virtual_start": "0x2a79b48",
+            "source_virtual_start": "0x2a79b48",
+            "source_file_offset": 44538696,
+            "bytes": 172,
+            "xor": 0,
+            "source_sha256": "0e96a5f9a7d4e1ab6d89ebaf0598c9cd8dc85b439a945be1cb55d4d88baf87f2"
+          }
+        ],
+        "edges": [
+          "0x2a79b6c bl 0x25d13ac AttackInfo..ctor",
+          "0x2a79b7c bl 0x237e260",
+          "0x2a79b98 bl 0x25d0760 BattleFormula.CalculateDamage",
+          "0x2a79bac bl 0x25d1178 AttackInfo.GetFinalAtk",
+          "0x2a79bc4 bl 0x237e260",
+          "0x2a79bf0 bl 0x283f2fc Modifier.NewDamageModifierAfterCalculate"
+        ]
+      },
+      {
+        "id": 64942,
+        "method": "AttackInfo..ctor",
+        "start": "0x25d13cc",
+        "end": "0x25d13dc",
+        "sha256": "fdb2cb84903fd0a263fd0f07b2fbe914a8744989c8f78f37b32e84a0a62088ba",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d13cc",
+            "source_virtual_start": "0x25d13cc",
+            "source_file_offset": 39654348,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "fdb2cb84903fd0a263fd0f07b2fbe914a8744989c8f78f37b32e84a0a62088ba"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 64942,
+        "method": "AttackInfo..ctor",
+        "start": "0x25d13f4",
+        "end": "0x25d1420",
+        "sha256": "ed1ebbcdcf1bef77b7ce5f24ce53fe3ce40f49e2849ccc02f4a66889e5945c19",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d13f4",
+            "source_virtual_start": "0x25d13f4",
+            "source_file_offset": 39654388,
+            "bytes": 44,
+            "xor": 0,
+            "source_sha256": "ed1ebbcdcf1bef77b7ce5f24ce53fe3ce40f49e2849ccc02f4a66889e5945c19"
+          }
+        ],
+        "edges": [
+          "0x25d1408 bl 0x237e260"
+        ]
+      },
+      {
+        "id": 64923,
+        "method": "BattleFormula.CalculateDamage",
+        "start": "0x25d0784",
+        "end": "0x25d0798",
+        "sha256": "f471ee2a196b1a32085b3dc2b80bd6a89681569f50eb4043f0141faa9be7ad7b",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0784",
+            "source_virtual_start": "0x25d0784",
+            "source_file_offset": 39651204,
+            "bytes": 20,
+            "xor": 0,
+            "source_sha256": "f471ee2a196b1a32085b3dc2b80bd6a89681569f50eb4043f0141faa9be7ad7b"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 64923,
+        "method": "BattleFormula.CalculateDamage",
+        "start": "0x25d080c",
+        "end": "0x25d08d8",
+        "sha256": "19d211801a57a1fd31bfc48e1ecfcd8ee4e7f95a2ef351203c4321a72f8905f9",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d080c",
+            "source_virtual_start": "0x25d080c",
+            "source_file_offset": 39651340,
+            "bytes": 204,
+            "xor": 0,
+            "source_sha256": "19d211801a57a1fd31bfc48e1ecfcd8ee4e7f95a2ef351203c4321a72f8905f9"
+          }
+        ],
+        "edges": [
+          "0x25d0814 tbz w22 #0 0x25d0854",
+          "0x25d0824 bl 0x237e260",
+          "0x25d0834 bl 0x97a04d8 Object.op_Inequality",
+          "0x25d0838 tbz w0 #0 0x25d0854",
+          "0x25d083c cbz x20 0x25d0930",
+          "0x25d0850 bl 0x267b658 Entity.OnCalculateDamage",
+          "0x25d0854 tbz w23 #0 0x25d0890",
+          "0x25d0864 bl 0x237e260",
+          "0x25d0874 bl 0x97a04d8 Object.op_Inequality",
+          "0x25d0878 tbz w0 #0 0x25d0890",
+          "0x25d087c cbz x21 0x25d0930",
+          "0x25d088c bl 0x267b7ac Entity.OnBeingCalculateDamage",
+          "0x25d08ac bl 0x237e260",
+          "0x25d08cc bl 0x25d0934 BattleFormula.CalculateDamageNoEvent",
+          "0x25d08d4 tbz w22 #0 0x25d0914"
+        ]
+      },
+      {
+        "id": 64923,
+        "method": "BattleFormula.CalculateDamage",
+        "start": "0x25d0914",
+        "end": "0x25d0930",
+        "sha256": "6c993162191c05070535134017fbdd6171529bfadf5b64e315f479488d094b6c",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0914",
+            "source_virtual_start": "0x25d0914",
+            "source_file_offset": 39651604,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "6c993162191c05070535134017fbdd6171529bfadf5b64e315f479488d094b6c"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 64924,
+        "method": "BattleFormula.CalculateDamageNoEvent",
+        "start": "0x25d0958",
+        "end": "0x25d0964",
+        "sha256": "eb8c9a6422f7bdfdcc7941f467aa8718b75bc3dd63c0348d93e22c6ea5efbcea",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0958",
+            "source_virtual_start": "0x25d0958",
+            "source_file_offset": 39651672,
+            "bytes": 12,
+            "xor": 0,
+            "source_sha256": "eb8c9a6422f7bdfdcc7941f467aa8718b75bc3dd63c0348d93e22c6ea5efbcea"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 64924,
+        "method": "BattleFormula.CalculateDamageNoEvent",
+        "start": "0x25d0a00",
+        "end": "0x25d0ab4",
+        "sha256": "f7e0b352997e5192baf764283af31dfb61b743e0a99807faff67805f56d40b25",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0a00",
+            "source_virtual_start": "0x25d0a00",
+            "source_file_offset": 39651840,
+            "bytes": 180,
+            "xor": 0,
+            "source_sha256": "f7e0b352997e5192baf764283af31dfb61b743e0a99807faff67805f56d40b25"
+          }
+        ],
+        "edges": [
+          "0x25d0a18 bl 0x237e260",
+          "0x25d0a28 bl 0x97a04d8 Object.op_Inequality",
+          "0x25d0a30 tbz w0 #0 0x25d0a70",
+          "0x25d0a44 bl 0x237e260",
+          "0x25d0a54 bl 0x25d0acc BattleFormula.CalculatePenetrateRatio",
+          "0x25d0a68 bl 0x25d0bd4 BattleFormula.CalculatePenetrateFixed",
+          "0x25d0a8c bl 0x237e260",
+          "0x25d0ab0 bl 0x25d0cdc BattleFormula.CalculateDamageInternal"
+        ]
+      },
+      {
+        "id": 64944,
+        "method": "AttackInfo.GetFinalAtk",
+        "start": "0x25d11c8",
+        "end": "0x25d12bc",
+        "sha256": "cf024e20c4d09b598dc6b690b7d54e2481c4e9e0a4d1b7c66bc73beafcfbf285",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d11c8",
+            "source_virtual_start": "0x25d11c8",
+            "source_file_offset": 39653832,
+            "bytes": 244,
+            "xor": 0,
+            "source_sha256": "cf024e20c4d09b598dc6b690b7d54e2481c4e9e0a4d1b7c66bc73beafcfbf285"
+          }
+        ],
+        "edges": [
+          "0x25d11e0 bl 0x237e260",
+          "0x25d11ec bl 0x951134c FP.op_Implicit",
+          "0x25d1204 bl 0x237e260",
+          "0x25d1214 bl 0x950c944 MathUtil.GT",
+          "0x25d1218 tbz w0 #0 0x25d1224",
+          "0x25d1220 b 0x25d1244",
+          "0x25d1230 bl 0x237e260",
+          "0x25d123c bl 0x951134c FP.op_Implicit",
+          "0x25d1258 bl 0x237e260",
+          "0x25d1264 bl 0x951134c FP.op_Implicit",
+          "0x25d1278 bl 0x9510260 FP.op_Multiply",
+          "0x25d1284 bl 0x9510114 FP.op_Addition",
+          "0x25d129c bl 0x237e260",
+          "0x25d12b8 b 0x9513384 TSMath.Max"
+        ]
+      },
+      {
+        "id": 64925,
+        "method": "BattleFormula.CalculateDamageInternal",
+        "start": "0x25d0d04",
+        "end": "0x25d0d14",
+        "sha256": "e8a19e4620aad346fc47743db590c3019a72d2df72e4cc3a5965defaf909f054",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0d04",
+            "source_virtual_start": "0x25d0d04",
+            "source_file_offset": 39652612,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "e8a19e4620aad346fc47743db590c3019a72d2df72e4cc3a5965defaf909f054"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 64925,
+        "method": "BattleFormula.CalculateDamageInternal",
+        "start": "0x25d0db0",
+        "end": "0x25d0df4",
+        "sha256": "fd0e0985dbc379420109e7e08fff7e0082dd9df76710f5c2036916c05221077a",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0db0",
+            "source_virtual_start": "0x25d0db0",
+            "source_file_offset": 39652784,
+            "bytes": 68,
+            "xor": 0,
+            "source_sha256": "fd0e0985dbc379420109e7e08fff7e0082dd9df76710f5c2036916c05221077a"
+          }
+        ],
+        "edges": [
+          "0x25d0db4 bl 0x25d1178 AttackInfo.GetFinalAtk",
+          "0x25d0dc4 b.hi 0x25d1138",
+          "0x25d0df0 br x10"
+        ]
+      },
+      {
+        "id": 64925,
+        "method": "BattleFormula.CalculateDamageInternal",
+        "start": "0x25d0df4",
+        "end": "0x25d0ecc",
+        "sha256": "033fa86492a59bcd07a09411bff4eccd4439e6fa977ee23fdbc14c70b59a3487",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d0df4",
+            "source_virtual_start": "0x25d0df4",
+            "source_file_offset": 39652852,
+            "bytes": 216,
+            "xor": 0,
+            "source_sha256": "033fa86492a59bcd07a09411bff4eccd4439e6fa977ee23fdbc14c70b59a3487"
+          }
+        ],
+        "edges": [
+          "0x25d0e00 bl 0x237e260",
+          "0x25d0e20 bl 0x237e260",
+          "0x25d0e30 bl 0x9510260 FP.op_Multiply",
+          "0x25d0e40 bl 0x951134c FP.op_Implicit",
+          "0x25d0e44 cbz x21 0x25d1174",
+          "0x25d0e54 bl 0x266e970 Entity.get_def",
+          "0x25d0e60 bl 0x95101ac FP.op_Subtraction",
+          "0x25d0e78 bl 0x237e260",
+          "0x25d0e88 bl 0x9513384 TSMath.Max",
+          "0x25d0e98 bl 0x951134c FP.op_Implicit",
+          "0x25d0ea4 bl 0x95101ac FP.op_Subtraction",
+          "0x25d0eb4 bl 0x9510260 FP.op_Multiply",
+          "0x25d0ec4 bl 0x95101ac FP.op_Subtraction",
+          "0x25d0ec8 b 0x25d1110"
+        ]
+      },
+      {
+        "id": 64925,
+        "method": "BattleFormula.CalculateDamageInternal",
+        "start": "0x25d1110",
+        "end": "0x25d1138",
+        "sha256": "f79d80b054831bd71536ab34fc9bb90869d74aa385e05cefd14db04b64ea5e7d",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d1110",
+            "source_virtual_start": "0x25d1110",
+            "source_file_offset": 39653648,
+            "bytes": 40,
+            "xor": 0,
+            "source_sha256": "f79d80b054831bd71536ab34fc9bb90869d74aa385e05cefd14db04b64ea5e7d"
+          }
+        ],
+        "edges": [
+          "0x25d1134 b 0x9513384 TSMath.Max"
+        ]
+      },
+      {
+        "id": 64925,
+        "method": "BattleFormula.CalculateDamageInternal",
+        "start": "0x25d1138",
+        "end": "0x25d1174",
+        "sha256": "f3ce8985b5a50296ca9e35fba5c9448597e1b05a37e3ba480513a62e31d245cf",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d1138",
+            "source_virtual_start": "0x25d1138",
+            "source_file_offset": 39653688,
+            "bytes": 60,
+            "xor": 0,
+            "source_sha256": "f3ce8985b5a50296ca9e35fba5c9448597e1b05a37e3ba480513a62e31d245cf"
+          }
+        ],
+        "edges": [
+          "0x25d1140 bl 0x237e174",
+          "0x25d1144 bl 0x237e274",
+          "0x25d114c bl 0x1d54730",
+          "0x25d1158 bl 0x8d547a8",
+          "0x25d1164 bl 0x237e174",
+          "0x25d1170 bl 0x237e24c"
+        ]
+      },
+      {
+        "id": 66464,
+        "method": "Entity.get_def",
+        "start": "0x266e9d8",
+        "end": "0x266e9fc",
+        "sha256": "ad16bf500bf41bb0cb04f111402192e3125374e74fa8190caf9d43df21a01b41",
+        "source_spans": [
+          {
+            "virtual_start": "0x266e9d8",
+            "source_virtual_start": "0x266e9d8",
+            "source_file_offset": 40298968,
+            "bytes": 36,
+            "xor": 0,
+            "source_sha256": "ad16bf500bf41bb0cb04f111402192e3125374e74fa8190caf9d43df21a01b41"
+          }
+        ],
+        "edges": [
+          "0x266e9dc bl 0x2669ee0 Entity.get_attributes",
+          "0x266e9e0 cbz x0 0x266e9f8",
+          "0x266e9f4 b 0x25be320 Attributes.GetValue",
+          "0x266e9f8 bl 0x237e284"
+        ]
+      },
+      {
+        "id": 64940,
+        "method": "BattleFormula..cctor",
+        "start": "0x25d20d0",
+        "end": "0x25d20f0",
+        "sha256": "c3e9534d2e34a7acf8708a9f544dba7134604a173806a12622b4ceb01d6aac57",
+        "source_spans": [
+          {
+            "virtual_start": "0x25d20d0",
+            "source_virtual_start": "0x25d20d0",
+            "source_file_offset": 39657680,
+            "bytes": 32,
+            "xor": 0,
+            "source_sha256": "c3e9534d2e34a7acf8708a9f544dba7134604a173806a12622b4ceb01d6aac57"
+          }
+        ],
+        "edges": [
+          "0x25d20dc bl 0x950ffe8 FP.op_Implicit"
+        ]
+      },
+      {
+        "id": 220550,
+        "method": "FP..cctor",
+        "start": "0x9513024",
+        "end": "0x951305c",
+        "sha256": "9c01676609afc37d94ba065eb75a02eacb032f309c7abe4e762aa59054b0e49c",
+        "source_spans": [
+          {
+            "virtual_start": "0x9513024",
+            "source_virtual_start": "0x9513024",
+            "source_file_offset": 156315684,
+            "bytes": 56,
+            "xor": 0,
+            "source_sha256": "9c01676609afc37d94ba065eb75a02eacb032f309c7abe4e762aa59054b0e49c"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 220521,
+        "method": "FP.op_Implicit",
+        "start": "0x950ffe8",
+        "end": "0x9510010",
+        "sha256": "f12abb225e3739c235cb11ea250487654d7fb7e03de46df858a747b066407063",
+        "source_spans": [
+          {
+            "virtual_start": "0x950ffe8",
+            "source_virtual_start": "0x950ffe8",
+            "source_file_offset": 156303336,
+            "bytes": 24,
+            "xor": 0,
+            "source_sha256": "91296f6cf71dffed2585600b046a87c11d4dbfcf86decb9c8447e178467c96b6"
+          },
+          {
+            "virtual_start": "0x9510000",
+            "source_virtual_start": "0x9510000",
+            "source_file_offset": 156303360,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "6dc2b9aa0d856047389bf60e5f9c3d7ab9858f1f32649d286e8bec87ed56771c"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 220494,
+        "method": "FP.op_Multiply",
+        "start": "0x9510260",
+        "end": "0x9510284",
+        "sha256": "088da1eaf7abb845fc58d2748de99826f2db8f80e1bded7e64dbf7f4834ee602",
+        "source_spans": [
+          {
+            "virtual_start": "0x9510260",
+            "source_virtual_start": "0x9510260",
+            "source_file_offset": 156303968,
+            "bytes": 36,
+            "xor": 0,
+            "source_sha256": "088da1eaf7abb845fc58d2748de99826f2db8f80e1bded7e64dbf7f4834ee602"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 220490,
+        "method": "FP.op_Subtraction",
+        "start": "0x95101ac",
+        "end": "0x95101b4",
+        "sha256": "8338d9b0c902e7b5315732265201b8e2b593edfa3a32f39c338f7a10d78117ea",
+        "source_spans": [
+          {
+            "virtual_start": "0x95101ac",
+            "source_virtual_start": "0x95101ac",
+            "source_file_offset": 156303788,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "8338d9b0c902e7b5315732265201b8e2b593edfa3a32f39c338f7a10d78117ea"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 220487,
+        "method": "FP.op_Addition",
+        "start": "0x9510114",
+        "end": "0x951011c",
+        "sha256": "3d9196547eedaf90d031812ea65483677b81385d4e271093dd9e423d0aca43e9",
+        "source_spans": [
+          {
+            "virtual_start": "0x9510114",
+            "source_virtual_start": "0x9510114",
+            "source_file_offset": 156303636,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "3d9196547eedaf90d031812ea65483677b81385d4e271093dd9e423d0aca43e9"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 220552,
+        "method": "TSMath.Max",
+        "start": "0x95133d0",
+        "end": "0x95133e8",
+        "sha256": "1fc3af4c26b12d8362280c493d036dab37b7273e89ff767afaca7c2e8fc653ed",
+        "source_spans": [
+          {
+            "virtual_start": "0x95133d0",
+            "source_virtual_start": "0x95133d0",
+            "source_file_offset": 156316624,
+            "bytes": 24,
+            "xor": 0,
+            "source_sha256": "1fc3af4c26b12d8362280c493d036dab37b7273e89ff767afaca7c2e8fc653ed"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 71007,
+        "method": "Modifier.NewDamageModifierAfterCalculate",
+        "start": "0x283f32c",
+        "end": "0x283f348",
+        "sha256": "725c109023571287edd55c8c8a11b04c1a934aee803d173653b2ccbd834fe7e0",
+        "source_spans": [
+          {
+            "virtual_start": "0x283f32c",
+            "source_virtual_start": "0x283f32c",
+            "source_file_offset": 42201900,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "725c109023571287edd55c8c8a11b04c1a934aee803d173653b2ccbd834fe7e0"
+          }
+        ],
+        "edges": []
+      },
+      {
+        "id": 71007,
+        "method": "Modifier.NewDamageModifierAfterCalculate",
+        "start": "0x283f3d0",
+        "end": "0x283f3f0",
+        "sha256": "84cffd055216d3d866ff4af1d3eb80ba2ba11577cc6536a1b034eaab09e1e00a",
+        "source_spans": [
+          {
+            "virtual_start": "0x283f3d0",
+            "source_virtual_start": "0x283f3d0",
+            "source_file_offset": 42202064,
+            "bytes": 32,
+            "xor": 0,
+            "source_sha256": "84cffd055216d3d866ff4af1d3eb80ba2ba11577cc6536a1b034eaab09e1e00a"
+          }
+        ],
+        "edges": [
+          "0x283f3ec bl 0x283f208 Modifier..ctor"
+        ]
+      },
+      {
+        "id": 71006,
+        "method": "Modifier..ctor",
+        "start": "0x283f274",
+        "end": "0x283f298",
+        "sha256": "5c0e32a1be0968dbf6ebd8fae262e0cab11b002cb8c979cd706c68aa2d98c45d",
+        "source_spans": [
+          {
+            "virtual_start": "0x283f274",
+            "source_virtual_start": "0x283f274",
+            "source_file_offset": 42201716,
+            "bytes": 36,
+            "xor": 0,
+            "source_sha256": "5c0e32a1be0968dbf6ebd8fae262e0cab11b002cb8c979cd706c68aa2d98c45d"
+          }
+        ],
+        "edges": [
+          "0x283f294 bl 0x283efec Modifier..ctor"
+        ]
+      },
+      {
+        "id": 71005,
+        "method": "Modifier..ctor",
+        "start": "0x283f078",
+        "end": "0x283f0bc",
+        "sha256": "a04e773832036bd301aaaf279f7eeead9571f8d11e5282d1d1427b75c2e16217",
+        "source_spans": [
+          {
+            "virtual_start": "0x283f078",
+            "source_virtual_start": "0x283f078",
+            "source_file_offset": 42201208,
+            "bytes": 68,
+            "xor": 0,
+            "source_sha256": "a04e773832036bd301aaaf279f7eeead9571f8d11e5282d1d1427b75c2e16217"
+          }
+        ],
+        "edges": [
+          "0x283f084 bl 0x1d4bb80",
+          "0x283f094 bl 0x237e260",
+          "0x283f0a0 bl 0x283cc40 Modifier.set_targetType",
+          "0x283f0ac bl 0x283cd70 Modifier.set_deltaType",
+          "0x283f0b8 bl 0x283df48 Modifier.set_value"
+        ]
+      },
+      {
+        "id": 70986,
+        "method": "Modifier.set_value",
+        "start": "0x283dfdc",
+        "end": "0x283dff0",
+        "sha256": "0d1dfefd734ec461b3ea92ac89c1497c54dfdbfae8f417bd4fc1cd88d67b18ff",
+        "source_spans": [
+          {
+            "virtual_start": "0x283dfdc",
+            "source_virtual_start": "0x287dfdc",
+            "source_file_offset": 42459100,
+            "bytes": 20,
+            "xor": 173,
+            "source_sha256": "d83d200e34dd3b2216b508e89a888d907295235ceac14558d40707a924e743ae"
+          }
+        ],
+        "edges": [
+          "0x283dfe4 bl 0x283e004 Modifier.CheckSharedFlag",
+          "0x283dfe8 tbnz w0 #0 0x283dff0"
+        ]
+      },
+      {
+        "id": 70985,
+        "method": "Modifier.get_value",
+        "start": "0x283cf94",
+        "end": "0x283cfa8",
+        "sha256": "4e91fea927d386dfb1a54ea4519e8cc72413cbe237086f841bf471bed2c8b6f6",
+        "source_spans": [
+          {
+            "virtual_start": "0x283cf94",
+            "source_virtual_start": "0x287cf94",
+            "source_file_offset": 42454932,
+            "bytes": 20,
+            "xor": 173,
+            "source_sha256": "bf82eb9fcbb2ac32014e8b610e018424a0b5f34ebe24844c4d6261bd5f54e163"
+          }
+        ],
+        "edges": []
+      }
+    ]
+  },
+  "def_block_conditional_tests": [
+    {
+      "case": "ordinary difference",
+      "atk_raw": 858993459200,
+      "def_raw": 730144440320,
+      "minimum_raw": 42949673600,
+      "after_def_raw": 128849018880,
+      "value_raw": 128849018880,
+      "value_exact": "30"
+    },
+    {
+      "case": "literal matters at nominal 5%",
+      "atk_raw": 85899345920,
+      "def_raw": 81604378624,
+      "minimum_raw": 4294967360,
+      "after_def_raw": 4294967296,
+      "value_raw": 4294967360,
+      "value_exact": "67108865/67108864"
+    },
+    {
+      "case": "one raw unit inside subtraction region",
+      "atk_raw": 85899345920,
+      "def_raw": 81604378559,
+      "minimum_raw": 4294967360,
+      "after_def_raw": 4294967361,
+      "value_raw": 4294967361,
+      "value_exact": "4294967361/4294967296"
+    },
+    {
+      "case": "equality",
+      "atk_raw": 85899345920,
+      "def_raw": 81604378560,
+      "minimum_raw": 4294967360,
+      "after_def_raw": 4294967360,
+      "value_raw": 4294967360,
+      "value_exact": "67108865/67108864"
+    },
+    {
+      "case": "one raw unit inside minimum region",
+      "atk_raw": 85899345920,
+      "def_raw": 81604378561,
+      "minimum_raw": 4294967360,
+      "after_def_raw": 4294967359,
+      "value_raw": 4294967360,
+      "value_exact": "67108865/67108864"
+    },
+    {
+      "case": "fractional damage survives",
+      "atk_raw": 10737418240,
+      "def_raw": 425201762304,
+      "minimum_raw": 536870920,
+      "after_def_raw": -414464344064,
+      "value_raw": 536870920,
+      "value_exact": "67108865/536870912"
+    },
+    {
+      "case": "no minimum one HP",
+      "atk_raw": 1,
+      "def_raw": 4294967296,
+      "minimum_raw": 0,
+      "after_def_raw": -4294967295,
+      "value_raw": 0,
+      "value_exact": "0"
+    },
+    {
+      "case": "zero cached attack",
+      "atk_raw": 0,
+      "def_raw": 429496729600,
+      "minimum_raw": 0,
+      "after_def_raw": -429496729600,
+      "value_raw": 0,
+      "value_exact": "0"
+    },
+    {
+      "case": "negative defense clips to zero",
+      "atk_raw": 25769803776,
+      "def_raw": -8589934592,
+      "minimum_raw": 1288490208,
+      "after_def_raw": 25769803776,
+      "value_raw": 25769803776,
+      "value_exact": "6"
+    }
+  ]
+}

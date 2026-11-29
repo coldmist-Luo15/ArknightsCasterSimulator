@@ -1,0 +1,119 @@
+{
+  "scene_model": "caster_combat",
+  "stage_id": "level_recalrune_01-03",
+  "squad": [
+    {
+      "operator_id": "char_1046_sbell2",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_4141_marcil",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "skill": 2,
+      "module": "D"
+    },
+    {
+      "operator_id": "char_4204_mantra",
+      "skill": 3,
+      "module": "X"
+    }
+  ],
+  "actions": [
+    {
+      "frame": 375,
+      "operator_id": "char_1046_sbell2",
+      "direction": "RIGHT",
+      "row": 4,
+      "col": 8
+    },
+    {
+      "frame": 660,
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill"
+    },
+    {
+      "frame": 963,
+      "operator_id": "char_1038_whitw2",
+      "direction": "RIGHT",
+      "row": 5,
+      "col": 6
+    },
+    {
+      "frame": 1340,
+      "operator_id": "char_1038_whitw2",
+      "kind": "skill"
+    },
+    {
+      "frame": 1733,
+      "operator_id": "char_4133_logos",
+      "direction": "LEFT",
+      "row": 2,
+      "col": 5
+    },
+    {
+      "frame": 1810,
+      "operator_id": "char_4141_marcil",
+      "direction": "UP",
+      "row": 4,
+      "col": 8
+    },
+    {
+      "frame": 1826,
+      "operator_id": "char_4141_marcil",
+      "kind": "skill"
+    },
+    {
+      "frame": 2823,
+      "operator_id": "char_213_mostma",
+      "direction": "DOWN",
+      "row": 5,
+      "col": 10
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "recal_rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_a",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_squadnum_2",
+    "char_exclude_tavasn_3"
+  ],
+  "battle_random_seed": 1611494018,
+  "map_random_seed": 1765025481
+}

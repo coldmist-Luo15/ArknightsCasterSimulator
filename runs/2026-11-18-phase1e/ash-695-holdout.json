@@ -1,0 +1,12 @@
+{
+  "status": "reserved_not_scored",
+  "bvid": "BV18S421o7Pt",
+  "page": 1,
+  "cid": 1588095486,
+  "media_sha256": "db20ad6fa01883edd3047be967ea96a1cf5678472c78ec00820b7ccdd815178d",
+  "pts_seconds_half_open": [100, 160],
+  "selection_basis": "Fixed interior minute outside both the opening and the previously sampled ending. Selected before inspecting this interval, not for a known action or outcome.",
+  "reserved_for": ["HUD DP and unit-limit changes", "visible deployments and retreats", "kill-counter transitions"],
+  "use_policy": "Do not inspect its images for rule tuning. Before scoring: freeze model, version/config, supported observables, clock-alignment method and input protocol. Manual action annotation may supply inputs but not expected outcomes to tune against. Record first divergence; if reused for tuning it is no longer held out.",
+  "independence_limits": "Part of the same run: temporal holdout, not an independent game, player or version. No evidence yet that this interval contains a given event or can be scored."
+}

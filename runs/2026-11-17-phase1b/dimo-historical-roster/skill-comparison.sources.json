@@ -1,0 +1,443 @@
+{
+  "source": "录像为结算帧；参考图来自独立的历史资源镜像。每名角色依历史表的技能槽顺序列出全部候选。",
+  "resource_repo": "yuanyan3060/ArknightsGameResource",
+  "commit": "55e3811c3b21775d3917679b6e9c3036e0a6a595",
+  "commit_date": "2026-07-03T08:44:43Z",
+  "commit_url": "https://api.github.com/repos/yuanyan3060/ArknightsGameResource/commits/55e3811c3b21775d3917679b6e9c3036e0a6a595",
+  "root_url": "https://api.github.com/repos/yuanyan3060/ArknightsGameResource/contents?ref=55e3811c3b21775d3917679b6e9c3036e0a6a595",
+  "tree_sha": "1a9b71f8b02ef8b0ff6fe58fffde8e165081f12b",
+  "tree_url": "https://api.github.com/repos/yuanyan3060/ArknightsGameResource/git/trees/1a9b71f8b02ef8b0ff6fe58fffde8e165081f12b",
+  "tree_response_sha256": "9150d2836bd4ffc25f5ce7c0ed88232a5a6745ea2131ebb645b8b2741981f761",
+  "retrieved_at": "2026-11-18T00:53:39.604249+00:00",
+  "video_frame": "../video-config/frame-012.png",
+  "video_frame_sha256": "0232e5d724ed50cac90315ce72f7e4add3d6793f07c8c22f0feed1a4056e3627",
+  "crop_size": [
+    32,
+    32
+  ],
+  "candidates": [
+    {
+      "name": "荒芜拉普兰德",
+      "crop_xy": [
+        116,
+        261
+      ],
+      "skill_slots_in_order": [
+        "skchr_whitw2_1",
+        "skchr_whitw2_2",
+        "skchr_whitw2_3"
+      ]
+    },
+    {
+      "name": "莫斯提马",
+      "crop_xy": [
+        219,
+        261
+      ],
+      "skill_slots_in_order": [
+        "skcom_atk_up[3]",
+        "skchr_mostma_2",
+        "skchr_mostma_3"
+      ]
+    },
+    {
+      "name": "圣聆初雪",
+      "crop_xy": [
+        322,
+        261
+      ],
+      "skill_slots_in_order": [
+        "skchr_sbell2_1",
+        "skchr_sbell2_2",
+        "skchr_sbell2_3"
+      ]
+    },
+    {
+      "name": "死芒",
+      "crop_xy": [
+        425,
+        261
+      ],
+      "skill_slots_in_order": [
+        "skchr_necras_1",
+        "skchr_necras_2",
+        "skchr_necras_3"
+      ]
+    },
+    {
+      "name": "烛煌",
+      "crop_xy": [
+        152,
+        436
+      ],
+      "skill_slots_in_order": [
+        "skchr_blaze2_1",
+        "skchr_blaze2_2",
+        "skchr_blaze2_3"
+      ]
+    },
+    {
+      "name": "逻各斯",
+      "crop_xy": [
+        255,
+        436
+      ],
+      "skill_slots_in_order": [
+        "skchr_logos_1",
+        "skchr_logos_2",
+        "skchr_logos_3"
+      ]
+    },
+    {
+      "name": "澄闪",
+      "crop_xy": [
+        358,
+        436
+      ],
+      "skill_slots_in_order": [
+        "skchr_gdglow_1",
+        "skchr_gdglow_2",
+        "skchr_gdglow_3"
+      ]
+    },
+    {
+      "name": "玛露西尔",
+      "crop_xy": [
+        461,
+        436
+      ],
+      "skill_slots_in_order": [
+        "skchr_marcil_1",
+        "skchr_marcil_2",
+        "skchr_marcil_3"
+      ]
+    },
+    {
+      "name": "妮芙",
+      "crop_xy": [
+        110,
+        610
+      ],
+      "skill_slots_in_order": [
+        "skchr_nymph_1",
+        "skchr_nymph_2",
+        "skchr_nymph_3"
+      ]
+    },
+    {
+      "name": "夕",
+      "crop_xy": [
+        213,
+        610
+      ],
+      "skill_slots_in_order": [
+        "skchr_dusk_1",
+        "skchr_dusk_2",
+        "skchr_dusk_3"
+      ]
+    },
+    {
+      "name": "和弦",
+      "crop_xy": [
+        316,
+        610
+      ],
+      "skill_slots_in_order": [
+        "skchr_hamoni_1",
+        "skchr_hamoni_2"
+      ]
+    },
+    {
+      "name": "真言",
+      "crop_xy": [
+        419,
+        610
+      ],
+      "skill_slots_in_order": [
+        "skchr_mantra_1",
+        "skchr_mantra_2",
+        "skchr_mantra_3"
+      ]
+    },
+    {
+      "name": "艾雅法拉",
+      "crop_xy": [
+        522,
+        610
+      ],
+      "skill_slots_in_order": [
+        "skchr_amgoat_1",
+        "skchr_amgoat_2",
+        "skchr_amgoat_3"
+      ]
+    }
+  ],
+  "sprites": {
+    "skchr_whitw2_1": {
+      "source_path": "skill/skill_icon_skchr_whitw2_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_whitw2_1.png",
+      "git_blob_sha1": "d5c8d52675130ced2bbd53236d75f76a0f300d50",
+      "size": 14761,
+      "sha256": "75e811540589d48b3675232f6679ec87c401043b9f4d91ad315643dd8a1f8e6a"
+    },
+    "skchr_whitw2_2": {
+      "source_path": "skill/skill_icon_skchr_whitw2_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_whitw2_2.png",
+      "git_blob_sha1": "ff1c3601334c25d1a249087141615725f047eab7",
+      "size": 22067,
+      "sha256": "59adab90f13ac8f045caa6abd170a041577f3eb5f91ac718d2d5405d557d0c80"
+    },
+    "skchr_whitw2_3": {
+      "source_path": "skill/skill_icon_skchr_whitw2_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_whitw2_3.png",
+      "git_blob_sha1": "2badecd062c8d2d05d351c0ea029db18c700bc0b",
+      "size": 20760,
+      "sha256": "1024eef09e2c4f84c45769edc97464ebc87010b7b290f32c7b3e557676a7da9f"
+    },
+    "skcom_atk_up[3]": {
+      "source_path": "skill/skill_icon_skcom_atk_up[3].png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skcom_atk_up%5B3%5D.png",
+      "git_blob_sha1": "1a1cef5e13917e6771d2b3c08b5fa69d5e437f50",
+      "size": 13125,
+      "sha256": "83ac97ae84e1503425508db0b435ae975d569fed312a125cd43fa04ac5b37cf8"
+    },
+    "skchr_mostma_2": {
+      "source_path": "skill/skill_icon_skchr_mostma_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_mostma_2.png",
+      "git_blob_sha1": "366ad54a7cdb516f954656452280a7837d71587c",
+      "size": 21059,
+      "sha256": "fd3459911b8de63d7db44b59967fa1d28956d372631d6362eed804af926417d0"
+    },
+    "skchr_mostma_3": {
+      "source_path": "skill/skill_icon_skchr_mostma_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_mostma_3.png",
+      "git_blob_sha1": "68d6f9b5a7f1ef9398e5e1a35522631423ac1196",
+      "size": 19527,
+      "sha256": "c405332992303e7f9ec1b90024a94acee62b66a0afbcf188639b86610912cbc6"
+    },
+    "skchr_sbell2_1": {
+      "source_path": "skill/skill_icon_skchr_sbell2_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_sbell2_1.png",
+      "git_blob_sha1": "2d54fa6c6125f0d05caff07f3aebd64b94dea342",
+      "size": 22284,
+      "sha256": "fd3055ab7b5705938f9c79b83d5832a196bc23f3cbefea2a201713b56da42653"
+    },
+    "skchr_sbell2_2": {
+      "source_path": "skill/skill_icon_skchr_sbell2_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_sbell2_2.png",
+      "git_blob_sha1": "ad8eb931cae5a4c6f2430b406c6706f108c7c278",
+      "size": 27690,
+      "sha256": "328979defd8f9b883cc28c4a52bc8df9aa2f9268c5e87147997bf3e34831f5ca"
+    },
+    "skchr_sbell2_3": {
+      "source_path": "skill/skill_icon_skchr_sbell2_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_sbell2_3.png",
+      "git_blob_sha1": "9c570f33a55b310851e001792e9029e53602b27e",
+      "size": 27571,
+      "sha256": "23454c223bdadce90d35e50423718649b2801ca419f92ec1ddf558349fb3612a"
+    },
+    "skchr_necras_1": {
+      "source_path": "skill/skill_icon_skchr_necras_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_necras_1.png",
+      "git_blob_sha1": "32a1b7eb4c17b442e19d7b231c6d692b893f8eed",
+      "size": 17257,
+      "sha256": "ace2664d328de1aeb783f9a91e475bb5e68767a5b05ec7cd35f3d94613956f96"
+    },
+    "skchr_necras_2": {
+      "source_path": "skill/skill_icon_skchr_necras_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_necras_2.png",
+      "git_blob_sha1": "5c24c6087b73b96effa58bbf4114b7efc5cdf262",
+      "size": 27586,
+      "sha256": "047780e58383f667e69043e5b1044080024df70c1a94a0fb5d8241b424296539"
+    },
+    "skchr_necras_3": {
+      "source_path": "skill/skill_icon_skchr_necras_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_necras_3.png",
+      "git_blob_sha1": "5b2b113ef3f0baa99ad29dbd56f1541041f4fd3b",
+      "size": 23985,
+      "sha256": "a7b27d9ccdaa6579ddafb0906530f6b2b71bac84f2f84aebcfef207282f21317"
+    },
+    "skchr_blaze2_1": {
+      "source_path": "skill/skill_icon_skchr_blaze2_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_blaze2_1.png",
+      "git_blob_sha1": "a670bdbe178cacaff156b1a004717a51b043b0fb",
+      "size": 22144,
+      "sha256": "30eb3511def080f7450167b40e7b81ea7bb3c895d1fe64c74e0cae0dd12b6cb9"
+    },
+    "skchr_blaze2_2": {
+      "source_path": "skill/skill_icon_skchr_blaze2_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_blaze2_2.png",
+      "git_blob_sha1": "e0b28a074a81d0499abf22b65c8cf6c08e78d594",
+      "size": 19422,
+      "sha256": "8cc87e849c80976aa986d4d1e172fb544b470f0db6568806fa228699be6769ee"
+    },
+    "skchr_blaze2_3": {
+      "source_path": "skill/skill_icon_skchr_blaze2_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_blaze2_3.png",
+      "git_blob_sha1": "eb939e4a2fc850cd32205af03684d68cff0f884d",
+      "size": 20997,
+      "sha256": "23e73921ff220db4968e9d632fd96a09fec27d26058508cecefbb399a7334337"
+    },
+    "skchr_logos_1": {
+      "source_path": "skill/skill_icon_skchr_logos_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_logos_1.png",
+      "git_blob_sha1": "f125f91472a8824686cfd63c9ac8308607b70852",
+      "size": 21933,
+      "sha256": "db3c5602ae12befd695746fa8899ad751e39a014d2c99a7314494a2f8501dfcf"
+    },
+    "skchr_logos_2": {
+      "source_path": "skill/skill_icon_skchr_logos_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_logos_2.png",
+      "git_blob_sha1": "09bd3a5878af29ef8ec2532ec0f6f7ff593eda99",
+      "size": 25129,
+      "sha256": "500b9e1f7d0e486dada0d40659f8300d80ed27e9a32a82c734e0d0745cd875a8"
+    },
+    "skchr_logos_3": {
+      "source_path": "skill/skill_icon_skchr_logos_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_logos_3.png",
+      "git_blob_sha1": "549beb55a88db491411bbcf42aedf76e30905624",
+      "size": 26826,
+      "sha256": "67c2421c3d73b327780ffd2e56c0a3732a8f47431d8ccd57741567e28c422500"
+    },
+    "skchr_gdglow_1": {
+      "source_path": "skill/skill_icon_skchr_gdglow_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_gdglow_1.png",
+      "git_blob_sha1": "a0ab0d2247ff7e8004ce4b07933475e103b2c9fe",
+      "size": 16143,
+      "sha256": "c4dc8c9ceca0c56abeb344499481efd478b260ee221029a9de37c594444c80a7"
+    },
+    "skchr_gdglow_2": {
+      "source_path": "skill/skill_icon_skchr_gdglow_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_gdglow_2.png",
+      "git_blob_sha1": "4b164aed53d1cc46f1bef6239254a63abae3f22d",
+      "size": 17718,
+      "sha256": "7493f6ded3ba3d4f5f14afab04b7ea016fa7e0bfc39c19889fa83afc319b9fda"
+    },
+    "skchr_gdglow_3": {
+      "source_path": "skill/skill_icon_skchr_gdglow_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_gdglow_3.png",
+      "git_blob_sha1": "e4356edc3ac5f60a94730d32a59dbc0e04b8a0c3",
+      "size": 20041,
+      "sha256": "0ad39dc427c8a10ee004e4bc263f77f6771c4400ae26abafb53a1cef5932a030"
+    },
+    "skchr_marcil_1": {
+      "source_path": "skill/skill_icon_skchr_marcil_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_marcil_1.png",
+      "git_blob_sha1": "6ac0cd5a5ea60c67e9a652b1884e2ccf42fa5ecb",
+      "size": 34940,
+      "sha256": "ed094df5de33d72f61ecff606e69aa74b0b470fa9271027275c68838d6b1d2a3"
+    },
+    "skchr_marcil_2": {
+      "source_path": "skill/skill_icon_skchr_marcil_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_marcil_2.png",
+      "git_blob_sha1": "2a30544fe7eb91e900e02fa7c26e900fd0b962a6",
+      "size": 36028,
+      "sha256": "2472677303a20cb62d33fba10b9ec6eb6549ca31c0ab977801f51ca26e86254a"
+    },
+    "skchr_marcil_3": {
+      "source_path": "skill/skill_icon_skchr_marcil_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_marcil_3.png",
+      "git_blob_sha1": "4f1bb345e788f2fa1aaedfb5bdbe0909278f9c0c",
+      "size": 35158,
+      "sha256": "c2859876c474213af5ce3ce77013118857a27ee93ea7e6a5d000c27acfb18ee3"
+    },
+    "skchr_nymph_1": {
+      "source_path": "skill/skill_icon_skchr_nymph_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_nymph_1.png",
+      "git_blob_sha1": "f3d91169adb8d422d95700dbedda332e739b560c",
+      "size": 14092,
+      "sha256": "f210705cd8c4dc5b04c2c869e16070836a694a3dde5f4aa0d2f5df1cce89f42d"
+    },
+    "skchr_nymph_2": {
+      "source_path": "skill/skill_icon_skchr_nymph_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_nymph_2.png",
+      "git_blob_sha1": "31a55f312e6169016e0e2923e63b05daf104615c",
+      "size": 22770,
+      "sha256": "32557ee26ec05c2f3b65bce195a7ee6d37864c70afa63cbb604cc973bfa09c9a"
+    },
+    "skchr_nymph_3": {
+      "source_path": "skill/skill_icon_skchr_nymph_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_nymph_3.png",
+      "git_blob_sha1": "c00afd07e5a17b29ed7bc78d9b71cd39773e9140",
+      "size": 19907,
+      "sha256": "295f3c75ff8bc35edb424f37548fda939f61ef327e35fe4e77a55737c9422362"
+    },
+    "skchr_dusk_1": {
+      "source_path": "skill/skill_icon_skchr_dusk_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_dusk_1.png",
+      "git_blob_sha1": "ca105a877acb22aa8d0d0e14ac8d56d1da9eb72c",
+      "size": 12276,
+      "sha256": "b99dcf5be8bd8f7e9a65337d5eac959b989351e948b90cbae106e6786e4a1750"
+    },
+    "skchr_dusk_2": {
+      "source_path": "skill/skill_icon_skchr_dusk_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_dusk_2.png",
+      "git_blob_sha1": "adb6f6da946a4b447286adc2ee36b862eefc5480",
+      "size": 16379,
+      "sha256": "427ed87ca8237ec295b12822e0e9a7ab2d3c750ba3027361b06c249a21ed13fe"
+    },
+    "skchr_dusk_3": {
+      "source_path": "skill/skill_icon_skchr_dusk_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_dusk_3.png",
+      "git_blob_sha1": "814d3342542a0921095825878a5490bdbf4f716f",
+      "size": 18262,
+      "sha256": "0c869e13be10444a2236f209b8dbe39186b2e8b64a8221783e2c84f906747761"
+    },
+    "skchr_hamoni_1": {
+      "source_path": "skill/skill_icon_skchr_hamoni_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_hamoni_1.png",
+      "git_blob_sha1": "ec754e77dd257750f612109bba686a80934c8b49",
+      "size": 17376,
+      "sha256": "5e1e14b3733603160742d6da613bdd3bca8d5b164a9c05e69c726697453794e0"
+    },
+    "skchr_hamoni_2": {
+      "source_path": "skill/skill_icon_skchr_hamoni_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_hamoni_2.png",
+      "git_blob_sha1": "ea0e8e9898c3093ba17d3c5a353f1d2ba717947a",
+      "size": 19746,
+      "sha256": "3366a9083daf73b648a61152ddc0d5cbc9e097b0c44ebcf252a065fa897eeb2f"
+    },
+    "skchr_mantra_1": {
+      "source_path": "skill/skill_icon_skchr_mantra_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_mantra_1.png",
+      "git_blob_sha1": "1f987e499ac1a57cd22a7a0e47020177c55f93de",
+      "size": 21269,
+      "sha256": "55baafabc356fb26a84fbf4c8d4ad10789b9ba468301b7a24f85a34ff2b157e3"
+    },
+    "skchr_mantra_2": {
+      "source_path": "skill/skill_icon_skchr_mantra_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_mantra_2.png",
+      "git_blob_sha1": "b9731fcd4b5059eb7a8dd3225c30dfe54dd817aa",
+      "size": 21903,
+      "sha256": "6da6a5521c8f2dc7b3346a6c50a416e46da22c616311b44230180286b3f2a4dd"
+    },
+    "skchr_mantra_3": {
+      "source_path": "skill/skill_icon_skchr_mantra_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_mantra_3.png",
+      "git_blob_sha1": "a86ad24d9dcd2e5106590b14a780ad5a56bf0b64",
+      "size": 23595,
+      "sha256": "d7494e7f5d2e92ebf6ab48dd5bf031405aa8c2d8b1f69a9096023bd35ac35fed"
+    },
+    "skchr_amgoat_1": {
+      "source_path": "skill/skill_icon_skchr_amgoat_1.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_amgoat_1.png",
+      "git_blob_sha1": "9b9c58bce82ff2245149a12529960c64a9212984",
+      "size": 11311,
+      "sha256": "923668268734afeb5b51bf7a4845c0a88923e842bbf864ee0228ed96331871f7"
+    },
+    "skchr_amgoat_2": {
+      "source_path": "skill/skill_icon_skchr_amgoat_2.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_amgoat_2.png",
+      "git_blob_sha1": "455d92f83f60943cd86784f2c36a335bf79321bd",
+      "size": 13966,
+      "sha256": "928268d0be0cb3a9cd20f9da7543796c708e20dfbfbb0d6aff695d9948a597c2"
+    },
+    "skchr_amgoat_3": {
+      "source_path": "skill/skill_icon_skchr_amgoat_3.png",
+      "url": "https://raw.githubusercontent.com/yuanyan3060/ArknightsGameResource/55e3811c3b21775d3917679b6e9c3036e0a6a595/skill/skill_icon_skchr_amgoat_3.png",
+      "git_blob_sha1": "ebc07069b373f302b8517ad23751eec09aa677a5",
+      "size": 21115,
+      "sha256": "afa91149d14e60dc849384fdc52c08a8f5263268a41ff5f6acb19d9b3bbbcd1b"
+    }
+  }
+}

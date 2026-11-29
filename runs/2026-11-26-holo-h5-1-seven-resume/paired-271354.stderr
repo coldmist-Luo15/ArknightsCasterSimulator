@@ -1,0 +1,44 @@
+Windows fatal exception: access violation
+
+Current thread 0x00003180 (most recent call first):
+  Garbage-collecting
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\TypeTreeHelper.py", line 234 in read_value
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\TypeTreeHelper.py", line 219 in read_value
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\TypeTreeHelper.py", line 230 in read_value
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\TypeTreeHelper.py", line 151 in read_typetree
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\ObjectReader.py", line 252 in read_typetree
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\ObjectReader.py", line 311 in parse_as_object
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\SerializedFile.py", line 339 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ImportHelper.py", line 147 in parse_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\File.py", line 82 in read_files
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\BundleFile.py", line 53 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ImportHelper.py", line 149 in parse_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 154 in load_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 70 in __init__
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 244 in load_unity_data
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 258 in bundle_environment
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 73 in _prefab
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 193 in caster_prefab_evidence
+  File "E:\project\arkskill\arkengine\caster_model.py", line 246 in _assets
+  File "E:\project\arkskill\arkengine\recal_mantra.py", line 29 in __init__
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355 in deploy
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402 in player
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476 in run
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 503 in run_recal_stage
+  File "E:\project\arkskill\arkengine\caster_stage.py", line 101 in run_caster_stage
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\pairs.py", line 19 in solve
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 254 in _process_worker
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\process.py", line 108 in run
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\process.py", line 313 in _bootstrap
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Traceback (most recent call last):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\pairs.py", line 46, in <module>
+    result=future.result()
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

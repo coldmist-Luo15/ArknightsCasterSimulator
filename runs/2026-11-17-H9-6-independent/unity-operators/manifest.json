@@ -1,0 +1,38 @@
+{
+  "unitypy_version": "1.25.4",
+  "input": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\apk-operators\\extracted",
+  "compression": "LZ4AK via Ark-Unpacker BSD-3-Clause; tools/vendor/source.json",
+  "scope": "serialized values; not runtime behavior verification",
+  "files": [
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\apk-operators\\extracted\\assets\\AB\\Android\\charpack\\char_2027_wang.ab",
+      "sha256": "bbd26cb2828b168230d6669852835a56390e7007c033db7180ec29a499ebb942",
+      "export": "000-char_2027_wang.ab.jsonl",
+      "errors": [],
+      "types": {
+        "GameObject": 41,
+        "MonoBehaviour": 43,
+        "CircleCollider2D": 1,
+        "Transform": 41,
+        "Rigidbody2D": 1,
+        "SpriteRenderer": 3,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\apk-operators\\extracted\\assets\\AB\\Android\\charpack\\char_4217_makoto.ab",
+      "sha256": "8d779dbaa0d131807d428035cf209efd329d7050b343cdd18e5fbb822dd14f37",
+      "export": "001-char_4217_makoto.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MonoBehaviour": 136,
+        "GameObject": 111,
+        "Transform": 111,
+        "SpriteRenderer": 3,
+        "Rigidbody2D": 3,
+        "AssetBundle": 1,
+        "CircleCollider2D": 1
+      }
+    }
+  ]
+}

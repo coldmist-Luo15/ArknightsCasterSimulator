@@ -1,0 +1,55 @@
+{
+  "kind": "arknights_cn_gamedata",
+  "started_at": "2026-10-30T06:28:15.799703+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:28:28.153146+00:00",
+      "bytes": 15281250,
+      "sha256": "14c6c04b6f3ee2ca07b4185448dbf768f7028b7531df4f480f9993b51ced7899",
+      "file": "enemy.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/battle/buff_template_data.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/battle/buff_template_data.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:28:43.116983+00:00",
+      "bytes": 28726233,
+      "sha256": "0bfd495ec7294451fbfed8addf4ac3427f4bb2c34929b7ab5d47c01384dfc30f",
+      "file": "buff.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/battle/battle_misc_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/battle/battle_misc_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:28:45.942778+00:00",
+      "bytes": 383951,
+      "sha256": "774fb77a7d8eca3003f0c7f3ce934cc17d0e039e9990a6ae8e099b965037730e",
+      "file": "battle_misc.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/battle/ep_breakbuff_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/battle/ep_breakbuff_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:28:47.663180+00:00",
+      "bytes": 709,
+      "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+      "file": "elemental.json"
+    }
+  ],
+  "repo": "Kengxxiao/ArknightsGameData",
+  "requested_ref": "fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad",
+  "commit": "fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad",
+  "server": "zh_CN",
+  "tables": [
+    "enemy",
+    "buff",
+    "battle_misc",
+    "elemental"
+  ],
+  "scope": "raw tables; no roster or battle calculated",
+  "finished_at": "2026-10-30T06:28:47.663698+00:00"
+}

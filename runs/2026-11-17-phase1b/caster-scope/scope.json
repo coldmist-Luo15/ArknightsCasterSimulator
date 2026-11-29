@@ -1,0 +1,2176 @@
+{
+  "schema_version": 1,
+  "strict_battle_ready": false,
+  "reference_resolutions": [
+    {
+      "original_edge": {
+        "owner": "char_002_amiya",
+        "source_ref": "uniequip#/equipDict/uniequip_001_amiya2/tmplId",
+        "kind": "template_unit_id_string",
+        "target_table": "character",
+        "target_id": "char_1001_amiya2",
+        "target_ref": "character#/char_1001_amiya2",
+        "status": "missing_or_invalid_target"
+      },
+      "status": "patch_configuration_found",
+      "target_ref": "char_patch_table#/patchChars/char_1001_amiya2",
+      "profession": "WARRIOR",
+      "template_owners": [
+        "char_002_amiya"
+      ],
+      "caster_profession": false
+    },
+    {
+      "original_edge": {
+        "owner": "char_002_amiya",
+        "source_ref": "uniequip#/equipDict/uniequip_001_amiya3/tmplId",
+        "kind": "template_unit_id_string",
+        "target_table": "character",
+        "target_id": "char_1037_amiya3",
+        "target_ref": "character#/char_1037_amiya3",
+        "status": "missing_or_invalid_target"
+      },
+      "status": "patch_configuration_found",
+      "target_ref": "char_patch_table#/patchChars/char_1037_amiya3",
+      "profession": "MEDIC",
+      "template_owners": [
+        "char_002_amiya"
+      ],
+      "caster_profession": false
+    },
+    {
+      "original_edge": {
+        "owner": "char_002_amiya",
+        "source_ref": "uniequip#/equipDict/uniequip_002_amiya2/tmplId",
+        "kind": "template_unit_id_string",
+        "target_table": "character",
+        "target_id": "char_1001_amiya2",
+        "target_ref": "character#/char_1001_amiya2",
+        "status": "missing_or_invalid_target"
+      },
+      "status": "patch_configuration_found",
+      "target_ref": "char_patch_table#/patchChars/char_1001_amiya2",
+      "profession": "WARRIOR",
+      "template_owners": [
+        "char_002_amiya"
+      ],
+      "caster_profession": false
+    },
+    {
+      "original_edge": {
+        "owner": "char_002_amiya",
+        "source_ref": "uniequip#/equipDict/uniequip_002_amiya3/tmplId",
+        "kind": "template_unit_id_string",
+        "target_table": "character",
+        "target_id": "char_1037_amiya3",
+        "target_ref": "character#/char_1037_amiya3",
+        "status": "missing_or_invalid_target"
+      },
+      "status": "patch_configuration_found",
+      "target_ref": "char_patch_table#/patchChars/char_1037_amiya3",
+      "profession": "MEDIC",
+      "template_owners": [
+        "char_002_amiya"
+      ],
+      "caster_profession": false
+    }
+  ],
+  "template_module_scope": [
+    {
+      "module_id": "uniequip_001_amiya3",
+      "owner": "char_002_amiya",
+      "template_id": "char_1037_amiya3",
+      "name": "阿米娅证章（医疗）",
+      "type": "INITIAL",
+      "module_id_matches": true,
+      "template_link_confirmed": true,
+      "indexed_forms": [
+        "char_1037_amiya3"
+      ],
+      "template_index_confirmed": true,
+      "index_refs": [
+        "uniequip#/charEquip/char_1037_amiya3"
+      ],
+      "profession": "MEDIC",
+      "caster_loadout_scope": "outside_caster_profession",
+      "owner_templates_ref": "char_patch_table#/infos/char_002_amiya/tmplIds",
+      "module_ref": "uniequip#/equipDict/uniequip_001_amiya3",
+      "template_ref": "char_patch_table#/patchChars/char_1037_amiya3"
+    },
+    {
+      "module_id": "uniequip_002_amiya3",
+      "owner": "char_002_amiya",
+      "template_id": "char_1037_amiya3",
+      "name": "带有灼痕的裙子",
+      "type": "ADVANCED",
+      "module_id_matches": true,
+      "template_link_confirmed": true,
+      "indexed_forms": [
+        "char_1037_amiya3"
+      ],
+      "template_index_confirmed": true,
+      "index_refs": [
+        "uniequip#/charEquip/char_1037_amiya3"
+      ],
+      "profession": "MEDIC",
+      "caster_loadout_scope": "outside_caster_profession",
+      "owner_templates_ref": "char_patch_table#/infos/char_002_amiya/tmplIds",
+      "module_ref": "uniequip#/equipDict/uniequip_002_amiya3",
+      "template_ref": "char_patch_table#/patchChars/char_1037_amiya3"
+    },
+    {
+      "module_id": "uniequip_001_amiya2",
+      "owner": "char_002_amiya",
+      "template_id": "char_1001_amiya2",
+      "name": "阿米娅证章（近卫）",
+      "type": "INITIAL",
+      "module_id_matches": true,
+      "template_link_confirmed": true,
+      "indexed_forms": [
+        "char_1001_amiya2"
+      ],
+      "template_index_confirmed": true,
+      "index_refs": [
+        "uniequip#/charEquip/char_1001_amiya2"
+      ],
+      "profession": "WARRIOR",
+      "caster_loadout_scope": "outside_caster_profession",
+      "owner_templates_ref": "char_patch_table#/infos/char_002_amiya/tmplIds",
+      "module_ref": "uniequip#/equipDict/uniequip_001_amiya2",
+      "template_ref": "char_patch_table#/patchChars/char_1001_amiya2"
+    },
+    {
+      "module_id": "uniequip_002_amiya2",
+      "owner": "char_002_amiya",
+      "template_id": "char_1001_amiya2",
+      "name": "待调弦的怒火",
+      "type": "ADVANCED",
+      "module_id_matches": true,
+      "template_link_confirmed": true,
+      "indexed_forms": [
+        "char_1001_amiya2"
+      ],
+      "template_index_confirmed": true,
+      "index_refs": [
+        "uniequip#/charEquip/char_1001_amiya2"
+      ],
+      "profession": "WARRIOR",
+      "caster_loadout_scope": "outside_caster_profession",
+      "owner_templates_ref": "char_patch_table#/infos/char_002_amiya/tmplIds",
+      "module_ref": "uniequip#/equipDict/uniequip_002_amiya2",
+      "template_ref": "char_patch_table#/patchChars/char_1001_amiya2"
+    }
+  ],
+  "special_module_part_gates": [
+    {
+      "module_id": "uniequip_004_dusk",
+      "owner": "char_2015_dusk",
+      "name": "夕特限证章",
+      "caster_loadout_scope": "caster_profession",
+      "module_ref": "uniequip#/equipDict/uniequip_004_dusk",
+      "specialEquipDesc": "适配限定模式",
+      "phases": [
+        {
+          "equipLevel": 1,
+          "attribute_blackboard": [
+            {
+              "key": "atk",
+              "value": 48.0,
+              "valueStr": null
+            },
+            {
+              "key": "attack_speed",
+              "value": 5.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_dusk/phases/0/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_dusk/phases/0/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>集成战略</>中，额外攻击一个目标",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/0/parts/0"
+            },
+            {
+              "resKey": "dusk_equip_3_1_p1",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": 1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "2",
+                    "name": "点睛",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "attack@tokenduration",
+                        "value": 25.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "attack@times",
+                        "value": 2.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "skill@times",
+                        "value": 2.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": "token_10015_dusk_drgn",
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/0/parts/1"
+            }
+          ]
+        },
+        {
+          "equipLevel": 2,
+          "attribute_blackboard": [
+            {
+              "key": "atk",
+              "value": 62.0,
+              "valueStr": null
+            },
+            {
+              "key": "attack_speed",
+              "value": 8.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_dusk/phases/1/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_dusk/phases/1/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>集成战略</>中，额外攻击一个目标",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/1/parts/0"
+            },
+            {
+              "resKey": "dusk_equip_3_2_p1",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": 1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "2",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "attack@tokenduration",
+                        "value": 25.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "attack@times",
+                        "value": 2.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "skill@times",
+                        "value": 2.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": "token_10015_dusk_drgn",
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/1/parts/1"
+            },
+            {
+              "resKey": null,
+              "target": "TALENT_DATA_ONLY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "部署后首次攻击敌人时，在目标位置（可部署地面）召唤“小自在”（持续25秒）；在<@ba.kw>集成战略</>中，“小自在”生成时获得1层<$ba.shield>护盾</>，攻击时附带夕100%攻击力的法术伤害",
+                    "talentIndex": 1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "#",
+                    "name": "点睛",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/1/parts/2"
+            },
+            {
+              "resKey": "dusk_equip_3_2_p2",
+              "target": "TALENT",
+              "isToken": true,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/1/parts/3"
+            },
+            {
+              "resKey": "dusk_equip_3_2_p3",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "20_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk_scale",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/1/parts/4"
+            }
+          ]
+        },
+        {
+          "equipLevel": 3,
+          "attribute_blackboard": [
+            {
+              "key": "atk",
+              "value": 74.0,
+              "valueStr": null
+            },
+            {
+              "key": "attack_speed",
+              "value": 10.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_dusk/phases/2/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_dusk/phases/2/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>集成战略</>中，额外攻击一个目标",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/2/parts/0"
+            },
+            {
+              "resKey": "dusk_equip_3_3_p1",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": 1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "2",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "attack@tokenduration",
+                        "value": 25.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "attack@times",
+                        "value": 2.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "skill@times",
+                        "value": 2.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": "token_10015_dusk_drgn",
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/2/parts/1"
+            },
+            {
+              "resKey": null,
+              "target": "TALENT_DATA_ONLY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "部署后首次攻击敌人时，在目标位置（可部署地面）召唤“小自在”（持续25秒）；在<@ba.kw>集成战略</>中，“小自在”生成时获得1层<$ba.shield>护盾</>，攻击时附带夕100%攻击力的法术伤害；携带夕时，所有干员首次攻击时在目标所在位置召唤一个“小自在”",
+                    "talentIndex": 1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "#",
+                    "name": "点睛",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/2/parts/2"
+            },
+            {
+              "resKey": "dusk_equip_3_3_p2",
+              "target": "TALENT",
+              "isToken": true,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/2/parts/3"
+            },
+            {
+              "resKey": "dusk_equip_3_3_p3",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "20_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk_scale",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/2/parts/4"
+            },
+            {
+              "resKey": "dusk_equip_3_3_p4",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "30_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_dusk/phases/2/parts/5"
+            }
+          ]
+        }
+      ],
+      "outside_mode_equippability": "not_verified",
+      "outside_mode_attribute_application": "not_verified",
+      "outside_mode_data_only_application": "not_verified"
+    },
+    {
+      "module_id": "uniequip_004_heyak",
+      "owner": "char_4027_heyak",
+      "name": "霍尔海雅特限证章",
+      "caster_loadout_scope": "caster_profession",
+      "module_ref": "uniequip#/equipDict/uniequip_004_heyak",
+      "specialEquipDesc": "适配限定模式",
+      "phases": [
+        {
+          "equipLevel": 1,
+          "attribute_blackboard": [
+            {
+              "key": "max_hp",
+              "value": 100.0,
+              "valueStr": null
+            },
+            {
+              "key": "atk",
+              "value": 55.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_heyak/phases/0/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_heyak/phases/0/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>集成战略</>中，无视目标<@ba.kw>10</>点法术抗性，每个敌人首次进入目标点所在地块时，恢复自身30%的技力",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/0/parts/0"
+            },
+            {
+              "resKey": "heyak_equip_3_1_p1",
+              "target": "TRAIT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [
+                      {
+                        "key": "sp",
+                        "value": 0.3,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "magic_resist_penetrate_fixed",
+                        "value": 10.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/0/parts/1"
+            }
+          ]
+        },
+        {
+          "equipLevel": 2,
+          "attribute_blackboard": [
+            {
+              "key": "max_hp",
+              "value": 120.0,
+              "valueStr": null
+            },
+            {
+              "key": "atk",
+              "value": 70.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_heyak/phases/1/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_heyak/phases/1/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>集成战略</>中，无视目标<@ba.kw>10</>点法术抗性，每个敌人首次进入目标点所在地块时，恢复自身30%的技力",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/1/parts/0"
+            },
+            {
+              "resKey": "heyak_equip_3_1_p1",
+              "target": "TRAIT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [
+                      {
+                        "key": "sp",
+                        "value": 0.3,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "magic_resist_penetrate_fixed",
+                        "value": 10.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/1/parts/1"
+            },
+            {
+              "resKey": null,
+              "target": "TALENT_DATA_ONLY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击空中敌人时攻击力提升至140%，并使其特殊能力失效4秒；在<@ba.kw>集成战略</>中，首次部署获得1点临时目标生命值；每次部署后，首次有敌人进入目标点所在地块时，场上所有敌人<$ba.levitate>浮空</>15秒",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "1",
+                    "name": "传承终焉",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk_scale",
+                        "value": 1.4,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "silence",
+                        "value": 4.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击空中敌人时攻击力提升至143%<@ba.talpu>（+3%）</>，并使其特殊能力失效4秒；在<@ba.kw>集成战略</>中，首次部署获得1点临时目标生命值；每次部署后，首次有敌人进入目标点所在地块时，场上所有敌人<$ba.levitate>浮空</>15秒",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 4,
+                    "prefabKey": "1",
+                    "name": "传承终焉",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk_scale",
+                        "value": 1.43,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "silence",
+                        "value": 4.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/1/parts/2"
+            },
+            {
+              "resKey": "heyak_equip_3_2_p2",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "levitate_duration",
+                        "value": 15.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "life_point",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 4,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "levitate_duration",
+                        "value": 15.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "life_point",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/1/parts/3"
+            }
+          ]
+        },
+        {
+          "equipLevel": 3,
+          "attribute_blackboard": [
+            {
+              "key": "max_hp",
+              "value": 130.0,
+              "valueStr": null
+            },
+            {
+              "key": "atk",
+              "value": 80.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_heyak/phases/2/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_heyak/phases/2/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>集成战略</>中，无视目标<@ba.kw>10</>点法术抗性，每个敌人首次进入目标点所在地块时，恢复自身30%的技力",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/2/parts/0"
+            },
+            {
+              "resKey": "heyak_equip_3_1_p1",
+              "target": "TRAIT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [
+                      {
+                        "key": "sp",
+                        "value": 0.3,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "magic_resist_penetrate_fixed",
+                        "value": 10.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/2/parts/1"
+            },
+            {
+              "resKey": null,
+              "target": "TALENT_DATA_ONLY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击空中敌人时攻击力提升至145%，并使其特殊能力失效5秒；在<@ba.kw>集成战略</>中，首次部署获得1点临时目标生命值；每次部署后，首次有敌人进入目标点所在地块时，场上所有敌人<$ba.levitate>浮空</>15秒；自身技能会对敌人及其周围的目标同时造成浮空效果和伤害效果",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "1",
+                    "name": "传承终焉",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk_scale",
+                        "value": 1.45,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "silence",
+                        "value": 5.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击空中目标时攻击力提升至148%<@ba.talpu>（+3%）</>，并使其特殊能力失效5秒；在<@ba.kw>集成战略</>中，首次部署获得1点临时目标生命值；每次部署后，首次有敌人进入目标点所在地块时，场上所有敌人<$ba.levitate>浮空</>15秒；自身技能会对敌人及其周围的目标同时造成浮空效果和伤害效果",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 4,
+                    "prefabKey": "1",
+                    "name": "传承终焉",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk_scale",
+                        "value": 1.48,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "silence",
+                        "value": 5.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/2/parts/2"
+            },
+            {
+              "resKey": "heyak_equip_3_3_p2",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "levitate_duration",
+                        "value": 15.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "life_point",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 4,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "levitate_duration",
+                        "value": 15.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "life_point",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/2/parts/3"
+            },
+            {
+              "resKey": "heyak_equip_3_3_p3",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "roguelike",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "20_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "range_radius",
+                        "value": 1.1,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 4,
+                    "prefabKey": "20_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "range_radius",
+                        "value": 1.1,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": true
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_heyak/phases/2/parts/4"
+            }
+          ]
+        }
+      ],
+      "outside_mode_equippability": "not_verified",
+      "outside_mode_attribute_application": "not_verified",
+      "outside_mode_data_only_application": "not_verified"
+    },
+    {
+      "module_id": "uniequip_004_pasngr",
+      "owner": "char_472_pasngr",
+      "name": "异客特限证章",
+      "caster_loadout_scope": "caster_profession",
+      "module_ref": "uniequip#/equipDict/uniequip_004_pasngr",
+      "specialEquipDesc": "适配限定模式",
+      "phases": [
+        {
+          "equipLevel": 1,
+          "attribute_blackboard": [
+            {
+              "key": "max_hp",
+              "value": 100.0,
+              "valueStr": null
+            },
+            {
+              "key": "atk",
+              "value": 70.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_pasngr/phases/0/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_pasngr/phases/0/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>生息演算</>中，友方单位受到来自自然环境的伤害-100%，自身攻击力+60%，每秒获得1点技力",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/0/parts/0"
+            },
+            {
+              "resKey": "pasngr_equip_3_1_p1",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk",
+                        "value": 0.6,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "sp",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/0/parts/1"
+            }
+          ]
+        },
+        {
+          "equipLevel": 2,
+          "attribute_blackboard": [
+            {
+              "key": "max_hp",
+              "value": 130.0,
+              "valueStr": null
+            },
+            {
+              "key": "atk",
+              "value": 80.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_pasngr/phases/1/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_pasngr/phases/1/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>生息演算</>中，友方单位受到来自自然环境的伤害-100%，自身攻击力+60%，每秒获得1点技力",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/1/parts/0"
+            },
+            {
+              "resKey": "pasngr_equip_3_2_p1",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk",
+                        "value": 0.6,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "sp",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/1/parts/1"
+            },
+            {
+              "resKey": null,
+              "target": "TALENT_DATA_ONLY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升20%；在<@ba.kw>生息演算</>中，每12秒选择场上4个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力400%的法术伤害，并获得该范围内的视野12秒",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "1",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "hp_ratio",
+                        "value": 0.8,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].damage_scale",
+                        "value": 1.2,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].duration",
+                        "value": 3.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升25%<@ba.talpu>（+5%）</>；在<@ba.kw>生息演算</>中，每12秒选择场上4个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力400%的法术伤害，并获得该范围内的视野12秒",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 5,
+                    "prefabKey": "1",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "hp_ratio",
+                        "value": 0.8,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].damage_scale",
+                        "value": 1.25,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].duration",
+                        "value": 3.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升20%；在<@ba.kw>生息演算</>中，每12秒选择场上4个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力400%的法术伤害，并获得该范围内的视野12秒",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "#",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升25%<@ba.talpu>（+5%）</>；在<@ba.kw>生息演算</>中，每12秒选择场上4个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力400%的法术伤害，并获得该范围内的视野12秒",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 5,
+                    "prefabKey": "#",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/1/parts/2"
+            },
+            {
+              "resKey": "pasngr_equip_3_2_p2",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "11_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "interval",
+                        "value": 12.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/1/parts/3"
+            },
+            {
+              "resKey": "pasngr_equip_3_2_p3",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "12_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "max_cnt",
+                        "value": 4.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "atk_scale",
+                        "value": 4.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "root_weight",
+                        "value": 200.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "surround_weight",
+                        "value": 20.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "times",
+                        "value": 12.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/1/parts/4"
+            }
+          ]
+        },
+        {
+          "equipLevel": 3,
+          "attribute_blackboard": [
+            {
+              "key": "max_hp",
+              "value": 150.0,
+              "valueStr": null
+            },
+            {
+              "key": "atk",
+              "value": 90.0,
+              "valueStr": null
+            }
+          ],
+          "attribute_ref": "battle_equip#/uniequip_004_pasngr/phases/2/attributeBlackboard",
+          "token_attribute_blackboard": {},
+          "token_attribute_ref": "battle_equip#/uniequip_004_pasngr/phases/2/tokenAttributeBlackboard",
+          "parts": [
+            {
+              "resKey": null,
+              "target": "DISPLAY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": null
+              },
+              "overrideTraitDataBundle": {
+                "candidates": [
+                  {
+                    "additionalDescription": "在<@ba.kw>生息演算</>中，友方单位受到来自自然环境的伤害-100%，自身攻击力+60%，每秒获得1点技力",
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "blackboard": [],
+                    "overrideDescripton": null,
+                    "prefabKey": null,
+                    "rangeId": null
+                  }
+                ]
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/2/parts/0"
+            },
+            {
+              "resKey": "pasngr_equip_3_3_p1",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "10_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "atk",
+                        "value": 0.6,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "sp",
+                        "value": 1.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/2/parts/1"
+            },
+            {
+              "resKey": null,
+              "target": "TALENT_DATA_ONLY",
+              "isToken": false,
+              "validInGameTag": null,
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升20%；在<@ba.kw>生息演算</>中，每10秒选择场上5个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力500%的法术伤害，并获得该范围内的视野12秒，使命中的友方单位获得2点技力",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "1",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "hp_ratio",
+                        "value": 0.8,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].damage_scale",
+                        "value": 1.2,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].duration",
+                        "value": 3.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升25%<@ba.talpu>（+5%）</>；在<@ba.kw>生息演算</>中，每10秒选择场上5个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力500%的法术伤害，并获得该范围内的视野12秒，使命中的友方单位获得2点技力",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 5,
+                    "prefabKey": "1",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "hp_ratio",
+                        "value": 0.8,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].damage_scale",
+                        "value": 1.25,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "pasngr_t_1[enhance].duration",
+                        "value": 3.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升20%；在<@ba.kw>生息演算</>中，每10秒选择场上5个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力500%的法术伤害，并获得该范围内的视野12秒，使命中的友方单位获得2点技力",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "#",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  },
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "攻击命中生命值在80%以上的敌人时，3秒内异客对其造成的伤害提升25%<@ba.talpu>（+5%）</>；在<@ba.kw>生息演算</>中，每10秒选择场上5个目标进行雷击（密集的目标更易被选中），对范围内所有单位造成异客攻击力500%的法术伤害，并获得该范围内的视野12秒，使命中的友方单位获得2点技力",
+                    "talentIndex": 0,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 5,
+                    "prefabKey": "#",
+                    "name": "机理分析",
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/2/parts/2"
+            },
+            {
+              "resKey": "pasngr_equip_3_3_p2",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "11_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "interval",
+                        "value": 10.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/2/parts/3"
+            },
+            {
+              "resKey": "pasngr_equip_3_3_p3",
+              "target": "TALENT",
+              "isToken": false,
+              "validInGameTag": "sandbox",
+              "validInMapTag": null,
+              "addOrOverrideTalentDataBundle": {
+                "candidates": [
+                  {
+                    "displayRangeId": false,
+                    "upgradeDescription": "",
+                    "talentIndex": -1,
+                    "validModeIndices": null,
+                    "unlockCondition": {
+                      "phase": "PHASE_2",
+                      "level": 60
+                    },
+                    "requiredPotentialRank": 0,
+                    "prefabKey": "12_root",
+                    "name": null,
+                    "description": null,
+                    "rangeId": null,
+                    "blackboard": [
+                      {
+                        "key": "max_cnt",
+                        "value": 5.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "atk_scale",
+                        "value": 5.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "sp",
+                        "value": 2.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "root_weight",
+                        "value": 200.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "surround_weight",
+                        "value": 20.0,
+                        "valueStr": null
+                      },
+                      {
+                        "key": "times",
+                        "value": 12.0,
+                        "valueStr": null
+                      }
+                    ],
+                    "tokenKey": null,
+                    "isHideTalent": false
+                  }
+                ]
+              },
+              "overrideTraitDataBundle": {
+                "candidates": null
+              },
+              "ref": "battle_equip#/uniequip_004_pasngr/phases/2/parts/4"
+            }
+          ]
+        }
+      ],
+      "outside_mode_equippability": "not_verified",
+      "outside_mode_attribute_application": "not_verified",
+      "outside_mode_data_only_application": "not_verified"
+    }
+  ],
+  "summary": {
+    "resolved_reference_records": 4,
+    "unresolved_reference_records": 0,
+    "template_module_records": 4,
+    "special_modules": 3
+  },
+  "limits": [
+    "本次解析的是此前盘点列为缺失的引用。模板职业归属来自配置。活动开放情况、装备解锁和战斗行为仍待验证。",
+    "模式条件位于部件，attributeBlackboard 位于阶段。两者在运行时如何共同应用尚待确认。",
+    "逐部件记录 DISPLAY、TALENT_DATA_ONLY 和资源引用，可按 JSON 中的 ref 回查原表。",
+    "限定模式外的装备资格、阶段属性和无标签部件的生效情况均待验证。"
+  ],
+  "core_provenance": {
+    "snapshot": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current",
+    "manifest_path": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current/manifest.json",
+    "manifest_sha256": "35469351f725b6e49efe823a219a5d8ba011425562ef53cc212f7a782079555e",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "repo": "Kengxxiao/ArknightsGameData",
+    "server": "zh_CN",
+    "manifest_status": "retrieved_not_simulated",
+    "tables": {
+      "character": {
+        "path": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current/character.json",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "sha256_verified": true,
+        "bytes": 15587745,
+        "source": {
+          "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/character_table.json",
+          "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/character_table.json",
+          "method": "GET",
+          "retrieved_at": "2026-11-17T08:41:39.231237+00:00",
+          "bytes": 15587745,
+          "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+          "file": "character.json"
+        }
+      },
+      "skill": {
+        "path": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current/skill.json",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "sha256_verified": true,
+        "bytes": 11823193,
+        "source": {
+          "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/skill_table.json",
+          "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/skill_table.json",
+          "method": "GET",
+          "retrieved_at": "2026-11-17T08:41:42.738892+00:00",
+          "bytes": 11823193,
+          "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+          "file": "skill.json"
+        }
+      },
+      "uniequip": {
+        "path": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current/uniequip.json",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "sha256_verified": true,
+        "bytes": 3446627,
+        "source": {
+          "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/uniequip_table.json",
+          "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/uniequip_table.json",
+          "method": "GET",
+          "retrieved_at": "2026-11-17T08:41:43.869429+00:00",
+          "bytes": 3446627,
+          "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+          "file": "uniequip.json"
+        }
+      },
+      "battle_equip": {
+        "path": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current/battle_equip.json",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "sha256_verified": true,
+        "bytes": 5875734,
+        "source": {
+          "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/battle_equip_table.json",
+          "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/battle_equip_table.json",
+          "method": "GET",
+          "retrieved_at": "2026-11-17T08:41:45.241726+00:00",
+          "bytes": 5875734,
+          "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+          "file": "battle_equip.json"
+        }
+      },
+      "range": {
+        "path": "E:/project/arkskill/runs/2026-11-17-phase1/gamedata-current/range.json",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+        "sha256_verified": true,
+        "bytes": 53865,
+        "source": {
+          "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/range_table.json",
+          "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/range_table.json",
+          "method": "GET",
+          "retrieved_at": "2026-11-17T08:41:45.795887+00:00",
+          "bytes": 53865,
+          "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+          "file": "range.json"
+        }
+      }
+    },
+    "commit_response": null,
+    "activity_baseline_verified": false
+  },
+  "patch_source": {
+    "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/char_patch_table.json",
+    "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/char_patch_table.json",
+    "method": "GET",
+    "retrieved_at": "2026-11-17T09:05:57.130760+00:00",
+    "bytes": 49305,
+    "sha256": "f1c48737f63fa1ad1c189a3dd865920b54f062700280984aaf73f737791dc14a",
+    "file": "char_patch_table.json",
+    "path": "E:/project/arkskill/runs/2026-11-17-phase1b/gamedata-extra/char_patch_table.json",
+    "sha256_verified": true,
+    "manifest_path": "E:/project/arkskill/runs/2026-11-17-phase1b/gamedata-extra/manifest.json",
+    "manifest_sha256": "91361b1915e9e36c49828a9649fbdbeed271f0ba8d60a79c58f4b3b08123b2c5"
+  }
+}

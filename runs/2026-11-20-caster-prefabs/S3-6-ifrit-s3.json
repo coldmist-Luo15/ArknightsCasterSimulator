@@ -1,0 +1,363 @@
+{
+  "stage": "S3-6",
+  "squad": {
+    "operator_id": "char_134_ifrit",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 3,
+    "skill_level": 10,
+    "module": "uniequip_003_ifrit",
+    "module_level": 3
+  },
+  "deployment": {
+    "operator_id": "char_134_ifrit",
+    "row": 2,
+    "col": 3,
+    "direction": "UP",
+    "cost_before": 32,
+    "cost_after": 0,
+    "paid": 32,
+    "cost_units_before": 961,
+    "cost_units_after": 1,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 661,
+    "phase": "INPUT",
+    "order": 34,
+    "kind": "deployed"
+  },
+  "cast": {
+    "skill_id": "skchr_ifrit_3",
+    "controller": "CastSkill",
+    "configured_trigger": "MANUAL",
+    "sp_before": 28,
+    "sp_after": 0,
+    "trigger": "MANUAL",
+    "events": [
+      {
+        "kind": "trigger_delivery",
+        "frame": 1404,
+        "phase": "after_tick"
+      },
+      {
+        "kind": "use_skill",
+        "frame": 1404,
+        "route": "switch_to_skill_state"
+      },
+      {
+        "kind": "enter_skill_state",
+        "frame": 1404,
+        "old_state": "idle",
+        "old_attack_exit_calls_interrupt_if_not": false
+      },
+      {
+        "kind": "cast_attempt",
+        "frame": 1404
+      },
+      {
+        "kind": "cast_commit",
+        "frame": 1404
+      },
+      {
+        "kind": "reduce_sp",
+        "frame": 1404,
+        "cost": 28
+      },
+      {
+        "kind": "baked_OnAttack",
+        "frame": 1414,
+        "key": "Skill_2_Begin",
+        "clip": "Skill_2_Begin",
+        "seconds": 0.333333
+      },
+      {
+        "kind": "channel_hit",
+        "frame": 1414,
+        "repeat_interval_seconds": 1.0
+      }
+    ],
+    "cast_frame": 1404,
+    "spell_frame": 1414,
+    "assumptions": [
+      "living_owner",
+      "no_external_timing_changes",
+      "conditions_hold_through_commit",
+      "one_scheduler_resume_per_advancing_tick"
+    ],
+    "abilities": [
+      "ChannelingMeleeAttack",
+      "ThreePartChannelingAnimation",
+      "RangeEffectEmitter",
+      "ChannelingEffectEmitter",
+      "BuffDuringCasting"
+    ],
+    "ability_clock": {
+      "component": -5616444399643296383,
+      "script": "ChannelingMeleeAttack",
+      "phase": "after_tick",
+      "source": {
+        "archive": "lpack_crart1.dat",
+        "member": "chararts/char_134_ifrit.ab",
+        "sha256": "1d36efa331441f59568f5557b9b89ed9c81456c17407d865f34167af5dc6b474",
+        "official_md5": "db7a01ce2daebad9012141da765b986d",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/skins/character/char_134_ifrit/defaultskin.prefab",
+        "root_path_id": 4238896658278556486,
+        "component_path_id": 2582136573098828614,
+        "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+      },
+      "action": "Skill_2_Begin",
+      "baked_sha256": "1dc1a09ce867c8c648905554481beb7529d027cde7ea3e385c90c59044e306a0",
+      "playback_speed": 1.0,
+      "first_key_seconds": 0.333333,
+      "key_sample": 10,
+      "on_attack_keys": 1
+    },
+    "status": "cast_and_first_ability_spell"
+  },
+  "range_cells": [
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      3
+    ]
+  ],
+  "pulse_frames": [
+    1414,
+    1444,
+    1474
+  ],
+  "hits": [
+    {
+      "frame": 1444,
+      "id": "w0-f1-a0-n0",
+      "damage_q32": 6524055065696,
+      "hp_before_q32": 6657199308800,
+      "hp_after_q32": 133144243104,
+      "fire_ep_remaining_q32": 3773042902411,
+      "resistance_delta": -20.0
+    },
+    {
+      "frame": 1474,
+      "id": "w0-f1-a0-n0",
+      "damage_q32": 6524055065696,
+      "hp_before_q32": 133144243104,
+      "hp_after_q32": 0,
+      "fire_ep_remaining_q32": 3773042902411,
+      "resistance_delta": -20.0
+    }
+  ],
+  "self_hp_ticks": [
+    {
+      "frame": 1434,
+      "pure_damage_q32": 161490766720,
+      "hp_after_q32": 7913047749760
+    },
+    {
+      "frame": 1464,
+      "pure_damage_q32": 161490766720,
+      "hp_after_q32": 7751556983040
+    }
+  ],
+  "through_frame": 1474,
+  "owner_hp_q32": 7751556983040,
+  "receiver_events": {
+    "w0-f1-a0-n0": [
+      {
+        "frame": 1444,
+        "kind": "arts_hp",
+        "damage_q32": 6524055065696,
+        "hp_after_q32": 133144243104
+      },
+      {
+        "frame": 1444,
+        "kind": "buildup",
+        "element": "FIRE",
+        "amount_q32": 521924393589,
+        "remaining_ep_q32": 3773042902411
+      },
+      {
+        "frame": 1474,
+        "kind": "arts_hp",
+        "damage_q32": 6524055065696,
+        "hp_after_q32": 0
+      },
+      {
+        "frame": 1474,
+        "kind": "buildup_blocked",
+        "element": "FIRE",
+        "reason": "dead"
+      }
+    ]
+  },
+  "conditions": [
+    "no_prior_damage_or_burn_burst",
+    "no_enemy_or_allied_modifiers",
+    "unblocked_native_wave"
+  ],
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+        "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+        "bytes": 76571
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/excel/range_table.json": {
+        "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+        "bytes": 53865
+      }
+    },
+    "official_prefabs": {
+      "char_134_ifrit": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_134_ifrit.ab",
+        "sha256": "8eb402211a3e552b654557aeb0daaac93ad694af59df6be6a3d10df949403cfe",
+        "official_md5": "ff229ed68e8e07b3e0770db7829e369a",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_134_ifrit.prefab",
+        "root_path_id": -5384473259483269688,
+        "component_path_id": -6755416865669384760
+      },
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -8324436878011476409
+      }
+    },
+    "caster_prefabs": {
+      "char_134_ifrit": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_134_ifrit.ab",
+        "sha256": "8eb402211a3e552b654557aeb0daaac93ad694af59df6be6a3d10df949403cfe",
+        "official_md5": "ff229ed68e8e07b3e0770db7829e369a",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_134_ifrit.prefab",
+        "root_path_id": -5384473259483269688,
+        "component_path_id": -6755416865669384760
+      }
+    },
+    "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      },
+      "enemy_1000_gopro_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro_3.prefab",
+        "root_path_id": -2360042365083952036,
+        "component_path_id": 1319746473696713820
+      },
+      "enemy_1009_lurker": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1009_lurker.prefab",
+        "root_path_id": 3184456938552241084,
+        "component_path_id": 6756068392891526076
+      },
+      "enemy_1034_laxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1034_laxe.prefab",
+        "root_path_id": 8077874325671148666,
+        "component_path_id": -6531019135173821318
+      },
+      "enemy_1023_jmage": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1023_jmage.prefab",
+        "root_path_id": 1930738289709977998,
+        "component_path_id": 1380792268974363022
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -7314494374896478649
+      }
+    }
+  }
+}

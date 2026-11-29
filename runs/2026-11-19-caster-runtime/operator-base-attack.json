@@ -1,0 +1,55 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "field": "Torappu.AttributesData.atk",
+  "field_type": "ObscuredInt",
+  "native_instructions": {
+    "0x43f5320": "sub w10, w20, w8",
+    "0x43f5324": "sub w8, w9, w8",
+    "0x43f5338": "fdiv s0, s0, s1",
+    "0x43f5378": "b #0x431b4c0",
+    "0x431b674": "fsub s0, s0, s9",
+    "0x431b678": "fmul s0, s0, s8",
+    "0x431b67c": "fadd s9, s9, s0",
+    "0x431b68c": "bl #0x431af00",
+    "0x431b030": "tbz w0, #0, #0x431b07c",
+    "0x431b100": "fmov d1, #0.50000000",
+    "0x431b108": "b.ne #0x431b208",
+    "0x431b11c": "tst x8, #1",
+    "0x431b120": "fcsel d8, d0, d1, eq",
+    "0x431b208": "fadd d0, d9, d1",
+    "0x431b20c": "frintm d8, d0",
+    "0x431b228": "fcvtzs w9, d8"
+  },
+  "cases": [
+    {
+      "operator": "char_121_lava",
+      "elite": 1,
+      "level": 10,
+      "lerp": 474.5,
+      "base_attack": 474,
+      "first_impact": 688,
+      "attack_with_trust": 534
+    },
+    {
+      "operator": "char_121_lava",
+      "elite": 1,
+      "level": 28,
+      "lerp": 517.5,
+      "base_attack": 518,
+      "first_impact": 688,
+      "attack_with_trust": 578
+    },
+    {
+      "operator": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 65,
+      "base_attack": 1325
+    },
+    {
+      "operator": "char_4080_lin",
+      "elite": 2,
+      "level": 65,
+      "base_attack": 816
+    }
+  ]
+}

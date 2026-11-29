@@ -1,0 +1,15 @@
+{
+  "stage": "act28side_ex07",
+  "game_package": "CN V079 / 2.7.91",
+  "references": [
+    {"url":"https://prts.wiki/w/CV-EX-7_子弹出膛","rule":"普通行动三台喷口均从 0/50 开始。突袭的额外满技力喷口单独列出。","checked_against":"普通关卡 predefines 与各自技能等级"},
+    {"url":"https://prts.wiki/w/废热喷口","rule":"受伤给设备技力。爆轰选择地面敌人及我方单位，目标实体类别须为 DEFAULT，排除 TRAP_OR_ITEM 类。废热喷口本体是敌方 DEFAULT 类。本关普通配置每跳 200 法伤，敌人减速，刷新时减速幅度不叠加，满足活动能量条件的敌人加 1 点。","checked_against":"sktok_eradio 目标选择器、debuff、damage_with_energy 模板及 trap_124_eradio 本体类别"},
+    {"url":"https://prts.wiki/w/BUFF","rule":"EXTEND 刷新后剩余时间取旧剩余与新时长的较大值。","checked_against":"减速 overrideType=3，V079 枚举 EXTEND=3，Buff._FillRemainingTime 使用 TSMath.Max"},
+    {"url":"https://prts.wiki/w/不义之财","rule":"敌人每持有 1 能量，攻击力加 10%，防御力加 20%；满能过载。","checked_against":"act28side_energy_buff 和 act28side_over_energy_buff 的属性字段"},
+    {"url":"https://prts.wiki/w/匪帮混混头目","rule":"普通，地面，仅阻挡攻击，0/10。基础法抗 0，移动速度 0.9。过载 10 秒，攻速加 120，防御最终乘 2，法抗加 30。","checked_against":"enemy_1353_esabr_2 关卡敌人表及天赋黑板"},
+    {"url":"https://prts.wiki/w/匪帮窃贼头目","rule":"普通，地面，无法阻挡，不攻击，0/5。过载 10 秒，攻速加 120，防御最终乘 2，法抗加 30。","checked_against":"enemy_1354_eghost_2 关卡敌人表与天赋黑板"},
+    {"url":"https://prts.wiki/w/护障·P","rule":"飞行，不攻击。半径 2.5 内其他默认类或装置类敌人的法抗加 30，同类效果不叠加；不能作为喷口地面目标。","checked_against":"enemy_1355_mrfly_2 登场与地面选择器；光环由独立敌方光环模块处理"},
+    {"url":"https://prts.wiki/w/匪帮斧手头目","rule":"精英，0/20。未过载时每 2 秒向半径 2.2 内其他持能且未过载的有效敌人各夺取 1 点。免受夺取。过载 20 秒。","checked_against":"关卡敌人名单，未纳入早期两个普通敌人的能量轨迹"},
+    {"url":"https://prts.wiki/w/匪帮轰击者头目","rule":"精英，25/30。未过载时每 5 秒消耗 1 能量，未阻挡时可以远程打主目标并波及周围八格；过载 20 秒。","checked_against":"关卡敌人名单，未纳入开局喷口无外源回技的结论"}
+  ]
+}

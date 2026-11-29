@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-11-18T07:51:30.300078+00:00",
+  "source": "Kengxxiao/ArknightsGameData community CN data export",
+  "commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "version_label_in_commit": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+  "gamedata_tree": "991c3c2ea4cbd57ae6f9984312b3d1a6b5366546",
+  "gamedata_tree_api": "https://api.github.com/repos/Kengxxiao/ArknightsGameData/git/trees/991c3c2ea4cbd57ae6f9984312b3d1a6b5366546?recursive=1",
+  "archive": {
+    "url": "https://codeload.github.com/Kengxxiao/ArknightsGameData/tar.gz/7e560050b03c34661db1d322d008733072352b2a",
+    "path": "pinned-source.tar.gz",
+    "bytes": 80970302,
+    "sha256": "e23cb15fa6d85c30b0249efeee77ea6b9819cd9e9af9750c50981b68a2bb8797"
+  },
+  "index": {
+    "path": "files.jsonl",
+    "sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74"
+  },
+  "subtrees": {
+    "[uc]lua": {
+      "files": 594,
+      "bytes": 1688787
+    },
+    "art": {
+      "files": 5,
+      "bytes": 512374
+    },
+    "bakemuzzledata": {
+      "files": 3771,
+      "bytes": 284982396
+    },
+    "battle": {
+      "files": 7,
+      "bytes": 31396173
+    },
+    "buff_table.json": {
+      "files": 1,
+      "bytes": 179395
+    },
+    "building": {
+      "files": 2,
+      "bytes": 1924208
+    },
+    "excel": {
+      "files": 59,
+      "bytes": 156180444
+    },
+    "levels": {
+      "files": 4131,
+      "bytes": 557724273
+    },
+    "levelscripts": {
+      "files": 3,
+      "bytes": 37662
+    },
+    "story": {
+      "files": 5894,
+      "bytes": 68933288
+    }
+  },
+  "gamedata_files": 14467,
+  "gamedata_bytes": 1103559000,
+  "adjacent_resource_index": {
+    "path": "zh_CN/resource_manifest_idx.json",
+    "bytes": 49365880,
+    "git_blob": "8149f293f24d2c9c3dae5d36e7f908abb714d43d",
+    "sha256": "9cdd76f1c0d88727016f3a3593b913fc84f3fd85d36c42e7589033a3c011c55e"
+  },
+  "verified": "All expected files by Git blob OID and size, local reread by SHA-256, exact local path set."
+}

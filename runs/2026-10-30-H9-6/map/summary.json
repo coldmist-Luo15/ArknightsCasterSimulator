@@ -1,0 +1,47 @@
+{
+  "requested_map": "H9-6",
+  "site_url": "http://lutonada.online/?id=H9-6",
+  "stage": {
+    "id": "H9-6",
+    "operation": "H9-6",
+    "levelId": "obt/hard/level_hard_09-06",
+    "name": "急雨行动-3",
+    "description": "当鬼魂从帝国庞大的暗影中爬出，它们的怒火绝不会轻易平息。守住自己的位置，再一次迎接来自蔓德拉和深池战士的复仇吧。\\n<@lv.item><破碎支柱></>可以被相邻干员击倒，对倒下方向的两格造成真实伤害并生成阻挡路线的废墟",
+    "hasChallenge": false
+  },
+  "groups": [
+    "主线关卡",
+    "风暴瞭望"
+  ],
+  "level_id": "obt/hard/level_hard_09-06",
+  "source_version": "not_provided_by_site",
+  "raw_options": {
+    "characterLimit": 9,
+    "maxLifePoint": 2,
+    "initialCost": 10,
+    "maxCost": 99,
+    "costIncreaseTime": 1.0,
+    "moveMultiplier": 0.5,
+    "steeringEnabled": true,
+    "isTrainingLevel": false,
+    "isHardTrainingLevel": false,
+    "isPredefinedCardsSelectable": false,
+    "maxPlayTime": -1.0,
+    "functionDisableMask": "NONE",
+    "configBlackBoard": null
+  },
+  "rows": 9,
+  "columns": 12,
+  "route_entries": 60,
+  "extra_route_entries": 0,
+  "wave_entries": 2,
+  "enemy_ref_entries": 14,
+  "enemy_response_entries": 14,
+  "matrix_selection": {
+    "status": "no_matrix_choices",
+    "selected_ids": []
+  },
+  "other_selection_data_present": false,
+  "input_url_parameters": {},
+  "scope": "raw acquisition only; overrides, modifiers and combat are not evaluated"
+}

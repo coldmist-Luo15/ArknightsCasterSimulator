@@ -1,0 +1,74 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\volcano_decoy.py", line 17, in trial
+    cache[key]=q,Checkpoint(q,8000)
+                 ~~~~~~~~~~^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 12, in __init__
+    report=self.prefix.run()
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476, in run
+    self.player(a)
+    ~~~~~~~~~~~^^^
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402, in player
+    self.deploy(a)
+    ~~~~~~~~~~~^^^
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355, in deploy
+    actor.handler=factory(self,actor)
+                  ~~~~~~~^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\recal_wolves.py", line 106, in __init__
+    LapplandAttacks.__init__(self, battle.tables, actor.card, ev, scene, SimpleNamespace(stats={}), battle.events, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\lappland_stage.py", line 51, in __init__
+    self.start_attack=self.start+_birth(tables,card,evidence,self.view)["born_exit_update"]+1
+                                 ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\marcil_deploy.py", line 118, in _birth
+    tables._prefab_data[skin_key] = read_skin_actions(tables,"chararts/"+uid+".ab","defaultskin",("Born",))
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\animation_assets.py", line 42, in read_skin_actions
+    raw, source = tables.verified_bundle(member)
+                  ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\volcano_decoy.py", line 10, in <lambda>
+    tables.verified_bundle=lambda member:checked if member==key else read_bundle(member)
+                                                                     ~~~~~~~~~~~^^^^^^^^
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 181, in verified_bundle
+    raw = archive.read(member)
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 1622, in read
+    return fp.read()
+           ~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 1022, in read
+    buf += self._read1(self.MAX_N)
+           ~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 1126, in _read1
+    self._update_crc(data)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 1054, in _update_crc
+    raise BadZipFile("Bad CRC-32 for file %r" % self.name)
+zipfile.BadZipFile: Bad CRC-32 for file 'chararts/char_1038_whitw2.ab'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\volcano_decoy.py", line 73, in <module>
+    for v,q in pool.map(trial,[job for job in jobs if job[0] not in done],chunksize=4):
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 620, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+zipfile.BadZipFile: Bad CRC-32 for file 'chararts/char_1038_whitw2.ab'

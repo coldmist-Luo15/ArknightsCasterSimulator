@@ -1,0 +1,48 @@
+{
+  "stage": "act28side_ex07",
+  "cast_start": 691,
+  "baked_event": 708,
+  "uninterrupted_gain": 709,
+  "cases": [
+    {
+      "stop_input_frame": 708,
+      "normal_at_stop": 0,
+      "extra_at_stop": 0,
+      "canceled_pending_spell": true,
+      "next_cast_start": 708,
+      "next_cast_speed": 100,
+      "next_gain": 729,
+      "next_storage": [
+        1,
+        0
+      ]
+    },
+    {
+      "stop_input_frame": 709,
+      "normal_at_stop": 0,
+      "extra_at_stop": 0,
+      "canceled_pending_spell": true,
+      "next_cast_start": 709,
+      "next_cast_speed": 100,
+      "next_gain": 730,
+      "next_storage": [
+        1,
+        0
+      ]
+    },
+    {
+      "stop_input_frame": 710,
+      "normal_at_stop": 0,
+      "extra_at_stop": 1,
+      "canceled_pending_spell": false,
+      "next_cast_start": 710,
+      "next_cast_speed": 100,
+      "next_gain": 731,
+      "next_storage": [
+        1,
+        1
+      ]
+    }
+  ],
+  "scope": "完整场景输入，仅改变关技按键。相邻两帧的变体由模型运行，原片只含原来的关技手法。"
+}

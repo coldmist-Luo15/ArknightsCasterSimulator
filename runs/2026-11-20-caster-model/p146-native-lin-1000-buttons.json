@@ -1,0 +1,16 @@
+{
+  "reference": "runs/2026-11-20-mode-replay/p146-cancel-and-storage-replay.json.gz",
+  "first_seed": 0,
+  "replay": {
+    "through_frame": 6560,
+    "first_button_divergence": {
+      "5814": 881,
+      "matched_through_reference_horizon": 119
+    }
+  },
+  "benchmark": {
+    "count": 1000,
+    "rng": "native_Lin_hits_only",
+    "elapsed_seconds": 0.328
+  }
+}

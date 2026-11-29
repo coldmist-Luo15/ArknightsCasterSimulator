@@ -1,0 +1,3395 @@
+{
+  "stage_id": "level_recalrune_01-03",
+  "score": 24,
+  "squad_size": 7,
+  "rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_b",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_costrecovery_2",
+    "global_pcharnum_3",
+    "char_exclude_tavasn_3"
+  ],
+  "battle_random_seed": 0,
+  "through_frame": 3984,
+  "stop": "stage_defeat",
+  "remaining_life": 0,
+  "dp": 27,
+  "scheduled": 64,
+  "spawned": 20,
+  "kills": 10,
+  "events": [
+    {
+      "frame": 0,
+      "kind": "spawn",
+      "target": "w0-f0-a3-n0",
+      "enemy": "enemy_1042_frostd",
+      "route": 3
+    },
+    {
+      "frame": 1,
+      "kind": "spawn",
+      "target": "w0-f0-a9-n0",
+      "enemy": "enemy_1112_emppnt_2",
+      "route": 9
+    },
+    {
+      "frame": 2,
+      "kind": "spawn",
+      "target": "w0-f0-a2-n0",
+      "enemy": "enemy_1042_frostd",
+      "route": 2
+    },
+    {
+      "frame": 4,
+      "kind": "spawn",
+      "target": "w0-f0-a1-n0",
+      "enemy": "enemy_1042_frostd",
+      "route": 1
+    },
+    {
+      "frame": 98,
+      "kind": "spawn",
+      "target": "w0-f1-a2-n0",
+      "enemy": "enemy_1037_lunsbr",
+      "route": 12
+    },
+    {
+      "frame": 99,
+      "kind": "spawn",
+      "target": "w0-f1-a1-n0",
+      "enemy": "enemy_1037_lunsbr",
+      "route": 11
+    },
+    {
+      "frame": 100,
+      "kind": "spawn",
+      "target": "w0-f1-a0-n0",
+      "enemy": "enemy_1037_lunsbr",
+      "route": 10
+    },
+    {
+      "frame": 433,
+      "kind": "spawn",
+      "target": "w0-f1-a3-n0",
+      "enemy": "enemy_1037_lunsbr",
+      "route": 13
+    },
+    {
+      "frame": 704,
+      "kind": "spawn",
+      "target": "w0-f1-a4-n0",
+      "enemy": "enemy_1037_lunsbr",
+      "route": 14
+    },
+    {
+      "frame": 721,
+      "kind": "deploy",
+      "operator_id": "char_1046_sbell2",
+      "instance_id": "char_1046_sbell2",
+      "paid": 22,
+      "dp": 0,
+      "row": 5,
+      "col": 6,
+      "direction": "RIGHT"
+    },
+    {
+      "frame": 721,
+      "kind": "player_input",
+      "action": {
+        "frame": 721,
+        "operator_id": "char_1046_sbell2",
+        "row": 5,
+        "col": 6,
+        "direction": "RIGHT"
+      },
+      "dp_before": 22,
+      "dp_after": 0,
+      "cost_bar": {
+        "dp": 22,
+        "natural_gains": 12,
+        "frame_in_cycle": 0,
+        "cycle_length": 60,
+        "ruler_display": "0/59"
+      }
+    },
+    {
+      "frame": 722,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a2-n0",
+      "hp_after": 8581.738425286952,
+      "damage": 1018.2615747130476
+    },
+    {
+      "frame": 784,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a1-n0",
+      "hp_after": 8553.712877933867,
+      "damage": 1046.2871220661327
+    },
+    {
+      "frame": 795,
+      "kind": "spawn",
+      "target": "w0-f1-a4-n1",
+      "enemy": "enemy_1037_lunsbr",
+      "route": 14
+    },
+    {
+      "frame": 800,
+      "kind": "snow_tile_leave",
+      "target": "w0-f1-a1-n0",
+      "tile": [
+        3,
+        6
+      ],
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 800,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a1-n0",
+      "hp_after": 7507.425755867735,
+      "damage": 1046.2871220661327
+    },
+    {
+      "frame": 821,
+      "kind": "snow_tile_leave",
+      "target": "w0-f1-a2-n0",
+      "tile": [
+        4,
+        6
+      ],
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 821,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a2-n0",
+      "hp_after": 7535.45130322082,
+      "damage": 1046.2871220661327
+    },
+    {
+      "frame": 830,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a1-n0",
+      "layers": 0,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 871,
+      "kind": "snow_growth",
+      "tiles": 9,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 875,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a1-n0",
+      "layers": 1,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 881,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a2-n0",
+      "layers": 2,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 900,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a0-n0",
+      "hp_after": 8525.68733058055,
+      "damage": 1074.3126694194507
+    },
+    {
+      "frame": 901,
+      "kind": "snow_tile_leave",
+      "target": "w0-f1-a1-n0",
+      "tile": [
+        4,
+        6
+      ],
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 901,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a1-n0",
+      "hp_after": 6433.113086448284,
+      "damage": 1074.3126694194507
+    },
+    {
+      "frame": 903,
+      "kind": "snow_tile_leave",
+      "target": "w0-f1-a2-n0",
+      "tile": [
+        4,
+        7
+      ],
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 903,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a2-n0",
+      "hp_after": 6461.138633801369,
+      "damage": 1074.3126694194507
+    },
+    {
+      "frame": 916,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a1-n0",
+      "layers": 0,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 970,
+      "kind": "skill_button",
+      "sp": 50,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 970,
+      "kind": "player_input",
+      "action": {
+        "frame": 970,
+        "operator_id": "char_1046_sbell2",
+        "kind": "skill"
+      },
+      "dp_before": 4,
+      "dp_after": 4,
+      "cost_bar": {
+        "dp": 4,
+        "natural_gains": 16,
+        "frame_in_cycle": 9,
+        "cycle_length": 60,
+        "ruler_display": "9/59"
+      }
+    },
+    {
+      "frame": 974,
+      "kind": "snow_tile_leave",
+      "target": "w0-f1-a1-n0",
+      "tile": [
+        4,
+        7
+      ],
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 974,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a1-n0",
+      "hp_after": 5358.800417028833,
+      "damage": 1074.3126694194507
+    },
+    {
+      "frame": 977,
+      "kind": "spawn",
+      "target": "w0-f2-a0-n0",
+      "enemy": "enemy_1029_shdsbr",
+      "route": 15
+    },
+    {
+      "frame": 980,
+      "kind": "skill_cast",
+      "sp": 0,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 981,
+      "kind": "mode_switch",
+      "attraction": {
+        "w0-f0-a3-n0": {
+          "status": "not_selected"
+        },
+        "w0-f0-a9-n0": {
+          "status": "not_selected"
+        },
+        "w0-f0-a2-n0": {
+          "status": "selected",
+          "destination": [
+            5,
+            5
+          ],
+          "expiry_frame": 1282,
+          "seconds": 10.0
+        },
+        "w0-f0-a1-n0": {
+          "status": "selected",
+          "destination": [
+            5,
+            7
+          ],
+          "expiry_frame": 1282,
+          "seconds": 10.0
+        },
+        "w0-f1-a2-n0": {
+          "status": "selected",
+          "destination": [
+            5,
+            7
+          ],
+          "expiry_frame": 1282,
+          "seconds": 10.0
+        },
+        "w0-f1-a1-n0": {
+          "status": "selected",
+          "destination": [
+            5,
+            7
+          ],
+          "expiry_frame": 1282,
+          "seconds": 10.0
+        },
+        "w0-f1-a0-n0": {
+          "status": "selected",
+          "destination": [
+            4,
+            6
+          ],
+          "expiry_frame": 1282,
+          "seconds": 10.0
+        },
+        "w0-f1-a3-n0": {
+          "status": "not_selected"
+        },
+        "w0-f1-a4-n0": {
+          "status": "not_selected"
+        },
+        "w0-f1-a4-n1": {
+          "status": "not_selected"
+        },
+        "w0-f2-a0-n0": {
+          "status": "not_selected"
+        }
+      },
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 981,
+      "kind": "snow_attraction",
+      "target": "w0-f0-a2-n0",
+      "goal": [
+        5,
+        5
+      ],
+      "until": 1282
+    },
+    {
+      "frame": 981,
+      "kind": "snow_attraction",
+      "target": "w0-f0-a1-n0",
+      "goal": [
+        5,
+        7
+      ],
+      "until": 1282
+    },
+    {
+      "frame": 981,
+      "kind": "snow_attraction",
+      "target": "w0-f1-a2-n0",
+      "goal": [
+        5,
+        7
+      ],
+      "until": 1282
+    },
+    {
+      "frame": 981,
+      "kind": "snow_attraction",
+      "target": "w0-f1-a1-n0",
+      "goal": [
+        5,
+        7
+      ],
+      "until": 1282
+    },
+    {
+      "frame": 981,
+      "kind": "snow_attraction",
+      "target": "w0-f1-a0-n0",
+      "goal": [
+        4,
+        6
+      ],
+      "until": 1282
+    },
+    {
+      "frame": 1002,
+      "kind": "snow_tile_leave",
+      "target": "w0-f1-a0-n0",
+      "tile": [
+        3,
+        6
+      ],
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1003,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 54655.577847357374,
+      "damage": 3844.4221526426263
+    },
+    {
+      "frame": 1003,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a2-n0",
+      "hp_after": 1655.6109429982025,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1003,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a1-n0",
+      "hp_after": 553.2727262256667,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1003,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a0-n0",
+      "hp_after": 3720.159639777383,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1003,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 54655.577847357374,
+      "damage": 3844.4221526426263
+    },
+    {
+      "frame": 1025,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1025,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a0-n0",
+      "hp_after": 1779.465781594161,
+      "damage": 1940.693858183222
+    },
+    {
+      "frame": 1034,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a1-n0",
+      "layers": 3,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1038,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a2-n0",
+      "layers": 3,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1065,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a3-n0",
+      "hp_after": 7659.306141816778,
+      "damage": 1940.693858183222
+    },
+    {
+      "frame": 1070,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1079,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a1-n0",
+      "layers": 4,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1080,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a3-n0",
+      "layers": 2,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1083,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a2-n0",
+      "layers": 4,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1085,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a0-n0",
+      "layers": 2,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1095,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 50811.15569471475,
+      "damage": 3844.4221526426263
+    },
+    {
+      "frame": 1095,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a2-n0",
+      "hp_after": 0.0,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1095,
+      "kind": "enemy_killed",
+      "target": "w0-f1-a2-n0",
+      "enemy": "enemy_1037_lunsbr"
+    },
+    {
+      "frame": 1095,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a1-n0",
+      "hp_after": 0.0,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1095,
+      "kind": "enemy_killed",
+      "target": "w0-f1-a1-n0",
+      "enemy": "enemy_1037_lunsbr"
+    },
+    {
+      "frame": 1095,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 50811.15569471475,
+      "damage": 3844.4221526426263
+    },
+    {
+      "frame": 1095,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a0-n0",
+      "hp_after": 0.0,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1095,
+      "kind": "enemy_killed",
+      "target": "w0-f1-a0-n0",
+      "enemy": "enemy_1037_lunsbr"
+    },
+    {
+      "frame": 1095,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a3-n0",
+      "hp_after": 2853.7784510136116,
+      "damage": 4805.5276908031665
+    },
+    {
+      "frame": 1115,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1125,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a3-n0",
+      "layers": 3,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1130,
+      "kind": "spawn",
+      "target": "w0-f2-a1-n0",
+      "enemy": "enemy_1029_shdsbr",
+      "route": 16
+    },
+    {
+      "frame": 1131,
+      "kind": "spawn",
+      "target": "w0-f2-a2-n0",
+      "enemy": "enemy_1029_shdsbr",
+      "route": 17
+    },
+    {
+      "frame": 1160,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1170,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a3-n0",
+      "layers": 4,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1175,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a4-n0",
+      "hp_after": 7709.932937133126,
+      "damage": 1890.067062866874
+    },
+    {
+      "frame": 1187,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 47067.022813670104,
+      "damage": 3744.132881044643
+    },
+    {
+      "frame": 1187,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 47067.022813670104,
+      "damage": 3744.132881044643
+    },
+    {
+      "frame": 1187,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a3-n0",
+      "hp_after": 0.0,
+      "damage": 4680.1661013057455
+    },
+    {
+      "frame": 1187,
+      "kind": "enemy_killed",
+      "target": "w0-f1-a3-n0",
+      "enemy": "enemy_1037_lunsbr"
+    },
+    {
+      "frame": 1187,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a4-n0",
+      "hp_after": 3029.7668358273804,
+      "damage": 4680.1661013057455
+    },
+    {
+      "frame": 1205,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1220,
+      "kind": "snow_slow_stacks",
+      "target": "w0-f1-a4-n0",
+      "layers": 5,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1250,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1266,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a4-n1",
+      "hp_after": 7709.932937133126,
+      "damage": 1890.067062866874
+    },
+    {
+      "frame": 1279,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 43322.88993262546,
+      "damage": 3744.132881044643
+    },
+    {
+      "frame": 1279,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 43322.88993262546,
+      "damage": 3744.132881044643
+    },
+    {
+      "frame": 1279,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a4-n1",
+      "hp_after": 3029.7668358273804,
+      "damage": 4680.1661013057455
+    },
+    {
+      "frame": 1279,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a4-n0",
+      "hp_after": 0.0,
+      "damage": 4680.1661013057455
+    },
+    {
+      "frame": 1279,
+      "kind": "enemy_killed",
+      "target": "w0-f1-a4-n0",
+      "enemy": "enemy_1037_lunsbr"
+    },
+    {
+      "frame": 1296,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1341,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1371,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 39679.0463231788,
+      "damage": 3643.8436094466597
+    },
+    {
+      "frame": 1371,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 39679.0463231788,
+      "damage": 3643.8436094466597
+    },
+    {
+      "frame": 1371,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f1-a4-n1",
+      "hp_after": 0.0,
+      "damage": 4554.804511808325
+    },
+    {
+      "frame": 1371,
+      "kind": "enemy_killed",
+      "target": "w0-f1-a4-n1",
+      "enemy": "enemy_1037_lunsbr"
+    },
+    {
+      "frame": 1386,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1431,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1462,
+      "kind": "spawn",
+      "target": "w0-f2-a3-n0",
+      "enemy": "enemy_1029_shdsbr",
+      "route": 18
+    },
+    {
+      "frame": 1463,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 36135.491985330125,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1463,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 36135.491985330125,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1476,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1521,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1555,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 32591.93764748145,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1555,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 32591.93764748145,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1566,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1611,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1647,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 29048.383309632773,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1647,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 29048.383309632773,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1656,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1701,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1738,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a0-n0",
+      "hp_after": 4310.559732449474,
+      "damage": 1839.4402675505262
+    },
+    {
+      "frame": 1739,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 25404.539700186113,
+      "damage": 3643.8436094466597
+    },
+    {
+      "frame": 1739,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 25404.539700186113,
+      "damage": 3643.8436094466597
+    },
+    {
+      "frame": 1739,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a0-n0",
+      "hp_after": 0.0,
+      "damage": 4554.804511808325
+    },
+    {
+      "frame": 1739,
+      "kind": "enemy_killed",
+      "target": "w0-f2-a0-n0",
+      "enemy": "enemy_1029_shdsbr"
+    },
+    {
+      "frame": 1746,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1791,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1831,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 21860.985362337437,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1831,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 21860.985362337437,
+      "damage": 3543.5543378486764
+    },
+    {
+      "frame": 1836,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1855,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a1-n0",
+      "hp_after": 4310.559732449474,
+      "damage": 1839.4402675505262
+    },
+    {
+      "frame": 1856,
+      "kind": "spawn",
+      "target": "w0-f3-a1-n0",
+      "enemy": "enemy_1038_lunmag_2",
+      "route": 20
+    },
+    {
+      "frame": 1881,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1923,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 18116.852481292794,
+      "damage": 3744.132881044643
+    },
+    {
+      "frame": 1923,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 18116.852481292794,
+      "damage": 3744.132881044643
+    },
+    {
+      "frame": 1923,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a1-n0",
+      "hp_after": 0.0,
+      "damage": 4680.1661013057455
+    },
+    {
+      "frame": 1923,
+      "kind": "enemy_killed",
+      "target": "w0-f2-a1-n0",
+      "enemy": "enemy_1029_shdsbr"
+    },
+    {
+      "frame": 1923,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a2-n0",
+      "hp_after": 1469.8338986942545,
+      "damage": 4680.1661013057455
+    },
+    {
+      "frame": 1926,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 1926,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a2-n0",
+      "hp_after": 0.0,
+      "damage": 1839.4402675505262
+    },
+    {
+      "frame": 1926,
+      "kind": "enemy_killed",
+      "target": "w0-f2-a2-n0",
+      "enemy": "enemy_1029_shdsbr"
+    },
+    {
+      "frame": 1971,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 2015,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 14473.008871846134,
+      "damage": 3643.8436094466597
+    },
+    {
+      "frame": 2015,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 14473.008871846134,
+      "damage": 3643.8436094466597
+    },
+    {
+      "frame": 2015,
+      "kind": "sbell_area_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a3-n0",
+      "hp_after": 1595.1954881916754,
+      "damage": 4554.804511808325
+    },
+    {
+      "frame": 2016,
+      "kind": "snow_growth",
+      "tiles": 12,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "frame": 2016,
+      "kind": "snow_entry_arts",
+      "operator_id": "char_1046_sbell2",
+      "target": "w0-f2-a3-n0",
+      "hp_after": 0.0,
+      "damage": 1839.4402675505262
+    },
+    {
+      "frame": 2016,
+      "kind": "enemy_killed",
+      "target": "w0-f2-a3-n0",
+      "enemy": "enemy_1029_shdsbr"
+    },
+    {
+      "frame": 2030,
+      "kind": "withdraw",
+      "operator_id": "char_1046_sbell2",
+      "dp": 32
+    },
+    {
+      "frame": 2030,
+      "kind": "player_input",
+      "action": {
+        "frame": 2030,
+        "operator_id": "char_1046_sbell2",
+        "kind": "withdraw"
+      },
+      "dp_before": 21,
+      "dp_after": 32,
+      "cost_bar": {
+        "dp": 21,
+        "natural_gains": 33,
+        "frame_in_cycle": 49,
+        "cycle_length": 60,
+        "ruler_display": "49/59"
+      }
+    },
+    {
+      "frame": 2033,
+      "kind": "deploy",
+      "operator_id": "char_4133_logos",
+      "instance_id": "char_4133_logos",
+      "paid": 19,
+      "dp": 13,
+      "row": 2,
+      "col": 5,
+      "direction": "UP"
+    },
+    {
+      "frame": 2033,
+      "kind": "player_input",
+      "action": {
+        "frame": 2033,
+        "operator_id": "char_4133_logos",
+        "row": 2,
+        "col": 5,
+        "direction": "UP"
+      },
+      "dp_before": 32,
+      "dp_after": 13,
+      "cost_bar": {
+        "dp": 32,
+        "natural_gains": 33,
+        "frame_in_cycle": 52,
+        "cycle_length": 60,
+        "ruler_display": "52/59"
+      }
+    },
+    {
+      "frame": 2065,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0"
+      ],
+      "release_frame": 2081,
+      "action": "Attack"
+    },
+    {
+      "frame": 2081,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 2
+    },
+    {
+      "frame": 2081,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2081,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 1,
+      "first_move_frame": 2084
+    },
+    {
+      "frame": 2087,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 177953469661,
+      "remaining_ep_q32": 4117013826339
+    },
+    {
+      "frame": 2087,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 57982.08722740109,
+      "damage": 517.9127725989092
+    },
+    {
+      "frame": 2090,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 74805822715,
+      "remaining_ep_q32": 4220161473285
+    },
+    {
+      "frame": 2090,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 14255.295268832007,
+      "damage": 217.71360301412642
+    },
+    {
+      "frame": 2099,
+      "kind": "spawn",
+      "target": "w0-f3-a0-n0",
+      "enemy": "enemy_1041_lazerd",
+      "route": 19
+    },
+    {
+      "frame": 2161,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0"
+      ],
+      "release_frame": 2177,
+      "action": "Attack_2"
+    },
+    {
+      "frame": 2177,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 2
+    },
+    {
+      "frame": 2177,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": false
+    },
+    {
+      "frame": 2186,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 74805822715,
+      "remaining_ep_q32": 4145355650570
+    },
+    {
+      "frame": 2186,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 14037.581665817881,
+      "damage": 217.71360301412642
+    },
+    {
+      "frame": 2257,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0"
+      ],
+      "release_frame": 2273,
+      "action": "Attack"
+    },
+    {
+      "frame": 2273,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 2
+    },
+    {
+      "frame": 2273,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2273,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 3,
+      "first_move_frame": 2279
+    },
+    {
+      "frame": 2282,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 74805822715,
+      "remaining_ep_q32": 4070549827855
+    },
+    {
+      "frame": 2282,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 13819.868062803755,
+      "damage": 217.71360301412642
+    },
+    {
+      "frame": 2283,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 177953469661,
+      "remaining_ep_q32": 3939060356678
+    },
+    {
+      "frame": 2283,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 57464.17445480218,
+      "damage": 517.9127725989092
+    },
+    {
+      "frame": 2353,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0"
+      ],
+      "release_frame": 2369,
+      "action": "Attack_2"
+    },
+    {
+      "frame": 2369,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 2
+    },
+    {
+      "frame": 2369,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": false
+    },
+    {
+      "frame": 2378,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 74805822715,
+      "remaining_ep_q32": 3995744005140
+    },
+    {
+      "frame": 2378,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 13602.154459789628,
+      "damage": 217.71360301412642
+    },
+    {
+      "frame": 2449,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0"
+      ],
+      "release_frame": 2465,
+      "action": "Attack"
+    },
+    {
+      "frame": 2465,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 2
+    },
+    {
+      "frame": 2465,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2465,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 5,
+      "first_move_frame": 2472
+    },
+    {
+      "frame": 2473,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 177953469661,
+      "remaining_ep_q32": 3761106887017
+    },
+    {
+      "frame": 2473,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 56946.26168220327,
+      "damage": 517.9127725989092
+    },
+    {
+      "frame": 2474,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 74805822715,
+      "remaining_ep_q32": 3920938182425
+    },
+    {
+      "frame": 2474,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 13384.440856775502,
+      "damage": 217.71360301412642
+    },
+    {
+      "frame": 2490,
+      "kind": "skill_pressed",
+      "operator_id": "char_4133_logos",
+      "skill": 3,
+      "mode_frame": 2496,
+      "end_frame": 3396
+    },
+    {
+      "frame": 2490,
+      "kind": "player_input",
+      "action": {
+        "frame": 2490,
+        "operator_id": "char_4133_logos",
+        "kind": "skill"
+      },
+      "dp_before": 21,
+      "dp_after": 21,
+      "cost_bar": {
+        "dp": 21,
+        "natural_gains": 41,
+        "frame_in_cycle": 29,
+        "cycle_length": 60,
+        "ruler_display": "29/59"
+      }
+    },
+    {
+      "frame": 2493,
+      "kind": "spawn",
+      "target": "w0-f4-a0-n0",
+      "enemy": "enemy_1105_tyokai_2",
+      "route": 21
+    },
+    {
+      "frame": 2497,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0",
+        "w0-f0-a3-n0"
+      ],
+      "release_frame": 2518,
+      "action": "Skill_3_Attack"
+    },
+    {
+      "frame": 2518,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 12
+    },
+    {
+      "frame": 2518,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2518,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 2,
+      "first_move_frame": 2520
+    },
+    {
+      "frame": 2518,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 13
+    },
+    {
+      "frame": 2518,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": false
+    },
+    {
+      "frame": 2522,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 742895992330,
+      "remaining_ep_q32": 3018210894687
+    },
+    {
+      "frame": 2522,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 54784.14973309892,
+      "damage": 2162.11194910435
+    },
+    {
+      "frame": 2525,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 498756576800,
+      "remaining_ep_q32": 2519454317887
+    },
+    {
+      "frame": 2525,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 53332.577015615534,
+      "damage": 1451.5727174833883
+    },
+    {
+      "frame": 2529,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 222868806555,
+      "remaining_ep_q32": 3698069375870
+    },
+    {
+      "frame": 2529,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 12735.807246269891,
+      "damage": 648.6336105056107
+    },
+    {
+      "frame": 2593,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0",
+        "w0-f0-a3-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 2614,
+      "action": "Skill_3_Attack"
+    },
+    {
+      "frame": 2614,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 14
+    },
+    {
+      "frame": 2614,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2614,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "mount": 5,
+      "first_move_frame": 2624
+    },
+    {
+      "frame": 2614,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 15
+    },
+    {
+      "frame": 2614,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": false
+    },
+    {
+      "frame": 2614,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "mount": 16
+    },
+    {
+      "frame": 2614,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": false
+    },
+    {
+      "frame": 2621,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 742895992330,
+      "remaining_ep_q32": 1776558325557
+    },
+    {
+      "frame": 2621,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 51170.465066511184,
+      "damage": 2162.11194910435
+    },
+    {
+      "frame": 2623,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 222868806555,
+      "remaining_ep_q32": 3475200569315
+    },
+    {
+      "frame": 2623,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 12087.17363576428,
+      "damage": 648.6336105056107
+    },
+    {
+      "frame": 2625,
+      "kind": "buildup",
+      "target": "w0-f3-a0-n0",
+      "element": "DARK",
+      "amount_q32": 417878995685,
+      "remaining_ep_q32": 3877088300315
+    },
+    {
+      "frame": 2625,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 23083.812028628774,
+      "damage": 1216.187971371226
+    },
+    {
+      "frame": 2631,
+      "kind": "buildup",
+      "target": "w0-f3-a0-n0",
+      "element": "DARK",
+      "amount_q32": 280550574450,
+      "remaining_ep_q32": 3596537725865
+    },
+    {
+      "frame": 2631,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 22267.30237504444,
+      "damage": 816.5096535843331
+    },
+    {
+      "frame": 2677,
+      "kind": "enemy_attack_start",
+      "source": "w0-f3-a0-n0",
+      "enemy": "enemy_1041_lazerd",
+      "attack": "spell",
+      "targets": [
+        "char_4133_logos"
+      ],
+      "release_frame": 2684,
+      "ready_frame": 2742
+    },
+    {
+      "frame": 2684,
+      "kind": "enemy_spell_release",
+      "source": "w0-f3-a0-n0",
+      "target": "char_4133_logos"
+    },
+    {
+      "frame": 2689,
+      "kind": "logos_attack_start",
+      "operator_id": "char_4133_logos",
+      "targets": [
+        "w0-f0-a2-n0",
+        "w0-f0-a3-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 2710,
+      "action": "Skill_3_Attack"
+    },
+    {
+      "frame": 2710,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "mount": 17
+    },
+    {
+      "frame": 2710,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2710,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "mount": 2,
+      "first_move_frame": 2715
+    },
+    {
+      "frame": 2710,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 12
+    },
+    {
+      "frame": 2710,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": true
+    },
+    {
+      "frame": 2710,
+      "kind": "logos_talent_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "mount": 0,
+      "first_move_frame": 2714
+    },
+    {
+      "frame": 2710,
+      "kind": "logos_projectile_release",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "mount": 13
+    },
+    {
+      "frame": 2710,
+      "kind": "first_talent_dice",
+      "operator_id": "char_4133_logos",
+      "triggered": false
+    },
+    {
+      "frame": 2712,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 742895992330,
+      "remaining_ep_q32": 1033662333227
+    },
+    {
+      "frame": 2712,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 49008.353117406834,
+      "damage": 2162.11194910435
+    },
+    {
+      "frame": 2713,
+      "kind": "buildup",
+      "target": "w0-f3-a0-n0",
+      "element": "DARK",
+      "amount_q32": 417878995685,
+      "remaining_ep_q32": 3178658730180
+    },
+    {
+      "frame": 2713,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 21051.114403673215,
+      "damage": 1216.187971371226
+    },
+    {
+      "frame": 2716,
+      "kind": "buildup",
+      "target": "w0-f0-a3-n0",
+      "element": "DARK",
+      "amount_q32": 498756576800,
+      "remaining_ep_q32": 534905756427
+    },
+    {
+      "frame": 2716,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a3-n0",
+      "hp_after": 47556.780399923446,
+      "damage": 1451.5727174833883
+    },
+    {
+      "frame": 2720,
+      "kind": "buildup",
+      "target": "w0-f3-a0-n0",
+      "element": "DARK",
+      "amount_q32": 280550574450,
+      "remaining_ep_q32": 2898108155730
+    },
+    {
+      "frame": 2720,
+      "kind": "logos_talent_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 20234.60475008888,
+      "damage": 816.5096535843331
+    },
+    {
+      "frame": 2722,
+      "kind": "buildup",
+      "target": "w0-f0-a2-n0",
+      "element": "DARK",
+      "amount_q32": 222868806555,
+      "remaining_ep_q32": 3252331762760
+    },
+    {
+      "frame": 2722,
+      "kind": "logos_ordinary_hit",
+      "operator_id": "char_4133_logos",
+      "target": "w0-f0-a2-n0",
+      "hp_after": 11438.54002525867,
+      "damage": 648.6336105056107
+    },
+    {
+      "frame": 2742,
+      "kind": "enemy_attack_start",
+      "source": "w0-f3-a0-n0",
+      "enemy": "enemy_1041_lazerd",
+      "attack": "spell",
+      "targets": [
+        "char_4133_logos"
+      ],
+      "release_frame": 2749,
+      "ready_frame": 2807
+    },
+    {
+      "frame": 2749,
+      "kind": "enemy_spell_release",
+      "source": "w0-f3-a0-n0",
+      "target": "char_4133_logos"
+    },
+    {
+      "frame": 2757,
+      "kind": "enemy_spell_hit",
+      "source": "w0-f3-a0-n0",
+      "operator_id": "char_4133_logos",
+      "hp_after": 0.0,
+      "damage": 1654.3999630212784
+    },
+    {
+      "frame": 2757,
+      "kind": "operator_defeated",
+      "operator_id": "char_4133_logos",
+      "dp": 25
+    },
+    {
+      "frame": 2861,
+      "kind": "deploy",
+      "operator_id": "char_180_amgoat",
+      "instance_id": "char_180_amgoat",
+      "paid": 19,
+      "dp": 8,
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 2861,
+      "kind": "eyja_deployment_talent",
+      "operator_id": "char_180_amgoat",
+      "sp_roll": 17,
+      "sp": 72,
+      "attack_speed": 0
+    },
+    {
+      "frame": 2861,
+      "kind": "player_input",
+      "action": {
+        "frame": 2861,
+        "operator_id": "char_180_amgoat",
+        "row": 5,
+        "col": 10,
+        "direction": "LEFT"
+      },
+      "dp_before": 27,
+      "dp_after": 8,
+      "cost_bar": {
+        "dp": 27,
+        "natural_gains": 47,
+        "frame_in_cycle": 40,
+        "cycle_length": 60,
+        "ruler_display": "40/59"
+      }
+    },
+    {
+      "frame": 2893,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 2914
+    },
+    {
+      "frame": 2914,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 2922,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 14300.728222331032,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 2941,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 2962
+    },
+    {
+      "frame": 2962,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 2970,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 14128.44757281593,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 2989,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3010
+    },
+    {
+      "frame": 3010,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3018,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 13956.166923300829,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3037,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3058
+    },
+    {
+      "frame": 3058,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3066,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 13783.886273785727,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3085,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3106
+    },
+    {
+      "frame": 3106,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3114,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 13611.605624270625,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3133,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3154
+    },
+    {
+      "frame": 3154,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3162,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 13439.324974755524,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3181,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3202
+    },
+    {
+      "frame": 3202,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3210,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 13267.044325240422,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3229,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3250
+    },
+    {
+      "frame": 3250,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3258,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 13094.76367572532,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3277,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3298
+    },
+    {
+      "frame": 3298,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3306,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 12922.483026210219,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3325,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3346
+    },
+    {
+      "frame": 3346,
+      "kind": "eyja_ordinary_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3354,
+      "kind": "eyja_ordinary_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 12750.202376695117,
+      "damage": 172.2806495151017
+    },
+    {
+      "frame": 3373,
+      "kind": "eyja_ordinary_attack",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "release_frame": 3394
+    },
+    {
+      "frame": 3380,
+      "kind": "skill_pressed",
+      "operator_id": "char_180_amgoat",
+      "skill": 3,
+      "mode_frame": 3381,
+      "expire_frame": 3830
+    },
+    {
+      "frame": 3380,
+      "kind": "player_input",
+      "action": {
+        "frame": 3380,
+        "operator_id": "char_180_amgoat",
+        "kind": "skill"
+      },
+      "dp_before": 17,
+      "dp_after": 17,
+      "cost_bar": {
+        "dp": 17,
+        "natural_gains": 56,
+        "frame_in_cycle": 19,
+        "cycle_length": 60,
+        "ruler_display": "19/59"
+      }
+    },
+    {
+      "frame": 3381,
+      "kind": "volcano_mode",
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "frame": 3382,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f3-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f3-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 3397,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3397,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3397,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3398,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 3413,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3411,
+      "kind": "rule_applied",
+      "operator_id": "char_180_amgoat",
+      "rule": "latest_confirmed_volcano_arrival",
+      "target": "w0-f0-a1-n0",
+      "earliest": 3409,
+      "latest": 3411
+    },
+    {
+      "frame": 3411,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 12397.304923047777,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3413,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3413,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3414,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3429,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3427,
+      "kind": "rule_applied",
+      "operator_id": "char_180_amgoat",
+      "rule": "latest_confirmed_volcano_arrival",
+      "target": "w0-f0-a1-n0",
+      "earliest": 3425,
+      "latest": 3427
+    },
+    {
+      "frame": 3427,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 12044.407469400438,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3429,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3429,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3429,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3430,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f3-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3445,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3443,
+      "kind": "rule_applied",
+      "operator_id": "char_180_amgoat",
+      "rule": "latest_confirmed_volcano_arrival",
+      "target": "w0-f0-a1-n0",
+      "earliest": 3441,
+      "latest": 3443
+    },
+    {
+      "frame": 3443,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 11691.510015753098,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3445,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3445,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3445,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3446,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3461,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3452,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 93970.71580109512,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3458,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 11338.612562105758,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3460,
+      "kind": "rule_applied",
+      "operator_id": "char_180_amgoat",
+      "rule": "latest_confirmed_volcano_arrival",
+      "target": "w0-f3-a0-n0",
+      "earliest": 3459,
+      "latest": 3460
+    },
+    {
+      "frame": 3460,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 19572.922050792957,
+      "damage": 661.682699295925
+    },
+    {
+      "frame": 3461,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3461,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3462,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3477,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3466,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 92941.43160219025,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3474,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 10985.715108458418,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3477,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3477,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3478,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3493,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3481,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 91912.14740328537,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3490,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 10632.817654811079,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3493,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3493,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3494,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3509,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3496,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 90882.8632043805,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3506,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 10279.920201163739,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3509,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3509,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3510,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3525,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3512,
+      "kind": "rule_applied",
+      "operator_id": "char_180_amgoat",
+      "rule": "latest_confirmed_volcano_arrival",
+      "target": "w0-f4-a0-n0",
+      "earliest": 3511,
+      "latest": 3512
+    },
+    {
+      "frame": 3512,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 89853.57900547562,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3522,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 9927.0227475164,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3525,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3525,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3526,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3541,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3528,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 88824.29480657075,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3538,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 9574.12529386906,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3541,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3541,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3542,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3557,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3545,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 87795.01060766587,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3554,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 9221.22784022172,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3557,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3557,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3558,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3573,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3563,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 86765.726408761,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3570,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 8868.33038657438,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3573,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3573,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3574,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3589,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3581,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 85736.44220985612,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3586,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 8515.43293292704,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3589,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3589,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3590,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3605,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3598,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 84707.15801095124,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3602,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 8162.535479279701,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3605,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3605,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3606,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3621,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3616,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 83677.87381204637,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3618,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 7809.638025632361,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3621,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3621,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3622,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f4-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3637,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3634,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 7456.740571985021,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3634,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 82648.58961314149,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3637,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3637,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3638,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3653,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3650,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 7103.8431183376815,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3652,
+      "kind": "rule_applied",
+      "operator_id": "char_180_amgoat",
+      "rule": "latest_confirmed_volcano_arrival",
+      "target": "w0-f4-a0-n0",
+      "earliest": 3651,
+      "latest": 3652
+    },
+    {
+      "frame": 3652,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 81619.30541423662,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3653,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3653,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3654,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f4-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3669,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3666,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 6750.945664690342,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3669,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 80590.02121533174,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3669,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3669,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3670,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f4-a0-n0"
+      ],
+      "release_frame": 3685,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3682,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 6398.048211043002,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3685,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3685,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0"
+    },
+    {
+      "frame": 3686,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0"
+      ],
+      "release_frame": 3701,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3687,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 79560.73701642687,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3698,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 6045.150757395662,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3701,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3702,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f3-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f3-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 3717,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3705,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f4-a0-n0",
+      "hp_after": 78531.45281752199,
+      "damage": 1029.2841989048757
+    },
+    {
+      "frame": 3714,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 5692.253303748323,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3717,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3717,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3718,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "trigger": "w0-f0-a1-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 3733,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3725,
+      "kind": "spawn",
+      "target": "w0-f5-a0-n0",
+      "enemy": "enemy_1041_lazerd",
+      "route": 22
+    },
+    {
+      "frame": 3730,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 5339.355850100983,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3732,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 18911.23935149703,
+      "damage": 661.682699295925
+    },
+    {
+      "frame": 3733,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3733,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3734,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "trigger": "w0-f3-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 3749,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3746,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 4986.458396453643,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3747,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 18249.556652201107,
+      "damage": 661.682699295925
+    },
+    {
+      "frame": 3749,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 3749,
+      "kind": "volcano_projectile",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0"
+    },
+    {
+      "frame": 3750,
+      "kind": "volcano_attack",
+      "operator_id": "char_180_amgoat",
+      "targets": [
+        "w0-f3-a0-n0",
+        "w0-f0-a1-n0"
+      ],
+      "trigger": "w0-f3-a0-n0",
+      "eligible": [
+        "w0-f0-a1-n0",
+        "w0-f3-a0-n0"
+      ],
+      "release_frame": 3765,
+      "interval_ticks": 15
+    },
+    {
+      "frame": 3750,
+      "kind": "deploy_rejected",
+      "operator_id": "char_213_mostma",
+      "reason": "insufficient_dp",
+      "dp": 23,
+      "cost": 24
+    },
+    {
+      "frame": 3750,
+      "kind": "player_input",
+      "action": {
+        "frame": 3750,
+        "operator_id": "char_213_mostma",
+        "row": 4,
+        "col": 8,
+        "direction": "LEFT"
+      },
+      "dp_before": 23,
+      "dp_after": 23,
+      "cost_bar": {
+        "dp": 23,
+        "natural_gains": 62,
+        "frame_in_cycle": 29,
+        "cycle_length": 60,
+        "ruler_display": "29/59"
+      }
+    },
+    {
+      "frame": 3752,
+      "kind": "enemy_attack_start",
+      "source": "w0-f3-a0-n0",
+      "enemy": "enemy_1041_lazerd",
+      "attack": "spell",
+      "targets": [
+        "char_180_amgoat"
+      ],
+      "release_frame": 3759,
+      "ready_frame": 3817
+    },
+    {
+      "frame": 3759,
+      "kind": "enemy_spell_release",
+      "source": "w0-f3-a0-n0",
+      "target": "char_180_amgoat"
+    },
+    {
+      "frame": 3762,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f0-a1-n0",
+      "hp_after": 4633.5609428063035,
+      "damage": 352.8974536473397
+    },
+    {
+      "frame": 3762,
+      "kind": "volcano_hit",
+      "operator_id": "char_180_amgoat",
+      "target": "w0-f3-a0-n0",
+      "hp_after": 17587.87395290518,
+      "damage": 661.682699295925
+    },
+    {
+      "frame": 3764,
+      "kind": "enemy_spell_hit",
+      "source": "w0-f3-a0-n0",
+      "operator_id": "char_180_amgoat",
+      "hp_after": 0.0,
+      "damage": 1654.3999630212784
+    },
+    {
+      "frame": 3764,
+      "kind": "operator_defeated",
+      "operator_id": "char_180_amgoat",
+      "dp": 23
+    },
+    {
+      "frame": 3786,
+      "kind": "spawn",
+      "target": "w0-f5-a0-n1",
+      "enemy": "enemy_1041_lazerd",
+      "route": 22
+    },
+    {
+      "frame": 3847,
+      "kind": "spawn",
+      "target": "w0-f5-a0-n2",
+      "enemy": "enemy_1041_lazerd",
+      "route": 22
+    },
+    {
+      "frame": 3984,
+      "kind": "enemy_escaped",
+      "target": "w0-f3-a0-n0",
+      "enemy": "enemy_1041_lazerd",
+      "hp": 17587.87395290518,
+      "life": 0
+    }
+  ],
+  "remaining": {
+    "w0-f0-a3-n0": {
+      "enemy": "enemy_1042_frostd",
+      "hp": 47556.780399923446,
+      "row": 2.0,
+      "col": 4.0
+    },
+    "w0-f0-a9-n0": {
+      "enemy": "enemy_1112_emppnt_2",
+      "hp": 96000.0,
+      "row": 4.999499797821045,
+      "col": 3.0450000762939453
+    },
+    "w0-f0-a2-n0": {
+      "enemy": "enemy_1042_frostd",
+      "hp": 11438.54002525867,
+      "row": 5.0,
+      "col": 4.9629998207092285
+    },
+    "w0-f0-a1-n0": {
+      "enemy": "enemy_1042_frostd",
+      "hp": 4633.5609428063035,
+      "row": 5.0,
+      "col": 7.0
+    },
+    "w0-f3-a1-n0": {
+      "enemy": "enemy_1038_lunmag_2",
+      "hp": 18000.0,
+      "row": 5.027699947357178,
+      "col": 8.222000122070312
+    },
+    "w0-f4-a0-n0": {
+      "enemy": "enemy_1105_tyokai_2",
+      "hp": 78531.45281752199,
+      "row": 1.0153000354766846,
+      "col": 4.089799880981445
+    },
+    "w0-f5-a0-n0": {
+      "enemy": "enemy_1041_lazerd",
+      "hp": 24300.0,
+      "row": 3.7964000701904297,
+      "col": 2.1298000812530518
+    },
+    "w0-f5-a0-n1": {
+      "enemy": "enemy_1041_lazerd",
+      "hp": 24300.0,
+      "row": 2.9667999744415283,
+      "col": 1.7454999685287476
+    },
+    "w0-f5-a0-n2": {
+      "enemy": "enemy_1041_lazerd",
+      "hp": 24300.0,
+      "row": 2.137200117111206,
+      "col": 1.361199975013733
+    }
+  },
+  "combat_unresolved": []
+}

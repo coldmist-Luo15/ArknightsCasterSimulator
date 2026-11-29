@@ -1,0 +1,616 @@
+{
+  "stage": "S3-6",
+  "deployment": {
+    "operator_id": "char_4027_heyak",
+    "row": 2,
+    "col": 3,
+    "direction": "LEFT",
+    "cost_before": 20,
+    "cost_after": 1,
+    "paid": 19,
+    "cost_units_before": 603,
+    "cost_units_after": 33,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 303,
+    "phase": "INPUT",
+    "order": 10,
+    "kind": "deployed"
+  },
+  "remaining_hp_q32": {
+    "w0-f0-a0-n0": 0,
+    "w0-f0-a0-n1": 0,
+    "w0-f0-a1-n0": 6657199308800,
+    "w0-f0-a1-n1": 6657199308800,
+    "w0-f0-a1-n2": 6657199308800,
+    "w0-f0-a2-n0": 6657199308800,
+    "w0-f0-a2-n1": 6657199308800,
+    "w0-f1-a0-n0": 6657199308800,
+    "w0-f1-a0-n1": 6657199308800,
+    "w0-f1-a0-n2": 6657199308800
+  },
+  "stop": "horizon",
+  "through_frame": 1450,
+  "events": [
+    {
+      "kind": "deploy",
+      "frame": 303,
+      "sp": 25
+    },
+    {
+      "kind": "first_ready",
+      "frame": 453
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 1200,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "use_skill",
+      "frame": 1200,
+      "route": "direct_cast"
+    },
+    {
+      "kind": "cast_attempt",
+      "frame": 1200
+    },
+    {
+      "kind": "cast_commit",
+      "frame": 1200
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 1200,
+      "cost": 30
+    },
+    {
+      "kind": "active_buff_spell",
+      "frame": 1201,
+      "buffs": [
+        "heyak_s_2[switch_mode]"
+      ]
+    },
+    {
+      "kind": "barrage_start",
+      "frame": 1271,
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "release",
+      "frame": 1285,
+      "round": 1,
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "release",
+      "frame": 1287,
+      "round": 2,
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "release",
+      "frame": 1289,
+      "round": 3,
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n0",
+      "frame": 1291,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 0,
+      "talent_applies": false,
+      "talent_atk_factor": 1,
+      "silence_seconds": 0,
+      "levitate_applied": false,
+      "initial_levitate_lifetime_q32": 0,
+      "airborne_after": false,
+      "attack_q32": 1575179214080,
+      "damage_q32": 1575179178872,
+      "hp_after_q32": 5082020129928,
+      "silence_accepted": false,
+      "round": 1,
+      "release_frame": 1285,
+      "draws": [
+        0,
+        1
+      ],
+      "position": [
+        0.9909999966621399,
+        3.2430999279022217,
+        -0.20499998331069946
+      ]
+    },
+    {
+      "kind": "release",
+      "frame": 1291,
+      "round": 4,
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n0",
+      "frame": 1293,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 0,
+      "talent_applies": false,
+      "talent_atk_factor": 1,
+      "silence_seconds": 0,
+      "levitate_applied": false,
+      "initial_levitate_lifetime_q32": 0,
+      "airborne_after": false,
+      "attack_q32": 1575179214080,
+      "damage_q32": 1575179178872,
+      "hp_after_q32": 3506840951056,
+      "silence_accepted": false,
+      "round": 2,
+      "release_frame": 1287,
+      "draws": [
+        1,
+        2
+      ],
+      "position": [
+        0.9909999966621399,
+        3.209700107574463,
+        -0.20499998331069946
+      ]
+    },
+    {
+      "kind": "release",
+      "frame": 1293,
+      "round": 5,
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n0",
+      "frame": 1295,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 1.0,
+      "talent_applies": true,
+      "talent_atk_factor": 1.38,
+      "silence_seconds": 5.0,
+      "levitate_applied": true,
+      "initial_levitate_lifetime_q32": 4294967296,
+      "airborne_after": true,
+      "attack_q32": 2173747307919,
+      "damage_q32": 2173747259331,
+      "hp_after_q32": 1333093691725,
+      "silence_accepted": true,
+      "round": 3,
+      "release_frame": 1289,
+      "draws": [
+        2,
+        3
+      ],
+      "position": [
+        0.9909999966621399,
+        3.176300048828125,
+        -0.20499998331069946
+      ]
+    },
+    {
+      "kind": "release",
+      "frame": 1295,
+      "round": 6,
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n0",
+      "frame": 1297,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 0,
+      "talent_applies": true,
+      "talent_atk_factor": 1.38,
+      "silence_seconds": 5.0,
+      "levitate_applied": false,
+      "initial_levitate_lifetime_q32": 0,
+      "airborne_after": true,
+      "attack_q32": 2173747307919,
+      "damage_q32": 2173747259331,
+      "hp_after_q32": 0,
+      "silence_accepted": true,
+      "round": 4,
+      "release_frame": 1291,
+      "draws": [
+        3,
+        4
+      ],
+      "position": [
+        0.9909999966621399,
+        3.176300048828125,
+        -0.4049999862909317
+      ]
+    },
+    {
+      "kind": "target_already_defeated",
+      "frame": 1297,
+      "round": 5,
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "target_already_defeated",
+      "frame": 1297,
+      "round": 6,
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "no_target_at_spell",
+      "frame": 1297,
+      "round": 7
+    },
+    {
+      "kind": "no_target_at_spell",
+      "frame": 1299,
+      "round": 8
+    },
+    {
+      "kind": "no_target_at_spell",
+      "frame": 1301,
+      "round": 9
+    },
+    {
+      "kind": "barrage_start",
+      "frame": 1334,
+      "target": "w0-f0-a0-n1"
+    },
+    {
+      "kind": "release",
+      "frame": 1348,
+      "round": 1,
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "release",
+      "frame": 1350,
+      "round": 2,
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "release",
+      "frame": 1352,
+      "round": 3,
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n1",
+      "frame": 1354,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 1.0,
+      "talent_applies": true,
+      "talent_atk_factor": 1.38,
+      "silence_seconds": 5.0,
+      "levitate_applied": true,
+      "initial_levitate_lifetime_q32": 4294967296,
+      "airborne_after": true,
+      "attack_q32": 2173747307919,
+      "damage_q32": 2173747259331,
+      "hp_after_q32": 4483452049469,
+      "silence_accepted": true,
+      "round": 1,
+      "release_frame": 1348,
+      "draws": [
+        4,
+        5
+      ],
+      "position": [
+        0.9909999966621399,
+        3.209700107574463,
+        -0.20499998331069946
+      ]
+    },
+    {
+      "kind": "release",
+      "frame": 1354,
+      "round": 4,
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n1",
+      "frame": 1356,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 0,
+      "talent_applies": true,
+      "talent_atk_factor": 1.38,
+      "silence_seconds": 5.0,
+      "levitate_applied": false,
+      "initial_levitate_lifetime_q32": 0,
+      "airborne_after": true,
+      "attack_q32": 2173747307919,
+      "damage_q32": 2173747259331,
+      "hp_after_q32": 2309704790138,
+      "silence_accepted": true,
+      "round": 2,
+      "release_frame": 1350,
+      "draws": [
+        5,
+        6
+      ],
+      "position": [
+        0.9909999966621399,
+        3.209700107574463,
+        -0.4049999862909317
+      ]
+    },
+    {
+      "kind": "release",
+      "frame": 1356,
+      "round": 5,
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n1",
+      "frame": 1357,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 0,
+      "talent_applies": true,
+      "talent_atk_factor": 1.38,
+      "silence_seconds": 5.0,
+      "levitate_applied": false,
+      "initial_levitate_lifetime_q32": 0,
+      "airborne_after": true,
+      "attack_q32": 2173747307919,
+      "damage_q32": 2173747259331,
+      "hp_after_q32": 135957530807,
+      "silence_accepted": true,
+      "round": 3,
+      "release_frame": 1352,
+      "draws": [
+        6,
+        7
+      ],
+      "position": [
+        0.9909999966621399,
+        3.209700107574463,
+        -0.5049999952316284
+      ]
+    },
+    {
+      "kind": "release",
+      "frame": 1358,
+      "round": 6,
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_heyak_s2"
+    },
+    {
+      "kind": "impact",
+      "target": "w0-f0-a0-n1",
+      "frame": 1359,
+      "skill_scale": 0.45,
+      "requested_levitate_seconds": 0,
+      "talent_applies": true,
+      "talent_atk_factor": 1.38,
+      "silence_seconds": 5.0,
+      "levitate_applied": false,
+      "initial_levitate_lifetime_q32": 0,
+      "airborne_after": true,
+      "attack_q32": 2173747307919,
+      "damage_q32": 2173747259331,
+      "hp_after_q32": 0,
+      "silence_accepted": true,
+      "round": 4,
+      "release_frame": 1354,
+      "draws": [
+        7,
+        8
+      ],
+      "position": [
+        0.9909999966621399,
+        3.209700107574463,
+        -0.7049999833106995
+      ]
+    },
+    {
+      "kind": "target_already_defeated",
+      "frame": 1359,
+      "round": 5,
+      "target": "w0-f0-a0-n1"
+    },
+    {
+      "kind": "target_already_defeated",
+      "frame": 1359,
+      "round": 6,
+      "target": "w0-f0-a0-n1"
+    },
+    {
+      "kind": "no_target_at_spell",
+      "frame": 1360,
+      "round": 7
+    },
+    {
+      "kind": "no_target_at_spell",
+      "frame": 1362,
+      "round": 8
+    },
+    {
+      "kind": "no_target_at_spell",
+      "frame": 1364,
+      "round": 9
+    }
+  ],
+  "rng": {
+    "type": "Torappu.LegacyRandom",
+    "seed": 42,
+    "draws": 8
+  },
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+        "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+        "bytes": 76571
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_4027_heyak_defaultskin.json": {
+        "sha256": "09537213eafa74315d761c513f6455a84ec7ce90fda10215fcbde0c498010312",
+        "bytes": 372620
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      },
+      "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+        "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+        "bytes": 709
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1007_slime_3.json": {
+        "sha256": "0502831e1b20fed5e25e3164fbedd3267956d1ad9cbd0711d1c08d1307501e47",
+        "bytes": 9094
+      }
+    },
+    "official_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -8324436878011476409
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -7314494374896478649
+      }
+    },
+    "stage_geometry": {
+      "archive": "scenes_obt_main_level_sub_03-3-1_level_sub_03-3-1.dat",
+      "member": "scenes/obt/main/level_sub_03-3-1/level_sub_03-3-1.ab",
+      "sha256": "acaca5bc14c89f9cdfa93022a4ec71d23048455cb99ad03981b6239f761cc83f",
+      "official_md5": "4dc72b11b1956528dc54e26547144fa5",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 1019,
+      "tile_count": 88
+    },
+    "character_graphic": {
+      "char_4027_heyak": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4027_heyak.ab",
+        "sha256": "90eb8a1913036f385c48ee5c576d3ba636fdbb2f8a7e4fa1f04bd8cd8ab3c9dc",
+        "official_md5": "e6156df5d7d59f14e83e0c514919db49",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4027_heyak.prefab",
+        "root_path_id": 7533886335147183533,
+        "component_path_id": -3482475994262467155
+      }
+    },
+    "enemy_hit_mount": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": 6283147306918467143
+      }
+    },
+    "enemy_projectile_height": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      }
+    },
+    "receiver_hit_pose": {
+      "enemy_1007_slime_3": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1007_slime_3.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Move_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "transform_id": -4138740029460916665,
+        "initial_height": 0.0
+      }
+    }
+  }
+}

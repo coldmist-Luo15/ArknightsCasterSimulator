@@ -1,0 +1,20 @@
+..............................................................................E.............................................................................................................................................................................................................................
+======================================================================
+ERROR: test_default_attack_family_bound_to_initialization (test_crossbow_spell.SpellStart.test_default_attack_family_bound_to_initialization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\arkskill\tools\test_crossbow_spell.py", line 24, in test_default_attack_family_bound_to_initialization
+    evidence = family_evidence()
+  File "E:\project\arkskill\tools\verify_crossbow_family.py", line 53, in collect
+    v = Native(); m = v.meta
+  File "E:\project\arkskill\tools\verify_crossbow_hit.py", line 31, in __init__
+    need(sha(d) == '53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b', 'lib hash')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\tools\verify_crossbow_hit.py", line 23, in need
+    raise ValueError(msg)
+ValueError: lib hash
+
+----------------------------------------------------------------------
+Ran 300 tests in 497.560s
+
+FAILED (errors=1)

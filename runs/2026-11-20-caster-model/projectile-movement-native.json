@@ -1,0 +1,58 @@
+{
+  "on_tick": {
+    "0x2e79348": "bl #0x2e78d10",
+    "0x2e79354": "bl #0x29396c4",
+    "0x2e79390": "bl #0x293b43c",
+    "0x2e793b4": "ldr x9, [x8, #0x320]"
+  },
+  "refresh_mount_each_step": {
+    "0x2e78de0": "ldr x9, [x8, #0x2c0]",
+    "0x2e78de8": "blr x9",
+    "0x2e78df4": "stp s0, s1, [x19, #0x5c]",
+    "0x293bd60": "bl #0x292f790",
+    "0x293bd70": "bl #0x292f8b8"
+  },
+  "advance_xy": {
+    "0x2e78e8c": "fsqrt s13, s0",
+    "0x2e78e90": "fmul s0, s1, s8",
+    "0x2e78e9c": "b.ls #0x2e78ee4",
+    "0x2e78ee4": "ldp s9, s10, [x19, #0x5c]",
+    "0x2e78f24": "fmul s0, s0, s8",
+    "0x2e78f30": "fmul s0, s0, s2",
+    "0x2e78f38": "fadd s9, s9, s0"
+  },
+  "attach_to_target": {
+    "0x2e612c8": "bl #0x2939ac4",
+    "0x2e61428": "bl #0x29396c4",
+    "0x2e60a4c": "bl #0x2e60e08",
+    "0x2e60a50": "tbz w0, #0, #0x2e60df0",
+    "0x2e60a98": "ldrb w8, [x19, #0xb4]",
+    "0x2e60aa8": "bl #0x293ba70",
+    "0x2e617cc": "ldrb w8, [x19, #0xc4]",
+    "0x2e617fc": "blr x9",
+    "0x2e61820": "b #0x293bb2c",
+    "0x293bc34": "bl #0x29395b8",
+    "0x293bc78": "bl #0x98a4ea4"
+  },
+  "rotation_post_reach_and_height": {
+    "0x293c274": "ldrb w8, [x19, #0x24]",
+    "0x293c4a4": "ldrb w19, [x19, #0x42]",
+    "0x293b5c8": "ldrb w8, [x19, #0x25]",
+    "0x293b6fc": "ldrb w8, [x19, #0x48]",
+    "0x2e5b350": "tbz w0, #0, #0x2e5b40c",
+    "0x2e5b3dc": "ldrb w2, [x19, #0xe0]",
+    "0x2e5b3e8": "bl #0x29364a4",
+    "0x2e5b3ec": "ldrb w8, [x19, #0xe1]",
+    "0x2e77c48": "ldr s9, [x19, #0xb0]",
+    "0x2e77da4": "ldr s1, [x19, #0xf0]",
+    "0x2e77dfc": "stp s2, s0, [x19, #0xdc]"
+  },
+  "readback_and_reach": {
+    "0x2e79458": "bl #0x293ba70",
+    "0x2e79b5c": "ldp s8, s9, [x19, #0x5c]",
+    "0x2e79b6c": "bl #0x29395b8",
+    "0x2e79ba4": "bl #0x98a4dd0",
+    "0x98a4de8": "fcmp s0, s1",
+    "0x98a4dec": "cset w0, ls"
+  }
+}

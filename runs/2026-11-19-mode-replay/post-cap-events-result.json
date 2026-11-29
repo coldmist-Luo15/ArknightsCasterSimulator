@@ -1,0 +1,783 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "counter": [
+    {
+      "before": 18,
+      "after": 19,
+      "pts": [
+        1830624,
+        1831168
+      ],
+      "estimated_logic_frames": [
+        4474,
+        4477
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a0-n1",
+          "logic_frames": [
+            4474.0,
+            4476.01
+          ]
+        },
+        {
+          "instance": "w0-f5-a2-n1",
+          "logic_frames": [
+            4474.93,
+            4476.94
+          ]
+        }
+      ]
+    },
+    {
+      "before": 19,
+      "after": 20,
+      "pts": [
+        1894688,
+        1895232
+      ],
+      "estimated_logic_frames": [
+        4591,
+        4597
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a2-n1",
+          "logic_frames": [
+            4591.642000023871,
+            4597.270000017881
+          ]
+        },
+        {
+          "instance": "w0-f5-a6-n0",
+          "logic_frames": [
+            4591.94,
+            4596.02
+          ]
+        }
+      ]
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "pts": [
+        1896832,
+        1897360
+      ],
+      "estimated_logic_frames": [
+        4599,
+        4604
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a2-n1",
+          "logic_frames": [
+            4599.682000023871,
+            4605.250000017882
+          ]
+        },
+        {
+          "instance": "w0-f5-a6-n0",
+          "logic_frames": [
+            4599.98,
+            4604.0
+          ]
+        }
+      ]
+    },
+    {
+      "before": 21,
+      "after": 22,
+      "pts": [
+        1992384,
+        1992928
+      ],
+      "estimated_logic_frames": [
+        4895,
+        4898
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a11-n0",
+          "logic_frames": [
+            4894.12,
+            4898.14
+          ]
+        },
+        {
+          "instance": "w0-f5-a9-n0",
+          "logic_frames": [
+            4895.92,
+            4897.93
+          ]
+        }
+      ]
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "pts": [
+        2159488,
+        2160032
+      ],
+      "estimated_logic_frames": [
+        5073,
+        5076
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a8-n3",
+          "logic_frames": [
+            5069.066000089497,
+            5075.066000089497
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n0",
+          "logic_frames": [
+            5073.98,
+            5076.02
+          ]
+        }
+      ]
+    },
+    {
+      "before": 23,
+      "after": 24,
+      "pts": [
+        2217152,
+        2217680
+      ],
+      "estimated_logic_frames": [
+        5136,
+        5138
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a1-n0",
+          "logic_frames": [
+            5135.06,
+            5139.08
+          ]
+        },
+        {
+          "instance": "w0-f5-a13-n0",
+          "logic_frames": [
+            5136.01,
+            5137.99
+          ]
+        }
+      ]
+    },
+    {
+      "before": 24,
+      "after": 25,
+      "pts": [
+        2220880,
+        2221424
+      ],
+      "estimated_logic_frames": [
+        5143,
+        5145
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a13-n0",
+          "logic_frames": [
+            5143.0,
+            5145.01
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n0",
+          "logic_frames": [
+            5142.96,
+            5144.97
+          ]
+        }
+      ]
+    },
+    {
+      "before": 25,
+      "after": 26,
+      "pts": [
+        2248112,
+        2248640
+      ],
+      "estimated_logic_frames": [
+        5194,
+        5196
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a3-n0",
+          "logic_frames": [
+            5194.02,
+            5196.0
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5193.97,
+            5195.95
+          ]
+        }
+      ]
+    },
+    {
+      "before": 26,
+      "after": 27,
+      "pts": [
+        2248640,
+        2249184
+      ],
+      "estimated_logic_frames": [
+        5195,
+        5197
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a3-n0",
+          "logic_frames": [
+            5195.01,
+            5197.02
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5194.96,
+            5196.97
+          ]
+        }
+      ]
+    },
+    {
+      "before": 27,
+      "after": 28,
+      "pts": [
+        2446176,
+        2446704
+      ],
+      "estimated_logic_frames": [
+        5367,
+        5370
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5361.094000193923,
+            5372.3440001818535
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n1",
+          "logic_frames": [
+            5367.62,
+            5369.63
+          ]
+        }
+      ]
+    },
+    {
+      "before": 28,
+      "after": 29,
+      "pts": [
+        2494224,
+        2494752
+      ],
+      "estimated_logic_frames": [
+        5457,
+        5460
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5451.184000193924,
+            5462.434000181854
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n1",
+          "logic_frames": [
+            5457.71,
+            5459.72
+          ]
+        }
+      ]
+    },
+    {
+      "before": 29,
+      "after": 30,
+      "pts": [
+        2748352,
+        2748880
+      ],
+      "estimated_logic_frames": [
+        5832,
+        5835
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a3-n1",
+          "logic_frames": [
+            5832.0,
+            5834.01
+          ]
+        },
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            5830.87,
+            5834.86
+          ]
+        }
+      ]
+    },
+    {
+      "before": 30,
+      "after": 32,
+      "pts": [
+        2752624,
+        2753152
+      ],
+      "estimated_logic_frames": [
+        5840,
+        5843
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a3-n1",
+          "logic_frames": [
+            5840.01,
+            5842.02
+          ]
+        },
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            5838.88,
+            5842.87
+          ]
+        }
+      ]
+    },
+    {
+      "before": 32,
+      "after": 33,
+      "pts": [
+        2779840,
+        2780384
+      ],
+      "estimated_logic_frames": [
+        5891,
+        5894
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a3-n1",
+          "logic_frames": [
+            5891.04,
+            5893.08
+          ]
+        },
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            5889.91,
+            5893.93
+          ]
+        }
+      ]
+    },
+    {
+      "before": 33,
+      "after": 34,
+      "pts": [
+        2889280,
+        2889824
+      ],
+      "estimated_logic_frames": [
+        6182,
+        6198
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6182.242000104338,
+            6197.0080000865455
+          ]
+        }
+      ]
+    },
+    {
+      "before": 34,
+      "after": 35,
+      "pts": [
+        2905296,
+        2905840
+      ],
+      "estimated_logic_frames": [
+        6242,
+        6258
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6242.302000104338,
+            6257.068000086546
+          ]
+        }
+      ]
+    },
+    {
+      "before": 35,
+      "after": 36,
+      "pts": [
+        2907968,
+        2908512
+      ],
+      "estimated_logic_frames": [
+        6252,
+        6268
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6252.322000104338,
+            6267.088000086546
+          ]
+        }
+      ]
+    },
+    {
+      "before": 36,
+      "after": 37,
+      "pts": [
+        2933056,
+        2933600
+      ],
+      "estimated_logic_frames": [
+        6346,
+        6362
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6346.402000104338,
+            6361.168000086546
+          ]
+        }
+      ]
+    },
+    {
+      "before": 37,
+      "after": 38,
+      "pts": [
+        2936800,
+        2937328
+      ],
+      "estimated_logic_frames": [
+        6360,
+        6376
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6360.442000104338,
+            6375.148000086546
+          ]
+        }
+      ]
+    },
+    {
+      "before": 38,
+      "after": 39,
+      "pts": [
+        2961360,
+        2961888
+      ],
+      "estimated_logic_frames": [
+        6452,
+        6468
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6452.542000104338,
+            6467.248000086546
+          ]
+        }
+      ]
+    },
+    {
+      "before": 39,
+      "after": 40,
+      "pts": [
+        2969360,
+        2969904
+      ],
+      "estimated_logic_frames": [
+        6482,
+        6498
+      ],
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6482.542000104338,
+            6497.308000086546
+          ]
+        }
+      ]
+    }
+  ],
+  "final_play_control": {
+    "pts": [
+      2877536,
+      2969904
+    ],
+    "frames_checked": 174,
+    "worst_glyph_agreement": 0.9771428571428571
+  },
+  "bomber": {
+    "instance": "w0-f4-a2-n0",
+    "events": [
+      {
+        "event": "炮口第一次新闪光",
+        "pts": [
+          1771376,
+          1771904
+        ],
+        "signal": "首炮手炮管指向左上，之前枪口的蓄光消失，随后新出现白色喷焰与黑色弹体。",
+        "estimated_logic_frames": [
+          4375,
+          4377
+        ],
+        "anchor_estimates": [
+          {
+            "instance": "w0-f5-a8-n1",
+            "logic_frames": [
+              4375.05,
+              4377.03
+            ]
+          },
+          {
+            "instance": "w0-f5-a0-n1",
+            "logic_frames": [
+              4373.325999961197,
+              4376.913999955207
+            ]
+          }
+        ]
+      },
+      {
+        "event": "炮弹到林",
+        "pts": [
+          1774576,
+          1775104
+        ],
+        "signal": "黑色筒弹落到林处，林所在格由局部弹道转为向外爆炸。",
+        "estimated_logic_frames": [
+          4381,
+          4383
+        ],
+        "anchor_estimates": [
+          {
+            "instance": "w0-f5-a8-n1",
+            "logic_frames": [
+              4381.05,
+              4383.03
+            ]
+          },
+          {
+            "instance": "w0-f5-a0-n1",
+            "logic_frames": [
+              4379.325999961197,
+              4382.913999955207
+            ]
+          }
+        ]
+      },
+      {
+        "event": "热束开始覆盖首炮手",
+        "pts": [
+          1776704,
+          1777248
+        ],
+        "signal": "右侧三个喷口显出发亮的出风面，横束扫过，首炮手变红。后随画面有明亮灼热条纹，未辨出眩晕星标。",
+        "estimated_logic_frames": [
+          4385,
+          4387
+        ],
+        "anchor_estimates": [
+          {
+            "instance": "w0-f5-a8-n1",
+            "logic_frames": [
+              4385.04,
+              4387.05
+            ]
+          },
+          {
+            "instance": "w0-f5-a0-n1",
+            "logic_frames": [
+              4383.315999961197,
+              4386.933999955207
+            ]
+          }
+        ]
+      },
+      {
+        "event": "血条位置首次持续向上移一像素",
+        "pts": [
+          1788992,
+          1789520
+        ],
+        "signal": "该炮手橙色实血段顶部从 y371 变为 y370；随后跟踪到 y369、366、364。",
+        "estimated_logic_frames": [
+          4408,
+          4410
+        ],
+        "anchor_estimates": [
+          {
+            "instance": "w0-f5-a8-n1",
+            "logic_frames": [
+              4408.08,
+              4410.06
+            ]
+          },
+          {
+            "instance": "w0-f5-a0-n1",
+            "logic_frames": [
+              4406.355999961197,
+              4409.943999955207
+            ]
+          }
+        ]
+      },
+      {
+        "event": "后一次出膛",
+        "pts": [
+          1850384,
+          1850912
+        ],
+        "signal": "同一炮手位于场上林的右侧，其炮口再度喷出白色斜向焰，黑色筒弹向林位移。",
+        "estimated_logic_frames": [
+          4511,
+          4514
+        ],
+        "anchor_estimates": [
+          {
+            "instance": "w0-f5-a0-n1",
+            "logic_frames": [
+              4511.05,
+              4513.03
+            ]
+          },
+          {
+            "instance": "w0-f5-a2-n1",
+            "logic_frames": [
+              4511.98,
+              4513.96
+            ]
+          }
+        ]
+      },
+      {
+        "event": "后一次炮弹到林",
+        "pts": [
+          1854656,
+          1855184
+        ],
+        "signal": "筒弹落至林，出现向外扩展的白黄色爆炸。",
+        "estimated_logic_frames": [
+          4519,
+          4522
+        ],
+        "anchor_estimates": [
+          {
+            "instance": "w0-f5-a0-n1",
+            "logic_frames": [
+              4519.06,
+              4521.04
+            ]
+          },
+          {
+            "instance": "w0-f5-a2-n1",
+            "logic_frames": [
+              4519.99,
+              4521.97
+            ]
+          }
+        ]
+      }
+    ],
+    "hp_bar": [
+      {
+        "pts": 1761232,
+        "x": 740,
+        "y": 372,
+        "orange_width": 62
+      },
+      {
+        "pts": 1777248,
+        "x": 740,
+        "y": 371,
+        "orange_width": 62
+      },
+      {
+        "pts": 1788992,
+        "x": 740,
+        "y": 371,
+        "orange_width": 62
+      },
+      {
+        "pts": 1789520,
+        "x": 740,
+        "y": 370,
+        "orange_width": 62
+      },
+      {
+        "pts": 1794864,
+        "x": 740,
+        "y": 369,
+        "orange_width": 61
+      },
+      {
+        "pts": 1801264,
+        "x": 740,
+        "y": 366,
+        "orange_width": 60
+      },
+      {
+        "pts": 1808736,
+        "x": 739,
+        "y": 364,
+        "orange_width": 61
+      },
+      {
+        "pts": 1833296,
+        "x": 738,
+        "y": 356,
+        "orange_width": 60
+      },
+      {
+        "pts": 1865328,
+        "x": 738,
+        "y": 356,
+        "orange_width": 58
+      }
+    ]
+  },
+  "scope": "区间给出画面显示的逻辑时间；首次可见位移取整到一个视频像素。最终出场之后的计数只有前方出场锚点。"
+}

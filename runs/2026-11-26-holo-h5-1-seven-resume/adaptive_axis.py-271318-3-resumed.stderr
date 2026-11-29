@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\adaptive_axis.py", line 2, in <module>
+    from wing_evolution import encode,decode,input_order
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\wing_evolution.py", line 2, in <module>
+    from rolling import *
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\rolling.py", line 2, in <module>
+    from checkpoint import *
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 5, in <module>
+    from study import *
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\study.py", line 14, in <module>
+    tables = PinnedTables()
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 77, in __init__
+    raise ValueError("配置提交、资源版本或逐文件哈希索引与锁定版本不符")
+ValueError: 配置提交、资源版本或逐文件哈希索引与锁定版本不符

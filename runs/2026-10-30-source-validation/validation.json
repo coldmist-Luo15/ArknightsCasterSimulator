@@ -1,0 +1,59 @@
+{
+  "status": "skill_created_and_installed",
+  "source": "E:\\project\\arkskill\\skills\\arknights-timeline",
+  "installed": "C:\\Users\\Administrator\\.codex\\skills\\arknights-timeline",
+  "checks": {
+    "skill_validator": "passed",
+    "offline_tests": 5,
+    "live_map": "M8-8Mat",
+    "map_response_hashes": 8,
+    "gamedata_response_hashes": 6,
+    "gamedata_relation_check": "passed",
+    "utf8_files": "passed",
+    "installed_hashes": "passed"
+  },
+  "boundaries": {
+    "battle_engine_included": false,
+    "battle_simulated": false,
+    "in_game_calibrated": false,
+    "apk_downloaded": false
+  },
+  "files": [
+    {
+      "file": "SKILL.md",
+      "sha256": "8b8201d2e108d653b6464470bdb0e5b9541d92b554db7e898cd3e495ec77ecf2"
+    },
+    {
+      "file": "agents/openai.yaml",
+      "sha256": "0abd2835a3f3241394ebf6a334bdd6b81597b684286abd5398021c7c1eed34ee"
+    },
+    {
+      "file": "references/data-sources.md",
+      "sha256": "87b753a634acbf32afb7634ded42c630b4dc54ea50e1b02b0541f34e77cc4c72"
+    },
+    {
+      "file": "references/package-analysis.md",
+      "sha256": "b23b2efedb52a514aa027eeb29a4128c0f04af01b8d6f2bf52c1a322555d1308"
+    },
+    {
+      "file": "references/simulation.md",
+      "sha256": "342d881b8d63a0f4342bac6118bc70615da35ff4564cab1efdcb5ea957f6120f"
+    },
+    {
+      "file": "scripts/fetch_gamedata.py",
+      "sha256": "97de877a639ad1e9bdf2819db950db4f0b571c4f95b226c1667a021ffa7a6da5"
+    },
+    {
+      "file": "scripts/fetch_map.py",
+      "sha256": "003485677c1d2b19b39db5b34e64323c86db6d2dcb2a1b52c79122257078a15d"
+    },
+    {
+      "file": "scripts/source_io.py",
+      "sha256": "145ada804b34a77bd78d33c2e7d8be7fd7f7b586dd50f2a3c9ec943ee4304984"
+    },
+    {
+      "file": "scripts/test_sources.py",
+      "sha256": "fc45c03ba6a7b3a84791ab099812899d2f44f4b89be0796565e4166824f7941c"
+    }
+  ]
+}

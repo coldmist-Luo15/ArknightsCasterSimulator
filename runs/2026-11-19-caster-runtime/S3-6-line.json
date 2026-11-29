@@ -1,0 +1,382 @@
+{
+  "stage": "S3-6",
+  "ordinary_blasts": [
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_4051_akkord",
+            "level": 1,
+            "elite": 0,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 1,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_4051_akkord",
+            "frame": 618,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 841,
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "first_impact": 692,
+      "second_impact": 779,
+      "first_automatic_charge_frame": 979,
+      "hp_intervals": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 692,
+            "hp_lower_q32": 4990752035200,
+            "hp_upper_q32": 4990752035200
+          },
+          {
+            "frame": 779,
+            "hp_lower_q32": 3324304761600,
+            "hp_upper_q32": 3324304761600
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 779,
+            "hp_lower_q32": 4990752035200,
+            "hp_upper_q32": 4990752035200
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_489_serum",
+            "level": 1,
+            "elite": 0,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 1,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_489_serum",
+            "frame": 618,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 841,
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "first_impact": 692,
+      "second_impact": 779,
+      "first_automatic_charge_frame": null,
+      "hp_intervals": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 692,
+            "hp_lower_q32": 4655744593600,
+            "hp_upper_q32": 4655744593600
+          },
+          {
+            "frame": 779,
+            "hp_lower_q32": 2654289878400,
+            "hp_upper_q32": 2654289878400
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 779,
+            "hp_lower_q32": 4655744593600,
+            "hp_upper_q32": 4655744593600
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_446_aroma",
+            "level": 1,
+            "elite": 0,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 1,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_446_aroma",
+            "frame": 618,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 841,
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "first_impact": 692,
+      "second_impact": 779,
+      "first_automatic_charge_frame": 918,
+      "hp_intervals": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 692,
+            "hp_lower_q32": 4698694265600,
+            "hp_upper_q32": 4698694265600
+          },
+          {
+            "frame": 779,
+            "hp_lower_q32": 2740189222400,
+            "hp_upper_q32": 2740189222400
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 779,
+            "hp_lower_q32": 4698694265600,
+            "hp_upper_q32": 4698694265600
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_489_serum",
+            "level": 1,
+            "elite": 0,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 1,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_489_serum",
+            "frame": 752,
+            "row": 5,
+            "col": 7,
+            "direction": "UP"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 900,
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "admission_target": "w0-f0-a0-n0",
+      "start": 784,
+      "impact": 805,
+      "damage_receivers": [
+        {
+          "instance": "w0-f0-a0-n1",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2001454715200,
+            2001454715200
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 4655744593600,
+          "hp_lower_after_q32": 4655744593600
+        }
+      ]
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_489_serum",
+            "level": 1,
+            "elite": 0,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 1,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_489_serum",
+            "frame": 820,
+            "row": 5,
+            "col": 7,
+            "direction": "UP"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 900,
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "admission_target": "w0-f0-a0-n1",
+      "start": 852,
+      "impact": 873,
+      "damage_receivers": []
+    }
+  ],
+  "ranged_priority": {
+    "request": {
+      "stage_id": "sub_03-3-1",
+      "squad": [
+        {
+          "operator_id": "char_501_durin",
+          "level": 30,
+          "elite": 0,
+          "potential": 6,
+          "skill": null,
+          "skill_level": null,
+          "module": null,
+          "module_level": null
+        }
+      ],
+      "actions": [
+        {
+          "operator_id": "char_501_durin",
+          "frame": 726,
+          "row": 5,
+          "col": 7,
+          "direction": "RIGHT"
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 490,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "end_frame": 841,
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": false
+    },
+    "casts": [
+      {
+        "target_motion_lag": 0,
+        "stop": "first_projectile_released",
+        "start_frame": 758,
+        "target": "w0-f0-a0-n0",
+        "priority": {
+          "target": "w0-f0-a0-n0",
+          "filter": "HATRED_DES",
+          "basis": "equal_taunt_same_route_and_first_straight_walk",
+          "candidate_distances_to_shared_checkpoint": {
+            "w0-f0-a0-n0": [
+              2.1458334922790527,
+              2.129166603088379
+            ],
+            "w0-f0-a0-n1": [
+              3.1625003814697266,
+              3.1458330154418945
+            ]
+          },
+          "minimum_lead_tiles": 0.9999995231628418
+        },
+        "baked_event_frame": 781,
+        "launch_frame": 782,
+        "projectile": "projectile_magic_ball"
+      },
+      {
+        "target_motion_lag": 1,
+        "stop": "first_projectile_released",
+        "start_frame": 758,
+        "target": "w0-f0-a0-n0",
+        "priority": {
+          "target": "w0-f0-a0-n0",
+          "filter": "HATRED_DES",
+          "basis": "equal_taunt_same_route_and_first_straight_walk",
+          "candidate_distances_to_shared_checkpoint": {
+            "w0-f0-a0-n0": [
+              2.1458334922790527,
+              2.129166603088379
+            ],
+            "w0-f0-a0-n1": [
+              3.1625003814697266,
+              3.1458330154418945
+            ]
+          },
+          "minimum_lead_tiles": 0.9999995231628418
+        },
+        "baked_event_frame": 781,
+        "launch_frame": 782,
+        "projectile": "projectile_magic_ball"
+      }
+    ]
+  },
+  "references": [
+    "https://prts.wiki/w/协律",
+    "https://prts.wiki/w/伊芙利特",
+    "https://prts.wiki/w/谬因"
+  ]
+}

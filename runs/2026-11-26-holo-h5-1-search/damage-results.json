@@ -1,0 +1,752 @@
+{
+  "rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_b",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_fightback_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_squadnum_2",
+    "char_exclude_tavasn_3"
+  ],
+  "hidden_groups": [
+    "emppntHidden",
+    "emppntMore"
+  ],
+  "enemy_types": {
+    "enemy_1042_frostd": {
+      "name": "寒霜",
+      "count": 3,
+      "level": "ELITE",
+      "motion": "FLY",
+      "hp": 58500,
+      "base_def_after_runes": 1200,
+      "res": 30.0,
+      "routes": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    "enemy_1112_emppnt_2": {
+      "name": "帝国炮火中枢先兆者",
+      "count": 4,
+      "level": "ELITE",
+      "motion": "FLY",
+      "hp": 96000,
+      "base_def_after_runes": 1600,
+      "res": 50.0,
+      "routes": [
+        [
+          1,
+          9
+        ],
+        [
+          5364,
+          30
+        ],
+        [
+          6698,
+          45
+        ],
+        [
+          6729,
+          46
+        ]
+      ]
+    },
+    "enemy_1037_lunsbr": {
+      "name": "特战士兵",
+      "count": 10,
+      "level": "NORMAL",
+      "motion": "WALK",
+      "hp": 9600,
+      "base_def_after_runes": 50,
+      "res": 0.0,
+      "routes": [
+        [
+          98,
+          12
+        ],
+        [
+          99,
+          11
+        ],
+        [
+          100,
+          10
+        ],
+        [
+          433,
+          13
+        ],
+        [
+          704,
+          14
+        ],
+        [
+          795,
+          14
+        ],
+        [
+          8671,
+          61
+        ],
+        [
+          8672,
+          60
+        ],
+        [
+          8763,
+          61
+        ],
+        [
+          8764,
+          60
+        ]
+      ]
+    },
+    "enemy_1029_shdsbr": {
+      "name": "持盾刀兵",
+      "count": 10,
+      "level": "NORMAL",
+      "motion": "WALK",
+      "hp": 6150,
+      "base_def_after_runes": 250,
+      "res": 0.0,
+      "routes": [
+        [
+          977,
+          15
+        ],
+        [
+          1130,
+          16
+        ],
+        [
+          1131,
+          17
+        ],
+        [
+          1462,
+          18
+        ],
+        [
+          5059,
+          27
+        ],
+        [
+          5182,
+          28
+        ],
+        [
+          6333,
+          37
+        ],
+        [
+          6394,
+          38
+        ],
+        [
+          6395,
+          37
+        ],
+        [
+          6456,
+          38
+        ]
+      ]
+    },
+    "enemy_1038_lunmag_2": {
+      "name": "特战术师组长",
+      "count": 6,
+      "level": "NORMAL",
+      "motion": "WALK",
+      "hp": 18000,
+      "base_def_after_runes": 300,
+      "res": 50.0,
+      "routes": [
+        [
+          1856,
+          20
+        ],
+        [
+          7706,
+          58
+        ],
+        [
+          7707,
+          59
+        ],
+        [
+          7708,
+          57
+        ],
+        [
+          7709,
+          55
+        ],
+        [
+          7710,
+          56
+        ]
+      ]
+    },
+    "enemy_1041_lazerd": {
+      "name": "法术大师A1",
+      "count": 23,
+      "level": "NORMAL",
+      "motion": "FLY",
+      "hp": 24300,
+      "base_def_after_runes": 300,
+      "res": 65.0,
+      "routes": [
+        [
+          2099,
+          19
+        ],
+        [
+          3725,
+          22
+        ],
+        [
+          3786,
+          22
+        ],
+        [
+          3847,
+          22
+        ],
+        [
+          4089,
+          23
+        ],
+        [
+          4150,
+          23
+        ],
+        [
+          4211,
+          23
+        ],
+        [
+          5605,
+          32
+        ],
+        [
+          5606,
+          33
+        ],
+        [
+          5607,
+          29
+        ],
+        [
+          5728,
+          34
+        ],
+        [
+          5729,
+          31
+        ],
+        [
+          5850,
+          35
+        ],
+        [
+          5911,
+          36
+        ],
+        [
+          7213,
+          47
+        ],
+        [
+          7214,
+          39
+        ],
+        [
+          7215,
+          41
+        ],
+        [
+          7216,
+          42
+        ],
+        [
+          7217,
+          44
+        ],
+        [
+          7338,
+          49
+        ],
+        [
+          7369,
+          43
+        ],
+        [
+          7370,
+          40
+        ],
+        [
+          7461,
+          48
+        ]
+      ]
+    },
+    "enemy_1105_tyokai_2": {
+      "name": "豪华赞助无人机",
+      "count": 1,
+      "level": "NORMAL",
+      "motion": "FLY",
+      "hp": 70000,
+      "base_def_after_runes": 300,
+      "res": 40.0,
+      "routes": [
+        [
+          2493,
+          21
+        ]
+      ]
+    },
+    "enemy_1041_lazerd_2": {
+      "name": "法术大师A2",
+      "count": 4,
+      "level": "ELITE",
+      "motion": "FLY",
+      "hp": 54000,
+      "base_def_after_runes": 420,
+      "res": 65.0,
+      "routes": [
+        [
+          4603,
+          26
+        ],
+        [
+          4604,
+          25
+        ],
+        [
+          7463,
+          53
+        ],
+        [
+          7614,
+          54
+        ]
+      ]
+    },
+    "enemy_1017_defdrn": {
+      "name": "御4",
+      "count": 3,
+      "level": "NORMAL",
+      "motion": "FLY",
+      "hp": 32000,
+      "base_def_after_runes": 150,
+      "res": 20.0,
+      "routes": [
+        [
+          6970,
+          50
+        ],
+        [
+          7001,
+          51
+        ],
+        [
+          7032,
+          52
+        ]
+      ]
+    }
+  },
+  "solo_reference": [
+    {
+      "res": 0.0,
+      "relay": false,
+      "s2": 26183.999414741993,
+      "s3": 106917.99969111104,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 0.0,
+      "relay": true,
+      "s2": 35348.39905383065,
+      "s3": 140520.79968135338,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 20.0,
+      "relay": false,
+      "s2": 24351.119455710053,
+      "s3": 99433.73971273191,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 20.0,
+      "relay": true,
+      "s2": 32874.01112006232,
+      "s3": 130684.3437036546,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 30.0,
+      "relay": false,
+      "s2": 21732.719514235854,
+      "s3": 88741.9397436222,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 30.0,
+      "relay": true,
+      "s2": 29339.17121468112,
+      "s3": 116632.26373552345,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 40.0,
+      "relay": false,
+      "s2": 19114.319572761655,
+      "s3": 78050.1397745125,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 40.0,
+      "relay": true,
+      "s2": 25804.33130929619,
+      "s3": 102580.18376738764,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 50.0,
+      "relay": false,
+      "s2": 16495.919631287456,
+      "s3": 67358.33980539814,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 50.0,
+      "relay": true,
+      "s2": 22269.491403911263,
+      "s3": 88528.10379925184,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 65.0,
+      "relay": false,
+      "s2": 12568.319719076157,
+      "s3": 51320.63985173125,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 65.0,
+      "relay": true,
+      "s2": 16967.23154583946,
+      "s3": 67449.98384704813,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    }
+  ],
+  "h5_reference": [
+    {
+      "res": 0.0,
+      "relay": false,
+      "s2": 22727.71175694838,
+      "s3": 82174.11758310162,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 0.0,
+      "relay": true,
+      "s2": 29142.791606854647,
+      "s3": 106795.8054864034,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 20.0,
+      "relay": false,
+      "s2": 21136.77193396166,
+      "s3": 76421.92935228348,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 20.0,
+      "relay": true,
+      "s2": 27102.79619437456,
+      "s3": 99320.09910235647,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 30.0,
+      "relay": false,
+      "s2": 18864.00075826794,
+      "s3": 68204.51759397518,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 30.0,
+      "relay": true,
+      "s2": 24188.517033688724,
+      "s3": 88640.51855371334,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 40.0,
+      "relay": false,
+      "s2": 16591.22958257422,
+      "s3": 59987.10583566222,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 40.0,
+      "relay": true,
+      "s2": 21274.237873002887,
+      "s3": 77960.93800507486,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 50.0,
+      "relay": false,
+      "s2": 14318.458406876773,
+      "s3": 51769.694077353925,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 50.0,
+      "relay": true,
+      "s2": 18359.95871231705,
+      "s3": 67281.35745643172,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 65.0,
+      "relay": false,
+      "s2": 10909.30164333433,
+      "s3": 39443.57643988915,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    },
+    {
+      "res": 65.0,
+      "relay": true,
+      "s2": 13988.539971288294,
+      "s3": 51261.98663346935,
+      "shots": 20,
+      "first_to_last_s3_hit_frames": 1026
+    }
+  ],
+  "h5_single_target_budgets": [
+    {
+      "uid": "enemy_1042_frostd",
+      "name": "寒霜",
+      "outside_frost": false,
+      "hp": 58500,
+      "res": 30.0,
+      "s2": 24188.517033688724,
+      "s3": 88640.51855371334
+    },
+    {
+      "uid": "enemy_1042_frostd",
+      "name": "寒霜",
+      "outside_frost": true,
+      "hp": 58500,
+      "res": 30.0,
+      "s2": 7256.5551101066185,
+      "s3": 26592.155566114005
+    },
+    {
+      "uid": "enemy_1112_emppnt_2",
+      "name": "帝国炮火中枢先兆者",
+      "outside_frost": false,
+      "hp": 96000,
+      "res": 50.0,
+      "s2": 18359.95871231705,
+      "s3": 67281.35745643172
+    },
+    {
+      "uid": "enemy_1037_lunsbr",
+      "name": "特战士兵",
+      "outside_frost": false,
+      "hp": 9600,
+      "res": 0.0,
+      "s2": 29142.791606854647,
+      "s3": 106795.8054864034
+    },
+    {
+      "uid": "enemy_1029_shdsbr",
+      "name": "持盾刀兵",
+      "outside_frost": false,
+      "hp": 6150,
+      "res": 0.0,
+      "s2": 29142.791606854647,
+      "s3": 106795.8054864034
+    },
+    {
+      "uid": "enemy_1038_lunmag_2",
+      "name": "特战术师组长",
+      "outside_frost": false,
+      "hp": 18000,
+      "res": 50.0,
+      "s2": 18359.95871231705,
+      "s3": 67281.35745643172
+    },
+    {
+      "uid": "enemy_1041_lazerd",
+      "name": "法术大师A1",
+      "outside_frost": false,
+      "hp": 24300,
+      "res": 65.0,
+      "s2": 13988.539971288294,
+      "s3": 51261.98663346935
+    },
+    {
+      "uid": "enemy_1105_tyokai_2",
+      "name": "豪华赞助无人机",
+      "outside_frost": false,
+      "hp": 70000,
+      "res": 40.0,
+      "s2": 21274.237873002887,
+      "s3": 77960.93800507486
+    },
+    {
+      "uid": "enemy_1041_lazerd_2",
+      "name": "法术大师A2",
+      "outside_frost": false,
+      "hp": 54000,
+      "res": 65.0,
+      "s2": 13988.539971288294,
+      "s3": 51261.98663346935
+    },
+    {
+      "uid": "enemy_1017_defdrn",
+      "name": "御4",
+      "outside_frost": false,
+      "hp": 32000,
+      "res": 20.0,
+      "s2": 27102.79619437456,
+      "s3": 99320.09910235647
+    }
+  ],
+  "passenger_s3_two_a1": {
+    "equal_weight_branches": 256,
+    "per_a1_mean": 4191.734346474521,
+    "per_a1_min": 3971.11669392325,
+    "per_a1_max": 4412.351999025792,
+    "pair_mean": 8383.468692949042
+  },
+  "s3_test_geometry": {
+    "skill_id": "skchr_aphris_3",
+    "prts": "https://prts.wiki/index.php?oldid=446565",
+    "status": "resolved",
+    "shape": "redirectable_line",
+    "cells": [
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ]
+    ],
+    "contact": "enemy_tile_coordinate",
+    "dir_change_times": [
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "extend_times": [
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "notes": [
+    "Uncapped total conditional on uninterrupted casts and a continuously valid target. No kill or reflection simulated.",
+    "Fractional preprocessed panel retained before final HUD rounding. Frost near/far uses damage source relative to the receiver.",
+    "S3 uses one active relay upstream of the target. Additional upstream relays do not add extra hits after the native cap of one."
+  ]
+}

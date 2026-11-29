@@ -1,0 +1,79 @@
+{
+  "description": "CV-EX-7 单项反例，删除第711帧关技操作，S3保持开启。其他部署和配置沿用参考输入。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691
+    }
+  ],
+  "end_frame": 1250,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    390,
+    420,
+    660,
+    689,
+    690,
+    691,
+    692,
+    708,
+    710,
+    711,
+    712,
+    713,
+    741,
+    742,
+    743
+  ],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true
+}

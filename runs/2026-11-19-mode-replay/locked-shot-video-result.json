@@ -1,0 +1,202 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 754352,
+      "dp": 9,
+      "spent": 47,
+      "event": "1341 · 关技后的画面，上一发仍在途中",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 291,
+      "cost_clock_frame": 1341
+    },
+    {
+      "pts": 757552,
+      "dp": 9,
+      "spent": 47,
+      "event": "1348 · 上一发已到右侧蓝门前",
+      "width_pixels": 104.5,
+      "phase": 28,
+      "cost_units": 298,
+      "cost_clock_frame": 1348
+    },
+    {
+      "pts": 760768,
+      "dp": 10,
+      "spent": 47,
+      "event": "1355 · 黑键手前再次出现红色发射光",
+      "width_pixels": 18.0,
+      "phase": 5,
+      "cost_units": 305,
+      "cost_clock_frame": 1355
+    },
+    {
+      "pts": 764496,
+      "dp": 10,
+      "spent": 47,
+      "event": "1361 · 新弹沿右下方向飞行",
+      "width_pixels": 41.0,
+      "phase": 11,
+      "cost_units": 311,
+      "cost_clock_frame": 1361
+    },
+    {
+      "pts": 766096,
+      "dp": 10,
+      "spent": 47,
+      "event": "1364 · 新弹已接近目标",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 314,
+      "cost_clock_frame": 1364
+    },
+    {
+      "pts": 766640,
+      "dp": 10,
+      "spent": 47,
+      "event": "1365 · 目标出现命中特效，计数 4/40",
+      "width_pixels": 56.0,
+      "phase": 15,
+      "cost_units": 315,
+      "cost_clock_frame": 1365
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

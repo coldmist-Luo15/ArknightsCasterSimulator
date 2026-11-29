@@ -1,0 +1,58 @@
+{
+  "description": "普通 CV-EX-7，黑键在第 691 帧使用三技能，保持到自然结束。无中断的确定性协程分支为程序投影。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input"
+  },
+  "actions": [
+    {
+      "when": "first_affordable",
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691
+    }
+  ],
+  "end_frame": 2193,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    690,
+    691,
+    1590,
+    1591,
+    1592,
+    1593,
+    1622,
+    1623,
+    2192,
+    2193
+  ]
+}

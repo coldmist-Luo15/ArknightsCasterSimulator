@@ -1,0 +1,109 @@
+{
+  "scene_model": "caster_combat",
+  "stage_id": "level_recalrune_01-03",
+  "squad": [
+    {
+      "operator": "谬因",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator": "艾雅法拉",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator": "逻各斯",
+      "skill": 3,
+      "module": "D"
+    },
+    {
+      "operator": "圣聆初雪",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator": "荒芜拉普兰德",
+      "skill": 1,
+      "module": "X"
+    },
+    {
+      "operator": "莫斯提马",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator": "澄闪",
+      "skill": 3,
+      "module": "Y"
+    }
+  ],
+  "actions": [
+    {
+      "frame": 271,
+      "operator_id": "char_180_amgoat",
+      "row": 4,
+      "col": 8,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 530,
+      "operator_id": "char_180_amgoat",
+      "kind": "skill"
+    },
+    {
+      "frame": 585,
+      "operator_id": "char_180_amgoat",
+      "kind": "skill"
+    },
+    {
+      "frame": 940,
+      "operator_id": "char_1046_sbell2",
+      "row": 4,
+      "col": 4,
+      "direction": "RIGHT"
+    },
+    {
+      "frame": 1190,
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill"
+    },
+    {
+      "frame": 1520,
+      "operator_id": "char_4133_logos",
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 1975,
+      "operator_id": "char_4133_logos",
+      "kind": "skill"
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "recal_rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_a",
+    "enemy_silenceImmue_b",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_squadnum_2",
+    "char_exclude_tavasn_3"
+  ],
+  "battle_random_seed": 2
+}

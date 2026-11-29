@@ -1,0 +1,1672 @@
+{
+  "stage_id": "act28side_ex07",
+  "code": "CV-EX-7",
+  "fps": 30,
+  "initial": {
+    "base_cost": 10,
+    "squad_bonus": 0,
+    "cost": 10,
+    "cost_cap": 99,
+    "cost_interval_seconds": 1.0,
+    "deployment_limit": 8,
+    "free_slots": 8,
+    "life": 3,
+    "map_rows": 8,
+    "map_cols": 12,
+    "route_count": 25,
+    "enemy_types": [
+      "enemy_1353_esabr_2",
+      "enemy_1354_eghost_2",
+      "enemy_1357_erob_2",
+      "enemy_1359_ekulsr_2",
+      "enemy_1355_mrfly_2"
+    ],
+    "predefines": [
+      {
+        "position": {
+          "row": 5,
+          "col": 8
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#1",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 4,
+          "col": 9
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#2",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 3,
+          "col": 9
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": "trap_124_eradio#3",
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_124_eradio",
+          "level": 1,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 2,
+        "skinId": "",
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      }
+    ],
+    "cards": {
+      "char_4046_ebnhlz": {
+        "operator_id": "char_4046_ebnhlz",
+        "name": "黑键",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 3,
+        "skill_id": "skchr_ebnhlz_3",
+        "module": "MSC-Y",
+        "module_level": 3,
+        "module_ids": [
+          "uniequip_003_ebnhlz"
+        ],
+        "base_cost": 25,
+        "cost": 23,
+        "cost_options": [
+          23
+        ],
+        "initial_cost_bonus": 0,
+        "initial_cost_bonus_options": [
+          0
+        ],
+        "talent_cost_refs": [],
+        "skill_level": 10,
+        "skin_id": "char_4046_ebnhlz@boc#6",
+        "battle_skin": "char_4046_ebnhlz_boc#6",
+        "position": "RANGED",
+        "slots": 1,
+        "needs_direction": true
+      },
+      "char_4080_lin": {
+        "operator_id": "char_4080_lin",
+        "name": "林",
+        "elite": 2,
+        "level": 90,
+        "potential": null,
+        "skill": 3,
+        "skill_id": "skchr_lin_3",
+        "module": "PLX-X",
+        "module_level": null,
+        "module_ids": [
+          "uniequip_002_lin"
+        ],
+        "base_cost": 24,
+        "cost": null,
+        "cost_options": [
+          22,
+          23,
+          24
+        ],
+        "initial_cost_bonus": 0,
+        "initial_cost_bonus_options": [
+          0
+        ],
+        "talent_cost_refs": [],
+        "position": "RANGED",
+        "slots": 1,
+        "needs_direction": true
+      }
+    },
+    "cost_units": 300
+  },
+  "relative_schedule": [
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 390,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 6,
+        "col": 1
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 450,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 600,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 2,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/2",
+      "route_index": 2,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a2-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    }
+  ],
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/activities/act28side/level_act28side_ex07.json": {
+        "sha256": "25b51a7cc8b18e607561b216efc8d28b38a585f2b744222060649c9747a93e8f",
+        "bytes": 117513
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/excel/skin_table.json": {
+        "sha256": "6bcaa2ade4f6fffb43a5dc3e1aee8ae220c18c177c4f13afcdfd88d57dc2fb14",
+        "bytes": 3945749
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      }
+    },
+    "official_prefabs": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -7838627302991765619
+      },
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      },
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": -7094793000922053507
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "manual_skill_prefabs": {
+      "skchr_ebnhlz_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]skills.ab",
+        "sha256": "1bd592399ad8b54aff029075ceb3c616c36d6bd2151f9a7fdae19bfca7846755",
+        "official_md5": "0de606ec99b3a9217a1fe791a260ce76",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]skills/skchr_ebnhlz_3.prefab",
+        "root_id": -897897848176568893,
+        "scripts": [
+          {
+            "component": -8318615678991854141,
+            "properties_hash": "cab6eb8f8f3c961def27aefd719b9c32",
+            "assembly": "Assembly-CSharp.dll",
+            "namespace": "Torappu.Battle",
+            "name": "CastSkillWithSuspendable",
+            "path_id": 12281
+          },
+          {
+            "component": -5274276817588382269,
+            "properties_hash": "445c4b83bbb3c3e3ae13a175af8d4fd8",
+            "assembly": "Assembly-CSharp.dll",
+            "namespace": "Torappu.Battle.Abilities",
+            "name": "ActiveBuffAbility",
+            "path_id": 16937
+          }
+        ],
+        "player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91"
+      }
+    }
+  },
+  "scope": "opening_economy_first_manual_deploy_and_first_fragment_births",
+  "description": "普通 CV-EX-7，黑键在第 691 帧使用三技能，保持到自然结束。无中断的确定性协程分支为程序投影。",
+  "first_affordable_frames": {
+    "char_4046_ebnhlz": 390,
+    "char_4080_lin": null
+  },
+  "skill_points": {
+    "status": "conditional_natural_recovery",
+    "skill_id": "skchr_ebnhlz_3",
+    "skill_level": 10,
+    "skill_type": "MANUAL",
+    "sp_type": "INCREASE_WITH_TIME",
+    "initial_sp": 10,
+    "cost": 20,
+    "step_q32": 143165440,
+    "period_q32": 4294967296,
+    "ready_epsilon_q32": 42950,
+    "deployment_frame": 390,
+    "first_recovery_tick": 391,
+    "first_ready_frame": 690,
+    "ready_frames": [
+      690,
+      2193
+    ],
+    "credits": [
+      {
+        "frame": 420,
+        "sp": 11
+      },
+      {
+        "frame": 450,
+        "sp": 12
+      },
+      {
+        "frame": 480,
+        "sp": 13
+      },
+      {
+        "frame": 510,
+        "sp": 14
+      },
+      {
+        "frame": 540,
+        "sp": 15
+      },
+      {
+        "frame": 570,
+        "sp": 16
+      },
+      {
+        "frame": 600,
+        "sp": 17
+      },
+      {
+        "frame": 630,
+        "sp": 18
+      },
+      {
+        "frame": 660,
+        "sp": 19
+      },
+      {
+        "frame": 690,
+        "sp": 20
+      },
+      {
+        "frame": 1623,
+        "sp": 1
+      },
+      {
+        "frame": 1653,
+        "sp": 2
+      },
+      {
+        "frame": 1683,
+        "sp": 3
+      },
+      {
+        "frame": 1713,
+        "sp": 4
+      },
+      {
+        "frame": 1743,
+        "sp": 5
+      },
+      {
+        "frame": 1773,
+        "sp": 6
+      },
+      {
+        "frame": 1803,
+        "sp": 7
+      },
+      {
+        "frame": 1833,
+        "sp": 8
+      },
+      {
+        "frame": 1863,
+        "sp": 9
+      },
+      {
+        "frame": 1893,
+        "sp": 10
+      },
+      {
+        "frame": 1923,
+        "sp": 11
+      },
+      {
+        "frame": 1953,
+        "sp": 12
+      },
+      {
+        "frame": 1983,
+        "sp": 13
+      },
+      {
+        "frame": 2013,
+        "sp": 14
+      },
+      {
+        "frame": 2043,
+        "sp": 15
+      },
+      {
+        "frame": 2073,
+        "sp": 16
+      },
+      {
+        "frame": 2103,
+        "sp": 17
+      },
+      {
+        "frame": 2133,
+        "sp": 18
+      },
+      {
+        "frame": 2163,
+        "sp": 19
+      },
+      {
+        "frame": 2193,
+        "sp": 20
+      }
+    ],
+    "samples": [
+      {
+        "frame": 690,
+        "sp": 20,
+        "ready": true,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 4294967296,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 691,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": true,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 1590,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": true,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 1591,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": false,
+        "recovery_stopped": true
+      },
+      {
+        "frame": 1592,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4295008256,
+        "ready_gauge_q32": 0,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 1593,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 4151842816,
+        "ready_gauge_q32": 7156224,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 1622,
+        "sp": 0,
+        "ready": false,
+        "timer_remaining_q32": 45056,
+        "ready_gauge_q32": 214746112,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 1623,
+        "sp": 1,
+        "ready": false,
+        "timer_remaining_q32": 4151846912,
+        "ready_gauge_q32": 221904384,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 2192,
+        "sp": 19,
+        "ready": false,
+        "timer_remaining_q32": 122880,
+        "ready_gauge_q32": 4294961152,
+        "affecting": false,
+        "recovery_stopped": false
+      },
+      {
+        "frame": 2193,
+        "sp": 20,
+        "ready": true,
+        "timer_remaining_q32": 4151924736,
+        "ready_gauge_q32": 4294967296,
+        "affecting": false,
+        "recovery_stopped": false
+      }
+    ],
+    "buttons": [
+      {
+        "frame": 691,
+        "before": 20,
+        "scheduled_end": 1591,
+        "outcome": "activated",
+        "after": 0
+      }
+    ],
+    "modifier_changes": [
+      {
+        "frame": 691,
+        "stopped": true
+      },
+      {
+        "frame": 1592,
+        "stopped": false
+      }
+    ],
+    "conditions": [
+      "ordinary_living_deployed_operator",
+      "base_rate_without_modifiers_or_external_sp",
+      "no_unlisted_skill_use_or_external_recovery_stop",
+      "uninterrupted_deterministic_coroutine_from_button_frame_with_base_duration"
+    ],
+    "final": {
+      "frame": 2193,
+      "sp": 20,
+      "ready": true,
+      "timer_remaining_q32": 4151924736,
+      "ready_gauge_q32": 4294967296,
+      "affecting": false,
+      "recovery_stopped": false
+    },
+    "button_profile": {
+      "supported": true,
+      "recover_sp_when_affecting": false,
+      "manual_stop_limit": -1,
+      "timed_cast": true,
+      "mode_buff": {
+        "template": "switch_mode_restart_fsm",
+        "blackboard": {
+          "mode": 2.0
+        },
+        "reset_ability_cooldown_when_cast_end": false
+      }
+    },
+    "natural_ends": [
+      1591
+    ]
+  },
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "first_cost_frame": 30,
+    "cost_units_per_point": 30
+  },
+  "status": "conditional_projection",
+  "stop": null,
+  "last_frame": 2193,
+  "events": [
+    {
+      "before": 10,
+      "after": 11,
+      "frame": 30,
+      "phase": "COST",
+      "order": 0,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 11,
+      "after": 12,
+      "frame": 60,
+      "phase": "COST",
+      "order": 1,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 12,
+      "after": 13,
+      "frame": 90,
+      "phase": "COST",
+      "order": 2,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 90,
+      "phase": "LEVEL_EVENTS",
+      "order": 3,
+      "kind": "spawn"
+    },
+    {
+      "before": 13,
+      "after": 14,
+      "frame": 120,
+      "phase": "COST",
+      "order": 4,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 14,
+      "after": 15,
+      "frame": 150,
+      "phase": "COST",
+      "order": 5,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 15,
+      "after": 16,
+      "frame": 180,
+      "phase": "COST",
+      "order": 6,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 16,
+      "after": 17,
+      "frame": 210,
+      "phase": "COST",
+      "order": 7,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 17,
+      "after": 18,
+      "frame": 240,
+      "phase": "COST",
+      "order": 8,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 18,
+      "after": 19,
+      "frame": 270,
+      "phase": "COST",
+      "order": 9,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 19,
+      "after": 20,
+      "frame": 300,
+      "phase": "COST",
+      "order": 10,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "frame": 330,
+      "phase": "COST",
+      "order": 11,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 21,
+      "after": 22,
+      "frame": 360,
+      "phase": "COST",
+      "order": 12,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "frame": 390,
+      "phase": "COST",
+      "order": 13,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 390,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 6,
+        "col": 1
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 390,
+      "phase": "LEVEL_EVENTS",
+      "order": 14,
+      "kind": "spawn"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "cost_before": 23,
+      "cost_after": 0,
+      "paid": 23,
+      "cost_units_before": 690,
+      "cost_units_after": 0,
+      "slots_before": 8,
+      "slots_after": 7,
+      "frame": 390,
+      "phase": "INPUT",
+      "order": 15,
+      "kind": "deployed"
+    },
+    {
+      "before": 0,
+      "after": 1,
+      "frame": 420,
+      "phase": "COST",
+      "order": 16,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 11,
+      "frame": 420,
+      "phase": "OBJECTS",
+      "order": 17,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 1,
+      "after": 2,
+      "frame": 450,
+      "phase": "COST",
+      "order": 18,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 12,
+      "frame": 450,
+      "phase": "OBJECTS",
+      "order": 19,
+      "kind": "natural_sp"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 450,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 450,
+      "phase": "LEVEL_EVENTS",
+      "order": 20,
+      "kind": "spawn"
+    },
+    {
+      "before": 2,
+      "after": 3,
+      "frame": 480,
+      "phase": "COST",
+      "order": 21,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 13,
+      "frame": 480,
+      "phase": "OBJECTS",
+      "order": 22,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 3,
+      "after": 4,
+      "frame": 510,
+      "phase": "COST",
+      "order": 23,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 14,
+      "frame": 510,
+      "phase": "OBJECTS",
+      "order": 24,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 4,
+      "after": 5,
+      "frame": 540,
+      "phase": "COST",
+      "order": 25,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 15,
+      "frame": 540,
+      "phase": "OBJECTS",
+      "order": 26,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 5,
+      "after": 6,
+      "frame": 570,
+      "phase": "COST",
+      "order": 27,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 16,
+      "frame": 570,
+      "phase": "OBJECTS",
+      "order": 28,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 6,
+      "after": 7,
+      "frame": 600,
+      "phase": "COST",
+      "order": 29,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 17,
+      "frame": 600,
+      "phase": "OBJECTS",
+      "order": 30,
+      "kind": "natural_sp"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 600,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 2,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/2",
+      "route_index": 2,
+      "enemy_key": "enemy_1353_esabr_2",
+      "instance_id": "w0-f0-a2-n0",
+      "route_start": {
+        "row": 6,
+        "col": 2
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 600,
+      "phase": "LEVEL_EVENTS",
+      "order": 31,
+      "kind": "spawn"
+    },
+    {
+      "before": 7,
+      "after": 8,
+      "frame": 630,
+      "phase": "COST",
+      "order": 32,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 18,
+      "frame": 630,
+      "phase": "OBJECTS",
+      "order": 33,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 8,
+      "after": 9,
+      "frame": 660,
+      "phase": "COST",
+      "order": 34,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 19,
+      "frame": 660,
+      "phase": "OBJECTS",
+      "order": 35,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 9,
+      "after": 10,
+      "frame": 690,
+      "phase": "COST",
+      "order": 36,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 20,
+      "frame": 690,
+      "phase": "OBJECTS",
+      "order": 37,
+      "kind": "natural_sp"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "frame": 690,
+      "phase": "OBJECTS",
+      "order": 38,
+      "kind": "skill_sp_ready"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "before": 20,
+      "scheduled_end": 1591,
+      "outcome": "activated",
+      "after": 0,
+      "frame": 691,
+      "phase": "INPUT",
+      "order": 39,
+      "kind": "skill_button"
+    },
+    {
+      "before": 10,
+      "after": 11,
+      "frame": 720,
+      "phase": "COST",
+      "order": 40,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 11,
+      "after": 12,
+      "frame": 750,
+      "phase": "COST",
+      "order": 41,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 12,
+      "after": 13,
+      "frame": 780,
+      "phase": "COST",
+      "order": 42,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 13,
+      "after": 14,
+      "frame": 810,
+      "phase": "COST",
+      "order": 43,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 14,
+      "after": 15,
+      "frame": 840,
+      "phase": "COST",
+      "order": 44,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 15,
+      "after": 16,
+      "frame": 870,
+      "phase": "COST",
+      "order": 45,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 16,
+      "after": 17,
+      "frame": 900,
+      "phase": "COST",
+      "order": 46,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 17,
+      "after": 18,
+      "frame": 930,
+      "phase": "COST",
+      "order": 47,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 18,
+      "after": 19,
+      "frame": 960,
+      "phase": "COST",
+      "order": 48,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 19,
+      "after": 20,
+      "frame": 990,
+      "phase": "COST",
+      "order": 49,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "frame": 1020,
+      "phase": "COST",
+      "order": 50,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 21,
+      "after": 22,
+      "frame": 1050,
+      "phase": "COST",
+      "order": 51,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "frame": 1080,
+      "phase": "COST",
+      "order": 52,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 23,
+      "after": 24,
+      "frame": 1110,
+      "phase": "COST",
+      "order": 53,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 24,
+      "after": 25,
+      "frame": 1140,
+      "phase": "COST",
+      "order": 54,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 25,
+      "after": 26,
+      "frame": 1170,
+      "phase": "COST",
+      "order": 55,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 26,
+      "after": 27,
+      "frame": 1200,
+      "phase": "COST",
+      "order": 56,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 27,
+      "after": 28,
+      "frame": 1230,
+      "phase": "COST",
+      "order": 57,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 28,
+      "after": 29,
+      "frame": 1260,
+      "phase": "COST",
+      "order": 58,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 29,
+      "after": 30,
+      "frame": 1290,
+      "phase": "COST",
+      "order": 59,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 30,
+      "after": 31,
+      "frame": 1320,
+      "phase": "COST",
+      "order": 60,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 31,
+      "after": 32,
+      "frame": 1350,
+      "phase": "COST",
+      "order": 61,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 32,
+      "after": 33,
+      "frame": 1380,
+      "phase": "COST",
+      "order": 62,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 33,
+      "after": 34,
+      "frame": 1410,
+      "phase": "COST",
+      "order": 63,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 34,
+      "after": 35,
+      "frame": 1440,
+      "phase": "COST",
+      "order": 64,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 35,
+      "after": 36,
+      "frame": 1470,
+      "phase": "COST",
+      "order": 65,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 36,
+      "after": 37,
+      "frame": 1500,
+      "phase": "COST",
+      "order": 66,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 37,
+      "after": 38,
+      "frame": 1530,
+      "phase": "COST",
+      "order": 67,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 38,
+      "after": 39,
+      "frame": 1560,
+      "phase": "COST",
+      "order": 68,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 39,
+      "after": 40,
+      "frame": 1590,
+      "phase": "COST",
+      "order": 69,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "frame": 1591,
+      "phase": "COROUTINES",
+      "order": 70,
+      "kind": "skill_natural_end"
+    },
+    {
+      "before": 40,
+      "after": 41,
+      "frame": 1620,
+      "phase": "COST",
+      "order": 71,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 1,
+      "frame": 1623,
+      "phase": "OBJECTS",
+      "order": 72,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 41,
+      "after": 42,
+      "frame": 1650,
+      "phase": "COST",
+      "order": 73,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 2,
+      "frame": 1653,
+      "phase": "OBJECTS",
+      "order": 74,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 42,
+      "after": 43,
+      "frame": 1680,
+      "phase": "COST",
+      "order": 75,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 3,
+      "frame": 1683,
+      "phase": "OBJECTS",
+      "order": 76,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 43,
+      "after": 44,
+      "frame": 1710,
+      "phase": "COST",
+      "order": 77,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 4,
+      "frame": 1713,
+      "phase": "OBJECTS",
+      "order": 78,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 44,
+      "after": 45,
+      "frame": 1740,
+      "phase": "COST",
+      "order": 79,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 5,
+      "frame": 1743,
+      "phase": "OBJECTS",
+      "order": 80,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 45,
+      "after": 46,
+      "frame": 1770,
+      "phase": "COST",
+      "order": 81,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 6,
+      "frame": 1773,
+      "phase": "OBJECTS",
+      "order": 82,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 46,
+      "after": 47,
+      "frame": 1800,
+      "phase": "COST",
+      "order": 83,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 7,
+      "frame": 1803,
+      "phase": "OBJECTS",
+      "order": 84,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 47,
+      "after": 48,
+      "frame": 1830,
+      "phase": "COST",
+      "order": 85,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 8,
+      "frame": 1833,
+      "phase": "OBJECTS",
+      "order": 86,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 48,
+      "after": 49,
+      "frame": 1860,
+      "phase": "COST",
+      "order": 87,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 9,
+      "frame": 1863,
+      "phase": "OBJECTS",
+      "order": 88,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 49,
+      "after": 50,
+      "frame": 1890,
+      "phase": "COST",
+      "order": 89,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 10,
+      "frame": 1893,
+      "phase": "OBJECTS",
+      "order": 90,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 50,
+      "after": 51,
+      "frame": 1920,
+      "phase": "COST",
+      "order": 91,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 11,
+      "frame": 1923,
+      "phase": "OBJECTS",
+      "order": 92,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 51,
+      "after": 52,
+      "frame": 1950,
+      "phase": "COST",
+      "order": 93,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 12,
+      "frame": 1953,
+      "phase": "OBJECTS",
+      "order": 94,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 52,
+      "after": 53,
+      "frame": 1980,
+      "phase": "COST",
+      "order": 95,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 13,
+      "frame": 1983,
+      "phase": "OBJECTS",
+      "order": 96,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 53,
+      "after": 54,
+      "frame": 2010,
+      "phase": "COST",
+      "order": 97,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 14,
+      "frame": 2013,
+      "phase": "OBJECTS",
+      "order": 98,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 54,
+      "after": 55,
+      "frame": 2040,
+      "phase": "COST",
+      "order": 99,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 15,
+      "frame": 2043,
+      "phase": "OBJECTS",
+      "order": 100,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 55,
+      "after": 56,
+      "frame": 2070,
+      "phase": "COST",
+      "order": 101,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 16,
+      "frame": 2073,
+      "phase": "OBJECTS",
+      "order": 102,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 56,
+      "after": 57,
+      "frame": 2100,
+      "phase": "COST",
+      "order": 103,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 17,
+      "frame": 2103,
+      "phase": "OBJECTS",
+      "order": 104,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 57,
+      "after": 58,
+      "frame": 2130,
+      "phase": "COST",
+      "order": 105,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 18,
+      "frame": 2133,
+      "phase": "OBJECTS",
+      "order": 106,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 58,
+      "after": 59,
+      "frame": 2160,
+      "phase": "COST",
+      "order": 107,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 19,
+      "frame": 2163,
+      "phase": "OBJECTS",
+      "order": 108,
+      "kind": "natural_sp"
+    },
+    {
+      "before": 59,
+      "after": 60,
+      "frame": 2190,
+      "phase": "COST",
+      "order": 109,
+      "kind": "natural_cost"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "sp": 20,
+      "frame": 2193,
+      "phase": "OBJECTS",
+      "order": 110,
+      "kind": "natural_sp"
+    },
+    {
+      "skill_id": "skchr_ebnhlz_3",
+      "frame": 2193,
+      "phase": "OBJECTS",
+      "order": 111,
+      "kind": "skill_sp_ready"
+    }
+  ],
+  "final": {
+    "cost": 60,
+    "cost_units": 1803,
+    "free_slots": 7,
+    "first_deployment": {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390,
+      "first_affordable_frame": 390,
+      "frames_after_first_affordable": 0,
+      "protection_end_exclusive": 420
+    },
+    "first_fragment_birth_records": {
+      "w0-f0-a0-n0": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 0,
+        "spawn_position": {
+          "row": 6,
+          "col": 2
+        }
+      },
+      "w0-f0-a1-n0": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 1,
+        "spawn_position": {
+          "row": 6,
+          "col": 1
+        }
+      },
+      "w0-f0-a0-n1": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 0,
+        "spawn_position": {
+          "row": 6,
+          "col": 2
+        }
+      },
+      "w0-f0-a2-n0": {
+        "enemy": "enemy_1353_esabr_2",
+        "route": 2,
+        "spawn_position": {
+          "row": 6,
+          "col": 2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "request_source": "runs\\2026-11-20-mode-replay\\p146-cancel-and-storage-request.json",
+  "rng_scope": "isolated_Lin_eligible_hits_in_dispatch_order",
+  "seed": 19,
+  "seconds": 453.658,
+  "battle_outcome": {
+    "status": "victory_projected",
+    "through_frame": 6560,
+    "final_life_bounds": [
+      3,
+      3
+    ],
+    "projected_stars": [
+      3
+    ],
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      3,
+      3
+    ],
+    "total_targets": 40,
+    "confirmed_processed_by_scenario": [
+      40
+    ],
+    "last_wave_and_targets_ready_frames": [
+      6495,
+      6495
+    ],
+    "last_enemy_recycle_projection": {
+      "fixed_wait_ticks": 30,
+      "frames": [
+        6523,
+        6524
+      ],
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override"
+      ]
+    },
+    "finish_game_projection": {
+      "frames": [
+        6523,
+        6525
+      ],
+      "within_combat_horizon": true,
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override",
+        "single_ordinary_scheduler_without_after_battle_wave_or_finish_blocker",
+        "nested_coroutines_resume_parent_on_child_completion_without_an_additional_player_loop_delay"
+      ]
+    },
+    "conditions": [
+      "default_mode_no_external_finish_blocker",
+      "ordinary_final_enemies_eventually_recycled",
+      "no_after_battle_plugin_wave"
+    ]
+  },
+  "through_frame": 6560,
+  "buttons": [
+    {
+      "frame": 1964,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 2792,
+      "before": [
+        0,
+        0
+      ],
+      "possible_outcomes": [
+        "stopped"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 4574,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ]
+    },
+    {
+      "frame": 5256,
+      "before": [
+        0,
+        0
+      ],
+      "possible_outcomes": [
+        "stopped"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 5814,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ],
+      "input_phase": "after_tick"
+    }
+  ],
+  "hits": 82,
+  "readiness": [
+    {
+      "start_frame": 1050,
+      "first_possible": 1531,
+      "guaranteed_by": 1531
+    },
+    {
+      "start_frame": 1972,
+      "first_possible": 3873,
+      "guaranteed_by": 3873
+    },
+    {
+      "start_frame": 4581,
+      "first_possible": 5797,
+      "guaranteed_by": 5797
+    },
+    {
+      "start_frame": 5822,
+      "first_possible": null,
+      "guaranteed_by": null
+    }
+  ]
+}

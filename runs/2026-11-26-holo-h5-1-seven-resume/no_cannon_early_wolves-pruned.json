@@ -1,0 +1,29 @@
+{
+  "frame": 3327,
+  "operator_id": "char_4133_logos",
+  "source": "w0-f3-a0-n0",
+  "next_required_frame": 3548,
+  "job": "拦截首架A1",
+  "enemy_attack": {
+    "frame": 3316,
+    "kind": "enemy_attack_start",
+    "source": "w0-f3-a0-n0",
+    "enemy": "enemy_1041_lazerd",
+    "attack": "spell",
+    "targets": [
+      "char_4133_logos"
+    ],
+    "release_frame": 3323,
+    "ready_frame": 3381
+  },
+  "hit": {
+    "frame": 3327,
+    "kind": "enemy_spell_hit",
+    "source": "w0-f3-a0-n0",
+    "operator_id": "char_4133_logos",
+    "hp_after": 0.0,
+    "damage": 1654.3999630212784
+  },
+  "ready_again": 7003,
+  "kills": 11
+}

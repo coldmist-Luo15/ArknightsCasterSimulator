@@ -1,0 +1,582 @@
+{
+  "library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "checked": {
+    "ordinary_physical_hit_without_defense_ignore": {
+      "0x26aba1c": "bl #0x98a6ee4",
+      "0x26aba40": "bl #0x274cf54",
+      "0x26aba4c": "bl #0x98a6e30",
+      "0x26aba74": "bl #0x98aa008",
+      "0x26aba90": "bl #0x98a6e30",
+      "0x26abaa0": "bl #0x98a6ee4",
+      "0x26abab0": "bl #0x98a6e30",
+      "0x26abab4": "b #0x26abcfc",
+      "0x26abd20": "b #0x98aa008"
+    },
+    "ekulsr_planar_speed_then_reach_then_area_hit": {
+      "0x2e78c5c": "ldr w8, [x22, #0xac]",
+      "0x2e78c6c": "str w8, [x22, #0xf0]",
+      "0x2e78cf8": "bl #0x2e78d10",
+      "0x2e78d0c": "b #0x293b4c8",
+      "0x2e78e80": "fmul s0, s14, s14",
+      "0x2e78e88": "fadd s0, s0, s2",
+      "0x2e78e8c": "fsqrt s13, s0",
+      "0x2e78e90": "fmul s0, s1, s8",
+      "0x2e78ed8": "fdiv s0, s14, s13",
+      "0x2e78f24": "fmul s0, s0, s8",
+      "0x2e78f30": "fmul s0, s0, s2",
+      "0x2e78f38": "fadd s9, s9, s0",
+      "0x2e79348": "bl #0x2e78d10",
+      "0x2e79354": "bl #0x29396c4",
+      "0x2e793b4": "ldr x9, [x8, #0x320]",
+      "0x2e79458": "bl #0x293ba70",
+      "0x2e79b6c": "bl #0x29395b8",
+      "0x2e79b8c": "ldr s4, [x8, #0x6cc]",
+      "0x2e79ba4": "bl #0x98a4dd0",
+      "0x98a4de0": "fadd s0, s0, s1",
+      "0x98a4dec": "cset w0, ls",
+      "0x293b970": "b #0x2948e64",
+      "0x2948ed4": "b #0x29460a0",
+      "0x29461a4": "bl #0x2946310",
+      "0x2946410": "blr x9",
+      "0x2e1450c": "ldrb w8, [x19, #0x91]",
+      "0x2e145c0": "bl #0x2a1b548",
+      "0x2e14740": "bl #0x275b5a4",
+      "0x2e147cc": "ldr x9, [x8, #0x230]"
+    },
+    "duration_in_skill_blackboard": {
+      "0x44fae8c": "ldr s8, [x19, #0x58]",
+      "0x44faeac": "bl #0x98a369c",
+      "0x44faebc": "adrp x8, #0xcb5f000",
+      "0x44faec0": "ldr x8, [x8, #0x2e0]",
+      "0x44faec4": "ldr s0, [x19, #0x58]",
+      "0x44faed0": "bl #0x431d988"
+    },
+    "disarmed": {
+      "0x2ae9d44": "bl #0x274a564",
+      "0x274a5dc": "bl #0x274a5fc",
+      "0x274a670": "mov w1, #0x12",
+      "0x274a678": "bl #0x269c6b0"
+    },
+    "button_and_skill_state": {
+      "0x29e54d8": "bl #0x2ae2788",
+      "0x2ae2848": "mov w1, #4",
+      "0x6e1e43c": "b #0x45f97b4",
+      "0x45f9494": "cmp w20, w1",
+      "0x45f9498": "b.eq #0x45f9590",
+      "0x2af7278": "b #0x29d92bc",
+      "0x29d93cc": "bl #0x29d75b8",
+      "0x29d9520": "bl #0x29d9084",
+      "0x29d9548": "bl #0x2688634",
+      "0x29dbff8": "ldr x9, [x8, #0x7b0]",
+      "0x29dc03c": "bl #0x2695428",
+      "0x29dc070": "bl #0x29d8ff0",
+      "0x29d905c": "blr x9",
+      "0x2af7848": "bl #0x2af75f8",
+      "0x2af7780": "bl #0x29d0088",
+      "0x29e5060": "ldr x9, [x8, #0x380]",
+      "0x29e50c4": "bl #0x29d31d8",
+      "0x29d386c": "bl #0x29d704c",
+      "0x2fc4274": "mov w0, #1"
+    },
+    "scheduler": {
+      "0x2697250": "bl #0x2696da0",
+      "0x269729c": "str x21, [x0, #0x20]!",
+      "0x267e300": "bl #0x268f258",
+      "0x267e44c": "bl #0x2696c48",
+      "0x2696cf4": "ldr x1, [x19, #0x20]",
+      "0x2696cfc": "bl #0x7517990",
+      "0x2696d00": "ldr x0, [x19, #0x28]",
+      "0x2696d44": "bl #0x2696da0",
+      "0x2696ffc": "cmp x9, x8",
+      "0x2697000": "b.eq #0x269705c",
+      "0x2695bd0": "bl #0x26746b8",
+      "0x2695c00": "fdiv s9, s9, s8",
+      "0x2695c54": "cmp w8, w9",
+      "0x2695c5c": "b.lt #0x2695cc8"
+    },
+    "spell_and_cooldown": {
+      "0x262ca5c": "bl #0x262aefc",
+      "0x262ca8c": "bl #0x2688634",
+      "0x2fc5534": "ldrb w8, [x0, #0x140]",
+      "0x2fc5538": "cbz w8, #0x2fc5560",
+      "0x2fc5584": "ldr x1, [x8]",
+      "0x2fc56b8": "cbz w8, #0x2fc57c4",
+      "0x2fc57e8": "ldr x1, [x8]",
+      "0x2fc4f88": "bl #0x2750434",
+      "0x2fc5038": "mov w1, #1",
+      "0x2fc5048": "bl #0x26293a8",
+      "0x2629460": "b #0x3e385a4",
+      "0x2fc416c": "ldr x19, [x19, #0x70]",
+      "0x2fc419c": "eor w8, w0, #1",
+      "0x3e38334": "b #0x98a2e68",
+      "0x26dfd40": "bl #0x98a6e30",
+      "0x26dfd64": "bl #0x98a7bd8",
+      "0x275cf54": "bl #0x26f3b70",
+      "0x275cfac": "bl #0x275d094",
+      "0x275d054": "ldr x9, [x8, #0x4e0]",
+      "0x2aeb208": "b #0x29d7cf4",
+      "0x29ea0d0": "ldr x9, [x8, #0x3f0]",
+      "0x2fc43e0": "bl #0x2750f3c"
+    },
+    "kill_refresh_attachment_and_expiry": {
+      "0x3282d20": "ldrb w9, [x19, #0x21]",
+      "0x3282d28": "cbz w9, #0x3282d70",
+      "0x3282d48": "ldr x9, [x8, #0x380]",
+      "0x3282d50": "blr x9",
+      "0x262ca64": "bl #0x262c6e8",
+      "0x98a7bd8": "cmp x0, x1",
+      "0x98a7bdc": "cset w0, le",
+      "0x26dfd7c": "bl #0x26dd190",
+      "0x26dd2e0": "b #0x26dce74",
+      "0x26f3d88": "bl #0x26dfb60",
+      "0x26f3f4c": "bl #0x26e0074",
+      "0x26f3fe8": "bl #0x26e8ae4",
+      "0x26e8d18": "bl #0x26e9a68",
+      "0x26f4ad4": "bl #0x26dfa20",
+      "0x26dfad4": "bl #0x26df51c",
+      "0x26e8a18": "bl #0x26df92c",
+      "0x26e0110": "mov w1, #0x20",
+      "0x26e0120": "bl #0x26df51c"
+    },
+    "shatter_rescans_before_attaching_receiver_buff": {
+      "0x31435dc": "bl #0x27534a4",
+      "0x3143778": "bl #0x2a79ae4",
+      "0x314384c": "bl #0x2750434",
+      "0x31438dc": "bl #0x2a79ae4",
+      "0x31439b0": "bl #0x2750434"
+    },
+    "walking_enemy_stun_state": {
+      "0x2b10324": "bl #0x2b52eac",
+      "0x2b52f34": "bl #0x275ce70",
+      "0x2b157fc": "bl #0x2b05464",
+      "0x2b158b8": "b #0x82b2548",
+      "0x2b159d4": "bl #0x274a27c",
+      "0x2b159e0": "mov w1, #4",
+      "0x2b1942c": "bl #0x274a27c",
+      "0x2b19430": "tbz w0, #0, #0x2b19444",
+      "0x2b19498": "mov w1, wzr",
+      "0x29315fc": "bl #0x2931610",
+      "0x2a04e48": "bl #0x274eca8",
+      "0x2a04ea4": "bl #0x2749b60",
+      "0x2a04ecc": "bl #0x2627a70",
+      "0x2a04f0c": "b #0x2628a7c",
+      "0x2a04f30": "b #0x2628b3c"
+    },
+    "damage_event": {
+      "0x275e2e8": "bl #0x26fb378",
+      "0x26fb5b8": "bl #0x26e15c0",
+      "0x26e1654": "mov w1, #0xa",
+      "0x31f8838": "ldrb w0, [x19, #0x58]",
+      "0x320812c": "bl #0x431f254",
+      "0x320814c": "bl #0x266d908",
+      "0x320818c": "b #0x292b098",
+      "0x31582e4": "bl #0x292e2d8",
+      "0x31583a0": "bl #0x275a25c"
+    },
+    "group_receiver_order": {
+      "0x2fa4574": "bl #0x2631ff0",
+      "0x2a63f0c": "bl #0x2a34c74",
+      "0x2a6403c": "ldr x9, [x8, #0x3c0]",
+      "0x2a38cac": "cbz w8, #0x2a38cb8",
+      "0x2a38cb8": "mov w8, #0x80",
+      "0x2a38cbc": "str w8, [x19, #0x118]",
+      "0x2a37634": "ldr w0, [x19, #0x118]",
+      "0x2a38980": "bl #0x2a3efd4",
+      "0x2a3f138": "bl #0x66e8a58",
+      "0x2a3f1b0": "bl #0x66e90a4",
+      "0x66e8e34": "bl #0x7eeec84",
+      "0x66e8e58": "cmp w0, w21",
+      "0x66e8e8c": "bl #0x7eeef1c",
+      "0x66e8f4c": "bl #0x7eee84c",
+      "0x66e904c": "add w21, w21, #1",
+      "0x66e9488": "bl #0x7eeec84",
+      "0x66e95a0": "bl #0x7eee84c",
+      "0x7eeed5c": "bl #0x84c1d0c",
+      "0x7eeed60": "cmp w0, #0",
+      "0x7eeed64": "b.le #0x7eeedf4",
+      "0x7eeee40": "bl #0x72b0c64",
+      "0x2631d98": "mov w23, wzr",
+      "0x2631da4": "b.ge #0x2631ecc",
+      "0x2631db0": "bl #0x727a8cc",
+      "0x2631dbc": "tbz w0, #0, #0x2631ebc",
+      "0x2631e14": "ldr x9, [x8, #0x620]",
+      "0x2631e24": "blr x9"
+    }
+  },
+  "profiles": {
+    "char_4080_lin_littlepony#1": {
+      "battle_skin": "char_4080_lin_littlepony#1",
+      "actions": {
+        "Skill_3_Attack_A": {
+          "clip": "Skill_3_Attack_A",
+          "duration": 2,
+          "loop": false,
+          "speed": 1.0,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.3333333432674408
+            }
+          ]
+        },
+        "Skill_3_Begin": {
+          "clip": "Skill_3_Begin",
+          "duration": 0.2666666805744171,
+          "loop": false,
+          "speed": 1.0,
+          "events": []
+        }
+      }
+    },
+    "char_4080_lin_nian#10": {
+      "battle_skin": "char_4080_lin_nian#10",
+      "actions": {
+        "Skill_3_Attack_A": {
+          "clip": "Skill_3_Attack_A",
+          "duration": 2,
+          "loop": false,
+          "speed": 1.0,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.3333333432674408
+            }
+          ]
+        },
+        "Skill_3_Begin": {
+          "clip": "Skill_3_Begin",
+          "duration": 0.2666666805744171,
+          "loop": false,
+          "speed": 1.0,
+          "events": []
+        }
+      }
+    },
+    "char_4080_lin_summer#19": {
+      "battle_skin": "char_4080_lin_summer#19",
+      "actions": {
+        "Skill_3_Attack_A": {
+          "clip": "Skill_3_Attack_A",
+          "duration": 2,
+          "loop": false,
+          "speed": 1.0,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.3333333432674408
+            }
+          ]
+        },
+        "Skill_3_Begin": {
+          "clip": "Skill_3_Begin",
+          "duration": 0.2666666805744171,
+          "loop": false,
+          "speed": 1.0,
+          "events": []
+        }
+      }
+    },
+    "defaultskin": {
+      "battle_skin": "defaultskin",
+      "actions": {
+        "Skill_3_Attack_A": {
+          "clip": "Skill_3_Attack_A",
+          "duration": 2,
+          "loop": false,
+          "speed": 1.0,
+          "events": [
+            {
+              "name": "OnAttack",
+              "seconds": 0.3333333432674408
+            }
+          ]
+        },
+        "Skill_3_Begin": {
+          "clip": "Skill_3_Begin",
+          "duration": 0.2666666805744171,
+          "loop": false,
+          "speed": 1.0,
+          "events": []
+        }
+      }
+    }
+  },
+  "binding": {
+    "supported": true,
+    "timed_cast": false,
+    "manual_stop_limit": -1,
+    "recover_sp_when_affecting": false,
+    "begin_action": "Skill_3_Begin",
+    "timing": "skill_begin_then_ability_cooldown",
+    "mode_buff": {
+      "template": "switch_mode_restart_fsm",
+      "blackboard": {
+        "mode": 3
+      },
+      "reset_ability_cooldown_when_cast_end": false
+    }
+  },
+  "attack_modes": {
+    "Default": {
+      "disarmed": true,
+      "attack_action": ""
+    },
+    "S3": {
+      "disarmed": false,
+      "attack_action": "Skill_3_Attack_A"
+    }
+  },
+  "hit_talent": {
+    "2": {
+      "status": "conditional_hit_recovery",
+      "event": "ON_TAKE_DAMAGE",
+      "event_key": 10,
+      "rolls": [
+        {
+          "probability": 0.75,
+          "sp": 2
+        }
+      ],
+      "ignore_for_sp_skips_roll": true,
+      "shield_break_alone_triggers": false,
+      "forced_sp": false
+    },
+    "3": {
+      "status": "conditional_hit_recovery",
+      "event": "ON_TAKE_DAMAGE",
+      "event_key": 10,
+      "rolls": [
+        {
+          "probability": 0.8,
+          "sp": 2
+        }
+      ],
+      "ignore_for_sp_skips_roll": true,
+      "shield_break_alone_triggers": false,
+      "forced_sp": false
+    }
+  },
+  "shield_template_event_keys": {
+    "lin_t_1_s_3[common]": [
+      0
+    ],
+    "lin_t_1_s_3[refresh]": [
+      1
+    ],
+    "lin_t_1_s_3": [
+      9,
+      0,
+      10
+    ],
+    "lin_t_1[disable]": [
+      2
+    ],
+    "lin_t_1[damage]": [
+      32,
+      0
+    ],
+    "lin_t_1": [
+      10,
+      1,
+      0
+    ]
+  },
+  "buff_source": {
+    "archive": "config_buff_template_holder.dat",
+    "member": "config/buff_template_holder.ab",
+    "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+    "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+    "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+  },
+  "prefab_source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/skin_table.json": {
+        "sha256": "6bcaa2ade4f6fffb43a5dc3e1aee8ae220c18c177c4f13afcdfd88d57dc2fb14",
+        "bytes": 3945749
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      }
+    },
+    "official_prefabs": {},
+    "lin_skill_animation": {
+      "archive": "lpack_crart2.dat",
+      "member": "chararts/char_4080_lin.ab",
+      "sha256": "2802c8a96c6436c106df64b67ad8e38c82e1d8ef0e57d165a475ead554afb6ba",
+      "official_md5": "def529856c625e42c5fa2bd014af338c",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/skins/character/char_4080_lin/defaultskin.prefab",
+      "root_path_id": -8514618724389882714,
+      "component_path_id": -1861021116310555482,
+      "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+      "skeletons": {
+        "front": "b3173458e00b8f0ba1dc6c2eb73241c18cdb717d6873051105274532fb281768",
+        "back": "f8b3f9fd87445c6922990fcdc91ae7555dda682b6f319c9e1019a0b20cc7556a"
+      }
+    },
+    "manual_skill_prefabs": {
+      "skchr_lin_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/prefabs/[uc]skills.ab",
+        "sha256": "1bd592399ad8b54aff029075ceb3c616c36d6bd2151f9a7fdae19bfca7846755",
+        "official_md5": "0de606ec99b3a9217a1fe791a260ce76",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]skills/skchr_lin_3.prefab",
+        "root_id": 8763580145814472174,
+        "scripts": [
+          {
+            "component": 857966160113436142,
+            "properties_hash": "cab6eb8f8f3c961def27aefd719b9c32",
+            "assembly": "Assembly-CSharp.dll",
+            "namespace": "Torappu.Battle",
+            "name": "CastSkillWithSuspendable",
+            "path_id": 12281
+          },
+          {
+            "component": 2726093359487518190,
+            "properties_hash": "445c4b83bbb3c3e3ae13a175af8d4fd8",
+            "assembly": "Assembly-CSharp.dll",
+            "namespace": "Torappu.Battle.Abilities",
+            "name": "ActiveBuffAbility",
+            "path_id": 16937
+          }
+        ],
+        "player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+        "extra_ability": {
+          "component": 6258843395706717678,
+          "script": [
+            {
+              "assembly": "Assembly-CSharp.dll",
+              "namespace": "Torappu.Battle.Abilities",
+              "name": "ActiveBuffAbility",
+              "path_id": 16937
+            }
+          ]
+        }
+      }
+    },
+    "lin_default_disarmed": {
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": 3358198424022484093
+      }
+    },
+    "lin_mode_Default": {
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": -2074280457372367747
+      }
+    },
+    "lin_attack_Default": {
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": 5451975647812125821
+      }
+    },
+    "lin_mode_S3": {
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": -6175238230654057347
+      }
+    },
+    "lin_attack_S3": {
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": 6017870141837476989
+      }
+    },
+    "lin_hit_talent_prefab": {
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": 5991302279796687997
+      }
+    },
+    "lin_hit_talent_template": {
+      "archive": "config_buff_template_holder.dat",
+      "member": "config/buff_template_holder.ab",
+      "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+      "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    }
+  },
+  "begin_iterator_resumes": 8,
+  "regular_cooldown": [
+    {
+      "tick": 899,
+      "remaining_q32": 143288320,
+      "ready": false
+    },
+    {
+      "tick": 900,
+      "remaining_q32": 122880,
+      "ready": false
+    },
+    {
+      "tick": 901,
+      "remaining_q32": 0,
+      "ready": true
+    }
+  ],
+  "relative_frames": {
+    "input": 0,
+    "cast_and_sp_cost": 7,
+    "self_mode_buff": 8,
+    "natural_end": 909
+  },
+  "conditions": [
+    "uninterrupted deterministic normal battle",
+    "living and available owner",
+    "no time scaling"
+  ]
+}

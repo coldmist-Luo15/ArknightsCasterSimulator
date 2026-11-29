@@ -1,0 +1,1313 @@
+{
+  "stage_id": "main_02-02",
+  "code": "2-2",
+  "fps": 30,
+  "initial": {
+    "base_cost": 10,
+    "squad_bonus": 0,
+    "cost": 10,
+    "cost_cap": 99,
+    "cost_interval_seconds": 1.0,
+    "deployment_limit": 8,
+    "free_slots": 8,
+    "life": 5,
+    "map_rows": 7,
+    "map_cols": 11,
+    "route_count": 25,
+    "enemy_types": [
+      "enemy_1006_shield",
+      "enemy_1000_gopro",
+      "enemy_1007_slime_2",
+      "enemy_1027_mob",
+      "enemy_1027_mob_2",
+      "enemy_1028_mocock",
+      "enemy_1029_shdsbr",
+      "enemy_1003_ncbow"
+    ],
+    "predefines": [],
+    "cards": {}
+  },
+  "relative_schedule": [
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1006_shield",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 3,
+        "col": 3
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1000_gopro",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 5,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 150,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 2,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/2",
+      "route_index": 2,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a2-n0",
+      "route_start": {
+        "row": 5,
+        "col": 0
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 360,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 6,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/6",
+      "route_index": 6,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a6-n0",
+      "route_start": {
+        "row": 0,
+        "col": 7
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 450,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 3,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/3",
+      "route_index": 3,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a3-n0",
+      "route_start": {
+        "row": 5,
+        "col": 0
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 750,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 4,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/4",
+      "route_index": 4,
+      "enemy_key": "enemy_1000_gopro",
+      "instance_id": "w0-f0-a4-n0",
+      "route_start": {
+        "row": 5,
+        "col": 0
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 810,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 7,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/7",
+      "route_index": 7,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a7-n0",
+      "route_start": {
+        "row": 0,
+        "col": 7
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 990,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 5,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/5",
+      "route_index": 5,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a5-n0",
+      "route_start": {
+        "row": 5,
+        "col": 0
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 1200,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 8,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/8",
+      "route_index": 8,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a8-n0",
+      "route_start": {
+        "row": 0,
+        "col": 7
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 1500,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 9,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/9",
+      "route_index": 9,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a9-n0",
+      "route_start": {
+        "row": 0,
+        "col": 7
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 1521,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 9,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/9",
+      "route_index": 9,
+      "enemy_key": "enemy_1007_slime_2",
+      "instance_id": "w0-f0-a9-n1",
+      "route_start": {
+        "row": 0,
+        "col": 7
+      },
+      "auto_preview_route": false,
+      "block_fragment": false,
+      "dont_block_wave": false
+    }
+  ],
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_main_02-02.json": {
+        "sha256": "2f3c9ad452681244bd8d43776769f9743457cab36e6a56f06467e5965776841c",
+        "bytes": 77338
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      }
+    },
+    "official_prefabs": {
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 4772326392019874804,
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "enemy_1000_gopro": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+        "root_path_id": 3271251570051877151,
+        "component_path_id": -1574454698181031649,
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      },
+      "enemy_1007_slime_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_2.prefab",
+        "root_path_id": -809285496038250044,
+        "component_path_id": 7402123495667902916,
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+      }
+    }
+  },
+  "scope": "opening_economy_first_manual_deploy_and_first_fragment_births",
+  "movement": {
+    "profiles": {
+      "enemy_1006_shield/route/0": {
+        "route": {
+          "route_index": 0,
+          "enemy_id": "enemy_1006_shield",
+          "source": "/routes/0",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 0.75,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 3,
+            "col": 3
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/0",
+              "target": {
+                "row": 3,
+                "col": 4
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "WAIT_FOR_SECONDS",
+              "source": "/routes/0/checkpoints/1",
+              "seconds": 25.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/2",
+              "target": {
+                "row": 3,
+                "col": 5
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/3",
+              "target": {
+                "row": 1,
+                "col": 4
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/4",
+              "target": {
+                "row": 1,
+                "col": 1
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/5",
+              "target": {
+                "row": 5,
+                "col": 1
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/6",
+              "target": {
+                "row": 5,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/0/checkpoints/7",
+              "target": {
+                "row": 3,
+                "col": 7
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/0/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1006_shield",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/0/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.375,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 76,
+          "arrival_ticks": 79,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 3,
+              "col": 3,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 30,
+              "row": 3.0,
+              "col": 3.340628128135017,
+              "speed": 0.37496587489072025
+            },
+            {
+              "active_ticks": 60,
+              "row": 3.0,
+              "col": 3.7156250002846614,
+              "speed": 0.3749999968946051
+            },
+            {
+              "active_ticks": 79,
+              "row": 3.0,
+              "col": 3.953125000000785,
+              "speed": 0.37499999999143274
+            }
+          ],
+          "next_command": {
+            "kind": "WAIT_FOR_SECONDS",
+            "source": "/routes/0/checkpoints/1",
+            "seconds": 25.0
+          }
+        }
+      },
+      "enemy_1000_gopro/route/1": {
+        "route": {
+          "route_index": 1,
+          "enemy_id": "enemy_1000_gopro",
+          "source": "/routes/1",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 5,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/1/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/1/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1000_gopro",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/1/checkpoints/0",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.95,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 188,
+          "arrival_ticks": 191,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 5,
+              "col": 0,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 30,
+              "row": 5.0,
+              "col": 0.8629245912753771,
+              "speed": 0.9499135497231579
+            },
+            {
+              "active_ticks": 60,
+              "row": 5.0,
+              "col": 1.8129166673878079,
+              "speed": 0.9499999921329996
+            },
+            {
+              "active_ticks": 90,
+              "row": 5.0,
+              "col": 2.7629166666667313,
+              "speed": 0.9499999999992841
+            },
+            {
+              "active_ticks": 120,
+              "row": 5.0,
+              "col": 3.712916666666666,
+              "speed": 0.9499999999999998
+            },
+            {
+              "active_ticks": 150,
+              "row": 5.0,
+              "col": 4.662916666666659,
+              "speed": 0.9499999999999998
+            },
+            {
+              "active_ticks": 180,
+              "row": 5.0,
+              "col": 5.612916666666647,
+              "speed": 0.9499999999999998
+            },
+            {
+              "active_ticks": 191,
+              "row": 5.0,
+              "col": 5.961249999999976,
+              "speed": 0.9499999999999998
+            }
+          ],
+          "next_command": {
+            "kind": "MOVE",
+            "source": "/routes/1/checkpoints/1",
+            "target": {
+              "row": 3,
+              "col": 8
+            },
+            "reach_offset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "randomize_reach_offset": false,
+            "reach_distance": 0.0
+          }
+        }
+      },
+      "enemy_1007_slime_2/route/2": {
+        "route": {
+          "route_index": 2,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/2",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 5,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/2/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/2/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/2/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1007_slime_2/route/6": {
+        "route": {
+          "route_index": 6,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/6",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 0,
+            "col": 7
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/6/checkpoints/0",
+              "target": {
+                "row": 2,
+                "col": 7
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/6/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/6/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1007_slime_2/route/3": {
+        "route": {
+          "route_index": 3,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/3",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 5,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/3/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/3/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/3/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1000_gopro/route/4": {
+        "route": {
+          "route_index": 4,
+          "enemy_id": "enemy_1000_gopro",
+          "source": "/routes/4",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.9,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 5,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/4/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/4/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/4/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1000_gopro",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1007_slime_2/route/7": {
+        "route": {
+          "route_index": 7,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/7",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 0,
+            "col": 7
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/7/checkpoints/0",
+              "target": {
+                "row": 2,
+                "col": 7
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/7/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/7/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1007_slime_2/route/5": {
+        "route": {
+          "route_index": 5,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/5",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 5,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/5/checkpoints/0",
+              "target": {
+                "row": 5,
+                "col": 6
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/5/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/5/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1007_slime_2/route/8": {
+        "route": {
+          "route_index": 8,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/8",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 0,
+            "col": 7
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/8/checkpoints/0",
+              "target": {
+                "row": 2,
+                "col": 7
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/8/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/8/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      },
+      "enemy_1007_slime_2/route/9": {
+        "route": {
+          "route_index": 9,
+          "enemy_id": "enemy_1007_slime_2",
+          "source": "/routes/9",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.0,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 0,
+            "col": 7
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.3,
+            "y": 0.3
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "MOVE",
+              "source": "/routes/9/checkpoints/0",
+              "target": {
+                "row": 2,
+                "col": 7
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "MOVE",
+              "source": "/routes/9/checkpoints/1",
+              "target": {
+                "row": 3,
+                "col": 8
+              },
+              "reach_offset": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "randomize_reach_offset": false,
+              "reach_distance": 0.0
+            },
+            {
+              "kind": "END",
+              "source": "/routes/9/endPosition",
+              "target": {
+                "row": 3,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1007_slime_2",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "unresolved",
+          "reason": "noncentral_or_random_spawn"
+        }
+      }
+    },
+    "instance_profiles": {
+      "w0-f0-a0-n0": "enemy_1006_shield/route/0",
+      "w0-f0-a1-n0": "enemy_1000_gopro/route/1",
+      "w0-f0-a2-n0": "enemy_1007_slime_2/route/2",
+      "w0-f0-a6-n0": "enemy_1007_slime_2/route/6",
+      "w0-f0-a3-n0": "enemy_1007_slime_2/route/3",
+      "w0-f0-a4-n0": "enemy_1000_gopro/route/4",
+      "w0-f0-a7-n0": "enemy_1007_slime_2/route/7",
+      "w0-f0-a5-n0": "enemy_1007_slime_2/route/5",
+      "w0-f0-a8-n0": "enemy_1007_slime_2/route/8",
+      "w0-f0-a9-n0": "enemy_1007_slime_2/route/9",
+      "w0-f0-a9-n1": "enemy_1007_slime_2/route/9"
+    },
+    "unresolved_profiles": [
+      "enemy_1007_slime_2/route/2",
+      "enemy_1007_slime_2/route/6",
+      "enemy_1007_slime_2/route/3",
+      "enemy_1000_gopro/route/4",
+      "enemy_1007_slime_2/route/7",
+      "enemy_1007_slime_2/route/5",
+      "enemy_1007_slime_2/route/8",
+      "enemy_1007_slime_2/route/9"
+    ],
+    "timebase": "consecutive_active_MOVE_ticks",
+    "first_move_delay_frames": null
+  },
+  "status": "relative_only"
+}

@@ -1,0 +1,59 @@
+{
+  "description": "满潜黑键首次够费部署后，跟踪首片段敌人的普通射程接触。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input"
+  },
+  "actions": [
+    {
+      "frame": 389,
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT"
+    },
+    {
+      "when": "first_affordable",
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT"
+    }
+  ],
+  "cost_sample_frames": [
+    0,
+    389,
+    390,
+    391,
+    392,
+    405,
+    419,
+    420
+  ],
+  "end_frame": 675,
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true
+}

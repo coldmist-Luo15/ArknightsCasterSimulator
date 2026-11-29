@@ -1,0 +1,153 @@
+{
+  "request": "lin-roll-unselected-request.json",
+  "lin_hit_talent_success": null,
+  "lin_hit_talent_seed": null,
+  "ready_frames": null,
+  "buttons": [
+    {
+      "frame": 1964,
+      "before": 50,
+      "input_phase": "after_tick",
+      "outcome": "begin_animation",
+      "cast_frame": 1972,
+      "mode_buff_frame": 1973,
+      "scheduled_end": 2874,
+      "after": 50
+    },
+    {
+      "frame": 2792,
+      "before": 0,
+      "input_phase": "after_tick",
+      "outcome": "stopped",
+      "after": 0
+    },
+    {
+      "frame": 4574,
+      "before": 50,
+      "outcome": "begin_animation",
+      "cast_frame": 4581,
+      "mode_buff_frame": 4582,
+      "scheduled_end": 5483,
+      "after": 50
+    },
+    {
+      "frame": 5256,
+      "before": 0,
+      "input_phase": "after_tick",
+      "outcome": "stopped",
+      "after": 0
+    },
+    {
+      "frame": 5813,
+      "before": [
+        18,
+        50
+      ],
+      "possible_outcomes": [
+        "rejected",
+        "begin_animation"
+      ],
+      "reachable_state_counts": {
+        "begin_animation": 63,
+        "rejected": 688
+      },
+      "reason": "lin_button_depends_on_hit_recovery"
+    }
+  ],
+  "skill_point_checks": [
+    {
+      "frame": 1964,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 2792,
+      "before": [
+        0,
+        0
+      ],
+      "possible_outcomes": [
+        "stopped"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 4574,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ]
+    },
+    {
+      "frame": 5256,
+      "before": [
+        0,
+        0
+      ],
+      "possible_outcomes": [
+        "stopped"
+      ],
+      "input_phase": "after_tick"
+    }
+  ],
+  "skill_point_checks_through": 5812,
+  "skill_point_boundary": {
+    "frame": 5813,
+    "reason": "lin_button_depends_on_hit_recovery",
+    "possible_outcomes": [
+      "rejected",
+      "begin_animation"
+    ],
+    "incoming_before_button": [],
+    "attempt": {
+      "frame": 5813,
+      "before": [
+        18,
+        50
+      ],
+      "possible_outcomes": [
+        "rejected",
+        "begin_animation"
+      ],
+      "reachable_state_counts": {
+        "begin_animation": 63,
+        "rejected": 688
+      }
+    }
+  },
+  "received_hits": [],
+  "combat": [
+    {
+      "through_frame": 5812,
+      "stop": "horizon",
+      "kills": 29,
+      "exits": []
+    }
+  ],
+  "battle_outcome": {
+    "status": "unresolved",
+    "through_frame": 5812,
+    "final_life_bounds": null,
+    "projected_stars": null,
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      3,
+      3
+    ],
+    "total_targets": 40,
+    "confirmed_processed_by_scenario": [
+      29
+    ],
+    "reason": "target_lifecycle_incomplete"
+  }
+}

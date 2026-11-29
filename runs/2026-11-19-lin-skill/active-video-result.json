@@ -1,0 +1,232 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 954560,
+      "dp": 31,
+      "spent": 47,
+      "event": "林已横挥，左侧红帽与右侧三喷口尚无白色命中亮点；计数6/40",
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_units": 933,
+      "cost_clock_frame": 1983
+    },
+    {
+      "pts": 955088,
+      "dp": 31,
+      "spent": 47,
+      "event": "红帽与三喷口同时出现白点，两处文字SP 2可辨；计数6/40",
+      "width_pixels": 18.0,
+      "phase": 5,
+      "cost_units": 935,
+      "cost_clock_frame": 1985
+    },
+    {
+      "pts": 955616,
+      "dp": 31,
+      "spent": 47,
+      "event": "四处白点扩大，中心仍可区分；计数6/40",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 936,
+      "cost_clock_frame": 1986
+    },
+    {
+      "pts": 956160,
+      "dp": 31,
+      "spent": 47,
+      "event": "林身边出现大幅向外展开的白色特效，红帽仍在；计数6/40",
+      "width_pixels": 41.0,
+      "phase": 11,
+      "cost_units": 941,
+      "cost_clock_frame": 1991
+    },
+    {
+      "pts": 958288,
+      "dp": 31,
+      "spent": 47,
+      "event": "左侧出现横向接近红帽的红色尾迹，大幅白色特效已开始消退；计数6/40",
+      "width_pixels": 71.0,
+      "phase": 19,
+      "cost_units": 949,
+      "cost_clock_frame": 1999
+    },
+    {
+      "pts": 958832,
+      "dp": 31,
+      "spent": 47,
+      "event": "红帽位置出现红色圆形光效，计数已为7/40",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 951,
+      "cost_clock_frame": 2001
+    },
+    {
+      "pts": 971104,
+      "dp": 33,
+      "spent": 47,
+      "event": "林再度挥刀，喷口上尚未出现这一轮白色命中亮点；计数7/40",
+      "width_pixels": 14.0,
+      "phase": 4,
+      "cost_units": 994,
+      "cost_clock_frame": 2044
+    },
+    {
+      "pts": 971632,
+      "dp": 33,
+      "spent": 47,
+      "event": "黑键面板展开、镜头平移，右侧喷口再次出现白色命中亮点与SP 2；计数7/40",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 996,
+      "cost_clock_frame": 2046
+    },
+    {
+      "pts": 972176,
+      "dp": 33,
+      "spent": 47,
+      "event": "同一费用相位，黑键面板继续平移，右侧喷口白点持续；计数7/40",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 996,
+      "cost_clock_frame": 2046
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

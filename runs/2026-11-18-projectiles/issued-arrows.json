@@ -1,0 +1,697 @@
+{
+  "scope": "synthetic CN 78.0 countershot, not a measured battle or ATK-to-damage formula",
+  "inputs": "Frame 2 deterministic coroutine read, registration/Born by next snapshot, unchanged target mount, scale 1, active movers, no expiry or elimination, no effective delay after reach. Nonlethal HP path, mode permits, no ES, no extra protections. A late lethal effect and any reference/cache change are separate inputs.",
+  "samples": [
+    {
+      "case": "before_permission",
+      "created": false,
+      "creation_frame": null,
+      "first_normal_move_frame": null,
+      "hit_attempt_frame": null,
+      "formula_route": null,
+      "operator_hp_written_raw": null,
+      "operator_hp_loss": 0,
+      "trace": [
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "shooter_alive": false,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 1,
+          "kind": "supplied_lethal_caster_result"
+        },
+        {
+          "result": "OWNER_DEAD",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 2,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "case": "dead_ref_present",
+      "created": true,
+      "creation_frame": 2,
+      "first_normal_move_frame": 3,
+      "hit_attempt_frame": 5,
+      "formula_route": "calculate_from_source",
+      "operator_hp_written_raw": 322122547200,
+      "operator_hp_loss": 25,
+      "trace": [
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_permission"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 2,
+          "kind": "supplied_valid_target_and_successful_factory"
+        },
+        {
+          "atk_raw": 515396075520,
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "arrow_initialization"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "arrow_born_and_registered_input"
+        },
+        {
+          "shooter_alive": false,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 5,
+          "kind": "supplied_lethal_caster_result"
+        },
+        {
+          "unity_null": false,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 6,
+          "kind": "supplied_source_reference"
+        },
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "arrow_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "arrow_forced_hit_attempt"
+        },
+        {
+          "route": "calculate_from_source",
+          "attack_raw": 536870912000,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "physical_formula_input"
+        },
+        {
+          "raw": -107374182400,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "supplied_final_delta"
+        },
+        {
+          "raw": 322122547200,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "operator_hp_write"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 15,
+          "kind": "arrow_stop_finished"
+        }
+      ]
+    },
+    {
+      "case": "dead_ref_null",
+      "created": true,
+      "creation_frame": 2,
+      "first_normal_move_frame": 3,
+      "hit_attempt_frame": 5,
+      "formula_route": "calculate_without_source",
+      "operator_hp_written_raw": 322122547200,
+      "operator_hp_loss": 25,
+      "trace": [
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_permission"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 2,
+          "kind": "supplied_valid_target_and_successful_factory"
+        },
+        {
+          "atk_raw": 515396075520,
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "arrow_initialization"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "arrow_born_and_registered_input"
+        },
+        {
+          "shooter_alive": false,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 5,
+          "kind": "supplied_lethal_caster_result"
+        },
+        {
+          "unity_null": true,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 6,
+          "kind": "supplied_source_reference"
+        },
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "arrow_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "arrow_forced_hit_attempt"
+        },
+        {
+          "route": "calculate_without_source",
+          "attack_raw": 515396075520,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "physical_formula_input"
+        },
+        {
+          "raw": -107374182400,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "supplied_final_delta"
+        },
+        {
+          "raw": 322122547200,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "operator_hp_write"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 15,
+          "kind": "arrow_stop_finished"
+        }
+      ]
+    },
+    {
+      "case": "null_and_resampled",
+      "created": true,
+      "creation_frame": 2,
+      "first_normal_move_frame": 3,
+      "hit_attempt_frame": 5,
+      "formula_route": "calculate_without_source",
+      "operator_hp_written_raw": 322122547200,
+      "operator_hp_loss": 25,
+      "trace": [
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_permission"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 2,
+          "kind": "supplied_valid_target_and_successful_factory"
+        },
+        {
+          "atk_raw": 515396075520,
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "arrow_initialization"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "arrow_born_and_registered_input"
+        },
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "atk_raw": 644245094400,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "supplied_node_resample"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "shooter_alive": false,
+          "frame": 4,
+          "phase": "LATE_OBJECTS",
+          "order": 8,
+          "kind": "supplied_lethal_caster_result"
+        },
+        {
+          "unity_null": true,
+          "frame": 4,
+          "phase": "LATE_OBJECTS",
+          "order": 9,
+          "kind": "supplied_source_reference"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "arrow_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "arrow_forced_hit_attempt"
+        },
+        {
+          "route": "calculate_without_source",
+          "attack_raw": 644245094400,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "physical_formula_input"
+        },
+        {
+          "raw": -107374182400,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "supplied_final_delta"
+        },
+        {
+          "raw": 322122547200,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 15,
+          "kind": "operator_hp_write"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 16,
+          "kind": "arrow_stop_finished"
+        }
+      ]
+    },
+    {
+      "case": "receiver_cancelled",
+      "created": true,
+      "creation_frame": 2,
+      "first_normal_move_frame": 3,
+      "hit_attempt_frame": 5,
+      "formula_route": "calculate_without_source",
+      "operator_hp_written_raw": null,
+      "operator_hp_loss": 0,
+      "trace": [
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_permission"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 2,
+          "kind": "supplied_valid_target_and_successful_factory"
+        },
+        {
+          "atk_raw": 515396075520,
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "arrow_initialization"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "arrow_born_and_registered_input"
+        },
+        {
+          "shooter_alive": false,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 5,
+          "kind": "supplied_lethal_caster_result"
+        },
+        {
+          "unity_null": true,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 6,
+          "kind": "supplied_source_reference"
+        },
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "arrow_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "arrow_forced_hit_attempt"
+        },
+        {
+          "route": "calculate_without_source",
+          "attack_raw": 515396075520,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "physical_formula_input"
+        },
+        {
+          "raw": -107374182400,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "supplied_final_delta"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "modifier_cancelled"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 15,
+          "kind": "arrow_stop_finished"
+        }
+      ]
+    },
+    {
+      "case": "no_final_modifier",
+      "created": true,
+      "creation_frame": 2,
+      "first_normal_move_frame": 3,
+      "hit_attempt_frame": 5,
+      "formula_route": "calculate_without_source",
+      "operator_hp_written_raw": null,
+      "operator_hp_loss": null,
+      "trace": [
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_permission"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 2,
+          "kind": "supplied_valid_target_and_successful_factory"
+        },
+        {
+          "atk_raw": 515396075520,
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "arrow_initialization"
+        },
+        {
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "arrow_born_and_registered_input"
+        },
+        {
+          "shooter_alive": false,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 5,
+          "kind": "supplied_lethal_caster_result"
+        },
+        {
+          "unity_null": true,
+          "frame": 2,
+          "phase": "LATE_OBJECTS",
+          "order": 6,
+          "kind": "supplied_source_reference"
+        },
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "arrow_normal_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "arrow_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "arrow_forced_hit_attempt"
+        },
+        {
+          "route": "calculate_without_source",
+          "attack_raw": 515396075520,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "physical_formula_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "missing_final_modifier"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "arrow_stop_finished"
+        }
+      ]
+    }
+  ]
+}

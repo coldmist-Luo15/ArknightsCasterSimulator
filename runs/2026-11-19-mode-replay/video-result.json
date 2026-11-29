@@ -1,0 +1,302 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 432960,
+      "dp": 12,
+      "spent": 24,
+      "event": "角色左上尚无普通红星，右手有蓝星",
+      "width_pixels": 33.0,
+      "phase": 9,
+      "cost_units": 369,
+      "cost_clock_frame": 729
+    },
+    {
+      "pts": 433504,
+      "dp": 12,
+      "spent": 24,
+      "event": "角色左上首次有固定红星，右手的蓝星仍在",
+      "width_pixels": 44.0,
+      "phase": 12,
+      "cost_units": 372,
+      "cost_clock_frame": 732
+    },
+    {
+      "pts": 452192,
+      "dp": 14,
+      "spent": 24,
+      "event": "左上红星仍可见，左侧中位空",
+      "width_pixels": 82.0,
+      "phase": 22,
+      "cost_units": 442,
+      "cost_clock_frame": 802
+    },
+    {
+      "pts": 456464,
+      "dp": 15,
+      "spent": 24,
+      "event": "左上第一红星可见，左侧中位（放大核读）仍空",
+      "width_pixels": 26.0,
+      "phase": 7,
+      "cost_units": 457,
+      "cost_clock_frame": 817
+    },
+    {
+      "pts": 456992,
+      "dp": 15,
+      "spent": 24,
+      "event": "左侧中位首次出现红色十字亮心；左上红星与右手蓝光仍可见",
+      "width_pixels": 33.0,
+      "phase": 9,
+      "cost_units": 459,
+      "cost_clock_frame": 819
+    },
+    {
+      "pts": 457520,
+      "dp": 15,
+      "spent": 24,
+      "event": "第二颗红星的外圈增强",
+      "width_pixels": 44.0,
+      "phase": 12,
+      "cost_units": 462,
+      "cost_clock_frame": 822
+    },
+    {
+      "pts": 474608,
+      "dp": 17,
+      "spent": 24,
+      "event": "左上及左中两颗红星仍在，左下第三位置空",
+      "width_pixels": 59.0,
+      "phase": 16,
+      "cost_units": 526,
+      "cost_clock_frame": 886
+    },
+    {
+      "pts": 475136,
+      "dp": 17,
+      "spent": 24,
+      "event": "左下第三位置首次出现红色星点",
+      "width_pixels": 67.0,
+      "phase": 18,
+      "cost_units": 528,
+      "cost_clock_frame": 888
+    },
+    {
+      "pts": 501296,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗普通红星仍在各自固定位置；右手蓝光另计",
+      "width_pixels": 89.0,
+      "phase": 24,
+      "cost_units": 624,
+      "cost_clock_frame": 984
+    },
+    {
+      "pts": 501840,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗普通红星开始向身前聚拢",
+      "width_pixels": 96.5,
+      "phase": 26,
+      "cost_units": 626,
+      "cost_clock_frame": 986
+    },
+    {
+      "pts": 503440,
+      "dp": 21,
+      "spent": 24,
+      "event": "普通红光仍聚于手边",
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_units": 633,
+      "cost_clock_frame": 993
+    },
+    {
+      "pts": 503968,
+      "dp": 21,
+      "spent": 24,
+      "event": "向前方伸出的红色亮光明显",
+      "width_pixels": 14.0,
+      "phase": 4,
+      "cost_units": 634,
+      "cost_clock_frame": 994
+    },
+    {
+      "pts": 504512,
+      "dp": 21,
+      "spent": 24,
+      "event": "向右上飞出的红色拖迹已与黑键手部分离",
+      "width_pixels": 26.0,
+      "phase": 7,
+      "cost_units": 637,
+      "cost_clock_frame": 997
+    },
+    {
+      "pts": 505568,
+      "dp": 21,
+      "spent": 24,
+      "event": "拖迹前端靠近右上敌人，击破仍是1/40",
+      "width_pixels": 41.0,
+      "phase": 11,
+      "cost_units": 641,
+      "cost_clock_frame": 1001
+    },
+    {
+      "pts": 506112,
+      "dp": 21,
+      "spent": 24,
+      "event": "首次可见敌人身上出现大型白红环；击破已是2/40",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 644,
+      "cost_clock_frame": 1004
+    },
+    {
+      "pts": 507168,
+      "dp": 21,
+      "spent": 24,
+      "event": "黑键左侧三个普通红星均已消失，右手蓝光仍可见，击破2/40",
+      "width_pixels": 63.0,
+      "phase": 17,
+      "cost_units": 647,
+      "cost_clock_frame": 1007
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

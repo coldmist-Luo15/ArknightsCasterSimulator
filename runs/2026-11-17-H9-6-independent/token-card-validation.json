@@ -1,0 +1,25 @@
+{
+  "verification_layer": "component integration with explicit synthetic world callbacks",
+  "game_runtime_validated": false,
+  "complete_battle_simulated": false,
+  "resolved_from_snapshot": {
+    "cost": 2,
+    "cooldown_frames": 60
+  },
+  "test_only_limit_inputs": {
+    "stack_limit": 8,
+    "deployed_limit": 7
+  },
+  "checks": {
+    "60_frame_shared_cooldown_and_exact_ready_boundary": true,
+    "same_frame_and_frame_59_rejected_before_world_spawn": true,
+    "recycle_and_recharge_do_not_reset_cooldown": true,
+    "pause_does_not_advance_card_timer": true,
+    "separate_card_cooldown_follow_queue_and_trigger_delay": true,
+    "rejected_deployment_does_not_consume_resources_or_start_cooldown": true
+  },
+  "source_hashes": {
+    "arkengine\\cards.py": "cb02f6227c175c727f604a4822253003b3bd560e2878680fd770d3a9ef63d3a3",
+    "tools\\verify_token_card.py": "4e7811557697b84c42ff0944469b2c74ab86ef211098b3a552ec3ab602d47527"
+  }
+}

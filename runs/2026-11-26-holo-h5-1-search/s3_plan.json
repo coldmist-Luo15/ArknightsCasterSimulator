@@ -1,0 +1,291 @@
+{
+  "stage": "level_recalrune_01-03",
+  "score": 24,
+  "squad_limit_by_user": 13,
+  "on_field_limit": 5,
+  "runes": [
+    "base",
+    "token_build_b",
+    "enemy_speed_b",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_pcharnum_3",
+    "char_exclude_tavasn_3",
+    "global_costrecovery_2"
+  ],
+  "native_wave_spawns": 64,
+  "unit_counts": {
+    "enemy_1042_frostd": 3,
+    "enemy_1112_emppnt_2": 4,
+    "enemy_1037_lunsbr": 10,
+    "enemy_1029_shdsbr": 10,
+    "enemy_1038_lunmag_2": 6,
+    "enemy_1041_lazerd": 23,
+    "enemy_1105_tyokai_2": 1,
+    "enemy_1041_lazerd_2": 4,
+    "enemy_1017_defdrn": 3
+  },
+  "test": "single cast with existing first-wave host; incoming damage not settled",
+  "host": {
+    "frame": 1981,
+    "row": 4,
+    "col": 4,
+    "direction": "DOWN"
+  },
+  "earliest_ready": 2191,
+  "affordable_all_relays": 2521,
+  "press": 2530,
+  "relays": [
+    {
+      "frame": 2540,
+      "relay": "转向1",
+      "row": 2,
+      "col": 4,
+      "direction": "RIGHT"
+    },
+    {
+      "frame": 2555,
+      "relay": "转向2",
+      "row": 2,
+      "col": 6,
+      "direction": "UP"
+    },
+    {
+      "frame": 2570,
+      "relay": "转向3",
+      "row": 5,
+      "col": 6,
+      "direction": "LEFT"
+    }
+  ],
+  "relays_cost": 9,
+  "relay_occupies_deployment_slot": false,
+  "cells": [
+    [
+      4,
+      4
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      2
+    ]
+  ],
+  "frost_wait_seconds": 270,
+  "native_attack_speed_aura": -0.5,
+  "frost": {
+    "1": {
+      "tile": {
+        "row": 5,
+        "col": 7
+      },
+      "aura_distance": 3.1622776601683795,
+      "on_beam": false
+    },
+    "2": {
+      "tile": {
+        "row": 5,
+        "col": 4
+      },
+      "aura_distance": 1.0,
+      "on_beam": true,
+      "first_hit": 2642,
+      "last_hit": 4046,
+      "shots": 14,
+      "remaining_hp": 0.0,
+      "attack_period": 108,
+      "damage_per_full_round": 4432.025927685667
+    },
+    "3": {
+      "tile": {
+        "row": 2,
+        "col": 4
+      },
+      "aura_distance": 2.0,
+      "on_beam": true,
+      "first_hit": 2638,
+      "last_hit": 4042,
+      "shots": 14,
+      "remaining_hp": 0.0,
+      "attack_period": 108,
+      "damage_per_full_round": 4432.025927685667
+    }
+  },
+  "comparison_sponsor": {
+    "reflect_hp": 70000,
+    "immune_hp": 95000,
+    "secondary_effect": "immune to sleep, freeze and stun; no reflected attack"
+  },
+  "overlaps": [
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 19,
+      "birth_frame": 2099,
+      "on_line_unopposed": [
+        [
+          2622,
+          2815
+        ],
+        [
+          2875,
+          3107
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1105_tyokai_2",
+      "route": 21,
+      "birth_frame": 2493,
+      "on_line_unopposed": []
+    },
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 22,
+      "birth_frame": 3725,
+      "on_line_unopposed": [
+        [
+          4036,
+          4046
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 22,
+      "birth_frame": 3786,
+      "on_line_unopposed": []
+    },
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 22,
+      "birth_frame": 3847,
+      "on_line_unopposed": []
+    },
+    {
+      "enemy": "enemy_1017_defdrn",
+      "route": 50,
+      "birth_frame": 6970,
+      "on_line_unopposed": [
+        [
+          7689,
+          9366
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1017_defdrn",
+      "route": 51,
+      "birth_frame": 7001,
+      "on_line_unopposed": [
+        [
+          8168,
+          8593
+        ],
+        [
+          8719,
+          8844
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1017_defdrn",
+      "route": 52,
+      "birth_frame": 7032,
+      "on_line_unopposed": [
+        [
+          8163,
+          9290
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 47,
+      "birth_frame": 7213,
+      "on_line_unopposed": [
+        [
+          8340,
+          8960
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 41,
+      "birth_frame": 7215,
+      "on_line_unopposed": [
+        [
+          7991,
+          9106
+        ]
+      ]
+    },
+    {
+      "enemy": "enemy_1041_lazerd",
+      "route": 42,
+      "birth_frame": 7216,
+      "on_line_unopposed": [
+        [
+          8371,
+          8437
+        ],
+        [
+          8504,
+          9021
+        ]
+      ]
+    }
+  ],
+  "assumptions": [
+    "Eyja cost 19 is the only other purchase. Hero, relays and Eyja deck bonus persist through hits.",
+    "Uninterrupted S3 charge and magazine; two stationary Frosts each apply the same non-stacking attack speed debuff.",
+    "Other moving enemies are free-flight samples, before Sluggish, enemy attacks and allies. Their crossings are not hit results.",
+    "The two Frost traces use the same primary S3 shot clock; each admitted target is hit by the beam; no independent ammo is assigned."
+  ]
+}

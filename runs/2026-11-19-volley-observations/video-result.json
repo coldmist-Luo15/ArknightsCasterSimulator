@@ -1,0 +1,432 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 369968,
+      "dp": 9,
+      "spent": 24,
+      "event": "三颗红星在身后固定位置",
+      "width_pixels": 71.0,
+      "phase": 19,
+      "cost_units": 289,
+      "cost_clock_frame": 649
+    },
+    {
+      "pts": 370496,
+      "dp": 9,
+      "spent": 24,
+      "event": "三颗红星仍分开",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 291,
+      "cost_clock_frame": 651
+    },
+    {
+      "pts": 371040,
+      "dp": 9,
+      "spent": 24,
+      "event": "身后固定红星开始聚至面前",
+      "width_pixels": 86.0,
+      "phase": 23,
+      "cost_units": 293,
+      "cost_clock_frame": 653
+    },
+    {
+      "pts": 371568,
+      "dp": 9,
+      "spent": 24,
+      "event": "红星团靠近手边",
+      "width_pixels": 93.0,
+      "phase": 25,
+      "cost_units": 295,
+      "cost_clock_frame": 655
+    },
+    {
+      "pts": 372112,
+      "dp": 9,
+      "spent": 24,
+      "event": "红星仍集中手边，前方无独立十字星",
+      "width_pixels": 101.0,
+      "phase": 27,
+      "cost_units": 297,
+      "cost_clock_frame": 657
+    },
+    {
+      "pts": 372640,
+      "dp": 10,
+      "spent": 24,
+      "event": "手边闪光及右侧分离星点",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_units": 300,
+      "cost_clock_frame": 660
+    },
+    {
+      "pts": 373168,
+      "dp": 10,
+      "spent": 24,
+      "event": "沿弹道出现多个远离角色的十字星",
+      "width_pixels": 7.0,
+      "phase": 2,
+      "cost_units": 302,
+      "cost_clock_frame": 662
+    },
+    {
+      "pts": 373712,
+      "dp": 10,
+      "spent": 24,
+      "event": "离手拖迹继续向靶移动",
+      "width_pixels": 14.0,
+      "phase": 4,
+      "cost_units": 304,
+      "cost_clock_frame": 664
+    },
+    {
+      "pts": 374240,
+      "dp": 10,
+      "spent": 24,
+      "event": "拖迹接近靶身，计数0/40",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 306,
+      "cost_clock_frame": 666
+    },
+    {
+      "pts": 374768,
+      "dp": 10,
+      "spent": 24,
+      "event": "靶身红光及血条可辨下降，仍为0/40",
+      "width_pixels": 29.0,
+      "phase": 8,
+      "cost_units": 308,
+      "cost_clock_frame": 668
+    },
+    {
+      "pts": 375312,
+      "dp": 10,
+      "spent": 24,
+      "event": "靶身圆形命中特效，计数1/40",
+      "width_pixels": 37.0,
+      "phase": 10,
+      "cost_units": 310,
+      "cost_clock_frame": 670
+    },
+    {
+      "pts": 375840,
+      "dp": 10,
+      "spent": 24,
+      "event": "命中环仍在",
+      "width_pixels": 44.0,
+      "phase": 12,
+      "cost_units": 312,
+      "cost_clock_frame": 672
+    },
+    {
+      "pts": 376384,
+      "dp": 10,
+      "spent": 24,
+      "event": "白环变淡，计数1/40",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 314,
+      "cost_clock_frame": 674
+    },
+    {
+      "pts": 376912,
+      "dp": 10,
+      "spent": 24,
+      "event": "相同费用相位、相同计数",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 314,
+      "cost_clock_frame": 674
+    },
+    {
+      "pts": 377440,
+      "dp": 10,
+      "spent": 24,
+      "event": "命中环进一步消散",
+      "width_pixels": 59.0,
+      "phase": 16,
+      "cost_units": 316,
+      "cost_clock_frame": 676
+    },
+    {
+      "pts": 500768,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗红星在身后固定位置，右手蓝星另存",
+      "width_pixels": 82.0,
+      "phase": 22,
+      "cost_units": 622,
+      "cost_clock_frame": 982
+    },
+    {
+      "pts": 501296,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗红星仍在固定位置",
+      "width_pixels": 89.0,
+      "phase": 24,
+      "cost_units": 624,
+      "cost_clock_frame": 984
+    },
+    {
+      "pts": 501840,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗红星开始向身前聚拢",
+      "width_pixels": 96.5,
+      "phase": 26,
+      "cost_units": 626,
+      "cost_clock_frame": 986
+    },
+    {
+      "pts": 502368,
+      "dp": 20,
+      "spent": 24,
+      "event": "红星集中手边，右手仍有蓝星",
+      "width_pixels": 104.5,
+      "phase": 28,
+      "cost_units": 628,
+      "cost_clock_frame": 988
+    },
+    {
+      "pts": 502896,
+      "dp": 21,
+      "spent": 24,
+      "event": "手边红光，右手蓝光可辨",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 631,
+      "cost_clock_frame": 991
+    },
+    {
+      "pts": 503440,
+      "dp": 21,
+      "spent": 24,
+      "event": "手边有红光，离手区域无贯穿的拖迹",
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_units": 633,
+      "cost_clock_frame": 993
+    },
+    {
+      "pts": 503968,
+      "dp": 21,
+      "spent": 24,
+      "event": "手边闪光及右侧分离星点，右手蓝星仍在",
+      "width_pixels": 14.0,
+      "phase": 4,
+      "cost_units": 634,
+      "cost_clock_frame": 994
+    },
+    {
+      "pts": 504512,
+      "dp": 21,
+      "spent": 24,
+      "event": "跨格红色十字星拖迹，右手蓝星仍在",
+      "width_pixels": 26.0,
+      "phase": 7,
+      "cost_units": 637,
+      "cost_clock_frame": 997
+    },
+    {
+      "pts": 505040,
+      "dp": 21,
+      "spent": 24,
+      "event": "拖迹继续向靶身移动",
+      "width_pixels": 33.0,
+      "phase": 9,
+      "cost_units": 639,
+      "cost_clock_frame": 999
+    },
+    {
+      "pts": 505568,
+      "dp": 21,
+      "spent": 24,
+      "event": "拖迹在靶前，计数1/40",
+      "width_pixels": 41.0,
+      "phase": 11,
+      "cost_units": 641,
+      "cost_clock_frame": 1001
+    },
+    {
+      "pts": 506112,
+      "dp": 21,
+      "spent": 24,
+      "event": "靶身圆形命中特效，计数2/40",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 644,
+      "cost_clock_frame": 1004
+    },
+    {
+      "pts": 506640,
+      "dp": 21,
+      "spent": 24,
+      "event": "命中环继续，右手蓝星仍在",
+      "width_pixels": 59.0,
+      "phase": 16,
+      "cost_units": 646,
+      "cost_clock_frame": 1006
+    },
+    {
+      "pts": 507168,
+      "dp": 21,
+      "spent": 24,
+      "event": "双环变淡，计数2/40",
+      "width_pixels": 63.0,
+      "phase": 17,
+      "cost_units": 647,
+      "cost_clock_frame": 1007
+    },
+    {
+      "pts": 507712,
+      "dp": 21,
+      "spent": 24,
+      "event": "相同费用相位，画面相当，计数2/40",
+      "width_pixels": 63.0,
+      "phase": 17,
+      "cost_units": 647,
+      "cost_clock_frame": 1007
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

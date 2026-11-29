@@ -1,0 +1,26 @@
+{
+  "stage_id": "act28side_ex07",
+  "calibration_case": "later-buttons-video-case.json",
+  "calibration_result": "later-buttons-video-result.json",
+  "skill_replay": "later-buttons-result.json",
+  "observations": [
+    {"event": "黑键第二次由19/20转为READY", "ready_index": 1, "pts": [647584, 648112], "dp": 8, "spent": 47},
+    {"event": "中间红门首名斧手头目显影", "instance": "w0-f3-a0-n0", "enemy": "enemy_1357_erob_2", "route": 7, "pts": [1024496, 1025024], "dp": 36, "spent": 47},
+    {"event": "右上红门首名轰击者头目显影", "instance": "w0-f4-a2-n0", "enemy": "enemy_1359_ekulsr_2", "route": 10, "pts": [1150480, 1151024], "dp": 50, "spent": 47},
+    {"event": "满费后右上红门轰击者头目显影", "instance": "w0-f5-a10-n0", "enemy": "enemy_1359_ekulsr_2", "route": 21, "pts": [1658720, 1659264], "dp": 99, "spent": 47},
+    {"event": "满费后中间红门斧手头目显影", "instance": "w0-f5-a7-n0", "enemy": "enemy_1357_erob_2", "route": 18, "pts": [1682752, 1683280], "dp": 99, "spent": 47},
+    {"event": "暂停解除，左上方左侧入口首次出现窃贼黑色轮廓", "instance": "w0-f5-a8-n1", "enemy": "enemy_1354_eghost_2", "route": 19, "pts": [1752688,1753216], "dp": 99, "spent": 47},
+    {"event": "左上方右侧入口混混首次出现地影，下一画面可见持刀黑色轮廓", "instance": "w0-f5-a0-n1", "enemy": "enemy_1353_esabr_2", "route": 11, "pts": [1823696,1824224], "dp": 99, "spent": 47},
+    {"event": "同一入口下一名混混的脚底先显影，下一画面出现完整轮廓", "instance": "w0-f5-a2-n1", "enemy": "enemy_1353_esabr_2", "route": 13, "pts": [1864800,1865328], "dp": 99, "spent": 47},
+    {"event": "右上无人机入口上方首次显出护障·P的机身轮廓", "instance": "w0-f5-a6-n0", "enemy": "enemy_1355_mrfly_2", "route": 17, "pts": [1900560,1901104], "dp": 99, "spent": 47}
+  ],
+  "continuous_double_speed_pairs": [[3,4]],
+  "continuous_normal_speed_pairs": [[6,7]],
+  "paused_inputs_before_spawn": [
+    {"operation": "黑键开三技能", "spawn": 5, "input_pts": [1747344,1747872], "resume_pts": [1752688,1753216], "speed_after_resume": 1}
+  ],
+  "normal_speed_menu_pairs": [
+    {"pair": [5,6], "operation": "黑键关三技能", "open_pts": [1811936,1812480], "close_pts": [1819424,1819952]},
+    {"pair": [7,8], "operation": "林开三技能", "open_pts": [1882944,1883488], "close_pts": [1886688,1887216], "double_speed_pts": [1892560,1893088]}
+  ]
+}

@@ -1,0 +1,1614 @@
+{
+  "library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "methods": {
+    "65660": {
+      "id": 65660,
+      "name": "BattleController.PlayerOp_TrigSkill",
+      "va": "0x267fd3c",
+      "token": "0x601007d"
+    },
+    "65676": {
+      "id": 65676,
+      "name": "BattleController._OpTrigSkillInternal",
+      "va": "0x2681f10",
+      "token": "0x601008d"
+    },
+    "65836": {
+      "id": 65836,
+      "name": "PlayerOperationQueue.AppendTrigSkill",
+      "va": "0x26a7908",
+      "token": "0x601012d"
+    },
+    "65838": {
+      "id": 65838,
+      "name": "PlayerOperationQueue._DoExecuteOperation",
+      "va": "0x26a7600",
+      "token": "0x601012f"
+    },
+    "77249": {
+      "id": 77249,
+      "name": "Character.OpTrigSkill",
+      "va": "0x2ae21dc",
+      "token": "0x6012dc2"
+    },
+    "77251": {
+      "id": 77251,
+      "name": "Character.TriggerAutoSkill",
+      "va": "0x2ae24d0",
+      "token": "0x6012dc4"
+    },
+    "77253": {
+      "id": 77253,
+      "name": "Character.SwitchToSkillState",
+      "va": "0x2ae2788",
+      "token": "0x6012dc6"
+    },
+    "77255": {
+      "id": 77255,
+      "name": "Character.CheckIsBornState",
+      "va": "0x2ae0e54",
+      "token": "0x6012dc8"
+    },
+    "73800": {
+      "id": 73800,
+      "name": "BasicSkill.IsAutoSkillTriggerable",
+      "va": "0x29d51ac",
+      "token": "0x6012049"
+    },
+    "73801": {
+      "id": 73801,
+      "name": "BasicSkill.IsOpTriggerable",
+      "va": "0x29d5278",
+      "token": "0x601204a"
+    },
+    "74113": {
+      "id": 74113,
+      "name": "CastSkill.UseSkill",
+      "va": "0x29e5394",
+      "token": "0x6012182"
+    },
+    "74114": {
+      "id": 74114,
+      "name": "CastSkill.UseAutoSkillToTarget",
+      "va": "0x29e5510",
+      "token": "0x6012183"
+    },
+    "74220": {
+      "id": 74220,
+      "name": "CastSkillWithSuspendable.UseSkill",
+      "va": "0x29e9f2c",
+      "token": "0x60121ed"
+    },
+    "74195": {
+      "id": 74195,
+      "name": "CastSkillWithLimitTimes.UseSkill",
+      "va": "0x29e8ffc",
+      "token": "0x60121d4"
+    },
+    "74196": {
+      "id": 74196,
+      "name": "CastSkillWithLimitTimes.DiscardRemainingCountInternal",
+      "va": "0x29e90cc",
+      "token": "0x60121d5"
+    },
+    "77508": {
+      "id": 77508,
+      "name": "AttackState.OnExit",
+      "va": "0x2af6b4c",
+      "token": "0x6012ec5"
+    },
+    "77515": {
+      "id": 77515,
+      "name": "SkillState.OnEnter",
+      "va": "0x2af711c",
+      "token": "0x6012ecc"
+    },
+    "77518": {
+      "id": 77518,
+      "name": "SkillState._StartSkill",
+      "va": "0x2af75f8",
+      "token": "0x6012ecf"
+    },
+    "73895": {
+      "id": 73895,
+      "name": "BasicSkill.OnBeforeSkillStart",
+      "va": "0x29d92bc",
+      "token": "0x60120a8"
+    },
+    "73854": {
+      "id": 73854,
+      "name": "BasicSkill.get_hasSkillBeginAnim",
+      "va": "0x29d75b8",
+      "token": "0x601207f"
+    },
+    "73855": {
+      "id": 73855,
+      "name": "BasicSkill.get_beginAnim",
+      "va": "0x29d775c",
+      "token": "0x6012080"
+    },
+    "73856": {
+      "id": 73856,
+      "name": "BasicSkill.get_hasChant",
+      "va": "0x29d76c4",
+      "token": "0x6012081"
+    },
+    "73892": {
+      "id": 73892,
+      "name": "BasicSkill.PlayBeginAnimation",
+      "va": "0x29d9084",
+      "token": "0x60120a5"
+    },
+    "73946": {
+      "id": 73946,
+      "name": "<PlayBeginAnimation>d__242.MoveNext",
+      "va": "0x29dbf10",
+      "token": "0x60120db"
+    },
+    "73891": {
+      "id": 73891,
+      "name": "BasicSkill.DoStartSkill",
+      "va": "0x29d8ff0",
+      "token": "0x60120a4"
+    },
+    "73866": {
+      "id": 73866,
+      "name": "BasicSkill.Cast",
+      "va": "0x29d0088",
+      "token": "0x601208b"
+    },
+    "74111": {
+      "id": 74111,
+      "name": "CastSkill.DoCast",
+      "va": "0x29e4b30",
+      "token": "0x6012180"
+    },
+    "73905": {
+      "id": 73905,
+      "name": "BasicSkill.ReduceSp",
+      "va": "0x29d31d8",
+      "token": "0x60120b2"
+    },
+    "73883": {
+      "id": 73883,
+      "name": "BasicSkill.OnCastSucceed",
+      "va": "0x29d37bc",
+      "token": "0x601209c"
+    },
+    "65099": {
+      "id": 65099,
+      "name": "AsyncUtil.WaitForFixedSeconds",
+      "va": "0x2695428",
+      "token": "0x600fe4c"
+    },
+    "65104": {
+      "id": 65104,
+      "name": "AsyncUtil.WaitForFixedSeconds",
+      "va": "0x2695760",
+      "token": "0x600fe51"
+    },
+    "92989": {
+      "id": 92989,
+      "name": "ActiveBuffAbility.OnSpellStart",
+      "va": "0x2fc4d3c",
+      "token": "0x6016b3e"
+    },
+    "92319": {
+      "id": 92319,
+      "name": "ChannelingMeleeAttack.get_preDelay",
+      "va": "0x2fa3b1c",
+      "token": "0x60168a0"
+    },
+    "92835": {
+      "id": 92835,
+      "name": "RangedAttack.OnCastOnTarget",
+      "va": "0x2fb56d4",
+      "token": "0x6016aa4"
+    },
+    "93826": {
+      "id": 93826,
+      "name": "AbilitySequenceGroup.CastDirectly",
+      "va": "0x2ff1738",
+      "token": "0x6016e83"
+    },
+    "93835": {
+      "id": 93835,
+      "name": "AbilitySequenceGroup._MoveToNextActiveAbility",
+      "va": "0x2ff14f4",
+      "token": "0x6016e8c"
+    },
+    "73811": {
+      "id": 73811,
+      "name": "BasicSkill.get_isAffecting",
+      "va": "0x29cfa00",
+      "token": "0x6012054"
+    },
+    "73750": {
+      "id": 73750,
+      "name": "AttachOrDetachSkill.get_isAffecting",
+      "va": "0x29d1c4c",
+      "token": "0x6012017"
+    },
+    "73759": {
+      "id": 73759,
+      "name": "AttachOrDetachSkill.OnTick",
+      "va": "0x29d3ab8",
+      "token": "0x6012020"
+    },
+    "73761": {
+      "id": 73761,
+      "name": "AttachOrDetachSkill._DetachSkill",
+      "va": "0x29d2148",
+      "token": "0x6012022"
+    },
+    "92869": {
+      "id": 92869,
+      "name": "<OnWaitForPostDelay>d__51.MoveNext",
+      "va": "0x2fbed08",
+      "token": "0x6016ac6"
+    },
+    "93886": {
+      "id": 93886,
+      "name": "AbstractAnimatedAbility.get_cooldown",
+      "va": "0x2ff3414",
+      "token": "0x6016ebf"
+    },
+    "93893": {
+      "id": 93893,
+      "name": "AbstractAnimatedAbility.DoAttach",
+      "va": "0x2ff3a98",
+      "token": "0x6016ec6"
+    },
+    "93903": {
+      "id": 93903,
+      "name": "AbstractAnimatedAbility.GetDuration",
+      "va": "0x2ff4acc",
+      "token": "0x6016ed0"
+    },
+    "93883": {
+      "id": 93883,
+      "name": "AbstractAnimatedAbility.get_preDelay",
+      "va": "0x2ff32a4",
+      "token": "0x6016ebc"
+    },
+    "93904": {
+      "id": 93904,
+      "name": "AbstractAnimatedAbility.UpdatePlaybackSpeed",
+      "va": "0x2ff4b34",
+      "token": "0x6016ed1"
+    },
+    "93928": {
+      "id": 93928,
+      "name": "ActiveAbilityWrapper.get_preDelay",
+      "va": "0x2ff57a8",
+      "token": "0x6016ee9"
+    },
+    "93937": {
+      "id": 93937,
+      "name": "ActiveAbilityWrapper.OnSpellStart",
+      "va": "0x2ff5fd4",
+      "token": "0x6016ef2"
+    },
+    "93968": {
+      "id": 93968,
+      "name": "EasyToStartAbility.WaitForNextEvent",
+      "va": "0x2ff6df0",
+      "token": "0x6016f11"
+    },
+    "93973": {
+      "id": 93973,
+      "name": "EasyToStartAbility._OnReceiveEvent",
+      "va": "0x2ff7090",
+      "token": "0x6016f16"
+    },
+    "96205": {
+      "id": 96205,
+      "name": "ThreePartChannelingAnimation.OnCastStart",
+      "va": "0x3073e90",
+      "token": "0x60177ce"
+    },
+    "96210": {
+      "id": 96210,
+      "name": "ThreePartChannelingAnimation.UpdatePlaybackSpeed",
+      "va": "0x307494c",
+      "token": "0x60177d3"
+    },
+    "96223": {
+      "id": 96223,
+      "name": "<DoPlayAnimation>d__43.MoveNext",
+      "va": "0x3074d24",
+      "token": "0x60177e0"
+    },
+    "102060": {
+      "id": 102060,
+      "name": "TriggerAbility.Execute",
+      "va": "0x3282a3c",
+      "token": "0x6018ead"
+    },
+    "96341": {
+      "id": 96341,
+      "name": "BuffToOwnerDuringAbility.OnEvent",
+      "va": "0x307a5ac",
+      "token": "0x6017856"
+    },
+    "96339": {
+      "id": 96339,
+      "name": "BuffToOwnerDuringAbility._AddBuffs",
+      "va": "0x307a360",
+      "token": "0x6017854"
+    },
+    "93370": {
+      "id": 93370,
+      "name": "ProjectileToTileAbility.OnCastOnTile",
+      "va": "0x2fd9770",
+      "token": "0x6016cbb"
+    },
+    "93371": {
+      "id": 93371,
+      "name": "ProjectileToTileAbility.CreateProjectileOnTile",
+      "va": "0x2fd9850",
+      "token": "0x6016cbc"
+    },
+    "72517": {
+      "id": 72517,
+      "name": "Projectile.Init",
+      "va": "0x294023c",
+      "token": "0x6011b46"
+    },
+    "72548": {
+      "id": 72548,
+      "name": "Projectile.OnProjectileBorn",
+      "va": "0x2938bd0",
+      "token": "0x6011b65"
+    },
+    "66011": {
+      "id": 66011,
+      "name": "BObject.Born",
+      "va": "0x26d6b84",
+      "token": "0x60101dc"
+    },
+    "72259": {
+      "id": 72259,
+      "name": "ObjectManager.OnFixedUpdate",
+      "va": "0x29328c0",
+      "token": "0x6011a44"
+    },
+    "72260": {
+      "id": 72260,
+      "name": "ObjectManager.OnLateFixedUpdate",
+      "va": "0x2932b48",
+      "token": "0x6011a45"
+    },
+    "88806": {
+      "id": 88806,
+      "name": "AttachToTarget.OnTick",
+      "va": "0x2e60964",
+      "token": "0x6015ae7"
+    },
+    "72402": {
+      "id": 72402,
+      "name": "BasicMovement.DealReached",
+      "va": "0x293b878",
+      "token": "0x6011ad3"
+    },
+    "72553": {
+      "id": 72553,
+      "name": "Projectile.OnProjectileReached",
+      "va": "0x29460a0",
+      "token": "0x6011b6a"
+    },
+    "88214": {
+      "id": 88214,
+      "name": "HitBehaviour.OnProjectileReached",
+      "va": "0x2e14418",
+      "token": "0x6015897"
+    },
+    "72533": {
+      "id": 72533,
+      "name": "Projectile.ExtraCheckToFinish",
+      "va": "0x293e5b8",
+      "token": "0x6011b56"
+    },
+    "88465": {
+      "id": 88465,
+      "name": "SelectorHitBehaviour.OnProjectileStop",
+      "va": "0x2e49e10",
+      "token": "0x6015992"
+    },
+    "98601": {
+      "id": 98601,
+      "name": "CreateBuffOnTileInRange.Execute",
+      "va": "0x3146340",
+      "token": "0x601812a"
+    },
+    "66132": {
+      "id": 66132,
+      "name": "Buff.OnLateTick",
+      "va": "0x26e0074",
+      "token": "0x6010255"
+    },
+    "66095": {
+      "id": 66095,
+      "name": "Buff..ctor",
+      "va": "0x26d9fdc",
+      "token": "0x6010230"
+    },
+    "66131": {
+      "id": 66131,
+      "name": "Buff.OnTick",
+      "va": "0x26dfb60",
+      "token": "0x6010254"
+    },
+    "26438": {
+      "id": 26438,
+      "name": "PrecisePeriodicTimer.get_isReady",
+      "va": "0x3e38b30",
+      "token": "0x6006747"
+    },
+    "26442": {
+      "id": 26442,
+      "name": "PrecisePeriodicTimer.Next",
+      "va": "0x3e38cc4",
+      "token": "0x600674b"
+    },
+    "96328": {
+      "id": 96328,
+      "name": "BuffToOwner.OnEvent",
+      "va": "0x3079bec",
+      "token": "0x6017849"
+    },
+    "96329": {
+      "id": 96329,
+      "name": "BuffToOwner._AddBuffs",
+      "va": "0x3079e20",
+      "token": "0x601784a"
+    },
+    "64195": {
+      "id": 64195,
+      "name": "<_DoCast>d__86.MoveNext",
+      "va": "0x2634620",
+      "token": "0x600fac4"
+    },
+    "93393": {
+      "id": 93393,
+      "name": "<OnWaitForPostDelay>d__47.MoveNext",
+      "va": "0x2fd9d94",
+      "token": "0x6016cd2"
+    },
+    "93994": {
+      "id": 93994,
+      "name": "<OnWaitForPostDelay>d__17.MoveNext",
+      "va": "0x2ff7800",
+      "token": "0x6016f2b"
+    },
+    "74193": {
+      "id": 74193,
+      "name": "CastSkillWithLimitTimes.OnTick",
+      "va": "0x29e8dc8",
+      "token": "0x60121d2"
+    },
+    "74175": {
+      "id": 74175,
+      "name": "CastSkillWithLimitTimes.get_remainingProgress",
+      "va": "0x29e75ac",
+      "token": "0x60121c0"
+    },
+    "96419": {
+      "id": 96419,
+      "name": "AbilityEventCounter.SetData",
+      "va": "0x307f6b0",
+      "token": "0x60178a4"
+    },
+    "96422": {
+      "id": 96422,
+      "name": "AbilityEventCounter.OnEvent",
+      "va": "0x307fa88",
+      "token": "0x60178a7"
+    },
+    "96424": {
+      "id": 96424,
+      "name": "AbilityEventCounter.DealCountEvent",
+      "va": "0x307fcf8",
+      "token": "0x60178a9"
+    },
+    "96432": {
+      "id": 96432,
+      "name": "AbilityEventCounter.ResetCount",
+      "va": "0x3080490",
+      "token": "0x60178b1"
+    },
+    "96436": {
+      "id": 96436,
+      "name": "AbilityEventCounter.DiscardRemainingCount",
+      "va": "0x308057c",
+      "token": "0x60178b5"
+    },
+    "96439": {
+      "id": 96439,
+      "name": "AbilityEventCounter.RecoverEventCount",
+      "va": "0x3080634",
+      "token": "0x60178b8"
+    },
+    "96463": {
+      "id": 96463,
+      "name": "MultiChargeAbilityEventCounter.OnEvent",
+      "va": "0x30a5070",
+      "token": "0x60178d0"
+    },
+    "96465": {
+      "id": 96465,
+      "name": "MultiChargeAbilityEventCounter.DealCountEvent",
+      "va": "0x30a52cc",
+      "token": "0x60178d2"
+    },
+    "96466": {
+      "id": 96466,
+      "name": "MultiChargeAbilityEventCounter._SyncChargeCount",
+      "va": "0x30a5110",
+      "token": "0x60178d3"
+    },
+    "96467": {
+      "id": 96467,
+      "name": "MultiChargeAbilityEventCounter.GetConsumedCount",
+      "va": "0x30a543c",
+      "token": "0x60178d4"
+    },
+    "96468": {
+      "id": 96468,
+      "name": "MultiChargeAbilityEventCounter.GetExpendCount",
+      "va": "0x30a54a4",
+      "token": "0x60178d5"
+    },
+    "95166": {
+      "id": 95166,
+      "name": "AphrisMeleeAttack.UpdateTargets",
+      "va": "0x303bc60",
+      "token": "0x60173bf"
+    },
+    "95167": {
+      "id": 95167,
+      "name": "AphrisMeleeAttack.CheckAnotherSpell",
+      "va": "0x303c004",
+      "token": "0x60173c0"
+    },
+    "95170": {
+      "id": 95170,
+      "name": "AphrisMeleeAttack.OnCastEnd",
+      "va": "0x303c524",
+      "token": "0x60173c3"
+    },
+    "93965": {
+      "id": 93965,
+      "name": "EasyToStartAbility.get_postDelay",
+      "va": "0x2ff6a9c",
+      "token": "0x6016f0e"
+    },
+    "93966": {
+      "id": 93966,
+      "name": "EasyToStartAbility.OnCastStart",
+      "va": "0x2ff3d28",
+      "token": "0x6016f0f"
+    },
+    "93969": {
+      "id": 93969,
+      "name": "EasyToStartAbility.OnWaitForPreDelay",
+      "va": "0x2ff6ee8",
+      "token": "0x6016f12"
+    },
+    "93970": {
+      "id": 93970,
+      "name": "EasyToStartAbility.OnWaitForPostDelay",
+      "va": "0x2ff6fbc",
+      "token": "0x6016f13"
+    },
+    "93988": {
+      "id": 93988,
+      "name": "<OnWaitForPreDelay>d__16.MoveNext",
+      "va": "0x2ff75ec",
+      "token": "0x6016f25"
+    },
+    "100929": {
+      "id": 100929,
+      "name": "AmmoSkillCountModifier.Execute",
+      "va": "0x322c928",
+      "token": "0x6018a42"
+    },
+    "74201": {
+      "id": 74201,
+      "name": "CastSkillWithLimitTimes.RecoverEventCount",
+      "va": "0x29e96d0",
+      "token": "0x60121da"
+    },
+    "96413": {
+      "id": 96413,
+      "name": "AbilityEventCounter.get_recoverCountLimit",
+      "va": "0x307f458",
+      "token": "0x601789e"
+    },
+    "93833": {
+      "id": 93833,
+      "name": "AbilitySequenceGroup._OnSubAbilityFinished",
+      "va": "0x2ff2044",
+      "token": "0x6016e8a"
+    },
+    "93936": {
+      "id": 93936,
+      "name": "ActiveAbilityWrapper.GetDuration",
+      "va": "0x2ff5f48",
+      "token": "0x6016ef1"
+    },
+    "93938": {
+      "id": 93938,
+      "name": "ActiveAbilityWrapper.OnCastEnd",
+      "va": "0x2ff6174",
+      "token": "0x6016ef3"
+    },
+    "93939": {
+      "id": 93939,
+      "name": "ActiveAbilityWrapper._GetLifeTime",
+      "va": "0x2ff5dbc",
+      "token": "0x6016ef4"
+    },
+    "93011": {
+      "id": 93011,
+      "name": "<OnWaitForPreDelay>d__33.MoveNext",
+      "va": "0x2fc54d8",
+      "token": "0x6016b54"
+    },
+    "77474": {
+      "id": 77474,
+      "name": "IdleState.OnEnter",
+      "va": "0x2af30fc",
+      "token": "0x6012ea3"
+    },
+    "77475": {
+      "id": 77475,
+      "name": "IdleState.OnTick",
+      "va": "0x2af3204",
+      "token": "0x6012ea4"
+    },
+    "79021": {
+      "id": 79021,
+      "name": "Unit.OnSwitchMode",
+      "va": "0x2b51cf8",
+      "token": "0x60134ae"
+    },
+    "99243": {
+      "id": 99243,
+      "name": "DamageScaleBaseOnDistance.Execute",
+      "va": "0x31756a0",
+      "token": "0x60183ac"
+    },
+    "72630": {
+      "id": 72630,
+      "name": "ActionController.OnHitTarget",
+      "va": "0x29499d8",
+      "token": "0x6011bb7"
+    },
+    "66306": {
+      "id": 66306,
+      "name": "BuffContainer.NewBuff",
+      "va": "0x26e8778",
+      "token": "0x6010303"
+    },
+    "99192": {
+      "id": 99192,
+      "name": "DamageViaAttr.Execute",
+      "va": "0x3171760",
+      "token": "0x6018379"
+    },
+    "98043": {
+      "id": 98043,
+      "name": "AddBuffBlackboard.Execute",
+      "va": "0x311b570",
+      "token": "0x6017efc"
+    },
+    "93017": {
+      "id": 93017,
+      "name": "<OnWaitForPostDelay>d__34.MoveNext",
+      "va": "0x2fc5600",
+      "token": "0x6016b5a"
+    },
+    "77522": {
+      "id": 77522,
+      "name": "<>c__DisplayClass4_0.<_StartSkill>b__0",
+      "va": "0x2af7974",
+      "token": "0x6012ed3"
+    },
+    "92768": {
+      "id": 92768,
+      "name": "<OnWaitForPreDelay>d__52.MoveNext",
+      "va": "0x2fbafc0",
+      "token": "0x6016a61"
+    },
+    "92774": {
+      "id": 92774,
+      "name": "<OnWaitForTriggerDelta>d__53.MoveNext",
+      "va": "0x2fbb0b0",
+      "token": "0x6016a67"
+    },
+    "92731": {
+      "id": 92731,
+      "name": "MultiRangedAttack.CheckAnotherSpell",
+      "va": "0x2fb99b4",
+      "token": "0x6016a3c"
+    },
+    "78051": {
+      "id": 78051,
+      "name": "LevitateState.OnEnter",
+      "va": "0x2b1a980",
+      "token": "0x60130e4"
+    },
+    "78052": {
+      "id": 78052,
+      "name": "LevitateState.OnTick",
+      "va": "0x2b1ad98",
+      "token": "0x60130e5"
+    },
+    "78243": {
+      "id": 78243,
+      "name": "HeightController.OnTick",
+      "va": "0x2b25884",
+      "token": "0x60131a4"
+    },
+    "78244": {
+      "id": 78244,
+      "name": "HeightController._UpdateHeight",
+      "va": "0x2b25d08",
+      "token": "0x60131a5"
+    },
+    "77977": {
+      "id": 77977,
+      "name": "MoveState.OnTick",
+      "va": "0x2b158bc",
+      "token": "0x601309a"
+    },
+    "72563": {
+      "id": 72563,
+      "name": "Projectile._DealHitTraceTarget",
+      "va": "0x2945fe8",
+      "token": "0x6011b74"
+    }
+  },
+  "virtual_slots": {
+    "CastSkill": {
+      "0x270": {
+        "id": 74098,
+        "name": "CastSkill.IsAvailable",
+        "va": "0x29e3d84",
+        "token": "0x6012173"
+      },
+      "0x420": {
+        "id": 73849,
+        "name": "BasicSkill.get_hasPlayedBeginAnim",
+        "va": "0x29d735c",
+        "token": "0x601207a"
+      },
+      "0x430": {
+        "id": 73855,
+        "name": "BasicSkill.get_beginAnim",
+        "va": "0x29d775c",
+        "token": "0x6012080"
+      },
+      "0x480": {
+        "id": 74111,
+        "name": "CastSkill.DoCast",
+        "va": "0x29e4b30",
+        "token": "0x6012180"
+      },
+      "0x4a0": {
+        "id": 74113,
+        "name": "CastSkill.UseSkill",
+        "va": "0x29e5394",
+        "token": "0x6012182"
+      },
+      "0x4f0": {
+        "id": 74107,
+        "name": "CastSkill.CanCastCheckBeforeStart",
+        "va": "0x29e4508",
+        "token": "0x601217c"
+      },
+      "0x550": {
+        "id": 73883,
+        "name": "BasicSkill.OnCastSucceed",
+        "va": "0x29d37bc",
+        "token": "0x601209c"
+      }
+    },
+    "CastSkillWithLimitTimes": {
+      "0x2e0": {
+        "id": 73811,
+        "name": "BasicSkill.get_isAffecting",
+        "va": "0x29cfa00",
+        "token": "0x6012054"
+      },
+      "0x330": {
+        "id": 74175,
+        "name": "CastSkillWithLimitTimes.get_remainingProgress",
+        "va": "0x29e75ac",
+        "token": "0x60121c0"
+      },
+      "0x4a0": {
+        "id": 74195,
+        "name": "CastSkillWithLimitTimes.UseSkill",
+        "va": "0x29e8ffc",
+        "token": "0x60121d4"
+      }
+    },
+    "CastSkillWithSuspendable": {
+      "0x2e0": {
+        "id": 73811,
+        "name": "BasicSkill.get_isAffecting",
+        "va": "0x29cfa00",
+        "token": "0x6012054"
+      },
+      "0x4a0": {
+        "id": 74220,
+        "name": "CastSkillWithSuspendable.UseSkill",
+        "va": "0x29e9f2c",
+        "token": "0x60121ed"
+      }
+    },
+    "AttachOrDetachSkill": {
+      "0x2e0": {
+        "id": 73750,
+        "name": "AttachOrDetachSkill.get_isAffecting",
+        "va": "0x29d1c4c",
+        "token": "0x6012017"
+      },
+      "0x550": {
+        "id": 73757,
+        "name": "AttachOrDetachSkill.OnCastSucceed",
+        "va": "0x29d3618",
+        "token": "0x601201e"
+      },
+      "0x620": {
+        "id": 73906,
+        "name": "BasicSkill.UpdateSpRecovery",
+        "va": "0x29d9bd0",
+        "token": "0x60120b3"
+      }
+    },
+    "ToggleSkill": {
+      "0x2e0": {
+        "id": 73811,
+        "name": "BasicSkill.get_isAffecting",
+        "va": "0x29cfa00",
+        "token": "0x6012054"
+      },
+      "0x550": {
+        "id": 73883,
+        "name": "BasicSkill.OnCastSucceed",
+        "va": "0x29d37bc",
+        "token": "0x601209c"
+      },
+      "0x620": {
+        "id": 73906,
+        "name": "BasicSkill.UpdateSpRecovery",
+        "va": "0x29d9bd0",
+        "token": "0x60120b3"
+      }
+    },
+    "ToggleSkillWithEndAnimation": {
+      "0x2e0": {
+        "id": 73811,
+        "name": "BasicSkill.get_isAffecting",
+        "va": "0x29cfa00",
+        "token": "0x6012054"
+      },
+      "0x550": {
+        "id": 73883,
+        "name": "BasicSkill.OnCastSucceed",
+        "va": "0x29d37bc",
+        "token": "0x601209c"
+      },
+      "0x620": {
+        "id": 73906,
+        "name": "BasicSkill.UpdateSpRecovery",
+        "va": "0x29d9bd0",
+        "token": "0x60120b3"
+      }
+    },
+    "RangedAttackWithExtraActions": {
+      "0x280": {
+        "id": 63997,
+        "name": "Ability.get_isAffecting",
+        "va": "0x2627cf0",
+        "token": "0x600f9fe"
+      }
+    },
+    "RangedAttack": {
+      "0x280": {
+        "id": 63997,
+        "name": "Ability.get_isAffecting",
+        "va": "0x2627cf0",
+        "token": "0x600f9fe"
+      }
+    },
+    "MeleeAttack": {
+      "0x280": {
+        "id": 63997,
+        "name": "Ability.get_isAffecting",
+        "va": "0x2627cf0",
+        "token": "0x600f9fe"
+      }
+    },
+    "AnimatedActionToTargetAbility": {
+      "0x280": {
+        "id": 63997,
+        "name": "Ability.get_isAffecting",
+        "va": "0x2627cf0",
+        "token": "0x600f9fe"
+      }
+    },
+    "AphrisMeleeAttack": {
+      "0x640": {
+        "id": 93969,
+        "name": "EasyToStartAbility.OnWaitForPreDelay",
+        "va": "0x2ff6ee8",
+        "token": "0x6016f12"
+      },
+      "0x650": {
+        "id": 93970,
+        "name": "EasyToStartAbility.OnWaitForPostDelay",
+        "va": "0x2ff6fbc",
+        "token": "0x6016f13"
+      },
+      "0x710": {
+        "id": 95167,
+        "name": "AphrisMeleeAttack.CheckAnotherSpell",
+        "va": "0x303c004",
+        "token": "0x60173c0"
+      },
+      "0x7c0": {
+        "id": 93965,
+        "name": "EasyToStartAbility.get_postDelay",
+        "va": "0x2ff6a9c",
+        "token": "0x6016f0e"
+      },
+      "0x7d0": {
+        "id": 93903,
+        "name": "AbstractAnimatedAbility.GetDuration",
+        "va": "0x2ff4acc",
+        "token": "0x6016ed0"
+      }
+    },
+    "EbnhlzS2SpawnTokenAbility": {
+      "0x280": {
+        "id": 63997,
+        "name": "Ability.get_isAffecting",
+        "va": "0x2627cf0",
+        "token": "0x600f9fe"
+      }
+    },
+    "ChannelingMeleeAttack": {
+      "0x280": {
+        "id": 63997,
+        "name": "Ability.get_isAffecting",
+        "va": "0x2627cf0",
+        "token": "0x600f9fe"
+      },
+      "0x630": {
+        "id": 64119,
+        "name": "AbilityStandard.DoApplyActionsOnTarget",
+        "va": "0x2630344",
+        "token": "0x600fa78"
+      }
+    },
+    "ActiveAbilityWrapper": {
+      "0x280": {
+        "id": 93924,
+        "name": "ActiveAbilityWrapper.get_isAffecting",
+        "va": "0x2ff552c",
+        "token": "0x6016ee5"
+      }
+    },
+    "Character": {
+      "0x7b0": {
+        "id": 78971,
+        "name": "Unit.PlayAnimation",
+        "va": "0x2b4b638",
+        "token": "0x601347c"
+      }
+    },
+    "AttackState": {
+      "0x1f0": {
+        "id": 77508,
+        "name": "AttackState.OnExit",
+        "va": "0x2af6b4c",
+        "token": "0x6012ec5"
+      }
+    },
+    "Enemy": {
+      "0x3c0": {
+        "id": 67353,
+        "name": "Entity.get_alive",
+        "va": "0x2747cdc",
+        "token": "0x601071a"
+      }
+    },
+    "SimpleProjectile": {
+      "0x2c0": {
+        "id": 66011,
+        "name": "BObject.Born",
+        "va": "0x26d6b84",
+        "token": "0x60101dc"
+      },
+      "0x2f0": {
+        "id": 72531,
+        "name": "Projectile.OnTick",
+        "va": "0x2938864",
+        "token": "0x6011b54"
+      },
+      "0x300": {
+        "id": 66022,
+        "name": "BObject.OnLateTick",
+        "va": "0x26d72e0",
+        "token": "0x60101e7"
+      },
+      "0x420": {
+        "id": 72533,
+        "name": "Projectile.ExtraCheckToFinish",
+        "va": "0x293e5b8",
+        "token": "0x6011b56"
+      },
+      "0x480": {
+        "id": 72548,
+        "name": "Projectile.OnProjectileBorn",
+        "va": "0x2938bd0",
+        "token": "0x6011b65"
+      }
+    },
+    "AbilityEventCounter": {
+      "0x240": {
+        "id": 96424,
+        "name": "AbilityEventCounter.DealCountEvent",
+        "va": "0x307fcf8",
+        "token": "0x60178a9"
+      },
+      "0x250": {
+        "id": 96425,
+        "name": "AbilityEventCounter.GetExpendCount",
+        "va": "0x308018c",
+        "token": "0x60178aa"
+      },
+      "0x260": {
+        "id": 96426,
+        "name": "AbilityEventCounter.GetConsumedCount",
+        "va": "0x3080204",
+        "token": "0x60178ab"
+      }
+    },
+    "MultiChargeAbilityEventCounter": {
+      "0x240": {
+        "id": 96465,
+        "name": "MultiChargeAbilityEventCounter.DealCountEvent",
+        "va": "0x30a52cc",
+        "token": "0x60178d2"
+      },
+      "0x250": {
+        "id": 96468,
+        "name": "MultiChargeAbilityEventCounter.GetExpendCount",
+        "va": "0x30a54a4",
+        "token": "0x60178d5"
+      },
+      "0x260": {
+        "id": 96467,
+        "name": "MultiChargeAbilityEventCounter.GetConsumedCount",
+        "va": "0x30a543c",
+        "token": "0x60178d4"
+      }
+    }
+  },
+  "field_offsets": {
+    "11056._playSkillBeginAnim": "0x5e",
+    "11056.m_beginAnim": "0x100",
+    "11056.m_beginAnimDown": "0x108",
+    "11065._switchToState": "0x128",
+    "11065._canSwitchDuringBorn": "0x12a",
+    "11065._canCastDuringBorn": "0x12b",
+    "11065._checkHasTargetBeforeDoCast": "0x12c",
+    "11065._allowNoTarget": "0x12e",
+    "11068._canDiscardRemainingCount": "0x17a",
+    "13360._waitForCasting": "0x140",
+    "13360._preDelay": "0x144"
+  },
+  "enum_values": {
+    "Ability.ON_DETACHED": 1,
+    "Ability.ON_CAST_END": 3,
+    "Ability.ON_SPELL_ON": 4,
+    "Ability.ON_SPELL_END": 5,
+    "Buff.ON_BUFF_LATE_ENABLE": 32,
+    "Projectile.ON_HIT_TILE": 2
+  },
+  "ammo_count_blackboard_keys": {
+    "0xcb622f0": "trigger_time",
+    "0xca64510": "another_trigger_time"
+  },
+  "instructions": {
+    "hoolheyak_extra_round_wait_live_receiver_lift_height_and_state_exit": {
+      "0x2fbaff4": "bl #0x2ff6ee8",
+      "0x2fbb1bc": "fmul s0, s0, s1",
+      "0x2fbb1c0": "bl #0x2695428",
+      "0x2fb9a80": "cmp w8, w20",
+      "0x2fb9a84": "b.ge #0x2fb9a90",
+      "0x2946064": "bl #0x661d7b8",
+      "0x2946068": "tbz w0, #0, #0x2946094",
+      "0x661d8dc": "ldr x9, [x8, #0x3c0]",
+      "0x661d8e4": "blr x9",
+      "0x2b159ac": "bl #0x2748e1c",
+      "0x2b159b8": "mov w1, #0xe",
+      "0x2b1aa38": "bl #0x2b05b60",
+      "0x2b1ab48": "bl #0x2b1ab60",
+      "0x2b1aca0": "bl #0x2b0d990",
+      "0x2b25ed4": "fadd s8, s9, s0",
+      "0x2b25ef0": "fneg s0, s8",
+      "0x2b25efc": "bl #0x2b0d480",
+      "0x2b1ae44": "bl #0x2748e1c",
+      "0x2b1aebc": "mov w1, wzr",
+      "0x2b1aecc": "b #0x82b2558",
+      "0x2b13778": "bl #0x2b13c00",
+      "0x2b13780": "mov w1, #1",
+      "0x2b13784": "mov w3, #1",
+      "0x2b13790": "bl #0x6e1e444",
+      "0x275cf3c": "bl #0x45f975c",
+      "0x275cf54": "bl #0x26f3b70",
+      "0x2b25910": "bl #0x2748e1c"
+    },
+    "ceobe_projectile_attachments_before_main_and_mode_finish": {
+      "0x2949adc": "bl #0x2949b38",
+      "0x2949b2c": "bl #0x262b8b0",
+      "0x2949b30": "b #0x2949a3c",
+      "0x294a348": "bl #0x32f5f78",
+      "0x26e8a18": "bl #0x26df92c",
+      "0x26e8a34": "bl #0x26d98f4",
+      "0x26e8ab4": "bl #0x26e9a68",
+      "0x26e9b38": "b #0x26f4a10",
+      "0x31719b8": "bl #0x2b7cff8",
+      "0x3171a64": "bl #0x275a25c",
+      "0x311b7c4": "bl #0x431f1ac",
+      "0x311b7e0": "fadd s8, s8, s0",
+      "0x311b874": "bl #0x431d988",
+      "0x2fc56b8": "cbz w8, #0x2fc57c4",
+      "0x2fc57e8": "ldr x1, [x8]",
+      "0x2fc57ec": "str x1, [x0, #0x18]!",
+      "0x2af7a88": "mov w1, #1",
+      "0x2af7a98": "b #0x82b2558"
+    },
+    "main_attack_ammo_count_ready_to_reset_and_stop_request": {
+      "0x307f798": "bl #0x431f3b0",
+      "0x307f7a0": "str w0, [x19, #0x4c]",
+      "0x307fb80": "cmp w8, w20",
+      "0x307fb98": "tbz w0, #0, #0x307fbc0",
+      "0x307fbb4": "ldr x9, [x8, #0x240]",
+      "0x307fd84": "ldr x9, [x8, #0x250]",
+      "0x307fd94": "str w8, [x19, #0x48]",
+      "0x307fbc0": "orr w8, w20, #2",
+      "0x307fbc4": "cmp w8, #3",
+      "0x307fbdc": "bl #0x307f104",
+      "0x307fbec": "strb w9, [x19, #0x58]",
+      "0x29e8e5c": "bl #0x29e5804",
+      "0x29e8e64": "bl #0x29e7d68",
+      "0x29e8e9c": "ldr x9, [x8, #0x330]",
+      "0x29e8f50": "bl #0x3080490",
+      "0x30804e8": "ldrb w8, [x19, #0x58]",
+      "0x30804f4": "bl #0x307f804",
+      "0x29e8f84": "ldr x9, [x8, #0x3f0]",
+      "0x29e8fc0": "ldr x9, [x8, #0x3c0]",
+      "0x29e9324": "mov w1, wzr",
+      "0x29e9328": "mov w2, wzr",
+      "0x29e9330": "bl #0x308057c",
+      "0x3080610": "str w0, [x19, #0x48]",
+      "0x308061c": "strb w8, [x19, #0x58]",
+      "0x3080888": "str w8, [x19, #0x48]"
+    },
+    "aphris_charge_child_end_then_switch_mode_and_restart_idle": {
+      "0x2ff5ee4": "bl #0x431f1ac",
+      "0x2ff61f8": "bl #0x2ff442c",
+      "0x2ff623c": "bl #0x2628b3c",
+      "0x2ff2178": "bl #0x2ff14f4",
+      "0x2ff2210": "ldr x9, [x8, #0x380]",
+      "0x2ff221c": "blr x9",
+      "0x2fc5540": "bl #0x2ff6ee8",
+      "0x2b51da0": "bl #0x45f9750",
+      "0x2b51db4": "bl #0x45f9210",
+      "0x2af3194": "bl #0x2ae9ef8",
+      "0x2af3310": "bl #0x2ae9be4",
+      "0x2af335c": "bl #0x2ae9cbc"
+    },
+    "ifrit_x_distance_uses_both_actors_map_positions_on_modifier_output": {
+      "0x31759f0": "bl #0x2b5b284",
+      "0x3175a08": "bl #0x2b5b284",
+      "0x3175a3c": "fsub s10, s8, s10",
+      "0x3175a40": "fsub s8, s9, s11",
+      "0x3175a70": "fsqrt s8, s0",
+      "0x3175a94": "bl #0x98a6c6c",
+      "0x3175abc": "bl #0x98aa06c",
+      "0x3175b04": "bl #0x98a6e30",
+      "0x3175b24": "bl #0x98aa008",
+      "0x3175b48": "bl #0x292b594",
+      "0x3175b70": "bl #0x98a6ee4",
+      "0x3175b94": "bl #0x98a6fa4",
+      "0x3175bb8": "bl #0x98a6d98",
+      "0x3175bc8": "bl #0x98a6ee4",
+      "0x3175bd8": "bl #0x292c678"
+    },
+    "aphri_straight_attack_postdelay_and_callback": {
+      "0x303bdc8": "bl #0x2a165b8",
+      "0x303bdd8": "str w0, [x19, #0x228]",
+      "0x303c078": "ldr w8, [x20, #0x228]",
+      "0x303c07c": "cmp w8, w19",
+      "0x303c080": "cset w0, ge",
+      "0x2634a5c": "add w21, w0, #1",
+      "0x2634a88": "ldr x9, [x8, #0x710]",
+      "0x2634a94": "tbz w0, #0, #0x2634bf0",
+      "0x2634b48": "mov w1, #2",
+      "0x2634bf0": "mov w1, #5",
+      "0x2634bfc": "bl #0x262d05c",
+      "0x2634ca8": "ldr x9, [x8, #0x650]",
+      "0x2ff7684": "bl #0x266d70c",
+      "0x2ff768c": "str x0, [x20, #0x130]",
+      "0x2ff6b58": "ldr x21, [x19, #0x120]",
+      "0x2ff6b78": "ldr x1, [x19, #0x130]",
+      "0x2ff7850": "ldr x9, [x8, #0x7c0]",
+      "0x303c5b0": "bl #0x2fa3380"
+    },
+    "ammo_recover_skip_budget_still_caps_at_full_magazine": {
+      "0x322cd08": "ldrb w2, [x19, #0x35]",
+      "0x322cd18": "bl #0x29e96d0",
+      "0x29e9764": "b #0x3080634",
+      "0x30806c0": "ldrb w8, [x19, #0x58]",
+      "0x30806c8": "mov w20, wzr",
+      "0x30806d8": "tbz w21, #0, #0x3080710",
+      "0x30806e0": "ldr w21, [x19, #0x48]",
+      "0x3080704": "cmp w21, w20",
+      "0x3080708": "csel w20, w21, w20, lt",
+      "0x3080710": "ldr w24, [x19, #0x64]",
+      "0x3080718": "bl #0x307f458",
+      "0x307f4d4": "b #0x307efbc",
+      "0x3080878": "str w8, [x19, #0x64]",
+      "0x3080884": "sub w8, w8, w20",
+      "0x3080888": "str w8, [x19, #0x48]"
+    },
+    "veen_multicharge_reservation_and_real_expenditure": {
+      "0x30a50e4": "bl #0x307fa88",
+      "0x30a50e8": "cbz w20, #0x30a50fc",
+      "0x30a510c": "b #0x30a5110",
+      "0x30a51cc": "bl #0x2fac384",
+      "0x30a5214": "bl #0x98a42e8",
+      "0x30a5228": "stp w0, w0, [x19, #0x88]",
+      "0x30a5380": "bl #0x2fac57c",
+      "0x30a5384": "tbz w0, #0, #0x30a5418",
+      "0x30a53c8": "sub w0, w20, w22",
+      "0x30a53d4": "bl #0x98a42e8",
+      "0x30a5410": "stp w9, w8, [x19, #0x88]",
+      "0x30a5420": "bl #0x307fcf8",
+      "0x30a5424": "str xzr, [x19, #0x88]",
+      "0x30a54fc": "ldr w0, [x19, #0x88]",
+      "0x30a5494": "ldr w0, [x19, #0x8c]"
+    },
+    "repeated_buffs_keep_residual_and_mana_check_uses_late_tick": {
+      "0x26da15c": "bl #0x3e38bc8",
+      "0x26da164": "str x20, [x0, #0xa8]!",
+      "0x26dfca4": "ldp x9, x2, [x8, #0x190]",
+      "0x26dfcd0": "ldp x9, x1, [x8, #0x1b0]",
+      "0x26dfcdc": "bl #0x26dccd8",
+      "0x3e38bc4": "b #0x98a2800",
+      "0x3e38d44": "bl #0x98a6d98",
+      "0x3e38d48": "str x0, [x19, #0x18]",
+      "0x26e0110": "mov w1, #0x20",
+      "0x26e0120": "bl #0x26df51c",
+      "0x2634b78": "ldr x9, [x8, #0x640]",
+      "0x2fd9e74": "cbz w8, #0x2fda07c",
+      "0x2fda084": "bl #0x2ff6fbc",
+      "0x2ff7860": "bl #0x2695760",
+      "0x26315b8": "mov w1, #3",
+      "0x26315c4": "b #0x262d05c",
+      "0x3079dcc": "cmp w8, w20",
+      "0x3079dfc": "bl #0x3079e20",
+      "0x3079f9c": "bl #0x2750434"
+    },
+    "marcil_spell_buff_direct_cast_and_spawn": {
+      "0x307a63c": "bl #0x307a360",
+      "0x307a49c": "bl #0x2750930",
+      "0x3282d48": "ldr x9, [x8, #0x380]",
+      "0x262ca5c": "bl #0x262aefc",
+      "0x262ca64": "bl #0x262c6e8",
+      "0x262ca8c": "bl #0x2688634",
+      "0x2fd99b0": "bl #0x2683f9c",
+      "0x2684060": "bl #0x2684080",
+      "0x2684304": "bl #0x294023c",
+      "0x2940660": "bl #0x2940bbc",
+      "0x2941050": "ldr x2, [x8, #0x480]",
+      "0x294106c": "br x2",
+      "0x2938d88": "ldr x9, [x8, #0x2c0]",
+      "0x26d6bbc": "strb w8, [x19, #0x25]"
+    },
+    "projectile_registration_and_next_object_tick": {
+      "0x29401ac": "bl #0x26d71e8",
+      "0x26d7274": "b #0x267eb68",
+      "0x29329d4": "bl #0x26d6984",
+      "0x2932b08": "ldr x9, [x8, #0x2f0]",
+      "0x2932d90": "ldr x9, [x8, #0x300]"
+    },
+    "marcil_immediate_reach_damage_and_shard_at_lifetime": {
+      "0x2e60aa8": "bl #0x293ba70",
+      "0x2e617cc": "ldrb w8, [x19, #0xc4]",
+      "0x2e617f4": "ldr x9, [x8, #0x2a0]",
+      "0x293b970": "b #0x2948e64",
+      "0x29461a4": "bl #0x2946310",
+      "0x2946410": "blr x9",
+      "0x2e147cc": "ldr x9, [x8, #0x230]",
+      "0x2e147d4": "blr x9",
+      "0x2e15218": "bl #0x29365ac",
+      "0x294b938": "cmp w8, #2",
+      "0x294b93c": "cset w0, ne",
+      "0x294b8c8": "cmp w8, #1",
+      "0x294b8cc": "cset w0, eq",
+      "0x293894c": "bl #0x98a6d98",
+      "0x293896c": "bl #0x98a7bcc",
+      "0x98a7bd0": "cset w0, ge",
+      "0x2938a34": "ldr x9, [x8, #0x420]",
+      "0x293e614": "mov w0, #1",
+      "0x2938a58": "b #0x29357f8",
+      "0x2e49e98": "ldrb w8, [x19, #0x41]",
+      "0x2e49ee8": "ldr x2, [x8, #0x270]",
+      "0x2e49efc": "br x2",
+      "0x2e55074": "bl #0x4123058",
+      "0x2e551cc": "bl #0x2946c84",
+      "0x3146630": "bl #0x2a2f298",
+      "0x3146784": "bl #0x2750434"
+    },
+    "ifrit_attachment_before_arts_and_self_hp": {
+      "0x262fed0": "bl #0x262b8b0",
+      "0x262ba48": "bl #0x262b664",
+      "0x262b788": "bl #0x2750434",
+      "0x263007c": "bl #0x2750314",
+      "0x26300ac": "ldr x9, [x8, #0x630]",
+      "0x26300b4": "blr x9",
+      "0x307846c": "bl #0x3078504",
+      "0x30784e4": "bl #0x2750930",
+      "0x30785d4": "b #0x3078504"
+    },
+    "primary_ability_affecting_and_attach_expiry": {
+      "0x29cfa88": "bl #0x6616dac",
+      "0x29cfb0c": "bl #0x29cfe8c",
+      "0x29cfb30": "ldr x2, [x8, #0x280]",
+      "0x29cfee4": "ldr x0, [x19, #0xc0]",
+      "0x2627d54": "b #0x2627d58",
+      "0x29d3b34": "bl #0x29d3ca4",
+      "0x29d3bc8": "bl #0x98a6e30",
+      "0x29d3c04": "b #0x29d2148",
+      "0x29d1cbc": "b #0x2627a70",
+      "0x29d21e4": "bl #0x2628b3c",
+      "0x29d2238": "ldr x9, [x8, #0x620]",
+      "0x29f3e84": "b #0x29d0088",
+      "0x29f3b64": "bl #0x29f3948",
+      "0x29f3b7c": "bl #0x2aeda28",
+      "0x29d386c": "bl #0x29d704c",
+      "0x29d36b0": "bl #0x29d37bc",
+      "0x29d9c6c": "ldr x9, [x8, #0x2e0]",
+      "0x29d9c88": "b #0x29d704c"
+    },
+    "animated_channel_and_wrapper_end": {
+      "0x2ff3b40": "ldr x9, [x8, #0x7d0]",
+      "0x2ff3b48": "blr x9",
+      "0x2ff4e34": "fmul s0, s9, s10",
+      "0x2ff4e40": "str x0, [x20, #0x1b0]",
+      "0x2ff4b24": "ldr x0, [x19, #0x1b0]",
+      "0x2ff3db4": "blr x9",
+      "0x2ff3db8": "str x0, [x19, #0x120]",
+      "0x2ff558c": "bl #0x2627cf0",
+      "0x2ff5d98": "bl #0x2ff5dbc",
+      "0x2fa3998": "bl #0x262c130",
+      "0x2fa3a08": "bl #0x98a6e30",
+      "0x2fa3a44": "b #0x98a7bb4",
+      "0x2fbee10": "tbz w0, #0, #0x2fbeff0",
+      "0x2fbeff8": "bl #0x2ff6fbc",
+      "0x2ff6b74": "bl #0x266d70c",
+      "0x2ff6b80": "bl #0x98a6e30",
+      "0x2ff6b90": "bl #0x98a6e30",
+      "0x2ff7860": "bl #0x2695760",
+      "0x2fde738": "bl #0x2fcfb58",
+      "0x2fde890": "bl #0x2fafbbc",
+      "0x2fde8a0": "bl #0x2fddfb8"
+    },
+    "manual_operation_queue_and_gate": {
+      "0x338873c": "bl #0x267fd3c",
+      "0x267ff4c": "bl #0x26a7908",
+      "0x26a79cc": "cbz w8, #0x26a7a24",
+      "0x26a7a18": "bl #0x7f11ce4",
+      "0x26a7a2c": "bl #0x26a7600",
+      "0x26a76fc": "b #0x2681f10",
+      "0x2682090": "b #0x2ae21dc",
+      "0x2ae2308": "bl #0x29d5278",
+      "0x2ae230c": "tbz w0, #0, #0x2ae23c4",
+      "0x2ae233c": "ldr x9, [x8, #0x4a0]",
+      "0x2ae234c": "blr x9",
+      "0x267e300": "bl #0x268f258",
+      "0x267e44c": "bl #0x2696c48"
+    },
+    "automatic_and_repeated_operation": {
+      "0x2ae2558": "bl #0x29d51ac",
+      "0x2ae259c": "ldr x3, [x8, #0x4a0]",
+      "0x2ae25a8": "br x3",
+      "0x29e55b4": "bl #0x29d51ac",
+      "0x29e56cc": "ldr x9, [x8, #0x4a0]",
+      "0x29e56d4": "blr x9",
+      "0x29e9fd8": "ldr x9, [x8, #0x2e0]",
+      "0x29e9fe4": "tbz w0, #0, #0x29ea160",
+      "0x29ea0d0": "ldr x9, [x8, #0x3f0]",
+      "0x29ea180": "b #0x29e5394",
+      "0x29e9064": "ldrb w8, [x20, #0x17a]",
+      "0x29e9098": "tbz w0, #0, #0x29e90b0",
+      "0x29e90ac": "b #0x29e90cc",
+      "0x29e90c8": "b #0x29e5394"
+    },
+    "direct_or_skill_state_and_birth": {
+      "0x29e540c": "ldrb w8, [x19, #0x128]",
+      "0x29e5410": "cbz w8, #0x29e5444",
+      "0x29e541c": "bl #0x29d5580",
+      "0x29e542c": "bl #0x29d7904",
+      "0x29e543c": "bl #0x29d8ff0",
+      "0x29e5444": "ldrb w8, [x19, #0x12b]",
+      "0x29e5460": "bl #0x2ae0e54",
+      "0x29e5464": "tbnz w0, #0, #0x29e54bc",
+      "0x29e5484": "b #0x29d0088",
+      "0x29e5498": "ldrb w8, [x19, #0x12a]",
+      "0x29e54b4": "bl #0x2ae0e54",
+      "0x29e54d8": "bl #0x2ae2788",
+      "0x2ae2848": "mov w1, #4",
+      "0x2ae2850": "bl #0x6e1e408",
+      "0x6e1e43c": "b #0x45f97b4",
+      "0x45f9494": "cmp w20, w1",
+      "0x45f9498": "b.eq #0x45f9590",
+      "0x45f94cc": "bl #0x8eae4bc",
+      "0x45f94d0": "tbz w0, #0, #0x45f9590",
+      "0x45f94e4": "bl #0x8eacae4",
+      "0x8ead470": "b #0x2af6b4c",
+      "0x2af6c6c": "ldr x9, [x8, #0x3a0]",
+      "0x2af6c74": "blr x9"
+    },
+    "conditional_begin_and_selected_animation": {
+      "0x2af7278": "b #0x29d92bc",
+      "0x29d9384": "ldr x9, [x8, #0x420]",
+      "0x29d93cc": "bl #0x29d75b8",
+      "0x29d7690": "ldrb w8, [x19, #0x5e]",
+      "0x29d93d0": "tbz w0, #0, #0x29d94fc",
+      "0x29d93f0": "ldr x9, [x8, #0x270]",
+      "0x29d93fc": "tbz w0, #0, #0x29d94fc",
+      "0x29d9418": "ldr x9, [x8, #0x4f0]",
+      "0x29d9424": "tbz w0, #0, #0x29d94fc",
+      "0x29d94b4": "bl #0x29d76c4",
+      "0x29d94c8": "tbz w21, #0, #0x29d951c",
+      "0x29d9518": "br x2",
+      "0x29d9520": "bl #0x29d9084",
+      "0x29d9548": "bl #0x2688634",
+      "0x29d781c": "bl #0x27494d0",
+      "0x29d7820": "cmp w0, #2",
+      "0x29d7828": "ldr x0, [x19, #0x108]",
+      "0x29d7830": "ldr x0, [x19, #0x100]",
+      "0x29dbfbc": "ldr x9, [x8, #0x430]",
+      "0x29dbff8": "ldr x9, [x8, #0x7b0]",
+      "0x29dc008": "blr x9",
+      "0x29dc03c": "bl #0x2695428",
+      "0x2695c00": "fdiv s9, s9, s8",
+      "0x2695c54": "cmp w8, w9",
+      "0x2695c5c": "b.lt #0x2695cc8",
+      "0x29dc070": "bl #0x29d8ff0",
+      "0x29d905c": "blr x9"
+    },
+    "success_cast_sp_and_active_buff_wait": {
+      "0x2af770c": "bl #0x2aed4cc",
+      "0x2af7780": "bl #0x29d0088",
+      "0x29d0158": "ldr x9, [x8, #0x480]",
+      "0x29d0164": "tbz w0, #0, #0x29d0194",
+      "0x29d0180": "ldr x9, [x8, #0x550]",
+      "0x29e50ac": "tbz w20, #0, #0x29e50d0",
+      "0x29e50c4": "bl #0x29d31d8",
+      "0x2fc5534": "ldrb w8, [x0, #0x140]",
+      "0x2fc5538": "cbz w8, #0x2fc5560",
+      "0x2fc5540": "bl #0x2ff6ee8",
+      "0x2ff7698": "tbz w0, #0, #0x2ff76c8",
+      "0x2ff76cc": "cbz w8, #0x2ff7758",
+      "0x2ff7788": "bl #0x2695760",
+      "0x26965f4": "csinc w8, w0, wzr, gt",
+      "0x26965fc": "b #0x269661c",
+      "0x2fc5584": "ldr x1, [x8]",
+      "0x2fc5588": "str x1, [x0, #0x18]!",
+      "0x2fc4f88": "bl #0x2750434"
+    },
+    "first_ability_wrapped_or_ranged_or_target_action": {
+      "0x2ff17ec": "bl #0x2ff14f4",
+      "0x2ff17f0": "tbz w0, #0, #0x2ff1918",
+      "0x2ff12cc": "bl #0x2ff14f4",
+      "0x2ff18c0": "blr x9",
+      "0x2ff18c4": "tbz w0, #0, #0x2ff1918",
+      "0x2ff581c": "ldr s8, [x19, #0x150]",
+      "0x2ff60d0": "ldr x0, [x19, #0x138]",
+      "0x2ff6114": "bl #0x2628a7c",
+      "0x2ff6140": "bl #0x26293a8",
+      "0x2ff76a0": "mov w1, #0x13",
+      "0x2ff76a8": "bl #0x2ff6df0",
+      "0x2ff7560": "bl #0x26957f0",
+      "0x2ff70fc": "strb w8, [x19, #0x128]",
+      "0x2ff7168": "ldrb w8, [x19, #0x128]",
+      "0x2696824": "tbz w0, #0, #0x269683c",
+      "0x269683c": "mov w0, wzr",
+      "0x2634a38": "ldr x9, [x8, #0x670]",
+      "0x26305c8": "ldr x9, [x8, #0x680]",
+      "0x2630914": "ldr x9, [x8, #0x6f0]",
+      "0x2fb70a0": "bl #0x2631ca8",
+      "0x2fb5a8c": "ldr x9, [x8, #0x8c0]",
+      "0x2ff4bc8": "sub w8, w21, #1",
+      "0x2ff4bcc": "cmp w8, #1",
+      "0x2ff4bd0": "b.hi #0x2ff4be4",
+      "0x2ff4bd4": "mov w8, #0x3f800000",
+      "0x2ff4bdc": "str w8, [x19]",
+      "0x2ff4db0": "fdiv s0, s0, s9",
+      "0x2ff4db4": "fmaxnm s10, s0, s1",
+      "0x2ff4e1c": "fcsel s10, s10, s8, mi",
+      "0x2ff4e74": "fmul s0, s8, s9",
+      "0x2ff4ea4": "bl #0x98aa06c",
+      "0x2ff4eac": "str x21, [x20, #0x1a8]",
+      "0x2ff32fc": "ldr x0, [x19, #0x1a8]",
+      "0x2fa3b94": "ldrb w8, [x19, #0x226]",
+      "0x2fa3c20": "b #0x2ff32a4",
+      "0x26965ec": "bl #0x98a2ae4",
+      "0x2696618": "b.ge #0x2696658"
+    },
+    "three_part_first_key_and_update_phases": {
+      "0x3074110": "bl #0x3074174",
+      "0x307411c": "bl #0x307426c",
+      "0x3074144": "bl #0x2688634",
+      "0x3074200": "cmp w0, #2",
+      "0x3074204": "b.ne #0x3074214",
+      "0x307423c": "ldr q0, [x20, #0x20]",
+      "0x3074b40": "fadd s4, s1, s2",
+      "0x3074b48": "fcmp s4, s0",
+      "0x3074b4c": "fdiv s0, s0, s4",
+      "0x3074b58": "fcsel s0, s3, s0, lt",
+      "0x3074b60": "stp s0, s1, [x20, #0x90]",
+      "0x3075528": "fdiv s8, s1, s0",
+      "0x3075548": "ldr x9, [x8, #0x7b0]",
+      "0x307555c": "blr x9",
+      "0x267e270": "bl #0x29328c0",
+      "0x267e44c": "bl #0x2696c48",
+      "0x267e4d8": "bl #0x2932b48",
+      "0x269f2d0": "fmul s0, s9, s0",
+      "0x269f2d4": "fadd s0, s10, s0",
+      "0x269f9f0": "b.le #0x269fa60"
+    },
+    "cerber_replacement_selector_and_sp_modifier": {
+      "0x29f0260": "bl #0x2627c24",
+      "0x29f02a4": "bl #0x29ef9ac",
+      "0x2ac42f4": "b #0x292a13c",
+      "0x2ac44c0": "bl #0x2929cf0",
+      "0x2ac44e8": "bl #0x292a344",
+      "0x29effcc": "bl #0x29d31d8",
+      "0x29f10dc": "bl #0x2ae9384",
+      "0x29f1138": "b #0x2629660",
+      "0x29d386c": "bl #0x29d704c",
+      "0x29d3d5c": "ldr x9, [x8, #0x620]",
+      "0x29d9c6c": "ldr x9, [x8, #0x2e0]",
+      "0x29d9c88": "b #0x29d704c"
+    },
+    "cerber_root_holds_walking_delta_and_retains_velocity": {
+      "0x274a754": "bl #0x274a78c",
+      "0x274a800": "mov w1, #0xd",
+      "0x274a808": "bl #0x269c6b0",
+      "0x29303a8": "bl #0x274a6dc",
+      "0x29303ac": "tbz w0, #0, #0x2930488",
+      "0x2930460": "stp s11, s10, [x19, #0x38]",
+      "0x2930488": "mov w19, #1"
+    }
+  },
+  "affecting_override_generic": {
+    "spec_index": 282314,
+    "method_definition_index": 73877,
+    "type_definition_index": 11062,
+    "type_name": "SkillDataProvider"
+  },
+  "reference": "CN 2.7.91 V079 native default paths"
+}

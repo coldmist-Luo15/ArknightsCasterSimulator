@@ -1,0 +1,804 @@
+{
+  "config": {
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "public_root_table_sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+    "public_blob": "0493cd889b3c0cba25773498f1416bb41e3d2882",
+    "public_root_row_count": 114,
+    "enemy_table_sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+    "official_resources": {
+      "resVersion": "26-11-13-06-37-23-89286612",
+      "clientVersion": "2.7.91"
+    },
+    "official_enemy_bundle_sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+    "definitions": {
+      "act28side_energy_buff": {
+        "attributes": {
+          "abnormalFlags": null,
+          "abnormalImmunes": null,
+          "abnormalAntis": null,
+          "abnormalCombos": null,
+          "abnormalComboImmunes": null,
+          "attributeModifiers": [
+            {
+              "attributeType": "ATK",
+              "formulaItem": "MULTIPLIER",
+              "value": 0.1,
+              "loadFromBlackboard": false,
+              "fetchBaseValueFromSourceEntity": false
+            },
+            {
+              "attributeType": "DEF",
+              "formulaItem": "MULTIPLIER",
+              "value": 0.2,
+              "loadFromBlackboard": false,
+              "fetchBaseValueFromSourceEntity": false
+            }
+          ]
+        },
+        "buffKey": "act28side_energy_buff",
+        "loadFromDB": false,
+        "isDurableBuff": false,
+        "isDamageMissable": false,
+        "isSilenceable": false,
+        "isStunnable": false,
+        "isFreezable": false,
+        "isLevitatable": false,
+        "isGroundBoundable": false,
+        "statusResistable": "AUTOMATIC",
+        "templateKey": "empty",
+        "disableOverride": false,
+        "overrideKey": null,
+        "overrideType": "STACK",
+        "maxStackCnt": 1,
+        "refreshRemainingTimeWhenStackMax": false,
+        "clearAllStackCntWhenTimeUp": false,
+        "maxValidStackCnt": -1,
+        "independentCharacterSource": false,
+        "overrideEffectKey": null,
+        "overrideOnEventPriority": false,
+        "onEventPriority": "DEFAULT",
+        "audioSignal": null,
+        "lifeTimeType": "INFINITY",
+        "takeSnapshotWhenExtend": false,
+        "durationKey": null,
+        "remainingTimeKey": null,
+        "lifeTime": 0.0,
+        "triggerLifeType": "IMMEDIATELY",
+        "triggerCnt": 0,
+        "triggerInterval": -1.0,
+        "waitFirstTriggerInterval": true,
+        "firstTriggerInterval": -1.0,
+        "priority": -1,
+        "priorityBBKeys": null,
+        "stripBlackboardParamsWithBuffKey": false,
+        "blackboard": null,
+        "enableInitDirectionFromSource": false
+      },
+      "act28side_over_energy_buff": {
+        "attributes": {
+          "abnormalFlags": null,
+          "abnormalImmunes": null,
+          "abnormalAntis": null,
+          "abnormalCombos": null,
+          "abnormalComboImmunes": null,
+          "attributeModifiers": [
+            {
+              "attributeType": "ATTACK_SPEED",
+              "formulaItem": "ADDITION",
+              "value": 0.0,
+              "loadFromBlackboard": true,
+              "fetchBaseValueFromSourceEntity": false
+            },
+            {
+              "attributeType": "DEF",
+              "formulaItem": "FINAL_SCALER",
+              "value": 0.0,
+              "loadFromBlackboard": true,
+              "fetchBaseValueFromSourceEntity": false
+            },
+            {
+              "attributeType": "MAGIC_RESISTANCE",
+              "formulaItem": "ADDITION",
+              "value": 0.0,
+              "loadFromBlackboard": true,
+              "fetchBaseValueFromSourceEntity": false
+            }
+          ]
+        },
+        "buffKey": "act28side_over_energy_buff",
+        "loadFromDB": false,
+        "isDurableBuff": false,
+        "isDamageMissable": false,
+        "isSilenceable": false,
+        "isStunnable": false,
+        "isFreezable": false,
+        "isLevitatable": false,
+        "isGroundBoundable": false,
+        "statusResistable": "AUTOMATIC",
+        "templateKey": "empty",
+        "disableOverride": false,
+        "overrideKey": null,
+        "overrideType": "DEFAULT",
+        "maxStackCnt": 1,
+        "refreshRemainingTimeWhenStackMax": false,
+        "clearAllStackCntWhenTimeUp": false,
+        "maxValidStackCnt": -1,
+        "independentCharacterSource": false,
+        "overrideEffectKey": null,
+        "overrideOnEventPriority": false,
+        "onEventPriority": "DEFAULT",
+        "audioSignal": null,
+        "lifeTimeType": "LIMITED",
+        "takeSnapshotWhenExtend": false,
+        "durationKey": "duration",
+        "remainingTimeKey": null,
+        "lifeTime": 0.0,
+        "triggerLifeType": "IMMEDIATELY",
+        "triggerCnt": 0,
+        "triggerInterval": -1.0,
+        "waitFirstTriggerInterval": true,
+        "firstTriggerInterval": -1.0,
+        "priority": -1,
+        "priorityBBKeys": null,
+        "stripBlackboardParamsWithBuffKey": false,
+        "blackboard": null,
+        "enableInitDirectionFromSource": false
+      }
+    },
+    "variants": [
+      {
+        "enemy": "enemy_1353_esabr",
+        "stages": [
+          "CV-4"
+        ],
+        "talent_blackboard": {
+          "over_energy.duration": 10.0,
+          "over_energy.attack_speed": 120.0,
+          "over_energy.def": 2.0,
+          "over_energy.magic_resistance": 30.0,
+          "blacksteel_energy.max_stack_cnt": 10.0
+        },
+        "root_common_ability": 3198934389336140985,
+        "marker_script_ref": {
+          "m_FileID": 1,
+          "m_PathID": 3800760148018415462
+        },
+        "marker_script_external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+        "marker_fields": [
+          "_selector",
+          "_metadata",
+          "_overrideSignalId",
+          "_interruptAbilityOnDetach",
+          "_attachPassiveBuffsOnDummy",
+          "_ignoreIfOwnerDead",
+          "_forceAsDmgOrHealAbility",
+          "_buffs"
+        ],
+        "marker": {
+          "attributes": {
+            "abnormalFlags": [],
+            "abnormalImmunes": [],
+            "abnormalAntis": [],
+            "abnormalCombos": [],
+            "abnormalComboImmunes": [],
+            "attributeModifiers": []
+          },
+          "buffKey": "blacksteel_energy[mark]",
+          "loadFromDB": 0,
+          "isDurableBuff": 0,
+          "isDamageMissable": 0,
+          "isSilenceable": 0,
+          "isStunnable": 0,
+          "isFreezable": 0,
+          "isLevitatable": 0,
+          "isGroundBoundable": 0,
+          "statusResistable": 2,
+          "templateKey": "empty",
+          "disableOverride": 0,
+          "overrideKey": "",
+          "overrideType": 0,
+          "maxStackCnt": 1,
+          "refreshRemainingTimeWhenStackMax": 0,
+          "clearAllStackCntWhenTimeUp": 0,
+          "maxValidStackCnt": -1,
+          "independentCharacterSource": 0,
+          "overrideEffectKey": "",
+          "overrideOnEventPriority": 0,
+          "onEventPriority": 0,
+          "audioSignal": "",
+          "lifeTimeType": 2,
+          "takeSnapshotWhenExtend": 0,
+          "durationKey": "duration",
+          "remainingTimeKey": "",
+          "lifeTime": 0.0,
+          "triggerLifeType": 0,
+          "triggerCnt": 0,
+          "triggerInterval": -1.0,
+          "waitFirstTriggerInterval": 1,
+          "firstTriggerInterval": -1.0,
+          "priority": -1,
+          "priorityBBKeys": [],
+          "stripBlackboardParamsWithBuffKey": 0,
+          "blackboard": [],
+          "enableInitDirectionFromSource": 0
+        },
+        "attach_on_dummy": 1,
+        "energy_component": -7305844398714164039,
+        "overload_component": -8960194090804089671,
+        "db_ref_keys": [
+          "act28side_energy_buff",
+          "act28side_over_energy_buff"
+        ],
+        "runtime_blackboard": null,
+        "observed_mark_at_pulse": null
+      },
+      {
+        "enemy": "enemy_1354_eghost",
+        "stages": [
+          "CV-4"
+        ],
+        "talent_blackboard": {
+          "over_energy.duration": 10.0,
+          "over_energy.attack_speed": 120.0,
+          "over_energy.def": 2.0,
+          "over_energy.magic_resistance": 30.0,
+          "blacksteel_energy.max_stack_cnt": 5.0
+        },
+        "root_common_ability": -5800659824672514713,
+        "marker_script_ref": {
+          "m_FileID": 1,
+          "m_PathID": 3800760148018415462
+        },
+        "marker_script_external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+        "marker_fields": [
+          "_selector",
+          "_metadata",
+          "_overrideSignalId",
+          "_interruptAbilityOnDetach",
+          "_attachPassiveBuffsOnDummy",
+          "_ignoreIfOwnerDead",
+          "_forceAsDmgOrHealAbility",
+          "_buffs"
+        ],
+        "marker": {
+          "attributes": {
+            "abnormalFlags": [],
+            "abnormalImmunes": [],
+            "abnormalAntis": [],
+            "abnormalCombos": [],
+            "abnormalComboImmunes": [],
+            "attributeModifiers": []
+          },
+          "buffKey": "blacksteel_energy[mark]",
+          "loadFromDB": 0,
+          "isDurableBuff": 0,
+          "isDamageMissable": 0,
+          "isSilenceable": 0,
+          "isStunnable": 0,
+          "isFreezable": 0,
+          "isLevitatable": 0,
+          "isGroundBoundable": 0,
+          "statusResistable": 2,
+          "templateKey": "empty",
+          "disableOverride": 0,
+          "overrideKey": "",
+          "overrideType": 0,
+          "maxStackCnt": 1,
+          "refreshRemainingTimeWhenStackMax": 0,
+          "clearAllStackCntWhenTimeUp": 0,
+          "maxValidStackCnt": -1,
+          "independentCharacterSource": 0,
+          "overrideEffectKey": "",
+          "overrideOnEventPriority": 0,
+          "onEventPriority": 0,
+          "audioSignal": "",
+          "lifeTimeType": 2,
+          "takeSnapshotWhenExtend": 0,
+          "durationKey": "duration",
+          "remainingTimeKey": "",
+          "lifeTime": 0.0,
+          "triggerLifeType": 0,
+          "triggerCnt": 0,
+          "triggerInterval": -1.0,
+          "waitFirstTriggerInterval": 1,
+          "firstTriggerInterval": -1.0,
+          "priority": -1,
+          "priorityBBKeys": [],
+          "stripBlackboardParamsWithBuffKey": 0,
+          "blackboard": [],
+          "enableInitDirectionFromSource": 0
+        },
+        "attach_on_dummy": 1,
+        "energy_component": 7471241019923750247,
+        "overload_component": 2459515858711076199,
+        "db_ref_keys": [
+          "act28side_energy_buff",
+          "act28side_over_energy_buff"
+        ],
+        "runtime_blackboard": null,
+        "observed_mark_at_pulse": null
+      },
+      {
+        "enemy": "enemy_1356_egun",
+        "stages": [
+          "CV-4"
+        ],
+        "talent_blackboard": {
+          "over_energy.duration": 20.0,
+          "over_energy.attack_speed": 120.0,
+          "over_energy.def": 2.0,
+          "over_energy.magic_resistance": 30.0,
+          "blacksteel_energy.max_stack_cnt": 20.0
+        },
+        "root_common_ability": 5459356188587340952,
+        "marker_script_ref": {
+          "m_FileID": 1,
+          "m_PathID": 3800760148018415462
+        },
+        "marker_script_external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+        "marker_fields": [
+          "_selector",
+          "_metadata",
+          "_overrideSignalId",
+          "_interruptAbilityOnDetach",
+          "_attachPassiveBuffsOnDummy",
+          "_ignoreIfOwnerDead",
+          "_forceAsDmgOrHealAbility",
+          "_buffs"
+        ],
+        "marker": {
+          "attributes": {
+            "abnormalFlags": [],
+            "abnormalImmunes": [],
+            "abnormalAntis": [],
+            "abnormalCombos": [],
+            "abnormalComboImmunes": [],
+            "attributeModifiers": []
+          },
+          "buffKey": "blacksteel_energy[mark]",
+          "loadFromDB": 0,
+          "isDurableBuff": 0,
+          "isDamageMissable": 0,
+          "isSilenceable": 0,
+          "isStunnable": 0,
+          "isFreezable": 0,
+          "isLevitatable": 0,
+          "isGroundBoundable": 0,
+          "statusResistable": 2,
+          "templateKey": "empty",
+          "disableOverride": 0,
+          "overrideKey": "",
+          "overrideType": 0,
+          "maxStackCnt": 1,
+          "refreshRemainingTimeWhenStackMax": 0,
+          "clearAllStackCntWhenTimeUp": 0,
+          "maxValidStackCnt": -1,
+          "independentCharacterSource": 0,
+          "overrideEffectKey": "",
+          "overrideOnEventPriority": 0,
+          "onEventPriority": 0,
+          "audioSignal": "",
+          "lifeTimeType": 2,
+          "takeSnapshotWhenExtend": 0,
+          "durationKey": "duration",
+          "remainingTimeKey": "",
+          "lifeTime": 0.0,
+          "triggerLifeType": 0,
+          "triggerCnt": 0,
+          "triggerInterval": -1.0,
+          "waitFirstTriggerInterval": 1,
+          "firstTriggerInterval": -1.0,
+          "priority": -1,
+          "priorityBBKeys": [],
+          "stripBlackboardParamsWithBuffKey": 0,
+          "blackboard": [],
+          "enableInitDirectionFromSource": 0
+        },
+        "attach_on_dummy": 1,
+        "energy_component": -8506553255995231080,
+        "overload_component": -2104104082632002408,
+        "db_ref_keys": [
+          "act28side_energy_buff",
+          "act28side_over_energy_buff"
+        ],
+        "runtime_blackboard": null,
+        "observed_mark_at_pulse": null
+      },
+      {
+        "enemy": "enemy_1356_egun_2",
+        "stages": [
+          "CV-EX-8"
+        ],
+        "talent_blackboard": {
+          "over_energy.duration": 20.0,
+          "over_energy.attack_speed": 120.0,
+          "over_energy.def": 2.0,
+          "over_energy.magic_resistance": 30.0,
+          "blacksteel_energy.max_stack_cnt": 20.0
+        },
+        "root_common_ability": 898924064047264656,
+        "marker_script_ref": {
+          "m_FileID": 1,
+          "m_PathID": 3800760148018415462
+        },
+        "marker_script_external": "archive:/CAB-658d74aab777086fc32b93f385be999a/CAB-658d74aab777086fc32b93f385be999a",
+        "marker_fields": [
+          "_selector",
+          "_metadata",
+          "_overrideSignalId",
+          "_interruptAbilityOnDetach",
+          "_attachPassiveBuffsOnDummy",
+          "_ignoreIfOwnerDead",
+          "_forceAsDmgOrHealAbility",
+          "_buffs"
+        ],
+        "marker": {
+          "attributes": {
+            "abnormalFlags": [],
+            "abnormalImmunes": [],
+            "abnormalAntis": [],
+            "abnormalCombos": [],
+            "abnormalComboImmunes": [],
+            "attributeModifiers": []
+          },
+          "buffKey": "blacksteel_energy[mark]",
+          "loadFromDB": 0,
+          "isDurableBuff": 0,
+          "isDamageMissable": 0,
+          "isSilenceable": 0,
+          "isStunnable": 0,
+          "isFreezable": 0,
+          "isLevitatable": 0,
+          "isGroundBoundable": 0,
+          "statusResistable": 2,
+          "templateKey": "empty",
+          "disableOverride": 0,
+          "overrideKey": "",
+          "overrideType": 0,
+          "maxStackCnt": 1,
+          "refreshRemainingTimeWhenStackMax": 0,
+          "clearAllStackCntWhenTimeUp": 0,
+          "maxValidStackCnt": -1,
+          "independentCharacterSource": 0,
+          "overrideEffectKey": "",
+          "overrideOnEventPriority": 0,
+          "onEventPriority": 0,
+          "audioSignal": "",
+          "lifeTimeType": 2,
+          "takeSnapshotWhenExtend": 0,
+          "durationKey": "duration",
+          "remainingTimeKey": "",
+          "lifeTime": 0.0,
+          "triggerLifeType": 0,
+          "triggerCnt": 0,
+          "triggerInterval": -1.0,
+          "waitFirstTriggerInterval": 1,
+          "firstTriggerInterval": -1.0,
+          "priority": -1,
+          "priorityBBKeys": [],
+          "stripBlackboardParamsWithBuffKey": 0,
+          "blackboard": [],
+          "enableInitDirectionFromSource": 0
+        },
+        "attach_on_dummy": 1,
+        "energy_component": 5277681422935946128,
+        "overload_component": 3122162544115544976,
+        "db_ref_keys": [
+          "act28side_energy_buff",
+          "act28side_over_energy_buff"
+        ],
+        "runtime_blackboard": null,
+        "observed_mark_at_pulse": null
+      }
+    ]
+  },
+  "frozen_native_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "frozen_metadata_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+  "slots": [
+    {
+      "concrete": "Enemy",
+      "slot": 30,
+      "id": 76533,
+      "method": "Enemy.OnInit",
+      "va": "0x2a12818",
+      "metadata_offset": 34714308
+    },
+    {
+      "concrete": "Enemy",
+      "slot": 32,
+      "id": 76477,
+      "method": "Enemy.OnBorn",
+      "va": "0x2a0d3ec",
+      "metadata_offset": 34714316
+    },
+    {
+      "concrete": "PassiveBuffAbility",
+      "slot": 30,
+      "id": 63066,
+      "method": "Ability.DoAttach",
+      "va": "0x2550e4c",
+      "metadata_offset": 34884660
+    },
+    {
+      "concrete": "PassiveBuffAbility",
+      "slot": 44,
+      "id": 92463,
+      "method": "PassiveBuffAbility.GetPassiveBuffs",
+      "va": "0x2ecd2f8",
+      "metadata_offset": 34884716
+    },
+    {
+      "concrete": "PassiveBuffAbility",
+      "slot": 64,
+      "id": 63104,
+      "method": "Ability.AddPassiveBuffs",
+      "va": "0x25526b0",
+      "metadata_offset": 34884796
+    }
+  ],
+  "method_windows": [
+    {
+      "method": "Enemy.OnInit",
+      "id": 76533,
+      "address": "0x2a128dc",
+      "operands": "bl #0x2a4eab0"
+    },
+    {
+      "method": "Unit.OnInit",
+      "id": 77670,
+      "address": "0x2a4eb98",
+      "operands": "mov x0, x19;bl #0x2a4f31c"
+    },
+    {
+      "method": "Unit.InitCommonAbilities",
+      "id": 77676,
+      "address": "0x2a4f470",
+      "operands": "ldr x0, [x19, #0x1a8]"
+    },
+    {
+      "method": "Unit.InitCommonAbilities",
+      "id": 77676,
+      "address": "0x2a4f55c",
+      "operands": "bl #0x255066c"
+    },
+    {
+      "method": "BObject.Born",
+      "id": 65031,
+      "address": "0x25d8804",
+      "operands": "ldr x9, [x8, #0x340];ldr x1, [x8, #0x348];blr x9;mov w8, #1;strb w8, [x19, #0x25]"
+    },
+    {
+      "method": "Enemy.OnBorn",
+      "id": 76477,
+      "address": "0x2a0d4c0",
+      "operands": "mov x0, x19;mov x1, xzr;bl #0x2a53884"
+    },
+    {
+      "method": "Enemy.OnBorn",
+      "id": 76477,
+      "address": "0x2a0d50c",
+      "operands": "bl #0x2841818"
+    },
+    {
+      "method": "Unit.OnBorn",
+      "id": 77701,
+      "address": "0x2a53910",
+      "operands": "bl #0x25a46f8;mov x0, x19;bl #0x2a503a0;mov x0, x19;bl #0x2a504bc"
+    },
+    {
+      "method": "Unit.OnBorn",
+      "id": 77701,
+      "address": "0x2a53938",
+      "operands": "bl #0x25b06b0"
+    },
+    {
+      "method": "Unit.OnBorn",
+      "id": 77701,
+      "address": "0x2a53958",
+      "operands": "b #0x25f6ad4"
+    },
+    {
+      "method": "Unit.AttachCommonAbilities",
+      "id": 77675,
+      "address": "0x2a50420",
+      "operands": "ldr x0, [x19, #0x1a8]"
+    },
+    {
+      "method": "Unit.AttachCommonAbilities",
+      "id": 77675,
+      "address": "0x2a5047c",
+      "operands": "bl #0x97a04d8;tbz w0, #0, #0x2a50498"
+    },
+    {
+      "method": "Unit.AttachCommonAbilities",
+      "id": 77675,
+      "address": "0x2a50488",
+      "operands": "mov x0, x20;mov x1, x19;mov x2, xzr;bl #0x2550c5c"
+    },
+    {
+      "method": "Ability.Attach",
+      "id": 63063,
+      "address": "0x2550cc8",
+      "operands": "bl #0x254fd88;tbz w0, #0, #0x2550ce0"
+    },
+    {
+      "method": "Ability.Attach",
+      "id": 63063,
+      "address": "0x2550d08",
+      "operands": "ldr x3, [x8, #0x320];ldr x2, [x8, #0x328]"
+    },
+    {
+      "method": "Ability.Attach",
+      "id": 63063,
+      "address": "0x2550d18",
+      "operands": "br x3"
+    },
+    {
+      "method": "Ability.DoAttach",
+      "id": 63066,
+      "address": "0x2550ee4",
+      "operands": "bl #0x2683d74"
+    },
+    {
+      "method": "Ability.DoAttach",
+      "id": 63066,
+      "address": "0x2551010",
+      "operands": "bl #0x2a4ab20;tbz w0, #0, #0x2551020;ldrb w8, [x19, #0x49];cbz w8, #0x2551044"
+    },
+    {
+      "method": "Ability.DoAttach",
+      "id": 63066,
+      "address": "0x2551038",
+      "operands": "ldr x9, [x8, #0x540];ldr x1, [x8, #0x548];blr x9;mov w1, #1;mov x0, x19;bl #0x2550158"
+    },
+    {
+      "method": "PassiveBuffAbility.GetPassiveBuffs",
+      "id": 92463,
+      "address": "0x2ecd350",
+      "operands": "ldr x0, [x19, #0x118];ldp x19, x30, [sp, #0x10];ldp x21, x20, [sp], #0x20;ret"
+    },
+    {
+      "method": "Ability.AddPassiveBuffs",
+      "id": 63104,
+      "address": "0x2552774",
+      "operands": "ldr x9, [x8, #0x400];ldr x1, [x8, #0x408];blr x9;cbz x0, #0x2552974"
+    },
+    {
+      "method": "Ability.AddPassiveBuffs",
+      "id": 63104,
+      "address": "0x2552814",
+      "operands": "cmp w22, w0;b.ge #0x2552974"
+    },
+    {
+      "method": "Ability.AddPassiveBuffs",
+      "id": 63104,
+      "address": "0x2552820",
+      "operands": "bl #0x254f33c;cmp x0, #0;csel x21, x21, x0, eq;cbz x0, #0x255296c"
+    },
+    {
+      "method": "Ability.AddPassiveBuffs",
+      "id": 63104,
+      "address": "0x25528bc",
+      "operands": "mov x4, x0;mov x0, x21;mov x1, x23;mov x2, x24;mov x3, x19"
+    },
+    {
+      "method": "Ability.AddPassiveBuffs",
+      "id": 63104,
+      "address": "0x25528e0",
+      "operands": "bl #0x2671e50;cbz x0, #0x255296c;ldr x23, [x19, #0x78];mov x1, xzr;bl #0x25d9b68"
+    },
+    {
+      "method": "Ability.AddPassiveBuffs",
+      "id": 63104,
+      "address": "0x255292c",
+      "operands": "str w10, [x23, #0x18];str w24, [x8, #0x20]"
+    },
+    {
+      "method": "Entity.AddBuff",
+      "id": 66550,
+      "address": "0x2671f0c",
+      "operands": "bl #0x2a7d370;tbz w0, #0, #0x2671f58"
+    },
+    {
+      "method": "Entity.AddBuff",
+      "id": 66550,
+      "address": "0x2671f34",
+      "operands": "bl #0x2671d30"
+    },
+    {
+      "method": "Entity.AddBuff",
+      "id": 66549,
+      "address": "0x2671e04",
+      "operands": "bl #0x266b034"
+    },
+    {
+      "method": "Entity.AddBuff",
+      "id": 66549,
+      "address": "0x2671e48",
+      "operands": "b #0x25e9314"
+    },
+    {
+      "method": "BuffContainer.NewBuff",
+      "id": 65315,
+      "address": "0x25e9404",
+      "operands": "bl #0x25e9abc;tbz w0, #0, #0x25e9654"
+    },
+    {
+      "method": "BuffContainer.NewBuff",
+      "id": 65315,
+      "address": "0x25e9514",
+      "operands": "bl #0x25ea074;tbz w0, #0, #0x25e95e4"
+    },
+    {
+      "method": "BuffContainer.NewBuff",
+      "id": 65315,
+      "address": "0x25e95a0",
+      "operands": "bl #0x25d9e68;cbz x0, #0x25e967c;ldrb w8, [x0, #0x24];cbz w8, #0x25e95b8;mov x0, x20;bl #0x25e14b4"
+    },
+    {
+      "method": "BuffContainer.NewBuff",
+      "id": 65315,
+      "address": "0x25e9624",
+      "operands": "bl #0x25db250;b #0x25e9658"
+    },
+    {
+      "method": "BuffContainer.NewBuff",
+      "id": 65315,
+      "address": "0x25e9650",
+      "operands": "bl #0x25ea604;mov x20, xzr;mov x0, x20"
+    },
+    {
+      "method": "Entity.ContainsBuff",
+      "id": 66567,
+      "address": "0x2673338",
+      "operands": "bl #0x266b034;cbz x0, #0x2673358"
+    },
+    {
+      "method": "Entity.ContainsBuff",
+      "id": 66567,
+      "address": "0x2673354",
+      "operands": "b #0x25eeb90"
+    },
+    {
+      "method": "BuffContainer.ContainsBuff",
+      "id": 65341,
+      "address": "0x25eecf0",
+      "operands": "tbz w0, #0, #0x25eedb8"
+    },
+    {
+      "method": "BuffContainer.ContainsBuff",
+      "id": 65341,
+      "address": "0x25eed70",
+      "operands": "bl #0x7af6340;mov x21, x0;cbz x0, #0x25eec84"
+    },
+    {
+      "method": "BuffContainer.ContainsBuff",
+      "id": 65341,
+      "address": "0x25eed80",
+      "operands": "bl #0x25d98c8;cbz x0, #0x25eee6c;mov x1, x20;mov x2, xzr;bl #0x8b8f5a4;tbz w0, #0, #0x25eec84;mov x0, x21;bl #0x25db1d8;tbz w0, #0, #0x25eec84"
+    },
+    {
+      "method": "BuffContainer.ContainsBuff",
+      "id": 65341,
+      "address": "0x25eeda8",
+      "operands": "mov w24, #1;mov w25, #5"
+    },
+    {
+      "method": "BuffContainer.ContainsBuff",
+      "id": 65341,
+      "address": "0x25eedbc",
+      "operands": "mov w24, wzr;mov w25, #6"
+    },
+    {
+      "method": "BuffContainer.ContainsBuff",
+      "id": 65341,
+      "address": "0x25eee40",
+      "operands": "cmp w25, #5;cset w8, eq;and w0, w8, w24"
+    }
+  ],
+  "limits": [
+    "2.7.91 common ability PPtr and inline mark verified; PassiveBuffAbility is a structural candidate, external MonoScript class not resolved.",
+    "Base non-hotfix Enemy.OnBorn before MoveController.OnStart is a relative call order, not a CV-4 game frame.",
+    "Root BuffData definitions are public pinned config. Actual 2.7.91 DB load and final applied stats not verified."
+  ]
+}

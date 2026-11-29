@@ -1,0 +1,1545 @@
+{
+  "kind": "lutonada_map",
+  "started_at": "2026-11-17T09:09:13.696957+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "http://lutonada.online/",
+      "resolved_url": "http://lutonada.online/",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:09:14.081797+00:00",
+      "bytes": 511,
+      "sha256": "57af2080347ae567e426c207adbd2b51753a4b30a088a7ea7e53d1869a48777c",
+      "file": "site.html"
+    },
+    {
+      "url": "http://lutonada.online/assets/index-BjoxjY8A.js",
+      "resolved_url": "http://lutonada.online/assets/index-BjoxjY8A.js",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:09:14.364945+00:00",
+      "bytes": 1195214,
+      "sha256": "536484545500b35a4a521f9d09e3ae57697772eae4e39871ed5d67f2a5f3e293",
+      "file": "entry.js"
+    },
+    {
+      "url": "http://lutonada.online/assets/Home-DI8Yn9EU.js",
+      "resolved_url": "http://lutonada.online/assets/Home-DI8Yn9EU.js",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:09:14.644769+00:00",
+      "bytes": 1022824,
+      "sha256": "ad01b3dbe1504247dffacc9898242f51fc81668bc6eed9b0aceca3b3919ec11c",
+      "file": "home.js"
+    },
+    {
+      "url": "http://152.136.189.98:3000/json/storyCN.json",
+      "resolved_url": "http://152.136.189.98:3000/json/storyCN.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:09:14.933694+00:00",
+      "bytes": 1574903,
+      "sha256": "a4fdac0daf6df650dad1f7f47b279c1df2fa409e51374491682e4db60f31894e",
+      "file": "index.raw.json"
+    },
+    {
+      "url": "http://152.136.189.98:3000/levels/obt/crisis/v2/level_crisis_v2_05-01.json",
+      "resolved_url": "http://152.136.189.98:3000/levels/obt/crisis/v2/level_crisis_v2_05-01.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:09:15.127004+00:00",
+      "bytes": 100437,
+      "sha256": "55e9e1270139aced6ac86b07186a8932dfa599399653ecfe5fddfcc9820464c5",
+      "file": "level.raw.json"
+    },
+    {
+      "url": "http://152.136.189.98:3000/enemy/data",
+      "resolved_url": "http://152.136.189.98:3000/enemy/data",
+      "method": "POST",
+      "retrieved_at": "2026-11-17T09:09:15.233781+00:00",
+      "bytes": 12009,
+      "sha256": "3c7019a7e0716502693acc881150e1a6f769a5f62ef89e40061ecf1ab1006968",
+      "file": "enemies.response.json",
+      "request_body": {
+        "language": "CN",
+        "enemyRefs": [
+          {
+            "useDb": true,
+            "id": "enemy_3012_tjgcb",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": [
+                {
+                  "key": "1.cost",
+                  "value": 5.0,
+                  "valueStr": null
+                }
+              ],
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_10164_tjgxb",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": true,
+                  "m_value": 3500
+                },
+                "atk": {
+                  "m_defined": true,
+                  "m_value": 300
+                },
+                "def": {
+                  "m_defined": true,
+                  "m_value": 180
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": null,
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_10167_tjgsfj_2",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": true,
+                  "m_value": 10000
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 320
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "magicResistance": {
+                  "m_defined": true,
+                  "m_value": 50.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": null,
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_10168_tjgly",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": "浪里玄条"
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": "enemy_10168_tjgly"
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": true,
+                  "m_value": 29000
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 600
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 1.2
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": null,
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1123_spsbr_2",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": true,
+                  "m_value": 3500
+                },
+                "atk": {
+                  "m_defined": true,
+                  "m_value": 330
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": true,
+                  "m_value": 1.2
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": [
+                {
+                  "key": "yinyang.dynamic",
+                  "value": -1.0,
+                  "valueStr": null
+                }
+              ],
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_10169_tjgtsz_2",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": "云中墨贼·蚀"
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": false,
+                  "m_value": 10000
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 500
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 500
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": null,
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_10058_cjfrog",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": true,
+                "m_value": 3.75
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": [
+                {
+                  "key": "Attack.attack@max_target",
+                  "value": 1.0,
+                  "valueStr": null
+                },
+                {
+                  "key": "Attack.attack@atk_scale",
+                  "value": 1.5,
+                  "valueStr": null
+                }
+              ],
+              "skills": null,
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_10166_tjgdlb",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 1300
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": null,
+              "skills": null,
+              "spData": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "http://152.136.189.98:3000/ccb/getData",
+      "resolved_url": "http://152.136.189.98:3000/ccb/getData",
+      "method": "POST",
+      "retrieved_at": "2026-11-17T09:09:15.364989+00:00",
+      "bytes": 64379,
+      "sha256": "39fc9a35e1cde939ad032c52ff6fa65f6c4a95cae84118151c827ee0d1d6c0da",
+      "file": "contracts.response.json",
+      "request_body": {
+        "mapId": "crisis_v2_05-01"
+      }
+    }
+  ],
+  "backend": "http://152.136.189.98:3000/",
+  "selected_map_id": "crisis_v2_05-01",
+  "level_id": "obt/crisis/v2/level_crisis_v2_05-01",
+  "finished_at": "2026-11-17T09:09:15.369541+00:00"
+}

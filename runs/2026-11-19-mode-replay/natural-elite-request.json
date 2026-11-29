@@ -1,0 +1,55 @@
+{
+  "description": "原生出怪与合法部署下的黑键三技能精英自然交战回归",
+  "stage_id": "main_04-02",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "position_rounding": true
+  },
+  "actions": [
+    {
+      "when": "first_affordable",
+      "operator_id": "char_4046_ebnhlz",
+      "row": 2,
+      "col": 1,
+      "direction": "LEFT"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 665
+    }
+  ],
+  "end_frame": 1140,
+  "track_skill_points": true,
+  "sp_sample_frames": [],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true
+}

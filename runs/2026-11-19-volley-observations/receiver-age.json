@@ -1,0 +1,521 @@
+{
+  "method": "Follow orange HP bars (same undamaged enemy type and straight path) at fixed screen x=588..622, y=272..322. Record each y row where >=26/35 pixels have red>150, 55<green<175, red>green+52 and blue<green-28. Logic phase from calibrated DP HUD; integer cycle unwrapped continuously around previously read 660/994. Ages use native creation frames 92 and 456, never feed this observation into route motion.",
+  "observations": [
+    {
+      "volley": "one",
+      "pts": 358752,
+      "frame": 607,
+      "phase": 7,
+      "dp": 8,
+      "age": 515,
+      "bar_center": 281.5,
+      "rows": [
+        280,
+        281,
+        282,
+        283
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 359296,
+      "frame": 610,
+      "phase": 10,
+      "dp": 8,
+      "age": 518,
+      "bar_center": 284.5,
+      "rows": [
+        284,
+        285
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 359824,
+      "frame": 612,
+      "phase": 12,
+      "dp": 8,
+      "age": 520,
+      "bar_center": 286,
+      "rows": [
+        285,
+        286,
+        287
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 360368,
+      "frame": 614,
+      "phase": 14,
+      "dp": 8,
+      "age": 522,
+      "bar_center": 288.5,
+      "rows": [
+        288,
+        289
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 360896,
+      "frame": 616,
+      "phase": 16,
+      "dp": 8,
+      "age": 524,
+      "bar_center": 289.5,
+      "rows": [
+        288,
+        289,
+        290,
+        291
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 361424,
+      "frame": 618,
+      "phase": 18,
+      "dp": 8,
+      "age": 526,
+      "bar_center": 291.5,
+      "rows": [
+        290,
+        291,
+        292,
+        293
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 361968,
+      "frame": 618,
+      "phase": 18,
+      "dp": 8,
+      "age": 526,
+      "bar_center": 291.5,
+      "rows": [
+        290,
+        291,
+        292,
+        293
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 362496,
+      "frame": 620,
+      "phase": 20,
+      "dp": 8,
+      "age": 528,
+      "bar_center": 293.5,
+      "rows": [
+        292,
+        293,
+        294,
+        295
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 363024,
+      "frame": 622,
+      "phase": 22,
+      "dp": 8,
+      "age": 530,
+      "bar_center": 295,
+      "rows": [
+        294,
+        295,
+        296
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 363568,
+      "frame": 624,
+      "phase": 24,
+      "dp": 8,
+      "age": 532,
+      "bar_center": 296.5,
+      "rows": [
+        296,
+        297
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 364096,
+      "frame": 627,
+      "phase": 27,
+      "dp": 8,
+      "age": 535,
+      "bar_center": 299.5,
+      "rows": [
+        298,
+        299,
+        300,
+        301
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 364624,
+      "frame": 629,
+      "phase": 29,
+      "dp": 8,
+      "age": 537,
+      "bar_center": 301.5,
+      "rows": [
+        300,
+        301,
+        302,
+        303
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 365168,
+      "frame": 631,
+      "phase": 1,
+      "dp": 9,
+      "age": 539,
+      "bar_center": 303.5,
+      "rows": [
+        302,
+        303,
+        304,
+        305
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 365696,
+      "frame": 633,
+      "phase": 3,
+      "dp": 9,
+      "age": 541,
+      "bar_center": 305.5,
+      "rows": [
+        304,
+        305,
+        306,
+        307
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 366240,
+      "frame": 636,
+      "phase": 6,
+      "dp": 9,
+      "age": 544,
+      "bar_center": 307.5,
+      "rows": [
+        306,
+        307,
+        308,
+        309
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 366768,
+      "frame": 638,
+      "phase": 8,
+      "dp": 9,
+      "age": 546,
+      "bar_center": 309.5,
+      "rows": [
+        308,
+        309,
+        310,
+        311
+      ]
+    },
+    {
+      "volley": "one",
+      "pts": 367296,
+      "frame": 640,
+      "phase": 10,
+      "dp": 9,
+      "age": 548,
+      "bar_center": 311.5,
+      "rows": [
+        310,
+        311,
+        312,
+        313
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 497568,
+      "frame": 972,
+      "phase": 12,
+      "dp": 20,
+      "age": 516,
+      "bar_center": 282.5,
+      "rows": [
+        282,
+        283
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 498096,
+      "frame": 974,
+      "phase": 14,
+      "dp": 20,
+      "age": 518,
+      "bar_center": 284.5,
+      "rows": [
+        284,
+        285
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 498624,
+      "frame": 976,
+      "phase": 16,
+      "dp": 20,
+      "age": 520,
+      "bar_center": 286.5,
+      "rows": [
+        286,
+        287
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 499168,
+      "frame": 978,
+      "phase": 18,
+      "dp": 20,
+      "age": 522,
+      "bar_center": 288.5,
+      "rows": [
+        288,
+        289
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 499696,
+      "frame": 980,
+      "phase": 20,
+      "dp": 20,
+      "age": 524,
+      "bar_center": 289.5,
+      "rows": [
+        288,
+        289,
+        290,
+        291
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 500240,
+      "frame": 980,
+      "phase": 20,
+      "dp": 20,
+      "age": 524,
+      "bar_center": 289.5,
+      "rows": [
+        288,
+        289,
+        290,
+        291
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 500768,
+      "frame": 982,
+      "phase": 22,
+      "dp": 20,
+      "age": 526,
+      "bar_center": 291.5,
+      "rows": [
+        290,
+        291,
+        292,
+        293
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 501296,
+      "frame": 984,
+      "phase": 24,
+      "dp": 20,
+      "age": 528,
+      "bar_center": 293.5,
+      "rows": [
+        292,
+        293,
+        294,
+        295
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 501840,
+      "frame": 986,
+      "phase": 26,
+      "dp": 20,
+      "age": 530,
+      "bar_center": 294.5,
+      "rows": [
+        294,
+        295
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 502368,
+      "frame": 988,
+      "phase": 28,
+      "dp": 20,
+      "age": 532,
+      "bar_center": 296.5,
+      "rows": [
+        296,
+        297
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 502896,
+      "frame": 991,
+      "phase": 1,
+      "dp": 21,
+      "age": 535,
+      "bar_center": 299.5,
+      "rows": [
+        298,
+        299,
+        300,
+        301
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 503440,
+      "frame": 993,
+      "phase": 3,
+      "dp": 21,
+      "age": 537,
+      "bar_center": 301.5,
+      "rows": [
+        300,
+        301,
+        302,
+        303
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 503968,
+      "frame": 994,
+      "phase": 4,
+      "dp": 21,
+      "age": 538,
+      "bar_center": 302.5,
+      "rows": [
+        302,
+        303
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 504512,
+      "frame": 997,
+      "phase": 7,
+      "dp": 21,
+      "age": 541,
+      "bar_center": 305.5,
+      "rows": [
+        304,
+        305,
+        306,
+        307
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 505040,
+      "frame": 999,
+      "phase": 9,
+      "dp": 21,
+      "age": 543,
+      "bar_center": 307,
+      "rows": [
+        306,
+        307,
+        308
+      ]
+    },
+    {
+      "volley": "two",
+      "pts": 505568,
+      "frame": 1001,
+      "phase": 11,
+      "dp": 21,
+      "age": 545,
+      "bar_center": 308.5,
+      "rows": [
+        308,
+        309
+      ]
+    }
+  ],
+  "common_age_second_minus_first_px": [
+    [
+      518,
+      0.0
+    ],
+    [
+      520,
+      0.5
+    ],
+    [
+      522,
+      0.0
+    ],
+    [
+      524,
+      0.0
+    ],
+    [
+      526,
+      0.0
+    ],
+    [
+      528,
+      0.0
+    ],
+    [
+      530,
+      -0.5
+    ],
+    [
+      532,
+      0.0
+    ],
+    [
+      535,
+      0.0
+    ],
+    [
+      537,
+      0.0
+    ],
+    [
+      541,
+      0.0
+    ]
+  ]
+}

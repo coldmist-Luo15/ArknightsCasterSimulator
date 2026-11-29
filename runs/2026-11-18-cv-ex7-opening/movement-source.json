@@ -1,0 +1,910 @@
+{
+  "checked_utc": "2026-11-18T09:19:48.852773+00:00",
+  "resource_version": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+  "source_scope": "下载的官方热更预制体、本版基础包元数据、固定提交关卡和敌库，以及已注明日期的公开研究。",
+  "prefabs": [
+    {
+      "asset": "battle/prefabs/enemies/enemy_1000_gopro",
+      "container_path": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+      "bundle": "battle/enm_pfb_base_0.ab",
+      "verified_catalog_md5": "a7f33272ca8e41d37a018675aa767043",
+      "source_archive": "lpack_init3.dat",
+      "root_path_id": 3271251570051877151,
+      "root_type": "GameObject",
+      "root_name": "enemy_1000_gopro",
+      "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+      "components": [
+        {
+          "component_path_id": -2249318070340056801,
+          "fields": {
+            "_delayToBorn": 0.0,
+            "_onlyDelayToBornOnTileStart": 0,
+            "_idleWhenBorn": 0
+          }
+        },
+        {
+          "component_path_id": -1574454698181031649,
+          "fields": {
+            "_steeringFactor": 8.0,
+            "_maxSteeringForce": 10.0,
+            "_halfBodyWidth": 0.20000000298023224
+          }
+        }
+      ]
+    },
+    {
+      "asset": "battle/prefabs/enemies/enemy_1006_shield",
+      "container_path": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+      "bundle": "battle/enm_pfb_base_0.ab",
+      "verified_catalog_md5": "a7f33272ca8e41d37a018675aa767043",
+      "source_archive": "lpack_init3.dat",
+      "root_path_id": -1015300992009309196,
+      "root_type": "GameObject",
+      "root_name": "enemy_1006_shield",
+      "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+      "components": [
+        {
+          "component_path_id": 6914104336098980852,
+          "fields": {
+            "_delayToBorn": 0.0,
+            "_onlyDelayToBornOnTileStart": 0,
+            "_idleWhenBorn": 0
+          }
+        },
+        {
+          "component_path_id": 4772326392019874804,
+          "fields": {
+            "_steeringFactor": 8.0,
+            "_maxSteeringForce": 10.0,
+            "_halfBodyWidth": 0.20000000298023224
+          }
+        }
+      ]
+    },
+    {
+      "asset": "battle/prefabs/enemies/enemy_1353_esabr_2",
+      "container_path": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+      "bundle": "battle/enm_pfb_14.ab",
+      "verified_catalog_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+      "source_archive": "lpack_init3.dat",
+      "root_path_id": -1874072975669728981,
+      "root_type": "GameObject",
+      "root_name": "enemy_1353_esabr_2",
+      "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+      "components": [
+        {
+          "component_path_id": -6993612159381280469,
+          "fields": {
+            "_steeringFactor": 8.0,
+            "_maxSteeringForce": 10.0,
+            "_halfBodyWidth": 0.20000000298023224
+          }
+        },
+        {
+          "component_path_id": 522065726612826411,
+          "fields": {
+            "_delayToBorn": 0.0,
+            "_onlyDelayToBornOnTileStart": 0,
+            "_idleWhenBorn": 0
+          }
+        }
+      ],
+      "opening_graphics_and_abilities": {
+        "component_path_id": 522065726612826411,
+        "animator_component": -3722312611407468245,
+        "animation_keys": [
+          "Default",
+          "Move",
+          "Die",
+          "Idle",
+          "Attack"
+        ],
+        "disable_born_tween_color": 0,
+        "common_ability_component": 5080333738239977771,
+        "local_buffs": [
+          {
+            "key": "blacksteel_energy[mark]",
+            "template": "empty",
+            "attributes": []
+          }
+        ],
+        "default_mode_component": -2319888086407321301,
+        "general_abilities": [],
+        "note": "无专门 Born 动画映射；存在默认淡入路径的线索和公共能量标记；这些字段单独不足以确定 Born 状态持续帧。"
+      }
+    }
+  ],
+  "community_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "gamedata": [
+    {
+      "path": "zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d"
+    },
+    {
+      "path": "zh_CN/gamedata/levels/activities/act28side/level_act28side_ex07.json",
+      "sha256": "25b51a7cc8b18e607561b216efc8d28b38a585f2b744222060649c9747a93e8f"
+    },
+    {
+      "path": "zh_CN/gamedata/levels/obt/main/level_main_02-02.json",
+      "sha256": "2f3c9ad452681244bd8d43776769f9743457cab36e6a56f06467e5965776841c"
+    }
+  ],
+  "scenes": [
+    {
+      "stage": "act28side_ex07",
+      "moveMultiplier": 0.5,
+      "steeringEnabled": true,
+      "first_spawns": [
+        {
+          "action_index": 0,
+          "enemy_id": "enemy_1353_esabr_2",
+          "speed": {
+            "m_defined": true,
+            "m_value": 0.9
+          },
+          "motion": {
+            "m_defined": true,
+            "m_value": "WALK"
+          },
+          "route_index": 0,
+          "route": {
+            "motionMode": "WALK",
+            "startPosition": {
+              "row": 6,
+              "col": 2
+            },
+            "endPosition": {
+              "row": 1,
+              "col": 6
+            },
+            "spawnRandomRange": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "spawnOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "checkpoints": [
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 1,
+                  "col": 2
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "DISAPPEAR",
+                "time": 0.0,
+                "position": {
+                  "row": 0,
+                  "col": 0
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "WAIT_FOR_SECONDS",
+                "time": 1.0,
+                "position": {
+                  "row": 0,
+                  "col": 0
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "APPEAR_AT_POS",
+                "time": 0.0,
+                "position": {
+                  "row": 7,
+                  "col": 6
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              }
+            ],
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "main_02-02",
+      "moveMultiplier": 0.5,
+      "steeringEnabled": true,
+      "first_spawns": [
+        {
+          "action_index": 0,
+          "enemy_id": "enemy_1006_shield",
+          "speed": {
+            "m_defined": true,
+            "m_value": 0.75
+          },
+          "motion": {
+            "m_defined": true,
+            "m_value": "WALK"
+          },
+          "route_index": 0,
+          "route": {
+            "motionMode": "WALK",
+            "startPosition": {
+              "row": 3,
+              "col": 3
+            },
+            "endPosition": {
+              "row": 3,
+              "col": 10
+            },
+            "spawnRandomRange": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "spawnOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "checkpoints": [
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 3,
+                  "col": 4
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "WAIT_FOR_SECONDS",
+                "time": 25.0,
+                "position": {
+                  "row": 0,
+                  "col": 0
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 3,
+                  "col": 5
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 1,
+                  "col": 4
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 1,
+                  "col": 1
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 5,
+                  "col": 1
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 5,
+                  "col": 6
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 3,
+                  "col": 7
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              }
+            ],
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          }
+        },
+        {
+          "action_index": 1,
+          "enemy_id": "enemy_1000_gopro",
+          "speed": {
+            "m_defined": true,
+            "m_value": 1.9
+          },
+          "motion": {
+            "m_defined": true,
+            "m_value": "WALK"
+          },
+          "route_index": 1,
+          "route": {
+            "motionMode": "WALK",
+            "startPosition": {
+              "row": 5,
+              "col": 0
+            },
+            "endPosition": {
+              "row": 3,
+              "col": 10
+            },
+            "spawnRandomRange": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "spawnOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "checkpoints": [
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 5,
+                  "col": 6
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              },
+              {
+                "type": "MOVE",
+                "time": 0.0,
+                "position": {
+                  "row": 3,
+                  "col": 8
+                },
+                "reachOffset": {
+                  "x": 0.0,
+                  "y": 0.0
+                },
+                "randomizeReachOffset": false,
+                "reachDistance": 0.0
+              }
+            ],
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "path": "runs/2026-11-18-cn2791-base-index/extracted/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+    "index_script": "runs/2026-11-18-cn2791-base-index/index_v079_names.py",
+    "names_index": "runs/2026-11-18-cn2791-base-index/native-index/symbols.sqlite",
+    "note": "沿本项目 V079 名称索引工具建立的内存视图读取表。与原件的物理偏移相同，此处 hex 为解读视图中的字节。字段默认值行使用三个小端 int32，分别为字段索引、类型索引、相对数据偏移；下列各字段共享 float 默认值类型索引。",
+    "field_defaults_offset": 20848792,
+    "field_defaults_bytes": 483972,
+    "value_data_offset": 21332768,
+    "value_data_bytes": 5427428,
+    "constants": [
+      {
+        "type": "Consts",
+        "field_name": "ENEMY_BORN_TIME",
+        "field_index": 69073,
+        "token": 67177938,
+        "field_offset": 31025068,
+        "default_row_offset": 20980912,
+        "type_index": 72748,
+        "value_table_relative_offset": 172085,
+        "decoded_value_offset": 21504853,
+        "decoded_le_hex": "0000803f",
+        "ieee754_binary32": 1.0
+      },
+      {
+        "type": "Consts",
+        "field_name": "MAX_STEERING_FACTOR",
+        "field_index": 69097,
+        "token": 67177962,
+        "field_offset": 31025356,
+        "default_row_offset": 20981188,
+        "type_index": 72748,
+        "value_table_relative_offset": 172209,
+        "decoded_value_offset": 21504977,
+        "decoded_le_hex": "0000c842",
+        "ieee754_binary32": 100.0
+      },
+      {
+        "type": "Consts",
+        "field_name": "MAX_STEERING_FORCE",
+        "field_index": 69098,
+        "token": 67177963,
+        "field_offset": 31025368,
+        "default_row_offset": 20981200,
+        "type_index": 72748,
+        "value_table_relative_offset": 172213,
+        "decoded_value_offset": 21504981,
+        "decoded_le_hex": "0000c842",
+        "ieee754_binary32": 100.0
+      },
+      {
+        "type": "Consts",
+        "field_name": "PROJECTILE_REACHED_DISTANCE",
+        "field_index": 69106,
+        "token": 67177971,
+        "field_offset": 31025464,
+        "default_row_offset": 20981272,
+        "type_index": 72748,
+        "value_table_relative_offset": 172235,
+        "decoded_value_offset": 21505003,
+        "decoded_le_hex": "cdcccc3d",
+        "ieee754_binary32": 0.10000000149011612
+      },
+      {
+        "type": "Consts",
+        "field_name": "ROUTE_GOPASS_DISTANCE",
+        "field_index": 69094,
+        "token": 67177959,
+        "field_offset": 31025320,
+        "default_row_offset": 20981152,
+        "type_index": 72748,
+        "value_table_relative_offset": 172197,
+        "decoded_value_offset": 21504965,
+        "decoded_le_hex": "0000803e",
+        "ieee754_binary32": 0.25
+      },
+      {
+        "type": "Consts",
+        "field_name": "ROUTE_MIN_CHANGE_FACE_DISTANCE_SQR",
+        "field_index": 69093,
+        "token": 67177958,
+        "field_offset": 31025308,
+        "default_row_offset": 20981140,
+        "type_index": 72748,
+        "value_table_relative_offset": 172193,
+        "decoded_value_offset": 21504961,
+        "decoded_le_hex": "0000803d",
+        "ieee754_binary32": 0.0625
+      },
+      {
+        "type": "Consts",
+        "field_name": "ROUTE_REACH_DISTANCE",
+        "field_index": 69092,
+        "token": 67177957,
+        "field_offset": 31025296,
+        "default_row_offset": 20981128,
+        "type_index": 72748,
+        "value_table_relative_offset": 172189,
+        "decoded_value_offset": 21504957,
+        "decoded_le_hex": "cdcc4c3d",
+        "ieee754_binary32": 0.05000000074505806
+      },
+      {
+        "type": "MoveController",
+        "field_name": "MIN_OBSTACLE_AVOID_INFLUENCE_FACTOR",
+        "field_index": 81060,
+        "token": 67189925,
+        "field_offset": 31168912,
+        "default_row_offset": 21001276,
+        "type_index": 72748,
+        "value_table_relative_offset": 184409,
+        "decoded_value_offset": 21517177,
+        "decoded_le_hex": "0000003f",
+        "ieee754_binary32": 0.5
+      },
+      {
+        "type": "MoveController",
+        "field_name": "MIN_SEPARATION_SUM_DELTA",
+        "field_index": 81064,
+        "token": 67189929,
+        "field_offset": 31168960,
+        "default_row_offset": 21001324,
+        "type_index": 72748,
+        "value_table_relative_offset": 184422,
+        "decoded_value_offset": 21517190,
+        "decoded_le_hex": "cdcc4c3d",
+        "ieee754_binary32": 0.05000000074505806
+      },
+      {
+        "type": "MoveController",
+        "field_name": "OBSTACLE_AVOID_FORCE_FACTOR",
+        "field_index": 81059,
+        "token": 67189924,
+        "field_offset": 31168900,
+        "default_row_offset": 21001264,
+        "type_index": 72748,
+        "value_table_relative_offset": 184405,
+        "decoded_value_offset": 21517173,
+        "decoded_le_hex": "0000803f",
+        "ieee754_binary32": 1.0
+      },
+      {
+        "type": "MoveController",
+        "field_name": "SEPARATION_FORCE_FACTOR",
+        "field_index": 81062,
+        "token": 67189927,
+        "field_offset": 31168936,
+        "default_row_offset": 21001300,
+        "type_index": 72748,
+        "value_table_relative_offset": 184414,
+        "decoded_value_offset": 21517182,
+        "decoded_le_hex": "00004040",
+        "ieee754_binary32": 3.0
+      },
+      {
+        "type": "MoveController",
+        "field_name": "SEPARATION_RADIUS",
+        "field_index": 81063,
+        "token": 67189928,
+        "field_offset": 31168948,
+        "default_row_offset": 21001312,
+        "type_index": 72748,
+        "value_table_relative_offset": 184418,
+        "decoded_value_offset": 21517186,
+        "decoded_le_hex": "0000803e",
+        "ieee754_binary32": 0.25
+      },
+      {
+        "type": "MoveController",
+        "field_name": "TILE_NEAR_THRESHOLD",
+        "field_index": 81065,
+        "token": 67189930,
+        "field_offset": 31168972,
+        "default_row_offset": 21001336,
+        "type_index": 72748,
+        "value_table_relative_offset": 184426,
+        "decoded_value_offset": 21517194,
+        "decoded_le_hex": "0000803e",
+        "ieee754_binary32": 0.25
+      }
+    ],
+    "method_declarations": [
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "MoveController",
+        "method": "get_moveSpeed",
+        "token": 100735526,
+        "source_offset": 13249672
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "MoveController",
+        "method": "CalculateMoveDelta",
+        "token": 100735535,
+        "source_offset": 13249960
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "MoveController",
+        "method": "CalculateTotalForce",
+        "token": 100735536,
+        "source_offset": 13249992
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "MoveController",
+        "method": "_CalculateSteeringForce",
+        "token": 100735537,
+        "source_offset": 13250024
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "MoveController",
+        "method": "_CalculateObstacleAvoidForce",
+        "token": 100735539,
+        "source_offset": 13250088
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Entity",
+        "method": "get_moveSpeed",
+        "token": 100730768,
+        "source_offset": 13097416
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "WalkAlongPath",
+        "token": 100734809,
+        "source_offset": 13226728
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "GetSpawnPosition",
+        "token": 100734811,
+        "source_offset": 13226792
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "GetSpawnOffset",
+        "token": 100734812,
+        "source_offset": 13226824
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "CheckReached",
+        "token": 100734814,
+        "source_offset": 13226888
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "CheckReached",
+        "token": 100734815,
+        "source_offset": 13226920
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "CheckReached",
+        "token": 100734816,
+        "source_offset": 13226952
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "GetTargetNextMap",
+        "token": 100734824,
+        "source_offset": 13227208
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Route",
+        "method": "GetTargetNextMap",
+        "token": 100734825,
+        "source_offset": 13227240
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Enemy",
+        "method": "Spawn",
+        "token": 100741033,
+        "source_offset": 13425896
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Enemy",
+        "method": "Born",
+        "token": 100741034,
+        "source_offset": 13425928
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Enemy",
+        "method": "OnBorn",
+        "token": 100741087,
+        "source_offset": 13427624
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Enemy",
+        "method": "_CursorNeedCheckReached",
+        "token": 100741117,
+        "source_offset": 13428584
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle",
+        "type": "Enemy",
+        "method": "UpdateMoveAnimation",
+        "token": 100741130,
+        "source_offset": 13429000
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "MoveCheckpoint",
+        "method": "CheckReached",
+        "token": 100734636,
+        "source_offset": 13221192
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "MoveCheckpoint",
+        "method": "CheckReached",
+        "token": 100734637,
+        "source_offset": 13221224
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "MoveCheckpoint",
+        "method": "WalkAlongPath",
+        "token": 100734639,
+        "source_offset": 13221288
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "AppearAtPosCheckpoint",
+        "method": "CheckReached",
+        "token": 100734655,
+        "source_offset": 13221800
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "AppearAtPosCheckpoint",
+        "method": "CheckReached",
+        "token": 100734656,
+        "source_offset": 13221832
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "AppearAtPosCheckpoint",
+        "method": "OnBegin",
+        "token": 100734659,
+        "source_offset": 13221928
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "DisappearCheckpoint",
+        "method": "CheckReached",
+        "token": 100734646,
+        "source_offset": 13221512
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "DisappearCheckpoint",
+        "method": "CheckReached",
+        "token": 100734647,
+        "source_offset": 13221544
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "DisappearCheckpoint",
+        "method": "OnBegin",
+        "token": 100734650,
+        "source_offset": 13221640
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "WaitForSecondsCheckpoint",
+        "method": "CheckReached",
+        "token": 100734664,
+        "source_offset": 13222088
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "WaitForSecondsCheckpoint",
+        "method": "CheckReached",
+        "token": 100734665,
+        "source_offset": 13222120
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "WaitForSecondsCheckpoint",
+        "method": "OnBegin",
+        "token": 100734666,
+        "source_offset": 13222152
+      },
+      {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "",
+        "type": "WaitForSecondsCheckpoint",
+        "method": "OnTick",
+        "token": 100734667,
+        "source_offset": 13222184
+      }
+    ]
+  },
+  "research": {
+    "url": "https://www.bilibili.com/opus/900558138389823489",
+    "title": "【明日方舟】路径/移动系统全解析",
+    "author": "等--等灯等灯",
+    "edited": "2024-02-22",
+    "interpretation": "作者的历史研究给出属性移速乘关卡倍率为上限、按帧将当前速度向目标速度调整、移动光标进入半径时完成移动检查点。配置中的常量与此研究分开记录。"
+  },
+  "limits": [
+    "本版具体方法体、逐帧状态切换、避障/分离力和运行时热修复覆盖尚待核定。",
+    "本版全局 ENEMY_BORN_TIME 与局部 prefab._delayToBorn 是不同量；仅凭这两个值不能给出首个自移动帧。",
+    "ROUTE_REACH_DISTANCE 的元数据值独立于关卡每个检查点的 reachDistance；两者在具体重载中的优先级及严格/非严格边界未核定。"
+  ]
+}

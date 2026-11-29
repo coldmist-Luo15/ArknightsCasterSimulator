@@ -1,0 +1,68 @@
+{
+  "library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "method_addresses": {
+    "99186": "0x31710f8",
+    "77637": "0x2afd590",
+    "77790": "0x2b0a248",
+    "77792": "0x2b0a6d4",
+    "77850": "0x2b1025c",
+    "26419": "0x3e38204",
+    "26420": "0x3e38224",
+    "226278": "0x98aa008"
+  },
+  "evidence": {
+    "birth_and_sampler": {
+      "0x2b11f4c": "mov w1, #5",
+      "0x2b11f5c": "bl #0x3e38198",
+      "0x2b0a3a0": "str wzr, [x19, #0x350]",
+      "0x2b0a3a4": "bl #0x2b5b284",
+      "0x2b0a3ac": "str s0, [x19, #0x418]",
+      "0x2b0a3b0": "str s1, [x19, #0x41c]",
+      "0x2b0a3d0": "mov w1, #1",
+      "0x2b0a3d8": "bl #0x3e381dc",
+      "0x2b0a790": "str wzr, [x19, #0x350]",
+      "0x3e381e4": "ldr w8, [x0, #0x10]",
+      "0x3e381f4": "str w8, [x0, #0x14]",
+      "0x3e38208": "subs w9, w8, #1",
+      "0x3e3821c": "cset w0, eq",
+      "0x3e38238": "str w8, [x0, #0x14]"
+    },
+    "movement_then_buff_then_distance": {
+      "0x2b10324": "bl #0x2b52eac",
+      "0x2b52f34": "bl #0x275ce70",
+      "0x275cf3c": "bl #0x45f975c",
+      "0x275cf54": "bl #0x26f3b70",
+      "0x26f3d88": "bl #0x26dfb60",
+      "0x26da15c": "bl #0x3e38bc8",
+      "0x26dfcdc": "bl #0x26dccd8",
+      "0x26dfd48": "str x0, [x19, #0x88]",
+      "0x26dfd64": "bl #0x98a7bd8",
+      "0x2b105d8": "bl #0x3e38204",
+      "0x2b105ec": "bl #0x3e38224",
+      "0x2b105f8": "bl #0x2b5b284",
+      "0x2b10638": "fsub s13, s8, s11",
+      "0x2b1063c": "fsub s11, s9, s12",
+      "0x2b10658": "fadd s0, s0, s1",
+      "0x2b1065c": "fsqrt s0, s0",
+      "0x2b10660": "fadd s0, s10, s0",
+      "0x2b10668": "str s0, [x19, #0x350]"
+    },
+    "rupture": {
+      "0x2afd5f8": "ldr s0, [x19, #0x350]",
+      "0x3171338": "bl #0x2afd590",
+      "0x3171340": "bl #0x98a6c6c",
+      "0x317134c": "bl #0x98a6e30",
+      "0x3171374": "bl #0x98aa008",
+      "0x31713b0": "bl #0x98a6ee4",
+      "0x31713d0": "bl #0x431d988",
+      "0x31713d8": "cbnz w8, #0x3171410",
+      "0x31713ec": "mov w0, #4",
+      "0x3171404": "bl #0x98a7bb4",
+      "0x3171408": "tbz w0, #0, #0x3171438",
+      "0x31714c0": "bl #0x26abea8",
+      "0x3171528": "bl #0x275a25c"
+    }
+  },
+  "template": "rupture",
+  "prts": "https://prts.wiki/index.php?oldid=446711"
+}

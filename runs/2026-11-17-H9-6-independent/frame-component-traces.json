@@ -1,0 +1,193 @@
+{
+  "s3_scheduling_only": [
+    {
+      "request": "s3_sample",
+      "frame": 1,
+      "phase": "INPUT",
+      "order": 0,
+      "kind": "synthetic_input"
+    },
+    {
+      "map": "token",
+      "request": "s3_sample",
+      "result": "success",
+      "before": [
+        5,
+        3,
+        true
+      ],
+      "after": [
+        9,
+        3,
+        false
+      ],
+      "kept": true,
+      "frame": 5,
+      "phase": "ENVIRONMENT",
+      "order": 1,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "s3_sample",
+      "result": "success",
+      "before": [
+        9,
+        3,
+        false
+      ],
+      "after": [
+        13,
+        2,
+        false
+      ],
+      "kept": true,
+      "frame": 9,
+      "phase": "ENVIRONMENT",
+      "order": 2,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "s3_sample",
+      "result": "success",
+      "before": [
+        13,
+        2,
+        false
+      ],
+      "after": [
+        17,
+        1,
+        false
+      ],
+      "kept": true,
+      "frame": 13,
+      "phase": "ENVIRONMENT",
+      "order": 3,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "s3_sample",
+      "result": "success",
+      "before": [
+        17,
+        1,
+        false
+      ],
+      "after": [
+        17,
+        0,
+        false
+      ],
+      "kept": false,
+      "frame": 17,
+      "phase": "ENVIRONMENT",
+      "order": 4,
+      "kind": "wang_build_attempt"
+    }
+  ],
+  "retry": [
+    {
+      "map": "token",
+      "request": "retry",
+      "result": "retry",
+      "before": [
+        5,
+        2,
+        true
+      ],
+      "after": [
+        5,
+        2,
+        true
+      ],
+      "kept": true,
+      "frame": 5,
+      "phase": "ENVIRONMENT",
+      "order": 0,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "retry",
+      "result": "retry",
+      "before": [
+        5,
+        2,
+        true
+      ],
+      "after": [
+        5,
+        2,
+        true
+      ],
+      "kept": true,
+      "frame": 6,
+      "phase": "ENVIRONMENT",
+      "order": 1,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "retry",
+      "result": "success",
+      "before": [
+        5,
+        2,
+        true
+      ],
+      "after": [
+        9,
+        2,
+        false
+      ],
+      "kept": true,
+      "frame": 7,
+      "phase": "ENVIRONMENT",
+      "order": 2,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "retry",
+      "result": "success",
+      "before": [
+        9,
+        2,
+        false
+      ],
+      "after": [
+        13,
+        1,
+        false
+      ],
+      "kept": true,
+      "frame": 9,
+      "phase": "ENVIRONMENT",
+      "order": 3,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "token",
+      "request": "retry",
+      "result": "success",
+      "before": [
+        13,
+        1,
+        false
+      ],
+      "after": [
+        13,
+        0,
+        false
+      ],
+      "kept": false,
+      "frame": 13,
+      "phase": "ENVIRONMENT",
+      "order": 4,
+      "kind": "wang_build_attempt"
+    }
+  ]
+}

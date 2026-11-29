@@ -1,0 +1,588 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "births": [
+    {
+      "instance": "w0-f5-a6-n0",
+      "enemy": "enemy_1355_mrfly_2",
+      "route": 17,
+      "row": 6,
+      "col": 10,
+      "native_birth_frame": 4616,
+      "pts": [
+        1900560,
+        1901104
+      ],
+      "signal": "右上无人机入口上方首次显出护障·P的机身轮廓"
+    },
+    {
+      "instance": "w0-f5-a8-n2",
+      "enemy": "enemy_1354_eghost_2",
+      "route": 19,
+      "row": 6,
+      "col": 1,
+      "native_birth_frame": 4677,
+      "pts": [
+        1916576,
+        1917120
+      ],
+      "signal": "左入口新窃贼轮廓"
+    },
+    {
+      "instance": "w0-f5-a11-n0",
+      "enemy": "enemy_1359_ekulsr_2",
+      "route": 22,
+      "row": 7,
+      "col": 9,
+      "native_birth_frame": 4768,
+      "pts": [
+        1940608,
+        1941136
+      ],
+      "signal": "右上红门新增轰击者满橙血条及分段能量条"
+    },
+    {
+      "instance": "w0-f5-a9-n0",
+      "enemy": "enemy_1354_eghost_2",
+      "route": 20,
+      "row": 6,
+      "col": 1,
+      "native_birth_frame": 4966,
+      "pts": [
+        2029232,
+        2029760
+      ],
+      "signal": "左上左门出现窃贼脚下地影"
+    },
+    {
+      "instance": "w0-f5-a8-n3",
+      "enemy": "enemy_1354_eghost_2",
+      "route": 19,
+      "row": 6,
+      "col": 1,
+      "native_birth_frame": 5012,
+      "pts": [
+        2077280,
+        2077808
+      ],
+      "signal": "同门上一名窃贼身后新增黑色窃贼轮廓"
+    },
+    {
+      "instance": "w0-f5-a1-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 12,
+      "row": 6,
+      "col": 2,
+      "native_birth_frame": 5075,
+      "pts": [
+        2159488,
+        2160032
+      ],
+      "signal": "左上右门新增混混地影，间一张画面出现持刀轮廓"
+    },
+    {
+      "instance": "w0-f5-a13-n0",
+      "enemy": "enemy_1357_erob_2",
+      "route": 24,
+      "row": 6,
+      "col": 1,
+      "native_birth_frame": 5137,
+      "pts": [
+        2217152,
+        2217680
+      ],
+      "signal": "左上左门，现有窃贼后出现斧手地影，随后出现高大身体"
+    },
+    {
+      "instance": "w0-f5-a3-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 14,
+      "row": 6,
+      "col": 2,
+      "native_birth_frame": 5169,
+      "pts": [
+        2234240,
+        2234768
+      ],
+      "signal": "左上右门地影，下一画面出现混混"
+    },
+    {
+      "instance": "w0-f5-a12-n0",
+      "enemy": "enemy_1357_erob_2",
+      "route": 23,
+      "row": 6,
+      "col": 2,
+      "native_birth_frame": 5230,
+      "pts": [
+        2266800,
+        2267328
+      ],
+      "signal": "左上右门原有混混后，斧手地影先显、下一画面出现身体"
+    },
+    {
+      "instance": "w0-f5-a1-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 12,
+      "row": 6,
+      "col": 2,
+      "native_birth_frame": 5741,
+      "pts": [
+        2644768,
+        2645312
+      ],
+      "signal": "左上右门出现地影，随后可辨持刀混混"
+    },
+    {
+      "instance": "w0-f5-a3-n1",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 14,
+      "row": 6,
+      "col": 2,
+      "native_birth_frame": 5832,
+      "pts": [
+        2747808,
+        2748352
+      ],
+      "signal": "左上右门出现新混混的黑色轮廓，先前的混混在门前方"
+    },
+    {
+      "instance": "w0-f5-a4-n0",
+      "enemy": "enemy_1353_esabr_2",
+      "route": 15,
+      "row": 6,
+      "col": 2,
+      "native_birth_frame": 5953,
+      "pts": [
+        2810816,
+        2811344
+      ],
+      "signal": "左上右门最后一个混混地影，下一画面出现身体"
+    }
+  ],
+  "elapsed_checks": [
+    {
+      "instances": [
+        "w0-f5-a6-n0",
+        "w0-f5-a8-n2"
+      ],
+      "native_elapsed": 61,
+      "video_tick_bounds": [
+        58.019999999999996,
+        62.099999999999994
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a8-n2",
+        "w0-f5-a11-n0"
+      ],
+      "native_elapsed": 91,
+      "video_tick_bounds": [
+        88.08,
+        92.10000000000001
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a11-n0",
+        "w0-f5-a9-n0"
+      ],
+      "native_elapsed": 198,
+      "video_tick_bounds": [
+        195.21,
+        199.20000000000002
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a9-n0",
+        "w0-f5-a8-n3"
+      ],
+      "native_elapsed": 46,
+      "video_tick_bounds": [
+        46.050000000000004,
+        50.04
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a8-n3",
+        "w0-f5-a1-n0"
+      ],
+      "native_elapsed": 63,
+      "video_tick_bounds": [
+        57.06600008949637,
+        63.06600008949638
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a1-n0",
+        "w0-f5-a13-n0"
+      ],
+      "native_elapsed": 62,
+      "video_tick_bounds": [
+        60.06000000000001,
+        64.08
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a13-n0",
+        "w0-f5-a3-n0"
+      ],
+      "native_elapsed": 32,
+      "video_tick_bounds": [
+        31.049999999999997,
+        33.03
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a3-n0",
+        "w0-f5-a12-n0"
+      ],
+      "native_elapsed": 61,
+      "video_tick_bounds": [
+        60.06000000000001,
+        62.04
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a12-n0",
+        "w0-f5-a1-n1"
+      ],
+      "native_elapsed": 511,
+      "video_tick_bounds": [
+        503.4540001939237,
+        514.7340001818537
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a1-n1",
+        "w0-f5-a3-n1"
+      ],
+      "native_elapsed": 91,
+      "video_tick_bounds": [
+        89.67600038185715,
+        95.7000003670156
+      ],
+      "within_outward_integer_bounds": true
+    },
+    {
+      "instances": [
+        "w0-f5-a3-n1",
+        "w0-f5-a4-n0"
+      ],
+      "native_elapsed": 121,
+      "video_tick_bounds": [
+        119.13,
+        123.15
+      ],
+      "within_outward_integer_bounds": true
+    }
+  ],
+  "panel_events": [
+    {
+      "panel_pts": [
+        1747344,
+        1747872
+      ],
+      "estimated_panel_frames": [
+        4340,
+        4341
+      ],
+      "paused": true,
+      "source": "non-cost-clock-result.json",
+      "operator_id": "char_4046_ebnhlz",
+      "action": "activate",
+      "confirmation_pts": [
+        1753216,
+        1819424
+      ],
+      "confirmation": "暂停中显示READY，解除暂停后黑键变为蓝色技能姿态，下次选中显示STOP。",
+      "representative_panel_frame": 4341,
+      "representative_phase": "after_tick"
+    },
+    {
+      "panel_pts": [
+        1819424,
+        1819952
+      ],
+      "estimated_panel_frames": [
+        4453,
+        4455
+      ],
+      "paused": false,
+      "source": "non-cost-clock-result.json",
+      "operator_id": "char_4046_ebnhlz",
+      "action": "stop",
+      "confirmation_pts": [
+        1824224,
+        1840768
+      ],
+      "confirmation": "面板显示STOP，收起后蓝色效果短暂停留，随后黑键回到普通姿态。",
+      "representative_panel_frame": 4454,
+      "representative_phase": "input"
+    },
+    {
+      "panel_pts": [
+        1886688,
+        1887216
+      ],
+      "estimated_panel_frames": [
+        4574,
+        4577
+      ],
+      "paused": false,
+      "source": "non-cost-clock-result.json",
+      "operator_id": "char_4080_lin",
+      "action": "activate",
+      "confirmation_pts": [
+        1893088,
+        1901104
+      ],
+      "confirmation": "就绪标记转灰、球盾隐去，林开始挥剑。",
+      "representative_panel_frame": 4575,
+      "representative_phase": "input"
+    },
+    {
+      "panel_pts": [
+        2134928,
+        2135472
+      ],
+      "estimated_panel_frames": [
+        5059,
+        5061
+      ],
+      "paused": true,
+      "anchored_from_both_sides": true,
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a8-n3",
+          "logic_frames": [
+            5056.046000089496,
+            5060.036000089496
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n0",
+          "logic_frames": [
+            5059.97,
+            5061.98
+          ]
+        }
+      ],
+      "operator_id": "char_4046_ebnhlz",
+      "action": "panel_only",
+      "confirmation_pts": [
+        2124784,
+        2152544,
+        2158960,
+        2162160
+      ],
+      "confirmation": "暂停中收起已就绪的黑键面板。恢复后黄色就绪标记持续，普通外观及普通红弹可见。下一次选中仍为READY。"
+    },
+    {
+      "panel_pts": [
+        2347952,
+        2348480
+      ],
+      "estimated_panel_frames": [
+        5253,
+        5258
+      ],
+      "paused": true,
+      "anchored_from_both_sides": true,
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5253.196000062674,
+            5257.240000062585
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n1",
+          "logic_frames": [
+            5253.505999880731,
+            5260.741999868751
+          ]
+        }
+      ],
+      "operator_id": "char_4080_lin",
+      "action": "stop",
+      "confirmation_pts": [
+        2344208,
+        2359696,
+        2360224,
+        2380512
+      ],
+      "confirmation": "暂停前面板显示STOP且林普攻在多目标上闪光，恢复后林收剑，随后常态球盾完整。",
+      "representative_panel_frame": 5256,
+      "representative_phase": "after_tick"
+    },
+    {
+      "panel_pts": [
+        2406144,
+        2406672
+      ],
+      "estimated_panel_frames": [
+        5325,
+        5330
+      ],
+      "paused": true,
+      "anchored_from_both_sides": true,
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5323.2760001073775,
+            5329.300000107289
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n1",
+          "logic_frames": [
+            5325.565999925435,
+            5330.821999913454
+          ]
+        }
+      ],
+      "operator_id": "char_4046_ebnhlz",
+      "action": "activate",
+      "confirmation_pts": [
+        2404000,
+        2413072,
+        2413616,
+        2421088
+      ],
+      "confirmation": "暂停前面板READY，收起后头顶变灰，恢复时黑键进入蓝色技能姿态；重选时显示STOP。",
+      "representative_panel_frame": 5328,
+      "representative_phase": "after_tick"
+    },
+    {
+      "panel_pts": [
+        2434432,
+        2434960
+      ],
+      "estimated_panel_frames": [
+        5345,
+        5350
+      ],
+      "paused": false,
+      "anchored_from_both_sides": true,
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a12-n0",
+          "logic_frames": [
+            5341.474000184983,
+            5350.324000181854
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n1",
+          "logic_frames": [
+            5345.6,
+            5349.21799999401
+          ]
+        }
+      ],
+      "operator_id": "char_4046_ebnhlz",
+      "action": "stop",
+      "confirmation_pts": [
+        2432304,
+        2434960,
+        2439232,
+        2444576
+      ],
+      "confirmation": "STOP收起时保留片刻蓝色动画，随后恢复普通姿态、重新发出红弹。",
+      "representative_panel_frame": 5347,
+      "representative_phase": "input"
+    },
+    {
+      "panel_pts": [
+        2736608,
+        2737136
+      ],
+      "estimated_panel_frames": [
+        5812,
+        5815
+      ],
+      "paused": false,
+      "anchored_from_both_sides": true,
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a1-n1",
+          "logic_frames": [
+            5812.8680003699665,
+            5815.670000367016
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n1",
+          "logic_frames": [
+            5809.98,
+            5814.389999991059
+          ]
+        }
+      ],
+      "operator_id": "char_4080_lin",
+      "action": "activate",
+      "confirmation_pts": [
+        2680016,
+        2737136,
+        2745136,
+        2760096
+      ],
+      "confirmation": "选择面板从49/50升到READY。收起后林进入开技动作，黄色就绪标记转灰，随后直击喷口。",
+      "representative_panel_frame": 5813,
+      "representative_phase": "input",
+      "observed_outcome": "begin_animation"
+    },
+    {
+      "panel_pts": [
+        2874880,
+        2875408
+      ],
+      "estimated_panel_frames": [
+        6137,
+        6143
+      ],
+      "paused": false,
+      "anchored_from_both_sides": false,
+      "anchor_estimates": [
+        {
+          "instance": "w0-f5-a4-n0",
+          "logic_frames": [
+            6137.206000089496,
+            6142.948000086546
+          ]
+        }
+      ],
+      "operator_id": "char_4046_ebnhlz",
+      "action": "activate",
+      "confirmation_pts": [
+        2863120,
+        2875408,
+        2877008,
+        2880752
+      ],
+      "confirmation": "黑键READY收起后黄色标记转灰，蓝色技能特效出现，持续至后续画面。",
+      "representative_panel_frame": 6139,
+      "representative_phase": "input"
+    }
+  ],
+  "scope": "按连续录制的2倍、1倍、面板0.2倍及暂停0倍逐段换算。出场和面板独立观察。画面区间不区分暂停解除后输入提交的对象阶段。最后一个按钮只有之前的出场可校准。"
+}

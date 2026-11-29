@@ -1,0 +1,142 @@
+{
+  "base": {
+    "literals": {
+      "0xc729e38": "OnAttack",
+      "0xc6913c0": "OnAttackFinished"
+    },
+    "methods": {
+      "0xc728588": "SpineAnimator._OnEvent",
+      "0xc6a9098": "EventPool`1.Emit",
+      "0xc600748": "Stack`1.Pop",
+      "0xc68e760": "Stack`1.Push"
+    },
+    "entry_points": {
+      "0x979eefc": "Component.get_gameObject",
+      "0x97a0ab8": "GameObject.get_activeInHierarchy",
+      "0x8b7f768": "String.op_Equality",
+      "0x8f1f2dc": "AnimationState.add_Event",
+      "0x8f1f378": "AnimationState.remove_Event",
+      "0x25bac08": "AsyncUtil.WaitWhileForFixedSeconds",
+      "0x25bbadc": "<WaitWhileForFixedSeconds>d__6.MoveNext",
+      "0x284b3b0": "Projectile.OnTick"
+    },
+    "instructions": {
+      "0x25832c4": "bl #0x979eefc",
+      "0x25832d0": "bl #0x97a0ab8",
+      "0x25832d4": "tbz w0, #0, #0x2583320",
+      "0x2583304": "bl #0x8b7f768",
+      "0x2583318": "bl #0x25c3990",
+      "0x258331c": "tbz w0, #0, #0x2583370",
+      "0x258338c": "mov w1, #0x13",
+      "0x25833a0": "b #0x69f8250",
+      "0x2583368": "mov w1, #0x14",
+      "0x25c4de0": "cbnz w11, #0x25c4e78",
+      "0x25c4e04": "fcmp s0, s1",
+      "0x25c4e08": "b.le #0x25c4e78",
+      "0x25c4e24": "bl #0x8b7f768",
+      "0x25c4e28": "tbz w0, #0, #0x25c4e78",
+      "0x25c4e50": "mov w1, #0x13",
+      "0x25c4e58": "bl #0x69f8250",
+      "0x25c4e74": "strb w23, [x8, #0x20]",
+      "0x2582398": "bl #0x8f1f378",
+      "0x25823e0": "b #0x8f1f2dc",
+      "0x25a3c94": "bl #0x284508c",
+      "0x2845184": "bl #0x25d85dc",
+      "0x2845188": "tbz w0, #0, #0x2845224",
+      "0x284522c": "b.ne #0x2845168",
+      "0x2845238": "ldr w23, [x0, #0x18]",
+      "0x2845288": "ldr x9, [x8, #0x2f0]",
+      "0x25a3e5c": "bl #0x2590f1c",
+      "0x25a3e60": "tbz w0, #0, #0x25a3e74",
+      "0x25a3e70": "bl #0x25bc060",
+      "0x25a3ef8": "bl #0x28452c4",
+      "0x25bc15c": "bl #0x25bc1b8",
+      "0x25bc668": "bl #0x25bc1b8",
+      "0x25bc384": "tbz w22, #0, #0x25bc3f4",
+      "0x25bc3f8": "cbnz x0, #0x25bc288",
+      "0x25bbbd0": "bl #0x950cf40",
+      "0x25bbbd8": "csinc w8, w0, wzr, gt",
+      "0x25bbc04": "str x1, [x19, #0x18]!",
+      "0x25bbc38": "blr x9",
+      "0x25bbc3c": "tbz w0, #0, #0x25bbc54",
+      "0x25bbc50": "b.lt #0x25bbbe0"
+    },
+    "ordinary_object_pass": "before deterministic SimulateTick; late object pass follows",
+    "exact_launch_frame": null,
+    "scope": "static base path, not a 2.7.91/historical runtime"
+  },
+  "official": {
+    "version": {
+      "resVersion": "26-11-13-06-37-23-89286612",
+      "clientVersion": "2.7.91"
+    },
+    "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+    "enemy_sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+    "shots_sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+    "enemies": {
+      "enemy_1356_egun": {
+        "attack": {
+          "m_FileID": 0,
+          "m_PathID": -2971375996619246440
+        },
+        "fields": {
+          "_waitForAttackEvent": 1,
+          "_interuptIfTargetDead": 0,
+          "_ignoreIfOwnerDead": 0,
+          "_ignorePalsyInterrupt": 0,
+          "_selectTargetTiming": 0,
+          "_projectileDestination": 0,
+          "_allowNoTarget": 0,
+          "_damageType": 1,
+          "_useCachedAtkOnly": 0,
+          "_transferSource": 0,
+          "_fireCreateProjectileEvent": 0,
+          "_projectileKey": "projectile_enemy_egun",
+          "_animKey": "Attack"
+        }
+      },
+      "enemy_1356_egun_2": {
+        "attack": {
+          "m_FileID": 0,
+          "m_PathID": 3842610588961698704
+        },
+        "fields": {
+          "_waitForAttackEvent": 1,
+          "_interuptIfTargetDead": 0,
+          "_ignoreIfOwnerDead": 0,
+          "_ignorePalsyInterrupt": 0,
+          "_selectTargetTiming": 0,
+          "_projectileDestination": 0,
+          "_allowNoTarget": 0,
+          "_damageType": 1,
+          "_useCachedAtkOnly": 0,
+          "_transferSource": 0,
+          "_fireCreateProjectileEvent": 0,
+          "_projectileKey": "projectile_enemy_egun",
+          "_animKey": "Attack"
+        }
+      }
+    },
+    "movement_component": -1461449038161835031,
+    "movement": {
+      "_moveType": 1,
+      "_speed": 10.0,
+      "_delayToStart": 0.0,
+      "_delayAfterReached": 0.0,
+      "_onlyReachedInTime": 0.0,
+      "_distance": 0.0
+    },
+    "projectile_component": 185521782878768105,
+    "projectile": {
+      "_stopWhenSourceInvalid": 0,
+      "_managedBySource": 0,
+      "_alwaysHitTraceTargetInTheEnd": 1,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0
+    },
+    "catalog_bundle_containers": [
+      "dyn/battle/prefabs/[uc]projectiles/projectile_enemy_egun.prefab"
+    ],
+    "runtime_equivalence_verified": false
+  }
+}

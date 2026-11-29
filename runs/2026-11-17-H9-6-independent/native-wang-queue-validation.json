@@ -1,0 +1,98 @@
+{
+  "library_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "seed": 171119,
+  "verification_layer": "native queue branches and sort helper with controlled runtime stubs",
+  "game_runtime_validated": false,
+  "build_transitions": {
+    "cases": 3384,
+    "mismatches": 0,
+    "code": [
+      {
+        "start": "0x2793ab8",
+        "end_exclusive": "0x2793bac",
+        "sha256": "8fefe05e5916aef872f13ea9278b63e98e1d64bea06e889df6d829b9eef9bdcf",
+        "source_spans": [
+          {
+            "virtual_start": "0x2793ab8",
+            "source_virtual_start": "0x2793ab8",
+            "source_file_offset": 41499320,
+            "bytes": 244,
+            "xor": 0,
+            "source_sha256": "8fefe05e5916aef872f13ea9278b63e98e1d64bea06e889df6d829b9eef9bdcf"
+          }
+        ]
+      },
+      {
+        "start": "0x9510e6c",
+        "end_exclusive": "0x9510e74",
+        "sha256": "f69f807f92d8b958cab3f922d9bdfeb3cc088dcaed4d1a1b56f3ed5e49fa4c12",
+        "source_spans": [
+          {
+            "virtual_start": "0x9510e6c",
+            "source_virtual_start": "0x9510e6c",
+            "source_file_offset": 156307052,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "f69f807f92d8b958cab3f922d9bdfeb3cc088dcaed4d1a1b56f3ed5e49fa4c12"
+          }
+        ]
+      },
+      {
+        "start": "0x9510114",
+        "end_exclusive": "0x951011c",
+        "sha256": "3d9196547eedaf90d031812ea65483677b81385d4e271093dd9e423d0aca43e9",
+        "source_spans": [
+          {
+            "virtual_start": "0x9510114",
+            "source_virtual_start": "0x9510114",
+            "source_file_offset": 156303636,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "3d9196547eedaf90d031812ea65483677b81385d4e271093dd9e423d0aca43e9"
+          }
+        ]
+      }
+    ],
+    "stubs": [
+      "List.RemoveAt",
+      "valid controller reference resolution",
+      "RemoveBuildRequest"
+    ],
+    "entry": "Post-BuildStone result branch; due checks, target selection and resource consumption excluded."
+  },
+  "stable_sort": {
+    "cases": 205,
+    "mismatches": 0,
+    "code": [
+      {
+        "start": "0x63bef20",
+        "end_exclusive": "0x63bf40c",
+        "sha256": "ade6d873bbcde520ee1c802856e189b7f18691c79cfec745b53696ad710613d4",
+        "source_spans": [
+          {
+            "virtual_start": "0x63bef20",
+            "source_virtual_start": "0x63bef20",
+            "source_file_offset": 104591136,
+            "bytes": 1260,
+            "xor": 0,
+            "source_sha256": "ade6d873bbcde520ee1c802856e189b7f18691c79cfec745b53696ad710613d4"
+          }
+        ]
+      }
+    ],
+    "stubs": [
+      "managed collection count/index access",
+      "descending deadline comparison",
+      "runtime interface dispatch"
+    ],
+    "entry": "Full sort helper directly called by Wang queue methods; managed accessors are controlled stubs."
+  },
+  "limits": [
+    "Does not execute complete OnTick or the BuildStone/explosion abilities.",
+    "Does not validate targeting, placement, damage, map allocation order or hotfix behavior."
+  ],
+  "source_hashes": {
+    "arkengine\\wang.py": "aa647cb38005945fcbf3d9197a353f8914e8a8707396ddb7c1b3a2afdee12cb6",
+    "tools\\verify_wang_queues.py": "1bc8063f70c0789a4a77e5ea7e9025ce29c9b250b25a2acc861aae601adad90b"
+  }
+}

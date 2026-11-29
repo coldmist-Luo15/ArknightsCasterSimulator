@@ -1,0 +1,478 @@
+{
+  "input": "../2026-11-19-lin-skill/joint-late-case.json",
+  "input_extension": "尾部延长到3800，2792之后未添加操作",
+  "end_frame": 3800,
+  "through": 3786,
+  "pending": {
+    "frame": 3787,
+    "reason": "bombardier_first_possible_operator_target",
+    "instance_id": "w0-f4-a2-n0",
+    "operator_id": "char_4080_lin",
+    "sample_frame": 3787,
+    "position": [
+      2.0167999267578125,
+      9.667200088500977
+    ],
+    "target_radius": 0.25,
+    "attack_radius": 2.6
+  },
+  "combat": [
+    {
+      "stop": "horizon",
+      "frame": 3786
+    }
+  ],
+  "stuns": [],
+  "bombardier": {
+    "first_spawn": 2556,
+    "through_frame": 3786,
+    "pending": {
+      "frame": 3787,
+      "reason": "bombardier_first_possible_operator_target",
+      "instance_id": "w0-f4-a2-n0",
+      "operator_id": "char_4080_lin",
+      "sample_frame": 3787,
+      "position": [
+        2.0167999267578125,
+        9.667200088500977
+      ],
+      "target_radius": 0.25,
+      "attack_radius": 2.6
+    },
+    "energy_events": [
+      {
+        "frame": 2699,
+        "kind": "steal",
+        "source": "w0-f3-a0-n0",
+        "donor": "w0-f4-a2-n0",
+        "source_position": [
+          4.006100177764893,
+          7.877399921417236
+        ],
+        "donor_positions": [
+          [
+            5.6175,
+            9.0
+          ],
+          [
+            5.607499999999999,
+            9.0
+          ]
+        ],
+        "source_after": 5.0,
+        "donor_after": 24
+      },
+      {
+        "frame": 2706,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 24,
+        "after": 23
+      },
+      {
+        "frame": 2759,
+        "kind": "steal",
+        "source": "w0-f3-a0-n0",
+        "donor": "w0-f4-a2-n0",
+        "source_position": [
+          4.002399921417236,
+          7.952400207519531
+        ],
+        "donor_positions": [
+          [
+            5.0474999999999985,
+            9.0
+          ],
+          [
+            5.0474999999999985,
+            9.0
+          ]
+        ],
+        "source_after": 8.0,
+        "donor_after": 22
+      },
+      {
+        "frame": 2856,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 22,
+        "after": 21
+      },
+      {
+        "frame": 3007,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 21,
+        "after": 20
+      },
+      {
+        "frame": 3157,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 20,
+        "after": 19
+      },
+      {
+        "frame": 3307,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 19,
+        "after": 18
+      },
+      {
+        "frame": 3457,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 18,
+        "after": 17
+      },
+      {
+        "frame": 3607,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 17,
+        "after": 16
+      },
+      {
+        "frame": 3757,
+        "kind": "self_drain",
+        "instance_id": "w0-f4-a2-n0",
+        "before": 16,
+        "after": 15
+      }
+    ],
+    "first_object_tick_delay": 1,
+    "steal_radius": 2.2,
+    "axe_capacity": 20.0,
+    "bomber_initial": 25,
+    "drain": -1,
+    "axe_interval": 2.0,
+    "drain_interval": 5.0
+  },
+  "later_pulses": [
+    {
+      "frame": 2584,
+      "alias": "trap_124_eradio#2",
+      "instance_id": "w0-f3-a0-n0",
+      "position": [
+        4.021100044250488,
+        7.532400131225586
+      ],
+      "resistance": null,
+      "resistance_bounds": [
+        20.0,
+        50.0
+      ],
+      "guaranteeing_aura_sources": [
+        "w0-f2-a0-n0"
+      ],
+      "damage_q32": null,
+      "damage_bounds_q32": [
+        429496720000,
+        687194752000
+      ],
+      "hp_if_previously_full_q32": null,
+      "full_hp_q32": 85899345920000,
+      "energy_before": 0,
+      "energy_after": 1.0,
+      "overload": false,
+      "slowed_attribute": 0.18000000715255737,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.09000000357627869,
+      "slowed_movement_through_if_no_refresh": 2615
+    },
+    {
+      "frame": 2614,
+      "alias": "trap_124_eradio#2",
+      "instance_id": "w0-f3-a0-n0",
+      "position": [
+        4.018099784851074,
+        7.622399806976318
+      ],
+      "resistance": 20.0,
+      "resistance_bounds": [
+        20.0,
+        20.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 687194752000,
+      "damage_bounds_q32": [
+        687194752000,
+        687194752000
+      ],
+      "hp_if_previously_full_q32": 85212151168000,
+      "full_hp_q32": 85899345920000,
+      "energy_before": 1.0,
+      "energy_after": 2.0,
+      "overload": false,
+      "slowed_attribute": 0.18000000715255737,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.09000000357627869,
+      "slowed_movement_through_if_no_refresh": 2645
+    },
+    {
+      "frame": 2644,
+      "alias": "trap_124_eradio#2",
+      "instance_id": "w0-f3-a0-n0",
+      "position": [
+        4.014400005340576,
+        7.712399959564209
+      ],
+      "resistance": 20.0,
+      "resistance_bounds": [
+        20.0,
+        20.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 687194752000,
+      "damage_bounds_q32": [
+        687194752000,
+        687194752000
+      ],
+      "hp_if_previously_full_q32": 85212151168000,
+      "full_hp_q32": 85899345920000,
+      "energy_before": 2.0,
+      "energy_after": 3.0,
+      "overload": false,
+      "slowed_attribute": 0.18000000715255737,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.09000000357627869,
+      "slowed_movement_through_if_no_refresh": 2675
+    },
+    {
+      "frame": 2674,
+      "alias": "trap_124_eradio#2",
+      "instance_id": "w0-f3-a0-n0",
+      "position": [
+        4.009900093078613,
+        7.8024001121521
+      ],
+      "resistance": 20.0,
+      "resistance_bounds": [
+        20.0,
+        20.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 687194752000,
+      "damage_bounds_q32": [
+        687194752000,
+        687194752000
+      ],
+      "hp_if_previously_full_q32": 85212151168000,
+      "full_hp_q32": 85899345920000,
+      "energy_before": 3.0,
+      "energy_after": 4.0,
+      "overload": false,
+      "slowed_attribute": 0.18000000715255737,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.09000000357627869,
+      "slowed_movement_through_if_no_refresh": 2705
+    },
+    {
+      "frame": 2704,
+      "alias": "trap_124_eradio#2",
+      "instance_id": "w0-f3-a0-n0",
+      "position": [
+        4.00540018081665,
+        7.892399787902832
+      ],
+      "resistance": 20.0,
+      "resistance_bounds": [
+        20.0,
+        20.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 687194752000,
+      "damage_bounds_q32": [
+        687194752000,
+        687194752000
+      ],
+      "hp_if_previously_full_q32": 85212151168000,
+      "full_hp_q32": 85899345920000,
+      "energy_before": 5.0,
+      "energy_after": 6.0,
+      "overload": false,
+      "slowed_attribute": 0.18000000715255737,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.09000000357627869,
+      "slowed_movement_through_if_no_refresh": 2735
+    },
+    {
+      "frame": 2734,
+      "alias": "trap_124_eradio#1",
+      "instance_id": "w0-f4-a0-n0",
+      "position": [
+        5.275000095367432,
+        6.0
+      ],
+      "resistance": null,
+      "resistance_bounds": [
+        0.0,
+        30.0
+      ],
+      "guaranteeing_aura_sources": [
+        "w0-f2-a0-n0"
+      ],
+      "damage_q32": null,
+      "damage_bounds_q32": [
+        601295408000,
+        858993440000
+      ],
+      "hp_if_previously_full_q32": null,
+      "full_hp_q32": 25769803776000,
+      "energy_before": 0,
+      "energy_after": 1.0,
+      "overload": false,
+      "slowed_attribute": 0.27000001072883606,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.13500000536441803,
+      "slowed_movement_through_if_no_refresh": 2765
+    },
+    {
+      "frame": 2734,
+      "alias": "trap_124_eradio#2",
+      "instance_id": "w0-f3-a0-n0",
+      "position": [
+        4.002399921417236,
+        7.952400207519531
+      ],
+      "resistance": 20.0,
+      "resistance_bounds": [
+        20.0,
+        20.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 687194752000,
+      "damage_bounds_q32": [
+        687194752000,
+        687194752000
+      ],
+      "hp_if_previously_full_q32": 85212151168000,
+      "full_hp_q32": 85899345920000,
+      "energy_before": 6.0,
+      "energy_after": 7.0,
+      "overload": false,
+      "slowed_attribute": 0.18000000715255737,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.09000000357627869,
+      "slowed_movement_through_if_no_refresh": 2765
+    },
+    {
+      "frame": 2764,
+      "alias": "trap_124_eradio#1",
+      "instance_id": "w0-f4-a0-n0",
+      "position": [
+        5.139999866485596,
+        6.0
+      ],
+      "resistance": 0.0,
+      "resistance_bounds": [
+        0.0,
+        0.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 858993440000,
+      "damage_bounds_q32": [
+        858993440000,
+        858993440000
+      ],
+      "hp_if_previously_full_q32": 24910810336000,
+      "full_hp_q32": 25769803776000,
+      "energy_before": 1.0,
+      "energy_after": 2.0,
+      "overload": false,
+      "slowed_attribute": 0.27000001072883606,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.13500000536441803,
+      "slowed_movement_through_if_no_refresh": 2795
+    },
+    {
+      "frame": 2824,
+      "alias": "trap_124_eradio#1",
+      "instance_id": "w0-f4-a1-n0",
+      "position": [
+        5.315400123596191,
+        3.982800006866455
+      ],
+      "resistance": 10.0,
+      "resistance_bounds": [
+        10.0,
+        10.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 773094096000,
+      "damage_bounds_q32": [
+        773094096000,
+        773094096000
+      ],
+      "hp_if_previously_full_q32": 29291676976000,
+      "full_hp_q32": 30064771072000,
+      "energy_before": 0,
+      "energy_after": 1.0,
+      "overload": false,
+      "slowed_attribute": 0.36000001430511475,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.18000000715255737,
+      "slowed_movement_through_if_no_refresh": 2855
+    },
+    {
+      "frame": 2854,
+      "alias": "trap_124_eradio#1",
+      "instance_id": "w0-f4-a1-n0",
+      "position": [
+        5.13539981842041,
+        3.982800006866455
+      ],
+      "resistance": 10.0,
+      "resistance_bounds": [
+        10.0,
+        10.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 773094096000,
+      "damage_bounds_q32": [
+        773094096000,
+        773094096000
+      ],
+      "hp_if_previously_full_q32": 29291676976000,
+      "full_hp_q32": 30064771072000,
+      "energy_before": 1.0,
+      "energy_after": 2.0,
+      "overload": false,
+      "slowed_attribute": 0.36000001430511475,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.18000000715255737,
+      "slowed_movement_through_if_no_refresh": 2885
+    },
+    {
+      "frame": 2884,
+      "alias": "trap_124_eradio#1",
+      "instance_id": "w0-f4-a1-n0",
+      "position": [
+        4.955399990081787,
+        3.982800006866455
+      ],
+      "resistance": 10.0,
+      "resistance_bounds": [
+        10.0,
+        10.0
+      ],
+      "guaranteeing_aura_sources": [],
+      "damage_q32": 773094096000,
+      "damage_bounds_q32": [
+        773094096000,
+        773094096000
+      ],
+      "hp_if_previously_full_q32": 29291676976000,
+      "full_hp_q32": 30064771072000,
+      "energy_before": 2.0,
+      "energy_after": 3.0,
+      "overload": false,
+      "slowed_attribute": 0.36000001430511475,
+      "level_move_multiplier": 0.5,
+      "move_speed": 0.18000000715255737,
+      "slowed_movement_through_if_no_refresh": 2915
+    }
+  ],
+  "movement_after_stun": []
+}

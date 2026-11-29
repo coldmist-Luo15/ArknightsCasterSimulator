@@ -1,0 +1,243 @@
+{
+  "build": "CN V079 / 2.7.91",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "step_q32": 143165440,
+  "epsilon_q32": 42950,
+  "native_methods": [
+    "PrecisePeriodicTimer.get_isReady",
+    "PrecisePeriodicTimer.UpdateMultiple",
+    "PrecisePeriodicTimer.NextMultiple",
+    "PeriodicTimer.get_progress",
+    "PeriodicTimer.ResetButKeepPastTime"
+  ],
+  "instruction_checks": 52,
+  "timer_checks": [
+    {
+      "period_q32": 4294967296,
+      "updates": 900,
+      "progress_checks": 900,
+      "credits": [
+        [
+          30,
+          1
+        ],
+        [
+          60,
+          1
+        ],
+        [
+          90,
+          1
+        ],
+        [
+          120,
+          1
+        ],
+        [
+          150,
+          1
+        ],
+        [
+          180,
+          1
+        ],
+        [
+          210,
+          1
+        ],
+        [
+          240,
+          1
+        ],
+        [
+          270,
+          1
+        ],
+        [
+          300,
+          1
+        ],
+        [
+          331,
+          1
+        ],
+        [
+          361,
+          1
+        ],
+        [
+          391,
+          1
+        ],
+        [
+          421,
+          1
+        ],
+        [
+          451,
+          1
+        ],
+        [
+          481,
+          1
+        ],
+        [
+          511,
+          1
+        ],
+        [
+          541,
+          1
+        ],
+        [
+          571,
+          1
+        ],
+        [
+          601,
+          1
+        ],
+        [
+          631,
+          1
+        ],
+        [
+          661,
+          1
+        ],
+        [
+          691,
+          1
+        ],
+        [
+          721,
+          1
+        ],
+        [
+          751,
+          1
+        ],
+        [
+          781,
+          1
+        ],
+        [
+          811,
+          1
+        ],
+        [
+          841,
+          1
+        ],
+        [
+          871,
+          1
+        ]
+      ],
+      "mismatches": 0
+    },
+    {
+      "period_q32": 4294967296,
+      "updates": 4,
+      "progress_checks": 4,
+      "credits": [
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "mismatches": 0
+    },
+    {
+      "period_q32": 2147483648,
+      "updates": 3,
+      "progress_checks": 3,
+      "credits": [
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "mismatches": 0
+    },
+    {
+      "period_q32": 8589934592,
+      "updates": 150,
+      "progress_checks": 150,
+      "credits": [
+        [
+          60,
+          1
+        ],
+        [
+          120,
+          1
+        ]
+      ],
+      "mismatches": 0
+    }
+  ],
+  "instructions": {
+    "0x2756168": "bl #0x44fa4e4",
+    "0x27561a8": "ldur q0, [x23, #0x48]",
+    "0x27561cc": "csel w8, w24, w0, lt",
+    "0x2756204": "stp q1, q0, [x19, #0x50]",
+    "0x275cf78": "ldr x9, [x8, #0x3c0]",
+    "0x275cfac": "bl #0x275d094",
+    "0x2756758": "bl #0x2749f74",
+    "0x2756768": "bl #0x98a6fa4",
+    "0x275678c": "b #0x3e385a4",
+    "0x275d12c": "bl #0x274dee0",
+    "0x275d138": "bl #0x275ee14",
+    "0x275d150": "bl #0x3e38d64",
+    "0x275d178": "bl #0x3e38e78",
+    "0x275d194": "bl #0x98a7fd0",
+    "0x275d1b0": "b #0x275f8bc",
+    "0x275f998": "bl #0x98a6d98",
+    "0x275f9b0": "b #0x274c06c",
+    "0x275f234": "bl #0x3e38348",
+    "0x275f280": "bl #0x98a6d98",
+    "0x275f2bc": "bl #0x98a6fa4",
+    "0x3e38dcc": "bl #0x98a6e30",
+    "0x3e38bc4": "b #0x98a2800",
+    "0x98a28a8": "b #0x98a7bc0",
+    "0x3e38e30": "bl #0x98a6fa4",
+    "0x3e38e54": "bl #0x989b3ec",
+    "0x3e38e58": "bic w8, w0, w0, asr #31",
+    "0x3e38f1c": "bl #0x98a6d98",
+    "0x275d8d0": "b #0x3e38658",
+    "0x3e3870c": "bl #0x98aa008",
+    "0x3e38710": "stp x19, x0, [x20, #0x10]",
+    "0x29d385c": "bl #0x29d482c",
+    "0x29d386c": "bl #0x29d704c",
+    "0x29d481c": "mov w8, #2",
+    "0x274df58": "mov w1, #1",
+    "0x274df64": "b #0x269c6b0",
+    "0x29d7108": "b #0x26994b8",
+    "0x29d7118": "b #0x269adbc",
+    "0x29d6ea4": "bl #0x274bfd0",
+    "0x29d6ebc": "bl #0x44fac5c",
+    "0x29d6f14": "b #0x98a26a8",
+    "0x29e50b4": "bl #0x44fac5c",
+    "0x29e50c4": "bl #0x29d31d8",
+    "0x29ea0d0": "ldr x9, [x8, #0x3f0]",
+    "0x29ea0d8": "blr x9",
+    "0x2fc43e0": "bl #0x2750f3c",
+    "0x29ea180": "b #0x29e5394",
+    "0x2aeaf90": "bl #0x2b52eac",
+    "0x2b52f34": "bl #0x275ce70",
+    "0x2aeb208": "b #0x29d7cf4",
+    "0x29d3d5c": "ldr x9, [x8, #0x620]",
+    "0x29d9c6c": "ldr x9, [x8, #0x2e0]",
+    "0x29d9c88": "b #0x29d704c"
+  },
+  "scope": "static_normal_path_with_initialized_classes_and_real_FP_arithmetic"
+}

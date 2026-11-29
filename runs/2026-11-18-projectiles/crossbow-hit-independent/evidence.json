@@ -1,0 +1,1257 @@
+{
+  "scope": "CN 78.0 普通弩手；冻结基线、无热更覆盖、无外部节点替换。静态选择与条件结果，不是实机帧、伤害量或扣血记录。",
+  "method": "原始 AB 的 stdlib 解包与对象字节 + 已有同 SHA 导出的 JSONL 容器/PPtr/字段名；未执行第三方代码。原生候选映射：冻结 ELF RELA、元数据 token 和具体类型虚表；部分指令为项目既有静态切片重建。",
+  "selection": "默认攻击的 _damageType=1 (PHYSICAL)、_extraDamageType=0、_elementDamageType=0。DoSetData 清列表，跳过额外动作，创建并追加普通伤害节点，再跳过元素分支。CreateDamageNode 槽 107 -> RangedAttack.NewDamageNode；_useCachedAtkOnly=0 走基类工厂 -> ApplyDamage 构造，不是 ApplyCacheAtkDamageFromProjectile。",
+  "registration": "ActionController.Init 循环 ev=0..6，按槽 46 取动作并注册到同一索引。GetProjectileActions 仅 ev=0 返回列表，先经槽 66 预处理。存在 owner 时 ApplyDamage 预处理可从 Entity.get_atk 写 m_cachedAtk；构造初值和预处理无可用来源的写值均为 FP(-1)。缓存非负不是 _useCachedAtkOnly=1 的同义词；不假设每一发缓存值。",
+  "dispatch": "OnHitTarget -> _RunActions(0,hit)。上下文 source=get_source；hit 与 Unity null 相等时才用 traceTarget 作为 target；mainTarget 单独取 traceTarget，ability 单独设置。ActionUtil 取快照、传 FROM_PROJECTILE=4；节点允许 ALL=63，初始前序结果 true 且默认执行条件为 1。实际 Execute 槽为 6。",
+  "first_target_selection": "0x285be3c 是最早可改变收件目标的显式选择：例如 hit=A,trace=B 取 A；hit=null,trace=B 取 B。它本身不取消伤害，且不在 A 仍为非空但 alive=false 时回退。",
+  "first_damage_rejection": "对已选并执行的弩手节点：0x3008498 取 snapshot.target，0x30084b8 调 UnityEngine.Object.op_Equality(target,null)。0x30084bc 检查结果；相等走 0x30084c0 返回 false，绕开所有伤害构造和 Entity.ApplyModifier。之前的来源类型/节点执行条件在默认列表上均满足。",
+  "source_and_target": "target 非 Unity-null 后才看 snapshot.source：存在就走 CalculateDamageBySource，内含 Entity.get_atk；来源为空且 cache<0 返回 false；来源为空且 cache>=0（含零）走 CalculateDamageByAtkNoSource(max(cache,0),...)。来源存在不等于来源 alive，本节点不检来源 alive。Projectile.get_source / get_traceTarget 的共享取引用路径可能返回 null，不是裸指针。两条成功构造路径均仅尝试在目标上 ApplyModifier；其 0x267bafc 对目标虚槽 40 get_alive=false 明确拒绝，随后尚有 isCancelled 等门。",
+  "first_gap": "从静态切到某一发实际结果的首个缺输入是命中时 get_source 和 hit/traceTarget 的引用解析及快照值；未绑定哪次死亡、退场或复用何时改变实例 UID、Unity-null、缓存或 alive，不能把“来源死亡”直接替换成 source=null。即使给定这些输入并过 alive，未闭合的结算边界是具体 modifier 取消/前置处理（0x267bb20、0x267bb7c、0x267bb98）及其后的 HP 写回。本证据止于可证的分叉，不主张正伤害、精确数值或绝对帧。",
+  "limits": "AB 组件类型按字段签名绑定，未解析外部 MonoScript 名；没有整包哈希。缓存是命中时动作节点上的字段，并无“每发私有、永不改写”的证明。共享引用读取有 IsDestroyedOrNull 分支和实例标识比较，并非在 Execute 里查询源的 HP。只验证来源路径、目标选择及否决，不将通过门槛当成掉血。",
+  "reproduce": "从项目根：python -I -S -B tools/verify_crossbow_hit.py --compare runs/2026-11-18-projectiles/crossbow-hit-independent （Git Bash 可用 .venv/Scripts/python.exe）；--out 只能写入新目录。",
+  "assets": {
+    "apk": {
+      "resolved_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/78.0/package/1/1/Android/78.0.0_JUx7W5FdXjUAfFDx/arknights-hg-2781.apk",
+      "etag": "\"2350854EA43B876EFAA31C2DC1A22FF6-400\"",
+      "package_bytes": 1861585573,
+      "entry_count": 3852
+    },
+    "entries": {
+      "assets/AB/Android/battle/enm_pfb_base_0.ab": {
+        "sha256": "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+        "existing_jsonl": "002-enm_pfb_base_0.ab.jsonl",
+        "jsonl_sha256": "90c7e1177db9f01f0a46936e8f735993383f27ad399ee65f6ea9b10b9489cc59",
+        "cab_sha256": "126a2516867c102839364c271256ca3c8bf2b4573292c0658634a7081665f2d9"
+      },
+      "assets/AB/Android/battle/prefabs/[uc]projectiles.ab": {
+        "sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+        "existing_jsonl": "006-[uc]projectiles.ab.jsonl",
+        "jsonl_sha256": "e015515f6e2e20fa10947c28ebb25b2561bf6a607cb8739be7c07cbcc23c2788",
+        "cab_sha256": "71788f2f5ee72dfe7d5fdbbddc5853b12c8e93cf8a288f4aaff5d2596ded99a6"
+      }
+    },
+    "prefabs": {
+      "dyn/battle/prefabs/enemies/enemy_1003_ncbow.prefab": {
+        "root": -1771144562787886515,
+        "controller": -5684249958478128563,
+        "mode": 1127596193800444493,
+        "matched_field_signatures": {
+          "AbstractBasicAttack": [
+            "_atkScale",
+            "_atkScaleKey",
+            "_attackType",
+            "_elementDamageType",
+            "_epDamageRatio",
+            "_useDynamicAttackType",
+            "_deliveryParaWhenReplaceActionNode"
+          ],
+          "RangedAttack": [
+            "_projectileKey",
+            "_mountPointType",
+            "_useMountGroup",
+            "_mountGroup",
+            "_damageType",
+            "_waitForProjectileInvalid",
+            "_notClearProjectileWhenCastEnd",
+            "_fireAttackFinishWhenProjectileInvalid",
+            "_minPostDelayWhenProjectileInvalid",
+            "_waitForAnimEndWhenProjectileInvalid",
+            "_projectileDestination",
+            "_extraDamageType",
+            "_emitToInputPosWhenTargetIsInvalid",
+            "_emitToInputRootTileWhenTargetIsInvalid",
+            "_useCachedAtkOnly",
+            "_transferSource",
+            "_extraProjectileKeys",
+            "_fireCreateProjectileEvent"
+          ]
+        },
+        "component": 1607977390229740109,
+        "owner": -1023660205554673075,
+        "script": {
+          "m_FileID": 1,
+          "m_PathID": 4156651312234227407
+        },
+        "cab_object_offset": 330752,
+        "object_bytes": 344,
+        "object_sha256": "3deaba06111e34df0d0559cab4b87c104e0f67be1d466c8f647891e3abc913c9",
+        "fields": {
+          "_damageType": {
+            "serialized_offset": 288,
+            "value": 1
+          },
+          "_extraDamageType": {
+            "serialized_offset": 316,
+            "value": 0
+          },
+          "_useCachedAtkOnly": {
+            "serialized_offset": 328,
+            "value": 0
+          },
+          "_transferSource": {
+            "serialized_offset": 332,
+            "value": 0
+          },
+          "_elementDamageType": {
+            "serialized_offset": 232,
+            "value": 0
+          },
+          "_attackType": {
+            "serialized_offset": 228,
+            "value": 1
+          },
+          "_useDynamicAttackType": {
+            "serialized_offset": 240,
+            "value": 0
+          },
+          "_projectileKey": {
+            "serialized_offset": 248,
+            "value": "projectile_crossbow"
+          }
+        }
+      },
+      "dyn/battle/prefabs/[uc]projectiles/projectile_crossbow.prefab": {
+        "root": 4059335360472138672,
+        "component": 5238304719443313584,
+        "owner": 4059335360472138672,
+        "script": {
+          "m_FileID": 1,
+          "m_PathID": -8797129986015012478
+        },
+        "cab_object_offset": 4359072,
+        "object_bytes": 228,
+        "object_sha256": "2ff0ecb5eca6d53ce2f5e7fd5c4dd233ffdd01b7e6e75d63bfe159d899f6d9e5",
+        "fields": {
+          "_projectileType": {
+            "serialized_offset": 156,
+            "value": 0
+          },
+          "_stopWhenSourceInvalid": {
+            "serialized_offset": 204,
+            "value": 0
+          },
+          "_alwaysHitTraceTargetInTheEnd": {
+            "serialized_offset": 208,
+            "value": 1
+          },
+          "_actionController": {
+            "_detachBuffsWhenTargetLeave": 0,
+            "_detachAllBuffsWhenStopped": 0,
+            "_onlyAddBuffsToTraceTarget": 0,
+            "_onlyAddBuffsToTargetOnce": 0,
+            "_dontAddBuffs": 0,
+            "_excludeAttachments": 0,
+            "_useSelfBlackboard": 0,
+            "_extraBuffsInTheEnd": [],
+            "_useExtraBuffsWhenStopHit": 0,
+            "_addExtraBuffsWhenReached": 0,
+            "_detachAllExtraBuffsWhenStopped": 0
+          }
+        }
+      },
+      "dyn/battle/prefabs/[uc]projectiles/projectile_crossbow_logic.prefab": {
+        "root": -1604394424664199584,
+        "component": 5817916136774037088,
+        "owner": -1604394424664199584,
+        "script": {
+          "m_FileID": 1,
+          "m_PathID": -8797129986015012478
+        },
+        "cab_object_offset": 4456432,
+        "object_bytes": 204,
+        "object_sha256": "ced769ee8751e44b2f1216bd14ee5249d04cc5752d7c85574d6ca8598253363a",
+        "fields": {
+          "_projectileType": {
+            "serialized_offset": 132,
+            "value": 0
+          },
+          "_stopWhenSourceInvalid": {
+            "serialized_offset": 180,
+            "value": 0
+          },
+          "_alwaysHitTraceTargetInTheEnd": {
+            "serialized_offset": 184,
+            "value": 1
+          },
+          "_actionController": {
+            "_detachBuffsWhenTargetLeave": 0,
+            "_detachAllBuffsWhenStopped": 0,
+            "_onlyAddBuffsToTraceTarget": 0,
+            "_onlyAddBuffsToTargetOnce": 0,
+            "_dontAddBuffs": 0,
+            "_excludeAttachments": 0,
+            "_useSelfBlackboard": 0,
+            "_extraBuffsInTheEnd": [],
+            "_useExtraBuffsWhenStopHit": 0,
+            "_addExtraBuffsWhenReached": 0,
+            "_detachAllExtraBuffsWhenStopped": 0
+          }
+        }
+      }
+    }
+  },
+  "native": {
+    "enums": {
+      "ON_HIT_OBJECT": {
+        "type_id": 10763,
+        "field_id": 79971,
+        "offset": 21033723,
+        "byte": 0,
+        "value": 0
+      },
+      "FROM_PROJECTILE": {
+        "type_id": 13551,
+        "field_id": 109323,
+        "offset": 21052320,
+        "byte": 8,
+        "value": 4
+      },
+      "ALL": {
+        "type_id": 13551,
+        "field_id": 109327,
+        "offset": 21052324,
+        "byte": 126,
+        "value": 63
+      },
+      "PHYSICAL": {
+        "type_id": 9853,
+        "field_id": 67943,
+        "offset": 21022655,
+        "byte": 2,
+        "value": 1
+      }
+    },
+    "concrete_vtables": {
+      "RangedAttack": {
+        "46": {
+          "id": 90822,
+          "method": "RangedAttack.GetProjectileActions",
+          "entry": "0x2e5198c",
+          "encoded_at": 34852276,
+          "encoded": "0x6002c58d"
+        },
+        "66": {
+          "id": 63106,
+          "method": "Ability.PreprocessActionsForProjectile",
+          "entry": "0x2552998",
+          "encoded_at": 34852356,
+          "encoded": "0x6001ed05"
+        },
+        "106": {
+          "id": 91796,
+          "method": "AbstractAnimatedAbility.CreateDamageNode",
+          "entry": "0x2ea7810",
+          "encoded_at": 34852516,
+          "encoded": "0x6002cd29"
+        },
+        "107": {
+          "id": 90829,
+          "method": "RangedAttack.NewDamageNode",
+          "entry": "0x2e5717c",
+          "encoded_at": 34852520,
+          "encoded": "0x6002c59b"
+        },
+        "112": {
+          "id": 90809,
+          "method": "RangedAttack.get_damageType",
+          "entry": "0x2e569d0",
+          "encoded_at": 34852540,
+          "encoded": "0x6002c573"
+        },
+        "113": {
+          "id": 90810,
+          "method": "RangedAttack.get_extraDamageType",
+          "entry": "0x2e56a38",
+          "encoded_at": 34852544,
+          "encoded": "0x6002c575"
+        }
+      },
+      "ApplyDamage": {
+        "4": {
+          "id": 96822,
+          "method": "ApplyDamage.get_allowedSource",
+          "entry": "0x3008160",
+          "encoded_at": 34937716,
+          "encoded": "0x6002f46d"
+        },
+        "5": {
+          "id": 95120,
+          "method": "ActionNode.get_executeCondition",
+          "entry": "0x2f64758",
+          "encoded_at": 34937720,
+          "encoded": "0x6002e721"
+        },
+        "6": {
+          "id": 96828,
+          "method": "ApplyDamage.Execute",
+          "entry": "0x30083e4",
+          "encoded_at": 34937724,
+          "encoded": "0x6002f479"
+        },
+        "8": {
+          "id": 96835,
+          "method": "ApplyDamage.PreprocessForProjectile",
+          "entry": "0x3008cc4",
+          "encoded_at": 34937732,
+          "encoded": "0x6002f487"
+        },
+        "9": {
+          "id": 96831,
+          "method": "ApplyDamage.CreateDamageModifier",
+          "entry": "0x3008984",
+          "encoded_at": 34937736,
+          "encoded": "0x6002f47f"
+        }
+      },
+      "Entity": {
+        "40": {
+          "id": 66354,
+          "method": "Entity.get_alive",
+          "entry": "0x26696f8",
+          "encoded_at": 34629120,
+          "encoded": "0x60020665"
+        }
+      },
+      "Character": {
+        "40": {
+          "id": 75827,
+          "method": "Character.get_alive",
+          "entry": "0x29b28b0",
+          "encoded_at": 34712068,
+          "encoded": "0x60025067"
+        }
+      }
+    },
+    "lib_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+    "metadata_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+    "cache_field_offset": 40,
+    "jump_table": {
+      "address": "0x99dbc01",
+      "entry_0": 0,
+      "destination": "0x2552c0c",
+      "corroborating_type_word": 2571
+    },
+    "unity_null_comparisons": {
+      "UnityEngine.Object.op_Equality": "0x97a4508",
+      "UnityEngine.Object.op_Inequality": "0x97a04d8"
+    },
+    "windows_sha256": "e09592b64d12bd3611bbf94fc8b99f202270ad090802a9fc63569d037bba6c8d",
+    "windows": [
+      {
+        "method_id": 90314,
+        "method": "AbstractBasicAttack.DoSetData",
+        "start": "0x2e3da24",
+        "end": "0x2e3da90",
+        "sha256": "27e2a120cca00d5abce8f3202dd617b4641095eee30b69a11ea39d502b78bbe4",
+        "source": [
+          {
+            "virtual_start": "0x2e3da24",
+            "source_virtual_start": "0x2e7da24",
+            "source_file_offset": 48749092,
+            "bytes": 108,
+            "xor": 173,
+            "source_sha256": "81eaba0dc1366ebbfb2428df0d49f095880c626180eb23cebf7420de9d05d5ae"
+          }
+        ]
+      },
+      {
+        "method_id": 90314,
+        "method": "AbstractBasicAttack.DoSetData",
+        "start": "0x2e3dc04",
+        "end": "0x2e3dca8",
+        "sha256": "3a8f183adf0f68d4635b91bb3a716033bd12629c786a036a25176b3c6e1badb3",
+        "source": [
+          {
+            "virtual_start": "0x2e3dc04",
+            "source_virtual_start": "0x2e7dc04",
+            "source_file_offset": 48749572,
+            "bytes": 164,
+            "xor": 173,
+            "source_sha256": "832b4c13addbff668852fba777b138a719b7ade430eab01c4bc585b048a03ee1"
+          }
+        ]
+      },
+      {
+        "method_id": 90314,
+        "method": "AbstractBasicAttack.DoSetData",
+        "start": "0x2e3dcd4",
+        "end": "0x2e3dcec",
+        "sha256": "35bd243c489b52c0fb58fd0eca5c351295d68c21754fa4321b9ae9445528c640",
+        "source": [
+          {
+            "virtual_start": "0x2e3dcd4",
+            "source_virtual_start": "0x2e7dcd4",
+            "source_file_offset": 48749780,
+            "bytes": 24,
+            "xor": 173,
+            "source_sha256": "5022648f61090ec4cd8b36581e0518409adc67e3f97624eba303f77ecd319ffb"
+          }
+        ]
+      },
+      {
+        "method_id": 90809,
+        "method": "RangedAttack.get_damageType",
+        "start": "0x2e56a28",
+        "end": "0x2e56a38",
+        "sha256": "c3ebd38861237d6465d40f516a48f1fb998f2b4808c1d421f991b5aefe36bf54",
+        "source": [
+          {
+            "virtual_start": "0x2e56a28",
+            "source_virtual_start": "0x2e56a28",
+            "source_file_offset": 48589352,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "c3ebd38861237d6465d40f516a48f1fb998f2b4808c1d421f991b5aefe36bf54"
+          }
+        ]
+      },
+      {
+        "method_id": 90810,
+        "method": "RangedAttack.get_extraDamageType",
+        "start": "0x2e56a90",
+        "end": "0x2e56aa0",
+        "sha256": "d20478b2578392bb49b5840b8fc301af1b298d32fe13fc5da3ff8d1db3e3b85d",
+        "source": [
+          {
+            "virtual_start": "0x2e56a90",
+            "source_virtual_start": "0x2e56a90",
+            "source_file_offset": 48589456,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "d20478b2578392bb49b5840b8fc301af1b298d32fe13fc5da3ff8d1db3e3b85d"
+          }
+        ]
+      },
+      {
+        "method_id": 90811,
+        "method": "RangedAttack.get_useCachedAtkOnly",
+        "start": "0x2e56af8",
+        "end": "0x2e56b08",
+        "sha256": "19167eb98a1ba07a8494044b47c8222bcc2461fe92b254fc5a753d32852ca83b",
+        "source": [
+          {
+            "virtual_start": "0x2e56af8",
+            "source_virtual_start": "0x2e56af8",
+            "source_file_offset": 48589560,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "19167eb98a1ba07a8494044b47c8222bcc2461fe92b254fc5a753d32852ca83b"
+          }
+        ]
+      },
+      {
+        "method_id": 91796,
+        "method": "AbstractAnimatedAbility.CreateDamageNode",
+        "start": "0x2ea7898",
+        "end": "0x2ea78d8",
+        "sha256": "301a72ebf26b8ebbce8133c1819cd7e9ea7aac93e40ebfc32faffec0433defbe",
+        "source": [
+          {
+            "virtual_start": "0x2ea7898",
+            "source_virtual_start": "0x2ea7898",
+            "source_file_offset": 48920728,
+            "bytes": 64,
+            "xor": 0,
+            "source_sha256": "301a72ebf26b8ebbce8133c1819cd7e9ea7aac93e40ebfc32faffec0433defbe"
+          }
+        ]
+      },
+      {
+        "method_id": 90829,
+        "method": "RangedAttack.NewDamageNode",
+        "start": "0x2e57200",
+        "end": "0x2e57208",
+        "sha256": "d7054fabc50da3225a32367ff4ca142513e3f38ed2cc2b9ea98a87ea5b50cc3e",
+        "source": [
+          {
+            "virtual_start": "0x2e57200",
+            "source_virtual_start": "0x2e57200",
+            "source_file_offset": 48591360,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "d7054fabc50da3225a32367ff4ca142513e3f38ed2cc2b9ea98a87ea5b50cc3e"
+          }
+        ]
+      },
+      {
+        "method_id": 90829,
+        "method": "RangedAttack.NewDamageNode",
+        "start": "0x2e572c8",
+        "end": "0x2e57308",
+        "sha256": "43eb476e40f7af1db51faf0a5e2c53e5003b035e362e392522f0935eec9bcaa5",
+        "source": [
+          {
+            "virtual_start": "0x2e572c8",
+            "source_virtual_start": "0x2e572c8",
+            "source_file_offset": 48591560,
+            "bytes": 64,
+            "xor": 0,
+            "source_sha256": "43eb476e40f7af1db51faf0a5e2c53e5003b035e362e392522f0935eec9bcaa5"
+          }
+        ]
+      },
+      {
+        "method_id": 91797,
+        "method": "AbstractAnimatedAbility.NewDamageNode",
+        "start": "0x2ea7a0c",
+        "end": "0x2ea7a50",
+        "sha256": "275a99ea8e5cf04e3fa28432ecf36877c565c25c66ce0bb89fb231c40cf16ffa",
+        "source": [
+          {
+            "virtual_start": "0x2ea7a0c",
+            "source_virtual_start": "0x2ea7a0c",
+            "source_file_offset": 48921100,
+            "bytes": 68,
+            "xor": 0,
+            "source_sha256": "275a99ea8e5cf04e3fa28432ecf36877c565c25c66ce0bb89fb231c40cf16ffa"
+          }
+        ]
+      },
+      {
+        "method_id": 96830,
+        "method": "ApplyDamage..ctor",
+        "start": "0x30088f4",
+        "end": "0x300892c",
+        "sha256": "62518a56862eb3b2f013d87433c938936c627481d04e2b7c038e79e85da7cf50",
+        "source": [
+          {
+            "virtual_start": "0x30088f4",
+            "source_virtual_start": "0x30088f4",
+            "source_file_offset": 50366708,
+            "bytes": 56,
+            "xor": 0,
+            "source_sha256": "62518a56862eb3b2f013d87433c938936c627481d04e2b7c038e79e85da7cf50"
+          }
+        ]
+      },
+      {
+        "method_id": 71441,
+        "method": "ActionController.Init",
+        "start": "0x285392c",
+        "end": "0x2853950",
+        "sha256": "92f1922d3ffd5b722e5a46191d8f5d8d88b9739030d13da1962a716d9d5dde43",
+        "source": [
+          {
+            "virtual_start": "0x285392c",
+            "source_virtual_start": "0x285392c",
+            "source_file_offset": 42285356,
+            "bytes": 36,
+            "xor": 0,
+            "source_sha256": "92f1922d3ffd5b722e5a46191d8f5d8d88b9739030d13da1962a716d9d5dde43"
+          }
+        ]
+      },
+      {
+        "method_id": 71441,
+        "method": "ActionController.Init",
+        "start": "0x2853984",
+        "end": "0x28539c0",
+        "sha256": "3bd62b99bdd11d98e1f73cb1504357e2856defe66a351d7e8c4eb7a96fc4ab65",
+        "source": [
+          {
+            "virtual_start": "0x2853984",
+            "source_virtual_start": "0x2853984",
+            "source_file_offset": 42285444,
+            "bytes": 60,
+            "xor": 0,
+            "source_sha256": "3bd62b99bdd11d98e1f73cb1504357e2856defe66a351d7e8c4eb7a96fc4ab65"
+          }
+        ]
+      },
+      {
+        "method_id": 71443,
+        "method": "ActionController.RegisterActions",
+        "start": "0x2855c80",
+        "end": "0x2855ce4",
+        "sha256": "87c1df4cb98dc9ccf0a9172e10a38ecdf7a9b543423d764d8c01f58034d95d01",
+        "source": [
+          {
+            "virtual_start": "0x2855c80",
+            "source_virtual_start": "0x2855c80",
+            "source_file_offset": 42294400,
+            "bytes": 100,
+            "xor": 0,
+            "source_sha256": "87c1df4cb98dc9ccf0a9172e10a38ecdf7a9b543423d764d8c01f58034d95d01"
+          }
+        ]
+      },
+      {
+        "method_id": 71443,
+        "method": "ActionController.RegisterActions",
+        "start": "0x2855d54",
+        "end": "0x2855dac",
+        "sha256": "eaf79265893de50162bb824629905ed911f5fbaa0725fcd062f1d30aef13f016",
+        "source": [
+          {
+            "virtual_start": "0x2855d54",
+            "source_virtual_start": "0x2855d54",
+            "source_file_offset": 42294612,
+            "bytes": 88,
+            "xor": 0,
+            "source_sha256": "eaf79265893de50162bb824629905ed911f5fbaa0725fcd062f1d30aef13f016"
+          }
+        ]
+      },
+      {
+        "method_id": 90822,
+        "method": "RangedAttack.GetProjectileActions",
+        "start": "0x2e519f8",
+        "end": "0x2e51a50",
+        "sha256": "7b20c2c4246a372959069cfa1f2964c287cb70abbcd6fa53d15afa2371b2d10e",
+        "source": [
+          {
+            "virtual_start": "0x2e519f8",
+            "source_virtual_start": "0x2e519f8",
+            "source_file_offset": 48568824,
+            "bytes": 88,
+            "xor": 0,
+            "source_sha256": "7b20c2c4246a372959069cfa1f2964c287cb70abbcd6fa53d15afa2371b2d10e"
+          }
+        ]
+      },
+      {
+        "method_id": 63106,
+        "method": "Ability.PreprocessActionsForProjectile",
+        "start": "0x2552a48",
+        "end": "0x2552aa0",
+        "sha256": "9bb2633940912a2c9f26b1f85ccb54bf6d55f30dfa343f22b61e6f4b6cb28678",
+        "source": [
+          {
+            "virtual_start": "0x2552a48",
+            "source_virtual_start": "0x2552a48",
+            "source_file_offset": 39135816,
+            "bytes": 88,
+            "xor": 0,
+            "source_sha256": "9bb2633940912a2c9f26b1f85ccb54bf6d55f30dfa343f22b61e6f4b6cb28678"
+          }
+        ]
+      },
+      {
+        "method_id": 63106,
+        "method": "Ability.PreprocessActionsForProjectile",
+        "start": "0x2552abc",
+        "end": "0x2552ad4",
+        "sha256": "dc6c0b69ebe0ce0d9d1cd44651a680f4cf310b05e78e9950e56ff319d44e6387",
+        "source": [
+          {
+            "virtual_start": "0x2552abc",
+            "source_virtual_start": "0x2552abc",
+            "source_file_offset": 39135932,
+            "bytes": 24,
+            "xor": 0,
+            "source_sha256": "dc6c0b69ebe0ce0d9d1cd44651a680f4cf310b05e78e9950e56ff319d44e6387"
+          }
+        ]
+      },
+      {
+        "method_id": 63106,
+        "method": "Ability.PreprocessActionsForProjectile",
+        "start": "0x2552bdc",
+        "end": "0x2552c20",
+        "sha256": "931124b9767bc49d4367313991ad01913ab021e9b79f95543332e5db4afb3be5",
+        "source": [
+          {
+            "virtual_start": "0x2552bdc",
+            "source_virtual_start": "0x2552bdc",
+            "source_file_offset": 39136220,
+            "bytes": 68,
+            "xor": 0,
+            "source_sha256": "931124b9767bc49d4367313991ad01913ab021e9b79f95543332e5db4afb3be5"
+          }
+        ]
+      },
+      {
+        "method_id": 96835,
+        "method": "ApplyDamage.PreprocessForProjectile",
+        "start": "0x3008d5c",
+        "end": "0x3008dc4",
+        "sha256": "981133984b74b5cf368bbcd4ada86d222b9e69093041c4f45644823ed8d3e4af",
+        "source": [
+          {
+            "virtual_start": "0x3008d5c",
+            "source_virtual_start": "0x3008d5c",
+            "source_file_offset": 50367836,
+            "bytes": 104,
+            "xor": 0,
+            "source_sha256": "981133984b74b5cf368bbcd4ada86d222b9e69093041c4f45644823ed8d3e4af"
+          }
+        ]
+      },
+      {
+        "method_id": 71446,
+        "method": "ActionController.OnHitTarget",
+        "start": "0x28498a0",
+        "end": "0x28498f4",
+        "sha256": "7092581b828a28211e9e9714ddf5db186e8e1fb8eecb57c23bda7aa251d842c7",
+        "source": [
+          {
+            "virtual_start": "0x28498a0",
+            "source_virtual_start": "0x28498a0",
+            "source_file_offset": 42244256,
+            "bytes": 84,
+            "xor": 0,
+            "source_sha256": "7092581b828a28211e9e9714ddf5db186e8e1fb8eecb57c23bda7aa251d842c7"
+          }
+        ]
+      },
+      {
+        "method_id": 71454,
+        "method": "ActionController._RunActions",
+        "start": "0x285bdf4",
+        "end": "0x285bec8",
+        "sha256": "53ef9b3823a60cb3659f855bad03dd49a066862ccbc1ba19d2be5b7742c80c02",
+        "source": [
+          {
+            "virtual_start": "0x285bdf4",
+            "source_virtual_start": "0x285bdf4",
+            "source_file_offset": 42319348,
+            "bytes": 212,
+            "xor": 173,
+            "source_sha256": "9e41436cf8491fb1f514f50bdc258d23632d30705fec391c12929bb6ca4f47dd"
+          }
+        ]
+      },
+      {
+        "method_id": 71298,
+        "method": "Projectile.get_source",
+        "start": "0x28480b4",
+        "end": "0x28480d0",
+        "sha256": "b2fb2496fae04f359333c9f1dbb9e9cd6a490514e3a8b088a4bf38a46c4217aa",
+        "source": [
+          {
+            "virtual_start": "0x28480b4",
+            "source_virtual_start": "0x28480b4",
+            "source_file_offset": 42238132,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "b2fb2496fae04f359333c9f1dbb9e9cd6a490514e3a8b088a4bf38a46c4217aa"
+          }
+        ]
+      },
+      {
+        "method_id": 71301,
+        "method": "Projectile.get_traceTarget",
+        "start": "0x284ba1c",
+        "end": "0x284ba38",
+        "sha256": "264d452674e0dfacd7f103848c19cf6d9f3f3d6b9c0ccc93eb642b16b1043bb9",
+        "source": [
+          {
+            "virtual_start": "0x284ba1c",
+            "source_virtual_start": "0x288ba1c",
+            "source_file_offset": 42514972,
+            "bytes": 28,
+            "xor": 173,
+            "source_sha256": "087aa511539814907aa2e346da7153df58b0400b4da7c454ee793fbbbda87f5f"
+          }
+        ]
+      },
+      {
+        "method_id": null,
+        "method": "shared handle helper (address only)",
+        "start": "0x7af635c",
+        "end": "0x7af637c",
+        "sha256": "c50a8ff5b40d7939cde2191a733e06fb7014318b17a16e5776e2cfa8b1c8389c",
+        "source": [
+          {
+            "virtual_start": "0x7af635c",
+            "source_virtual_start": "0x7af635c",
+            "source_file_offset": 128934748,
+            "bytes": 32,
+            "xor": 0,
+            "source_sha256": "c50a8ff5b40d7939cde2191a733e06fb7014318b17a16e5776e2cfa8b1c8389c"
+          }
+        ]
+      },
+      {
+        "method_id": null,
+        "method": "shared handle helper (address only)",
+        "start": "0x7af5d80",
+        "end": "0x7af5db4",
+        "sha256": "48f3e52554be1ff7046fade067229914ea253cc1c2f771754acbaef6377f4523",
+        "source": [
+          {
+            "virtual_start": "0x7af5d80",
+            "source_virtual_start": "0x7af5d80",
+            "source_file_offset": 128933248,
+            "bytes": 52,
+            "xor": 0,
+            "source_sha256": "48f3e52554be1ff7046fade067229914ea253cc1c2f771754acbaef6377f4523"
+          }
+        ]
+      },
+      {
+        "method_id": null,
+        "method": "shared handle helper (address only)",
+        "start": "0x7af5f2c",
+        "end": "0x7af5f48",
+        "sha256": "2706bd0d793bfea00be195f10f7d18732aae2b816904e7e31bc7504f89a9b8f2",
+        "source": [
+          {
+            "virtual_start": "0x7af5f2c",
+            "source_virtual_start": "0x7af5f2c",
+            "source_file_offset": 128933676,
+            "bytes": 28,
+            "xor": 0,
+            "source_sha256": "2706bd0d793bfea00be195f10f7d18732aae2b816904e7e31bc7504f89a9b8f2"
+          }
+        ]
+      },
+      {
+        "method_id": 65679,
+        "method": "Context.get_source",
+        "start": "0x263f404",
+        "end": "0x263f40c",
+        "sha256": "dfb556a413c8bda5332942d0202e8d5f1e52f45158aec3676294cf11ad5909cb",
+        "source": [
+          {
+            "virtual_start": "0x263f404",
+            "source_virtual_start": "0x263f404",
+            "source_file_offset": 40104964,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "dfb556a413c8bda5332942d0202e8d5f1e52f45158aec3676294cf11ad5909cb"
+          }
+        ]
+      },
+      {
+        "method_id": 65680,
+        "method": "Context.get_target",
+        "start": "0x263f40c",
+        "end": "0x263f414",
+        "sha256": "bd237e5d99f6462770946dd64c9d5273577f92aeb78154ba485fef49e0d73851",
+        "source": [
+          {
+            "virtual_start": "0x263f40c",
+            "source_virtual_start": "0x263f40c",
+            "source_file_offset": 40104972,
+            "bytes": 8,
+            "xor": 0,
+            "source_sha256": "bd237e5d99f6462770946dd64c9d5273577f92aeb78154ba485fef49e0d73851"
+          }
+        ]
+      },
+      {
+        "method_id": 65689,
+        "method": "Context.TakeSnapshot",
+        "start": "0x263f4f4",
+        "end": "0x263f540",
+        "sha256": "1748b8e7fe245bae520ae1e5274a62e40c4a5a4bd7d2588bc725ed2798009720",
+        "source": [
+          {
+            "virtual_start": "0x263f4f4",
+            "source_virtual_start": "0x263f4f4",
+            "source_file_offset": 40105204,
+            "bytes": 76,
+            "xor": 0,
+            "source_sha256": "1748b8e7fe245bae520ae1e5274a62e40c4a5a4bd7d2588bc725ed2798009720"
+          }
+        ]
+      },
+      {
+        "method_id": 100614,
+        "method": "ActionUtil.RunActions",
+        "start": "0x316a9c4",
+        "end": "0x316aa08",
+        "sha256": "d3a0bdf9e9b10ec4a4f63f3908cf05e43f078854dc13316a2814f8105a49aec4",
+        "source": [
+          {
+            "virtual_start": "0x316a9c4",
+            "source_virtual_start": "0x313a9c4",
+            "source_file_offset": 51620292,
+            "bytes": 68,
+            "xor": 173,
+            "source_sha256": "72b1d673f827e2dd325230c405cb527001a23eaf0bed1c81416a149eaa10c873"
+          }
+        ]
+      },
+      {
+        "method_id": 100613,
+        "method": "ActionUtil.RunActions",
+        "start": "0x316a6f0",
+        "end": "0x316a6f8",
+        "sha256": "85a0ee9f2ab7085ad7b211b7fc445dcfe5dfda3140fe477ed6fe88d418f5f462",
+        "source": [
+          {
+            "virtual_start": "0x316a6f0",
+            "source_virtual_start": "0x313a6f0",
+            "source_file_offset": 51619568,
+            "bytes": 8,
+            "xor": 173,
+            "source_sha256": "8f6053843db489977d16c7f4bd99d00352cca1fb0db177563ae70f5e86043e3a"
+          }
+        ]
+      },
+      {
+        "method_id": 100613,
+        "method": "ActionUtil.RunActions",
+        "start": "0x316a7f4",
+        "end": "0x316a854",
+        "sha256": "27c9dd35e2ea238009cce224ebd6b73f52a45adc2686af757c3c5ec1385d97a4",
+        "source": [
+          {
+            "virtual_start": "0x316a7f4",
+            "source_virtual_start": "0x313a7f4",
+            "source_file_offset": 51619828,
+            "bytes": 96,
+            "xor": 173,
+            "source_sha256": "ee60def5d9c1e18497479e22c3fddf3355887593a907895433f46ae2ded40d13"
+          }
+        ]
+      },
+      {
+        "method_id": 100612,
+        "method": "ActionUtil.CheckExecute",
+        "start": "0x316a584",
+        "end": "0x316a5c0",
+        "sha256": "4fc84e3474f0bef82b7972978becf166d56c8c8637824a168a661f50cbe22f79",
+        "source": [
+          {
+            "virtual_start": "0x316a584",
+            "source_virtual_start": "0x313a584",
+            "source_file_offset": 51619204,
+            "bytes": 60,
+            "xor": 173,
+            "source_sha256": "9604bc52184b7a43795cbe9fc491e5fa4caad7951b7f66def6f32f9be52e1a7d"
+          }
+        ]
+      },
+      {
+        "method_id": 95120,
+        "method": "ActionNode.get_executeCondition",
+        "start": "0x2f647b0",
+        "end": "0x2f647c0",
+        "sha256": "8d420c50040a643709c252e27c68b577b2676f7dad41eef7e8d6bab57e2cc38e",
+        "source": [
+          {
+            "virtual_start": "0x2f647b0",
+            "source_virtual_start": "0x2f647b0",
+            "source_file_offset": 49694640,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "8d420c50040a643709c252e27c68b577b2676f7dad41eef7e8d6bab57e2cc38e"
+          }
+        ]
+      },
+      {
+        "method_id": 96822,
+        "method": "ApplyDamage.get_allowedSource",
+        "start": "0x30081b8",
+        "end": "0x30081c8",
+        "sha256": "8c9147eb92db2fea5ef80b8282f362dbdf6063c7eb6ae8744efee0ef0a889bff",
+        "source": [
+          {
+            "virtual_start": "0x30081b8",
+            "source_virtual_start": "0x30081b8",
+            "source_file_offset": 50364856,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "8c9147eb92db2fea5ef80b8282f362dbdf6063c7eb6ae8744efee0ef0a889bff"
+          }
+        ]
+      },
+      {
+        "method_id": 96828,
+        "method": "ApplyDamage.Execute",
+        "start": "0x3008408",
+        "end": "0x3008418",
+        "sha256": "12a3baaff9d4843859f07c6b8e9f2d98572ecda0eab2891a5208150bf3e4b2a4",
+        "source": [
+          {
+            "virtual_start": "0x3008408",
+            "source_virtual_start": "0x3008408",
+            "source_file_offset": 50365448,
+            "bytes": 16,
+            "xor": 0,
+            "source_sha256": "12a3baaff9d4843859f07c6b8e9f2d98572ecda0eab2891a5208150bf3e4b2a4"
+          }
+        ]
+      },
+      {
+        "method_id": 96828,
+        "method": "ApplyDamage.Execute",
+        "start": "0x3008490",
+        "end": "0x3008584",
+        "sha256": "ab1d9ad70bdacca1441a6d51f9185288d9e9c44c8725964f29882f68f1ec6597",
+        "source": [
+          {
+            "virtual_start": "0x3008490",
+            "source_virtual_start": "0x3008490",
+            "source_file_offset": 50365584,
+            "bytes": 244,
+            "xor": 0,
+            "source_sha256": "ab1d9ad70bdacca1441a6d51f9185288d9e9c44c8725964f29882f68f1ec6597"
+          }
+        ]
+      },
+      {
+        "method_id": 96828,
+        "method": "ApplyDamage.Execute",
+        "start": "0x3008608",
+        "end": "0x300863c",
+        "sha256": "5dd857d807fec32c6473886d828d8ef5038b524a4e8ae9db4cd7c730824672bf",
+        "source": [
+          {
+            "virtual_start": "0x3008608",
+            "source_virtual_start": "0x3008608",
+            "source_file_offset": 50365960,
+            "bytes": 52,
+            "xor": 0,
+            "source_sha256": "5dd857d807fec32c6473886d828d8ef5038b524a4e8ae9db4cd7c730824672bf"
+          }
+        ]
+      },
+      {
+        "method_id": 96831,
+        "method": "ApplyDamage.CreateDamageModifier",
+        "start": "0x30089ac",
+        "end": "0x30089b8",
+        "sha256": "cf990ef14910c1044e433beab13c759c1abbfd5b6bf070b1b18edbd163c75f49",
+        "source": [
+          {
+            "virtual_start": "0x30089ac",
+            "source_virtual_start": "0x30089ac",
+            "source_file_offset": 50366892,
+            "bytes": 12,
+            "xor": 0,
+            "source_sha256": "cf990ef14910c1044e433beab13c759c1abbfd5b6bf070b1b18edbd163c75f49"
+          }
+        ]
+      },
+      {
+        "method_id": 96831,
+        "method": "ApplyDamage.CreateDamageModifier",
+        "start": "0x3008a24",
+        "end": "0x3008b18",
+        "sha256": "6651595e82bf5b056df6f5f0d866ae0323d459a2ed4a93bd2567ff993c335c95",
+        "source": [
+          {
+            "virtual_start": "0x3008a24",
+            "source_virtual_start": "0x3008a24",
+            "source_file_offset": 50367012,
+            "bytes": 244,
+            "xor": 0,
+            "source_sha256": "6651595e82bf5b056df6f5f0d866ae0323d459a2ed4a93bd2567ff993c335c95"
+          }
+        ]
+      },
+      {
+        "method_id": 272979,
+        "method": "Object.op_Equality",
+        "start": "0x97a4554",
+        "end": "0x97a456c",
+        "sha256": "dd87c44990da3e4414cfb9c34c0b7d24458fa87214d449833417c86610edc23d",
+        "source": [
+          {
+            "virtual_start": "0x97a4554",
+            "source_virtual_start": "0x97a4554",
+            "source_file_offset": 159008084,
+            "bytes": 24,
+            "xor": 0,
+            "source_sha256": "dd87c44990da3e4414cfb9c34c0b7d24458fa87214d449833417c86610edc23d"
+          }
+        ]
+      },
+      {
+        "method_id": 272980,
+        "method": "Object.op_Inequality",
+        "start": "0x97a0524",
+        "end": "0x97a0548",
+        "sha256": "9c5afb2d0bbdea2a2b20f75567fd2cfd7a5ab2c2eb67d9e66a5c41abe763f08d",
+        "source": [
+          {
+            "virtual_start": "0x97a0524",
+            "source_virtual_start": "0x97a0524",
+            "source_file_offset": 158991652,
+            "bytes": 36,
+            "xor": 0,
+            "source_sha256": "9c5afb2d0bbdea2a2b20f75567fd2cfd7a5ab2c2eb67d9e66a5c41abe763f08d"
+          }
+        ]
+      },
+      {
+        "method_id": 78247,
+        "method": "BattleUtil.CalculateDamageBySource",
+        "start": "0x2a79924",
+        "end": "0x2a799d4",
+        "sha256": "7537aba051f771bd43cbaf4f7bffb835da8fbb3dc7c85b9e0ce4ea5abf6b0ee0",
+        "source": [
+          {
+            "virtual_start": "0x2a79924",
+            "source_virtual_start": "0x2a79924",
+            "source_file_offset": 44538148,
+            "bytes": 176,
+            "xor": 0,
+            "source_sha256": "7537aba051f771bd43cbaf4f7bffb835da8fbb3dc7c85b9e0ce4ea5abf6b0ee0"
+          }
+        ]
+      },
+      {
+        "method_id": 78248,
+        "method": "BattleUtil.CalculateDamageByAtkNoSource",
+        "start": "0x2a79b48",
+        "end": "0x2a79b9c",
+        "sha256": "7e4d7caaa3c9f0cf3acbf828888b48d5de8da8b3547209d651c1eb7af689cafa",
+        "source": [
+          {
+            "virtual_start": "0x2a79b48",
+            "source_virtual_start": "0x2a79b48",
+            "source_file_offset": 44538696,
+            "bytes": 84,
+            "xor": 0,
+            "source_sha256": "7e4d7caaa3c9f0cf3acbf828888b48d5de8da8b3547209d651c1eb7af689cafa"
+          }
+        ]
+      },
+      {
+        "method_id": 66670,
+        "method": "Entity.ApplyModifier",
+        "start": "0x267bae8",
+        "end": "0x267bb28",
+        "sha256": "9256ce851722a576d6d21405ed2e8d738b0f6032164326d0ba5a1c25934e592c",
+        "source": [
+          {
+            "virtual_start": "0x267bae8",
+            "source_virtual_start": "0x264bae8",
+            "source_file_offset": 40155880,
+            "bytes": 64,
+            "xor": 173,
+            "source_sha256": "664f067b0d0d01027acf9089731176282350153720142242927803ad5841d151"
+          }
+        ]
+      },
+      {
+        "method_id": 66670,
+        "method": "Entity.ApplyModifier",
+        "start": "0x267bb74",
+        "end": "0x267bba0",
+        "sha256": "21308444ba96d0f103c8f7994e4eabed15bfba25fd15c043e593524796547d6e",
+        "source": [
+          {
+            "virtual_start": "0x267bb74",
+            "source_virtual_start": "0x264bb74",
+            "source_file_offset": 40156020,
+            "bytes": 44,
+            "xor": 173,
+            "source_sha256": "664efa95116df03f0e29ed53ee654ecee66018262ba51b6585c4bd5311c66498"
+          }
+        ]
+      },
+      {
+        "method_id": 66670,
+        "method": "Entity.ApplyModifier",
+        "start": "0x267be0c",
+        "end": "0x267be28",
+        "sha256": "069186bc9acec4ceacffc6b9079b6ec13e06a2dceb2a5ffcd99a61c88d91d741",
+        "source": [
+          {
+            "virtual_start": "0x267be0c",
+            "source_virtual_start": "0x264be0c",
+            "source_file_offset": 40156684,
+            "bytes": 28,
+            "xor": 173,
+            "source_sha256": "37baa356ab00a67823ecc1d81b9f7b1cab2833f6e1321098c1f93ecd1298dad4"
+          }
+        ]
+      }
+    ]
+  },
+  "conditional_fixtures": [
+    {
+      "inputs": {
+        "hit_target": "A",
+        "trace_target": "B",
+        "source_nonnull": true,
+        "cached_atk": -1,
+        "target_alive": true
+      },
+      "effective_target": "A",
+      "calculation": "source-at-hit",
+      "result": "alive gate passed; outcome open"
+    },
+    {
+      "inputs": {
+        "hit_target": null,
+        "trace_target": "B",
+        "source_nonnull": true,
+        "cached_atk": 120,
+        "target_alive": true
+      },
+      "effective_target": "B",
+      "calculation": "source-at-hit",
+      "result": "alive gate passed; outcome open"
+    },
+    {
+      "inputs": {
+        "hit_target": null,
+        "trace_target": null,
+        "source_nonnull": true,
+        "cached_atk": 120,
+        "target_alive": true
+      },
+      "effective_target": null,
+      "calculation": "none",
+      "result": "no modifier: null target"
+    },
+    {
+      "inputs": {
+        "hit_target": "A",
+        "trace_target": null,
+        "source_nonnull": false,
+        "cached_atk": -1,
+        "target_alive": true
+      },
+      "effective_target": "A",
+      "calculation": "none",
+      "result": "no modifier: missing source and cache"
+    },
+    {
+      "inputs": {
+        "hit_target": "A",
+        "trace_target": null,
+        "source_nonnull": false,
+        "cached_atk": 0,
+        "target_alive": true
+      },
+      "effective_target": "A",
+      "calculation": "cached-atk-no-source",
+      "result": "alive gate passed; outcome open"
+    },
+    {
+      "inputs": {
+        "hit_target": "A",
+        "trace_target": null,
+        "source_nonnull": false,
+        "cached_atk": 120,
+        "target_alive": true
+      },
+      "effective_target": "A",
+      "calculation": "cached-atk-no-source",
+      "result": "alive gate passed; outcome open"
+    },
+    {
+      "inputs": {
+        "hit_target": "A",
+        "trace_target": "B",
+        "source_nonnull": false,
+        "cached_atk": 120,
+        "target_alive": false
+      },
+      "effective_target": "A",
+      "calculation": "cached-atk-no-source",
+      "result": "modifier rejected: target not alive"
+    },
+    {
+      "inputs": {
+        "hit_target": "A",
+        "trace_target": "B",
+        "source_nonnull": true,
+        "cached_atk": 120,
+        "target_alive": false
+      },
+      "effective_target": "A",
+      "calculation": "source-at-hit",
+      "result": "modifier rejected: target not alive"
+    }
+  ]
+}

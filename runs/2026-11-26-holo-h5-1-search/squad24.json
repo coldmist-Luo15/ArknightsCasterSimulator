@@ -1,0 +1,133 @@
+{
+  "stage": "level_recalrune_01-03",
+  "score": 24,
+  "score_ceiling_without_dp_penalty": 22,
+  "score_ceiling_all_groups": 25,
+  "selected_rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_b",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_pcharnum_3",
+    "char_exclude_tavasn_3",
+    "global_costrecovery_2"
+  ],
+  "squad_limit": 13,
+  "simultaneous_deployment_limit": 5,
+  "squad": [
+    {
+      "operator": "艾雅法拉",
+      "skill": 3,
+      "module": "uniequip_002_amgoat",
+      "fee": 19.0
+    },
+    {
+      "operator": "谬因",
+      "skill": 3,
+      "module": "uniequip_002_aphris",
+      "fee": 24.0
+    },
+    {
+      "operator": "圣聆初雪",
+      "skill": 3,
+      "module": "uniequip_002_sbell2",
+      "fee": 22.0
+    },
+    {
+      "operator": "逻各斯",
+      "skill": 3,
+      "module": "uniequip_002_logos",
+      "fee": 19.0
+    },
+    {
+      "operator": "莫斯提马",
+      "skill": 3,
+      "module": "uniequip_002_mostma",
+      "fee": 24.0
+    },
+    {
+      "operator": "荒芜拉普兰德",
+      "skill": 3,
+      "module": "uniequip_002_whitw2",
+      "fee": 20.0
+    },
+    {
+      "operator": "澄闪",
+      "skill": 3,
+      "module": "uniequip_003_gdglow",
+      "fee": 20.0
+    },
+    {
+      "operator": "玛露西尔",
+      "skill": 3,
+      "module": "uniequip_002_marcil",
+      "fee": 24.0
+    },
+    {
+      "operator": "妮芙",
+      "skill": 3,
+      "module": "uniequip_002_nymph",
+      "fee": 19.0
+    },
+    {
+      "operator": "雪绒",
+      "skill": 2,
+      "module": "uniequip_002_qanik",
+      "fee": 18.0
+    },
+    {
+      "operator": "林",
+      "skill": 3,
+      "module": "uniequip_003_lin",
+      "fee": 22.0
+    },
+    {
+      "operator": "伊芙利特",
+      "skill": 2,
+      "module": "uniequip_003_ifrit",
+      "fee": 32.0
+    },
+    {
+      "operator": "烛煌",
+      "skill": 3,
+      "module": "uniequip_002_blaze2",
+      "fee": 19.0
+    }
+  ],
+  "earliest_without_other_spending": [
+    [
+      "艾雅法拉",
+      541
+    ],
+    [
+      "谬因",
+      1981
+    ],
+    [
+      "中继器",
+      2161
+    ]
+  ],
+  "eyja_sp_bonus_to_ready_frame": {
+    "10": 992,
+    "11": 962,
+    "12": 932,
+    "13": 902,
+    "14": 872,
+    "15": 841,
+    "16": 811,
+    "17": 781,
+    "18": 751,
+    "19": 721
+  },
+  "status": "candidate selection and resource timing only",
+  "sponsor_hp": 95000.0
+}

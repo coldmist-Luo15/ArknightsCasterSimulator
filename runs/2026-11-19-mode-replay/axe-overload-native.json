@@ -1,0 +1,208 @@
+{
+  "stage": "act28side_ex07",
+  "enemy": "enemy_1357_erob_2",
+  "prts": "https://prts.wiki/w/匪帮斧手头目",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "board": {
+    "over_energy.duration": 20.0,
+    "over_energy.attack_speed": 120.0,
+    "over_energy.def": 2.0,
+    "over_energy.magic_resistance": 30.0,
+    "blacksteel_energy.max_stack_cnt": 20.0,
+    "steal_energy.interval": 2.0,
+    "steal_energy.range_radius": 2.2,
+    "steal_energy.steal_count": 1.0
+  },
+  "object_trigger_relative": {
+    "trigger": 0,
+    "trigger_phase": "OBJECTS",
+    "buff_frame": 1,
+    "earliest_buff_frame": 0,
+    "phase": "COROUTINES",
+    "attack_speed_bonus": 120.0,
+    "final_defense_multiplier": 2.0,
+    "resistance_bonus": 30.0,
+    "through": 600,
+    "expiry_object_frames": [
+      601,
+      602
+    ],
+    "energy_cleared_by": 603
+  },
+  "instructions": {
+    "energy_gain_clamps_and_starts_single_overload_ability": {
+      "0x3017a2c": "bl #0x301724c",
+      "0x3017a30": "tbnz w0, #0, #0x3017d18",
+      "0x3017a70": "bl #0x30170a0",
+      "0x3017a78": "csel w8, w0, w20, gt",
+      "0x3017ab0": "bl #0x431d988",
+      "0x3017b60": "bl #0x2750434",
+      "0x3017be0": "bl #0x26d9b74",
+      "0x3017bf0": "cmp w20, w0",
+      "0x3017bf4": "b.ne #0x3017d18",
+      "0x3017c38": "ldr x5, [x8, #0x370]",
+      "0x3017c60": "br x5"
+    },
+    "ordered_buffs_and_lifetime": {
+      "0x26e869c": "bl #0x26e7820",
+      "0x26e86a4": "str x21, [x0, #0x18]!",
+      "0x26e8988": "ldr x21, [x19, #0x18]",
+      "0x26e89cc": "ldp x9, x3, [x8, #0x1a0]",
+      "0x26e7728": "sub w22, w20, #1",
+      "0x26e7758": "bl #0x26d9160",
+      "0x26e7790": "bl #0x26d9160",
+      "0x26e7798": "b.le #0x26e77e8",
+      "0x26e77f8": "mov w1, w20",
+      "0x26e77fc": "bl #0x727c2e8",
+      "0x26f3c40": "bl #0x8b56668",
+      "0x26f3d88": "bl #0x26dfb60",
+      "0x26eeb28": "bl #0x26d9580",
+      "0x26dfd40": "bl #0x98a6e30",
+      "0x26dfd64": "bl #0x98a7bd8",
+      "0x26dfd7c": "bl #0x26dd190",
+      "0x275cf54": "bl #0x26f3b70"
+    },
+    "ability_end_clears_stacks": {
+      "0x30780a0": "ldrb w8, [x19, #0x28]",
+      "0x30780d0": "bl #0x2633b18",
+      "0x30780fc": "ldr x9, [x8, #0x280]",
+      "0x3078104": "blr x9",
+      "0x3078108": "tbnz w0, #0, #0x30780a8",
+      "0x30781b4": "bl #0x2750434"
+    },
+    "stun_preserves_wait_cursor": {
+      "0x2b10324": "bl #0x2b52eac",
+      "0x2b103a8": "bl #0x274a27c",
+      "0x2b103ac": "tbnz w0, #0, #0x2b103cc",
+      "0x2b103dc": "bl #0x2b354fc",
+      "0x2b10444": "mov w1, wzr",
+      "0x2b10448": "bl #0x2b0d3c0",
+      "0x2b10460": "bl #0x2901748",
+      "0x2b0d440": "bl #0x274e2f8",
+      "0x2b0d458": "bl #0x274e43c",
+      "0x2901864": "blr x9",
+      "0x2901880": "b #0x28fbcb4"
+    }
+  },
+  "resources": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/activities/act28side/level_act28side_ex07.json": {
+        "sha256": "25b51a7cc8b18e607561b216efc8d28b38a585f2b744222060649c9747a93e8f",
+        "bytes": 117513
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      }
+    },
+    "official_prefabs": {
+      "trap_124_eradio": {
+        "archive": "pkgrps_btl_pfb_tokens_1.dat",
+        "member": "pkgrps/btl_pfb_tokens_1.ab",
+        "sha256": "fc53e51a278166264ac035009e6d926b0601424689eb262aa3e09197d68d5fdf",
+        "official_md5": "116d9a4c221139241c3c6e03af145138",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_124_eradio.prefab",
+        "root_path_id": 2196256711361585037,
+        "component_path_id": -7838627302991765619
+      }
+    },
+    "periodic_energy": {
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 8215169822175154250
+      },
+      "enemy_1359_ekulsr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1359_ekulsr_2.prefab",
+        "root_path_id": 8929443117816749445,
+        "component_path_id": 41674098865151365
+      }
+    },
+    "periodic_energy_actions": {
+      "archive": "config_buff_template_holder.dat",
+      "member": "config/buff_template_holder.ab",
+      "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+      "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "vent_enemy_energy": {
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": -8038800246836473782
+      }
+    },
+    "vent_enemy_overload": {
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 6246327470259327050
+      }
+    },
+    "vent_overload_expiry": {
+      "enemy_1357_erob_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 1915603201134973002
+      }
+    }
+  },
+  "timing": [
+    "过载持续20秒，攻速加120、防御最终乘2、法抗加30。夺能与热束可以分别充满。",
+    "永久夺能与后来附着的过载Buff模板优先级均为0。同优先级后来的Buff排在已有Buff之后。在最早可能到期的那个对象帧，前面的夺能事件仍能读到过载。",
+    "结束后BuffAfterAffecting生产的动作先把能量黑板赋零，再触发刷新叠层。实际清理帧留有一次对象轮询的余量。未阻挡的普通WAIT仍按Q32游标更新时间推进。",
+    "普通编队OBJECTS触发的一次Unity固定等待可在本帧或下一帧固定更新末恢复，保留两端。"
+  ]
+}

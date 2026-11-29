@@ -1,0 +1,146 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "attacks": {
+    "Default_main": {
+      "fields": {
+        "_useCachedAtkOnly": 0,
+        "_projectileKey": "projectile_chr_ebnhlz"
+      },
+      "source": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "Default_charge": {
+      "fields": {
+        "_useCachedAtkOnly": 0,
+        "_projectileKey": "projectile_chr_ebnhlz_charge",
+        "_exProjectileKey": "projectile_chr_ebnhlz_elite"
+      },
+      "source": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "S3_main": {
+      "fields": {
+        "_useCachedAtkOnly": 0,
+        "_projectileKey": "projectile_chr_ebnhlz_s3_elite"
+      },
+      "source": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7812701761376735372
+      }
+    },
+    "S3_charge": {
+      "fields": {
+        "_useCachedAtkOnly": 0,
+        "_projectileKey": "projectile_chr_ebnhlz_s3_elite_charge",
+        "_exProjectileKey": "projectile_chr_ebnhlz_s3_elite_charge"
+      },
+      "source": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 4731054685143183220
+      }
+    }
+  },
+  "modifiers": [
+    {
+      "attributeType": 1,
+      "formulaItem": 1,
+      "value": 0.0,
+      "loadFromBlackboard": 1,
+      "fetchBaseValueFromSourceEntity": 0
+    }
+  ],
+  "level": 10,
+  "attack_bonus": 0.65,
+  "native_sites": {
+    "skill_buff_at_spell_start": {
+      "0x2fc4db8": "b #0x2fc4dbc",
+      "0x2fc4f3c": "mov x25, xzr",
+      "0x2fc4f50": "ldr x22, [x28, x25, lsl #3]",
+      "0x2fc4f5c": "bl #0x2626ab0",
+      "0x2fc4f6c": "mov x1, x22",
+      "0x2fc4f88": "bl #0x2750434",
+      "0x2750518": "bl #0x2750314",
+      "0x275042c": "b #0x26e8778",
+      "0x26e8a18": "bl #0x26df92c",
+      "0x26e8a88": "bl #0x26d95f8",
+      "0x26d96a4": "b #0x26d96a8",
+      "0x26d98d4": "b #0x26df428",
+      "0x26df4b0": "bl #0x27484c4",
+      "0x26df4c0": "bl #0x26994b8"
+    },
+    "packet_factory_and_preprocessing": {
+      "0x2fbe020": "ldrb w0, [x19, #0x242]",
+      "0x2fbe728": "ldrb w8, [x21, #0x242]",
+      "0x2fbe72c": "cbz w8, #0x2fbe80c",
+      "0x2fbe82c": "b #0x2ff45ac",
+      "0x2ff4708": "bl #0x316b798",
+      "0x316bce4": "bl #0x274cec8",
+      "0x316bd18": "str x0, [x19, #0x28]"
+    },
+    "damage_at_delivery": {
+      "0x316b4b4": "ldp x23, x22, [x19]",
+      "0x316b4d8": "ldp x9, x3, [x8, #0x1d0]",
+      "0x316b4e8": "blr x9",
+      "0x316b9b4": "tbz w0, #0, #0x316b9f0",
+      "0x316b9c0": "bl #0x316b198",
+      "0x316b9e8": "bl #0x2b7ca08",
+      "0x316b9fc": "ldr x22, [x21, #0x28]",
+      "0x316ba7c": "bl #0x2b7cc40",
+      "0x2b7cafc": "bl #0x274cec8",
+      "0x2b7cb14": "bl #0x26abf98",
+      "0x2b7cb20": "bl #0x274cec8",
+      "0x2b7cb8c": "bl #0x26ab34c",
+      "0x316b584": "bl #0x275a25c"
+    },
+    "combat_attack_precision": {
+      "0x274cf34": "bl #0x27484c4",
+      "0x274cf40": "mov w1, #1",
+      "0x274cf4c": "b #0x2698f08",
+      "0x2698f84": "b #0x269c078",
+      "0x2698fc8": "bl #0x98a6c94",
+      "0x269c3f8": "bl #0x98a6ee4",
+      "0x269c404": "bl #0x98a6d98",
+      "0x269c410": "bl #0x98a6ee4",
+      "0x269c444": "bl #0x98aa15c",
+      "0x269c458": "bl #0x98a6bc4",
+      "0x269c67c": "bl #0x2698f08",
+      "0x269c6ac": "b #0x98a2ae4"
+    }
+  },
+  "example": {
+    "default_atk_q32": 7237019893760,
+    "skill_atk_q32": 11941082652160,
+    "skill_atk": 2780.2499598264694
+  },
+  "rule": "有效来源在命中建立普通伤害时读取当前定点攻击。节点内另有攻击缓存，来源为空分支才读取缓存。",
+  "activation": "主动增益组件在 OnSpellStart 顺序添加配置的增益。第一个含攻击修正，启用回调同步调用 Attributes.AddModifier。第二个负责切换姿态。",
+  "scope": "不含弹体附着天赋倍率的跨模式生命周期及来源空值下的附加效果"
+}

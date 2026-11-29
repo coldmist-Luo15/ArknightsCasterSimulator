@@ -1,0 +1,869 @@
+{
+  "loadout": {
+    "operator_id": "char_297_hamoni",
+    "name": "和弦",
+    "branch": "mystic",
+    "elite": 2,
+    "level": 80,
+    "potential": 6,
+    "skill": 1,
+    "skill_id": "skchr_hamoni_1",
+    "skill_level": 10,
+    "skill_row": {
+      "name": "轻巧舞步",
+      "rangeId": "4-1",
+      "description": "攻击范围<@ba.vup>改变</>，攻击间隔<@ba.vup>大幅度缩短</>，每次攻击造成相当于攻击力<@ba.vup>{attack@atk_scale:0%}</>的法术伤害",
+      "skillType": "MANUAL",
+      "durationType": "NONE",
+      "spData": {
+        "spType": "INCREASE_WITH_TIME",
+        "levelUpCost": null,
+        "maxChargeTime": 1,
+        "spCost": 15,
+        "initSp": 5,
+        "increment": 1.0
+      },
+      "prefabId": "skchr_hamoni_1",
+      "duration": 5.0,
+      "blackboard": [
+        {
+          "key": "attack@atk_scale",
+          "value": 0.5,
+          "valueStr": null
+        },
+        {
+          "key": "base_attack_time",
+          "value": 0.2,
+          "valueStr": null
+        }
+      ]
+    },
+    "skill_binding": {
+      "skillId": "skchr_hamoni_1",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 28800,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 5,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31054",
+              "count": 3,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30093",
+              "count": 3,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 57600,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31014",
+              "count": 3,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30094",
+              "count": 6,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 86400,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 10,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30145",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31054",
+              "count": 3,
+              "type": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      }
+    },
+    "base_range": {
+      "id": "3-14",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 1,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": -1,
+          "col": 1
+        },
+        {
+          "row": -1,
+          "col": 2
+        },
+        {
+          "row": -1,
+          "col": 3
+        }
+      ]
+    },
+    "skill_range": {
+      "id": "4-1",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 4
+        }
+      ]
+    },
+    "base_talents": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 4,
+        "prefabKey": "1",
+        "name": "不期而至",
+        "description": "攻击被阻挡的敌人造成伤害提升20%<@ba.talpu>（+3%）</>",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "atk_scale",
+            "value": 1.2,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      }
+    ],
+    "base_traits": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_0",
+          "level": 1
+        },
+        "requiredPotentialRank": 0,
+        "blackboard": [
+          {
+            "key": "times",
+            "value": 3.0,
+            "valueStr": null
+          }
+        ],
+        "overrideDescripton": null,
+        "prefabKey": null,
+        "rangeId": null
+      }
+    ],
+    "base_attributes": {
+      "atk": 1420.0,
+      "def": 125,
+      "maxHp": 1546,
+      "magicResistance": 20.0,
+      "attackSpeed": 100.0,
+      "cost": 22.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 3.0,
+      "blockCnt": 1
+    },
+    "panel_attributes": {
+      "atk": 1502.0,
+      "def": 125,
+      "maxHp": 1546,
+      "magicResistance": 24.0,
+      "attackSpeed": 100.0,
+      "cost": 22.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 3.0,
+      "blockCnt": 1
+    },
+    "module": "uniequip_002_hamoni",
+    "module_level": 3,
+    "module_ids": [
+      "uniequip_002_hamoni"
+    ],
+    "module_phase": {
+      "equipLevel": 3,
+      "parts": [
+        {
+          "resKey": null,
+          "target": "TRAIT_DATA_ONLY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": null
+          },
+          "overrideTraitDataBundle": {
+            "candidates": [
+              {
+                "additionalDescription": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 50
+                },
+                "requiredPotentialRank": 0,
+                "blackboard": [
+                  {
+                    "key": "times",
+                    "value": 4.0,
+                    "valueStr": null
+                  }
+                ],
+                "overrideDescripton": "攻击造成<@ba.kw>法术伤害</>，在找不到攻击目标时可以将攻击能量<@ba.kw>储存</>起来之后一齐发射（最多4个）",
+                "prefabKey": null,
+                "rangeId": null
+              }
+            ]
+          }
+        },
+        {
+          "resKey": null,
+          "target": "TALENT_DATA_ONLY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "攻击被阻挡的敌人造成伤害提升22%",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 50
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "1",
+                "name": "不期而至",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk_scale",
+                    "value": 1.22,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              },
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "攻击被阻挡的敌人造成伤害提升25%<@ba.talpu>（+3%）</>",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 50
+                },
+                "requiredPotentialRank": 4,
+                "prefabKey": "1",
+                "name": "不期而至",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk_scale",
+                    "value": 1.25,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        }
+      ],
+      "attributeBlackboard": [
+        {
+          "key": "atk",
+          "value": 82.0,
+          "valueStr": null
+        },
+        {
+          "key": "magic_resistance",
+          "value": 4.0,
+          "valueStr": null
+        }
+      ],
+      "tokenAttributeBlackboard": {}
+    },
+    "module_info": {
+      "uniEquipId": "uniequip_002_hamoni",
+      "uniEquipName": "情报人员资料夹",
+      "uniEquipIcon": "uniequip_002_hamoni",
+      "uniEquipDesc": "人员：汉密尔顿\n小丘郡驻军上校，普通市民出身，无势力牵扯。对塔拉人的态度和手段都十分强硬。警觉性高，不建议对其进行斩首行动。\n十二日晚，与两位信使在水岸餐厅共进晚餐，从唇形判断信使来自某位伯爵。\n……\n不出所料，所有争取沟通的尝试都失败了。已经可以确定，小丘郡的矿石病问题是人为激化的。有人在背后支持他的仇恨，借他刚愎自用的性格试探威灵顿公爵的立场。军方计划已经成型，照片为一封发往边缘地块驻军处的电报。\n需要向他适当透露信息，降低军队系统内部对我的疑虑。\n\n人员：莫宁伯爵\n有意投靠威灵顿公爵。领地接近伦蒂尼姆，近期有大批源石制品订单流入，以订单量估测，他的军事实力能够支持他在伦蒂尼姆城外的各方驻军中站稳脚跟。\n与夫人共同爱好玻利瓦尔咖啡豆，二人每年亲自前往采买。子女尚未成年，长女曾在奥克特里格区某私立中学就读，去年已离开伦蒂尼姆。\n签名及字迹见照片。\n……\n与斯卡曼德罗斯家族交好，所任用的亲信也大都对白狼伯爵有尊敬之情。丽塔或许能成为关键性的筹码。如果蔓德拉带上丽塔与他谈合作，沟通应该会更顺利，毕竟，他不会希望看到老友的女儿出什么意外。时间有限，的确需要推动他下定决心，同意协助深池进入伦蒂尼姆城内。\n\n组织：“罗德岛”\n带走了拉芙希妮的医疗公司，在维多利亚境内注册有四种药物，均与矿石病相关。\n……\n\n“后面几页都是与你们自身相关的内容，你们就没有必要再仔细看了，对不对？”\n“我追踪了近一年，得到的信息也只有这些，我都想称赞你们的保密工作了。”\n“赠送给你们的情报当然只是精心挑选的一小部分，对你我都有利的部分。至于我有没有造假，就请你们自己判断吧。”\n“……哎呀，难道我的做法还不够和平吗？”\n“毕竟，我可从来没有把任何人当做敌人，更不喜欢让人牺牲掉呀。”\n“我喜欢做的事，只是把人推到他们该去的地方，让那些互不相容的东西能演奏出一个协调的和弦罢了。”",
+      "typeIcon": "msc-x",
+      "typeName1": "MSC",
+      "typeName2": "X",
+      "equipShiningColor": "red",
+      "showEvolvePhase": "PHASE_2",
+      "unlockEvolvePhase": "PHASE_2",
+      "charId": "char_297_hamoni",
+      "tmplId": null,
+      "showLevel": 1,
+      "unlockLevel": 50,
+      "missionList": [
+        "uniequip_002_hamoni_1",
+        "uniequip_002_hamoni_2"
+      ],
+      "unlockFavors": {
+        "1": 0,
+        "2": 2732,
+        "3": 10070
+      },
+      "itemCost": {
+        "1": [
+          {
+            "id": "mod_unlock_token",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30024",
+            "count": 3,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 40000,
+            "type": "GOLD"
+          }
+        ],
+        "2": [
+          {
+            "id": "mod_unlock_token",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_1",
+            "count": 20,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30084",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 50000,
+            "type": "GOLD"
+          }
+        ],
+        "3": [
+          {
+            "id": "mod_unlock_token",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_2",
+            "count": 8,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30014",
+            "count": 5,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 60000,
+            "type": "GOLD"
+          }
+        ]
+      },
+      "type": "ADVANCED",
+      "uniEquipGetTime": 1671076800,
+      "uniEquipShowEnd": 1671076800,
+      "charEquipOrder": 1,
+      "hasUnlockMission": true,
+      "isSpecialEquip": false,
+      "specialEquipDesc": null,
+      "specialEquipColor": null,
+      "charColor": "#98b798"
+    }
+  },
+  "prts": {
+    "name": "和弦",
+    "source": {
+      "title": "和弦",
+      "revision": 446455,
+      "page_id": 48439,
+      "url": "https://prts.wiki/api.php?action=parse&page=%E5%92%8C%E5%BC%A6&prop=text%7Crevid&format=json&formatversion=2",
+      "sha256": "52b76d4eaa4b8c266e9b6b11fd96c2e57a30eb291a9f55c5d9b2c6ef8f69e05e",
+      "snapshot": "runs/2026-11-18-phase1d/prts/char_297_hamoni/response.json",
+      "permalink": "https://prts.wiki/index.php?oldid=446455",
+      "retrieved_at": "2026-11-18T01:28:03.543596+00:00"
+    },
+    "branch": "秘术师",
+    "trait": "攻击造成法术伤害，在找不到攻击目标时可以将攻击能量储存起来之后一齐发射（最多3个）",
+    "branch_notes": [
+      "可对空。 能量储存与攻击占用相同的攻击间隔：在进行攻击判定时，若范围内存在有效目标，则进行普通攻击；若无有效目标且能量储存数未满，则改为储存一份攻击能量（属于攻击行为）；仅没有有效目标，且能量储存数已满的情况下才进入待机状态。 攻击被打断且弹道未能成功生成的情况下，储存的能量不会被消耗。 由储存能量形成的弹道造成攻击力100%的法术普通伤害"
+    ],
+    "talent_notes": {
+      "第一天赋": [
+        "于每次计算伤害时检查目标是否处于阻挡/被阻挡状态（阻挡有敌人的单位亦能触发此效果）；伤害提升方式为提升攻击力倍率（非伤害倍率）。"
+      ]
+    },
+    "skill": {
+      "id": "skchr_hamoni_1",
+      "name": "轻巧舞步",
+      "description_m3": "攻击范围改变，攻击间隔大幅度缩短(*0.2)，每次攻击造成相当于攻击力50%的法术伤害",
+      "notes": [],
+      "footnotes": []
+    },
+    "module": {
+      "id": "uniequip_002_hamoni",
+      "name": "情报人员资料夹",
+      "level": 3,
+      "stage_changes_before_potential": {
+        "1": "特性更新：攻击造成法术伤害，在找不到攻击目标时可以将攻击能量储存起来之后一齐发射（最多4个）",
+        "2": "天赋【不期而至】更新 攻击被阻挡的敌人造成伤害提升20%",
+        "3": "天赋【不期而至】更新 攻击被阻挡的敌人造成伤害提升22%"
+      }
+    }
+  },
+  "events": [
+    {
+      "input": {
+        "kind": "stationary_battle",
+        "entry": "deploy",
+        "frame": 0,
+        "end_frame": 600,
+        "rows": 5,
+        "cols": 7,
+        "placement": {
+          "row": 2,
+          "col": 1,
+          "direction": "RIGHT",
+          "spine_view": "Front",
+          "z": -0.5
+        },
+        "blocker": {
+          "position": [
+            2,
+            3
+          ],
+          "capacity": 1,
+          "mode": "WALK",
+          "first_search_frame": 0,
+          "withdraw_frame": 310
+        },
+        "targets": [
+          {
+            "id": "前靶",
+            "prefab": "enemy_1006_shield",
+            "motion_mode": "WALK",
+            "row": 2,
+            "col": 3,
+            "radius": 0.18,
+            "route_remaining": 1,
+            "res": 0,
+            "hp": 6500,
+            "hit_offset": [
+              0,
+              0,
+              -0.3
+            ]
+          },
+          {
+            "id": "后靶",
+            "prefab": "enemy_1006_shield",
+            "motion_mode": "WALK",
+            "row": 2,
+            "col": 4,
+            "radius": 0.18,
+            "route_remaining": 3,
+            "res": 0,
+            "hp": 1400,
+            "hit_offset": [
+              0,
+              0,
+              -0.3
+            ]
+          }
+        ]
+      },
+      "result": {
+        "status": "eligible_targets_defeated",
+        "through_frame": 374,
+        "hp_q32": {
+          "前靶": 0,
+          "后靶": 0
+        },
+        "events": [
+          {
+            "kind": "register_block",
+            "frame": 0,
+            "target": "前靶",
+            "used": 1
+          },
+          {
+            "kind": "deploy",
+            "frame": 0,
+            "sp": 5
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 30,
+            "sp": 6
+          },
+          {
+            "kind": "normal_attack_start",
+            "frame": 32,
+            "target": "前靶"
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 53,
+            "target": "前靶",
+            "projectile": "projectile_chr_hamoni",
+            "mount": 2,
+            "origin": [
+              1.7340736389160156,
+              2.542593836784363,
+              -0.9287367165088654
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 58,
+            "target": "前靶",
+            "packet": "normal",
+            "mount": 2,
+            "damage_q32": 8063800918000,
+            "hp_after_q32": 19853486506000
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 60,
+            "sp": 7
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 90,
+            "sp": 8
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 120,
+            "sp": 9
+          },
+          {
+            "kind": "normal_attack_start",
+            "frame": 122,
+            "target": "前靶"
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 143,
+            "target": "前靶",
+            "projectile": "projectile_chr_hamoni",
+            "mount": 2,
+            "origin": [
+              1.7340736389160156,
+              2.542593836784363,
+              -0.9287367165088654
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 148,
+            "target": "前靶",
+            "packet": "normal",
+            "mount": 2,
+            "damage_q32": 8063800918000,
+            "hp_after_q32": 11789685588000
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 150,
+            "sp": 10
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 180,
+            "sp": 11
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 210,
+            "sp": 12
+          },
+          {
+            "kind": "normal_attack_start",
+            "frame": 212,
+            "target": "前靶"
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 233,
+            "target": "前靶",
+            "projectile": "projectile_chr_hamoni",
+            "mount": 2,
+            "origin": [
+              1.7340736389160156,
+              2.542593836784363,
+              -0.9287367165088654
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 238,
+            "target": "前靶",
+            "packet": "normal",
+            "mount": 2,
+            "damage_q32": 8063800918000,
+            "hp_after_q32": 3725884670000
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 240,
+            "sp": 13
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 270,
+            "sp": 14
+          },
+          {
+            "kind": "natural_sp",
+            "frame": 300,
+            "sp": 15
+          },
+          {
+            "kind": "manual_skill_on_ready",
+            "frame": 300,
+            "sp": 0
+          },
+          {
+            "kind": "switch_mode_restart_attack",
+            "frame": 301,
+            "interrupted_start": 212,
+            "old_release_occurred": true,
+            "pre_delay_ticks": 12
+          },
+          {
+            "kind": "release_block",
+            "frame": 310,
+            "target": "前靶"
+          },
+          {
+            "kind": "select_and_release",
+            "frame": 313,
+            "target": "前靶",
+            "stored": 0
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 313,
+            "projectile": "projectile_chr_hamoni_s1",
+            "target": "前靶",
+            "mount": 2,
+            "origin": [
+              1.767807424068451,
+              2.3000407814979553,
+              -0.788698673248291
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 317,
+            "target": "前靶",
+            "packet": "primary",
+            "mount": 2,
+            "damage_q32": 3225520367200,
+            "hp_after_q32": 500364302800
+          },
+          {
+            "kind": "select_and_release",
+            "frame": 331,
+            "target": "前靶",
+            "stored": 0
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 331,
+            "projectile": "projectile_chr_hamoni_s1",
+            "target": "前靶",
+            "mount": 2,
+            "origin": [
+              1.767807424068451,
+              2.3000407814979553,
+              -0.788698673248291
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 335,
+            "target": "前靶",
+            "packet": "primary",
+            "mount": 2,
+            "damage_q32": 3225520367200,
+            "hp_after_q32": 0
+          },
+          {
+            "kind": "select_and_release",
+            "frame": 349,
+            "target": "后靶",
+            "stored": 0
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 349,
+            "projectile": "projectile_chr_hamoni_s1",
+            "target": "后靶",
+            "mount": 2,
+            "origin": [
+              1.767807424068451,
+              2.3000407814979553,
+              -0.788698673248291
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 356,
+            "target": "后靶",
+            "packet": "primary",
+            "mount": 2,
+            "damage_q32": 3225520367200,
+            "hp_after_q32": 2787433847200
+          },
+          {
+            "kind": "select_and_release",
+            "frame": 367,
+            "target": "后靶",
+            "stored": 0
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 367,
+            "projectile": "projectile_chr_hamoni_s1",
+            "target": "后靶",
+            "mount": 2,
+            "origin": [
+              1.767807424068451,
+              2.3000407814979553,
+              -0.788698673248291
+            ]
+          },
+          {
+            "kind": "projectile_hit",
+            "frame": 374,
+            "target": "后靶",
+            "packet": "primary",
+            "mount": 2,
+            "damage_q32": 3225520367200,
+            "hp_after_q32": 0
+          }
+        ],
+        "stored": 0,
+        "cycle_ticks": 18,
+        "source_frame": "deployment",
+        "conditions": [
+          "静止、等嘲讽、路线优先级无并列",
+          "角色阻挡者先于和弦与飞行中的弹体更新，靶标受击挂点固定",
+          "部署后持续普攻有效靶，技力满时在固定更新后开启一技能，切换时无旧弹在途",
+          "默认皮肤，单倍速持续对有目标的范围发动攻击，各弹独立追踪并在命中时结算"
+        ]
+      }
+    }
+  ],
+  "scope": "configuration_and_independent_combat_callbacks",
+  "projectile_assets": [
+    "projectile_chr_hamoni",
+    "projectile_chr_hamoni_ball",
+    "projectile_chr_hamoni_s1",
+    "projectile_chr_hamoni_s1_ball",
+    "projectile_chr_hamoni_s2"
+  ],
+  "unresolved_assets": []
+}

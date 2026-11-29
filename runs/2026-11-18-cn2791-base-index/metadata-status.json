@@ -1,0 +1,11 @@
+{
+  "input": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+  "new_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "supported_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+  "first_16_bytes": "94437212184b9eec7667666686eb6266",
+  "tool": "tools/index_metadata.py",
+  "status": "unsupported_by_frozen_indexer",
+  "diagnostic": "Unsupported snapshot: input SHA-256 mismatch",
+  "current_version_index": "native-index/symbols.sqlite",
+  "separate_v079_validation": "native-index/manifest.json"
+}

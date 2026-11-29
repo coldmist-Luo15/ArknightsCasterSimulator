@@ -1,0 +1,29 @@
+{
+  "frame": 7115,
+  "operator_id": "char_1046_sbell2",
+  "source": "w0-f9-a5-n0",
+  "next_required_frame": 7143,
+  "job": "压住上路使其进入火山",
+  "enemy_attack": {
+    "frame": 7104,
+    "kind": "enemy_attack_start",
+    "source": "w0-f9-a5-n0",
+    "enemy": "enemy_1041_lazerd",
+    "attack": "spell",
+    "targets": [
+      "char_1046_sbell2"
+    ],
+    "release_frame": 7111,
+    "ready_frame": 7169
+  },
+  "hit": {
+    "frame": 7115,
+    "kind": "enemy_spell_hit",
+    "source": "w0-f9-a5-n0",
+    "operator_id": "char_1046_sbell2",
+    "hp_after": 0.0,
+    "damage": 1344.1999699547887
+  },
+  "ready_again": 10791,
+  "kills": 23
+}

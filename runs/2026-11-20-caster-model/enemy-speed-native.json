@@ -1,0 +1,75 @@
+{
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "field_token": "0x4005da5",
+  "attribute_blob_offset": 42274099,
+  "attribute_blob": "01c97a000002000055c0013e0e0c0ccdcccc3d",
+  "min_attribute_float32": 0.10000000149011612,
+  "min_q32": 429496736,
+  "instructions": {
+    "attribute_declaration_and_reset": {
+      "0x431a130": "str s8, [x20, #0x18]",
+      "0x431a134": "strb w8, [x20, #0x20]",
+      "0x431a1f0": "ldr s8, [x19, #0x18]",
+      "0x431a208": "bl #0x98a6c6c",
+      "0x98a6c78": "fcvtzs x9, s0, #0x20",
+      "0x26986d4": "bl #0x431a1a8",
+      "0x26986d8": "ldr x8, [x19, #0x60]",
+      "0x26986fc": "stp x0, x1, [x8, #0x20]"
+    },
+    "modifiers_then_clamp": {
+      "0x269c3e8": "bl #0x98aa008",
+      "0x269c3f8": "bl #0x98a6ee4",
+      "0x269c404": "bl #0x98a6d98",
+      "0x269c410": "bl #0x98a6ee4",
+      "0x269c420": "bl #0x269d5dc",
+      "0x269c430": "bl #0x269d6b0",
+      "0x269c444": "bl #0x98aa15c",
+      "0x269d63c": "ldr x8, [x19, #0x70]",
+      "0x269d660": "cbz w10, #0x269d67c",
+      "0x269d67c": "ldr x8, [x19, #0x60]",
+      "0x98aa1ac": "csel x20, x20, x21, gt",
+      "0x98aa1d4": "csel x0, x19, x20, lt"
+    },
+    "read_attribute_then_multiply": {
+      "0x292fc00": "b #0x274d3b4",
+      "0x274d460": "mov w1, #6",
+      "0x274d468": "bl #0x2698f08",
+      "0x2698f84": "b #0x269c078",
+      "0x274d4a8": "bl #0x97d3094",
+      "0x274d4c8": "bl #0x98a6c6c",
+      "0x274d4d8": "bl #0x98a6ee4",
+      "0x274d4e8": "bl #0x98a6a98",
+      "0x98a6ae0": "scvtf s0, x19"
+    }
+  },
+  "cases": [
+    {
+      "base": 1.0,
+      "ratio_delta": -0.95,
+      "level_multiplier": 1.0,
+      "attribute_q32": 429496736,
+      "movement_cap": 0.10000000149011612
+    },
+    {
+      "base": 0.8,
+      "ratio_delta": -1.0,
+      "level_multiplier": 0.5,
+      "attribute_q32": 429496736,
+      "movement_cap": 0.05000000074505806
+    },
+    {
+      "base": 0.1,
+      "ratio_delta": 0,
+      "level_multiplier": 2.0,
+      "attribute_q32": 429496736,
+      "movement_cap": 0.20000000298023224
+    },
+    {
+      "base": 2.0,
+      "ratio_delta": -0.75,
+      "level_multiplier": 1.0,
+      "attribute_q32": 2147483648,
+      "movement_cap": 0.5
+    }
+  ]
+}

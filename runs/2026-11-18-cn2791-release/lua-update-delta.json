@@ -1,0 +1,35 @@
+{
+  "base_bundle": "assets/AB/Android/anon/9da5fe1703aecc8e37cff7bd6d9568d5.bin",
+  "update_reference": "anon/29783e6c311da03533d56788397b6774.bin",
+  "base_count": 391,
+  "latest_count": 411,
+  "common_count": 391,
+  "same_serialized_fields": 389,
+  "changed_serialized_fields": [
+    "dyn/gamedata/[uc]lua/feature/operation/openserverv3/openserverv3maindlg.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/definedfix.lua.bytes"
+  ],
+  "new_paths": [
+    "dyn/gamedata/[uc]lua/hotfixes/adaptivedynillustupdaterhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessassignbondidtoblackboardhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessdatabridgemultiplayerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessemotionalmanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessgamemanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessgarrisonmanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochesshelpbattlecnthotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochesshotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochesslevelenemymanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessmaingameinhelpbattlehotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessmapareamanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/autochessstepmodemanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/enemyhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/maphotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/screenshotmanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/serverhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/spineanimatorhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/stormmanagerhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/templateactivityentryhotfixer.lua.bytes",
+    "dyn/gamedata/[uc]lua/hotfixes/uicontrollerhotfixer.lua.bytes"
+  ],
+  "removed_paths": []
+}

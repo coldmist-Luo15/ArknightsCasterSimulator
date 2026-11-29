@@ -1,0 +1,232 @@
+{
+  "scope": "CN 78.0 enemy_1003_ncbow Default, after base initialization, before any later option replacement",
+  "attack": {
+    "m_FileID": 0,
+    "m_PathID": 1607977390229740109
+  },
+  "combat": {
+    "m_FileID": 0,
+    "m_PathID": -5603903004385289651
+  },
+  "resource_hash": "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+  "initialized_family": {
+    "_attack": 0,
+    "_combat": 1
+  },
+  "enum": {
+    "ATTACK": {
+      "value": 0,
+      "metadata_offset": 21022862,
+      "byte": 0
+    },
+    "COMBAT": {
+      "value": 1,
+      "metadata_offset": 21022863,
+      "byte": 2
+    },
+    "SKILL": {
+      "value": 2,
+      "metadata_offset": 21022864,
+      "byte": 4
+    },
+    "TALENT": {
+      "value": 3,
+      "metadata_offset": 21022865,
+      "byte": 6
+    },
+    "GENERAL": {
+      "value": 4,
+      "metadata_offset": 21022866,
+      "byte": 8
+    },
+    "E_NUM": {
+      "value": 5,
+      "metadata_offset": 21022867,
+      "byte": 10
+    }
+  },
+  "mask": {
+    "value": 3,
+    "metadata_offset": 21022874,
+    "byte": 6
+  },
+  "family_member_offset": 28,
+  "set_data_override": {
+    "concrete": "RangedAttack",
+    "slot": 27,
+    "id": 90314,
+    "method": "AbstractBasicAttack.DoSetData",
+    "va": "0x2e3d800",
+    "metadata_offset": 34852200
+  },
+  "windows": [
+    {
+      "method": "UnitMode.get_combat",
+      "id": 77818,
+      "address": "0x2a59cdc",
+      "operands": "ldr x0, [x0, #0x38];ret"
+    },
+    {
+      "method": "UnitMode.get_attack",
+      "id": 77820,
+      "address": "0x2a59ce4",
+      "operands": "ldr x0, [x0, #0x40];ret"
+    },
+    {
+      "method": "UnitMode.OnInit",
+      "id": 77838,
+      "address": "0x2a4ee70",
+      "operands": "ldr x21, [x19, #0x38]"
+    },
+    {
+      "method": "UnitMode.OnInit",
+      "id": 77838,
+      "address": "0x2a4eef8",
+      "operands": "mov w8, #1;str s9, [sp, #0xa8];str w8, [sp, #0xac];ldp q1, q0, [sp, #0x90];stp q1, q0, [sp, #0x70]"
+    },
+    {
+      "method": "UnitMode.OnInit",
+      "id": 77838,
+      "address": "0x2a4ef10",
+      "operands": "ldp q0, q1, [sp, #0x70];add x2, sp, #0x50;mov x0, x21;mov x1, x22;mov x3, xzr;stp q0, q1, [sp, #0x50];bl #0x255066c"
+    },
+    {
+      "method": "UnitMode.OnInit",
+      "id": 77838,
+      "address": "0x2a4ef94",
+      "operands": "ldr x21, [x19, #0x40]"
+    },
+    {
+      "method": "UnitMode.OnInit",
+      "id": 77838,
+      "address": "0x2a4f020",
+      "operands": "str wzr, [sp, #0xac];ldp q1, q0, [sp, #0x90];stp q1, q0, [sp, #0x70]"
+    },
+    {
+      "method": "UnitMode.OnInit",
+      "id": 77838,
+      "address": "0x2a4f030",
+      "operands": "ldp q0, q1, [sp, #0x70];add x2, sp, #0x30;mov x0, x21;mov x1, x22;mov x3, xzr;stp q0, q1, [sp, #0x30];bl #0x255066c"
+    },
+    {
+      "method": "Ability.SetData",
+      "id": 63059,
+      "address": "0x255068c",
+      "operands": "mov x21, x2"
+    },
+    {
+      "method": "Ability.SetData",
+      "id": 63059,
+      "address": "0x255071c",
+      "operands": "ldp q0, q1, [x21]"
+    },
+    {
+      "method": "Ability.SetData",
+      "id": 63059,
+      "address": "0x2550724",
+      "operands": "stp q0, q1, [sp]"
+    },
+    {
+      "method": "Ability.SetData",
+      "id": 63059,
+      "address": "0x255073c",
+      "operands": "ldp q1, q0, [sp];add x2, sp, #0x40;mov x0, x20;ldr x9, [x8, #0x2f0];stp q1, q0, [sp, #0x40];ldr x3, [x8, #0x2f8];mov x1, x19;blr x9"
+    },
+    {
+      "method": "AbstractBasicAttack.DoSetData",
+      "id": 90314,
+      "address": "0x2e3d82c",
+      "operands": "mov x21, x2"
+    },
+    {
+      "method": "AbstractBasicAttack.DoSetData",
+      "id": 90314,
+      "address": "0x2e3d8e4",
+      "operands": "ldp q1, q0, [x21]"
+    },
+    {
+      "method": "AbstractBasicAttack.DoSetData",
+      "id": 90314,
+      "address": "0x2e3d8f0",
+      "operands": "mov x2, sp;mov x0, x19;mov x1, x20;mov x3, xzr;stp q1, q0, [sp];bl #0x254e404"
+    },
+    {
+      "method": "AbilityStandard.DoSetData",
+      "id": 63143,
+      "address": "0x254e424",
+      "operands": "mov x21, x2"
+    },
+    {
+      "method": "AbilityStandard.DoSetData",
+      "id": 63143,
+      "address": "0x254e478",
+      "operands": "ldp q1, q0, [x21];mov x2, sp;mov x0, x19;mov x1, x20;stp q1, q0, [sp];bl #0x2550770"
+    },
+    {
+      "method": "Ability.DoSetData",
+      "id": 63060,
+      "address": "0x2550794",
+      "operands": "mov x20, x2"
+    },
+    {
+      "method": "Ability.DoSetData",
+      "id": 63060,
+      "address": "0x2550978",
+      "operands": "ldp q1, q0, [x20];mov x1, sp;mov x0, x19;stp q1, q0, [sp];bl #0x2550398"
+    },
+    {
+      "method": "Ability.set_options",
+      "id": 63051,
+      "address": "0x25503b8",
+      "operands": "mov x20, x1;mov x19, x0"
+    },
+    {
+      "method": "Ability.set_options",
+      "id": 63051,
+      "address": "0x2550414",
+      "operands": "ldp q1, q0, [x20]"
+    },
+    {
+      "method": "Ability.set_options",
+      "id": 63051,
+      "address": "0x2550424",
+      "operands": "stur q0, [x19, #0xa8];stur q1, [x19, #0x98]"
+    },
+    {
+      "method": "Ability.get_options",
+      "id": 63050,
+      "address": "0x254f738",
+      "operands": "mov x19, x8"
+    },
+    {
+      "method": "Ability.get_options",
+      "id": 63050,
+      "address": "0x254f744",
+      "operands": "mov x20, x0"
+    },
+    {
+      "method": "Ability.get_options",
+      "id": 63050,
+      "address": "0x254f78c",
+      "operands": "ldur q0, [x20, #0x98];ldur q1, [x20, #0xa8];stp q0, q1, [x19]"
+    },
+    {
+      "method": "Ability.get_familyGroup",
+      "id": 63021,
+      "address": "0x254f700",
+      "operands": "mov x8, sp;mov x0, x19;bl #0x254f720;ldr w0, [sp, #0x1c]"
+    },
+    {
+      "method": "Enemy.CanDoAbilitySpellOn",
+      "id": 76542,
+      "address": "0x2a13f20",
+      "operands": "bl #0x254f6a0;mov w1, #3"
+    },
+    {
+      "method": "Enemy.CanDoAbilitySpellOn",
+      "id": 76542,
+      "address": "0x2a13f2c",
+      "operands": "bl #0x953bccc;tbz w0, #0, #0x2a13f60"
+    }
+  ]
+}

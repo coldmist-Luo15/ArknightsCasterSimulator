@@ -1,0 +1,216 @@
+{
+  "description": "P146 普通双术，V079 原生回费时钟条件复算。按录像扣费数采用黑键 F391、林 F1051；沿用此前种子74及技能按钮。精确历史提交帧待证。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": 3,
+      "skill_level": 10
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "cost_model": "native_q32"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 391
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 711,
+      "phase": "after_tick"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "row": 3,
+      "col": 7,
+      "direction": "LEFT",
+      "frame": 1051
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 1339,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 1341,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 1964,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 2046,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 2120,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 2792,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 3334,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 3373,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 4341,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 4455,
+      "phase": "input"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 4574,
+      "phase": "input"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 5256,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 5328,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 5348,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 5814,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 6143,
+      "phase": "after_tick"
+    }
+  ],
+  "end_frame": 6560,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    1050,
+    1051,
+    1081,
+    1339,
+    1341,
+    1501,
+    1530,
+    1531,
+    1532,
+    1651,
+    1964,
+    2046,
+    3991,
+    3992,
+    3993,
+    5795,
+    5796,
+    5797,
+    5798,
+    5799,
+    5815
+  ],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true,
+  "cost_sample_frames": [
+    0,
+    299,
+    300,
+    329,
+    330,
+    331,
+    360,
+    361,
+    390,
+    391,
+    392,
+    1049,
+    1050,
+    1051,
+    1080,
+    1081
+  ],
+  "lin_hit_talent_seed": 74
+}

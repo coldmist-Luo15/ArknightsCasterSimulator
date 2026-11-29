@@ -1,0 +1,267 @@
+{
+  "build": "CN V079 / 2.7.91",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "profile": {
+    "status": "conditional_ordinary_damage_inputs",
+    "damage_type": "magical",
+    "mode": "Default",
+    "attack": 1685,
+    "attack_q32": 7237019893760,
+    "attack_terms": {
+      "level": 1400,
+      "maximum_trust": 150,
+      "potential": 0,
+      "module": 135
+    },
+    "main_scale": 1.0,
+    "stored_scale": 1.35,
+    "extra_scale": 1.35,
+    "main_projectile": "projectile_chr_ebnhlz",
+    "stored_projectile": "projectile_chr_ebnhlz_charge",
+    "extra_projectile": "projectile_chr_ebnhlz_elite",
+    "isolated_scale": 0.2,
+    "splash_scale": 0.36,
+    "talent_radius": 1.1,
+    "splash_excludes_original_target": true,
+    "hit_talent": {
+      "status": "y3_projectile_hit_attachment",
+      "template": "ebnhlz_e_003_t_2",
+      "excludes_original_from_splash": true
+    },
+    "base_hp": 6000,
+    "base_res": 0.0,
+    "ordinary_splash_receiver": true,
+    "overloaded_resistance_bonus": 30.0,
+    "conditions": [
+      "maximum_trust_bonus",
+      "active_mode_no_external_attack_modifier",
+      "receiver_uses_base_stats_except_explicit_overload"
+    ],
+    "unresolved": []
+  },
+  "reviewed_splash_receiver": {
+    "enemy": "enemy_1353_esabr_2",
+    "buffs": {
+      "CommonAbilities/Ability0": [
+        {
+          "key": "blacksteel_energy[mark]",
+          "template": "empty",
+          "from_db": 0
+        }
+      ],
+      "Talents/over_energy": [
+        {
+          "key": "over_energy_buff[effectA]",
+          "template": "empty",
+          "from_db": 0
+        },
+        {
+          "key": "over_energy_buff[effectB]",
+          "template": "empty",
+          "from_db": 0
+        },
+        {
+          "key": "act28side_over_energy_buff",
+          "template": "empty",
+          "from_db": 1
+        }
+      ]
+    },
+    "overload": {
+      "abnormalFlags": null,
+      "abnormalImmunes": null,
+      "abnormalAntis": null,
+      "abnormalCombos": null,
+      "abnormalComboImmunes": null,
+      "attributeModifiers": [
+        {
+          "attributeType": "ATTACK_SPEED",
+          "formulaItem": "ADDITION",
+          "value": 0.0,
+          "loadFromBlackboard": true,
+          "fetchBaseValueFromSourceEntity": false
+        },
+        {
+          "attributeType": "DEF",
+          "formulaItem": "FINAL_SCALER",
+          "value": 0.0,
+          "loadFromBlackboard": true,
+          "fetchBaseValueFromSourceEntity": false
+        },
+        {
+          "attributeType": "MAGIC_RESISTANCE",
+          "formulaItem": "ADDITION",
+          "value": 0.0,
+          "loadFromBlackboard": true,
+          "fetchBaseValueFromSourceEntity": false
+        }
+      ]
+    },
+    "prefab": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/enm_pfb_14.ab",
+      "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+      "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+      "root_path_id": -1874072975669728981,
+      "component_path_id": 6073587938549623083
+    }
+  },
+  "source": {
+    "equip": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]equips.ab",
+      "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+      "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "prefab": "ebnhlz_equip_2_3_p2",
+    "component_root_id": 3888428380538161514,
+    "target_family_mask": 31,
+    "projectiles": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "projectile_roots": {
+      "projectile_chr_ebnhlz": -6700611753214356746,
+      "projectile_chr_ebnhlz_logic": -3287855144173380322,
+      "projectile_chr_ebnhlz_charge": 2447343095489952379,
+      "projectile_chr_ebnhlz_charge_logic": 8665615055982016974,
+      "projectile_chr_ebnhlz_elite": 4561859746994830250,
+      "projectile_chr_ebnhlz_elite_logic": 5801735891484755323
+    }
+  },
+  "tables": {
+    "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+      "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+      "bytes": 15845352
+    },
+    "zh_CN/gamedata/excel/character_table.json": {
+      "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+      "bytes": 15587745
+    },
+    "zh_CN/gamedata/excel/battle_equip_table.json": {
+      "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+      "bytes": 5875734
+    },
+    "zh_CN/gamedata/buff_table.json": {
+      "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+      "bytes": 179395
+    },
+    "zh_CN/gamedata/battle/buff_template_data.json": {
+      "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+      "bytes": 30929934
+    }
+  },
+  "instructions": {
+    "DoAttach registers the additive buffs and family mask on the owner": {
+      "0x301bdcc": "ldr x1, [x20, #0x120]",
+      "0x301bfd0": "ldr x1, [x20, #0x120]",
+      "0x301bfd4": "str x1, [x0, #0x18]!",
+      "0x301c030": "bl #0x2626ab0",
+      "0x301c058": "ldr w2, [x20, #0x128]",
+      "0x301c074": "b #0x2754de4",
+      "0x2754ee0": "bl #0x98d3950",
+      "0x301c1b4": "bl #0x262bb4c",
+      "0x262bb4c": "mov w8, #-0x40800000",
+      "0x262bb54": "str w8, [x0, #0x28]"
+    },
+    "projectile initialization obtains attachments for its source ability family": {
+      "0x29493d4": "bl #0x2629bdc",
+      "0x2629c9c": "bl #0x2627388",
+      "0x2629cb8": "b #0x2754d18",
+      "0x29493e0": "str x1, [x0, #0x38]!"
+    },
+    "OnHitTarget applies each attachment's buff to the hit entity": {
+      "0x2939038": "bl #0x29499d8",
+      "0x2949ae0": "ldrb w8, [x20, #0x15]",
+      "0x2949ae4": "cbnz w8, #0x2949a3c",
+      "0x2949af0": "ldr x21, [x20, #0x38]",
+      "0x2949b10": "bl #0x2933254",
+      "0x2949b2c": "bl #0x262b8b0",
+      "0x262ba48": "bl #0x262b664",
+      "0x262b730": "ldr s0, [x23, #0x28]",
+      "0x262b738": "b.ge #0x262b79c",
+      "0x262b764": "ldr x5, [x23, #0x20]",
+      "0x262b788": "bl #0x2750434",
+      "0x26df9d4": "bl #0x26df51c"
+    },
+    "CheckHasEnemyInRange skips the buff owner and counts valid living map centers": {
+      "0x326a6e4": "bl #0x30e0768",
+      "0x326a804": "bl #0x431f254",
+      "0x326a890": "mov x1, x22",
+      "0x326a898": "bl #0x9b4518c",
+      "0x326a89c": "tbnz w0, #0, #0x326ab48",
+      "0x326aaa0": "bl #0x26d6974",
+      "0x326aac8": "ldr x9, [x8, #0x3c0]",
+      "0x326aad0": "blr x9",
+      "0x326aae4": "bl #0x2b5b284",
+      "0x326aaf8": "bl #0x2b5b284",
+      "0x326ab34": "bl #0x98a4df4",
+      "0x98a4e44": "fsub s0, s11, s9",
+      "0x98a4e54": "fmul s1, s1, s1",
+      "0x98a4e58": "fadd s8, s0, s1",
+      "0x98a4e6c": "bl #0x98a6c6c",
+      "0x98a4e80": "bl #0x98a6ee4",
+      "0x98a4ea0": "b #0x98a7bd8",
+      "0x326b17c": "bl #0x98a35b8"
+    },
+    "AOEDamage separately selects other receivers using float circle distance": {
+      "0x3178e18": "bl #0x431f1ac",
+      "0x3178e30": "bl #0x2b5b284",
+      "0x3178fd0": "bl #0x2a2f8fc",
+      "0x2a2fa6c": "bl #0x2b5b284",
+      "0x2a2fab8": "fsqrt s11, s0",
+      "0x2a2fad0": "bl #0x9899888",
+      "0x9899890": "fadd s1, s1, s2",
+      "0x9899898": "cset w0, ge",
+      "0x3179304": "bl #0x9b4518c",
+      "0x3179310": "cbnz w8, #0x3179474",
+      "0x3179464": "bl #0x3179498"
+    },
+    "splash target options check receiver category, motion and target-free flags": {
+      "0x2a2fae8": "bl #0x2a750c0",
+      "0x2a2faec": "tbz w0, #0, #0x2a2fbd0",
+      "0x2a750e8": "bl #0x2b7c13c",
+      "0x2a75104": "b #0x2a79340",
+      "0x2a79404": "bl #0x274e128",
+      "0x2a79408": "tbnz w0, #0, #0x2a79694",
+      "0x2a794e4": "bl #0x274eb04"
+    }
+  },
+  "model_radius_samples": [
+    {
+      "distance": 1.0,
+      "check_and_splash": [
+        true,
+        true
+      ]
+    },
+    {
+      "distance": 1.1,
+      "check_and_splash": [
+        true,
+        true
+      ]
+    },
+    {
+      "distance": 1.100005,
+      "check_and_splash": [
+        false,
+        true
+      ]
+    },
+    {
+      "distance": 1.10002,
+      "check_and_splash": [
+        false,
+        false
+      ]
+    }
+  ],
+  "scope": "同版静态指令及资源核对；半径边界样本为模型执行"
+}

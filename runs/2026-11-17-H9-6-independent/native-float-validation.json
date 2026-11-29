@@ -1,0 +1,45 @@
+{
+  "verification_layer": "frozen APK float32 conversion bytes in isolated ARM64 emulation",
+  "game_runtime_validated": false,
+  "library_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "unicorn_version": "2.1.4",
+  "fpcr": 0,
+  "seed": 171118,
+  "method_id": 220521,
+  "address": "0x950ffe8",
+  "code_sha256": "f12abb225e3739c235cb11ea250487654d7fb7e03de46df858a747b066407063",
+  "source_spans": [
+    {
+      "virtual_start": "0x950ffe8",
+      "source_virtual_start": "0x950ffe8",
+      "source_file_offset": 156303336,
+      "bytes": 24,
+      "xor": 0,
+      "source_sha256": "91296f6cf71dffed2585600b046a87c11d4dbfcf86decb9c8447e178467c96b6"
+    },
+    {
+      "virtual_start": "0x9510000",
+      "source_virtual_start": "0x9510000",
+      "source_file_offset": 156303360,
+      "bytes": 16,
+      "xor": 0,
+      "source_sha256": "6dc2b9aa0d856047389bf60e5f9c3d7ab9858f1f32649d286e8bec87ed56771c"
+    }
+  ],
+  "cases": 13073,
+  "mismatches": 0,
+  "serialized_time_step_example": {
+    "float32_bits": "0x3d088880",
+    "float_value": 0.03333330154418945,
+    "raw_fp": 143165440,
+    "runtime_time_step_confirmed": false
+  },
+  "source_hashes": {
+    "arkengine\\fixed.py": "9c3c725195e26705d016b1f7804d66b8232f642411c315bce35b8b441cba6232",
+    "tools\\verify_native_float.py": "94ac604007e39ec7b7fcd26bc7fde700ed21d3234ebf299a76ce774e5692c49b"
+  },
+  "limits": [
+    "Default ARM64 FPCR only; game FP environment not measured.",
+    "This is a numerical conversion test, not proof of actual runtime step or hotfix behavior."
+  ]
+}

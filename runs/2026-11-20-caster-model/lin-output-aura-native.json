@@ -1,0 +1,167 @@
+{
+  "build": "CN V079",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "checks": {
+    "new_mode_talent": {
+      "0x2aee900": "bl #0x2af00e0",
+      "0x2af0270": "bl #0x2f42318",
+      "0x2f425d8": "bl #0x2f3fee8",
+      "0x2f42614": "add x1, sp, #0xa4",
+      "0x2f4261c": "bl #0x2f4316c",
+      "0x2f43204": "ldr x21, [x21, #0x180]",
+      "0x2f43214": "bl #0x8f1db9c",
+      "0x2f43218": "tbz w0, #0, #0x2f43250",
+      "0x2f43220": "strb w8, [x20]",
+      "0x2f43250": "strb wzr, [x20]",
+      "0x2f43274": "b #0x8f11534",
+      "0x2f42704": "tbz w0, #0, #0x2f42848",
+      "0x2f42b20": "tbnz w23, #0, #0x2f42f54",
+      "0x2f42b24": "ldrb w8, [sp, #0xa4]",
+      "0x2f42b28": "cbz w8, #0x2f42c00",
+      "0x2f42c34": "ldr x20, [x8, #0x20]",
+      "0x2f42c40": "ldr w21, [x20, #0xb0]",
+      "0x2f42c50": "bl #0x6635f2c",
+      "0x6635f44": "cbz x19, #0x6635fc8",
+      "0x6635fc8": "mov w0, #1",
+      "0x2f42c54": "tbnz w0, #0, #0x2f42c74",
+      "0x2f42cdc": "ldr x21, [x20, #0x18]",
+      "0x2f42d18": "ldr x21, [x20, #0x18]",
+      "0x2f42d38": "mov x0, x21",
+      "0x2f42d44": "bl #0x2f4338c",
+      "0x2b58fa4": "ldr x0, [x0, #0x18]",
+      "0x2f433c4": "mov x24, x0",
+      "0x2f434d0": "mov x2, x24",
+      "0x2f434e0": "bl #0x2956f4c",
+      "0x2956f74": "mov x21, x2",
+      "0x2957048": "bl #0x9b50768",
+      "0x2957128": "mov x1, x21",
+      "0x2957130": "bl #0x9b4f3f0"
+    },
+    "parent_assignment_and_switch": {
+      "0x2f43000": "bl #0x2b59730",
+      "0x2b59730": "b #0x2b5904c",
+      "0x2b59084": "mov w1, #1",
+      "0x2b59088": "mov x0, x19",
+      "0x2b5908c": "bl #0x6665e20",
+      "0x6665e4c": "bl #0x9b3fb80",
+      "0x6665e88": "b #0x66f43e4",
+      "0x66f4454": "mov w2, #1",
+      "0x66f4458": "mov w3, #1",
+      "0x66f4460": "mov w5, wzr",
+      "0x66f446c": "bl #0x9b41020",
+      "0x2b59094": "str x0, [x20, #0xc8]!",
+      "0x2b590d0": "mov x1, x19",
+      "0x2b590d8": "bl #0x29f9514",
+      "0x29f9590": "b #0x29f8664",
+      "0x2b4ed68": "ldr x8, [x19, #0xc8]",
+      "0x2b4ed8c": "bl #0x29f9094",
+      "0x2b4eee8": "bl #0x29f9164",
+      "0x2b4eeec": "ldr x8, [x19, #0xc8]"
+    },
+    "mode_range": {
+      "0x29f895c": "tbz w0, #0, #0x29f8994",
+      "0x29f899c": "bl #0x8f1fc68",
+      "0x29f89dc": "tbz w0, #0, #0x29f8a2c",
+      "0x29f8a5c": "ldr x9, [x8, #0xc70]",
+      "0x29f8a64": "blr x9",
+      "0x29f8bc0": "str x22, [sp, #0x50]",
+      "0x29f8c08": "bl #0x2628354",
+      "0x2ae44a4": "bl #0x29d4cf0",
+      "0x2ae450c": "ldr x22, [x0, #0x20]",
+      "0x2ff85a4": "ldr x1, [x21, #0x10]",
+      "0x2ff8648": "bl #0x2a348fc",
+      "0x2a1624c": "bl #0x2a156a8",
+      "0x2a15f1c": "bl #0x44067e8",
+      "0x2a15f34": "bl #0x44068f0"
+    },
+    "receiver_finish": {
+      "0x27597d8": "bl #0x26f7454",
+      "0x27597f0": "bl #0x26f4304",
+      "0x26f4538": "bl #0x26f4a10",
+      "0x26f4ad4": "bl #0x26dfa20",
+      "0x26dfad4": "bl #0x26df51c",
+      "0x3130e9c": "bl #0x27511a0",
+      "0x26ebbc4": "bl #0x26dd190"
+    }
+  },
+  "virtuals": {
+    "Talent": {
+      "528": "get_applyTalentRangeBySkill",
+      "656": "AssignData"
+    },
+    "Character": {
+      "2672": "get_talentRange",
+      "2896": "get_defaultRangeId",
+      "3184": "GetModeRangeId"
+    }
+  },
+  "contact_callbacks": {
+    "move_force": [
+      "0x29303c4",
+      "0x2930560"
+    ],
+    "air_passability": [
+      "0x2930fb8",
+      "0x28eeebc"
+    ],
+    "obstacle": [
+      "0x29310d4",
+      "0x28ef11c"
+    ],
+    "enter": [
+      "0x2ff9f30",
+      "0x2ffaa7c"
+    ],
+    "exit": [
+      "0x2ffa22c",
+      "0x2ffab74"
+    ],
+    "validate_receiver": [
+      "0x2ff9910",
+      "0x2ff99c8"
+    ],
+    "add_buffs": [
+      "0x2ff9688",
+      "0x2750930"
+    ],
+    "remove_buffs": [
+      "0x2ff9740",
+      "0x2750e9c"
+    ],
+    "queue_enter": [
+      "0x2ffab5c",
+      "0x267d928"
+    ],
+    "deterministic_queue": [
+      "0x267dab0",
+      "0x6d34e10"
+    ],
+    "next_fixed_frame": [
+      "0x6d35038",
+      "0x2695a58"
+    ],
+    "start_coroutine": [
+      "0x660a024",
+      "0x2688634"
+    ]
+  },
+  "binding": {
+    "source": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]equips.ab",
+      "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+      "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/[uc]equips/lin_equip_2_3_p1.prefab",
+      "root_id": 2121656744117530190,
+      "script_asset_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91"
+    },
+    "range_component": "AutoLoadBoxRange",
+    "mode_talent_key": "10",
+    "target_side": 2,
+    "target_motion": 3,
+    "target_category": 1
+  },
+  "base_range": "x-1",
+  "s3_range": "x-2"
+}

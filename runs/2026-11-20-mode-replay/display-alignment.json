@@ -1,0 +1,211 @@
+{
+  "candidate": "interleaved-input-request.json",
+  "comparison": "interleaved-counter-comparison.json",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "through_frame": 5892,
+  "coincident_displays": [
+    {
+      "after": 23,
+      "pts": [
+        2159488,
+        2160032
+      ],
+      "spawn_instance": "w0-f5-a1-n0",
+      "stage_spawn_frame": 5075,
+      "model_direct_hit_frame": 5073,
+      "signal": "左上右门地影、林群攻命中和23杀同一张首次可见"
+    },
+    {
+      "after": 24,
+      "pts": [
+        2217152,
+        2217680
+      ],
+      "spawn_instance": "w0-f5-a13-n0",
+      "stage_spawn_frame": 5137,
+      "model_direct_hit_frame": 5133,
+      "signal": "左上左门斧手地影、林群攻命中和24杀同一张首次可见"
+    }
+  ],
+  "direct_hit_elapsed": [
+    {
+      "counts": [
+        23,
+        24
+      ],
+      "video_ticks": [
+        60.06,
+        64.08
+      ],
+      "model_ticks": 60
+    },
+    {
+      "counts": [
+        24,
+        26
+      ],
+      "video_ticks": [
+        57.06,
+        59.04
+      ],
+      "model_ticks": 60
+    },
+    {
+      "counts": [
+        23,
+        26
+      ],
+      "video_ticks": [
+        118.11,
+        122.13
+      ],
+      "model_ticks": 120
+    }
+  ],
+  "offset_intersections": [
+    {
+      "first": 1,
+      "last": 18,
+      "inclusive_uniform_frame_offsets": [
+        0,
+        0
+      ]
+    },
+    {
+      "first": 19,
+      "last": 27,
+      "inclusive_uniform_frame_offsets": [
+        3,
+        3
+      ]
+    },
+    {
+      "first": 19,
+      "last": 29,
+      "inclusive_uniform_frame_offsets": []
+    },
+    {
+      "first": 1,
+      "last": 32,
+      "inclusive_uniform_frame_offsets": []
+    }
+  ],
+  "offset_scope": "仅检验同一整数平移能否落在所有闭区间内。满费后窗口为出场锚点和倍速导出的向外取整区间；命中窗内亦不能证实固定 UI 延迟。",
+  "outside": [
+    {
+      "count": 22,
+      "model_tick": 4893,
+      "display": [
+        4895,
+        4898
+      ]
+    },
+    {
+      "count": 24,
+      "model_tick": 5133,
+      "display": [
+        5136,
+        5138
+      ]
+    },
+    {
+      "count": 25,
+      "model_tick": 5141,
+      "display": [
+        5143,
+        5145
+      ]
+    },
+    {
+      "count": 26,
+      "model_tick": 5193,
+      "display": [
+        5194,
+        5196
+      ]
+    },
+    {
+      "count": 27,
+      "model_tick": 5194,
+      "display": [
+        5195,
+        5197
+      ]
+    }
+  ],
+  "at_old_display_lower_bound": [
+    [
+      5,
+      6
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      18,
+      19
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      30,
+      32
+    ]
+  ],
+  "uncompared": {
+    "first": 33,
+    "last": 40,
+    "reason": "本候选该次模拟只至 F5892，32杀"
+  },
+  "recording_step_measurement": {
+    "roi": [
+      0,
+      36,
+      1152,
+      684
+    ],
+    "method": "相邻解码画面作灰度绝对差并除以像素数",
+    "samples": [
+      {
+        "pts": 2214480,
+        "mean_abs_diff": 1.0873
+      },
+      {
+        "pts": 2215008,
+        "mean_abs_diff": 0.0247
+      },
+      {
+        "pts": 2215552,
+        "mean_abs_diff": 0.0022
+      },
+      {
+        "pts": 2216080,
+        "mean_abs_diff": 1.12
+      },
+      {
+        "pts": 2216608,
+        "mean_abs_diff": 1.1204
+      },
+      {
+        "pts": 2217152,
+        "mean_abs_diff": 1.0468
+      },
+      {
+        "pts": 2217680,
+        "mean_abs_diff": 2.5163
+      },
+      {
+        "pts": 2218224,
+        "mean_abs_diff": 5.3417
+      }
+    ]
+  }
+}

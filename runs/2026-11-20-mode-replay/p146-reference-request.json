@@ -1,0 +1,204 @@
+{
+  "description": "大眼第146P，模型种子74，以林三次就绪和两人弹道独立校验。林末次F5815帧末、黑键末次F6139帧初。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": 3,
+      "skill_level": 10
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 711,
+      "phase": "after_tick"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "row": 3,
+      "col": 7,
+      "direction": "LEFT",
+      "frame": 1050
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 1339,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 1341,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 1964,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 2046,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 2120,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 2792,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 3334,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 3373,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 4341,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 4455,
+      "phase": "input"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 4574,
+      "phase": "input"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 5256,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 5328,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 5349,
+      "phase": "input"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 5815,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 6139,
+      "phase": "input"
+    }
+  ],
+  "end_frame": 6560,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    1050,
+    1051,
+    1081,
+    1339,
+    1341,
+    1501,
+    1530,
+    1531,
+    1532,
+    1651,
+    1964,
+    2046,
+    3991,
+    3992,
+    3993,
+    5795,
+    5796,
+    5797,
+    5798,
+    5799,
+    5815
+  ],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true,
+  "cost_sample_frames": [
+    1049,
+    1050,
+    1051,
+    1080,
+    1081
+  ],
+  "lin_hit_talent_seed": 74
+}

@@ -1,0 +1,169 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "image": "late-panel-ordinary-volley.jpg",
+  "observations": [
+    {
+      "event": "third_skill_previous_kill_33",
+      "pts": [
+        2779840,
+        2780384
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a3-n1",
+          "estimated": [
+            5891.04,
+            5893.08
+          ]
+        },
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            5889.91,
+            5893.93
+          ]
+        }
+      ],
+      "estimated_frames": [
+        5891,
+        5894
+      ]
+    },
+    {
+      "event": "first_stored_ball",
+      "pts": [
+        2792656,
+        2793184
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a3-n1",
+          "estimated": [
+            5915.07,
+            5917.08
+          ]
+        },
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            5913.94,
+            5917.93
+          ]
+        }
+      ],
+      "estimated_frames": [
+        5915,
+        5918
+      ]
+    },
+    {
+      "event": "second_stored_ball",
+      "pts": [
+        2824160,
+        2824688
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            6001.06,
+            6005.02
+          ]
+        }
+      ],
+      "estimated_frames": [
+        6001,
+        6006
+      ]
+    },
+    {
+      "event": "third_stored_ball",
+      "pts": [
+        2841776,
+        2842304
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            6067.12,
+            6071.08
+          ]
+        }
+      ],
+      "estimated_frames": [
+        6067,
+        6072
+      ]
+    },
+    {
+      "event": "ordinary_volley_in_flight",
+      "pts": [
+        2858320,
+        2858864
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            6129.16,
+            6133.18
+          ]
+        }
+      ],
+      "estimated_frames": [
+        6129,
+        6134
+      ]
+    },
+    {
+      "event": "ordinary_volley_hits_axe_while_panel_ready",
+      "pts": [
+        2863120,
+        2863664
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            6132.796,
+            6136.762
+          ]
+        }
+      ],
+      "estimated_frames": [
+        6132,
+        6137
+      ]
+    },
+    {
+      "event": "skill_panel_closed",
+      "pts": [
+        2874880,
+        2875408
+      ],
+      "anchor_estimates": [
+        {
+          "anchor": "w0-f5-a4-n0",
+          "estimated": [
+            6137.206,
+            6142.948
+          ]
+        }
+      ],
+      "estimated_frames": [
+        6137,
+        6143
+      ]
+    }
+  ],
+  "scope": "按可见红光和命中环记录。斧手受击前能分别看到三颗已存红光；发射后多条红色光轨靠拢，无法仅凭一张图精数每一枚主弹或储能弹。第33杀显示之后开始储能，最先一次红星出现在黑键身侧；未辨认出这次击破附近有向蓝门出膛的红弹。",
+  "user_review_at_kill_33": {
+    "source": "第146P原片，用户复看片段后确认",
+    "image": "kill33-muzzle.jpg",
+    "video_seconds": [173.65, 174.0],
+    "first_visible_hit_pts": 2780384,
+    "observation": "黑键已对窃贼起手，普攻取消，未发出普通弹，随后转身储能。"
+  }
+}

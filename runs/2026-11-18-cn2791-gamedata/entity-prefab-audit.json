@@ -1,0 +1,93 @@
+{
+  "community_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "catalog_version": "26-11-13-06-37-23-89286612",
+  "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+  "mapped_assets": 202242,
+  "mapped_bundles": 15826,
+  "official_catalog": 15827,
+  "verified_local_catalog_names_and_sizes": 15827,
+  "local_dat_containers": 1118,
+  "extra_official": "2a7d87762a96cd779cd81028335beed3.idx",
+  "verified_prefab_bundles": 516,
+  "verified_prefab_assets": 3650,
+  "counts_by_group": {
+    "enemy": {
+      "total": 2234,
+      "direct": 2211
+    },
+    "nonobtainable_char": {
+      "total": 30,
+      "direct": 30
+    },
+    "obtainable_char": {
+      "total": 438,
+      "direct": 438
+    },
+    "patch_char": {
+      "total": 2,
+      "direct": 2
+    },
+    "token": {
+      "total": 74,
+      "direct": 74
+    },
+    "trap": {
+      "total": 895,
+      "direct": 895
+    }
+  },
+  "missing_direct_enemies": [
+    "enemy_10092_hlslp_1",
+    "enemy_10092_hlslp_2",
+    "enemy_10092_hlslp_3",
+    "enemy_1177_dufrbl_2",
+    "enemy_1294_duchns_2",
+    "enemy_2001_duckmi_2",
+    "enemy_2002_bearmi_2",
+    "enemy_2034_sythef_2",
+    "enemy_2085_skzjxd_2",
+    "enemy_2157_shadvr_1",
+    "enemy_2157_shadvr_2",
+    "enemy_8007_eltrsm_2",
+    "enemy_8010_mcnist_2",
+    "enemy_8011_mcndog_2",
+    "enemy_8016_misery_1",
+    "enemy_8016_misery_2",
+    "enemy_8016_misery_3",
+    "enemy_8018_etouch_1",
+    "enemy_8018_etouch_2",
+    "enemy_8018_etouch_3",
+    "enemy_8019_pollut_3",
+    "enemy_9013_acstmk_2",
+    "enemy_9017_achunt_2"
+  ],
+  "explicit_enemy_prefab_keys": 2238,
+  "undefined_enemy_prefab_key_rows": 263,
+  "enemies_with_explicit_prefab": 2234,
+  "map_refs_for_missing_direct_enemies": 77,
+  "map_refs_useDb": {
+    "True": 77
+  },
+  "map_refs_with_prefab_override": 0,
+  "missing_direct_referenced_in_map": [
+    "enemy_10092_hlslp_1",
+    "enemy_10092_hlslp_2",
+    "enemy_10092_hlslp_3",
+    "enemy_1177_dufrbl_2",
+    "enemy_1294_duchns_2",
+    "enemy_2157_shadvr_1",
+    "enemy_2157_shadvr_2",
+    "enemy_8007_eltrsm_2",
+    "enemy_8010_mcnist_2",
+    "enemy_8011_mcndog_2",
+    "enemy_8016_misery_1",
+    "enemy_8016_misery_2",
+    "enemy_8016_misery_3",
+    "enemy_8018_etouch_1",
+    "enemy_8018_etouch_2",
+    "enemy_8018_etouch_3",
+    "enemy_8019_pollut_3",
+    "enemy_9013_acstmk_2",
+    "enemy_9017_achunt_2"
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "lib": "runs\\2026-11-18-cn2791-base-index\\extracted\\lib\\arm64-v8a\\libil2cpp.so",
+  "coroutine_release_evidence": "../2026-11-19-mode-replay/attack-entry.json",
+  "projectile_prefabs": "../2026-11-19-wave-schedule/result.json#/ordinary_projectiles/prefabs",
+  "conditions": [
+    "actual ordinary enemy allocated on an earlier frame, fresh projectile allocation, no UID overflow or save-state restore",
+    "no target loss, external transform write, collision interception or speed/lifecycle modifier"
+  ],
+  "movement1_jump": {
+    "table": "0x9d87205",
+    "index": 0,
+    "entry": 121,
+    "dst": "0x2e5a6a4"
+  },
+  "radius": {
+    "va": "0x9d7e6cc",
+    "bytes": "cdcccc3d",
+    "value": 0.10000000149011612
+  },
+  "evidence": {
+    "allocate_order": {
+      "read": "BObject.OnAllocate increments one shared unsigned counter before registering. Both Unit and Projectile delegate to the same allocation code.",
+      "rows": [
+        [
+          "0x26d7240",
+          "0x26d7240",
+          "090140b9",
+          "ldr w9, [x8]"
+        ],
+        [
+          "0x26d7244",
+          "0x26d7244",
+          "29050011",
+          "add w9, w9, #1"
+        ],
+        [
+          "0x26d7248",
+          "0x26d7248",
+          "090100b9",
+          "str w9, [x8]"
+        ],
+        [
+          "0x26d724c",
+          "0x26d724c",
+          "691a00b9",
+          "str w9, [x19, #0x18]"
+        ],
+        [
+          "0x26d7274",
+          "0x26d7274",
+          "3d9efe17",
+          "b #0x267eb68"
+        ],
+        [
+          "0x2b52a1c",
+          "0x2b52a1c",
+          "f311ee17",
+          "b #0x26d71e8"
+        ],
+        [
+          "0x29401ac",
+          "0x29401ac",
+          "0f5cf697",
+          "bl #0x26d71e8"
+        ],
+        [
+          "0x267ec08",
+          "0x267ec08",
+          "58ce0a14",
+          "b #0x2932568"
+        ],
+        [
+          "0x29325dc",
+          "0x29325dc",
+          "85f45695",
+          "bl #0x7eef7f0"
+        ]
+      ]
+    },
+    "registry_order": {
+      "read": "Register compares the new object against prior entries, inserts before first equal or larger UID, or appends. BObject.CompareTo takes unsigned instanceUid from 0x18.",
+      "rows": [
+        [
+          "0x7eef888",
+          "0x7eef888",
+          "c69ed897",
+          "bl #0x75173a0"
+        ],
+        [
+          "0x7eef918",
+          "0x7eef918",
+          "e10317aa",
+          "mov x1, x23"
+        ],
+        [
+          "0x7eef91c",
+          "0x7eef91c",
+          "00013fd6",
+          "blr x8"
+        ],
+        [
+          "0x7eef920",
+          "0x7eef920",
+          "1f000071",
+          "cmp w0, #0"
+        ],
+        [
+          "0x7eef924",
+          "0x7eef924",
+          "2d040054",
+          "b.le #0x7eef9a8"
+        ],
+        [
+          "0x7eef92c",
+          "0x7eef92c",
+          "b5060011",
+          "add w21, w21, #1"
+        ],
+        [
+          "0x7eef980",
+          "0x7eef980",
+          "000d098b",
+          "add x0, x8, x9, lsl #3"
+        ],
+        [
+          "0x7eef9f8",
+          "0x7eef9f8",
+          "91a4d817",
+          "b #0x7518c3c"
+        ],
+        [
+          "0x26d69dc",
+          "0x26d69dc",
+          "f30301aa",
+          "mov x19, x1"
+        ],
+        [
+          "0x26d69e0",
+          "0x26d69e0",
+          "f40300aa",
+          "mov x20, x0"
+        ],
+        [
+          "0x26d6a30",
+          "0x26d6a30",
+          "881a40b9",
+          "ldr w8, [x20, #0x18]"
+        ],
+        [
+          "0x26d6a40",
+          "0x26d6a40",
+          "611a40b9",
+          "ldr w1, [x19, #0x18]"
+        ],
+        [
+          "0x26d6a44",
+          "0x26d6a44",
+          "b7aaa895",
+          "bl #0x9101520"
+        ],
+        [
+          "0x9101520",
+          "0x9101520",
+          "080040b9",
+          "ldr w8, [x0]"
+        ],
+        [
+          "0x9101524",
+          "0x9101524",
+          "1f01016b",
+          "cmp w8, w1"
+        ],
+        [
+          "0x9101528",
+          "0x9101528",
+          "62000054",
+          "b.hs #0x9101534"
+        ],
+        [
+          "0x9101534",
+          "0x9101534",
+          "e0979f1a",
+          "cset w0, hi"
+        ]
+      ]
+    },
+    "snapshot_order": {
+      "read": "Read registered count, build separate cached list of valid born objects in ascending index, then capture cached count and tick it in ascending order. Newly allocated projectile cannot join an active pass.",
+      "rows": [
+        [
+          "0x267e270",
+          "0x267e270",
+          "94d10a94",
+          "bl #0x29328c0"
+        ],
+        [
+          "0x2932960",
+          "0x2932960",
+          "86f25695",
+          "bl #0x7eef378"
+        ],
+        [
+          "0x2932970",
+          "0x2932970",
+          "f603002a",
+          "mov w22, w0"
+        ],
+        [
+          "0x29329b4",
+          "0x29329b4",
+          "f7031f2a",
+          "mov w23, wzr"
+        ],
+        [
+          "0x29329c4",
+          "0x29329c4",
+          "e103172a",
+          "mov w1, w23"
+        ],
+        [
+          "0x29329c8",
+          "0x29329c8",
+          "8ff25695",
+          "bl #0x7eef404"
+        ],
+        [
+          "0x29329d4",
+          "0x29329d4",
+          "ec8ff697",
+          "bl #0x26d6984"
+        ],
+        [
+          "0x2932a5c",
+          "0x2932a5c",
+          "0a1b00b9",
+          "str w10, [x24, #0x18]"
+        ],
+        [
+          "0x2932a60",
+          "0x2932a60",
+          "190c02f8",
+          "str x25, [x0, #0x20]!"
+        ],
+        [
+          "0x2932aa4",
+          "0x2932aa4",
+          "f7060011",
+          "add w23, w23, #1"
+        ],
+        [
+          "0x2932aa8",
+          "0x2932aa8",
+          "df02176b",
+          "cmp w22, w23"
+        ],
+        [
+          "0x2932aac",
+          "0x2932aac",
+          "61f8ff54",
+          "b.ne #0x29329b8"
+        ],
+        [
+          "0x2932ab0",
+          "0x2932ab0",
+          "800e40f9",
+          "ldr x0, [x20, #0x18]"
+        ],
+        [
+          "0x2932ab8",
+          "0x2932ab8",
+          "171840b9",
+          "ldr w23, [x0, #0x18]"
+        ],
+        [
+          "0x2932ad4",
+          "0x2932ad4",
+          "f5031f2a",
+          "mov w21, wzr"
+        ],
+        [
+          "0x2932adc",
+          "0x2932adc",
+          "e103152a",
+          "mov w1, w21"
+        ],
+        [
+          "0x2932ae0",
+          "0x2932ae0",
+          "30922f95",
+          "bl #0x75173a0"
+        ],
+        [
+          "0x2932b08",
+          "0x2932b08",
+          "097941f9",
+          "ldr x9, [x8, #0x2f0]"
+        ],
+        [
+          "0x2932b10",
+          "0x2932b10",
+          "20013fd6",
+          "blr x9"
+        ],
+        [
+          "0x2932b14",
+          "0x2932b14",
+          "b5060011",
+          "add w21, w21, #1"
+        ],
+        [
+          "0x2932b18",
+          "0x2932b18",
+          "ff02156b",
+          "cmp w23, w21"
+        ]
+      ]
+    },
+    "character_release_and_projectile": {
+      "read": "Attack on this path releases in the deterministic coroutine pass; see attack-entry.json. SimpleProjectile has no movement on its LateTick. Enemy MoveController.OnTick executes in its previous (lower UID) normal tick.",
+      "rows": [
+        [
+          "0x267e438",
+          "0x267e438",
+          "03b0ff97",
+          "bl #0x266a444"
+        ],
+        [
+          "0x267e4d8",
+          "0x267e4d8",
+          "9cd10a94",
+          "bl #0x2932b48"
+        ],
+        [
+          "0x26d72e0",
+          "0x26d72e0",
+          "c0035fd6",
+          "ret "
+        ],
+        [
+          "0x2b105bc",
+          "0x2b105bc",
+          "e883f897",
+          "bl #0x293155c"
+        ],
+        [
+          "0x2684230",
+          "0x2684230",
+          "c9470b94",
+          "bl #0x2956154"
+        ],
+        [
+          "0x2684304",
+          "0x2684304",
+          "ceef0a94",
+          "bl #0x294023c"
+        ]
+      ]
+    },
+    "target_sample_and_first_movement": {
+      "read": "Entry checks startup; pinned active variants have zero delay. Move type 1 resolves virtual slot 24 and caches current target mount mapPositionV3.",
+      "rows": [
+        [
+          "0x2e5a430",
+          "0x2e5a430",
+          "2a1a188c",
+          "bl #0x2e5acf8"
+        ],
+        [
+          "0x2e5a434",
+          "0x2e5a434",
+          "3808182e",
+          "tbz w0, #0, #0x2e5a638"
+        ],
+        [
+          "0x2e5add4",
+          "0x2e5add4",
+          "3e3ab18d",
+          "bl #0x98a366c"
+        ],
+        [
+          "0x2e5add8",
+          "0x2e5add8",
+          "d818182e",
+          "tbz w0, #0, #0x2e5adf0"
+        ],
+        [
+          "0x2e5adf0",
+          "0x2e5adf0",
+          "3818984a",
+          "mov w0, #1"
+        ],
+        [
+          "0x2e5a480",
+          "0x2e5a480",
+          "101d1849",
+          "sub w8, w8, #1"
+        ],
+        [
+          "0x2e5a48c",
+          "0x2e5a48c",
+          "71611ba8",
+          "adrp x9, #0x9d87000"
+        ],
+        [
+          "0x2e5a490",
+          "0x2e5a490",
+          "310d1089",
+          "add x9, x9, #0x205"
+        ],
+        [
+          "0x2e5a4a4",
+          "0x2e5a4a4",
+          "33717020",
+          "ldrb w11, [x9, x8]"
+        ],
+        [
+          "0x2e5a4a8",
+          "0x2e5a4a8",
+          "52111393",
+          "add x10, x10, x11, lsl #2"
+        ],
+        [
+          "0x2e5a6bc",
+          "0x2e5a6bc",
+          "117959e1",
+          "ldr x9, [x8, #0x2c0]"
+        ],
+        [
+          "0x2e5a6c4",
+          "0x2e5a6c4",
+          "381927ce",
+          "blr x9"
+        ],
+        [
+          "0x2e5a6dc",
+          "0x2e5a6dc",
+          "789e1335",
+          "stp s0, s1, [x19, #0x5c]"
+        ],
+        [
+          "0x2e5a6e0",
+          "0x2e5a6e0",
+          "7a7e18a5",
+          "str s2, [x19, #0x64]"
+        ],
+        [
+          "0x293bd60",
+          "0x294bd60",
+          "94d6e78f",
+          "bl #0x292f790"
+        ],
+        [
+          "0x293bd70",
+          "0x294bd70",
+          "cad6e78f",
+          "bl #0x292f8b8"
+        ]
+      ]
+    },
+    "reach_radius": {
+      "read": "For move type 1 load cached 3D target and read back position, call MathUtil.CheckDistance at default radius binary32 0.1. Type 9 branches elsewhere.",
+      "rows": [
+        [
+          "0x2e5bf34",
+          "0x2e5bf34",
+          "70b658a1",
+          "ldr w8, [x19, #0xac]"
+        ],
+        [
+          "0x2e5bf40",
+          "0x2e5bf40",
+          "0c611be8",
+          "adrp x20, #0x9d7e000"
+        ],
+        [
+          "0x2e5bf44",
+          "0x2e5bf44",
+          "073d1869",
+          "cmp w8, #9"
+        ],
+        [
+          "0x2e5bf48",
+          "0x2e5bf48",
+          "b91a184c",
+          "b.ne #0x2e5bf9c"
+        ],
+        [
+          "0x2e5bf9c",
+          "0x2e5bf9c",
+          "70be5335",
+          "ldp s8, s9, [x19, #0x5c]"
+        ],
+        [
+          "0x2e5bfa0",
+          "0x2e5bfa0",
+          "727e58a5",
+          "ldr s10, [x19, #0x64]"
+        ],
+        [
+          "0x2e5bfac",
+          "0x2e5bfac",
+          "9b6df38f",
+          "bl #0x29395b8"
+        ],
+        [
+          "0x2e5bfcc",
+          "0x2e5bfcc",
+          "9ed65ea5",
+          "ldr s6, [x20, #0x6cc]"
+        ],
+        [
+          "0x2e5bfec",
+          "0x2e5bfec",
+          "b63bb18d",
+          "bl #0x98a4ea4"
+        ]
+      ]
+    }
+  },
+  "slots": [
+    [
+      "SimpleProjectile",
+      10908,
+      27,
+      "Projectile.OnTick"
+    ],
+    [
+      "SimpleProjectile",
+      10908,
+      28,
+      "BObject.OnLateTick"
+    ],
+    [
+      "Enemy",
+      11539,
+      27,
+      "Enemy.OnTick"
+    ],
+    [
+      "AdvancedMovement",
+      12836,
+      20,
+      "AdvancedMovement.DoCheckReached"
+    ],
+    [
+      "AdvancedMovement",
+      12836,
+      23,
+      "AdvancedMovement.DoCheckReachedInternal"
+    ],
+    [
+      "AdvancedMovement",
+      12836,
+      24,
+      "BasicMovement.GetTraceTargetMapPosition"
+    ]
+  ]
+}

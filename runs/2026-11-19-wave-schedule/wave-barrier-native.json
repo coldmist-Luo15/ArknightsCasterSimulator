@@ -1,0 +1,608 @@
+{
+  "source": "runs\\2026-11-18-cn2791-base-index\\extracted\\lib\\arm64-v8a\\libil2cpp.so",
+  "sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "columns": [
+    "va",
+    "file_offset",
+    "stored_word",
+    "xor",
+    "instruction"
+  ],
+  "natural_clock": "Ordinary projectile hits in OBJECTS precede same-frame wave polling in COROUTINES.",
+  "epsilon": {
+    "va": "0x9d8c254",
+    "value": -9.999999747378752e-06
+  },
+  "deal_wave_state_targets": [
+    "0x29bb890",
+    "0x29bbae0",
+    "0x29bb878",
+    "0x29bb7d8",
+    "0x29bb7d8",
+    "0x29bbbf4"
+  ],
+  "evidence": {
+    "fragment_count": {
+      "meaning": "Ordinary queue adds expanded count for SPAWN and explicit PREVIEW, or one for DISPLAY. Auto-preview and display use new ActionData with default false block flag. Executors invoke callback before fixed yield; each flagged callback subtracts one, and a subsequent fixed update checks counter >0.",
+      "words": [
+        [
+          "0x29b339c",
+          "0x29b339c",
+          "88d24039",
+          "0x0",
+          "ldrb w8, [x20, #0x34]"
+        ],
+        [
+          "0x29b33a4",
+          "0x29b33a4",
+          "680240b9",
+          "0x0",
+          "ldr w8, [x19]"
+        ],
+        [
+          "0x29b33a8",
+          "0x29b33a8",
+          "892240b9",
+          "0x0",
+          "ldr w9, [x20, #0x20]"
+        ],
+        [
+          "0x29b33ac",
+          "0x29b33ac",
+          "2801080b",
+          "0x0",
+          "add w8, w9, w8"
+        ],
+        [
+          "0x29b3548",
+          "0x29b3548",
+          "88d24039",
+          "0x0",
+          "ldrb w8, [x20, #0x34]"
+        ],
+        [
+          "0x29b3554",
+          "0x29b3554",
+          "08050011",
+          "0x0",
+          "add w8, w8, #1"
+        ],
+        [
+          "0x44026e0",
+          "0x44026e0",
+          "08500039",
+          "0x0",
+          "strb w8, [x0, #0x14]"
+        ],
+        [
+          "0x44026e4",
+          "0x44026e4",
+          "082000b9",
+          "0x0",
+          "str w8, [x0, #0x20]"
+        ],
+        [
+          "0x44026e8",
+          "0x44026e8",
+          "08780139",
+          "0x0",
+          "strb w8, [x0, #0x5e]"
+        ],
+        [
+          "0x29bd15c",
+          "0x29bd15c",
+          "69e5ff97",
+          "0x0",
+          "bl #0x29b6700"
+        ],
+        [
+          "0x29bd340",
+          "0x29bd340",
+          "681a40f9",
+          "0x0",
+          "ldr x8, [x19, #0x30]"
+        ],
+        [
+          "0x29bd358",
+          "0x29bd358",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x29bd37c",
+          "0x29bd37c",
+          "018c01f8",
+          "0x0",
+          "str x1, [x0, #0x18]!"
+        ],
+        [
+          "0x29bf884",
+          "0x29bf884",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x29c04bc",
+          "0x29c04bc",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x29b9a8c",
+          "0x29c9a8c",
+          "ddefe70f",
+          "0x18",
+          "b #0x29b79a0"
+        ],
+        [
+          "0x29b7a0c",
+          "0x29b7a0c",
+          "88d24039",
+          "0x0",
+          "ldrb w8, [x20, #0x34]"
+        ],
+        [
+          "0x29b7a14",
+          "0x29b7a14",
+          "682240b9",
+          "0x0",
+          "ldr w8, [x19, #0x20]"
+        ],
+        [
+          "0x29b7a18",
+          "0x29b7a18",
+          "08050051",
+          "0x0",
+          "sub w8, w8, #1"
+        ],
+        [
+          "0x29b7a1c",
+          "0x29b7a1c",
+          "682200b9",
+          "0x0",
+          "str w8, [x19, #0x20]"
+        ],
+        [
+          "0x29b9424",
+          "0x29c9424",
+          "07191869",
+          "0x18",
+          "cmp w8, #0"
+        ],
+        [
+          "0x29b9428",
+          "0x29c9428",
+          "f8cf8702",
+          "0x18",
+          "cset w0, gt"
+        ],
+        [
+          "0x29bc78c",
+          "0x29bc78c",
+          "ce63f397",
+          "0x0",
+          "bl #0x26956c4"
+        ]
+      ]
+    },
+    "wave_managed_list": {
+      "meaning": "Regular managed counted active enemies enter wave list +0xc0 unless dontBlockWave is set. Final list +0xc8 is separate. Ordinary destruction removes from +0xc0 immediately in Scheduler._OnUnitDestroyed (see ordinary-exit-native.json); explicit MarkEnemyKilled also removes there. An unmodified default game mode uses list count > 0.",
+      "words": [
+        [
+          "0x29bcff0",
+          "0x29bcff0",
+          "28704139",
+          "0x0",
+          "ldrb w8, [x1, #0x5c]"
+        ],
+        [
+          "0x29bcff4",
+          "0x29bcff4",
+          "48010034",
+          "0x0",
+          "cbz w8, #0x29bd01c"
+        ],
+        [
+          "0x29bcff8",
+          "0x29bcff8",
+          "36008052",
+          "0x0",
+          "mov w22, #1"
+        ],
+        [
+          "0x29bd1ec",
+          "0x29bd1ec",
+          "28504039",
+          "0x0",
+          "ldrb w8, [x1, #0x14]"
+        ],
+        [
+          "0x29bd1f8",
+          "0x29bd1f8",
+          "99cbff97",
+          "0x0",
+          "bl #0x29b005c"
+        ],
+        [
+          "0x29bd1fc",
+          "0x29bd1fc",
+          "200a0037",
+          "0x0",
+          "tbnz w0, #0, #0x29bd340"
+        ],
+        [
+          "0x29bd22c",
+          "0x29bd22c",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x29bd230",
+          "0x29bd230",
+          "80080036",
+          "0x0",
+          "tbz w0, #0, #0x29bd340"
+        ],
+        [
+          "0x29bd23c",
+          "0x29bd23c",
+          "36040035",
+          "0x0",
+          "cbnz w22, #0x29bd2c0"
+        ],
+        [
+          "0x29bd240",
+          "0x29bd240",
+          "966240f9",
+          "0x0",
+          "ldr x22, [x20, #0xc0]"
+        ],
+        [
+          "0x29bd2c0",
+          "0x29bd2c0",
+          "946640f9",
+          "0x0",
+          "ldr x20, [x20, #0xc8]"
+        ],
+        [
+          "0x29b8bc0",
+          "0x29c8bc0",
+          "987a58e1",
+          "0x18",
+          "ldr x0, [x20, #0xc0]"
+        ],
+        [
+          "0x29b8bd0",
+          "0x29c8bd0",
+          "db9a358d",
+          "0x18",
+          "bl #0x75196dc"
+        ],
+        [
+          "0x29b8be4",
+          "0x29c8be4",
+          "e9c2df8c",
+          "0x18",
+          "bl #0x5baf7a8"
+        ],
+        [
+          "0x29b7aa8",
+          "0x29b7aa8",
+          "886240f9",
+          "0x0",
+          "ldr x8, [x20, #0xc0]"
+        ],
+        [
+          "0x29b7ab0",
+          "0x29b7ab0",
+          "171940b9",
+          "0x0",
+          "ldr w23, [x8, #0x18]"
+        ],
+        [
+          "0x29b7ab8",
+          "0x29b7ab8",
+          "ff020071",
+          "0x0",
+          "cmp w23, #0"
+        ],
+        [
+          "0x29b7abc",
+          "0x29b7abc",
+          "f3d79f1a",
+          "0x0",
+          "cset w19, gt"
+        ],
+        [
+          "0x29b7b18",
+          "0x29b7b18",
+          "5e0e0d94",
+          "0x0",
+          "bl #0x2cfb490"
+        ],
+        [
+          "0x29b7b1c",
+          "0x29b7b1c",
+          "80000036",
+          "0x0",
+          "tbz w0, #0, #0x29b7b2c"
+        ],
+        [
+          "0x29b7b2c",
+          "0x29b7b2c",
+          "60020012",
+          "0x0",
+          "and w0, w19, #1"
+        ],
+        [
+          "0x2cfb4dc",
+          "0x2d2b4dc",
+          "381918ac",
+          "0x18",
+          "cbz x0, #0x2cfb500"
+        ],
+        [
+          "0x2cfb500",
+          "0x2d2b500",
+          "3018984a",
+          "0x18",
+          "mov w8, #1"
+        ],
+        [
+          "0x2cfb514",
+          "0x2d2b514",
+          "d81b47ce",
+          "0x18",
+          "ret "
+        ]
+      ]
+    },
+    "outer_clock": {
+      "meaning": "Default schedule passes current and next wave. Only a non-final wave uses maxTimeWaitingForNextWave >= 0. Both variants first yield a fixed update. The old wave list clears on admission. Current postDelay and subsequent preDelay each wait at least one fixed update, including configured zero.",
+      "words": [
+        [
+          "0x29ba6e0",
+          "0x29ca6e0",
+          "790958e1",
+          "0x18",
+          "ldr x1, [x11, #0x20]"
+        ],
+        [
+          "0x29ba6e4",
+          "0x29ca6e4",
+          "101d1809",
+          "0x18",
+          "add w8, w8, #1"
+        ],
+        [
+          "0x29ba6ec",
+          "0x29ca6ec",
+          "5238184c",
+          "0x18",
+          "b.ge #0x29baaf4"
+        ],
+        [
+          "0x29ba6f8",
+          "0x29ca6f8",
+          "1a0958e1",
+          "0x18",
+          "ldr x2, [x8, #0x20]"
+        ],
+        [
+          "0x29baafc",
+          "0x29caafc",
+          "0bf9e78f",
+          "0x18",
+          "bl #0x29b2f48"
+        ],
+        [
+          "0x29bbb20",
+          "0x29cbb20",
+          "700258e1",
+          "0x18",
+          "ldr x8, [x19, #0x30]"
+        ],
+        [
+          "0x29bbb2c",
+          "0x29cbb2c",
+          "301c18ac",
+          "0x18",
+          "cbz x8, #0x29bbbb0"
+        ],
+        [
+          "0x29bbb38",
+          "0x29cbb38",
+          "300158a5",
+          "0x18",
+          "ldr s8, [x9, #0x18]"
+        ],
+        [
+          "0x29bbb58",
+          "0x29cbb58",
+          "c986a38d",
+          "0x18",
+          "bl #0x98a369c"
+        ],
+        [
+          "0x29bbb5c",
+          "0x29cbb5c",
+          "b81a182e",
+          "0x18",
+          "tbz w0, #0, #0x29bbbb0"
+        ],
+        [
+          "0x29bbb94",
+          "0x29cbb94",
+          "537eeb8f",
+          "0x18",
+          "bl #0x26954c0"
+        ],
+        [
+          "0x29bbbd8",
+          "0x29cbbd8",
+          "a37eeb8f",
+          "0x18",
+          "bl #0x26956c4"
+        ],
+        [
+          "0x269642c",
+          "0x269642c",
+          "0a000014",
+          "0x0",
+          "b #0x2696454"
+        ],
+        [
+          "0x269644c",
+          "0x269644c",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x2696450",
+          "0x2696450",
+          "00020036",
+          "0x0",
+          "tbz w0, #0, #0x2696490"
+        ],
+        [
+          "0x2695e08",
+          "0x2695e08",
+          "2919281e",
+          "0x0",
+          "fdiv s9, s9, s8"
+        ],
+        [
+          "0x2695e68",
+          "0x2695e68",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x2695e6c",
+          "0x2695e6c",
+          "c0000036",
+          "0x0",
+          "tbz w0, #0, #0x2695e84"
+        ],
+        [
+          "0x2695e78",
+          "0x2695e78",
+          "1f01096b",
+          "0x0",
+          "cmp w8, w9"
+        ],
+        [
+          "0x2695e80",
+          "0x2695e80",
+          "6b030054",
+          "0x0",
+          "b.lt #0x2695eec"
+        ],
+        [
+          "0x2695ee0",
+          "0x2695ee0",
+          "1f050071",
+          "0x0",
+          "cmp w8, #1"
+        ],
+        [
+          "0x2695ee4",
+          "0x2695ee4",
+          "08c59f1a",
+          "0x0",
+          "csinc w8, w8, wzr, gt"
+        ],
+        [
+          "0x29bb7f8",
+          "0x29cb7f8",
+          "073d1b31",
+          "0x18",
+          "stp wzr, w9, [x8, #0x18]"
+        ],
+        [
+          "0x29bb85c",
+          "0x29cb85c",
+          "381927ce",
+          "0x18",
+          "blr x9"
+        ],
+        [
+          "0x29bc054",
+          "0x29bc054",
+          "20013fd6",
+          "0x0",
+          "blr x9"
+        ],
+        [
+          "0x29b9ef8",
+          "0x29c9ef8",
+          "180958a5",
+          "0x18",
+          "ldr s0, [x8, #0x10]"
+        ],
+        [
+          "0x29b9f00",
+          "0x29c9f00",
+          "5275eb8f",
+          "0x18",
+          "bl #0x2695428"
+        ],
+        [
+          "0x29b9fb4",
+          "0x29c9fb4",
+          "180d58a5",
+          "0x18",
+          "ldr s0, [x8, #0x14]"
+        ],
+        [
+          "0x29b9fbc",
+          "0x29c9fbc",
+          "0375eb8f",
+          "0x18",
+          "bl #0x2695428"
+        ],
+        [
+          "0x2695cbc",
+          "0x2695cbc",
+          "1f050071",
+          "0x0",
+          "cmp w8, #1"
+        ],
+        [
+          "0x2695cc0",
+          "0x2695cc0",
+          "08c59f1a",
+          "0x0",
+          "csinc w8, w8, wzr, gt"
+        ],
+        [
+          "0x98a36a0",
+          "0x98a36a0",
+          "025542bd",
+          "0x0",
+          "ldr s2, [x8, #0x254]"
+        ],
+        [
+          "0x98a36a8",
+          "0x98a36a8",
+          "2020201e",
+          "0x0",
+          "fcmp s1, s0"
+        ],
+        [
+          "0x98a36ac",
+          "0x98a36ac",
+          "e0879f1a",
+          "0x0",
+          "cset w0, ls"
+        ]
+      ]
+    }
+  }
+}

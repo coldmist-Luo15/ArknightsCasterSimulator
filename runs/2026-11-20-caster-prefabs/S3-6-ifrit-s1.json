@@ -1,0 +1,858 @@
+{
+  "stage": "S3-6",
+  "deployment": {
+    "operator_id": "char_134_ifrit",
+    "row": 6,
+    "col": 3,
+    "direction": "DOWN",
+    "cost_before": 32,
+    "cost_after": 0,
+    "paid": 32,
+    "cost_units_before": 961,
+    "cost_units_after": 1,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 661,
+    "phase": "INPUT",
+    "order": 34,
+    "kind": "deployed"
+  },
+  "button": {
+    "kind": "skill",
+    "operator_id": "char_134_ifrit",
+    "frame": 1265,
+    "phase": "after_tick",
+    "sp_before": 40,
+    "sp_after": 0
+  },
+  "skill_effect_frame": 1266,
+  "skill_attack_q32": 5592047433280,
+  "interval_frames": 48,
+  "release_delay_frames": 10,
+  "relative_cast_clock": {
+    "skill_id": "skchr_ifrit_1",
+    "controller": "CastSkill",
+    "ability_scripts": [
+      "ActiveBuffAbility"
+    ],
+    "blocks_sp_while_affecting": true,
+    "events": [
+      {
+        "frame": 0,
+        "kind": "accepted_cast",
+        "origin": "supplied_successful_commit"
+      },
+      {
+        "frame": 1,
+        "kind": "active_buff_spell",
+        "buffs": [
+          "ifrit_s_1"
+        ]
+      }
+    ],
+    "unresolved": [],
+    "conditions": [
+      "successful_cast_after_object_update",
+      "uninterrupted",
+      "no_external_duration_changes",
+      "base_skill_clock_excludes_talent_module_or_stage_sp_grants"
+    ],
+    "natural_end": {
+      "spell_frame": 1,
+      "end": 602,
+      "first_recovery_tick": 603,
+      "end_phase": "objects"
+    },
+    "end_frame": 602,
+    "first_unblocked_recovery_tick": 603,
+    "recovery_basis": "natural_end"
+  },
+  "enemy_max_hp_q32": {
+    "w0-f0-a0-n0": 6657199308800,
+    "w0-f0-a0-n1": 6657199308800
+  },
+  "end_frame": 1390,
+  "scenarios": [
+    {
+      "search_residue": 0,
+      "motion_lag": 0,
+      "events": [
+        {
+          "frame": 1272,
+          "kind": "attack_begin",
+          "scheduled_hit": 1282
+        },
+        {
+          "frame": 1282,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1320,
+          "kind": "attack_begin",
+          "scheduled_hit": 1330
+        },
+        {
+          "frame": 1330,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 0,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1368,
+          "kind": "attack_begin",
+          "scheduled_hit": 1378
+        },
+        {
+          "frame": 1378,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n1",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        }
+      ],
+      "receiver_events": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 1282,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1282,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          },
+          {
+            "frame": 1330,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 0
+          },
+          {
+            "frame": 1330,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "dead"
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 1378,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1378,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          }
+        ]
+      }
+    },
+    {
+      "search_residue": 1,
+      "motion_lag": 0,
+      "events": [
+        {
+          "frame": 1270,
+          "kind": "attack_begin",
+          "scheduled_hit": 1280
+        },
+        {
+          "frame": 1280,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1318,
+          "kind": "attack_begin",
+          "scheduled_hit": 1328
+        },
+        {
+          "frame": 1328,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 0,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1366,
+          "kind": "attack_begin",
+          "scheduled_hit": 1376
+        },
+        {
+          "frame": 1376,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n1",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        }
+      ],
+      "receiver_events": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 1280,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1280,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          },
+          {
+            "frame": 1328,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 0
+          },
+          {
+            "frame": 1328,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "dead"
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 1376,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1376,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          }
+        ]
+      }
+    },
+    {
+      "search_residue": 2,
+      "motion_lag": 0,
+      "events": [
+        {
+          "frame": 1271,
+          "kind": "attack_begin",
+          "scheduled_hit": 1281
+        },
+        {
+          "frame": 1281,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1319,
+          "kind": "attack_begin",
+          "scheduled_hit": 1329
+        },
+        {
+          "frame": 1329,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 0,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1367,
+          "kind": "attack_begin",
+          "scheduled_hit": 1377
+        },
+        {
+          "frame": 1377,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n1",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        }
+      ],
+      "receiver_events": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 1281,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1281,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          },
+          {
+            "frame": 1329,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 0
+          },
+          {
+            "frame": 1329,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "dead"
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 1377,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1377,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          }
+        ]
+      }
+    },
+    {
+      "search_residue": 0,
+      "motion_lag": 1,
+      "events": [
+        {
+          "frame": 1272,
+          "kind": "attack_begin",
+          "scheduled_hit": 1282
+        },
+        {
+          "frame": 1282,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1320,
+          "kind": "attack_begin",
+          "scheduled_hit": 1330
+        },
+        {
+          "frame": 1330,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 0,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1368,
+          "kind": "attack_begin",
+          "scheduled_hit": 1378
+        },
+        {
+          "frame": 1378,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n1",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        }
+      ],
+      "receiver_events": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 1282,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1282,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          },
+          {
+            "frame": 1330,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 0
+          },
+          {
+            "frame": 1330,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "dead"
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 1378,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1378,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          }
+        ]
+      }
+    },
+    {
+      "search_residue": 1,
+      "motion_lag": 1,
+      "events": [
+        {
+          "frame": 1273,
+          "kind": "attack_begin",
+          "scheduled_hit": 1283
+        },
+        {
+          "frame": 1283,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1321,
+          "kind": "attack_begin",
+          "scheduled_hit": 1331
+        },
+        {
+          "frame": 1331,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 0,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1369,
+          "kind": "attack_begin",
+          "scheduled_hit": 1379
+        },
+        {
+          "frame": 1379,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n1",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        }
+      ],
+      "receiver_events": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 1283,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1283,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          },
+          {
+            "frame": 1331,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 0
+          },
+          {
+            "frame": 1331,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "dead"
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 1379,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1379,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          }
+        ]
+      }
+    },
+    {
+      "search_residue": 2,
+      "motion_lag": 1,
+      "events": [
+        {
+          "frame": 1271,
+          "kind": "attack_begin",
+          "scheduled_hit": 1281
+        },
+        {
+          "frame": 1281,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1319,
+          "kind": "attack_begin",
+          "scheduled_hit": 1329
+        },
+        {
+          "frame": 1329,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n0",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 0,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        },
+        {
+          "frame": 1367,
+          "kind": "attack_begin",
+          "scheduled_hit": 1377
+        },
+        {
+          "frame": 1377,
+          "kind": "line_impact",
+          "hits": [
+            {
+              "target": "w0-f0-a0-n1",
+              "damage_q32": 5592047308287,
+              "hp_after_q32": 1065152000513,
+              "burn_buildup_q32": 447363774663
+            }
+          ]
+        }
+      ],
+      "receiver_events": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 1281,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1281,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          },
+          {
+            "frame": 1329,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 0
+          },
+          {
+            "frame": 1329,
+            "kind": "buildup_blocked",
+            "element": "FIRE",
+            "reason": "dead"
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 1377,
+            "kind": "arts_hp",
+            "damage_q32": 5592047308287,
+            "hp_after_q32": 1065152000513
+          },
+          {
+            "frame": 1377,
+            "kind": "buildup",
+            "element": "FIRE",
+            "amount_q32": 447363774663,
+            "remaining_ep_q32": 3847603521337
+          }
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+        "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+        "bytes": 76571
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/excel/range_table.json": {
+        "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+        "bytes": 53865
+      }
+    },
+    "official_prefabs": {
+      "char_134_ifrit": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_134_ifrit.ab",
+        "sha256": "8eb402211a3e552b654557aeb0daaac93ad694af59df6be6a3d10df949403cfe",
+        "official_md5": "ff229ed68e8e07b3e0770db7829e369a",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_134_ifrit.prefab",
+        "root_path_id": -5384473259483269688,
+        "component_path_id": -6755416865669384760
+      },
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -8324436878011476409
+      }
+    },
+    "caster_prefabs": {
+      "char_134_ifrit": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_134_ifrit.ab",
+        "sha256": "8eb402211a3e552b654557aeb0daaac93ad694af59df6be6a3d10df949403cfe",
+        "official_md5": "ff229ed68e8e07b3e0770db7829e369a",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_134_ifrit.prefab",
+        "root_path_id": -5384473259483269688,
+        "component_path_id": -6755416865669384760
+      }
+    },
+    "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      },
+      "enemy_1000_gopro_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro_3.prefab",
+        "root_path_id": -2360042365083952036,
+        "component_path_id": 1319746473696713820
+      },
+      "enemy_1009_lurker": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1009_lurker.prefab",
+        "root_path_id": 3184456938552241084,
+        "component_path_id": 6756068392891526076
+      },
+      "enemy_1034_laxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1034_laxe.prefab",
+        "root_path_id": 8077874325671148666,
+        "component_path_id": -6531019135173821318
+      },
+      "enemy_1023_jmage": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1023_jmage.prefab",
+        "root_path_id": 1930738289709977998,
+        "component_path_id": 1380792268974363022
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -7314494374896478649
+      }
+    }
+  },
+  "evidence": {
+    "module": "uniequip_003_ifrit",
+    "module_level": 3,
+    "skill": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]skills.ab",
+      "sha256": "1bd592399ad8b54aff029075ceb3c616c36d6bd2151f9a7fdae19bfca7846755",
+      "official_md5": "0de606ec99b3a9217a1fe791a260ce76",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/[uc]skills/skchr_ifrit_1.prefab",
+      "root_id": -3618583210906123230,
+      "script_asset_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91"
+    },
+    "animation": {
+      "archive": "lpack_crart1.dat",
+      "member": "chararts/char_134_ifrit.ab",
+      "sha256": "1d36efa331441f59568f5557b9b89ed9c81456c17407d865f34167af5dc6b474",
+      "official_md5": "db7a01ce2daebad9012141da765b986d",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "container": "dyn/battle/prefabs/skins/character/char_134_ifrit/defaultskin.prefab",
+      "root_path_id": 4238896658278556486,
+      "component_path_id": 2582136573098828614,
+      "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+    }
+  },
+  "conditions": [
+    "configured_stage_fragment_and_birth_clock",
+    "no_block_or_external_buffs",
+    "retaining_three_possible_idle_search_phases_and_two_target_motion_phases"
+  ]
+}

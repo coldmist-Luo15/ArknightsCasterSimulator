@@ -1,0 +1,352 @@
+{
+  "kind": "lutonada_map",
+  "started_at": "2026-10-30T06:13:49.575163+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "http://lutonada.online/",
+      "resolved_url": "http://lutonada.online/",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:13:49.668529+00:00",
+      "bytes": 454,
+      "sha256": "05c0501e15f45622bc21008a6ab595d4d8bd91e974471622f9a455106ebfb716",
+      "file": "site.html"
+    },
+    {
+      "url": "http://lutonada.online/assets/index-C1QDkgul.js",
+      "resolved_url": "http://lutonada.online/assets/index-C1QDkgul.js",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:13:56.067397+00:00",
+      "bytes": 1194908,
+      "sha256": "96c12a4ef62475c7d8cdfc9052fa4353c5f7c74311389d2bfc6f4a2cd4aea0eb",
+      "file": "entry.js"
+    },
+    {
+      "url": "http://lutonada.online/assets/Home-CcA1ZZ-w.js",
+      "resolved_url": "http://lutonada.online/assets/Home-CcA1ZZ-w.js",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:13:56.347506+00:00",
+      "bytes": 1007269,
+      "sha256": "7e052c8f4ab671275b88003c0b041b9cec2da10411128821f62b71af74027d30",
+      "file": "home.js"
+    },
+    {
+      "url": "http://152.136.189.98:3000/json/storyCN.json",
+      "resolved_url": "http://152.136.189.98:3000/json/storyCN.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:13:56.596554+00:00",
+      "bytes": 1542929,
+      "sha256": "48b7c1bc3afe6f37ffe6d68dd9b441aad867b6e336d4173be52d0480132f37cb",
+      "file": "index.raw.json"
+    },
+    {
+      "url": "http://152.136.189.98:3000/levels/obt/recalrune/level_recalrune_02-01.json",
+      "resolved_url": "http://152.136.189.98:3000/levels/obt/recalrune/level_recalrune_02-01.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:13:56.802478+00:00",
+      "bytes": 131077,
+      "sha256": "81045537e669822a01acc064807f7ddbf71b22cc4101073c1b091caa58fe04d5",
+      "file": "level.raw.json"
+    },
+    {
+      "url": "http://152.136.189.98:3000/enemy/data",
+      "resolved_url": "http://152.136.189.98:3000/enemy/data",
+      "method": "POST",
+      "retrieved_at": "2026-10-30T06:13:56.880460+00:00",
+      "bytes": 13415,
+      "sha256": "3708c57d5c322cff073b05d5f45b0cd1da4cda7f541f38279f94426ba3ddce45",
+      "file": "enemies.response.json",
+      "request_body": {
+        "language": "CN",
+        "enemyRefs": [
+          {
+            "useDb": true,
+            "id": "enemy_1514_smephi",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1043_zomsbr",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1044_zomstr",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1062_rager",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1063_rageth",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1114_rgrdmn",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1508_faust",
+            "level": 0,
+            "overwrittenData": {
+              "name": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "description": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "prefabKey": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "attributes": {
+                "maxHp": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "atk": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "def": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "magicResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "cost": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "blockCnt": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "moveSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "attackSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "baseAttackTime": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "respawnTime": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "hpRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "spRecoveryPerSec": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "maxDeployCount": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "massLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "baseForceLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "tauntLevel": {
+                  "m_defined": false,
+                  "m_value": 0
+                },
+                "epDamageResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epResistance": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitratePhysical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "damageHitrateMagical": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "epBreakRecoverSpeed": {
+                  "m_defined": false,
+                  "m_value": 0.0
+                },
+                "stunImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "silenceImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "sleepImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "frozenImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "levitateImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "disarmedCombatImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "fearedImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "palsyImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                },
+                "attractImmune": {
+                  "m_defined": false,
+                  "m_value": false
+                }
+              },
+              "applyWay": {
+                "m_defined": false,
+                "m_value": "NONE"
+              },
+              "motion": {
+                "m_defined": false,
+                "m_value": "WALK"
+              },
+              "enemyTags": {
+                "m_defined": false,
+                "m_value": null
+              },
+              "lifePointReduce": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "levelType": {
+                "m_defined": false,
+                "m_value": "NORMAL"
+              },
+              "rangeRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "numOfExtraDrops": {
+                "m_defined": false,
+                "m_value": 0
+              },
+              "viewRadius": {
+                "m_defined": false,
+                "m_value": 0.0
+              },
+              "notCountInTotal": {
+                "m_defined": false,
+                "m_value": false
+              },
+              "talentBlackboard": [
+                {
+                  "key": "invincible.duration",
+                  "value": 150.0,
+                  "valueStr": null
+                }
+              ],
+              "skills": [
+                {
+                  "prefabKey": "CriticalHit",
+                  "priority": 0,
+                  "cooldown": 17.0,
+                  "initCooldown": 17.0,
+                  "spCost": 0,
+                  "blackboard": [
+                    {
+                      "key": "atk_scale",
+                      "value": 2.0,
+                      "valueStr": null
+                    }
+                  ]
+                },
+                {
+                  "prefabKey": "SummonBallis",
+                  "priority": 1,
+                  "cooldown": 30.0,
+                  "initCooldown": 15.0,
+                  "spCost": 0,
+                  "blackboard": [
+                    {
+                      "key": "branch_id",
+                      "value": 0.0,
+                      "valueStr": "faust_ballis"
+                    }
+                  ]
+                }
+              ],
+              "spData": null
+            }
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1062_rager_2",
+            "level": 0,
+            "overwrittenData": null
+          }
+        ]
+      }
+    },
+    {
+      "url": "http://152.136.189.98:3000/recalRune/getData",
+      "resolved_url": "http://152.136.189.98:3000/recalRune/getData",
+      "method": "POST",
+      "retrieved_at": "2026-10-30T06:13:56.992667+00:00",
+      "bytes": 27788,
+      "sha256": "e7c0df010171d561346cd6396e65ba74446a2f8887147d4ab55b4ba4ef975eae",
+      "file": "matrix.response.json",
+      "request_body": {
+        "levelId": "level_recalrune_02-01",
+        "language": "CN"
+      }
+    },
+    {
+      "url": "http://152.136.189.98:3000/ccb/getData",
+      "resolved_url": "http://152.136.189.98:3000/ccb/getData",
+      "method": "POST",
+      "retrieved_at": "2026-10-30T06:13:57.077100+00:00",
+      "bytes": 13,
+      "sha256": "ba5f3ea40e95f49bce11942f375ebd3882eb837976eda5c0cb78b9b99ca7b485",
+      "file": "contracts.response.json",
+      "request_body": {
+        "mapId": "M8-8Mat"
+      }
+    }
+  ],
+  "backend": "http://152.136.189.98:3000/",
+  "selected_map_id": "M8-8Mat",
+  "level_id": "obt/recalrune/level_recalrune_02-01",
+  "finished_at": "2026-10-30T06:13:57.077783+00:00"
+}

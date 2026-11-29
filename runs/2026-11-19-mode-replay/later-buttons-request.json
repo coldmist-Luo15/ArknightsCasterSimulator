@@ -1,0 +1,114 @@
+{
+  "description": "大眼第146P双干员回放。按暂停选技时的费用相位提交黑键第二次开关及林第一次开技。敌人状态和击破均由模型推算。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": 3,
+      "skill_level": 10
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 711
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "row": 3,
+      "col": 7,
+      "direction": "LEFT",
+      "frame": 1050
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 1339
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 1341
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4080_lin",
+      "frame": 1964
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 2046
+    }
+  ],
+  "end_frame": 2047,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    1050,
+    1051,
+    1081,
+    1339,
+    1341,
+    1501,
+    1531,
+    1651,
+    1964,
+    2046
+  ],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true,
+  "cost_sample_frames": [
+    1049,
+    1050,
+    1051,
+    1080,
+    1081
+  ]
+}

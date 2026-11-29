@@ -1,0 +1,199 @@
+{
+  "version": "CN 78.0 frozen APK; static base implementations only",
+  "resources": {
+    "bundles": [
+      "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+      "dcbec9e712129116f396b9960ce7cbec114fa29b8ce8a74f2f181641a43ef974"
+    ],
+    "attack": {
+      "m_FileID": 0,
+      "m_PathID": 1607977390229740109
+    },
+    "combat": {
+      "m_FileID": 0,
+      "m_PathID": -5603903004385289651
+    },
+    "script": {
+      "m_FileID": 1,
+      "m_PathID": 4156651312234227407
+    },
+    "clip_binding": {
+      "animKey": "Attack",
+      "animName": "Attack",
+      "loop": 0,
+      "speed": 1.0,
+      "ignoreMissing": 0
+    },
+    "fields": {
+      "_animKey": "Attack",
+      "_projectileKey": "projectile_crossbow",
+      "_waitForAttackEvent": 1,
+      "_interuptIfTargetDead": 0,
+      "_ignoreIfOwnerDead": 0,
+      "_ignorePalsyInterrupt": 0,
+      "_projectileDestination": 0,
+      "_allowNoTarget": 0
+    },
+    "skeleton_cab": "CAB-4cdaf31e669f8d5caa552cc11103c0ac",
+    "skeleton_sha256": "2511a928f53fc61cff4023b23e4b012a78b9c144ae05d958a7c023974d5c687d",
+    "clips": {
+      "Attack": {
+        "duration_seconds": 1.0,
+        "events": [
+          {
+            "name": "OnAttack",
+            "seconds": 0.5333333611488342,
+            "time_offset": 14341
+          }
+        ]
+      },
+      "Combat": {
+        "duration_seconds": 1.0,
+        "events": [
+          {
+            "name": "OnAttack",
+            "seconds": 0.5,
+            "time_offset": 20915
+          }
+        ]
+      },
+      "Default": {
+        "duration_seconds": 0.0,
+        "events": []
+      },
+      "Die": {
+        "duration_seconds": 1.0,
+        "events": []
+      },
+      "Idle": {
+        "duration_seconds": 1.0,
+        "events": []
+      },
+      "Move_Loop": {
+        "duration_seconds": 1.0,
+        "events": []
+      }
+    }
+  },
+  "native": {
+    "virtual_slots": {
+      "RangedAttack": {
+        "26": "AbstractAnimatedAbility.get_ignorePalsyInterrupt",
+        "36": "Ability.InterruptIfNot",
+        "43": "AbilityStandard.CleanupForNextCast",
+        "53": "RangedAttack.OnCastEnd",
+        "63": "Ability.FinishIfNot",
+        "76": "RangedAttack.OnCastOnTarget",
+        "78": "EasyToStartAbility.OnWaitForPreDelay",
+        "81": "AbilityStandard.OnSpellStart",
+        "88": "RangedAttack.DoCastOnTargets",
+        "102": "AbstractAnimatedAbility.GetDuration",
+        "117": "RangedAttack.CreateProjectile"
+      },
+      "Entity": {
+        "40": "Entity.get_alive"
+      },
+      "Enemy": {
+        "40": "Entity.get_alive",
+        "136": "Enemy.CanDoAbilitySpellOn"
+      }
+    },
+    "method_operands": {
+      "0xc70a190": "EasyToStartAbility._OnReceiveEvent",
+      "0xc5da688": "EasyToStartAbility._CheckNotReceiveEvent",
+      "0xc724950": "EasyToStartAbility._CheckNotReceiveEventAndTargetAlive",
+      "0xc740c78": "EventPool`1.Once",
+      "0xc6d5400": "EventPool`1.Remove",
+      "0xc6dacc8": "BattleUtil.ValidAndAlive",
+      "0xc6ad4c8": "BattleUtil.ValidAndAlive",
+      "0xc730d58": "ObjectPtr`1.Lock"
+    },
+    "enums": {
+      "ON_ATTACK_EVENT": 19,
+      "OWNER_DEAD": 2,
+      "PALSY": 4,
+      "INTERRUPTED": 1
+    },
+    "cast_resume_addresses": [
+      "0x255c688",
+      "0x255c6ec",
+      "0x255c724",
+      "0x255ca68"
+    ],
+    "instructions": {
+      "0x2eaa298": "mov w1, #0x13",
+      "0x2eaa2a0": "bl #0x2ea99e8",
+      "0x2eaa0d0": "bl #0x69f81f4",
+      "0x2eaa0e8": "cbz w22, #0x2eaa130",
+      "0x2eaa158": "bl #0x25bac08",
+      "0x2eaa040": "bl #0x69f8348",
+      "0x2eaa04c": "strb wzr, [x20, #0x128]",
+      "0x2ea9cf4": "strb w8, [x19, #0x128]",
+      "0x255cb0c": "ldr x9, [x8, #0x620]",
+      "0x255cb28": "stur w21, [x20, #-8]",
+      "0x255c71c": "bl #0x267e444",
+      "0x255c9cc": "ldr x9, [x8, #0x650]",
+      "0x255c9d4": "blr x9",
+      "0x255c9e0": "bl #0x2550070",
+      "0x2558604": "ldr x0, [x20, #0x50]!",
+      "0x2558610": "ldrb w2, [x20, #0x80]",
+      "0x2558618": "bl #0x6381a18",
+      "0x2558624": "tbz w0, #0, #0x255890c",
+      "0x6381b24": "bl #0x7af5d34",
+      "0x6381b28": "tbz w0, #0, #0x6381b78",
+      "0x6381b64": "ldr x9, [x8, #0x3c0]",
+      "0x6381b70": "orr w8, w0, w19",
+      "0x6381b78": "mov w8, wzr",
+      "0x2669784": "bl #0x44d0288",
+      "0x2669788": "tbz w0, #0, #0x26697ec",
+      "0x2669798": "ldr x19, [x19, #0x40]",
+      "0x2669b50": "ldr x0, [x19, #0x40]",
+      "0x26697e8": "b #0x950c944",
+      "0x2558920": "mov w1, #2",
+      "0x2558664": "ldr x9, [x8, #0x9c0]",
+      "0x2558670": "tbz w0, #0, #0x255892c",
+      "0x2a13ee0": "tbz w0, #0, #0x2a13f60",
+      "0x2a13f08": "ldr x9, [x8, #0x2e0]",
+      "0x2a13f14": "tbnz w0, #0, #0x2a13f60",
+      "0x2a13f20": "bl #0x254f6a0",
+      "0x2a13f24": "mov w1, #3",
+      "0x2a13f2c": "bl #0x953bccc",
+      "0x953bcd0": "lsl w8, w8, w0",
+      "0x953bcd4": "tst w8, w1",
+      "0x2a13f30": "tbz w0, #0, #0x2a13f60",
+      "0x2a13f3c": "bl #0x266fdcc",
+      "0x2a13f40": "tbz w0, #0, #0x2a13f60",
+      "0x2a13f44": "mov w8, #4",
+      "0x2a13f48": "str w8, [x19]",
+      "0x2a13f7c": "b #0x26803c4",
+      "0x2680444": "str wzr, [x19]",
+      "0x2680450": "mov w0, #1",
+      "0x255894c": "ldr x9, [x8, #0x530]",
+      "0x2558958": "blr x9",
+      "0x2558960": "b #0x25589e0",
+      "0x255884c": "ldr x9, [x8, #0x6c0]",
+      "0x2e4f88c": "bl #0x2559c3c",
+      "0x2559d4c": "bl #0x63818c4",
+      "0x2559d50": "tbz w0, #0, #0x2559e50",
+      "0x2559da8": "ldr x9, [x8, #0x600]",
+      "0x2e4ef98": "b.hi #0x2e4f214",
+      "0x2e4f224": "bl #0x266c9e8",
+      "0x2e4f254": "ldr x9, [x8, #0x890]",
+      "0x2e52ce8": "bl #0x25a989c",
+      "0x2a19a98": "ldr x9, [x8, #0x380]",
+      "0x2a1c134": "ldr x2, [x8, #0x380]",
+      "0x2551438": "ldr x4, [x8, #0x530]",
+      "0x25525dc": "bl #0x2550070",
+      "0x25525e0": "tbz w0, #0, #0x255269c",
+      "0x2552608": "ldr x9, [x8, #0x3f0]",
+      "0x2552630": "ldr x9, [x8, #0x490]",
+      "0x25551d8": "bl #0x2551d0c",
+      "0x2551d94": "bl #0x25ae2a0",
+      "0x2551da8": "sturb wzr, [x19, #-8]",
+      "0x25500c8": "ldrb w0, [x19, #0x60]"
+    }
+  },
+  "verified_launch_logic_frame": null,
+  "first_move_logic_frame": null,
+  "actual_hp_loss": null
+}

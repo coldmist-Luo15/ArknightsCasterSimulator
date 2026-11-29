@@ -1,0 +1,302 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 374768,
+      "dp": 10,
+      "spent": 24,
+      "event": "敌人受击，击破数仍为 0/40",
+      "width_pixels": 29.0,
+      "phase": 8,
+      "cost_units": 308,
+      "cost_clock_frame": 668
+    },
+    {
+      "pts": 375312,
+      "dp": 10,
+      "spent": 24,
+      "event": "击破数首次显示 1/40",
+      "width_pixels": 37.0,
+      "phase": 10,
+      "cost_units": 310,
+      "cost_clock_frame": 670
+    },
+    {
+      "pts": 381712,
+      "dp": 10,
+      "spent": 24,
+      "event": "黑键三技能显示 19/20",
+      "width_pixels": 104.0,
+      "phase": 28,
+      "cost_units": 328,
+      "cost_clock_frame": 688
+    },
+    {
+      "pts": 383856,
+      "dp": 10,
+      "spent": 24,
+      "event": "技能仍为 19/20，费用仍是 10",
+      "width_pixels": 108.0,
+      "phase": 29,
+      "cost_units": 329,
+      "cost_clock_frame": 689
+    },
+    {
+      "pts": 384384,
+      "dp": 11,
+      "spent": 24,
+      "event": "技能首次显示 READY，费用跳至 11",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_units": 330,
+      "cost_clock_frame": 690
+    },
+    {
+      "pts": 387056,
+      "dp": 11,
+      "spent": 24,
+      "event": "下一逻辑帧仍为 READY",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 331,
+      "cost_clock_frame": 691
+    },
+    {
+      "pts": 392400,
+      "dp": 11,
+      "spent": 24,
+      "event": "首次就绪后暂停，技能按钮仍可见",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 331,
+      "cost_clock_frame": 691
+    },
+    {
+      "pts": 392928,
+      "dp": 11,
+      "spent": 24,
+      "event": "选人面板开始收起，费用条仍在同一相位",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 331,
+      "cost_clock_frame": 691
+    },
+    {
+      "pts": 407344,
+      "dp": 11,
+      "spent": 24,
+      "event": "黑键按钮已显示 STOP",
+      "width_pixels": 67.0,
+      "phase": 18,
+      "cost_units": 348,
+      "cost_clock_frame": 708
+    },
+    {
+      "pts": 419616,
+      "dp": 11,
+      "spent": 24,
+      "event": "第二次暂停，STOP 按钮仍可见",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 351,
+      "cost_clock_frame": 711
+    },
+    {
+      "pts": 420160,
+      "dp": 11,
+      "spent": 24,
+      "event": "STOP 面板开始收起，费用相位未变",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 351,
+      "cost_clock_frame": 711
+    },
+    {
+      "pts": 550416,
+      "dp": 23,
+      "spent": 24,
+      "event": "暂停拖放林，扣费前，卡面费用 23",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_units": 690,
+      "cost_clock_frame": 1050
+    },
+    {
+      "pts": 551488,
+      "dp": 0,
+      "spent": 47,
+      "event": "林部署后费用归零，场上多占一格",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_units": 0,
+      "cost_clock_frame": 1050
+    },
+    {
+      "pts": 629424,
+      "dp": 8,
+      "spent": 47,
+      "event": "再度选中黑键，三技能显示 19/20",
+      "width_pixels": 59.5,
+      "phase": 16,
+      "cost_units": 256,
+      "cost_clock_frame": 1306
+    },
+    {
+      "pts": 647584,
+      "dp": 8,
+      "spent": 47,
+      "event": "第二次就绪前最后一幅仍为 19/20",
+      "width_pixels": 82.0,
+      "phase": 22,
+      "cost_units": 262,
+      "cost_clock_frame": 1312
+    },
+    {
+      "pts": 648112,
+      "dp": 8,
+      "spent": 47,
+      "event": "第二次首次显示 READY，费用仍为 8",
+      "width_pixels": 86.0,
+      "phase": 23,
+      "cost_units": 263,
+      "cost_clock_frame": 1313
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "char_4227_gallus": {
+    "name": "GALLUS²",
+    "skills": {},
+    "modules": {}
+  },
+  "char_501_durin": {
+    "name": "杜林",
+    "skills": {},
+    "modules": {}
+  },
+  "char_466_qanik": {
+    "name": "雪绒",
+    "skills": {
+      "S2": "坠雪"
+    },
+    "modules": {
+      "CCR-Y": {
+        "id": "uniequip_002_qanik",
+        "name": "自制登山杖",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_344_beewax": {
+    "name": "蜜蜡",
+    "skills": {
+      "S1": "沙暴扩散",
+      "S2": "守卫尖碑"
+    },
+    "modules": {
+      "PLX-X": {
+        "id": "uniequip_002_beewax",
+        "name": "“司祭的祝福”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_297_hamoni": {
+    "name": "和弦",
+    "skills": {
+      "S1": "轻巧舞步",
+      "S2": "沉溺之灾"
+    },
+    "modules": {
+      "MSC-X": {
+        "id": "uniequip_002_hamoni",
+        "name": "情报人员资料夹",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_134_ifrit": {
+    "name": "伊芙利特",
+    "skills": {
+      "S2": "炎爆",
+      "S3": "灼地"
+    },
+    "modules": {
+      "BLA-X": {
+        "id": "uniequip_002_ifrit",
+        "name": "“同熔”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "BLA-D": {
+        "id": "uniequip_003_ifrit",
+        "name": "“热成形记忆”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4229_aphris": {
+    "name": "谬因",
+    "skills": {
+      "S1": "连续映射",
+      "S2": "临界瞬爆",
+      "S3": "混沌的本质"
+    },
+    "modules": {
+      "BLA-Y": {
+        "id": "uniequip_002_aphris",
+        "name": "第三相态",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_213_mostma": {
+    "name": "莫斯提马",
+    "skills": {
+      "S1": "攻击力强化·γ型",
+      "S2": "荒时之锁",
+      "S3": "序时之匙"
+    },
+    "modules": {
+      "SPC-Y": {
+        "id": "uniequip_002_mostma",
+        "name": "锁与匙之家",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "SPC-X": {
+        "id": "uniequip_003_mostma",
+        "name": "资深万国信使定制斗篷",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_180_amgoat": {
+    "name": "艾雅法拉",
+    "skills": {
+      "S2": "点燃",
+      "S3": "火山"
+    },
+    "modules": {
+      "CCR-X": {
+        "id": "uniequip_002_amgoat",
+        "name": "“错过的声音”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "CCR-Y": {
+        "id": "uniequip_003_amgoat",
+        "name": "宠物大赛第一名",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_2013_cerber": {
+    "name": "刻俄柏",
+    "skills": {
+      "S1": "“很冰的斧”",
+      "S2": "“很热的刀”",
+      "S3": "“很重的枪”"
+    },
+    "modules": {
+      "CCR-X": {
+        "id": "uniequip_002_cerber",
+        "name": "“很干的面包”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "CCR-Y": {
+        "id": "uniequip_003_cerber",
+        "name": "“我打的刀”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4027_heyak": {
+    "name": "霍尔海雅",
+    "skills": {
+      "S2": "群星逶迤",
+      "S3": "博览者的狂语"
+    },
+    "modules": {
+      "CCR-X": {
+        "id": "uniequip_002_heyak",
+        "name": "“图书馆”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "CCR-Y": {
+        "id": "uniequip_003_heyak",
+        "name": "羽蛇的时间博物馆",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4133_logos": {
+    "name": "逻各斯",
+    "skills": {
+      "S1": "殁亡",
+      "S2": "提喻",
+      "S3": "延异视阈"
+    },
+    "modules": {
+      "CCR-D": {
+        "id": "uniequip_002_logos",
+        "name": "来自河谷的笔盒",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "CCR-Y": {
+        "id": "uniequip_003_logos",
+        "name": "《语义范式百科》",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_2015_dusk": {
+    "name": "夕",
+    "skills": {
+      "S1": "工笔入化",
+      "S2": "泼墨淋漓",
+      "S3": "写意胜形"
+    },
+    "modules": {
+      "SPC-X": {
+        "id": "uniequip_002_dusk",
+        "name": "无题长卷",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "SPC-Y": {
+        "id": "uniequip_003_dusk",
+        "name": "“终夜无寐”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4141_marcil": {
+    "name": "玛露西尔",
+    "skills": {
+      "S1": "才女的实力",
+      "S2": "召唤使魔",
+      "S3": "爆破魔法"
+    },
+    "modules": {
+      "SPC-Y": {
+        "id": "uniequip_002_marcil",
+        "name": "才女的藏书",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_472_pasngr": {
+    "name": "异客",
+    "skills": {
+      "S2": "聚焦指令",
+      "S3": "辉煌裂片"
+    },
+    "modules": {
+      "CHA-X": {
+        "id": "uniequip_002_pasngr",
+        "name": "电磁调节器",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "CHA-Y": {
+        "id": "uniequip_003_pasngr",
+        "name": "王权金币",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_426_billro": {
+    "name": "卡涅利安",
+    "skills": {
+      "S1": "沙暴守卫",
+      "S2": "沙缚镣锁",
+      "S3": "食噬之印"
+    },
+    "modules": {
+      "PLX-X": {
+        "id": "uniequip_002_billro",
+        "name": "风信子与匕首",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "PLX-Y": {
+        "id": "uniequip_003_billro",
+        "name": "乡音",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4080_lin": {
+    "name": "林",
+    "skills": {
+      "S1": "玲珑",
+      "S2": "荫庇",
+      "S3": "流光乍裂"
+    },
+    "modules": {
+      "PLX-X": {
+        "id": "uniequip_002_lin",
+        "name": "“七窍玲珑”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "PLX-Y": {
+        "id": "uniequip_003_lin",
+        "name": "“情与义”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_1046_sbell2": {
+    "name": "圣聆初雪",
+    "skills": {
+      "S1": "铃音吹雪",
+      "S2": "霜涛覆岭",
+      "S3": "群山俯首"
+    },
+    "modules": {
+      "PLX-Y": {
+        "id": "uniequip_002_sbell2",
+        "name": "千分之一的心",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_377_gdglow": {
+    "name": "澄闪",
+    "skills": {
+      "S1": "火花四溅",
+      "S2": "电流翻涌",
+      "S3": "澄净闪耀"
+    },
+    "modules": {
+      "FUN-X": {
+        "id": "uniequip_002_gdglow",
+        "name": "“辛劳之翼”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "FUN-Y": {
+        "id": "uniequip_003_gdglow",
+        "name": "梦想终将实现",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_1038_whitw2": {
+    "name": "荒芜拉普兰德",
+    "skills": {
+      "S1": "慵怠者悲鸣",
+      "S2": "逐猎狂飙",
+      "S3": "终幕·浩劫"
+    },
+    "modules": {
+      "FUN-X": {
+        "id": "uniequip_002_whitw2",
+        "name": "狼时",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4046_ebnhlz": {
+    "name": "黑键",
+    "skills": {
+      "S3": "寂静之声"
+    },
+    "modules": {
+      "MSC-X": {
+        "id": "uniequip_002_ebnhlz",
+        "name": "源石骰子收纳盒",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "MSC-Y": {
+        "id": "uniequip_003_ebnhlz",
+        "name": "“乐理阐释者”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "MSC-D": {
+        "id": "uniequip_004_ebnhlz",
+        "name": "朽坏传承",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4226_veen": {
+    "name": "维伊",
+    "skills": {
+      "S1": "“自呼号生发”",
+      "S2": "“以鲜血洗去”",
+      "S3": "“用赤铁铭记”"
+    },
+    "modules": {
+      "MSC-Y": {
+        "id": "uniequip_002_veen",
+        "name": "军械库",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4146_nymph": {
+    "name": "妮芙",
+    "skills": {
+      "S1": "笞心击",
+      "S2": "怵然震爆",
+      "S3": "心防溃决"
+    },
+    "modules": {
+      "PRI-X": {
+        "id": "uniequip_002_nymph",
+        "name": "心声",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "PRI-Y": {
+        "id": "uniequip_003_nymph",
+        "name": "烦恼问诊匣",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_1040_blaze2": {
+    "name": "烛煌",
+    "skills": {
+      "S1": "炙手之援",
+      "S2": "沸血燎原",
+      "S3": "众恶的焚场"
+    },
+    "modules": {
+      "PRI-X": {
+        "id": "uniequip_002_blaze2",
+        "name": "热切的期盼",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      },
+      "PRI-Y": {
+        "id": "uniequip_003_blaze2",
+        "name": "沟通小助手",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_4204_mantra": {
+    "name": "真言",
+    "skills": {
+      "S2": "意识联协",
+      "S3": "无言为真"
+    },
+    "modules": {
+      "PRI-X": {
+        "id": "uniequip_002_mantra",
+        "name": "中枢神经探测模块",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_450_necras": {
+    "name": "死芒",
+    "skills": {
+      "S1": "噩愿",
+      "S2": "折朽",
+      "S3": "冠死以冕"
+    },
+    "modules": {
+      "SOC-X": {
+        "id": "uniequip_002_necras",
+        "name": "未处理的遗产",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  },
+  "char_164_nightm": {
+    "name": "夜魔",
+    "skills": {
+      "S1": "灵魂汲取",
+      "S2": "夜魇魔影"
+    },
+    "modules": {
+      "CCR-Y": {
+        "id": "uniequip_002_nightm",
+        "name": "“两生花”",
+        "levels": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  }
+}

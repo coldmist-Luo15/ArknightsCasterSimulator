@@ -1,0 +1,15 @@
+{
+  "description": "开局回归用例。选择一种可产生黑键24费的配置；第359和391帧为测试指令，精确潜能和操作帧均非录像结论。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {"operator_id": "char_4046_ebnhlz", "elite": 2, "level": 90, "potential": 2, "skill": 3, "module": "MSC-Y", "module_level": null},
+    {"operator_id": "char_4080_lin", "elite": 2, "level": 90, "potential": null, "skill": 3, "module": "PLX-X", "module_level": null},
+    {"operator_id": "char_102_texas", "elite": 2, "level": 30, "potential": null, "skill": null, "module": "unknown", "module_level": null}
+  ],
+  "clock": {"fragment_start_frame": 0, "first_cost_frame": 30},
+  "actions": [
+    {"frame": 359, "operator_id": "char_4046_ebnhlz", "row": 3, "col": 3, "direction": "RIGHT"},
+    {"frame": 391, "operator_id": "char_4046_ebnhlz", "row": 3, "col": 3, "direction": "RIGHT"}
+  ],
+  "end_frame": 600
+}

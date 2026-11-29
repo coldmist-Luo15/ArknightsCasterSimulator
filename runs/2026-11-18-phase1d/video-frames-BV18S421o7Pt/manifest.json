@@ -1,0 +1,51 @@
+{
+  "video": "E:\\project\\arkskill\\runs\\2026-11-18-phase1d\\video-media-BV18S421o7Pt\\video.mp4",
+  "sha256": "b83c0d27abcd5ca47a164021fa9c57dc863b8d6b26260488d3584d95d3adec86",
+  "av_version": "19.0.2",
+  "pillow_version": "13.0.0",
+  "width": 640,
+  "height": 360,
+  "average_rate": "95125/3174",
+  "time_base": "1/16000",
+  "start_time": 1072,
+  "duration_ticks": 7719168,
+  "selection_rule": "first decoded presentation time >= requested seconds",
+  "time_origin": "stream PTS origin; not normalized; not game clock",
+  "logic_frame_mapping": null,
+  "status": "complete",
+  "frames": [
+    {
+      "requested_seconds": 438.0,
+      "pts": 7008080,
+      "time_base": "1/16000",
+      "actual_seconds": 438.005,
+      "file": "frame-000.png",
+      "sha256": "560baa6900ff92ead4321e1e5872a7aeccdd806cfb42470e7ec91584d0437f6b"
+    },
+    {
+      "requested_seconds": 461.0,
+      "pts": 7376448,
+      "time_base": "1/16000",
+      "actual_seconds": 461.028,
+      "file": "frame-001.png",
+      "sha256": "2adbb7b8d3bbac658dc7548cd6170a07fdaf29033a7a356f4be926e557302ee9"
+    },
+    {
+      "requested_seconds": 473.0,
+      "pts": 7568096,
+      "time_base": "1/16000",
+      "actual_seconds": 473.006,
+      "file": "frame-002.png",
+      "sha256": "ddb4a87db3ebc2e01cf2b78ddc1e6e831ec8720ba6e2bca9c4bfbd757aa093bf"
+    },
+    {
+      "requested_seconds": 480.0,
+      "pts": 7680208,
+      "time_base": "1/16000",
+      "actual_seconds": 480.013,
+      "file": "frame-003.png",
+      "sha256": "48bdaa5e68d2f8c2e186d35700398b2b080f2a358f0f15243845e35256052d5e"
+    }
+  ],
+  "unreached_seconds": []
+}

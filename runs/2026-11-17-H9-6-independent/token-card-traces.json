@@ -1,0 +1,168 @@
+{
+  "cooldown": [
+    {
+      "unit": "first",
+      "stock": 6,
+      "remaining_frames": 60,
+      "cost": 2,
+      "frame": 1,
+      "phase": "INPUT",
+      "order": 0,
+      "kind": "token_deployed"
+    },
+    {
+      "unit": "same_frame",
+      "reason": "redeployment_cooldown",
+      "remaining_frames": 60,
+      "frame": 1,
+      "phase": "INPUT",
+      "order": 1,
+      "kind": "token_deploy_rejected"
+    },
+    {
+      "unit": "first",
+      "stock": 6,
+      "remaining_frames": 51,
+      "frame": 10,
+      "phase": "INPUT",
+      "order": 2,
+      "kind": "token_recycled"
+    },
+    {
+      "stock": 8,
+      "overflow": 6,
+      "remaining_frames": 41,
+      "frame": 20,
+      "phase": "INPUT",
+      "order": 3,
+      "kind": "token_stock_changed"
+    },
+    {
+      "unit": "one_frame_early",
+      "reason": "redeployment_cooldown",
+      "remaining_frames": 1,
+      "frame": 60,
+      "phase": "INPUT",
+      "order": 4,
+      "kind": "token_deploy_rejected"
+    },
+    {
+      "frame": 61,
+      "phase": "DECK",
+      "order": 5,
+      "kind": "token_card_cooldown_finished"
+    },
+    {
+      "unit": "second",
+      "stock": 7,
+      "remaining_frames": 60,
+      "cost": 2,
+      "frame": 61,
+      "phase": "INPUT",
+      "order": 6,
+      "kind": "token_deployed"
+    }
+  ],
+  "coupled": [
+    {
+      "unit": "token",
+      "stock": 1,
+      "remaining_frames": 60,
+      "cost": 2,
+      "frame": 1,
+      "phase": "INPUT",
+      "order": 0,
+      "kind": "token_deployed"
+    },
+    {
+      "map": "fixture",
+      "request": "synthetic_follow_event",
+      "result": "success",
+      "before": [
+        5,
+        3,
+        true
+      ],
+      "after": [
+        9,
+        3,
+        false
+      ],
+      "kept": true,
+      "frame": 5,
+      "phase": "ENVIRONMENT",
+      "order": 1,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "fixture",
+      "request": "synthetic_follow_event",
+      "result": "success",
+      "before": [
+        9,
+        3,
+        false
+      ],
+      "after": [
+        13,
+        2,
+        false
+      ],
+      "kept": true,
+      "frame": 9,
+      "phase": "ENVIRONMENT",
+      "order": 2,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "fixture",
+      "request": "synthetic_follow_event",
+      "result": "success",
+      "before": [
+        13,
+        2,
+        false
+      ],
+      "after": [
+        17,
+        1,
+        false
+      ],
+      "kept": true,
+      "frame": 13,
+      "phase": "ENVIRONMENT",
+      "order": 3,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "fixture",
+      "request": "synthetic_follow_event",
+      "result": "success",
+      "before": [
+        17,
+        1,
+        false
+      ],
+      "after": [
+        17,
+        0,
+        false
+      ],
+      "kept": false,
+      "frame": 17,
+      "phase": "ENVIRONMENT",
+      "order": 4,
+      "kind": "wang_build_attempt"
+    },
+    {
+      "map": "fixture",
+      "request": "synthetic_trigger_event",
+      "succeeded": true,
+      "kept": false,
+      "frame": 40,
+      "phase": "ENVIRONMENT",
+      "order": 5,
+      "kind": "wang_explode_attempt"
+    }
+  ]
+}

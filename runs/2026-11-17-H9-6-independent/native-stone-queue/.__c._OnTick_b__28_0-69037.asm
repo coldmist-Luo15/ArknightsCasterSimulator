@@ -1,0 +1,33 @@
+; candidate: .<>c.<OnTick>b__28_0
+; image=Assembly-CSharp.dll metadata_id=69037 token=0x6010dae
+; end is next mapped method entry or 16 KiB cap; not proven function boundary
+; code view: static protected-slice reconstruction
+0000000002798560  f553bea9  stp      x21, x20, [sp, #-0x20]!
+0000000002798564  f37b01a9  stp      x19, x30, [sp, #0x10]
+0000000002798568  b53705b0  adrp     x21, #0xce8d000
+000000000279856c  a8467e39  ldrb     w8, [x21, #0xf91]
+0000000002798570  f30302aa  mov      x19, x2
+0000000002798574  f40301aa  mov      x20, x1
+0000000002798578  c8000037  tbnz     w8, #0, #0x2798590
+000000000279857c  00f60490  adrp     x0, #0xc658000
+0000000002798580  00f443f9  ldr      x0, [x0, #0x7e8]
+0000000002798584  f796ef97  bl       #0x237e160
+0000000002798588  28008052  mov      w8, #1
+000000000279858c  a8463e39  strb     w8, [x21, #0xf91]
+0000000002798590  130200b4  cbz      x19, #0x27985d0
+0000000002798594  f40100b4  cbz      x20, #0x27985d0
+0000000002798598  08f60490  adrp     x8, #0xc658000
+000000000279859c  08f543f9  ldr      x8, [x8, #0x7e8]
+00000000027985a0  940e40f9  ldr      x20, [x20, #0x18]
+00000000027985a4  73620091  add      x19, x19, #0x18
+00000000027985a8  000140f9  ldr      x0, [x8]
+00000000027985ac  08e040b9  ldr      w8, [x0, #0xe0]
+00000000027985b0  48000035  cbnz     w8, #0x27985b8
+00000000027985b4  2b97ef97  bl       #0x237e260
+00000000027985b8  e00313aa  mov      x0, x19
+00000000027985bc  f37b41a9  ldp      x19, x30, [sp, #0x10]
+00000000027985c0  e10314aa  mov      x1, x20
+00000000027985c4  e2031faa  mov      x2, xzr
+00000000027985c8  f553c2a8  ldp      x21, x20, [sp], #0x20
+00000000027985cc  81e0b515  b        #0x95107d0 ; Torappu.FP.CompareTo
+00000000027985d0  2d97ef97  bl       #0x237e284

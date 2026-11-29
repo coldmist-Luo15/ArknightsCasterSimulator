@@ -1,0 +1,2936 @@
+{
+  "stage": "act28side_ex07",
+  "request": "joint-late-case.json",
+  "alternative": "同一请求，仅将黑键 F2120 的关技帧改为 F2121。",
+  "observations": "../2026-11-19-mode-replay/kill-counter-windows.json",
+  "records": [
+    {
+      "black_key_stop_frame": 2120,
+      "lin_stop_frame": 2792,
+      "observed_counter_input": false,
+      "scenarios": [
+        {
+          "through_frame": 2794,
+          "stop": "horizon",
+          "finishes": [
+            {
+              "instance": "w0-f0-a0-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 669,
+              "finished_by_frame": 669,
+              "scheduler_killed_by_frame": 669
+            },
+            {
+              "instance": "w0-f0-a0-n1",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1002,
+              "finished_by_frame": 1002,
+              "scheduler_killed_by_frame": 1002
+            },
+            {
+              "instance": "w0-f0-a1-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1203,
+              "finished_by_frame": 1203,
+              "scheduler_killed_by_frame": 1203
+            },
+            {
+              "instance": "w0-f0-a2-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1364,
+              "finished_by_frame": 1364,
+              "scheduler_killed_by_frame": 1364
+            },
+            {
+              "instance": "w0-f1-a0-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1657,
+              "finished_by_frame": 1657,
+              "scheduler_killed_by_frame": 1657
+            },
+            {
+              "instance": "w0-f1-a1-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1858,
+              "finished_by_frame": 1858,
+              "scheduler_killed_by_frame": 1858
+            },
+            {
+              "instance": "w0-f1-a0-n1",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2001,
+              "finished_by_frame": 2001,
+              "scheduler_killed_by_frame": 2001
+            },
+            {
+              "instance": "w0-f1-a2-n0",
+              "enemy": "enemy_1354_eghost_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2163,
+              "finished_by_frame": 2163,
+              "scheduler_killed_by_frame": 2163
+            },
+            {
+              "instance": "w0-f1-a0-n2",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2171,
+              "finished_by_frame": 2171,
+              "scheduler_killed_by_frame": 2171
+            },
+            {
+              "instance": "w0-f1-a2-n1",
+              "enemy": "enemy_1354_eghost_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2499,
+              "finished_by_frame": 2499,
+              "scheduler_killed_by_frame": 2499
+            },
+            {
+              "instance": "w0-f2-a0-n0",
+              "enemy": "enemy_1355_mrfly_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2763,
+              "finished_by_frame": 2763,
+              "scheduler_killed_by_frame": 2763
+            },
+            {
+              "instance": "w0-f3-a0-n0",
+              "enemy": "enemy_1357_erob_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2763,
+              "finished_by_frame": 2763,
+              "scheduler_killed_by_frame": 2763
+            },
+            {
+              "instance": "w0-f4-a0-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2771,
+              "finished_by_frame": 2771,
+              "scheduler_killed_by_frame": 2771
+            }
+          ],
+          "unresolved_enemy_finishes": [],
+          "lin_hits": [
+            {
+              "frame": 2103,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2093,
+              "receiver_updates": {
+                "w0-f1-a0-n2": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    25769803776000,
+                    25769803776000
+                  ],
+                  "after_q32": [
+                    12936441782400,
+                    12936441782400
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2163,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2153,
+              "receiver_updates": {
+                "w0-f1-a0-n2": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    12936441782400,
+                    12936441782400
+                  ],
+                  "after_q32": [
+                    103079788800,
+                    103079788800
+                  ],
+                  "kill": "none"
+                },
+                "w0-f1-a2-n0": {
+                  "damage_q32": [
+                    11550025794240,
+                    11550025794240
+                  ],
+                  "before_q32": [
+                    2057504340349,
+                    2057504340349
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": true,
+              "mark_attachment_frame": 2164,
+              "refresh_frame": 2171,
+              "scheduled_shatter_device_hits": [
+                {
+                  "frame": 2172,
+                  "alias": "trap_124_eradio#1",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2172,
+                  "alias": "trap_124_eradio#2",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2172,
+                  "alias": "trap_124_eradio#3",
+                  "phase": "before_objects"
+                }
+              ]
+            },
+            {
+              "frame": 2171,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2171,
+              "receiver_updates": {
+                "w0-f1-a0-n2": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    103079788800,
+                    103079788800
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    85899345920000,
+                    85899345920000
+                  ],
+                  "after_q32": [
+                    79482664923200,
+                    79482664923200
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [
+                "w0-f3-a0-n0"
+              ],
+              "confirmed_stuns": [
+                {
+                  "instance_id": "w0-f3-a0-n0",
+                  "frame": 2171,
+                  "duration_ticks": 31,
+                  "motion_source": "normal_route"
+                }
+              ]
+            },
+            {
+              "frame": 2172,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2171,
+              "receiver_updates": {},
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [],
+              "confirmed_stuns": []
+            },
+            {
+              "frame": 2223,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2213,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    79482664923200,
+                    79482664923200
+                  ],
+                  "after_q32": [
+                    73065983926400,
+                    73065983926400
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2283,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2273,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    73065983926400,
+                    73065983926400
+                  ],
+                  "after_q32": [
+                    66649302929600,
+                    66649302929600
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2343,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2333,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    66649302929600,
+                    66649302929600
+                  ],
+                  "after_q32": [
+                    60232621932800,
+                    60232621932800
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2403,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2393,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    60232621932800,
+                    60232621932800
+                  ],
+                  "after_q32": [
+                    53815940936000,
+                    53815940936000
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2463,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2453,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    53815940936000,
+                    53815940936000
+                  ],
+                  "after_q32": [
+                    47399259939200,
+                    47399259939200
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2523,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2513,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    42949672960000,
+                    42949672960000
+                  ],
+                  "after_q32": [
+                    36532991963200,
+                    36532991963200
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    47399259939200,
+                    47399259939200
+                  ],
+                  "after_q32": [
+                    40982578942400,
+                    40982578942400
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2583,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2573,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    32190780113217,
+                    32190780113217
+                  ],
+                  "after_q32": [
+                    25774099116417,
+                    25774099116417
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    40982578942400,
+                    40982578942400
+                  ],
+                  "after_q32": [
+                    34565897945600,
+                    34565897945600
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2643,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2633,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    21431887266434,
+                    21431887266434
+                  ],
+                  "after_q32": [
+                    15015206269634,
+                    15015206269634
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    10266689594880,
+                    10266689594880
+                  ],
+                  "before_q32": [
+                    33449206473600,
+                    33449206473600
+                  ],
+                  "after_q32": [
+                    23182516878720,
+                    23182516878720
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2703,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2693,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    15015206269634,
+                    15015206269634
+                  ],
+                  "after_q32": [
+                    8598525272834,
+                    8598525272834
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    10266689594880,
+                    10266689594880
+                  ],
+                  "before_q32": [
+                    21808127374720,
+                    21808127374720
+                  ],
+                  "after_q32": [
+                    11541437779840,
+                    11541437779840
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2763,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2753,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    4256313422851,
+                    4256313422851
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                },
+                "w0-f4-a0-n0": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    25168508368000,
+                    25168508368000
+                  ],
+                  "after_q32": [
+                    12335146374400,
+                    12335146374400
+                  ],
+                  "kill": "none",
+                  "aura_sources_finished_before_hit": [
+                    "w0-f2-a0-n0"
+                  ]
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    10266689594880,
+                    10266689594880
+                  ],
+                  "before_q32": [
+                    10167048275840,
+                    10167048275840
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain",
+                  "aura_sources_finished_before_hit": [
+                    "w0-f2-a0-n0"
+                  ]
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": true,
+              "mark_attachment_frame": 2764,
+              "refresh_frame": 2771,
+              "scheduled_shatter_device_hits": [
+                {
+                  "frame": 2772,
+                  "alias": "trap_124_eradio#1",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2772,
+                  "alias": "trap_124_eradio#2",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2772,
+                  "alias": "trap_124_eradio#3",
+                  "phase": "before_objects"
+                }
+              ]
+            },
+            {
+              "frame": 2771,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2771,
+              "receiver_updates": {
+                "w0-f4-a0-n0": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    11476152934400,
+                    11476152934400
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                }
+              },
+              "device_hits": [],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [],
+              "confirmed_stuns": []
+            },
+            {
+              "frame": 2772,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2771,
+              "receiver_updates": {},
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [],
+              "confirmed_stuns": []
+            }
+          ]
+        }
+      ],
+      "life_points": {
+        "initial": 3,
+        "through_frame": 2794,
+        "life_min": 3,
+        "life_max": 3,
+        "events": [],
+        "defeat_possible": false,
+        "conditions": [
+          "complete_reviewed_damage_until_this_frame",
+          "no_external_healing_or_damage",
+          "normal_exit_no_temp_life_or_global_modifier"
+        ]
+      },
+      "lin_buttons": [
+        {
+          "frame": 1964,
+          "before": 50,
+          "outcome": "begin_animation",
+          "cast_frame": 1971,
+          "mode_buff_frame": 1972,
+          "scheduled_end": 2873,
+          "after": 50
+        },
+        {
+          "frame": 2792,
+          "before": 0,
+          "outcome": "stopped",
+          "after": 0
+        }
+      ],
+      "movement_controls": [
+        {
+          "instance_id": "w0-f3-a0-n0",
+          "row": 4.916592914173607,
+          "col": 7.0,
+          "resume_move_frame": 2202,
+          "frame": 2171,
+          "phase": "LATE_OBJECTS",
+          "order": 612,
+          "kind": "enemy_stun_hold"
+        }
+      ],
+      "next_unresolved_device": null,
+      "shared_life_through": 2794,
+      "overloads": {
+        "w0-f1-a1-n0": {
+          "trigger": 1771,
+          "buff_frame": 1772,
+          "phase": "COROUTINES",
+          "resistance_bonus": 30.0,
+          "through": 2072
+        }
+      },
+      "direct_device_hits": [
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2103,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2103,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2103,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2163,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2163,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2163,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2223,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2223,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2223,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2283,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2283,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2283,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2343,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2343,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2343,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2403,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2403,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2403,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2463,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2463,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2463,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2523,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2523,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2523,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2583,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2583,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2583,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2643,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2643,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2643,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2703,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2703,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2703,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2763,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2763,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2763,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        }
+      ],
+      "shatter_device_hits": [
+        {
+          "frame": 2172,
+          "alias": "trap_124_eradio#1",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2172,
+          "alias": "trap_124_eradio#2",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2172,
+          "alias": "trap_124_eradio#3",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2772,
+          "alias": "trap_124_eradio#1",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2772,
+          "alias": "trap_124_eradio#2",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2772,
+          "alias": "trap_124_eradio#3",
+          "phase": "before_objects",
+          "guaranteed": true
+        }
+      ],
+      "vents": {
+        "trap_124_eradio#1": [
+          {
+            "frame": 1983,
+            "phase": "after_objects",
+            "before": 6,
+            "after": 8,
+            "stopped": false
+          },
+          {
+            "frame": 2043,
+            "phase": "after_objects",
+            "before": 10,
+            "after": 12,
+            "stopped": false
+          },
+          {
+            "frame": 2103,
+            "phase": "after_objects",
+            "before": 14,
+            "after": 16,
+            "stopped": false
+          },
+          {
+            "frame": 2163,
+            "phase": "after_objects",
+            "before": 18,
+            "after": 20,
+            "stopped": false
+          },
+          {
+            "frame": 2172,
+            "phase": "before_objects",
+            "before": 20,
+            "after": 22,
+            "stopped": false
+          },
+          {
+            "frame": 2223,
+            "phase": "after_objects",
+            "before": 24,
+            "after": 26,
+            "stopped": false
+          },
+          {
+            "frame": 2283,
+            "phase": "after_objects",
+            "before": 28,
+            "after": 30,
+            "stopped": false
+          },
+          {
+            "frame": 2343,
+            "phase": "after_objects",
+            "before": 32,
+            "after": 34,
+            "stopped": false
+          },
+          {
+            "frame": 2403,
+            "phase": "after_objects",
+            "before": 36,
+            "after": 38,
+            "stopped": false
+          },
+          {
+            "frame": 2463,
+            "phase": "after_objects",
+            "before": 40,
+            "after": 42,
+            "stopped": false
+          },
+          {
+            "frame": 2523,
+            "phase": "after_objects",
+            "before": 44,
+            "after": 46,
+            "stopped": false
+          },
+          {
+            "frame": 2583,
+            "phase": "after_objects",
+            "before": 48,
+            "after": 50,
+            "stopped": false
+          },
+          {
+            "frame": 2643,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2703,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2763,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2772,
+            "phase": "before_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          }
+        ],
+        "trap_124_eradio#2": [
+          {
+            "frame": 1983,
+            "phase": "after_objects",
+            "before": 6,
+            "after": 8,
+            "stopped": false
+          },
+          {
+            "frame": 2043,
+            "phase": "after_objects",
+            "before": 10,
+            "after": 12,
+            "stopped": false
+          },
+          {
+            "frame": 2103,
+            "phase": "after_objects",
+            "before": 14,
+            "after": 16,
+            "stopped": false
+          },
+          {
+            "frame": 2163,
+            "phase": "after_objects",
+            "before": 18,
+            "after": 20,
+            "stopped": false
+          },
+          {
+            "frame": 2172,
+            "phase": "before_objects",
+            "before": 20,
+            "after": 22,
+            "stopped": false
+          },
+          {
+            "frame": 2223,
+            "phase": "after_objects",
+            "before": 24,
+            "after": 26,
+            "stopped": false
+          },
+          {
+            "frame": 2283,
+            "phase": "after_objects",
+            "before": 28,
+            "after": 30,
+            "stopped": false
+          },
+          {
+            "frame": 2343,
+            "phase": "after_objects",
+            "before": 32,
+            "after": 34,
+            "stopped": false
+          },
+          {
+            "frame": 2403,
+            "phase": "after_objects",
+            "before": 36,
+            "after": 38,
+            "stopped": false
+          },
+          {
+            "frame": 2463,
+            "phase": "after_objects",
+            "before": 40,
+            "after": 42,
+            "stopped": false
+          },
+          {
+            "frame": 2523,
+            "phase": "after_objects",
+            "before": 44,
+            "after": 46,
+            "stopped": false
+          },
+          {
+            "frame": 2583,
+            "phase": "after_objects",
+            "before": 48,
+            "after": 50,
+            "stopped": false
+          },
+          {
+            "frame": 2643,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2703,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2763,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2772,
+            "phase": "before_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          }
+        ],
+        "trap_124_eradio#3": [
+          {
+            "frame": 1983,
+            "phase": "after_objects",
+            "before": 6,
+            "after": 8,
+            "stopped": false
+          },
+          {
+            "frame": 2043,
+            "phase": "after_objects",
+            "before": 10,
+            "after": 12,
+            "stopped": false
+          },
+          {
+            "frame": 2103,
+            "phase": "after_objects",
+            "before": 14,
+            "after": 16,
+            "stopped": false
+          },
+          {
+            "frame": 2163,
+            "phase": "after_objects",
+            "before": 18,
+            "after": 20,
+            "stopped": false
+          },
+          {
+            "frame": 2172,
+            "phase": "before_objects",
+            "before": 20,
+            "after": 22,
+            "stopped": false
+          },
+          {
+            "frame": 2223,
+            "phase": "after_objects",
+            "before": 24,
+            "after": 26,
+            "stopped": false
+          },
+          {
+            "frame": 2283,
+            "phase": "after_objects",
+            "before": 28,
+            "after": 30,
+            "stopped": false
+          },
+          {
+            "frame": 2343,
+            "phase": "after_objects",
+            "before": 32,
+            "after": 34,
+            "stopped": false
+          },
+          {
+            "frame": 2403,
+            "phase": "after_objects",
+            "before": 36,
+            "after": 38,
+            "stopped": false
+          },
+          {
+            "frame": 2463,
+            "phase": "after_objects",
+            "before": 40,
+            "after": 42,
+            "stopped": false
+          },
+          {
+            "frame": 2523,
+            "phase": "after_objects",
+            "before": 44,
+            "after": 46,
+            "stopped": false
+          },
+          {
+            "frame": 2583,
+            "phase": "after_objects",
+            "before": 48,
+            "after": 50,
+            "stopped": false
+          },
+          {
+            "frame": 2643,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2703,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2763,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2772,
+            "phase": "before_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          }
+        ]
+      },
+      "subsequent_black_key": [
+        {
+          "target": "w0-f1-a2-n0",
+          "launch_frame": 2133,
+          "mode": "Default",
+          "normal_fired": 2,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f1-a2-n1",
+          "launch_frame": 2427,
+          "mode": "Default",
+          "normal_fired": 3,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f1-a2-n1",
+          "launch_frame": 2496,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": 2499
+        },
+        {
+          "target": "w0-f2-a0-n0",
+          "launch_frame": 2565,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f2-a0-n0",
+          "launch_frame": 2634,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f2-a0-n0",
+          "launch_frame": 2703,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        }
+      ]
+    },
+    {
+      "black_key_stop_frame": 2121,
+      "lin_stop_frame": 2792,
+      "observed_counter_input": false,
+      "scenarios": [
+        {
+          "through_frame": 2794,
+          "stop": "horizon",
+          "finishes": [
+            {
+              "instance": "w0-f0-a0-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 669,
+              "finished_by_frame": 669,
+              "scheduler_killed_by_frame": 669
+            },
+            {
+              "instance": "w0-f0-a0-n1",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1002,
+              "finished_by_frame": 1002,
+              "scheduler_killed_by_frame": 1002
+            },
+            {
+              "instance": "w0-f0-a1-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1203,
+              "finished_by_frame": 1203,
+              "scheduler_killed_by_frame": 1203
+            },
+            {
+              "instance": "w0-f0-a2-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1364,
+              "finished_by_frame": 1364,
+              "scheduler_killed_by_frame": 1364
+            },
+            {
+              "instance": "w0-f1-a0-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1657,
+              "finished_by_frame": 1657,
+              "scheduler_killed_by_frame": 1657
+            },
+            {
+              "instance": "w0-f1-a1-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 1858,
+              "finished_by_frame": 1858,
+              "scheduler_killed_by_frame": 1858
+            },
+            {
+              "instance": "w0-f1-a0-n1",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2001,
+              "finished_by_frame": 2001,
+              "scheduler_killed_by_frame": 2001
+            },
+            {
+              "instance": "w0-f1-a2-n0",
+              "enemy": "enemy_1354_eghost_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2163,
+              "finished_by_frame": 2163,
+              "scheduler_killed_by_frame": 2163
+            },
+            {
+              "instance": "w0-f1-a0-n2",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2171,
+              "finished_by_frame": 2171,
+              "scheduler_killed_by_frame": 2171
+            },
+            {
+              "instance": "w0-f1-a2-n1",
+              "enemy": "enemy_1354_eghost_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2500,
+              "finished_by_frame": 2500,
+              "scheduler_killed_by_frame": 2500
+            },
+            {
+              "instance": "w0-f2-a0-n0",
+              "enemy": "enemy_1355_mrfly_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2763,
+              "finished_by_frame": 2763,
+              "scheduler_killed_by_frame": 2763
+            },
+            {
+              "instance": "w0-f3-a0-n0",
+              "enemy": "enemy_1357_erob_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2763,
+              "finished_by_frame": 2763,
+              "scheduler_killed_by_frame": 2763
+            },
+            {
+              "instance": "w0-f4-a0-n0",
+              "enemy": "enemy_1353_esabr_2",
+              "reason": "hp_zero",
+              "first_possible_frame": 2771,
+              "finished_by_frame": 2771,
+              "scheduler_killed_by_frame": 2771
+            }
+          ],
+          "unresolved_enemy_finishes": [],
+          "lin_hits": [
+            {
+              "frame": 2103,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2093,
+              "receiver_updates": {
+                "w0-f1-a0-n2": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    25769803776000,
+                    25769803776000
+                  ],
+                  "after_q32": [
+                    12936441782400,
+                    12936441782400
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2163,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2153,
+              "receiver_updates": {
+                "w0-f1-a0-n2": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    12936441782400,
+                    12936441782400
+                  ],
+                  "after_q32": [
+                    103079788800,
+                    103079788800
+                  ],
+                  "kill": "none"
+                },
+                "w0-f1-a2-n0": {
+                  "damage_q32": [
+                    11550025794240,
+                    11550025794240
+                  ],
+                  "before_q32": [
+                    2057504340349,
+                    2057504340349
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": true,
+              "mark_attachment_frame": 2164,
+              "refresh_frame": 2171,
+              "scheduled_shatter_device_hits": [
+                {
+                  "frame": 2172,
+                  "alias": "trap_124_eradio#1",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2172,
+                  "alias": "trap_124_eradio#2",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2172,
+                  "alias": "trap_124_eradio#3",
+                  "phase": "before_objects"
+                }
+              ]
+            },
+            {
+              "frame": 2171,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2171,
+              "receiver_updates": {
+                "w0-f1-a0-n2": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    103079788800,
+                    103079788800
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    85899345920000,
+                    85899345920000
+                  ],
+                  "after_q32": [
+                    79482664923200,
+                    79482664923200
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [
+                "w0-f3-a0-n0"
+              ],
+              "confirmed_stuns": [
+                {
+                  "instance_id": "w0-f3-a0-n0",
+                  "frame": 2171,
+                  "duration_ticks": 31,
+                  "motion_source": "normal_route"
+                }
+              ]
+            },
+            {
+              "frame": 2172,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2171,
+              "receiver_updates": {},
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [],
+              "confirmed_stuns": []
+            },
+            {
+              "frame": 2223,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2213,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    79482664923200,
+                    79482664923200
+                  ],
+                  "after_q32": [
+                    73065983926400,
+                    73065983926400
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2283,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2273,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    73065983926400,
+                    73065983926400
+                  ],
+                  "after_q32": [
+                    66649302929600,
+                    66649302929600
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2343,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2333,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    66649302929600,
+                    66649302929600
+                  ],
+                  "after_q32": [
+                    60232621932800,
+                    60232621932800
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2403,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2393,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    60232621932800,
+                    60232621932800
+                  ],
+                  "after_q32": [
+                    53815940936000,
+                    53815940936000
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2463,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2453,
+              "receiver_updates": {
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    53815940936000,
+                    53815940936000
+                  ],
+                  "after_q32": [
+                    47399259939200,
+                    47399259939200
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2523,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2513,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    42949672960000,
+                    42949672960000
+                  ],
+                  "after_q32": [
+                    36532991963200,
+                    36532991963200
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    47399259939200,
+                    47399259939200
+                  ],
+                  "after_q32": [
+                    40982578942400,
+                    40982578942400
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2583,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2573,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    32190780113217,
+                    32190780113217
+                  ],
+                  "after_q32": [
+                    25774099116417,
+                    25774099116417
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    40982578942400,
+                    40982578942400
+                  ],
+                  "after_q32": [
+                    34565897945600,
+                    34565897945600
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2643,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2633,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    21431887266434,
+                    21431887266434
+                  ],
+                  "after_q32": [
+                    15015206269634,
+                    15015206269634
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    10266689594880,
+                    10266689594880
+                  ],
+                  "before_q32": [
+                    33449206473600,
+                    33449206473600
+                  ],
+                  "after_q32": [
+                    23182516878720,
+                    23182516878720
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2703,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2693,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    15015206269634,
+                    15015206269634
+                  ],
+                  "after_q32": [
+                    8598525272834,
+                    8598525272834
+                  ],
+                  "kill": "none"
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    10266689594880,
+                    10266689594880
+                  ],
+                  "before_q32": [
+                    21808127374720,
+                    21808127374720
+                  ],
+                  "after_q32": [
+                    11541437779840,
+                    11541437779840
+                  ],
+                  "kill": "none"
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false
+            },
+            {
+              "frame": 2763,
+              "phase": "COROUTINES",
+              "kind": "lin_s3_direct_hit",
+              "start_frame": 2753,
+              "receiver_updates": {
+                "w0-f2-a0-n0": {
+                  "damage_q32": [
+                    6416680996800,
+                    6416680996800
+                  ],
+                  "before_q32": [
+                    4256313422851,
+                    4256313422851
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                },
+                "w0-f4-a0-n0": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    25168508368000,
+                    25168508368000
+                  ],
+                  "after_q32": [
+                    12335146374400,
+                    12335146374400
+                  ],
+                  "kill": "none",
+                  "aura_sources_finished_before_hit": [
+                    "w0-f2-a0-n0"
+                  ]
+                },
+                "w0-f3-a0-n0": {
+                  "damage_q32": [
+                    10266689594880,
+                    10266689594880
+                  ],
+                  "before_q32": [
+                    10167048275840,
+                    10167048275840
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain",
+                  "aura_sources_finished_before_hit": [
+                    "w0-f2-a0-n0"
+                  ]
+                }
+              },
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": true,
+              "mark_attachment_frame": 2764,
+              "refresh_frame": 2771,
+              "scheduled_shatter_device_hits": [
+                {
+                  "frame": 2772,
+                  "alias": "trap_124_eradio#1",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2772,
+                  "alias": "trap_124_eradio#2",
+                  "phase": "before_objects"
+                },
+                {
+                  "frame": 2772,
+                  "alias": "trap_124_eradio#3",
+                  "phase": "before_objects"
+                }
+              ]
+            },
+            {
+              "frame": 2771,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2771,
+              "receiver_updates": {
+                "w0-f4-a0-n0": {
+                  "damage_q32": [
+                    12833361993600,
+                    12833361993600
+                  ],
+                  "before_q32": [
+                    11476152934400,
+                    11476152934400
+                  ],
+                  "after_q32": [
+                    0,
+                    0
+                  ],
+                  "kill": "certain"
+                }
+              },
+              "device_hits": [],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [],
+              "confirmed_stuns": []
+            },
+            {
+              "frame": 2772,
+              "phase": "OBJECTS",
+              "kind": "lin_s3_shatter",
+              "start_frame": 2771,
+              "receiver_updates": {},
+              "device_hits": [
+                "trap_124_eradio#1",
+                "trap_124_eradio#2",
+                "trap_124_eradio#3"
+              ],
+              "kill_refresh_possible": false,
+              "stunned_survivors": [],
+              "confirmed_stuns": []
+            }
+          ]
+        }
+      ],
+      "life_points": {
+        "initial": 3,
+        "through_frame": 2794,
+        "life_min": 3,
+        "life_max": 3,
+        "events": [],
+        "defeat_possible": false,
+        "conditions": [
+          "complete_reviewed_damage_until_this_frame",
+          "no_external_healing_or_damage",
+          "normal_exit_no_temp_life_or_global_modifier"
+        ]
+      },
+      "lin_buttons": [
+        {
+          "frame": 1964,
+          "before": 50,
+          "outcome": "begin_animation",
+          "cast_frame": 1971,
+          "mode_buff_frame": 1972,
+          "scheduled_end": 2873,
+          "after": 50
+        },
+        {
+          "frame": 2792,
+          "before": 0,
+          "outcome": "stopped",
+          "after": 0
+        }
+      ],
+      "movement_controls": [
+        {
+          "instance_id": "w0-f3-a0-n0",
+          "row": 4.916592914173607,
+          "col": 7.0,
+          "resume_move_frame": 2202,
+          "frame": 2171,
+          "phase": "LATE_OBJECTS",
+          "order": 612,
+          "kind": "enemy_stun_hold"
+        }
+      ],
+      "next_unresolved_device": null,
+      "shared_life_through": 2794,
+      "overloads": {
+        "w0-f1-a1-n0": {
+          "trigger": 1771,
+          "buff_frame": 1772,
+          "phase": "COROUTINES",
+          "resistance_bonus": 30.0,
+          "through": 2072
+        }
+      },
+      "direct_device_hits": [
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 1983,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2043,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2103,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2103,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2103,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2163,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2163,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2163,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2223,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2223,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2223,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2283,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2283,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2283,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2343,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2343,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2343,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2403,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2403,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2403,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2463,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2463,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2463,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2523,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2523,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2523,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2583,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2583,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2583,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2643,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2643,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2643,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2703,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2703,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2703,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2763,
+          "alias": "trap_124_eradio#1",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2763,
+          "alias": "trap_124_eradio#2",
+          "phase": "after_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2763,
+          "alias": "trap_124_eradio#3",
+          "phase": "after_objects",
+          "guaranteed": true
+        }
+      ],
+      "shatter_device_hits": [
+        {
+          "frame": 2172,
+          "alias": "trap_124_eradio#1",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2172,
+          "alias": "trap_124_eradio#2",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2172,
+          "alias": "trap_124_eradio#3",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2772,
+          "alias": "trap_124_eradio#1",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2772,
+          "alias": "trap_124_eradio#2",
+          "phase": "before_objects",
+          "guaranteed": true
+        },
+        {
+          "frame": 2772,
+          "alias": "trap_124_eradio#3",
+          "phase": "before_objects",
+          "guaranteed": true
+        }
+      ],
+      "vents": {
+        "trap_124_eradio#1": [
+          {
+            "frame": 1983,
+            "phase": "after_objects",
+            "before": 6,
+            "after": 8,
+            "stopped": false
+          },
+          {
+            "frame": 2043,
+            "phase": "after_objects",
+            "before": 10,
+            "after": 12,
+            "stopped": false
+          },
+          {
+            "frame": 2103,
+            "phase": "after_objects",
+            "before": 14,
+            "after": 16,
+            "stopped": false
+          },
+          {
+            "frame": 2163,
+            "phase": "after_objects",
+            "before": 18,
+            "after": 20,
+            "stopped": false
+          },
+          {
+            "frame": 2172,
+            "phase": "before_objects",
+            "before": 20,
+            "after": 22,
+            "stopped": false
+          },
+          {
+            "frame": 2223,
+            "phase": "after_objects",
+            "before": 24,
+            "after": 26,
+            "stopped": false
+          },
+          {
+            "frame": 2283,
+            "phase": "after_objects",
+            "before": 28,
+            "after": 30,
+            "stopped": false
+          },
+          {
+            "frame": 2343,
+            "phase": "after_objects",
+            "before": 32,
+            "after": 34,
+            "stopped": false
+          },
+          {
+            "frame": 2403,
+            "phase": "after_objects",
+            "before": 36,
+            "after": 38,
+            "stopped": false
+          },
+          {
+            "frame": 2463,
+            "phase": "after_objects",
+            "before": 40,
+            "after": 42,
+            "stopped": false
+          },
+          {
+            "frame": 2523,
+            "phase": "after_objects",
+            "before": 44,
+            "after": 46,
+            "stopped": false
+          },
+          {
+            "frame": 2583,
+            "phase": "after_objects",
+            "before": 48,
+            "after": 50,
+            "stopped": false
+          },
+          {
+            "frame": 2643,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2703,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2763,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2772,
+            "phase": "before_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          }
+        ],
+        "trap_124_eradio#2": [
+          {
+            "frame": 1983,
+            "phase": "after_objects",
+            "before": 6,
+            "after": 8,
+            "stopped": false
+          },
+          {
+            "frame": 2043,
+            "phase": "after_objects",
+            "before": 10,
+            "after": 12,
+            "stopped": false
+          },
+          {
+            "frame": 2103,
+            "phase": "after_objects",
+            "before": 14,
+            "after": 16,
+            "stopped": false
+          },
+          {
+            "frame": 2163,
+            "phase": "after_objects",
+            "before": 18,
+            "after": 20,
+            "stopped": false
+          },
+          {
+            "frame": 2172,
+            "phase": "before_objects",
+            "before": 20,
+            "after": 22,
+            "stopped": false
+          },
+          {
+            "frame": 2223,
+            "phase": "after_objects",
+            "before": 24,
+            "after": 26,
+            "stopped": false
+          },
+          {
+            "frame": 2283,
+            "phase": "after_objects",
+            "before": 28,
+            "after": 30,
+            "stopped": false
+          },
+          {
+            "frame": 2343,
+            "phase": "after_objects",
+            "before": 32,
+            "after": 34,
+            "stopped": false
+          },
+          {
+            "frame": 2403,
+            "phase": "after_objects",
+            "before": 36,
+            "after": 38,
+            "stopped": false
+          },
+          {
+            "frame": 2463,
+            "phase": "after_objects",
+            "before": 40,
+            "after": 42,
+            "stopped": false
+          },
+          {
+            "frame": 2523,
+            "phase": "after_objects",
+            "before": 44,
+            "after": 46,
+            "stopped": false
+          },
+          {
+            "frame": 2583,
+            "phase": "after_objects",
+            "before": 48,
+            "after": 50,
+            "stopped": false
+          },
+          {
+            "frame": 2643,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2703,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2763,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2772,
+            "phase": "before_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          }
+        ],
+        "trap_124_eradio#3": [
+          {
+            "frame": 1983,
+            "phase": "after_objects",
+            "before": 6,
+            "after": 8,
+            "stopped": false
+          },
+          {
+            "frame": 2043,
+            "phase": "after_objects",
+            "before": 10,
+            "after": 12,
+            "stopped": false
+          },
+          {
+            "frame": 2103,
+            "phase": "after_objects",
+            "before": 14,
+            "after": 16,
+            "stopped": false
+          },
+          {
+            "frame": 2163,
+            "phase": "after_objects",
+            "before": 18,
+            "after": 20,
+            "stopped": false
+          },
+          {
+            "frame": 2172,
+            "phase": "before_objects",
+            "before": 20,
+            "after": 22,
+            "stopped": false
+          },
+          {
+            "frame": 2223,
+            "phase": "after_objects",
+            "before": 24,
+            "after": 26,
+            "stopped": false
+          },
+          {
+            "frame": 2283,
+            "phase": "after_objects",
+            "before": 28,
+            "after": 30,
+            "stopped": false
+          },
+          {
+            "frame": 2343,
+            "phase": "after_objects",
+            "before": 32,
+            "after": 34,
+            "stopped": false
+          },
+          {
+            "frame": 2403,
+            "phase": "after_objects",
+            "before": 36,
+            "after": 38,
+            "stopped": false
+          },
+          {
+            "frame": 2463,
+            "phase": "after_objects",
+            "before": 40,
+            "after": 42,
+            "stopped": false
+          },
+          {
+            "frame": 2523,
+            "phase": "after_objects",
+            "before": 44,
+            "after": 46,
+            "stopped": false
+          },
+          {
+            "frame": 2583,
+            "phase": "after_objects",
+            "before": 48,
+            "after": 50,
+            "stopped": false
+          },
+          {
+            "frame": 2643,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2703,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2763,
+            "phase": "after_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          },
+          {
+            "frame": 2772,
+            "phase": "before_objects",
+            "before": 0,
+            "after": 0,
+            "stopped": true
+          }
+        ]
+      },
+      "subsequent_black_key": [
+        {
+          "target": "w0-f1-a2-n0",
+          "launch_frame": 2134,
+          "mode": "Default",
+          "normal_fired": 2,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f1-a2-n1",
+          "launch_frame": 2428,
+          "mode": "Default",
+          "normal_fired": 3,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f1-a2-n1",
+          "launch_frame": 2497,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": 2500
+        },
+        {
+          "target": "w0-f2-a0-n0",
+          "launch_frame": 2566,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f2-a0-n0",
+          "launch_frame": 2635,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        },
+        {
+          "target": "w0-f2-a0-n0",
+          "launch_frame": 2704,
+          "mode": "Default",
+          "normal_fired": 0,
+          "extra_fired": 0,
+          "not_alive_by_frame": null
+        }
+      ]
+    }
+  ]
+}

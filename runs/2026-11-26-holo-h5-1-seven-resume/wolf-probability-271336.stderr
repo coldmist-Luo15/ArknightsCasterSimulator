@@ -1,0 +1,12 @@
+Windows fatal exception: access violation
+
+Current thread 0x00004e7c (most recent call first):
+  Garbage-collecting
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 417 in __init__
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 1514 in _RealGetContents
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\zipfile\__init__.py", line 1407 in __init__
+  File "E:\project\arkskill\arkengine\skill_assets.py", line 24 in _script_classes
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 80 in _prefab
+  File "E:\project\arkskill\arkengine\recal_device.py", line 88 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>

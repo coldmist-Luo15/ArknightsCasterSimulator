@@ -1,0 +1,226 @@
+{
+  "input_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "tool_sha256": "bb2d3b0af7c42f5379be00c4478721351a8b64685499525c00fd207e4c1cd2f6",
+  "source": "CN Android V079 base APK metadata; names and ownership only",
+  "layout": {
+    "header": 272,
+    "image": 40,
+    "type": 92,
+    "method": 32,
+    "field": 12
+  },
+  "images": 89,
+  "types": 50548,
+  "methods": 307867,
+  "fields": 373790,
+  "validation": [
+    "biased offsets bound-checked and sections nonoverlapping",
+    "each type belongs to one image",
+    "each member belongs to one type; method ownership matches its declaration",
+    "type, method and field token kinds checked",
+    "all referenced names terminated and valid UTF-8",
+    "independent same-APK initialization declarations compared",
+    "SQLite integrity_check ok"
+  ],
+  "initializer_cross_checks": [
+    {
+      "declaration": {
+        "assemblyName": "Assembly-CSharp",
+        "nameSpace": "Torappu.LongServiceKit.Protocol",
+        "className": "LongServiceProtocolSerializer",
+        "methodName": "__AotRegisterMapShapes_Arkhub",
+        "loadTypes": 1,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        37678
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Unity.InputSystem",
+        "nameSpace": "UnityEngine.InputSystem",
+        "className": "InputSystem",
+        "methodName": "RunInitializeInPlayer",
+        "loadTypes": 4,
+        "isUnityClass": true
+      },
+      "method_ids": [
+        265294
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Unity.InputSystem",
+        "nameSpace": "UnityEngine.InputSystem",
+        "className": "InputSystem",
+        "methodName": "RunInitialUpdate",
+        "loadTypes": 1,
+        "isUnityClass": true
+      },
+      "method_ids": [
+        265297
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Cinemachine",
+        "nameSpace": "Cinemachine",
+        "className": "CinemachineStoryboard",
+        "methodName": "InitializeModule",
+        "loadTypes": 0,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        294020
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Cinemachine",
+        "nameSpace": "Cinemachine",
+        "className": "CinemachineCore",
+        "methodName": "InitializeModule",
+        "loadTypes": 0,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        294388
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Cinemachine",
+        "nameSpace": "Cinemachine",
+        "className": "UpdateTracker",
+        "methodName": "InitializeModule",
+        "loadTypes": 0,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        294597
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Cinemachine",
+        "nameSpace": "Cinemachine",
+        "className": "CinemachineImpulseManager",
+        "methodName": "InitializeModule",
+        "loadTypes": 0,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        294664
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Unity.Collections",
+        "nameSpace": "",
+        "className": "$BurstDirectCallInitializer",
+        "methodName": "Initialize",
+        "loadTypes": 2,
+        "isUnityClass": true
+      },
+      "method_ids": [
+        304753
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Sirenix.Utilities",
+        "nameSpace": "Sirenix.Utilities",
+        "className": "UnityVersion",
+        "methodName": "EnsureLoaded",
+        "loadTypes": 1,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        306691
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Unity.MemoryProfiler",
+        "nameSpace": "Unity.MemoryProfiler",
+        "className": "MetadataInjector",
+        "methodName": "PlayerInitMetadata",
+        "loadTypes": 3,
+        "isUnityClass": true
+      },
+      "method_ids": [
+        307818
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Sirenix.Serialization",
+        "nameSpace": "Sirenix.Serialization",
+        "className": "UnitySerializationInitializer",
+        "methodName": "InitializeRuntime",
+        "loadTypes": 1,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        293496
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Sirenix.Serialization",
+        "nameSpace": "Sirenix.Serialization.Utilities",
+        "className": "UnityVersion",
+        "methodName": "EnsureLoaded",
+        "loadTypes": 1,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        293687
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "spine-unity",
+        "nameSpace": "Spine.Unity.AttachmentTools",
+        "className": "AtlasUtilities",
+        "methodName": "Init",
+        "loadTypes": 4,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        287782
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "Unity.Burst",
+        "nameSpace": "",
+        "className": "$BurstDirectCallInitializer",
+        "methodName": "Initialize",
+        "loadTypes": 2,
+        "isUnityClass": true
+      },
+      "method_ids": [
+        304925
+      ]
+    },
+    {
+      "declaration": {
+        "assemblyName": "CriMw.CriWare.Vp9.Runtime",
+        "nameSpace": "CriWare",
+        "className": "CriManaVp9",
+        "methodName": "RegisterVp9DecoderSetup",
+        "loadTypes": 2,
+        "isUnityClass": false
+      },
+      "method_ids": [
+        307828
+      ]
+    }
+  ],
+  "limits": [
+    "no native implementation or runtime hotfix mapping",
+    "metadata magic/version and protected string literals not decoded"
+  ]
+}

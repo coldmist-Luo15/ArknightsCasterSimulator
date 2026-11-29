@@ -1,0 +1,52 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "compared_cases": 196,
+  "minimum_ratio_raw": 214748368,
+  "percent_literal_hex": "0ad7233c",
+  "hp_epsilon": 42950,
+  "boundaries": [
+    {
+      "hp_before": 214748367,
+      "damage": 214748368,
+      "stored_hp": 0,
+      "alive": false
+    },
+    {
+      "hp_before": 214748368,
+      "damage": 214748368,
+      "stored_hp": 0,
+      "alive": false
+    },
+    {
+      "hp_before": 214791317,
+      "damage": 214748368,
+      "stored_hp": 0,
+      "alive": false
+    },
+    {
+      "hp_before": 214791318,
+      "damage": 214748368,
+      "stored_hp": 42950,
+      "alive": false
+    },
+    {
+      "hp_before": 214791319,
+      "damage": 214748368,
+      "stored_hp": 42951,
+      "alive": true
+    },
+    {
+      "hp_before": 4509715664,
+      "damage": 214748368,
+      "stored_hp": 4294967296,
+      "alive": true
+    }
+  ],
+  "formula_entry": "0x26abbc4",
+  "formula_resistance_getter": "0x274cfe0",
+  "hp_delta": "0x275c07c",
+  "hp_store": "0x2756e0c",
+  "hp_zero_store": "0x2756ec4",
+  "alive_test": "0x98a24e8",
+  "scope": "Conditional on the magic-resistance branch, supplied final ATK and sampled RES, unchanged damage modifier, ordinary HP with no interventions, and running entity. The damage-type dispatch table, OnHpZero continuation, stage counters and actual game execution are outside the differential check."
+}

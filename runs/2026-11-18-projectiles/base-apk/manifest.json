@@ -1,0 +1,58 @@
+{
+  "source_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/78.0/package/1/1/Android/78.0.0_JUx7W5FdXjUAfFDx/arknights-hg-2781.apk",
+  "retrieved_at": "2026-11-18T03:29:58.084603+00:00",
+  "full_package_sha256": null,
+  "scope": "remote ZIP index and selected entries only",
+  "extracted": [
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]projectiles.ab",
+      "bytes": 1848869,
+      "sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+      "crc32_verified": true
+    },
+    {
+      "path": "assets/AB/Android/charpack/char_180_amgoat.ab",
+      "bytes": 23579,
+      "sha256": "d553bc74d94566370faf7f01134322a2c10606ab518c9fa27abadb713c7687dc",
+      "crc32_verified": true
+    }
+  ],
+  "resolved_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/78.0/package/1/1/Android/78.0.0_JUx7W5FdXjUAfFDx/arknights-hg-2781.apk",
+  "package_bytes": 1861585573,
+  "etag": "\"2350854EA43B876EFAA31C2DC1A22FF6-400\"",
+  "entry_count": 3852,
+  "status": "indexed_and_selected_entries_verified",
+  "range_requests": [
+    {
+      "start": 1861222400,
+      "end": 1861585572,
+      "sha256": "5a28edf63f0f991875aa61a3d8f1289474c7380bb5be2165f4f833c32ac4a1e1"
+    },
+    {
+      "start": 1860173824,
+      "end": 1861222399,
+      "sha256": "f665560cbdc15ed0d6b8e6745ed675a8a5448bb15cb1fca2b54401d727288761"
+    },
+    {
+      "start": 1052770304,
+      "end": 1053818879,
+      "sha256": "b1fa65dffc427f46802362318627f652cd9961efcec940093918a2c79fe3595d"
+    },
+    {
+      "start": 1053818880,
+      "end": 1054867455,
+      "sha256": "1e33dbd4a46fc66306e6d406c0d10fc85687cd0468ee16dcfa9e2f5014edf671"
+    },
+    {
+      "start": 1054867456,
+      "end": 1055916031,
+      "sha256": "fd15aa08d50e093fdcf90dabc15adfbcd06dc5ad77bbdaee8aa26d35137690b2"
+    },
+    {
+      "start": 1083179008,
+      "end": 1084227583,
+      "sha256": "4ef78db10e1364287b3b4c6187298dcb1300fa642bea7992c8ca2304ee54a806"
+    }
+  ],
+  "downloaded_bytes": 5606053
+}

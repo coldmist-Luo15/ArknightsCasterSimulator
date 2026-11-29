@@ -1,0 +1,49 @@
+{
+  "title": "全息 H5-1 24 级候选开局（局部试算）",
+  "setup": "七人编队。谬因 S2 Y3 首发，艾雅法拉 X3 编队提供炎息。采用原图地面路线及本档回费。",
+  "result": "仅复核首批三名士兵与一次光束。假定谬因存活且施法不中断，未结算全关。",
+  "steps": [
+    {
+      "frame": 841,
+      "cost": "24 → 0",
+      "cost_bar": {
+        "dp": 0,
+        "natural_gains": 14,
+        "frame_in_cycle": 0,
+        "cycle_length": 60,
+        "ruler_display": "0/59"
+      },
+      "operation": "部署谬因（二技能）",
+      "row": 5,
+      "col": 4,
+      "direction": "RIGHT"
+    },
+    {
+      "frame": 1031,
+      "cost": "3 → 0",
+      "cost_bar": {
+        "dp": 0,
+        "natural_gains": 17,
+        "frame_in_cycle": 10,
+        "cycle_length": 60,
+        "ruler_display": "10/59"
+      },
+      "operation": "部署中继器",
+      "row": 5,
+      "col": 9,
+      "direction": "DOWN"
+    },
+    {
+      "frame": 1036,
+      "cost": "0 → 0",
+      "cost_bar": {
+        "dp": 0,
+        "natural_gains": 17,
+        "frame_in_cycle": 15,
+        "cycle_length": 60,
+        "ruler_display": "15/59"
+      },
+      "operation": "谬因开启二技能"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "description": "普通 CV-EX-7，黑键潜能 6、无开局加费干员。第 389 帧尝试用于检查前一帧的边界，正式部署由首次够费触发。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    }
+  ],
+  "clock": {"fragment_start_frame": 0, "cost_input_order": "cost_before_input"},
+  "actions": [
+    {"frame": 389, "operator_id": "char_4046_ebnhlz", "row": 3, "col": 3, "direction": "RIGHT"},
+    {"when": "first_affordable", "operator_id": "char_4046_ebnhlz", "row": 3, "col": 3, "direction": "RIGHT"}
+  ],
+  "cost_sample_frames": [0, 389, 390, 391, 392, 405, 419, 420],
+  "end_frame": 420
+}

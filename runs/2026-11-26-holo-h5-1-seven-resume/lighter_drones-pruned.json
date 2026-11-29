@@ -1,0 +1,29 @@
+{
+  "frame": 3502,
+  "operator_id": "char_4133_logos",
+  "source": "w0-f3-a1-n0",
+  "next_required_frame": 3930,
+  "job": "第一组六架的削弱",
+  "enemy_attack": {
+    "frame": 3473,
+    "kind": "enemy_attack_start",
+    "source": "w0-f3-a1-n0",
+    "enemy": "enemy_1038_lunmag_2",
+    "attack": "spell",
+    "targets": [
+      "char_4133_logos"
+    ],
+    "release_frame": 3495,
+    "ready_frame": 3593
+  },
+  "hit": {
+    "frame": 3502,
+    "kind": "enemy_spell_hit",
+    "source": "w0-f3-a1-n0",
+    "operator_id": "char_4133_logos",
+    "hp_after": 0.0,
+    "damage": 1223.999972641468
+  },
+  "ready_again": 7178,
+  "kills": 10
+}

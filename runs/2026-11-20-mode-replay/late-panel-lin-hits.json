@@ -1,0 +1,54 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "roi": [
+    270,
+    70,
+    920,
+    530
+  ],
+  "image": "late-panel-lin-hits.jpg",
+  "rows": [
+    {
+      "counter": 36,
+      "transition_pts": [
+        2907968,
+        2908512
+      ],
+      "near_duplicate_pts": [
+        2906912,
+        2907440
+      ],
+      "mean_absolute_rgb_difference": 0.1062
+    },
+    {
+      "counter": 38,
+      "transition_pts": [
+        2936800,
+        2937328
+      ],
+      "near_duplicate_pts": [
+        2937872,
+        2938400
+      ],
+      "mean_absolute_rgb_difference": 0.0284
+    },
+    {
+      "counter": 40,
+      "transition_pts": [
+        2969360,
+        2969904
+      ],
+      "near_duplicate_pts": [
+        2968304,
+        2968832
+      ],
+      "mean_absolute_rgb_difference": 0.0804
+    }
+  ],
+  "elapsed_36_to_38": [
+    106.08,
+    110.1
+  ],
+  "scope": "每行左两帧为计数变化，右两帧为附近的近重复画面。绝对通道差按地图裁剪区全部 RGB 分量求平均，数值范围 0 至 255。第36→38次显示的时间窗单列；现有资料不足以从重复图像还原每一条逻辑更新。"
+}

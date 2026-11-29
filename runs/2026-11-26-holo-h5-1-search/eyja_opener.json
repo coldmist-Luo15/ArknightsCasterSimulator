@@ -1,0 +1,314 @@
+{
+  "scope": "24级回费减半。只做火山对首批三兵的保守试算。",
+  "tile": "F11",
+  "facing": "LEFT",
+  "deploy": 541,
+  "ready_by_bonus_sp": {
+    "10": 992,
+    "11": 962,
+    "12": 932,
+    "13": 902,
+    "14": 872,
+    "15": 841,
+    "16": 811,
+    "17": 781,
+    "18": 751,
+    "19": 721
+  },
+  "press": 993,
+  "mode": 994,
+  "damage_per_soldier": 1470.4059984358028,
+  "soldier_hp": 9600,
+  "hits_required": 7,
+  "attack_period_ticks": 15,
+  "release_stride_ticks": 16,
+  "latest_lethal": {
+    "10": 1227,
+    "11": 1159,
+    "12": 1161
+  },
+  "max_eligible_before_clear": 5,
+  "nearest_frost_center": 3.0,
+  "min_cannon_center_distance_before_clear": 2.583947191607851,
+  "echo": "按原图出生组和每帧自由行进，保留其他敌人为活靶，仅计选靶数不超过6的必得火球。前置普攻一律不计，按最迟弹道抵达核血。",
+  "conditions": [
+    "寒霜减攻速半径2.5、炮击索敌半径2；没有把远程伤害或受击写成全关事件。",
+    "只使用艾雅法拉自身 X3 炎息。艾雅法拉存活，已释放弹未丢失。",
+    "目标移动沿编写路线，尚无其他干员改变轨迹。<=6个活目标时，在任意取样顺序下都必选。"
+  ],
+  "packets": {
+    "10": [
+      [
+        1135,
+        1135
+      ],
+      [
+        1150,
+        1150
+      ],
+      [
+        1166,
+        1166
+      ],
+      [
+        1181,
+        1181
+      ],
+      [
+        1196,
+        1196
+      ],
+      [
+        1212,
+        1212
+      ],
+      [
+        1227,
+        1227
+      ]
+    ],
+    "11": [
+      [
+        1067,
+        1067
+      ],
+      [
+        1082,
+        1082
+      ],
+      [
+        1097,
+        1097
+      ],
+      [
+        1113,
+        1113
+      ],
+      [
+        1128,
+        1128
+      ],
+      [
+        1143,
+        1143
+      ],
+      [
+        1159,
+        1159
+      ],
+      [
+        1175,
+        1175
+      ],
+      [
+        1191,
+        1191
+      ],
+      [
+        1208,
+        1208
+      ],
+      [
+        1225,
+        1225
+      ]
+    ],
+    "12": [
+      [
+        1063,
+        1063
+      ],
+      [
+        1079,
+        1079
+      ],
+      [
+        1095,
+        1095
+      ],
+      [
+        1112,
+        1112
+      ],
+      [
+        1128,
+        1128
+      ],
+      [
+        1145,
+        1145
+      ],
+      [
+        1161,
+        1161
+      ],
+      [
+        1178,
+        1178
+      ],
+      [
+        1194,
+        1194
+      ],
+      [
+        1210,
+        1210
+      ],
+      [
+        1226,
+        1226
+      ]
+    ]
+  },
+  "searches": [
+    {
+      "search": 995,
+      "release": 1010,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1011,
+      "release": 1026,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1027,
+      "release": 1042,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1043,
+      "release": 1058,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1059,
+      "release": 1074,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1075,
+      "release": 1090,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1091,
+      "release": 1106,
+      "all_routes": [
+        1,
+        12,
+        11
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1107,
+      "release": 1122,
+      "all_routes": [
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1123,
+      "release": 1138,
+      "all_routes": [
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1139,
+      "release": 1154,
+      "all_routes": [
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1155,
+      "release": 1170,
+      "all_routes": [
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1171,
+      "release": 1186,
+      "all_routes": [
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1187,
+      "release": 1202,
+      "all_routes": [
+        9,
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    },
+    {
+      "search": 1203,
+      "release": 1218,
+      "all_routes": [
+        9,
+        1,
+        12,
+        11,
+        10
+      ],
+      "guaranteed": true
+    }
+  ]
+}

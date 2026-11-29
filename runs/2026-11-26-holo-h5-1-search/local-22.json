@@ -1,0 +1,62 @@
+{
+  "first_three_hp": 9600.0,
+  "arts_packet": 1821.4244754284155,
+  "hp_zero_by_route": {
+    "12": 641,
+    "11": 641,
+    "10": 641
+  },
+  "local_press_window": [
+    557,
+    728
+  ],
+  "steps": [
+    {
+      "frame": 421,
+      "cost": "24 → 0",
+      "cost_bar": {
+        "dp": 0,
+        "natural_gains": 14,
+        "frame_in_cycle": 0,
+        "cycle_length": 30,
+        "ruler_display": "0/29"
+      },
+      "operation": "部署谬因（二技能）",
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN"
+    },
+    {
+      "frame": 556,
+      "cost": "4 → 1",
+      "cost_bar": {
+        "dp": 1,
+        "natural_gains": 18,
+        "frame_in_cycle": 15,
+        "cycle_length": 30,
+        "ruler_display": "15/29"
+      },
+      "operation": "部署中继器",
+      "row": 3,
+      "col": 6,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 561,
+      "cost": "1 → 1",
+      "cost_bar": {
+        "dp": 1,
+        "natural_gains": 18,
+        "frame_in_cycle": 20,
+        "cycle_length": 30,
+        "ruler_display": "20/29"
+      },
+      "operation": "谬因开启二技能"
+    }
+  ],
+  "assumptions": [
+    "Only S2 damage on three unopposed authored ground routes. Host and relay survive; cast uninterrupted.",
+    "Map ATK preprocessing x0.70; Eyja deck and relay ATK bonuses add on the prepared panel. Fractional panel retained. No ordinary attacks or enemy attacks.",
+    "No other deployed operator and no enemy control/route changes. Frame zero is first native fragment start."
+  ]
+}

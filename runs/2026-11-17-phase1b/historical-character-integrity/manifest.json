@@ -1,0 +1,22 @@
+{
+  "kind": "repository_blob_integrity_check",
+  "started_at": "2026-11-17T09:26:59.187868+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://api.github.com/repos/Kengxxiao/ArknightsGameData/contents/zh_CN/gamedata/excel/character_table.json?ref=4c1010e9f40c4b33c995ffc32656175c618f25f6",
+      "resolved_url": "https://api.github.com/repos/Kengxxiao/ArknightsGameData/contents/zh_CN/gamedata/excel/character_table.json?ref=4c1010e9f40c4b33c995ffc32656175c618f25f6",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:26:59.994998+00:00",
+      "bytes": 1216,
+      "sha256": "afbb3e1e754f2350bc4e0ea4257477c0e3b380af622cba084e9267d9a0a9d57f",
+      "file": "response.json"
+    }
+  ],
+  "expected_size": 14047391,
+  "actual_size": 13822784,
+  "expected_blob": "07f4395e09d0889931d0ad38cf6ef330cfb97925",
+  "actual_blob": "a788242ddff9bb7db1c9bb011cc3e3b8c4ec8e77",
+  "blob_matches": false,
+  "finished_at": "2026-11-17T09:27:00.008128+00:00"
+}

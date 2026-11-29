@@ -1,0 +1,629 @@
+{
+  "name": "棋子",
+  "description": null,
+  "sortIndex": 807,
+  "spTargetType": "NONE",
+  "spTargetId": null,
+  "canUseGeneralPotentialItem": true,
+  "canUseActivityPotentialItem": false,
+  "potentialItemId": null,
+  "activityPotentialItemId": null,
+  "classicPotentialItemId": null,
+  "nationId": null,
+  "groupId": null,
+  "teamId": null,
+  "mainPower": {
+    "nationId": null,
+    "groupId": null,
+    "teamId": null
+  },
+  "subPower": null,
+  "displayNumber": null,
+  "appellation": "stones",
+  "position": "MELEE",
+  "tagList": null,
+  "itemUsage": null,
+  "itemDesc": null,
+  "itemObtainApproach": null,
+  "isNotObtainable": false,
+  "isSpChar": false,
+  "maxPotentialLevel": 0,
+  "rarity": "TIER_6",
+  "profession": "TOKEN",
+  "subProfessionId": "notchar1",
+  "trait": null,
+  "phases": [
+    {
+      "characterPrefabKey": "token_10064_wang_stone1",
+      "rangeId": "0-1",
+      "maxLevel": 50,
+      "attributesKeyFrames": [
+        {
+          "level": 1,
+          "data": {
+            "maxHp": 1000,
+            "atk": 100,
+            "def": 0,
+            "magicResistance": 0.0,
+            "cost": 3,
+            "blockCnt": 0,
+            "moveSpeed": 1.0,
+            "attackSpeed": 100.0,
+            "baseAttackTime": 1.0,
+            "respawnTime": 5,
+            "hpRecoveryPerSec": 0.0,
+            "spRecoveryPerSec": 1.0,
+            "maxDeployCount": 4,
+            "maxDeckStackCnt": 5,
+            "tauntLevel": 0,
+            "massLevel": 0,
+            "baseForceLevel": 0,
+            "stunImmune": false,
+            "silenceImmune": false,
+            "sleepImmune": false,
+            "frozenImmune": false,
+            "levitateImmune": false,
+            "disarmedCombatImmune": false,
+            "fearedImmune": false,
+            "palsyImmune": false,
+            "attractImmune": false,
+            "teleportImmune": false,
+            "groundBoundImmune": false
+          }
+        },
+        {
+          "level": 50,
+          "data": {
+            "maxHp": 1000,
+            "atk": 100,
+            "def": 0,
+            "magicResistance": 0.0,
+            "cost": 3,
+            "blockCnt": 0,
+            "moveSpeed": 1.0,
+            "attackSpeed": 100.0,
+            "baseAttackTime": 1.0,
+            "respawnTime": 5,
+            "hpRecoveryPerSec": 0.0,
+            "spRecoveryPerSec": 1.0,
+            "maxDeployCount": 4,
+            "maxDeckStackCnt": 5,
+            "tauntLevel": 0,
+            "massLevel": 0,
+            "baseForceLevel": 0,
+            "stunImmune": false,
+            "silenceImmune": false,
+            "sleepImmune": false,
+            "frozenImmune": false,
+            "levitateImmune": false,
+            "disarmedCombatImmune": false,
+            "fearedImmune": false,
+            "palsyImmune": false,
+            "attractImmune": false,
+            "teleportImmune": false,
+            "groundBoundImmune": false
+          }
+        }
+      ],
+      "evolveCost": null
+    },
+    {
+      "characterPrefabKey": "token_10064_wang_stone1",
+      "rangeId": "0-1",
+      "maxLevel": 80,
+      "attributesKeyFrames": [
+        {
+          "level": 1,
+          "data": {
+            "maxHp": 1000,
+            "atk": 100,
+            "def": 0,
+            "magicResistance": 0.0,
+            "cost": 3,
+            "blockCnt": 0,
+            "moveSpeed": 1.0,
+            "attackSpeed": 100.0,
+            "baseAttackTime": 1.0,
+            "respawnTime": 3,
+            "hpRecoveryPerSec": 0.0,
+            "spRecoveryPerSec": 1.0,
+            "maxDeployCount": 5,
+            "maxDeckStackCnt": 6,
+            "tauntLevel": 0,
+            "massLevel": 0,
+            "baseForceLevel": 0,
+            "stunImmune": false,
+            "silenceImmune": false,
+            "sleepImmune": false,
+            "frozenImmune": false,
+            "levitateImmune": false,
+            "disarmedCombatImmune": false,
+            "fearedImmune": false,
+            "palsyImmune": false,
+            "attractImmune": false,
+            "teleportImmune": false,
+            "groundBoundImmune": false
+          }
+        },
+        {
+          "level": 80,
+          "data": {
+            "maxHp": 1000,
+            "atk": 100,
+            "def": 0,
+            "magicResistance": 0.0,
+            "cost": 3,
+            "blockCnt": 0,
+            "moveSpeed": 1.0,
+            "attackSpeed": 100.0,
+            "baseAttackTime": 1.0,
+            "respawnTime": 3,
+            "hpRecoveryPerSec": 0.0,
+            "spRecoveryPerSec": 1.0,
+            "maxDeployCount": 5,
+            "maxDeckStackCnt": 6,
+            "tauntLevel": 0,
+            "massLevel": 0,
+            "baseForceLevel": 0,
+            "stunImmune": false,
+            "silenceImmune": false,
+            "sleepImmune": false,
+            "frozenImmune": false,
+            "levitateImmune": false,
+            "disarmedCombatImmune": false,
+            "fearedImmune": false,
+            "palsyImmune": false,
+            "attractImmune": false,
+            "teleportImmune": false,
+            "groundBoundImmune": false
+          }
+        }
+      ],
+      "evolveCost": null
+    },
+    {
+      "characterPrefabKey": "token_10064_wang_stone1",
+      "rangeId": "0-1",
+      "maxLevel": 90,
+      "attributesKeyFrames": [
+        {
+          "level": 1,
+          "data": {
+            "maxHp": 1000,
+            "atk": 100,
+            "def": 0,
+            "magicResistance": 0.0,
+            "cost": 3,
+            "blockCnt": 0,
+            "moveSpeed": 1.0,
+            "attackSpeed": 100.0,
+            "baseAttackTime": 1.0,
+            "respawnTime": 2,
+            "hpRecoveryPerSec": 0.0,
+            "spRecoveryPerSec": 1.0,
+            "maxDeployCount": 6,
+            "maxDeckStackCnt": 7,
+            "tauntLevel": 0,
+            "massLevel": 0,
+            "baseForceLevel": 0,
+            "stunImmune": false,
+            "silenceImmune": false,
+            "sleepImmune": false,
+            "frozenImmune": false,
+            "levitateImmune": false,
+            "disarmedCombatImmune": false,
+            "fearedImmune": false,
+            "palsyImmune": false,
+            "attractImmune": false,
+            "teleportImmune": false,
+            "groundBoundImmune": false
+          }
+        },
+        {
+          "level": 90,
+          "data": {
+            "maxHp": 1000,
+            "atk": 100,
+            "def": 0,
+            "magicResistance": 0.0,
+            "cost": 3,
+            "blockCnt": 0,
+            "moveSpeed": 1.0,
+            "attackSpeed": 100.0,
+            "baseAttackTime": 1.0,
+            "respawnTime": 2,
+            "hpRecoveryPerSec": 0.0,
+            "spRecoveryPerSec": 1.0,
+            "maxDeployCount": 6,
+            "maxDeckStackCnt": 7,
+            "tauntLevel": 0,
+            "massLevel": 0,
+            "baseForceLevel": 0,
+            "stunImmune": false,
+            "silenceImmune": false,
+            "sleepImmune": false,
+            "frozenImmune": false,
+            "levitateImmune": false,
+            "disarmedCombatImmune": false,
+            "fearedImmune": false,
+            "palsyImmune": false,
+            "attractImmune": false,
+            "teleportImmune": false,
+            "groundBoundImmune": false
+          }
+        }
+      ],
+      "evolveCost": null
+    }
+  ],
+  "skills": [
+    {
+      "skillId": "sktok_wang_1",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      }
+    },
+    {
+      "skillId": "sktok_wang_2",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      }
+    },
+    {
+      "skillId": "sktok_wang_3",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 0,
+          "levelUpCost": null
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      }
+    }
+  ],
+  "displayTokenDict": null,
+  "talents": [
+    {
+      "candidates": [
+        {
+          "unlockCondition": {
+            "phase": "PHASE_0",
+            "level": 1
+          },
+          "requiredPotentialRank": 0,
+          "prefabKey": "1",
+          "name": null,
+          "description": null,
+          "rangeId": null,
+          "blackboard": [
+            {
+              "key": "max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            }
+          ],
+          "tokenKey": null,
+          "isHideTalent": true
+        },
+        {
+          "unlockCondition": {
+            "phase": "PHASE_0",
+            "level": 1
+          },
+          "requiredPotentialRank": 2,
+          "prefabKey": "1",
+          "name": null,
+          "description": null,
+          "rangeId": null,
+          "blackboard": [
+            {
+              "key": "max_deck_stack_cnt",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "max_deploy_count",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            }
+          ],
+          "tokenKey": null,
+          "isHideTalent": true
+        },
+        {
+          "unlockCondition": {
+            "phase": "PHASE_1",
+            "level": 1
+          },
+          "requiredPotentialRank": 0,
+          "prefabKey": "1",
+          "name": null,
+          "description": null,
+          "rangeId": null,
+          "blackboard": [
+            {
+              "key": "max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            }
+          ],
+          "tokenKey": null,
+          "isHideTalent": true
+        },
+        {
+          "unlockCondition": {
+            "phase": "PHASE_1",
+            "level": 1
+          },
+          "requiredPotentialRank": 2,
+          "prefabKey": "1",
+          "name": null,
+          "description": null,
+          "rangeId": null,
+          "blackboard": [
+            {
+              "key": "max_deck_stack_cnt",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "max_deploy_count",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            }
+          ],
+          "tokenKey": null,
+          "isHideTalent": true
+        },
+        {
+          "unlockCondition": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "requiredPotentialRank": 0,
+          "prefabKey": "1",
+          "name": null,
+          "description": null,
+          "rangeId": null,
+          "blackboard": [
+            {
+              "key": "max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            }
+          ],
+          "tokenKey": null,
+          "isHideTalent": true
+        },
+        {
+          "unlockCondition": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "requiredPotentialRank": 2,
+          "prefabKey": "1",
+          "name": null,
+          "description": null,
+          "rangeId": null,
+          "blackboard": [
+            {
+              "key": "max_deck_stack_cnt",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "max_deploy_count",
+              "value": 1.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deck_stack_cnt",
+              "value": 0.0,
+              "valueStr": null
+            },
+            {
+              "key": "s3_max_deploy_count",
+              "value": 0.0,
+              "valueStr": null
+            }
+          ],
+          "tokenKey": null,
+          "isHideTalent": true
+        }
+      ]
+    }
+  ],
+  "potentialRanks": [],
+  "favorKeyFrames": null,
+  "allSkillLvlup": [
+    {
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      },
+      "lvlUpCost": null
+    },
+    {
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      },
+      "lvlUpCost": null
+    },
+    {
+      "unlockCond": {
+        "phase": "PHASE_0",
+        "level": 1
+      },
+      "lvlUpCost": null
+    },
+    {
+      "unlockCond": {
+        "phase": "PHASE_1",
+        "level": 1
+      },
+      "lvlUpCost": null
+    },
+    {
+      "unlockCond": {
+        "phase": "PHASE_1",
+        "level": 1
+      },
+      "lvlUpCost": null
+    },
+    {
+      "unlockCond": {
+        "phase": "PHASE_1",
+        "level": 1
+      },
+      "lvlUpCost": null
+    }
+  ]
+}

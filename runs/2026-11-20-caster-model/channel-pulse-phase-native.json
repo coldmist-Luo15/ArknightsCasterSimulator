@@ -1,0 +1,107 @@
+{
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "instructions": {
+    "ordinary_objects_then_coroutines": {
+      "0x267e270": "bl #0x29328c0",
+      "0x267e44c": "bl #0x2696c48"
+    },
+    "ability_cast_reselects_for_spell_and_waits_before_next_pulse": {
+      "0x26347c0": "cmp w0, #1",
+      "0x26347e4": "ldr x9, [x8, #0x700]",
+      "0x2634a38": "ldr x9, [x8, #0x670]",
+      "0x2630914": "ldr x9, [x8, #0x6f0]",
+      "0x2fa4574": "bl #0x2631ff0",
+      "0x2fa3fb0": "bl #0x2695760"
+    },
+    "DamageScaleBaseOnDistance.Execute": {
+      "0x31759f0": "bl #0x2b5b284",
+      "0x3175a08": "bl #0x2b5b284",
+      "0x3175a3c": "fsub s10, s8, s10",
+      "0x3175a40": "fsub s8, s9, s11",
+      "0x3175a64": "fadd s0, s0, s1",
+      "0x3175a70": "fsqrt s8, s0",
+      "0x3175a94": "bl #0x98a6c6c",
+      "0x3175abc": "bl #0x98aa06c",
+      "0x3175b24": "bl #0x98aa008",
+      "0x3175b48": "bl #0x292b594",
+      "0x3175b70": "bl #0x98a6ee4",
+      "0x3175b84": "bl #0x98a6e30",
+      "0x3175b94": "bl #0x98a6fa4",
+      "0x3175bb8": "bl #0x98a6d98",
+      "0x3175bc8": "bl #0x98a6ee4",
+      "0x3175bd8": "bl #0x292c678"
+    },
+    "AphrisRange.DoFindTargets_DISPOSE": {
+      "0x2a168c8": "bl #0x4123058",
+      "0x2a16908": "bl #0x2b56b7c",
+      "0x2a169e0": "bl #0x28ded20",
+      "0x2a169ec": "bl #0x291c794",
+      "0x2a16a44": "bl #0x2a6cc44",
+      "0x2b56bec": "b #0x4123058",
+      "0x4123108": "tst x8, #1",
+      "0x412310c": "fcsel d10, d0, d1, eq"
+    },
+    "CharacterNonPhysicsAuraAbility.DoAttach+_DealTarget": {
+      "0x2ffd3c4": "bl #0x266f174",
+      "0x2ffd404": "bl #0x2ffd8a4",
+      "0x2ffda44": "cmp w8, #2",
+      "0x2ffda48": "b.ne #0x2ffda84",
+      "0x2ffda8c": "bl #0x2ffec80",
+      "0x2ffda9c": "bl #0x2ffee9c",
+      "0x2ffdb10": "bl #0x2750930",
+      "0x2ffeff4": "blr x9",
+      "0x2fffb70": "bl #0x2ffd8a4"
+    }
+  },
+  "skills": {
+    "skchr_ifrit_3": {
+      "_selectTargetTiming": 1,
+      "_selectTargetSource": 1,
+      "_alwaysIncludeTarget": 0,
+      "_triggerDelta": 1.0
+    },
+    "skchr_mostma_2": {
+      "_selectTargetTiming": 1,
+      "_selectTargetSource": 1,
+      "_alwaysIncludeTarget": 0,
+      "_triggerDelta": 1.0
+    },
+    "skchr_aphris_2": {
+      "_selectTargetTiming": 1,
+      "_selectTargetSource": 1,
+      "_alwaysIncludeTarget": 0,
+      "_triggerDelta": 0.5
+    }
+  },
+  "distance_template": {
+    "templateKey": "atk_scale_by_distance",
+    "effectKey": "",
+    "onEventPriority": "DEFAULT",
+    "eventToActions": {
+      "ON_OUTPUT_DAMAGE": [
+        {
+          "$type": "Torappu.Battle.Action.Nodes+DamageScaleBaseOnDistance, Assembly-CSharp",
+          "_filterDamageType": false,
+          "_damageMask": "NONE",
+          "_filterApplyWay": false,
+          "_applyWayFilter": "NONE",
+          "_sourceType": "MODIFIER_SOURCE",
+          "_targetType": "MODIFIER_TARGET",
+          "_maxScale": 0.10000000149011612,
+          "_minTriggerDistance": 0.0,
+          "_reverseDistance": false
+        }
+      ]
+    }
+  },
+  "profession_mask_639": [
+    "WARRIOR",
+    "SNIPER",
+    "TANK",
+    "MEDIC",
+    "SUPPORT",
+    "CASTER",
+    "SPECIAL",
+    "PIONEER"
+  ]
+}

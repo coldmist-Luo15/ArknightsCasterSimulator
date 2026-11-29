@@ -1,0 +1,228 @@
+{
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {},
+    "official_prefabs": {},
+    "mystic_attack_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    }
+  },
+  "operator_id": "char_4046_ebnhlz",
+  "skins": {
+    "default": {
+      "source": {
+        "archive": "lpack_crart2.dat",
+        "member": "chararts/char_4046_ebnhlz.ab",
+        "sha256": "9b81ea4f20de8204602de9897f87bf234430d38cb8ec6d7fc2be0add8483fb72",
+        "official_md5": "f626b643bb14c8156fd23fbb3e541f15",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/defaultskin.prefab",
+        "root_path_id": -4880298254725330713,
+        "component_path_id": 8287981292314314983,
+        "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+      },
+      "views": {
+        "front": {
+          "skeleton_path_id": 477996114996986999,
+          "spine_version": "3.8.99",
+          "skeleton_sha256": "baf3a8a8493c632dd6024ee7fbfbfbbbedc647e8b363057bb74a6603fd314b21",
+          "actions": {
+            "Born": {
+              "clip": "Start",
+              "duration": 1,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnStart",
+                  "seconds": 0.1666666716337204
+                }
+              ]
+            },
+            "Attack": {
+              "clip": "Attack",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.4000000059604645
+                }
+              ]
+            },
+            "Attack_Charge": {
+              "clip": "Attack_Charge",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.6666666865348816
+                }
+              ]
+            }
+          }
+        },
+        "back": {
+          "skeleton_path_id": 3706306338005015813,
+          "spine_version": "3.8.99",
+          "skeleton_sha256": "980f8831ecce28e904b6a28848f74282253fc3c7dec4ad8fe9ead70d2a89f542",
+          "actions": {
+            "Born": {
+              "clip": "Start",
+              "duration": 1,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnStart",
+                  "seconds": 0.1666666716337204
+                }
+              ]
+            },
+            "Attack": {
+              "clip": "Attack",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.4000000059604645
+                }
+              ]
+            },
+            "Attack_Charge": {
+              "clip": "Attack_Charge",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.6666666865348816
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "boc#6": {
+      "source": {
+        "archive": "lpack_misc8.dat",
+        "member": "skinpack/char_4046_ebnhlz.ab",
+        "sha256": "56b6e8fd1f270631b8e719a2862bbf8bcd0ea65a953dc23a3ae60e17a3513bd0",
+        "official_md5": "a414367e585a30796fd11df0e43fc852",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/char_4046_ebnhlz_boc#6.prefab",
+        "root_path_id": 6202028015076920894,
+        "component_path_id": -219998895357997506,
+        "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+      },
+      "views": {
+        "front": {
+          "skeleton_path_id": 450495142990204210,
+          "spine_version": "3.8.99",
+          "skeleton_sha256": "ad979a8fa2c3d826464c337fedd80c38f23490d99bd2f11aeeed7a121b28ecd3",
+          "actions": {
+            "Born": {
+              "clip": "Start",
+              "duration": 1,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnStart",
+                  "seconds": 0.1666666716337204
+                }
+              ]
+            },
+            "Attack": {
+              "clip": "Attack",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.4000000059604645
+                }
+              ]
+            },
+            "Attack_Charge": {
+              "clip": "Attack_Charge",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.6666666865348816
+                }
+              ]
+            }
+          }
+        },
+        "back": {
+          "skeleton_path_id": 4625522631246127075,
+          "spine_version": "3.8.99",
+          "skeleton_sha256": "1f39cf3f833df7053c4cc0aceda3ca7784a5b6877aa1ceb399731220b0863580",
+          "actions": {
+            "Born": {
+              "clip": "Start",
+              "duration": 1,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnStart",
+                  "seconds": 0.1666666716337204
+                }
+              ]
+            },
+            "Attack": {
+              "clip": "Attack",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.4000000059604645
+                }
+              ]
+            },
+            "Attack_Charge": {
+              "clip": "Attack_Charge",
+              "duration": 3,
+              "loop": false,
+              "speed": 1.0,
+              "events": [
+                {
+                  "name": "OnAttack",
+                  "seconds": 0.6666666865348816
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "stage": "S3-6",
+  "squad": {
+    "operator_id": "char_213_mostma",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 3,
+    "skill_level": 10,
+    "module": "uniequip_002_mostma",
+    "module_level": 3
+  },
+  "deployment": {
+    "operator_id": "char_213_mostma",
+    "row": 6,
+    "col": 3,
+    "direction": "DOWN",
+    "cost_before": 32,
+    "cost_after": 8,
+    "paid": 24,
+    "cost_units_before": 961,
+    "cost_units_after": 241,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 661,
+    "phase": "INPUT",
+    "order": 22,
+    "kind": "deployed"
+  },
+  "cast": {
+    "skill_id": "skchr_mostma_3",
+    "controller": "CastSkill",
+    "configured_trigger": "MANUAL",
+    "sp_before": 110,
+    "sp_after": 0,
+    "trigger": "MANUAL",
+    "events": [
+      {
+        "kind": "trigger_delivery",
+        "frame": 1353,
+        "phase": "after_tick"
+      },
+      {
+        "kind": "use_skill",
+        "frame": 1353,
+        "route": "switch_to_skill_state"
+      },
+      {
+        "kind": "enter_skill_state",
+        "frame": 1353,
+        "old_state": "idle",
+        "old_attack_exit_calls_interrupt_if_not": false
+      },
+      {
+        "kind": "cast_attempt",
+        "frame": 1353
+      },
+      {
+        "kind": "cast_commit",
+        "frame": 1353
+      },
+      {
+        "kind": "reduce_sp",
+        "frame": 1353,
+        "cost": 110
+      },
+      {
+        "kind": "active_buff_spell",
+        "frame": 1354,
+        "buffs": [
+          "mostma_s_3",
+          "mostma_s_3[effect]"
+        ]
+      }
+    ],
+    "cast_frame": 1353,
+    "spell_frame": 1354,
+    "assumptions": [
+      "living_owner",
+      "no_external_timing_changes",
+      "conditions_hold_through_commit",
+      "one_scheduler_resume_per_advancing_tick"
+    ],
+    "abilities": [
+      "ActiveBuffAbility"
+    ],
+    "status": "cast_and_active_buff_spell"
+  },
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+        "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+        "bytes": 76571
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_213_mostma_defaultskin.json": {
+        "sha256": "98e2abce841810a460aa384b836d2586624766aeec405c183610bfddfe9f3851",
+        "bytes": 332812
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      }
+    },
+    "official_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -8324436878011476409
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -7314494374896478649
+      }
+    }
+  },
+  "range_id": "3-15",
+  "skill_end_frame": 2164,
+  "attack_period": 81,
+  "attack_key_delay": 23,
+  "initial_hp_by_enemy": {
+    "enemy_1007_slime_3": 1550
+  },
+  "initial_hp": 1550,
+  "scope": "third_skill_attacks",
+  "first_contact": {
+    "frame": 1567,
+    "instance_id": "w0-f0-a0-n0",
+    "kind": "attack_range_enter"
+  },
+  "hits": [
+    {
+      "frame": 1591,
+      "id": "w0-f0-a0-n0",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.558899879455566
+        ]
+      ]
+    },
+    {
+      "frame": 1672,
+      "id": "w0-f0-a0-n1",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.524899959564209
+        ]
+      ]
+    },
+    {
+      "frame": 1804,
+      "id": "w0-f0-a1-n0",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.557199954986572
+        ]
+      ]
+    },
+    {
+      "frame": 1885,
+      "id": "w0-f0-a1-n1",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.523200035095215
+        ]
+      ]
+    },
+    {
+      "frame": 1966,
+      "id": "w0-f0-a1-n2",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.489200115203857
+        ]
+      ]
+    },
+    {
+      "frame": 1966,
+      "id": "w0-f0-a2-n0",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.541900157928467
+        ]
+      ]
+    },
+    {
+      "frame": 1966,
+      "id": "w0-f0-a2-n1",
+      "damage_q32": 12234214285263,
+      "hp_after_q32": 0,
+      "push_force": 0.0,
+      "possible_positions": [
+        [
+          6.0,
+          5.594600200653076
+        ]
+      ]
+    }
+  ],
+  "global_move_speed_delta": -0.18,
+  "local_move_speed_delta": -0.33,
+  "global_attachments": [
+    {
+      "frame": 1242,
+      "instance_id": "w0-f0-a0-n0",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1303,
+      "instance_id": "w0-f0-a0-n1",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1454,
+      "instance_id": "w0-f0-a1-n0",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1515,
+      "instance_id": "w0-f0-a1-n1",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1576,
+      "instance_id": "w0-f0-a1-n2",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1607,
+      "instance_id": "w0-f0-a2-n0",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1638,
+      "instance_id": "w0-f0-a2-n1",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 1942,
+      "instance_id": "w0-f1-a0-n0",
+      "phase": "COROUTINES"
+    },
+    {
+      "frame": 2003,
+      "instance_id": "w0-f1-a0-n1",
+      "phase": "COROUTINES"
+    }
+  ],
+  "local_aura_contacts": [
+    {
+      "frame": 1567,
+      "instance_id": "w0-f0-a0-n0",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1628,
+      "instance_id": "w0-f0-a0-n1",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1779,
+      "instance_id": "w0-f0-a1-n0",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1840,
+      "instance_id": "w0-f0-a1-n1",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1901,
+      "instance_id": "w0-f0-a1-n2",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1932,
+      "instance_id": "w0-f0-a2-n0",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1963,
+      "instance_id": "w0-f0-a2-n1",
+      "phase": "COROUTINES",
+      "active": true
+    },
+    {
+      "frame": 1975,
+      "instance_id": "w0-f1-a0-n0",
+      "phase": "COROUTINES",
+      "active": null
+    },
+    {
+      "frame": 1976,
+      "instance_id": "w0-f1-a0-n0",
+      "phase": "COROUTINES",
+      "active": true
+    }
+  ],
+  "pulse_targets": [],
+  "skill_local_move_speed_delta": -0.99,
+  "attacks": [
+    {
+      "frame": 1568,
+      "trigger_targets": [
+        "w0-f0-a0-n0"
+      ],
+      "baked_on_attack_frame": 1590,
+      "hit_frame": 1591
+    },
+    {
+      "frame": 1649,
+      "trigger_targets": [
+        "w0-f0-a0-n1"
+      ],
+      "baked_on_attack_frame": 1671,
+      "hit_frame": 1672
+    },
+    {
+      "frame": 1781,
+      "trigger_targets": [
+        "w0-f0-a1-n0"
+      ],
+      "baked_on_attack_frame": 1803,
+      "hit_frame": 1804
+    },
+    {
+      "frame": 1862,
+      "trigger_targets": [
+        "w0-f0-a1-n1"
+      ],
+      "baked_on_attack_frame": 1884,
+      "hit_frame": 1885
+    },
+    {
+      "frame": 1943,
+      "trigger_targets": [
+        "w0-f0-a1-n2",
+        "w0-f0-a2-n0"
+      ],
+      "baked_on_attack_frame": 1965,
+      "hit_frame": 1966
+    }
+  ],
+  "through_frame": 2010,
+  "status": "through_horizon"
+}

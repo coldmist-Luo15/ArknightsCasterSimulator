@@ -1,0 +1,315 @@
+{
+  "scope": "普通 CV-EX-7 参考局首个可见敌人。视频观测独立于执行器，供比对；历史实机的逻辑帧、当时客户端版本和单位逻辑坐标未知。",
+  "video": {
+    "path": "p146/video.mp4",
+    "sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+    "time_base": "1/16000",
+    "resolution": [
+      1152,
+      720
+    ],
+    "source": "https://www.bilibili.com/video/BV12Y411S7C7/?p=146"
+  },
+  "identification": "开局左上相邻红门的右门先显形，沿该列向下走到带绿色箭头的入口；之后首次在上方绿色出口观察到同形敌人。与本版 route 0 的 (6,2) → (1,2) → 消失 → 等待 → (7,6) 相符，视频中没有实体 ID。",
+  "movement_onset": {
+    "frames": [
+      {
+        "pts": 185248,
+        "video_seconds": 11.578,
+        "observation": "红门内尚无首敌或对应条。"
+      },
+      {
+        "pts": 185792,
+        "video_seconds": 11.612,
+        "observation": "首个黑色轮廓出现；条的着色部分在 y=212..215。"
+      },
+      {
+        "pts": 186320,
+        "video_seconds": 11.645,
+        "observation": "条仍在 y=212..215。"
+      },
+      {
+        "pts": 186848,
+        "video_seconds": 11.678,
+        "observation": "条在 y=214..216，与最初范围部分重叠。"
+      },
+      {
+        "pts": 187392,
+        "video_seconds": 11.712,
+        "observation": "条在 y=215..217。"
+      },
+      {
+        "pts": 187920,
+        "video_seconds": 11.745,
+        "observation": "条在 y=216..219，首次与最初的像素行范围完全分离。"
+      }
+    ],
+    "interpretation": "显形后首个相邻呈现帧无可分辨的条位移，随后在0.133视频秒内出现清晰位移。色条随身体移动，同时有出生着色和步行动画；这些帧无法唯一决定 Born 转 MOVE 的逻辑帧。"
+  },
+  "speed_clock": {
+    "window_pts": [
+      185792,
+      264272
+    ],
+    "speed_badge": "2X",
+    "frames": 148,
+    "speed_badge_roi_xyxy": [
+      964,
+      55,
+      1014,
+      109
+    ],
+    "max_mean_abs_rgb_difference_from_first_frame": 1.403,
+    "notes": "抽样读到相同2X标志。此区间每个解码帧的速度按钮与首帧比对，视角稳定。12.846−16.183秒的画面费用从17变24，与2X一致。16.617秒可见暂停；18.619秒仍暂停，18.819秒恢复正常战场，速度拟合已排除此段。"
+  },
+  "geometry": {
+    "coordinates": "1152×720 源图，自左上数像素；游戏底行/左列为0。仅对固定镜头、同一列的地面做一维透视变换。",
+    "lane_col": 2,
+    "fixed_reference": "11.578秒未进敌时的左侧通道地砖横缝。自上而下的 y、游戏格中心坐标分别记为下列配对。",
+    "calibration_y_row": [
+      [
+        209,
+        5.5
+      ],
+      [
+        329,
+        3.5
+      ],
+      [
+        473,
+        1.5
+      ]
+    ],
+    "check_y_row": [
+      [
+        266,
+        4.5
+      ],
+      [
+        397,
+        2.5
+      ]
+    ],
+    "check_residual_cells": [
+      0.0065,
+      0.008
+    ],
+    "formula": "u=(y-y0)/(y2-y0), k=(y2-y0)/(y1-y0)-2, apparent_row=5.5-4*u*(1+k)/(1+k*u)",
+    "measurement": "目视选取鞋底下阴影中心的保守像素行带。横缝各自允许±2像素，接触点取给出的上下界。枚举三条校准缝的八种端点组合和两个接触点区间的端点得到速度敏感性区间。角色贴图锚点与逻辑坐标的系统偏差未知，此区间不含此偏差，不是统计置信区间。"
+  },
+  "samples": [
+    {
+      "pts": 205536,
+      "t": 12.846,
+      "dp": 17,
+      "energy_bar_y_ink_inclusive": [
+        273,
+        275
+      ],
+      "sample_ink_x_inclusive_y": [
+        290,
+        351,
+        275
+      ],
+      "estimated_ground_shadow_y": [
+        249,
+        255
+      ],
+      "apparent_row_at_midpoint": 4.743
+    },
+    {
+      "pts": 216224,
+      "t": 13.514,
+      "dp": 18,
+      "energy_bar_y_ink_inclusive": [
+        307,
+        309
+      ],
+      "sample_ink_x_inclusive_y": [
+        284,
+        345,
+        309
+      ],
+      "estimated_ground_shadow_y": [
+        283,
+        290
+      ],
+      "apparent_row_at_midpoint": 4.169
+    },
+    {
+      "pts": 226896,
+      "t": 14.181,
+      "dp": 20,
+      "energy_bar_y_ink_inclusive": [
+        345,
+        347
+      ],
+      "sample_ink_x_inclusive_y": [
+        276,
+        339,
+        347
+      ],
+      "estimated_ground_shadow_y": [
+        320,
+        328
+      ],
+      "apparent_row_at_midpoint": 3.577
+    },
+    {
+      "pts": 237568,
+      "t": 14.848,
+      "dp": 21,
+      "energy_bar_y_ink_inclusive": [
+        388,
+        390
+      ],
+      "sample_ink_x_inclusive_y": [
+        269,
+        331,
+        389
+      ],
+      "estimated_ground_shadow_y": [
+        364,
+        373
+      ],
+      "apparent_row_at_midpoint": 2.913
+    },
+    {
+      "pts": 248256,
+      "t": 15.516,
+      "dp": 22,
+      "energy_bar_y_ink_inclusive": [
+        428,
+        429
+      ],
+      "sample_ink_x_inclusive_y": [
+        262,
+        324,
+        429
+      ],
+      "estimated_ground_shadow_y": [
+        404,
+        412
+      ],
+      "apparent_row_at_midpoint": 2.356
+    },
+    {
+      "pts": 258928,
+      "t": 16.183,
+      "dp": 24,
+      "energy_bar_y_ink_inclusive": [
+        472,
+        475
+      ],
+      "sample_ink_x_inclusive_y": [
+        254,
+        315,
+        473
+      ],
+      "estimated_ground_shadow_y": [
+        451,
+        460
+      ],
+      "apparent_row_at_midpoint": 1.723
+    }
+  ],
+  "interval_speeds": [
+    {
+      "start_pts": 205536,
+      "end_pts": 258928,
+      "game_seconds_at_2x": 6.674,
+      "grid_cells_per_game_second_at_midpoints": 0.4524,
+      "corner_perturbation_range": [
+        0.428,
+        0.4777
+      ]
+    },
+    {
+      "start_pts": 205536,
+      "end_pts": 226896,
+      "game_seconds_at_2x": 2.67,
+      "grid_cells_per_game_second_at_midpoints": 0.4368,
+      "corner_perturbation_range": [
+        0.384,
+        0.4923
+      ]
+    },
+    {
+      "start_pts": 237568,
+      "end_pts": 258928,
+      "game_seconds_at_2x": 2.67,
+      "grid_cells_per_game_second_at_midpoints": 0.4454,
+      "corner_perturbation_range": [
+        0.3861,
+        0.5084
+      ]
+    }
+  ],
+  "screen_steps": {
+    "method": "在 [208,370)×[188,510) 的 ROI 内，逐行搜索满足 R≥165、65≤G≤155、G−B>20、R−G≥65 的连续≥25像素；选择最长段以及上下4像素范围内长度达其60%的行，取行带中点。sample_ink_x_inclusive_y 是最长行段的 x 起止与 y。只用于同一敌人的屏幕条跟踪，地面坐标用阴影独立量取。",
+    "window_pts": [
+      205536,
+      258928
+    ],
+    "sample_count": 101,
+    "adjacent_count": 100,
+    "zero_displacement_pairs": 10,
+    "min_max_median_down_pixels": [
+      0.0,
+      4.5,
+      2.0
+    ],
+    "notes": "屏幕标记呈整体向下的连续趋势；在游戏2X、影片约30帧/秒下，相邻PTS不能恢复单逻辑帧步长或排除极短停顿。"
+  },
+  "portal": {
+    "frames": [
+      {
+        "pts": 310176,
+        "video_seconds": 19.386,
+        "observation": "绿入口尚能辨认正常着色的首敌。"
+      },
+      {
+        "pts": 310704,
+        "video_seconds": 19.419,
+        "observation": "相邻呈现帧中明显变暗。"
+      },
+      {
+        "pts": 311248,
+        "video_seconds": 19.453,
+        "observation": "黑色轮廓。"
+      },
+      {
+        "pts": 311776,
+        "video_seconds": 19.486,
+        "observation": "入口仍有半透明残影。"
+      },
+      {
+        "pts": 312320,
+        "video_seconds": 19.52,
+        "observation": "相邻呈现帧中入口已空。"
+      },
+      {
+        "pts": 318720,
+        "video_seconds": 19.92,
+        "observation": "上方绿色出口尚空。"
+      },
+      {
+        "pts": 319248,
+        "video_seconds": 19.953,
+        "observation": "相邻呈现帧首次出现淡影。"
+      },
+      {
+        "pts": 319792,
+        "video_seconds": 19.987,
+        "observation": "绿色出口内清晰黑影，下面的绿入口仍空。"
+      },
+      {
+        "pts": 320320,
+        "video_seconds": 20.02,
+        "observation": "出口敌人恢复着色。"
+      }
+    ],
+    "interpretation": "2X 下，以入口明显变暗到出口初显计算，两个呈现窗的端点给出约1.00–1.13游戏秒；以入口完全不可见为起点会缩短该值。出生/消失动画、呈现采样及 UI 暂停均不同于调度器判定，不能据此给出精确逻辑消失、等待结束或恢复移动帧。"
+  },
+  "comparison": "全程估计0.4524格/游戏秒；两段互不重叠的较短区间也与0.45相容。本版关卡 moveMultiplier=0.5，基础敌速0.9，乘积0.45。单地图单敌人的实测只核对乘积；仍需不同倍率、敌人和客户端执行路径交叉确认。"
+}

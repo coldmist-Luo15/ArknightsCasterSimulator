@@ -1,0 +1,813 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "prts": "https://prts.wiki/index.php?oldid=446455",
+  "instructions": {
+    "selector_and_talent_query_actual_block_state": {
+      "0x2a4e068": "bl #0x2a386ac",
+      "0x2a4e148": "ldr x9, [x8, #0xad0]",
+      "0x2a4e150": "blr x9",
+      "0x2a4e154": "tbnz w0, #0, #0x2a4e168",
+      "0x2a4e164": "bl #0x7519a38",
+      "0x2afee44": "bl #0x2afd608",
+      "0x2afee8c": "bl #0x2b34038",
+      "0x2afee94": "cset w0, gt",
+      "0x32707e8": "ldr x9, [x8, #0xad0]",
+      "0x32707f0": "blr x9"
+    },
+    "trigger_enter_attaches_in_coroutines": {
+      "0x2ff9f30": "b #0x2ffaa7c",
+      "0x2ffab5c": "b #0x267d928",
+      "0x267dab0": "b #0x6d34e10",
+      "0x2ff9688": "bl #0x2750930",
+      "0x2ff9740": "bl #0x2750e9c"
+    },
+    "zero_first_wait_and_receiver_tick": {
+      "0x26dab58": "ldrb w2, [x8, #0xa0]",
+      "0x26dab64": "bl #0x3e385a4",
+      "0x3e38654": "b #0x3e3852c",
+      "0x3e3855c": "tbz w20, #0, #0x3e38568",
+      "0x3e38580": "mov w0, wzr",
+      "0x3e38588": "bl #0x98a7fd0",
+      "0x3e38590": "str x0, [x19, #0x18]",
+      "0x26dfc00": "bl #0x26df92c",
+      "0x26dfca8": "blr x9",
+      "0x26dfcd4": "blr x9",
+      "0x26dfcdc": "bl #0x26dccd8",
+      "0x26dcd74": "mov w1, #2",
+      "0x26dcd80": "bl #0x26df51c"
+    }
+  },
+  "request": {
+    "scene_model": "caster_combat",
+    "stage_id": "sub_03-3-1",
+    "squad": [
+      {
+        "operator": "和弦",
+        "skill": 2,
+        "module": "X"
+      }
+    ],
+    "actions": [
+      {
+        "operator_id": "char_297_hamoni",
+        "frame": 455,
+        "row": 2,
+        "col": 3,
+        "direction": "DOWN"
+      },
+      {
+        "operator_id": "char_297_hamoni",
+        "kind": "skill",
+        "frame": 1350,
+        "phase": "after_tick"
+      }
+    ],
+    "clock": {
+      "fragment_start_frame": 900,
+      "cost_input_order": "cost_before_input",
+      "spawn_schedule": "native_wave"
+    },
+    "movement": {
+      "first_born_tick_delay_frames": 1
+    },
+    "end_frame": 2250
+  },
+  "replay": {
+    "stage": "S3-6",
+    "skill": 2,
+    "operator_id": "char_297_hamoni",
+    "module": "uniequip_002_hamoni",
+    "module_level": 3,
+    "status": "horizon",
+    "stop": "horizon",
+    "through_frame": 2250,
+    "skill_end_frame": 2250,
+    "first_unblocked_recovery_tick": 2252,
+    "events": [
+      {
+        "kind": "deployed",
+        "frame": 455
+      },
+      {
+        "kind": "stored",
+        "frame": 506,
+        "energy": 1
+      },
+      {
+        "kind": "stored",
+        "frame": 596,
+        "energy": 2
+      },
+      {
+        "kind": "stored",
+        "frame": 686,
+        "energy": 3
+      },
+      {
+        "kind": "stored",
+        "frame": 776,
+        "energy": 4
+      },
+      {
+        "kind": "trigger_delivery",
+        "frame": 1350,
+        "phase": "after_tick"
+      },
+      {
+        "kind": "use_skill",
+        "frame": 1350,
+        "route": "direct_cast"
+      },
+      {
+        "kind": "cast_attempt",
+        "frame": 1350
+      },
+      {
+        "kind": "cast_commit",
+        "frame": 1350
+      },
+      {
+        "kind": "reduce_sp",
+        "frame": 1350,
+        "cost": 30
+      },
+      {
+        "kind": "attach_wrapped_abilities",
+        "frame": 1351,
+        "abilities": [
+          {
+            "path": "SlowAura",
+            "script": "AuraAbility"
+          },
+          {
+            "path": "DamageAura",
+            "script": "AuraAbility"
+          }
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 1620,
+        "target": "w0-f0-a0-n0",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1621,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1650,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1680,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 1681,
+        "target": "w0-f0-a0-n1",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1682,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1710,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1711,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1740,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1741,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1770,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1771,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1800,
+        "target": "w0-f0-a0-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1801,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1831,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 1832,
+        "target": "w0-f0-a1-n0",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1833,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1861,
+        "target": "w0-f0-a0-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1862,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1892,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 1893,
+        "target": "w0-f0-a1-n1",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1894,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1922,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1923,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1952,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1953,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 1954,
+        "target": "w0-f0-a1-n2",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1955,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1982,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1983,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1984,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 1985,
+        "target": "w0-f0-a2-n0",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 1986,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2012,
+        "target": "w0-f0-a1-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2013,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2014,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2015,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_enter",
+        "frame": 2016,
+        "target": "w0-f0-a2-n1",
+        "position": [
+          0.9909999966621399,
+          4.595799922943115
+        ],
+        "blocked": false,
+        "primary_eligible": false,
+        "speed_delta": -0.6,
+        "stored": 4
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2017,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 5583457508800,
+        "position": [
+          0.9909999966621399,
+          4.589099884033203
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2043,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2044,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2045,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2046,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 4509715708800,
+        "position": [
+          0.9909999966621399,
+          4.394800186157227
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2073,
+        "target": "w0-f0-a1-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2074,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2075,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2076,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 3435973908800,
+        "position": [
+          0.9909999966621399,
+          4.19379997253418
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2104,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2105,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2106,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 2362232108800,
+        "position": [
+          0.9909999966621399,
+          3.992799997329712
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2134,
+        "target": "w0-f0-a1-n2",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2135,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2136,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 1288490308800,
+        "position": [
+          0.9909999966621399,
+          3.791800022125244
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2165,
+        "target": "w0-f0-a2-n0",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2166,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 214748508800,
+        "position": [
+          0.9909999966621399,
+          3.5908000469207764
+        ]
+      },
+      {
+        "kind": "water_damage",
+        "frame": 2196,
+        "target": "w0-f0-a2-n1",
+        "damage_q32": 1073741800000,
+        "hp_q32": 0,
+        "position": [
+          0.9909999966621399,
+          3.3898000717163086
+        ]
+      },
+      {
+        "kind": "water_auras_detached",
+        "frame": 2250,
+        "owners_losing_water": []
+      }
+    ],
+    "stored": 4,
+    "remaining_hp_q32": {
+      "w0-f0-a0-n0": 0,
+      "w0-f0-a0-n1": 0,
+      "w0-f0-a1-n0": 0,
+      "w0-f0-a1-n1": 0,
+      "w0-f0-a1-n2": 0,
+      "w0-f0-a2-n0": 0,
+      "w0-f0-a2-n1": 0,
+      "w0-f1-a0-n0": 6657199308800,
+      "w0-f1-a0-n1": 6657199308800,
+      "w0-f1-a0-n2": 6657199308800,
+      "w0-f1-a1-n0": 6657199308800,
+      "w0-f1-a1-n1": 6657199308800,
+      "w0-f1-a1-n2": 6657199308800,
+      "w0-f1-a1-n3": 6657199308800,
+      "w0-f2-a0-n0": 12884901888000
+    },
+    "remaining_life": 3,
+    "escapes": [],
+    "battle_outcome": {
+      "status": "unresolved",
+      "through_frame": 2250,
+      "final_life_bounds": null,
+      "projected_stars": null,
+      "finish_game_frame": null,
+      "reason": "ordinary_stage_rules_not_established"
+    }
+  }
+}

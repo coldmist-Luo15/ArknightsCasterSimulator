@@ -1,0 +1,92 @@
+{
+  "request": "exit-request.json",
+  "scope": "Independent conditional replay using one changed skill action. No observed leak was supplied as an input.",
+  "life_points": {
+    "initial": 3,
+    "through_frame": 1250,
+    "life_min": 2,
+    "life_max": 2,
+    "events": [
+      {
+        "frame": 1219,
+        "life_min": 2,
+        "life_max": 2
+      }
+    ],
+    "defeat_possible": false,
+    "conditions": [
+      "complete_reviewed_damage_until_this_frame",
+      "no_external_healing_or_damage",
+      "normal_ground_exit_no_temp_life_or_global_modifier"
+    ]
+  },
+  "route_end_probes": [
+    {
+      "instance": "w0-f0-a0-n0",
+      "frame": 855
+    },
+    {
+      "instance": "w0-f0-a0-n1",
+      "frame": 1219
+    }
+  ],
+  "combat_cases": [
+    {
+      "stop": "horizon",
+      "through_frame": 1250,
+      "confirmed_kills": 1,
+      "finishes": [
+        {
+          "instance": "w0-f0-a0-n0",
+          "enemy": "enemy_1353_esabr_2",
+          "reason": "hp_zero",
+          "first_possible_frame": 669,
+          "finished_by_frame": 669,
+          "scheduler_killed_by_frame": 669
+        }
+      ],
+      "unresolved": [],
+      "exit_coverage": true,
+      "exits": [
+        {
+          "instance": "w0-f0-a0-n1",
+          "frame": 1219,
+          "hp_lower_q32": 25769803776000,
+          "outcomes": [
+            "reached_exit"
+          ],
+          "life_loss_min": 1,
+          "life_loss_max": 1,
+          "scheduler_release_window": [
+            1219,
+            1219
+          ]
+        }
+      ],
+      "confirmed_misses": 1,
+      "conditions": [
+        "no_rebirth_or_finish_override",
+        "normal_registered_enemy_no_dummy_or_summon",
+        "no_external_change_to_hp_or_scheduler_options"
+      ]
+    }
+  ],
+  "reference": {
+    "request": "request.json",
+    "through_frame": 1100,
+    "life_points": {
+      "initial": 3,
+      "through_frame": 1100,
+      "life_min": 3,
+      "life_max": 3,
+      "events": [],
+      "defeat_possible": false,
+      "conditions": [
+        "complete_reviewed_damage_until_this_frame",
+        "no_external_healing_or_damage",
+        "normal_ground_exit_no_temp_life_or_global_modifier"
+      ]
+    }
+  },
+  "native": "ordinary-exit-native.json"
+}

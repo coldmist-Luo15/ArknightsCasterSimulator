@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-18",
+  "bvid": "BV12SKp6fEph",
+  "cid": 40131823026,
+  "part": 1,
+  "source_url": "https://www.bilibili.com/video/BV12SKp6fEph/",
+  "map_id": "crisis_v2_05-01",
+  "observed_score": 815,
+  "use": "涤墨 815 录像正式开局的校准素材。本段已用于研究。",
+  "video_manifest": "video-BV12SKp6fEph-720p/manifest.json",
+  "video_sha256": "d207aee1ecb3d97ecf67f2482c52b90bc348852a584416ece8905c5a635f4451",
+  "frame_manifest": "video-opening-all-frames/manifest.json",
+  "window": {
+    "pts_inclusive": [560000, 800000],
+    "video_seconds_inclusive": [35.0, 50.0],
+    "video_time_base": "1/16000",
+    "decoded_frames": 361,
+    "adjacent_pts_delta_ticks": [666, 667],
+    "verification": "对原片重新解码。区间内各帧的 PTS 和时基逐条与清单一致，361 张 PNG 的 SHA-256 与清单一致，全部图像的 RGB 像素与解码输出一致。",
+    "initial_frame": 0,
+    "initial_observation": "画面标题为「大炎 墨染书阁」，计数 0/57，生命值 1，费用 10，剩余可放置角色 5，倍速 1X。",
+    "game_logic_frame_mapping": null
+  },
+  "boundary_convention": "每组 frames 为清单中从零起算的相邻图号，对应 frame-NNN.png。变化在前图未见、后图已见，精度为两个显示时间戳之差（41.625 或 41.6875 毫秒）。下列秒数都是视频 PTS，画面无法确定输入延迟或游戏内部事件相对画面的延迟。",
+  "boundary_count": 11,
+  "boundaries": [
+    {"frames": [36, 37], "video_seconds": [36.5, 36.5416875], "visible_change": "右上倍速从 1X 变为 2X。"},
+    {"frames": [122, 123], "video_seconds": [40.0833125, 40.125], "visible_change": "右上倍速从 2X 变回 1X。"},
+    {"frames": [147, 148], "video_seconds": [41.125, 41.1666875], "visible_change": "中央出现 PAUSE／暂停中，费用从 18 变为 19，剩余可放置角色仍为 5。两个显示变化出现在同一视频帧，先后次序未知。"},
+    {"frames": [149, 150], "video_seconds": [41.2083125, 41.25], "visible_change": "暂停中，底栏第三张角色卡抬起，左侧逻各斯面板开始显示，可部署格标绿。"},
+    {"frames": [160, 161], "video_seconds": [41.6666875, 41.7083125], "visible_change": "落点预览进入方向选择，目标格出现白色菱形框和红色取消区域。"},
+    {"frames": [163, 164], "video_seconds": [41.7916875, 41.8333125], "visible_change": "右侧方向箭头亮起，向右的范围出现橙色条纹。"},
+    {"frames": [164, 165], "video_seconds": [41.8333125, 41.875], "visible_change": "暂停字样仍在。费用由 19 变为 0，剩余可放置角色由 5 变为 4，逻各斯卡离开底栏。目标格出现橙色朝右标记及状态条。"},
+    {"frames": [165, 166], "video_seconds": [41.875, 41.9166875], "visible_change": "中央暂停字样消失，右上显示 1X 与暂停按钮。"},
+    {"frames": [168, 169], "video_seconds": [42.0, 42.0416875], "visible_change": "逻各斯从格子上方下降至标记处，目标格上出现蓝色落地特效。"},
+    {"frames": [172, 173], "video_seconds": [42.1666875, 42.2083125], "visible_change": "右上倍速从 1X 变为 2X。"},
+    {"frames": [300, 301], "video_seconds": [47.5, 47.5416875], "visible_change": "敌方计数首次由 0/57 变为 1/57。伤害来源、消失单位与死亡逻辑帧均待核对。"}
+  ],
+  "operator": {
+    "frames": [157, 164, 165, 180],
+    "panel_frame": 157,
+    "observed": {
+      "name": "逻各斯",
+      "level": 90,
+      "skill_name": "提喻",
+      "skill_display": "法术抗性 +70，每 0.5 秒造成一次相当于攻击力 75% 的法术伤害，持续 20 秒。",
+      "module_label": "CCR Δ",
+      "displayed_attributes": {"attack": 531, "defense": 119, "resistance": 20, "block": 1, "hp": [916, 916]},
+      "facing": "画面向右。第 164 图的方向预览与第 165、180 图格上朝右标记相符。"
+    },
+    "historical_config_match": {
+      "commit": "4c1010e9f40c4b33c995ffc32656175c618f25f6",
+      "manifest": "gamedata-historical-retry/manifest.json",
+      "operator_id": "char_4133_logos",
+      "skill_slot": 2,
+      "skill_id": "skchr_logos_2",
+      "skill_level_inferred": 10,
+      "skill_evidence": "historical-retry 的 character.json 中第二技能为 skchr_logos_2。skill.json 中提喻共十档，magic_resistance=70 与 attack@atk_scale_base=0.75 同时只匹配第十档，对应专三。",
+      "module_id": "uniequip_002_logos",
+      "module_name": "来自河谷的笔盒",
+      "module_evidence": "uniequip.json 中归属逻各斯且 typeIcon 为 ccr-d 的模组只有这一件。开局面板可读类型，未读出等级。",
+      "module_level": null,
+      "settlement_crosscheck": "同局结算编队画面另行核对为 3 级，详见 dimo-historical-roster/。"
+    },
+    "map_match": {
+      "stage_manifest": "dimo-stage-historical/manifest.json",
+      "coordinate_system": "原始关卡 JSON 的 mapData.map 数组，从左上角按零起算的行、列。",
+      "map_array_index": [2, 3],
+      "tile_id": 63,
+      "tile_key": "tile_wall",
+      "height_type": "HIGHLAND",
+      "buildable_type": "RANGED",
+      "visual_evidence": "正常视角第 180 图。底部蓝门对照数组 [6][4]，其右侧红门为 [6][6]。左上方相邻的两块可部署高台中，逻各斯在靠右一块。按画面格线对应 [2][3]。"
+    }
+  },
+  "limitations": [
+    "35 秒是本段抽帧的起点，游戏逻辑起点待定。前段失败剪辑与本段正式开局分开。",
+    "倍速、暂停、费用与计数均按界面读数记录。部署输入、实体创建与受击生效帧仍需要游戏时钟或模型事件日志对照。",
+    "历史配置给出技能档位和模组归属的匹配依据，客户端精确构建及热更新版本待绑定。开局面板未读出模组等级、潜能和信赖。"
+  ]
+}

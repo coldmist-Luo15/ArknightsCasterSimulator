@@ -1,0 +1,137 @@
+{
+  "image": "lin-first-two-ready.jpg",
+  "source_video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "clock_case": "../2026-11-19-mode-replay/later-buttons-video-case.json",
+  "clock_calibration": "../2026-11-19-mode-replay/later-buttons-video-result.json",
+  "initial_dp": 12,
+  "spent_dp": 47,
+  "frames_per_dp": 30,
+  "lin_crop_xyxy": [
+    635,
+    204,
+    765,
+    323
+  ],
+  "dp_crop_xyxy": [
+    1040,
+    480,
+    1152,
+    529
+  ],
+  "readiness": [
+    {
+      "windows": [
+        [
+          1530,
+          1533
+        ]
+      ],
+      "adjacent_pts": [
+        814688,
+        815216
+      ],
+      "samples": [
+        {
+          "pts": 813616,
+          "dp": 15,
+          "width": 97.0,
+          "phase": 26,
+          "logic_frame": 1526
+        },
+        {
+          "pts": 814144,
+          "dp": 15,
+          "width": 104.0,
+          "phase": 28,
+          "logic_frame": 1528
+        },
+        {
+          "pts": 814688,
+          "dp": 16,
+          "width": 0.0,
+          "phase": 0,
+          "logic_frame": 1530
+        },
+        {
+          "pts": 815216,
+          "dp": 16,
+          "width": 11.0,
+          "phase": 3,
+          "logic_frame": 1533
+        },
+        {
+          "pts": 815744,
+          "dp": 16,
+          "width": 11.0,
+          "phase": 3,
+          "logic_frame": 1533
+        },
+        {
+          "pts": 816288,
+          "dp": 16,
+          "width": 18.0,
+          "phase": 5,
+          "logic_frame": 1535
+        }
+      ]
+    },
+    {
+      "windows": [
+        [
+          3991,
+          3993
+        ]
+      ],
+      "adjacent_pts": [
+        1613872,
+        1614416
+      ],
+      "samples": [
+        {
+          "pts": 1612816,
+          "dp": 97,
+          "width": 101.0,
+          "phase": 27,
+          "logic_frame": 3987
+        },
+        {
+          "pts": 1613344,
+          "dp": 97,
+          "width": 108.0,
+          "phase": 29,
+          "logic_frame": 3989
+        },
+        {
+          "pts": 1613872,
+          "dp": 98,
+          "width": 3.0,
+          "phase": 1,
+          "logic_frame": 3991
+        },
+        {
+          "pts": 1614416,
+          "dp": 98,
+          "width": 11.0,
+          "phase": 3,
+          "logic_frame": 3993
+        },
+        {
+          "pts": 1614944,
+          "dp": 98,
+          "width": 22.0,
+          "phase": 6,
+          "logic_frame": 3996
+        },
+        {
+          "pts": 1615488,
+          "dp": 98,
+          "width": 22.0,
+          "phase": 6,
+          "logic_frame": 3996
+        }
+      ]
+    }
+  ],
+  "scope": "按连续两张画面分别确认黄色技能就绪标记尚未出现和首次出现。两处费用均小于99，整数费从画面读取，相位用之前校准的30档费用条读取。第二段提前出现过大面积爆炸，末张未亮和首张亮之间已可直接辨认。"
+}

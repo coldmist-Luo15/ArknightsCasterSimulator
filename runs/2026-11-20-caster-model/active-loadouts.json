@@ -1,0 +1,6589 @@
+{
+  "version": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+  "operators": 22,
+  "loadouts": 105,
+  "checks": [
+    {
+      "name": "雪绒",
+      "operator_id": "char_466_qanik",
+      "potential": 6,
+      "skill_id": "skchr_qanik_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_qanik",
+      "module_level": 3,
+      "panel": {
+        "atk": 771.0,
+        "def": 119,
+        "maxHp": 1650.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 18.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_qanik",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446701",
+      "skill_prefab": "skchr_qanik_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 903,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "雪绒",
+      "operator_id": "char_466_qanik",
+      "potential": 6,
+      "skill_id": "skchr_qanik_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_qanik",
+      "module_level": 3,
+      "panel": {
+        "atk": 771.0,
+        "def": 119,
+        "maxHp": 1650.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 18.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_qanik",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446701",
+      "skill_prefab": "skchr_qanik_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "wait_for_projectile_invalidation",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "wait_for_projectile_invalidation"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "和弦",
+      "operator_id": "char_297_hamoni",
+      "potential": 6,
+      "skill_id": "skchr_hamoni_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_hamoni",
+      "module_level": 3,
+      "panel": {
+        "atk": 1502.0,
+        "def": 125,
+        "maxHp": 1546,
+        "magicResistance": 24.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_hamoni",
+        "level": 3,
+        "ordinary_storage_capacity": 4
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446455",
+      "skill_prefab": "skchr_hamoni_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 15
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 152,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "和弦",
+      "operator_id": "char_297_hamoni",
+      "potential": 6,
+      "skill_id": "skchr_hamoni_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_hamoni",
+      "module_level": 3,
+      "panel": {
+        "atk": 1502.0,
+        "def": 125,
+        "maxHp": 1546,
+        "magicResistance": 24.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_hamoni",
+        "level": 3,
+        "ordinary_storage_capacity": 4
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446455",
+      "skill_prefab": "skchr_hamoni_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "伊芙利特",
+      "operator_id": "char_134_ifrit",
+      "potential": 6,
+      "skill_id": "skchr_ifrit_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_ifrit",
+      "module_level": 3,
+      "panel": {
+        "atk": 1087.0,
+        "def": 130,
+        "maxHp": 1680,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 32.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_ifrit",
+        "level": 3,
+        "damage_factor": 1.05
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446705",
+      "skill_prefab": "skchr_ifrit_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 603,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "伊芙利特",
+      "operator_id": "char_134_ifrit",
+      "potential": 6,
+      "skill_id": "skchr_ifrit_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_ifrit",
+      "module_level": 3,
+      "panel": {
+        "atk": 1085.0,
+        "def": 130,
+        "maxHp": 1880.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 32.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_ifrit",
+        "level": 3,
+        "element": "burn",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446705",
+      "skill_prefab": "skchr_ifrit_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 603,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "伊芙利特",
+      "operator_id": "char_134_ifrit",
+      "potential": 6,
+      "skill_id": "skchr_ifrit_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_ifrit",
+      "module_level": 3,
+      "panel": {
+        "atk": 1087.0,
+        "def": 130,
+        "maxHp": 1680,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 32.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_ifrit",
+        "level": 3,
+        "damage_factor": 1.05
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446705",
+      "skill_prefab": "skchr_ifrit_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 7,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 41,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "伊芙利特",
+      "operator_id": "char_134_ifrit",
+      "potential": 6,
+      "skill_id": "skchr_ifrit_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_ifrit",
+      "module_level": 3,
+      "panel": {
+        "atk": 1085.0,
+        "def": 130,
+        "maxHp": 1880.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 32.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_ifrit",
+        "level": 3,
+        "element": "burn",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446705",
+      "skill_prefab": "skchr_ifrit_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 7,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 41,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "伊芙利特",
+      "operator_id": "char_134_ifrit",
+      "potential": 6,
+      "skill_id": "skchr_ifrit_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_ifrit",
+      "module_level": 3,
+      "panel": {
+        "atk": 1087.0,
+        "def": 130,
+        "maxHp": 1680,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 32.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_ifrit",
+        "level": 3,
+        "damage_factor": 1.05
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446705",
+      "skill_prefab": "skchr_ifrit_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 28
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 113,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 602,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "伊芙利特",
+      "operator_id": "char_134_ifrit",
+      "potential": 6,
+      "skill_id": "skchr_ifrit_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_ifrit",
+      "module_level": 3,
+      "panel": {
+        "atk": 1085.0,
+        "def": 130,
+        "maxHp": 1880.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 32.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_ifrit",
+        "level": 3,
+        "element": "burn",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446705",
+      "skill_prefab": "skchr_ifrit_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 28
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 113,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 602,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "谬因",
+      "operator_id": "char_4229_aphris",
+      "potential": 6,
+      "skill_id": "skchr_aphris_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_aphris",
+      "module_level": 3,
+      "panel": {
+        "atk": 1091.0,
+        "def": 128,
+        "maxHp": 1860.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 24.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_aphris",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446565",
+      "skill_prefab": "skchr_aphris_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 105,
+      "sample_spell_frame": 106,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "unlimited_duration",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "谬因",
+      "operator_id": "char_4229_aphris",
+      "potential": 6,
+      "skill_id": "skchr_aphris_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_aphris",
+      "module_level": 3,
+      "panel": {
+        "atk": 1091.0,
+        "def": 128,
+        "maxHp": 1860.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 24.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_aphris",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446565",
+      "skill_prefab": "skchr_aphris_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 18
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 105,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 242,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "谬因",
+      "operator_id": "char_4229_aphris",
+      "potential": 6,
+      "skill_id": "skchr_aphris_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_aphris",
+      "module_level": 3,
+      "panel": {
+        "atk": 1091.0,
+        "def": 128,
+        "maxHp": 1860.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 24.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_aphris",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446565",
+      "skill_prefab": "skchr_aphris_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithLimitTimes",
+      "block_while_affecting": true,
+      "recovery_basis": "consume_remaining_uses_or_discard",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "spell_callback_requires_controller_or_ability_handler",
+        "consume_remaining_uses_or_discard"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "莫斯提马",
+      "operator_id": "char_213_mostma",
+      "potential": 6,
+      "skill_id": "skcom_atk_up[3]",
+      "skill_level": 10,
+      "module_id": "uniequip_002_mostma",
+      "module_level": 3,
+      "panel": {
+        "atk": 1055.0,
+        "def": 132,
+        "maxHp": 1831,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 24.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_mostma",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=442621",
+      "skill_prefab": "skcom_atk_up",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 903,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "莫斯提马",
+      "operator_id": "char_213_mostma",
+      "potential": 6,
+      "skill_id": "skcom_atk_up[3]",
+      "skill_level": 10,
+      "module_id": "uniequip_003_mostma",
+      "module_level": 3,
+      "panel": {
+        "atk": 1053.0,
+        "def": 132,
+        "maxHp": 2021.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 32.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_mostma",
+        "level": 3,
+        "default_range_id": "3-1"
+      },
+      "prts": "https://prts.wiki/index.php?oldid=442621",
+      "skill_prefab": "skcom_atk_up",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 903,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "莫斯提马",
+      "operator_id": "char_213_mostma",
+      "potential": 6,
+      "skill_id": "skchr_mostma_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_mostma",
+      "module_level": 3,
+      "panel": {
+        "atk": 1055.0,
+        "def": 132,
+        "maxHp": 1831,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 24.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_mostma",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=442621",
+      "skill_prefab": "skchr_mostma_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 50
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 118,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 212,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "莫斯提马",
+      "operator_id": "char_213_mostma",
+      "potential": 6,
+      "skill_id": "skchr_mostma_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_mostma",
+      "module_level": 3,
+      "panel": {
+        "atk": 1053.0,
+        "def": 132,
+        "maxHp": 2021.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 32.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_mostma",
+        "level": 3,
+        "default_range_id": "3-1"
+      },
+      "prts": "https://prts.wiki/index.php?oldid=442621",
+      "skill_prefab": "skchr_mostma_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 50
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 118,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 212,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "莫斯提马",
+      "operator_id": "char_213_mostma",
+      "potential": 6,
+      "skill_id": "skchr_mostma_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_mostma",
+      "module_level": 3,
+      "panel": {
+        "atk": 1055.0,
+        "def": 132,
+        "maxHp": 1831,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 24.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_mostma",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=442621",
+      "skill_prefab": "skchr_mostma_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 110
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 813,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "莫斯提马",
+      "operator_id": "char_213_mostma",
+      "potential": 6,
+      "skill_id": "skchr_mostma_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_mostma",
+      "module_level": 3,
+      "panel": {
+        "atk": 1053.0,
+        "def": 132,
+        "maxHp": 2021.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 32.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_mostma",
+        "level": 3,
+        "default_range_id": "3-1"
+      },
+      "prts": "https://prts.wiki/index.php?oldid=442621",
+      "skill_prefab": "skchr_mostma_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 110
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 813,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "艾雅法拉",
+      "operator_id": "char_180_amgoat",
+      "potential": 6,
+      "skill_id": "skchr_amgoat_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_amgoat",
+      "module_level": 3,
+      "panel": {
+        "atk": 827.0,
+        "def": 122,
+        "maxHp": 1923.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_amgoat",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446390",
+      "skill_prefab": "skchr_amgoat_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35,
+        "previous_uses_this_deployment": 0
+      },
+      "start_status": "ability_attached",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 100,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "AttachOrDetachSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "detach_ability",
+      "first_unblocked_recovery_tick": 752,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "艾雅法拉",
+      "operator_id": "char_180_amgoat",
+      "potential": 6,
+      "skill_id": "skchr_amgoat_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_amgoat",
+      "module_level": 3,
+      "panel": {
+        "atk": 812.0,
+        "def": 122,
+        "maxHp": 1973.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_amgoat",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446390",
+      "skill_prefab": "skchr_amgoat_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35,
+        "previous_uses_this_deployment": 0
+      },
+      "start_status": "ability_attached",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 100,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "AttachOrDetachSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "detach_ability",
+      "first_unblocked_recovery_tick": 752,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "艾雅法拉",
+      "operator_id": "char_180_amgoat",
+      "potential": 6,
+      "skill_id": "skchr_amgoat_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_amgoat",
+      "module_level": 3,
+      "panel": {
+        "atk": 827.0,
+        "def": 122,
+        "maxHp": 1923.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_amgoat",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446390",
+      "skill_prefab": "skchr_amgoat_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 5,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 38,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "艾雅法拉",
+      "operator_id": "char_180_amgoat",
+      "potential": 6,
+      "skill_id": "skchr_amgoat_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_amgoat",
+      "module_level": 3,
+      "panel": {
+        "atk": 812.0,
+        "def": 122,
+        "maxHp": 1973.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_amgoat",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446390",
+      "skill_prefab": "skchr_amgoat_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 5,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 38,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "艾雅法拉",
+      "operator_id": "char_180_amgoat",
+      "potential": 6,
+      "skill_id": "skchr_amgoat_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_amgoat",
+      "module_level": 3,
+      "panel": {
+        "atk": 827.0,
+        "def": 122,
+        "maxHp": 1923.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_amgoat",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446390",
+      "skill_prefab": "skchr_amgoat_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 452,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "艾雅法拉",
+      "operator_id": "char_180_amgoat",
+      "potential": 6,
+      "skill_id": "skchr_amgoat_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_amgoat",
+      "module_level": 3,
+      "panel": {
+        "atk": 812.0,
+        "def": 122,
+        "maxHp": 1973.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_amgoat",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446390",
+      "skill_prefab": "skchr_amgoat_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 452,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "刻俄柏",
+      "operator_id": "char_2013_cerber",
+      "potential": 6,
+      "skill_id": "skchr_cerber_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_cerber",
+      "module_level": 3,
+      "panel": {
+        "atk": 849.0,
+        "def": 128,
+        "maxHp": 1745.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_cerber",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446496",
+      "skill_prefab": "skchr_cerber_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 6,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 50,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "刻俄柏",
+      "operator_id": "char_2013_cerber",
+      "potential": 6,
+      "skill_id": "skchr_cerber_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_cerber",
+      "module_level": 3,
+      "panel": {
+        "atk": 840.0,
+        "def": 151.0,
+        "maxHp": 1685.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_cerber",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446496",
+      "skill_prefab": "skchr_cerber_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 6,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 50,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "刻俄柏",
+      "operator_id": "char_2013_cerber",
+      "potential": 6,
+      "skill_id": "skchr_cerber_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_cerber",
+      "module_level": 3,
+      "panel": {
+        "atk": 849.0,
+        "def": 128,
+        "maxHp": 1745.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_cerber",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446496",
+      "skill_prefab": "skchr_cerber_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1203,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "刻俄柏",
+      "operator_id": "char_2013_cerber",
+      "potential": 6,
+      "skill_id": "skchr_cerber_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_cerber",
+      "module_level": 3,
+      "panel": {
+        "atk": 840.0,
+        "def": 151.0,
+        "maxHp": 1685.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_cerber",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446496",
+      "skill_prefab": "skchr_cerber_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1203,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "刻俄柏",
+      "operator_id": "char_2013_cerber",
+      "potential": 6,
+      "skill_id": "skchr_cerber_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_cerber",
+      "module_level": 3,
+      "panel": {
+        "atk": 849.0,
+        "def": 128,
+        "maxHp": 1745.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_cerber",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446496",
+      "skill_prefab": "skchr_cerber_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1803,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "刻俄柏",
+      "operator_id": "char_2013_cerber",
+      "potential": 6,
+      "skill_id": "skchr_cerber_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_cerber",
+      "module_level": 3,
+      "panel": {
+        "atk": 840.0,
+        "def": 151.0,
+        "maxHp": 1685.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_cerber",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446496",
+      "skill_prefab": "skchr_cerber_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1803,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "霍尔海雅",
+      "operator_id": "char_4027_heyak",
+      "potential": 6,
+      "skill_id": "skchr_heyak_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_heyak",
+      "module_level": 3,
+      "panel": {
+        "atk": 815.0,
+        "def": 130,
+        "maxHp": 1945.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_heyak",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446487",
+      "skill_prefab": "skchr_heyak_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 7,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkillFixed",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 50,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "霍尔海雅",
+      "operator_id": "char_4027_heyak",
+      "potential": 6,
+      "skill_id": "skchr_heyak_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_heyak",
+      "module_level": 3,
+      "panel": {
+        "atk": 795.0,
+        "def": 155.0,
+        "maxHp": 1910.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_heyak",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446487",
+      "skill_prefab": "skchr_heyak_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 7,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkillFixed",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 50,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "霍尔海雅",
+      "operator_id": "char_4027_heyak",
+      "potential": 6,
+      "skill_id": "skchr_heyak_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_heyak",
+      "module_level": 3,
+      "panel": {
+        "atk": 815.0,
+        "def": 130,
+        "maxHp": 1945.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_heyak",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446487",
+      "skill_prefab": "skchr_heyak_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 482,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "霍尔海雅",
+      "operator_id": "char_4027_heyak",
+      "potential": 6,
+      "skill_id": "skchr_heyak_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_heyak",
+      "module_level": 3,
+      "panel": {
+        "atk": 795.0,
+        "def": 155.0,
+        "maxHp": 1910.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_heyak",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446487",
+      "skill_prefab": "skchr_heyak_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 482,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "霍尔海雅",
+      "operator_id": "char_4027_heyak",
+      "potential": 6,
+      "skill_id": "skchr_heyak_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_heyak",
+      "module_level": 3,
+      "panel": {
+        "atk": 815.0,
+        "def": 130,
+        "maxHp": 1945.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_heyak",
+        "level": 3,
+        "fixed_resistance_penetration": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446487",
+      "skill_prefab": "skchr_heyak_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 60
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1352,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "霍尔海雅",
+      "operator_id": "char_4027_heyak",
+      "potential": 6,
+      "skill_id": "skchr_heyak_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_heyak",
+      "module_level": 3,
+      "panel": {
+        "atk": 795.0,
+        "def": 155.0,
+        "maxHp": 1910.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_heyak",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446487",
+      "skill_prefab": "skchr_heyak_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 60
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1352,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "逻各斯",
+      "operator_id": "char_4133_logos",
+      "potential": 6,
+      "skill_id": "skchr_logos_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_logos",
+      "module_level": 3,
+      "panel": {
+        "atk": 855.0,
+        "def": 119,
+        "maxHp": 1833.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_logos",
+        "level": 3,
+        "element": "necrosis",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446567",
+      "skill_prefab": "skchr_logos_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 60
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "unlimited_duration",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "逻各斯",
+      "operator_id": "char_4133_logos",
+      "potential": 6,
+      "skill_id": "skchr_logos_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_logos",
+      "module_level": 3,
+      "panel": {
+        "atk": 848.0,
+        "def": 119,
+        "maxHp": 1663,
+        "magicResistance": 25.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_logos",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446567",
+      "skill_prefab": "skchr_logos_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 60
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "unlimited_duration",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "逻各斯",
+      "operator_id": "char_4133_logos",
+      "potential": 6,
+      "skill_id": "skchr_logos_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_logos",
+      "module_level": 3,
+      "panel": {
+        "atk": 855.0,
+        "def": 119,
+        "maxHp": 1833.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_logos",
+        "level": 3,
+        "element": "necrosis",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446567",
+      "skill_prefab": "skchr_logos_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 602,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "逻各斯",
+      "operator_id": "char_4133_logos",
+      "potential": 6,
+      "skill_id": "skchr_logos_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_logos",
+      "module_level": 3,
+      "panel": {
+        "atk": 848.0,
+        "def": 119,
+        "maxHp": 1663,
+        "magicResistance": 25.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_logos",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446567",
+      "skill_prefab": "skchr_logos_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 602,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "逻各斯",
+      "operator_id": "char_4133_logos",
+      "potential": 6,
+      "skill_id": "skchr_logos_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_logos",
+      "module_level": 3,
+      "panel": {
+        "atk": 855.0,
+        "def": 119,
+        "maxHp": 1833.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_logos",
+        "level": 3,
+        "element": "necrosis",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446567",
+      "skill_prefab": "skchr_logos_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 45
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 105,
+      "sample_spell_frame": 106,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "逻各斯",
+      "operator_id": "char_4133_logos",
+      "potential": 6,
+      "skill_id": "skchr_logos_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_logos",
+      "module_level": 3,
+      "panel": {
+        "atk": 848.0,
+        "def": 119,
+        "maxHp": 1663,
+        "magicResistance": 25.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_logos",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446567",
+      "skill_prefab": "skchr_logos_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 45
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 105,
+      "sample_spell_frame": 106,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "玛露西尔",
+      "operator_id": "char_4141_marcil",
+      "potential": 6,
+      "skill_id": "skchr_marcil_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_marcil",
+      "module_level": 3,
+      "panel": {
+        "atk": 1140.0,
+        "def": 130,
+        "maxHp": 1805,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 24.0,
+        "respawnTime": 64.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_marcil",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446552",
+      "skill_prefab": "skchr_marcil_1",
+      "source_animation": "begin_enabled_empty_key",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "chant_cast_and_active_buff_spell",
+      "sample_commit_frame": 145,
+      "sample_spell_frame": 146,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "mana_driven_skill",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "mana_driven_skill"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "玛露西尔",
+      "operator_id": "char_4141_marcil",
+      "potential": 6,
+      "skill_id": "skchr_marcil_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_marcil",
+      "module_level": 3,
+      "panel": {
+        "atk": 1140.0,
+        "def": 130,
+        "maxHp": 1805,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 24.0,
+        "respawnTime": 64.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_marcil",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446552",
+      "skill_prefab": "skchr_marcil_2",
+      "source_animation": "begin_enabled_empty_key",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "chant_cast_and_active_buff_spell",
+      "sample_commit_frame": 430,
+      "sample_spell_frame": 431,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "mana_driven_skill",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "mana_driven_skill"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "玛露西尔",
+      "operator_id": "char_4141_marcil",
+      "potential": 6,
+      "skill_id": "skchr_marcil_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_marcil",
+      "module_level": 3,
+      "panel": {
+        "atk": 1140.0,
+        "def": 130,
+        "maxHp": 1805,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 24.0,
+        "respawnTime": 64.0,
+        "baseAttackTime": 2.9,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_marcil",
+        "level": 3,
+        "cost_delta": -8.0,
+        "already_in_panel": true
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446552",
+      "skill_prefab": "skchr_marcil_3",
+      "source_animation": "begin_enabled_empty_key",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "chant_cast_reached_channel_ability",
+      "sample_commit_frame": 550,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "mana_driven_skill",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "spell_callback_requires_controller_or_ability_handler",
+        "mana_driven_skill"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "异客",
+      "operator_id": "char_472_pasngr",
+      "potential": 6,
+      "skill_id": "skchr_pasngr_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_pasngr",
+      "module_level": 3,
+      "panel": {
+        "atk": 896.0,
+        "def": 130,
+        "maxHp": 1558,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 31.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_pasngr",
+        "level": 3,
+        "ordinary_scale_factor": 0.9,
+        "ordinary_max_targets": 4,
+        "ordinary_sluggish_seconds": 0.8
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446713",
+      "skill_prefab": "skchr_pasngr_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 5,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "wait_for_projectile_invalidation",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "wait_for_projectile_invalidation"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "异客",
+      "operator_id": "char_472_pasngr",
+      "potential": 6,
+      "skill_id": "skchr_pasngr_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_pasngr",
+      "module_level": 3,
+      "panel": {
+        "atk": 906.0,
+        "def": 130,
+        "maxHp": 1618.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 31.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_pasngr",
+        "level": 3,
+        "ordinary_scale_factor": 1.0,
+        "ordinary_max_targets": 4,
+        "ordinary_sluggish_seconds": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446713",
+      "skill_prefab": "skchr_pasngr_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 5,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "wait_for_projectile_invalidation",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "wait_for_projectile_invalidation"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "异客",
+      "operator_id": "char_472_pasngr",
+      "potential": 6,
+      "skill_id": "skchr_pasngr_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_pasngr",
+      "module_level": 3,
+      "panel": {
+        "atk": 896.0,
+        "def": 130,
+        "maxHp": 1558,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 31.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_pasngr",
+        "level": 3,
+        "ordinary_scale_factor": 0.9,
+        "ordinary_max_targets": 4,
+        "ordinary_sluggish_seconds": 0.8
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446713",
+      "skill_prefab": "skchr_pasngr_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1053,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "异客",
+      "operator_id": "char_472_pasngr",
+      "potential": 6,
+      "skill_id": "skchr_pasngr_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_pasngr",
+      "module_level": 3,
+      "panel": {
+        "atk": 906.0,
+        "def": 130,
+        "maxHp": 1618.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 31.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_pasngr",
+        "level": 3,
+        "ordinary_scale_factor": 1.0,
+        "ordinary_max_targets": 4,
+        "ordinary_sluggish_seconds": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446713",
+      "skill_prefab": "skchr_pasngr_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1053,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "异客",
+      "operator_id": "char_472_pasngr",
+      "potential": 6,
+      "skill_id": "skchr_pasngr_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_pasngr",
+      "module_level": 3,
+      "panel": {
+        "atk": 896.0,
+        "def": 130,
+        "maxHp": 1558,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 31.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_pasngr",
+        "level": 3,
+        "ordinary_scale_factor": 0.9,
+        "ordinary_max_targets": 4,
+        "ordinary_sluggish_seconds": 0.8
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446713",
+      "skill_prefab": "skchr_pasngr_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 38,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "异客",
+      "operator_id": "char_472_pasngr",
+      "potential": 6,
+      "skill_id": "skchr_pasngr_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_pasngr",
+      "module_level": 3,
+      "panel": {
+        "atk": 906.0,
+        "def": 130,
+        "maxHp": 1618.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 31.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_pasngr",
+        "level": 3,
+        "ordinary_scale_factor": 1.0,
+        "ordinary_max_targets": 4,
+        "ordinary_sluggish_seconds": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446713",
+      "skill_prefab": "skchr_pasngr_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 38,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "卡涅利安",
+      "operator_id": "char_426_billro",
+      "potential": 6,
+      "skill_id": "skchr_billro_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_billro",
+      "module_level": 3,
+      "panel": {
+        "atk": 1045.0,
+        "def": 258,
+        "maxHp": 2366.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_billro",
+        "level": 3,
+        "def_add_ratio": 1.0,
+        "res_add": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446498",
+      "skill_prefab": "skchr_billro_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 18
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 603,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "卡涅利安",
+      "operator_id": "char_426_billro",
+      "potential": 6,
+      "skill_id": "skchr_billro_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_billro",
+      "module_level": 3,
+      "panel": {
+        "atk": 1055.0,
+        "def": 296.0,
+        "maxHp": 2106,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_billro",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446498",
+      "skill_prefab": "skchr_billro_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 18
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 603,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "卡涅利安",
+      "operator_id": "char_426_billro",
+      "potential": 6,
+      "skill_id": "skchr_billro_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_billro",
+      "module_level": 3,
+      "panel": {
+        "atk": 1045.0,
+        "def": 258,
+        "maxHp": 2366.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_billro",
+        "level": 3,
+        "def_add_ratio": 1.0,
+        "res_add": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446498",
+      "skill_prefab": "skchr_billro_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 25
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "卡涅利安",
+      "operator_id": "char_426_billro",
+      "potential": 6,
+      "skill_id": "skchr_billro_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_billro",
+      "module_level": 3,
+      "panel": {
+        "atk": 1055.0,
+        "def": 296.0,
+        "maxHp": 2106,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_billro",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446498",
+      "skill_prefab": "skchr_billro_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 25
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "卡涅利安",
+      "operator_id": "char_426_billro",
+      "potential": 6,
+      "skill_id": "skchr_billro_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_billro",
+      "module_level": 3,
+      "panel": {
+        "atk": 1045.0,
+        "def": 258,
+        "maxHp": 2366.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_billro",
+        "level": 3,
+        "def_add_ratio": 1.0,
+        "res_add": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446498",
+      "skill_prefab": "skchr_billro_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 28
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 633,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "卡涅利安",
+      "operator_id": "char_426_billro",
+      "potential": 6,
+      "skill_id": "skchr_billro_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_billro",
+      "module_level": 3,
+      "panel": {
+        "atk": 1055.0,
+        "def": 296.0,
+        "maxHp": 2106,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_billro",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446498",
+      "skill_prefab": "skchr_billro_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 28
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 633,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "林",
+      "operator_id": "char_4080_lin",
+      "potential": 6,
+      "skill_id": "skchr_lin_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_lin",
+      "module_level": 3,
+      "panel": {
+        "atk": 1030.0,
+        "def": 335.0,
+        "maxHp": 2048,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_lin",
+        "level": 3,
+        "def_add_ratio": 1.0,
+        "res_add": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446545",
+      "skill_prefab": "skchr_lin_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 5,
+        "toggled": false
+      },
+      "start_status": "toggle_applied",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 110,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ToggleSkillWithEndAnimation",
+      "block_while_affecting": true,
+      "recovery_basis": "toggle_cast_finished",
+      "first_unblocked_recovery_tick": 2,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "林",
+      "operator_id": "char_4080_lin",
+      "potential": 6,
+      "skill_id": "skchr_lin_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_lin",
+      "module_level": 3,
+      "panel": {
+        "atk": 1026.0,
+        "def": 322.0,
+        "maxHp": 2048,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_lin",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446545",
+      "skill_prefab": "skchr_lin_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 5,
+        "toggled": false
+      },
+      "start_status": "toggle_applied",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 110,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ToggleSkillWithEndAnimation",
+      "block_while_affecting": true,
+      "recovery_basis": "toggle_cast_finished",
+      "first_unblocked_recovery_tick": 2,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "林",
+      "operator_id": "char_4080_lin",
+      "potential": 6,
+      "skill_id": "skchr_lin_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_lin",
+      "module_level": 3,
+      "panel": {
+        "atk": 1030.0,
+        "def": 335.0,
+        "maxHp": 2048,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_lin",
+        "level": 3,
+        "def_add_ratio": 1.0,
+        "res_add": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446545",
+      "skill_prefab": "skchr_lin_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "林",
+      "operator_id": "char_4080_lin",
+      "potential": 6,
+      "skill_id": "skchr_lin_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_lin",
+      "module_level": 3,
+      "panel": {
+        "atk": 1026.0,
+        "def": 322.0,
+        "maxHp": 2048,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_lin",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446545",
+      "skill_prefab": "skchr_lin_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "林",
+      "operator_id": "char_4080_lin",
+      "potential": 6,
+      "skill_id": "skchr_lin_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_lin",
+      "module_level": 3,
+      "panel": {
+        "atk": 1030.0,
+        "def": 335.0,
+        "maxHp": 2048,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_lin",
+        "level": 3,
+        "def_add_ratio": 1.0,
+        "res_add": 10.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446545",
+      "skill_prefab": "skchr_lin_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 50
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 108,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 903,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "林",
+      "operator_id": "char_4080_lin",
+      "potential": 6,
+      "skill_id": "skchr_lin_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_lin",
+      "module_level": 3,
+      "panel": {
+        "atk": 1026.0,
+        "def": 322.0,
+        "maxHp": 2048,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_lin",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446545",
+      "skill_prefab": "skchr_lin_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 50
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 108,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 903,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "圣聆初雪",
+      "operator_id": "char_1046_sbell2",
+      "potential": 6,
+      "skill_id": "skchr_sbell2_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_sbell2",
+      "module_level": 3,
+      "panel": {
+        "atk": 1025.0,
+        "def": 333.0,
+        "maxHp": 2058,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_sbell2",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446621",
+      "skill_prefab": "skchr_sbell2_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 12
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 124,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 62,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "圣聆初雪",
+      "operator_id": "char_1046_sbell2",
+      "potential": 6,
+      "skill_id": "skchr_sbell2_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_sbell2",
+      "module_level": 3,
+      "panel": {
+        "atk": 1025.0,
+        "def": 333.0,
+        "maxHp": 2058,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_sbell2",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446621",
+      "skill_prefab": "skchr_sbell2_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 45
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "manual_deactivation_of_unlimited_duration",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "manual_deactivation_of_unlimited_duration"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "圣聆初雪",
+      "operator_id": "char_1046_sbell2",
+      "potential": 6,
+      "skill_id": "skchr_sbell2_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_sbell2",
+      "module_level": 3,
+      "panel": {
+        "atk": 1025.0,
+        "def": 333.0,
+        "maxHp": 2058,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 22.0,
+        "respawnTime": 70,
+        "baseAttackTime": 2.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_sbell2",
+        "level": 3,
+        "damage_factor": 1.06,
+        "stacks": 2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446621",
+      "skill_prefab": "skchr_sbell2_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 50
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1053,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "澄闪",
+      "operator_id": "char_377_gdglow",
+      "potential": 6,
+      "skill_id": "skchr_gdglow_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_gdglow",
+      "module_level": 3,
+      "panel": {
+        "atk": 454.0,
+        "def": 125,
+        "maxHp": 1605.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_gdglow",
+        "level": 3,
+        "drone_atk_scale": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446428",
+      "skill_prefab": "skchr_gdglow_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "澄闪",
+      "operator_id": "char_377_gdglow",
+      "potential": 6,
+      "skill_id": "skchr_gdglow_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_gdglow",
+      "module_level": 3,
+      "panel": {
+        "atk": 461.0,
+        "def": 125,
+        "maxHp": 1480,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_gdglow",
+        "level": 3,
+        "drone_atk_scale": 0.35
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446428",
+      "skill_prefab": "skchr_gdglow_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "澄闪",
+      "operator_id": "char_377_gdglow",
+      "potential": 6,
+      "skill_id": "skchr_gdglow_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_gdglow",
+      "module_level": 3,
+      "panel": {
+        "atk": 454.0,
+        "def": 125,
+        "maxHp": 1605.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_gdglow",
+        "level": 3,
+        "drone_atk_scale": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446428",
+      "skill_prefab": "skchr_gdglow_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 70
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "unlimited_duration",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "澄闪",
+      "operator_id": "char_377_gdglow",
+      "potential": 6,
+      "skill_id": "skchr_gdglow_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_gdglow",
+      "module_level": 3,
+      "panel": {
+        "atk": 461.0,
+        "def": 125,
+        "maxHp": 1480,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_gdglow",
+        "level": 3,
+        "drone_atk_scale": 0.35
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446428",
+      "skill_prefab": "skchr_gdglow_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 70
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "unlimited_duration",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "澄闪",
+      "operator_id": "char_377_gdglow",
+      "potential": 6,
+      "skill_id": "skchr_gdglow_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_gdglow",
+      "module_level": 3,
+      "panel": {
+        "atk": 454.0,
+        "def": 125,
+        "maxHp": 1605.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_gdglow",
+        "level": 3,
+        "drone_atk_scale": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446428",
+      "skill_prefab": "skchr_gdglow_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "澄闪",
+      "operator_id": "char_377_gdglow",
+      "potential": 6,
+      "skill_id": "skchr_gdglow_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_gdglow",
+      "module_level": 3,
+      "panel": {
+        "atk": 461.0,
+        "def": 125,
+        "maxHp": 1480,
+        "magicResistance": 20.0,
+        "attackSpeed": 107.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_gdglow",
+        "level": 3,
+        "drone_atk_scale": 0.35
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446428",
+      "skill_prefab": "skchr_gdglow_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 35
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "荒芜拉普兰德",
+      "operator_id": "char_1038_whitw2",
+      "potential": 6,
+      "skill_id": "skchr_whitw2_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_whitw2",
+      "module_level": 3,
+      "panel": {
+        "atk": 460.0,
+        "def": 117,
+        "maxHp": 1663.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_whitw2",
+        "level": 3,
+        "drone_atk_scale": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446481",
+      "skill_prefab": "skchr_whitw2_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 6,
+        "toggled": false
+      },
+      "start_status": "toggle_applied",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 100,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ToggleSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "toggle_cast_finished",
+      "first_unblocked_recovery_tick": 2,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "荒芜拉普兰德",
+      "operator_id": "char_1038_whitw2",
+      "potential": 6,
+      "skill_id": "skchr_whitw2_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_whitw2",
+      "module_level": 3,
+      "panel": {
+        "atk": 460.0,
+        "def": 117,
+        "maxHp": 1663.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_whitw2",
+        "level": 3,
+        "drone_atk_scale": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446481",
+      "skill_prefab": "skchr_whitw2_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 28
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 663,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "荒芜拉普兰德",
+      "operator_id": "char_1038_whitw2",
+      "potential": 6,
+      "skill_id": "skchr_whitw2_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_whitw2",
+      "module_level": 3,
+      "panel": {
+        "atk": 460.0,
+        "def": 117,
+        "maxHp": 1663.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 20.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.3,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_whitw2",
+        "level": 3,
+        "drone_atk_scale": 0.5
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446481",
+      "skill_prefab": "skchr_whitw2_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 54
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1203,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1692.0,
+        "def": 135,
+        "maxHp": 1678,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_ebnhlz",
+        "level": 3,
+        "ordinary_storage_capacity": 4
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 15
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 106,
+      "sample_spell_frame": 107,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 152,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1737.0,
+        "def": 135,
+        "maxHp": 1853.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_ebnhlz",
+        "level": 3,
+        "attack_speed_add": 30.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 15
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 106,
+      "sample_spell_frame": 107,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 152,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_1",
+      "skill_level": 10,
+      "module_id": "uniequip_004_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1726.0,
+        "def": 135,
+        "maxHp": 1678,
+        "magicResistance": 25.0,
+        "attackSpeed": 100.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_004_ebnhlz",
+        "level": 3,
+        "element": "necrosis",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 15
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 106,
+      "sample_spell_frame": 107,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 152,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1692.0,
+        "def": 135,
+        "maxHp": 1678,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_ebnhlz",
+        "level": 3,
+        "ordinary_storage_capacity": 4
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 13,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 32,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1737.0,
+        "def": 135,
+        "maxHp": 1853.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_ebnhlz",
+        "level": 3,
+        "attack_speed_add": 30.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 13,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 32,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_2",
+      "skill_level": 10,
+      "module_id": "uniequip_004_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1726.0,
+        "def": 135,
+        "maxHp": 1678,
+        "magicResistance": 25.0,
+        "attackSpeed": 100.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_004_ebnhlz",
+        "level": 3,
+        "element": "necrosis",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 13,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 32,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1692.0,
+        "def": 135,
+        "maxHp": 1678,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_ebnhlz",
+        "level": 3,
+        "ordinary_storage_capacity": 4
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 20
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1737.0,
+        "def": 135,
+        "maxHp": 1853.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_ebnhlz",
+        "level": 3,
+        "attack_speed_add": 30.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 20
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "黑键",
+      "operator_id": "char_4046_ebnhlz",
+      "potential": 6,
+      "skill_id": "skchr_ebnhlz_3",
+      "skill_level": 10,
+      "module_id": "uniequip_004_ebnhlz",
+      "module_level": 3,
+      "panel": {
+        "atk": 1726.0,
+        "def": 135,
+        "maxHp": 1678,
+        "magicResistance": 25.0,
+        "attackSpeed": 100.0,
+        "cost": 23.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_004_ebnhlz",
+        "level": 3,
+        "element": "necrosis",
+        "buildup_request": 8.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=450494",
+      "skill_prefab": "skchr_ebnhlz_3",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 20
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithSuspendable",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 902,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "维伊",
+      "operator_id": "char_4226_veen",
+      "potential": 6,
+      "skill_id": "skchr_veen_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_veen",
+      "module_level": 3,
+      "panel": {
+        "atk": 1630.0,
+        "def": 121,
+        "maxHp": 1970.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 24.0,
+        "respawnTime": 70.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_veen",
+        "level": 3,
+        "attack_speed_add": 30.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446691",
+      "skill_prefab": "skchr_veen_1",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 25
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 105,
+      "sample_spell_frame": 106,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "watched_buff_expiry_or_early_removal",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "watched_buff_expiry_or_early_removal"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "维伊",
+      "operator_id": "char_4226_veen",
+      "potential": 6,
+      "skill_id": "skchr_veen_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_veen",
+      "module_level": 3,
+      "panel": {
+        "atk": 1630.0,
+        "def": 121,
+        "maxHp": 1970.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 24.0,
+        "respawnTime": 70.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_veen",
+        "level": 3,
+        "attack_speed_add": 30.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446691",
+      "skill_prefab": "skchr_veen_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 32
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 106,
+      "sample_spell_frame": 107,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "watched_buff_expiry_or_early_removal",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "watched_buff_expiry_or_early_removal"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "维伊",
+      "operator_id": "char_4226_veen",
+      "potential": 6,
+      "skill_id": "skchr_veen_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_veen",
+      "module_level": 3,
+      "panel": {
+        "atk": 1630.0,
+        "def": 121,
+        "maxHp": 1970.0,
+        "magicResistance": 20.0,
+        "attackSpeed": 100.0,
+        "cost": 24.0,
+        "respawnTime": 70.0,
+        "baseAttackTime": 3.0,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_veen",
+        "level": 3,
+        "attack_speed_add": 30.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446691",
+      "skill_prefab": "skchr_veen_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 45
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 105,
+      "sample_spell_frame": 106,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithLimitTimes",
+      "block_while_affecting": true,
+      "recovery_basis": "consume_remaining_uses_or_discard",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "consume_remaining_uses_or_discard"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "妮芙",
+      "operator_id": "char_4146_nymph",
+      "potential": 6,
+      "skill_id": "skchr_nymph_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_nymph",
+      "module_level": 3,
+      "panel": {
+        "atk": 852.0,
+        "def": 129,
+        "maxHp": 1800.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_nymph",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446578",
+      "skill_prefab": "skchr_nymph_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 603,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "妮芙",
+      "operator_id": "char_4146_nymph",
+      "potential": 6,
+      "skill_id": "skchr_nymph_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_nymph",
+      "module_level": 3,
+      "panel": {
+        "atk": 847.0,
+        "def": 129,
+        "maxHp": 1820.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_nymph",
+        "level": 3,
+        "natural_sp_rate_add": 0.2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446578",
+      "skill_prefab": "skchr_nymph_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 603,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "妮芙",
+      "operator_id": "char_4146_nymph",
+      "potential": 6,
+      "skill_id": "skchr_nymph_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_nymph",
+      "module_level": 3,
+      "panel": {
+        "atk": 852.0,
+        "def": 129,
+        "maxHp": 1800.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_nymph",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446578",
+      "skill_prefab": "skchr_nymph_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 12
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 35,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "妮芙",
+      "operator_id": "char_4146_nymph",
+      "potential": 6,
+      "skill_id": "skchr_nymph_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_nymph",
+      "module_level": 3,
+      "panel": {
+        "atk": 847.0,
+        "def": 129,
+        "maxHp": 1820.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_nymph",
+        "level": 3,
+        "natural_sp_rate_add": 0.2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446578",
+      "skill_prefab": "skchr_nymph_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 12
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 35,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "妮芙",
+      "operator_id": "char_4146_nymph",
+      "potential": 6,
+      "skill_id": "skchr_nymph_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_nymph",
+      "module_level": 3,
+      "panel": {
+        "atk": 852.0,
+        "def": 129,
+        "maxHp": 1800.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_nymph",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446578",
+      "skill_prefab": "skchr_nymph_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 55
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 108,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1052,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "妮芙",
+      "operator_id": "char_4146_nymph",
+      "potential": 6,
+      "skill_id": "skchr_nymph_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_nymph",
+      "module_level": 3,
+      "panel": {
+        "atk": 847.0,
+        "def": 129,
+        "maxHp": 1820.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_nymph",
+        "level": 3,
+        "natural_sp_rate_add": 0.2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446578",
+      "skill_prefab": "skchr_nymph_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 55
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 108,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1052,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "烛煌",
+      "operator_id": "char_1040_blaze2",
+      "potential": 6,
+      "skill_id": "skchr_blaze2_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_blaze2",
+      "module_level": 3,
+      "panel": {
+        "atk": 865.0,
+        "def": 156.0,
+        "maxHp": 1608,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_blaze2",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446744",
+      "skill_prefab": "skchr_blaze2_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 16
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 115,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 40,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "烛煌",
+      "operator_id": "char_1040_blaze2",
+      "potential": 6,
+      "skill_id": "skchr_blaze2_1",
+      "skill_level": 10,
+      "module_id": "uniequip_003_blaze2",
+      "module_level": 3,
+      "panel": {
+        "atk": 870.0,
+        "def": 131,
+        "maxHp": 1728.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_blaze2",
+        "level": 3,
+        "natural_sp_rate_add": 0.2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446744",
+      "skill_prefab": "skchr_blaze2_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 16
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 115,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 40,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "烛煌",
+      "operator_id": "char_1040_blaze2",
+      "potential": 6,
+      "skill_id": "skchr_blaze2_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_blaze2",
+      "module_level": 3,
+      "panel": {
+        "atk": 865.0,
+        "def": 156.0,
+        "maxHp": 1608,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_blaze2",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446744",
+      "skill_prefab": "skchr_blaze2_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 36
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1053,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "烛煌",
+      "operator_id": "char_1040_blaze2",
+      "potential": 6,
+      "skill_id": "skchr_blaze2_2",
+      "skill_level": 10,
+      "module_id": "uniequip_003_blaze2",
+      "module_level": 3,
+      "panel": {
+        "atk": 870.0,
+        "def": 131,
+        "maxHp": 1728.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_blaze2",
+        "level": 3,
+        "natural_sp_rate_add": 0.2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446744",
+      "skill_prefab": "skchr_blaze2_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 36
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1053,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "烛煌",
+      "operator_id": "char_1040_blaze2",
+      "potential": 6,
+      "skill_id": "skchr_blaze2_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_blaze2",
+      "module_level": 3,
+      "panel": {
+        "atk": 865.0,
+        "def": 156.0,
+        "maxHp": 1608,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_blaze2",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446744",
+      "skill_prefab": "skchr_blaze2_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 112,
+      "sample_spell_frame": 113,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithLimitTimes",
+      "block_while_affecting": true,
+      "recovery_basis": "consume_remaining_uses_or_discard",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "consume_remaining_uses_or_discard"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "烛煌",
+      "operator_id": "char_1040_blaze2",
+      "potential": 6,
+      "skill_id": "skchr_blaze2_3",
+      "skill_level": 10,
+      "module_id": "uniequip_003_blaze2",
+      "module_level": 3,
+      "panel": {
+        "atk": 870.0,
+        "def": 131,
+        "maxHp": 1728.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 70,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_003_blaze2",
+        "level": 3,
+        "natural_sp_rate_add": 0.2
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446744",
+      "skill_prefab": "skchr_blaze2_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 30
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 112,
+      "sample_spell_frame": 113,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkillWithLimitTimes",
+      "block_while_affecting": true,
+      "recovery_basis": "consume_remaining_uses_or_discard",
+      "first_unblocked_recovery_tick": null,
+      "cast_dependencies": [
+        "consume_remaining_uses_or_discard"
+      ],
+      "missing_assets": []
+    },
+    {
+      "name": "真言",
+      "operator_id": "char_4204_mantra",
+      "potential": 6,
+      "skill_id": "skchr_mantra_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_mantra",
+      "module_level": 3,
+      "panel": {
+        "atk": 873.0,
+        "def": 130,
+        "maxHp": 1753.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 64.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_mantra",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446746",
+      "skill_prefab": "skchr_mantra_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 2,
+        "source": "before_attack",
+        "trigger_search_passed": true
+      },
+      "start_status": "replacement_registered",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": null,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "ReplacementSkillFixed",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 50,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "真言",
+      "operator_id": "char_4204_mantra",
+      "potential": 6,
+      "skill_id": "skchr_mantra_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_mantra",
+      "module_level": 3,
+      "panel": {
+        "atk": 873.0,
+        "def": 130,
+        "maxHp": 1753.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 64.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_mantra",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446746",
+      "skill_prefab": "skchr_mantra_2",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 25
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 108,
+      "sample_spell_frame": 109,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 753,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "真言",
+      "operator_id": "char_4204_mantra",
+      "potential": 6,
+      "skill_id": "skchr_mantra_3",
+      "skill_level": 10,
+      "module_id": "uniequip_002_mantra",
+      "module_level": 3,
+      "panel": {
+        "atk": 873.0,
+        "def": 130,
+        "maxHp": 1753.0,
+        "magicResistance": 15.0,
+        "attackSpeed": 100.0,
+        "cost": 19.0,
+        "respawnTime": 64.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_mantra",
+        "level": 3,
+        "damage_factor": 1.1
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446746",
+      "skill_prefab": "skchr_mantra_3",
+      "source_animation": "explicit_begin_track",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 40
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 110,
+      "sample_spell_frame": 111,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1203,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "夜魔",
+      "operator_id": "char_164_nightm",
+      "potential": 6,
+      "skill_id": "skchr_nightm_1",
+      "skill_level": 10,
+      "module_id": "uniequip_002_nightm",
+      "module_level": 3,
+      "panel": {
+        "atk": 768.0,
+        "def": 120,
+        "maxHp": 1510,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 18.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_nightm",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446711",
+      "skill_prefab": "skchr_nightm_1",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 80
+      },
+      "start_status": "cast_and_active_buff_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 101,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 1803,
+      "cast_dependencies": [],
+      "missing_assets": []
+    },
+    {
+      "name": "夜魔",
+      "operator_id": "char_164_nightm",
+      "potential": 6,
+      "skill_id": "skchr_nightm_2",
+      "skill_level": 10,
+      "module_id": "uniequip_002_nightm",
+      "module_level": 3,
+      "panel": {
+        "atk": 768.0,
+        "def": 120,
+        "maxHp": 1510,
+        "magicResistance": 20.0,
+        "attackSpeed": 105.0,
+        "cost": 18.0,
+        "respawnTime": 66.0,
+        "baseAttackTime": 1.6,
+        "blockCnt": 1
+      },
+      "sample_branch_trait": {
+        "scope": "selected_branch_trait",
+        "module_id": "uniequip_002_nightm",
+        "level": 3,
+        "uncapped_sp_credit": 1.0
+      },
+      "prts": "https://prts.wiki/index.php?oldid=446711",
+      "skill_prefab": "skchr_nightm_2",
+      "source_animation": "controller_begin_disabled",
+      "sample_trigger": {
+        "kind": "start",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 20
+      },
+      "start_status": "cast_and_first_ability_spell",
+      "sample_commit_frame": 100,
+      "sample_spell_frame": 119,
+      "range_status": "resolved",
+      "range_dependency": null,
+      "cast_controller": "CastSkill",
+      "block_while_affecting": true,
+      "recovery_basis": "natural_end",
+      "first_unblocked_recovery_tick": 48,
+      "cast_dependencies": [],
+      "missing_assets": []
+    }
+  ],
+  "flight_fixture": {
+    "kind": "flight",
+    "frame": 100,
+    "origin": [
+      0,
+      0,
+      0
+    ],
+    "target_mounts": [
+      [
+        1.0,
+        0,
+        0.25
+      ],
+      [
+        1.01,
+        0,
+        0.25
+      ],
+      [
+        1.02,
+        0,
+        0.25
+      ],
+      [
+        1.03,
+        0,
+        0.25
+      ],
+      [
+        1.04,
+        0,
+        0.25
+      ],
+      [
+        1.05,
+        0,
+        0.25
+      ],
+      [
+        1.06,
+        0,
+        0.25
+      ],
+      [
+        1.07,
+        0,
+        0.25
+      ],
+      [
+        1.08,
+        0,
+        0.25
+      ],
+      [
+        1.09,
+        0,
+        0.25
+      ],
+      [
+        1.1,
+        0,
+        0.25
+      ],
+      [
+        1.11,
+        0,
+        0.25
+      ],
+      [
+        1.12,
+        0,
+        0.25
+      ],
+      [
+        1.13,
+        0,
+        0.25
+      ],
+      [
+        1.1400000000000001,
+        0,
+        0.25
+      ],
+      [
+        1.15,
+        0,
+        0.25
+      ],
+      [
+        1.16,
+        0,
+        0.25
+      ],
+      [
+        1.17,
+        0,
+        0.25
+      ],
+      [
+        1.18,
+        0,
+        0.25
+      ],
+      [
+        1.19,
+        0,
+        0.25
+      ],
+      [
+        1.2,
+        0,
+        0.25
+      ],
+      [
+        1.21,
+        0,
+        0.25
+      ],
+      [
+        1.22,
+        0,
+        0.25
+      ],
+      [
+        1.23,
+        0,
+        0.25
+      ],
+      [
+        1.24,
+        0,
+        0.25
+      ],
+      [
+        1.25,
+        0,
+        0.25
+      ],
+      [
+        1.26,
+        0,
+        0.25
+      ],
+      [
+        1.27,
+        0,
+        0.25
+      ],
+      [
+        1.28,
+        0,
+        0.25
+      ],
+      [
+        1.29,
+        0,
+        0.25
+      ],
+      [
+        1.3,
+        0,
+        0.25
+      ],
+      [
+        1.31,
+        0,
+        0.25
+      ],
+      [
+        1.32,
+        0,
+        0.25
+      ],
+      [
+        1.33,
+        0,
+        0.25
+      ],
+      [
+        1.34,
+        0,
+        0.25
+      ],
+      [
+        1.35,
+        0,
+        0.25
+      ],
+      [
+        1.3599999999999999,
+        0,
+        0.25
+      ],
+      [
+        1.37,
+        0,
+        0.25
+      ],
+      [
+        1.38,
+        0,
+        0.25
+      ],
+      [
+        1.3900000000000001,
+        0,
+        0.25
+      ],
+      [
+        1.4,
+        0,
+        0.25
+      ],
+      [
+        1.4100000000000001,
+        0,
+        0.25
+      ],
+      [
+        1.42,
+        0,
+        0.25
+      ],
+      [
+        1.43,
+        0,
+        0.25
+      ],
+      [
+        1.44,
+        0,
+        0.25
+      ],
+      [
+        1.45,
+        0,
+        0.25
+      ],
+      [
+        1.46,
+        0,
+        0.25
+      ],
+      [
+        1.47,
+        0,
+        0.25
+      ],
+      [
+        1.48,
+        0,
+        0.25
+      ],
+      [
+        1.49,
+        0,
+        0.25
+      ],
+      [
+        1.5,
+        0,
+        0.25
+      ],
+      [
+        1.51,
+        0,
+        0.25
+      ],
+      [
+        1.52,
+        0,
+        0.25
+      ],
+      [
+        1.53,
+        0,
+        0.25
+      ],
+      [
+        1.54,
+        0,
+        0.25
+      ],
+      [
+        1.55,
+        0,
+        0.25
+      ],
+      [
+        1.56,
+        0,
+        0.25
+      ],
+      [
+        1.57,
+        0,
+        0.25
+      ],
+      [
+        1.58,
+        0,
+        0.25
+      ],
+      [
+        1.5899999999999999,
+        0,
+        0.25
+      ],
+      [
+        1.6,
+        0,
+        0.25
+      ],
+      [
+        1.6099999999999999,
+        0,
+        0.25
+      ],
+      [
+        1.62,
+        0,
+        0.25
+      ],
+      [
+        1.63,
+        0,
+        0.25
+      ],
+      [
+        1.6400000000000001,
+        0,
+        0.25
+      ],
+      [
+        1.65,
+        0,
+        0.25
+      ],
+      [
+        1.6600000000000001,
+        0,
+        0.25
+      ],
+      [
+        1.67,
+        0,
+        0.25
+      ],
+      [
+        1.6800000000000002,
+        0,
+        0.25
+      ],
+      [
+        1.69,
+        0,
+        0.25
+      ],
+      [
+        1.7000000000000002,
+        0,
+        0.25
+      ],
+      [
+        1.71,
+        0,
+        0.25
+      ],
+      [
+        1.72,
+        0,
+        0.25
+      ],
+      [
+        1.73,
+        0,
+        0.25
+      ],
+      [
+        1.74,
+        0,
+        0.25
+      ],
+      [
+        1.75,
+        0,
+        0.25
+      ],
+      [
+        1.76,
+        0,
+        0.25
+      ],
+      [
+        1.77,
+        0,
+        0.25
+      ],
+      [
+        1.78,
+        0,
+        0.25
+      ],
+      [
+        1.79,
+        0,
+        0.25
+      ],
+      [
+        1.8,
+        0,
+        0.25
+      ],
+      [
+        1.81,
+        0,
+        0.25
+      ],
+      [
+        1.82,
+        0,
+        0.25
+      ],
+      [
+        1.83,
+        0,
+        0.25
+      ],
+      [
+        1.8399999999999999,
+        0,
+        0.25
+      ],
+      [
+        1.85,
+        0,
+        0.25
+      ],
+      [
+        1.8599999999999999,
+        0,
+        0.25
+      ],
+      [
+        1.87,
+        0,
+        0.25
+      ],
+      [
+        1.88,
+        0,
+        0.25
+      ],
+      [
+        1.8900000000000001,
+        0,
+        0.25
+      ]
+    ],
+    "round_position": true,
+    "attached_position": [
+      1.0,
+      0,
+      0.25
+    ],
+    "cached_target_at_init": [
+      1.0,
+      0,
+      0.25
+    ]
+  },
+  "projectile_checks": {
+    "projectile_chr_qanik": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_qanik",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_qanik_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_qanik_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_qanik_s2": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "HarpoonMovement"
+    },
+    "projectile_chr_hamoni": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_hamoni",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_hamoni_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_hamoni_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_hamoni_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_hamoni_s2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_hamoni_ball": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_hamoni_ball",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_hamoni_s1_ball": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_hamoni_s1_ball",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_amgoat": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_amgoat",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_amgoat_s3": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_amgoat_s3",
+      "movement": "ParacurveMovement",
+      "speed": 6.0,
+      "first_move_frame": 100,
+      "reach_frame": 104,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_amgoat_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_amgoat_s2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_cerber": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_cerber",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_cerber_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_cerber_s2",
+      "movement": "AdvancedMovement",
+      "speed": 12.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_cerber_s3": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_cerber_s3",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_cerber_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_cerber_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_heyak": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_heyak",
+      "movement": "AdvancedMovement",
+      "speed": 12.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_heyak_s2": {
+      "status": "unresolved",
+      "reason": "unreviewed_movement_settings",
+      "projectile": "projectile_chr_heyak_s2",
+      "movement": "AdvancedMovement"
+    },
+    "projectile_chr_heyak_s3": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "FarthestPointMovement"
+    },
+    "projectile_chr_heyak_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_heyak_s1",
+      "movement": "AdvancedMovement",
+      "speed": 12.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_logos": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_logos",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_logos_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_logos_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_logos_s1_2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_logos_s1_2",
+      "movement": "ParacurveMovement",
+      "speed": 3.0,
+      "first_move_frame": 100,
+      "reach_frame": 109,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_logos_s3": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_logos_s3",
+      "movement": "ParacurveMovement",
+      "speed": 8.0,
+      "first_move_frame": 100,
+      "reach_frame": 103,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_logos_t": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_logos_t",
+      "movement": "ParacurveMovement",
+      "speed": 8.0,
+      "first_move_frame": 100,
+      "reach_frame": 103,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_marcil_s2_1_power": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_marcil_s2_1_power",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_marcil_s2_1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_marcil_s2_1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_marcil_s2_2_power": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_marcil_s2_2_power",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_marcil_s2_2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_marcil_s2_2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_marcil_s3": {
+      "projectile": "projectile_chr_marcil_s3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_marcil_s3_mark": {
+      "projectile": "projectile_chr_marcil_s3_mark",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_pasngr": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_pasngr",
+      "movement": "AdvancedMovement",
+      "speed": 15.0,
+      "first_move_frame": 100,
+      "reach_frame": 101,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_pasngr_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_pasngr_s2",
+      "movement": "AdvancedMovement",
+      "speed": 15.0,
+      "first_move_frame": 100,
+      "reach_frame": 101,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_pasngr_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_pasngr_s1",
+      "movement": "AdvancedMovement",
+      "speed": 15.0,
+      "first_move_frame": 100,
+      "reach_frame": 101,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_pasngr_s3": {
+      "projectile": "projectile_chr_pasngr_s3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_gdglow",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_gdglow_funnel": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_gdglow_funnel",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_gdglow_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_gdglow_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_gdglow_funnel_s1_1": {
+      "projectile": "projectile_chr_gdglow_funnel_s1_1",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_gdglow_funnel_s12_3": {
+      "projectile": "projectile_chr_gdglow_funnel_s12_3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s12_4": {
+      "projectile": "projectile_chr_gdglow_funnel_s12_4",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s12_5": {
+      "projectile": "projectile_chr_gdglow_funnel_s12_5",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s12_6": {
+      "projectile": "projectile_chr_gdglow_funnel_s12_6",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s1_2": {
+      "projectile": "projectile_chr_gdglow_funnel_s1_2",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_gdglow_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_gdglow_s2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_gdglow_funnel_s2_1": {
+      "projectile": "projectile_chr_gdglow_funnel_s2_1",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_gdglow_funnel_s2_2": {
+      "projectile": "projectile_chr_gdglow_funnel_s2_2",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_gdglow_funnel_s3_1": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_1",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_gdglow_funnel_s3_4": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_4",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s3_5": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_5",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s3_6": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_6",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s3_7": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_7",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_gdglow_funnel_s3_2": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_2",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_gdglow_funnel_s3_3": {
+      "projectile": "projectile_chr_gdglow_funnel_s3_3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_whitw2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_whitw2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_whitw2_funnel_1": {
+      "projectile": "projectile_chr_whitw2_funnel_1",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_whitw2_funnel_2": {
+      "projectile": "projectile_chr_whitw2_funnel_2",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_whitw2_funnel_3": {
+      "projectile": "projectile_chr_whitw2_funnel_3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "cached_3d_distance"
+    },
+    "projectile_chr_whitw2_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_whitw2_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_whitw2_funnel_s1_1": {
+      "projectile": "projectile_chr_whitw2_funnel_s1_1",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s1_2": {
+      "projectile": "projectile_chr_whitw2_funnel_s1_2",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s1_3": {
+      "projectile": "projectile_chr_whitw2_funnel_s1_3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_whitw2_s2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_whitw2_funnel_s2_1": {
+      "projectile": "projectile_chr_whitw2_funnel_s2_1",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s2_2": {
+      "projectile": "projectile_chr_whitw2_funnel_s2_2",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s2_3": {
+      "projectile": "projectile_chr_whitw2_funnel_s2_3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s2_4": {
+      "projectile": "projectile_chr_whitw2_funnel_s2_4",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s2_5": {
+      "projectile": "projectile_chr_whitw2_funnel_s2_5",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s2_6": {
+      "projectile": "projectile_chr_whitw2_funnel_s2_6",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_s3": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_whitw2_s3",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_whitw2_funnel_s3_1": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "GroupedMovement"
+    },
+    "projectile_chr_whitw2_funnel_s3_2": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "GroupedMovement"
+    },
+    "projectile_chr_whitw2_funnel_s3_3": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "GroupedMovement"
+    },
+    "projectile_chr_whitw2_funnel_s3_4": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "GroupedMovement"
+    },
+    "projectile_chr_whitw2_funnel_s3_1_attach": {
+      "projectile": "projectile_chr_whitw2_funnel_s3_1_attach",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s3_2_attach": {
+      "projectile": "projectile_chr_whitw2_funnel_s3_2_attach",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s3_3_attach": {
+      "projectile": "projectile_chr_whitw2_funnel_s3_3_attach",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_whitw2_funnel_s3_4_attach": {
+      "projectile": "projectile_chr_whitw2_funnel_s3_4_attach",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_ebnhlz": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_s3_elite": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_s3_elite",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_charge": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_charge",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_elite": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_elite",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_s1_charge": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_s1_charge",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_s1_elite": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_s1_elite",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_ebnhlz_s3_elite_charge": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_ebnhlz_s3_elite_charge",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_merged_base": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_merged_base",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_base": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_base",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_s2_merged_base": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_s2_merged_base",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_s2_base": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_s2_base",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_s3": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "BouncedAdvancedMovement"
+    },
+    "projectile_chr_veen": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_merged": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_merged",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_s2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_veen_s2_merged": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_veen_s2_merged",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_nymph": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_nymph",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_nymph_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_nymph_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_nymph_s3": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_nymph_s3",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_nymph_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_nymph_s2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_blaze2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_blaze2",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_blaze2_s2": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_blaze2_s2",
+      "movement": "AdvancedMovement",
+      "speed": 99.0,
+      "first_move_frame": 100,
+      "reach_frame": 100,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_blaze2_s3": {
+      "projectile": "projectile_chr_blaze2_s3",
+      "movement": "AttachToTarget",
+      "first_move_frame": 100,
+      "scope": "first_eligible_reach_check_after_start_delay",
+      "status": "reached",
+      "reach_frame": 100,
+      "predicate": "immediate_reach_callback"
+    },
+    "projectile_chr_mantra": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_mantra",
+      "movement": "AdvancedMovement",
+      "speed": 15.0,
+      "first_move_frame": 100,
+      "reach_frame": 101,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_mantra_s2": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "BouncedAdvancedMovement"
+    },
+    "projectile_chr_mantra_s3": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_mantra_s3",
+      "movement": "AdvancedMovement",
+      "speed": 18.0,
+      "first_move_frame": 100,
+      "reach_frame": 101,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_mantra_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_chr_mantra_s1",
+      "movement": "AdvancedMovement",
+      "speed": 10.0,
+      "first_move_frame": 100,
+      "reach_frame": 102,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    },
+    "projectile_chr_mantra_s3_2": {
+      "status": "unresolved",
+      "reason": "movement_class",
+      "movement": "BouncedAdvancedMovement"
+    },
+    "projectile_nightm_s1": {
+      "status": "reached",
+      "scope": "active_movement_until_spatial_reach",
+      "projectile": "projectile_nightm_s1",
+      "movement": "ParacurveMovement",
+      "speed": 5.0,
+      "first_move_frame": 100,
+      "reach_frame": 105,
+      "conditions": [
+        "valid_target_and_source",
+        "no_speed_modifier_timeout_stop_or_early_collision"
+      ]
+    }
+  }
+}

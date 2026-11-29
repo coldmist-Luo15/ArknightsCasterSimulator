@@ -1,0 +1,442 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 1558896,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        900,
+        961
+      ],
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 2736,
+      "cost_clock_frame": 3786
+    },
+    {
+      "pts": 1559952,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        896,
+        957
+      ],
+      "width_pixels": 37.0,
+      "phase": 10,
+      "cost_units": 2740,
+      "cost_clock_frame": 3790
+    },
+    {
+      "pts": 1561024,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        894,
+        955
+      ],
+      "width_pixels": 48.0,
+      "phase": 13,
+      "cost_units": 2743,
+      "cost_clock_frame": 3793
+    },
+    {
+      "pts": 1562624,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        892,
+        951
+      ],
+      "width_pixels": 63.0,
+      "phase": 17,
+      "cost_units": 2747,
+      "cost_clock_frame": 3797
+    },
+    {
+      "pts": 1563168,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        890,
+        951
+      ],
+      "width_pixels": 71.0,
+      "phase": 19,
+      "cost_units": 2749,
+      "cost_clock_frame": 3799
+    },
+    {
+      "pts": 1563696,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 86.0,
+      "phase": 23,
+      "cost_units": 2753,
+      "cost_clock_frame": 3803
+    },
+    {
+      "pts": 1564224,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 89.0,
+      "phase": 24,
+      "cost_units": 2754,
+      "cost_clock_frame": 3804
+    },
+    {
+      "pts": 1564768,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 97.0,
+      "phase": 26,
+      "cost_units": 2756,
+      "cost_clock_frame": 3806
+    },
+    {
+      "pts": 1565296,
+      "dp": 91,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 108.0,
+      "phase": 29,
+      "cost_units": 2759,
+      "cost_clock_frame": 3809
+    },
+    {
+      "pts": 1565824,
+      "dp": 92,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 2761,
+      "cost_clock_frame": 3811
+    },
+    {
+      "pts": 1566368,
+      "dp": 92,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_units": 2763,
+      "cost_clock_frame": 3813
+    },
+    {
+      "pts": 1566896,
+      "dp": 92,
+      "spent": 47,
+      "event": "轰击者脚下橙色满血条稳定像素段",
+      "y": 464,
+      "x_inclusive": [
+        888,
+        949
+      ],
+      "width_pixels": 18.0,
+      "phase": 5,
+      "cost_units": 2765,
+      "cost_clock_frame": 3815
+    },
+    {
+      "pts": 1571696,
+      "dp": 92,
+      "spent": 47,
+      "event": "第一发枪口缩光",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 2781,
+      "cost_clock_frame": 3831
+    },
+    {
+      "pts": 1572240,
+      "dp": 92,
+      "spent": 47,
+      "event": "第一发枪口首次出现白线",
+      "width_pixels": 86.0,
+      "phase": 23,
+      "cost_units": 2783,
+      "cost_clock_frame": 3833
+    },
+    {
+      "pts": 1573312,
+      "dp": 92,
+      "spent": 47,
+      "event": "第一发有独立黑金色弹体与拖迹",
+      "width_pixels": 101.0,
+      "phase": 27,
+      "cost_units": 2787,
+      "cost_clock_frame": 3837
+    },
+    {
+      "pts": 1574368,
+      "dp": 93,
+      "spent": 47,
+      "event": "拖迹到达林附近，尚无命中亮光或技力文字",
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_units": 2793,
+      "cost_clock_frame": 3843
+    },
+    {
+      "pts": 1574912,
+      "dp": 93,
+      "spent": 47,
+      "event": "林身上首次出现命中亮光、青字 SP 2，绿血仍满",
+      "width_pixels": 18.0,
+      "phase": 5,
+      "cost_units": 2795,
+      "cost_clock_frame": 3845
+    },
+    {
+      "pts": 1608000,
+      "dp": 97,
+      "spent": 47,
+      "event": "第二次枪口缩光",
+      "width_pixels": 26.0,
+      "phase": 7,
+      "cost_units": 2917,
+      "cost_clock_frame": 3967
+    },
+    {
+      "pts": 1608544,
+      "dp": 97,
+      "spent": 47,
+      "event": "第二发枪口首次出现白线",
+      "width_pixels": 33.0,
+      "phase": 9,
+      "cost_units": 2919,
+      "cost_clock_frame": 3969
+    },
+    {
+      "pts": 1609072,
+      "dp": 97,
+      "spent": 47,
+      "event": "第二发独立弹体和拖迹已在飞行",
+      "width_pixels": 44.0,
+      "phase": 12,
+      "cost_units": 2922,
+      "cost_clock_frame": 3972
+    },
+    {
+      "pts": 1610144,
+      "dp": 97,
+      "spent": 47,
+      "event": "弹体在林身旁，尚无落点爆光",
+      "width_pixels": 59.0,
+      "phase": 16,
+      "cost_units": 2926,
+      "cost_clock_frame": 3976
+    },
+    {
+      "pts": 1610672,
+      "dp": 97,
+      "spent": 47,
+      "event": "第二发首次在林身上爆光，此处未辨出青色SP文字",
+      "width_pixels": 67.0,
+      "phase": 18,
+      "cost_units": 2928,
+      "cost_clock_frame": 3978
+    },
+    {
+      "pts": 1613872,
+      "dp": 98,
+      "spent": 47,
+      "event": "爆光退去，林头顶尚无技能可用黄标",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_units": 2941,
+      "cost_clock_frame": 3991
+    },
+    {
+      "pts": 1614416,
+      "dp": 98,
+      "spent": 47,
+      "event": "林头顶首次出现技能可用黄标，绿血仍满",
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_units": 2943,
+      "cost_clock_frame": 3993
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

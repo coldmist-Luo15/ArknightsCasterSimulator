@@ -1,0 +1,47 @@
+{
+  "source_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/78.0/package/1/1/Android/78.0.0_JUx7W5FdXjUAfFDx/arknights-hg-2781.apk",
+  "retrieved_at": "2026-11-18T04:11:30.770802+00:00",
+  "full_package_sha256": null,
+  "scope": "remote ZIP index and selected entries only",
+  "extracted": [
+    {
+      "path": "assets/AB/Android/refs/arts/enm_art_base_0.ab",
+      "bytes": 2042091,
+      "sha256": "dcbec9e712129116f396b9960ce7cbec114fa29b8ce8a74f2f181641a43ef974",
+      "crc32_verified": true
+    }
+  ],
+  "resolved_url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/78.0/package/1/1/Android/78.0.0_JUx7W5FdXjUAfFDx/arknights-hg-2781.apk",
+  "package_bytes": 1861585573,
+  "etag": "\"2350854EA43B876EFAA31C2DC1A22FF6-400\"",
+  "entry_count": 3852,
+  "status": "indexed_and_selected_entries_verified",
+  "range_requests": [
+    {
+      "start": 1861222400,
+      "end": 1861585572,
+      "sha256": "5a28edf63f0f991875aa61a3d8f1289474c7380bb5be2165f4f833c32ac4a1e1"
+    },
+    {
+      "start": 1860173824,
+      "end": 1861222399,
+      "sha256": "f665560cbdc15ed0d6b8e6745ed675a8a5448bb15cb1fca2b54401d727288761"
+    },
+    {
+      "start": 1245708288,
+      "end": 1246756863,
+      "sha256": "cc0d47a5b3feeb29c23a48a900712e975769309593e6615d6341c30fc825421e"
+    },
+    {
+      "start": 1246756864,
+      "end": 1247805439,
+      "sha256": "b2f18e68d0ec2813b794038d13aaf09474417611d6f2012e066c10d8ac811923"
+    },
+    {
+      "start": 1247805440,
+      "end": 1248854015,
+      "sha256": "687ff5a6ea421af39cf7ddf5f72880fc8794901c31ad43dee1e31f043285f087"
+    }
+  ],
+  "downloaded_bytes": 4557477
+}

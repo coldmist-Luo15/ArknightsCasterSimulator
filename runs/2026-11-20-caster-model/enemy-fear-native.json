@@ -1,0 +1,387 @@
+{
+  "lib_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "methods": {
+    "Entity.get_isFeared": {
+      "id": 67506,
+      "address": "0x274e2f8",
+      "instructions": {
+        "0x274e36c": "mov w1, #0x21",
+        "0x274e374": "bl #0x269c6b0",
+        "0x274e39c": "mov w1, #0x2a",
+        "0x274e3a8": "b #0x269c6b0"
+      }
+    },
+    "Entity.get_isBlockFree": {
+      "id": 67515,
+      "address": "0x274e6d0",
+      "instructions": {
+        "0x274e744": "mov w1, #3",
+        "0x274e760": "mov w1, #0x21",
+        "0x274e76c": "tbnz w0, #0, #0x274e78c",
+        "0x274e77c": "mov w1, #0x29",
+        "0x274e78c": "mov w0, #1"
+      }
+    },
+    "Enemy.CheckBlockableWithoutCheckRange": {
+      "id": 77747,
+      "address": "0x2b03410",
+      "instructions": {
+        "0x2b034e8": "bl #0x274e6d0",
+        "0x2b034ec": "tbnz w0, #0, #0x2b03518"
+      }
+    },
+    "Enemy.OnTick": {
+      "id": 77850,
+      "address": "0x2b1025c",
+      "instructions": {
+        "0x2b10324": "bl #0x2b52eac",
+        "0x2b10374": "bl #0x274e6d0",
+        "0x2b10380": "bl #0x2b0c91c",
+        "0x2b103dc": "bl #0x2b354fc",
+        "0x2b10444": "mov w1, wzr",
+        "0x2b10448": "bl #0x2b0d3c0",
+        "0x2b10460": "bl #0x2901748",
+        "0x2b10558": "mov w1, #1",
+        "0x2b10560": "bl #0x2b0d3c0",
+        "0x2b10578": "bl #0x2b23f90"
+      }
+    },
+    "MoveState.OnTick": {
+      "id": 77977,
+      "address": "0x2b158bc",
+      "instructions": {
+        "0x2b15984": "bl #0x274f26c",
+        "0x2b159ac": "bl #0x2748e1c",
+        "0x2b159d4": "bl #0x274a27c",
+        "0x2b159fc": "bl #0x274a334",
+        "0x2b15a24": "bl #0x274a44c",
+        "0x2b15a54": "bl #0x2afd608",
+        "0x2b15a9c": "bl #0x2b114bc",
+        "0x2b15ae0": "bl #0x2b0cee4",
+        "0x2b15b08": "bl #0x274e2f8",
+        "0x2b15b3c": "bl #0x2b15c74",
+        "0x2b15b80": "bl #0x2b0c5d4",
+        "0x2b15b88": "bl #0x274e43c",
+        "0x2b15c00": "bl #0x2b0c6c0",
+        "0x2b15c5c": "blr x9"
+      }
+    },
+    "Enemy._CursorNeedCheckReached": {
+      "id": 77820,
+      "address": "0x2b0d3c0",
+      "instructions": {
+        "0x2b0d440": "bl #0x274e2f8",
+        "0x2b0d448": "cmp w19, #1",
+        "0x2b0d460": "cmp w19, #2",
+        "0x2b0d468": "cmp w19, #0",
+        "0x2b0d474": "cset w0, eq"
+      }
+    },
+    "DirectionCursor.OnTick": {
+      "id": 71433,
+      "address": "0x2901748",
+      "instructions": {
+        "0x2901824": "ldp x9, x2, [x8, #0x1d0]",
+        "0x2901828": "blr x9",
+        "0x290182c": "tbz w20, #0, #0x2901884",
+        "0x2901860": "ldp x9, x1, [x8, #0x1b0]",
+        "0x2901880": "b #0x28fbcb4"
+      }
+    },
+    "FearController.UpdateFearCursor": {
+      "id": 78214,
+      "address": "0x2b15c74",
+      "instructions": {
+        "0x2b15d70": "bl #0x26d9df4",
+        "0x2b15dd4": "bl #0x2b24178",
+        "0x2b15de8": "bl #0x2b2448c",
+        "0x2b15e60": "b #0x28fb99c",
+        "0x2b15e8c": "ldr x9, [x8, #0xf50]",
+        "0x2b15ea4": "bl #0x28fafdc",
+        "0x2b15f38": "bl #0x28f9d10"
+      }
+    },
+    "Enemy._MoveInFearArea": {
+      "id": 77806,
+      "address": "0x2b0c5d4",
+      "instructions": {
+        "0x2b0c664": "ldr x1, [x8, #0x20]",
+        "0x2b0c68c": "ldr x9, [x8, #0xf60]",
+        "0x2b0c6b8": "b #0x2b0bfe0"
+      }
+    },
+    "Enemy._MoveByRoute": {
+      "id": 77805,
+      "address": "0x2b0bf08",
+      "instructions": {
+        "0x2b0bfb0": "ldr x9, [x8, #0xf60]",
+        "0x2b0bfdc": "b #0x2b0bfe0"
+      }
+    },
+    "Enemy._MoveByCursor": {
+      "id": 77809,
+      "address": "0x2b0bfe0",
+      "instructions": {
+        "0x2b0c0b0": "bl #0x2748d74",
+        "0x2b0c13c": "bl #0x274d3b4",
+        "0x2b0c14c": "fmul s9, s0, s8",
+        "0x2b0c170": "ldp x9, x3, [x8, #0x1e0]",
+        "0x2b0c19c": "tbz w23, #0, #0x2b0c2b8",
+        "0x2b0c1ac": "bl #0x2b5b464",
+        "0x2b0c2d0": "ldr x9, [x8, #0x200]",
+        "0x2b0c318": "ldp x9, x2, [x8, #0x1a0]"
+      }
+    },
+    "DirectionCursor.PredictReached": {
+      "id": 71419,
+      "address": "0x28ff1f8",
+      "instructions": {
+        "0x28ff298": "bl #0x28f9b74",
+        "0x28ff2c4": "ldp x9, x1, [x8, #0x1f0]",
+        "0x28ff3d4": "fcmp s9, s0",
+        "0x28ff3ec": "cset w0, ls"
+      }
+    },
+    "DirectionCursor.GetNextDirection": {
+      "id": 71423,
+      "address": "0x28fa4dc",
+      "instructions": {
+        "0x28fa5f0": "bl #0x28fad74",
+        "0x28fa720": "bl #0x28fae5c",
+        "0x28fa770": "bl #0x28fb1e8",
+        "0x28fa984": "ldp x9, x1, [x8, #0x190]",
+        "0x28fa9bc": "tbz w0, #0, #0x28fa6f0"
+      }
+    },
+    "MoveCheckpoint.GetNextDirection": {
+      "id": 71336,
+      "address": "0x28fc764",
+      "instructions": {
+        "0x28fc7d4": "bl #0x4123058",
+        "0x28fc7e0": "bl #0x28fc6c0",
+        "0x28fc83c": "bl #0x28fca0c",
+        "0x28fc890": "ldr x9, [x8, #0x210]",
+        "0x28fc8c0": "bl #0x4122f9c",
+        "0x28fc8c4": "tbz w0, #0, #0x28fc8d4",
+        "0x28fc8c8": "ldp s0, s1, [x19, #0x20]",
+        "0x28fc8cc": "fadd s10, s10, s0",
+        "0x28fc8d0": "fadd s11, s11, s1",
+        "0x28fc934": "fdiv s0, s9, s1"
+      }
+    },
+    "Node.GetSafeNextPosition": {
+      "id": 71539,
+      "address": "0x28fca0c",
+      "instructions": {
+        "0x28fca44": "bl #0x28fc994",
+        "0x28fca4c": "ldrb w8, [x19, #0x20]",
+        "0x28fca58": "add x19, x19, #0x18",
+        "0x28fca80": "b #0x4122e2c"
+      }
+    },
+    "SPFA.GenerateNextMap": {
+      "id": 71477,
+      "address": "0x2903c6c",
+      "instructions": {
+        "0x2903e00": "bl #0x2903fdc",
+        "0x2903e20": "bl #0x2904594"
+      }
+    },
+    "SPFA._PostprocessAndMakeNextMapSmoothly": {
+      "id": 71487,
+      "address": "0x2904594",
+      "instructions": {
+        "0x2904720": "bl #0x29058d0",
+        "0x2904724": "tbz w0, #0, #0x29047e4",
+        "0x29047a0": "bl #0x29051a0",
+        "0x29047a4": "tbz w0, #0, #0x29047e4",
+        "0x29047e8": "str w29, [x8]",
+        "0x29047ec": "str w28, [x26]"
+      }
+    },
+    "Enemy.BeginPull": {
+      "id": 77755,
+      "address": "0x2b044a8",
+      "instructions": {
+        "0x2b045dc": "bl #0x274ec1c",
+        "0x2b04648": "bl #0x9b9b154",
+        "0x2b04670": "bl #0x2b14400",
+        "0x2b0468c": "mov w1, #9",
+        "0x2b04698": "bl #0x6e1e408"
+      }
+    },
+    "UnbalanceState.OnTick": {
+      "id": 78067,
+      "address": "0x2b1bea4",
+      "instructions": {
+        "0x2b1c000": "bl #0x2b1c1ec",
+        "0x2b1c00c": "bl #0x2b1c56c",
+        "0x2b1c030": "bl #0x2b1ba18"
+      }
+    }
+  },
+  "virtual_bindings": {
+    "DirectionCursor+0x1e0": "DirectionCursor.PredictReached",
+    "DirectionCursor+0x1f0": "DirectionCursor._GetNextTarget",
+    "DirectionCursor+0x200": "DirectionCursor.GetNextDirection",
+    "MoveController+0x1a0": "MoveController.CalculateMoveDelta",
+    "Enemy+0xf50": "Enemy.get_cursor",
+    "Enemy+0xf60": "Enemy.get_moveCursor",
+    "MoveCheckpoint+0x190": "MoveCheckpoint.GetNextDirection",
+    "MoveCheckpoint+0x1b0": "MoveCheckpoint.CheckReached",
+    "MoveCheckpoint+0x210": "MoveCheckpoint.get_targetGrid",
+    "MoveCheckpoint+0x220": "MoveCheckpoint.get_targetPos"
+  },
+  "standard_buff": {
+    "attributes": {
+      "abnormalFlags": [
+        "FEARED"
+      ],
+      "abnormalImmunes": null,
+      "abnormalAntis": null,
+      "abnormalCombos": null,
+      "abnormalComboImmunes": null,
+      "attributeModifiers": null
+    },
+    "buffKey": "fear",
+    "loadFromDB": false,
+    "isDurableBuff": false,
+    "isDamageMissable": true,
+    "isSilenceable": false,
+    "isStunnable": false,
+    "isFreezable": false,
+    "isLevitatable": false,
+    "isGroundBoundable": false,
+    "statusResistable": "YES",
+    "templateKey": "fear_buff",
+    "disableOverride": true,
+    "overrideKey": null,
+    "overrideType": "DEFAULT",
+    "maxStackCnt": 1,
+    "refreshRemainingTimeWhenStackMax": false,
+    "clearAllStackCntWhenTimeUp": false,
+    "maxValidStackCnt": -1,
+    "independentCharacterSource": false,
+    "overrideEffectKey": "common_buff_fear",
+    "overrideOnEventPriority": false,
+    "onEventPriority": "DEFAULT",
+    "audioSignal": null,
+    "lifeTimeType": "LIMITED",
+    "takeSnapshotWhenExtend": false,
+    "durationKey": "fear",
+    "remainingTimeKey": null,
+    "lifeTime": 0.0,
+    "triggerLifeType": "IMMEDIATELY",
+    "triggerCnt": 0,
+    "triggerInterval": -1.0,
+    "waitFirstTriggerInterval": true,
+    "firstTriggerInterval": -1.0,
+    "priority": -1,
+    "priorityBBKeys": null,
+    "stripBlackboardParamsWithBuffKey": false,
+    "blackboard": null,
+    "enableInitDirectionFromSource": false
+  },
+  "actions": {
+    "ON_BUFF_START": [
+      {
+        "$type": "Torappu.Battle.Action.Nodes+AddFearTargetTiles, Assembly-CSharp",
+        "_sourceType": "BUFF_SOURCE",
+        "_targetType": "BUFF_OWNER",
+        "_rangeRadius": 10.0,
+        "_maxDegree": 45.0
+      }
+    ],
+    "ON_BUFF_FINISH": [
+      {
+        "$type": "Torappu.Battle.Action.Nodes+RemoveFearTargetTiles, Assembly-CSharp",
+        "_targetType": "BUFF_OWNER"
+      }
+    ]
+  },
+  "controller_collections": {
+    "0xca8fb68": {
+      "method": "CollectionExtensions.Last",
+      "spec": 284314,
+      "definition": 225599
+    },
+    "0xcaf1278": {
+      "method": "DotNetExtensionMethods.Pop",
+      "spec": 289759,
+      "definition": 225467
+    },
+    "0xcb904d8": {
+      "method": "ListDict`2.ContainsKey",
+      "spec": 261985,
+      "definition": 225871
+    },
+    "0xca85630": {
+      "method": "ListDict`2.Add",
+      "spec": 261984,
+      "definition": 225870
+    },
+    "0xca8d340": {
+      "method": "ListDict`2.get_Item",
+      "spec": 261987,
+      "definition": 225859
+    },
+    "0xca64338": {
+      "method": "List`1.AddRange",
+      "spec": 273085,
+      "definition": 257522
+    },
+    "0xcadb5b8": {
+      "method": "ListDict`2.Remove",
+      "spec": 261986,
+      "definition": 225872
+    }
+  },
+  "update_order": {
+    "new_buff_forces_cursor_existing_instance_appends_candidates": {
+      "0x2b2401c": "bl #0x7072308",
+      "0x2b24028": "tbz w0, #0, #0x2b24068",
+      "0x2b24040": "bl #0x7071830",
+      "0x2b24064": "b #0x7517990",
+      "0x2b24080": "bl #0x7072120",
+      "0x2b24098": "b #0x2b15c74"
+    },
+    "last_valid_buff_and_current_removal": {
+      "0x2b15d60": "bl #0x663b73c",
+      "0x2b15d70": "bl #0x26d9df4",
+      "0x2b15d80": "bl #0x66ab9c8",
+      "0x2b24124": "bl #0x663b73c",
+      "0x2b24148": "bl #0x7072364",
+      "0x2b2414c": "cmp x21, x20",
+      "0x2b24150": "b.eq #0x2b24160",
+      "0x2b24170": "b #0x2b15c74"
+    },
+    "state_then_buff_then_direction_cursor": {
+      "0x275cf3c": "bl #0x45f975c",
+      "0x275cf54": "bl #0x26f3b70",
+      "0x26f3d88": "bl #0x26dfb60",
+      "0x26f3fe8": "bl #0x26e8ae4",
+      "0x26dfd40": "bl #0x98a6e30",
+      "0x26dfd64": "bl #0x98a7bd8",
+      "0x26dfd7c": "bl #0x26dd190"
+    },
+    "round_cells_to_even_and_euclidean_reach": {
+      "0x4123108": "tst x8, #1",
+      "0x412310c": "fcsel d10, d0, d1, eq",
+      "0x28fcc08": "bl #0x4123058",
+      "0x28fcc94": "fmax s12, s0, s1",
+      "0x28fccd0": "b #0x98a4dd0",
+      "0x98a4de8": "fcmp s0, s1",
+      "0x98a4dec": "cset w0, ls"
+    },
+    "resistable_buff_scales_each_tick_before_subtraction": {
+      "0x26dfe80": "bl #0x26e5ed4",
+      "0x26dfed0": "bl #0x274d730",
+      "0x26dfef0": "bl #0x98a6e30",
+      "0x26dff00": "bl #0x98a6ee4",
+      "0x26dff28": "bl #0x98aa008",
+      "0x98aa058": "csel x0, x20, x19, gt",
+      "0x26dffb8": "bl #0x98a6fa4",
+      "0x26dffbc": "str x0, [x19]"
+    }
+  }
+}

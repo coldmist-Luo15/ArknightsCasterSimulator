@@ -1,0 +1,941 @@
+{
+  "loadout": {
+    "operator_id": "char_4080_lin",
+    "name": "林",
+    "branch": "phalanx",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 3,
+    "skill_id": "skchr_lin_3",
+    "skill_level": 10,
+    "skill_row": {
+      "name": "流光乍裂",
+      "rangeId": "x-2",
+      "description": "攻击力<@ba.vup>+{atk:0%}</>，攻击范围与琉璃璧的破碎伤害范围<@ba.vup>扩大</>，琉璃璧破碎的伤害阈值提升至<@ba.vup>{talent_scale}</>倍，每次攻击若击倒敌人则使身上的琉璃璧破碎并立刻生成\\n<@ba.rem>可主动关闭技能（期间可随时停止技能）</>",
+      "skillType": "MANUAL",
+      "durationType": "NONE",
+      "spData": {
+        "spType": "INCREASE_WITH_TIME",
+        "levelUpCost": null,
+        "maxChargeTime": 1,
+        "spCost": 50,
+        "initSp": 30,
+        "increment": 1.0
+      },
+      "prefabId": "skchr_lin_3",
+      "duration": 30.0,
+      "blackboard": [
+        {
+          "key": "atk",
+          "value": 2.0,
+          "valueStr": null
+        },
+        {
+          "key": "talent_scale",
+          "value": 3.0,
+          "valueStr": null
+        }
+      ]
+    },
+    "skill_binding": {
+      "skillId": "skchr_lin_3",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 28800,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 8,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31054",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30033",
+              "count": 8,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 57600,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 12,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30014",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31064",
+              "count": 8,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 86400,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 15,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30135",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31024",
+              "count": 6,
+              "type": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_2",
+        "level": 1
+      }
+    },
+    "base_range": {
+      "id": "x-1",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 2,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": -1
+        },
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": -2
+        },
+        {
+          "row": 0,
+          "col": -1
+        },
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": -1,
+          "col": -1
+        },
+        {
+          "row": -1,
+          "col": 0
+        },
+        {
+          "row": -1,
+          "col": 1
+        },
+        {
+          "row": -2,
+          "col": 0
+        }
+      ]
+    },
+    "skill_range": {
+      "id": "x-2",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 2,
+          "col": -1
+        },
+        {
+          "row": 2,
+          "col": 0
+        },
+        {
+          "row": 2,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": -2
+        },
+        {
+          "row": 1,
+          "col": -1
+        },
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": -2
+        },
+        {
+          "row": 0,
+          "col": -1
+        },
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": -1,
+          "col": -2
+        },
+        {
+          "row": -1,
+          "col": -1
+        },
+        {
+          "row": -1,
+          "col": 0
+        },
+        {
+          "row": -1,
+          "col": 1
+        },
+        {
+          "row": -1,
+          "col": 2
+        },
+        {
+          "row": -2,
+          "col": -1
+        },
+        {
+          "row": -2,
+          "col": 0
+        },
+        {
+          "row": -2,
+          "col": 1
+        }
+      ]
+    },
+    "base_talents": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 4,
+        "prefabKey": "1",
+        "name": "计出万全",
+        "description": "拥有可以抵挡所有伤害的琉璃璧；琉璃璧在受到单次超过200点伤害时破碎，对周围所有敌人造成相当于林攻击力110%<@ba.talpu>（+10%）</>的法术伤害、使其<$ba.stun>晕眩</>1秒，并在8秒后再次生成",
+        "rangeId": "x-1",
+        "blackboard": [
+          {
+            "key": "value",
+            "value": 200.0,
+            "valueStr": null
+          },
+          {
+            "key": "atk_scale",
+            "value": 1.1,
+            "valueStr": null
+          },
+          {
+            "key": "stun",
+            "value": 1.0,
+            "valueStr": null
+          },
+          {
+            "key": "interval",
+            "value": 8.0,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      },
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 2,
+        "prefabKey": "2",
+        "name": "韬光",
+        "description": "受到攻击时，有55%<@ba.talpu>（+5%）</>几率回复1点技力",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "prob",
+            "value": 0.55,
+            "valueStr": null
+          },
+          {
+            "key": "sp",
+            "value": 1.0,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      }
+    ],
+    "base_traits": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_0",
+          "level": 1
+        },
+        "requiredPotentialRank": 0,
+        "blackboard": [
+          {
+            "key": "def",
+            "value": 2.0,
+            "valueStr": null
+          },
+          {
+            "key": "magic_resistance",
+            "value": 20.0,
+            "valueStr": null
+          }
+        ],
+        "overrideDescripton": null,
+        "prefabKey": null,
+        "rangeId": null
+      }
+    ],
+    "base_attributes": {
+      "atk": 953.0,
+      "def": 282,
+      "maxHp": 2048,
+      "magicResistance": 15.0,
+      "attackSpeed": 100.0,
+      "cost": 22.0,
+      "respawnTime": 70,
+      "baseAttackTime": 2.0,
+      "blockCnt": 1
+    },
+    "panel_attributes": {
+      "atk": 1026.0,
+      "def": 322.0,
+      "maxHp": 2048,
+      "magicResistance": 15.0,
+      "attackSpeed": 100.0,
+      "cost": 22.0,
+      "respawnTime": 70,
+      "baseAttackTime": 2.0,
+      "blockCnt": 1
+    },
+    "module": "uniequip_003_lin",
+    "module_level": 3,
+    "module_ids": [
+      "uniequip_003_lin"
+    ],
+    "module_phase": {
+      "equipLevel": 3,
+      "parts": [
+        {
+          "resKey": null,
+          "target": "DISPLAY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": null
+          },
+          "overrideTraitDataBundle": {
+            "candidates": [
+              {
+                "additionalDescription": "范围内敌人越多造成的伤害越高（最高提升<@ba.kw>{damage_scale:0%}</>）",
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "blackboard": [
+                  {
+                    "key": "damage_scale",
+                    "value": 0.15,
+                    "valueStr": null
+                  }
+                ],
+                "overrideDescripton": null,
+                "prefabKey": null,
+                "rangeId": null
+              }
+            ]
+          }
+        },
+        {
+          "resKey": "lin_equip_2_3_p1",
+          "target": "TALENT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "",
+                "talentIndex": -1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "10",
+                "name": null,
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "damage_scale",
+                    "value": 0.03,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "max_valid_stack_cnt",
+                    "value": 5.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": true
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        },
+        {
+          "resKey": null,
+          "target": "TALENT_DATA_ONLY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "拥有可以抵挡所有伤害的琉璃璧；琉璃璧在受到单次超过200点伤害时破碎，对周围所有敌人造成相当于林攻击力110%的法术伤害、使其<$ba.stun>晕眩</>1秒，并在6秒后再次生成",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "1",
+                "name": "计出万全",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "value",
+                    "value": 200.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "atk_scale",
+                    "value": 1.1,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "stun",
+                    "value": 1.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "interval",
+                    "value": 6.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              },
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "拥有可以抵挡所有伤害的琉璃璧；琉璃璧在受到单次超过200点伤害时破碎，对周围所有敌人造成相当于林攻击力120%<@ba.talpu>（+10%）</>的法术伤害、使其<$ba.stun>晕眩</>1秒，并在6秒后再次生成",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 4,
+                "prefabKey": "1",
+                "name": "计出万全",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "value",
+                    "value": 200.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "atk_scale",
+                    "value": 1.2,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "stun",
+                    "value": 1.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "interval",
+                    "value": 6.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        }
+      ],
+      "attributeBlackboard": [
+        {
+          "key": "atk",
+          "value": 73.0,
+          "valueStr": null
+        },
+        {
+          "key": "def",
+          "value": 40.0,
+          "valueStr": null
+        }
+      ],
+      "tokenAttributeBlackboard": {}
+    },
+    "module_info": {
+      "uniEquipId": "uniequip_003_lin",
+      "uniEquipName": "“情与义”",
+      "uniEquipIcon": "uniequip_003_lin",
+      "uniEquipDesc": "【龙门日报采访稿】\n记者：今天我们有幸邀请到了青年创业协会的会长——林雨霞小姐！林小姐最近真是顺风顺水、风光无两，一连接手了好几个旧街区的改造项目，得到龙门市民的一致好评。尤其里面的游乐园，我家细路仔每天吵着要我带他去玩……唉，实在头疼啊！\n林：我也是第一次经营这种大型项目，做得不够的地方，还请各位见谅。\n记者：不得不说，林小姐真是非常有眼光。这些地方在你做起来之前，可都是有名的“烂街”“黑街”，再富的大佬也要绕着走……项目做得这么成功，能不能传授些经验给我们？\n林：哪有什么“烂街”，如果龙门有地方发展得不好，那是我和同僚的失职。没人和赚钱过不去，我要做的，无非是把大家拉到一张桌上，敲下一个人人都满意的价格。\n记者：话虽如此，可这“黑街”的名声从你我小时候就传开了。这么多年来的病灶，林会长几个月就铲除了……看来会长桌上的朋友身份不一般哈？\n林：我不过是凭人脉拉拉投资。至于认识什么人——做单生意，谈笔交易，自然就成朋友咯？\n记者：我以为林会长会有什么更高明的手段，还是说涉及机密不能透露？\n林：哈哈，记者先生难不成也喜欢看街边的小报？\n记者：人人都知道这些地方不太平，随便推个门都指不定会闯进哪个社团。\n林：我要是真了解这么多，近卫局局长就该换我来当了。不过我觉得还是记者先生更有潜质，消息这么灵通，提的问题也很犀利嘛。\n记者：哈哈哈会长过奖了……今天一番交流，不得不感慨，看来只要有林会长，这生意想不做都难啊！\n林：客气了。按龙门的风水来讲，一个地方人气旺了，不好的东西自然就走了。这次接受采访，也是想借机宣传一下，之后还请大家多多支持我这个会长的工作。\n……\n\n“嗯，稿子没什么问题。跟他们说，就这样发吧。”\n“小姐，我调查了一下，这个记者用化名在好几家报纸撰文，写了不少你的黑稿。\n“他说你想洗白林家，还用这些新商业项目遏制其他企业的发展……要处理下吗？”\n“不用，这种声音怎么压也压不住。\n“我问你，如果我说，当下龙门能有更多的商业可能，以及为大家创造更多的机会，就是我想要的……\n“你信吗？”\n“……我信。”\n“唉，信不信有什么关系呢？”\n“小姐，我——”\n“他们没必要知道我在想什么，只需要看着我在做什么就行。”",
+      "typeIcon": "plx-y",
+      "typeName1": "PLX",
+      "typeName2": "Y",
+      "equipShiningColor": "red",
+      "showEvolvePhase": "PHASE_2",
+      "unlockEvolvePhase": "PHASE_2",
+      "charId": "char_4080_lin",
+      "tmplId": null,
+      "showLevel": 1,
+      "unlockLevel": 60,
+      "missionList": [
+        "uniequip_003_lin_1",
+        "uniequip_003_lin_2"
+      ],
+      "unlockFavors": {
+        "1": 0,
+        "2": 2732,
+        "3": 10070
+      },
+      "itemCost": {
+        "1": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30115",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 80000,
+            "type": "GOLD"
+          }
+        ],
+        "2": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_1",
+            "count": 60,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30135",
+            "count": 3,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 100000,
+            "type": "GOLD"
+          }
+        ],
+        "3": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_2",
+            "count": 20,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30155",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 120000,
+            "type": "GOLD"
+          }
+        ]
+      },
+      "type": "ADVANCED",
+      "uniEquipGetTime": 1737518400,
+      "uniEquipShowEnd": 1741320000,
+      "charEquipOrder": 2,
+      "hasUnlockMission": true,
+      "isSpecialEquip": false,
+      "specialEquipDesc": null,
+      "specialEquipColor": null,
+      "charColor": "#644890"
+    }
+  },
+  "prts": {
+    "name": "林",
+    "source": {
+      "title": "林",
+      "revision": 446545,
+      "page_id": 49408,
+      "url": "https://prts.wiki/api.php?action=parse&page=%E6%9E%97&prop=text%7Crevid&format=json&formatversion=2",
+      "sha256": "26434fceeb3ac108b661fddfb895aa4ec4f43bbafe9a6b0668f9709ca5ed5c71",
+      "snapshot": "runs/2026-11-18-phase1d/prts/char_4080_lin/response.json",
+      "permalink": "https://prts.wiki/index.php?oldid=446545",
+      "retrieved_at": "2026-11-18T01:28:23.845565+00:00"
+    },
+    "branch": "阵法术师",
+    "trait": "通常时不攻击且防御力和法术抗性大幅度提升，技能开启时攻击造成群体法术伤害",
+    "branch_notes": [
+      "通常时（即技能未开启时），防御力+200%，法术抗性+20。 攻击时可对空。"
+    ],
+    "talent_notes": {
+      "第一天赋": [
+        "通常情况下琉璃璧生效优先级为+1000，在技能开启/结束时重置buff顺序",
+        "通常情况下：琉璃璧破碎效果于满足条件的伤害应用前瞬间触发，其破碎时的影响范围以持有该效果的单位为中心，与林的当前攻击范围一致，先造成晕眩后造成伤害",
+        "可造成琉璃璧破碎的伤害结算时，伤害量减少相当于琉璃璧吸收伤害上限的数值"
+      ],
+      "第二天赋": []
+    },
+    "skill": {
+      "id": "skchr_lin_3",
+      "name": "流光乍裂",
+      "description_m3": "攻击力+200%，攻击范围与琉璃璧的破碎伤害范围扩大，琉璃璧破碎的伤害阈值提升至3倍，每次攻击若击倒敌人则使身上的琉璃璧破碎并立刻生成 可主动关闭技能（期间可随时停止技能）",
+      "notes": [
+        "技能持续期间，第一天赋生效的优先级从+1000变为±0，琉璃璧破碎效果于满足条件的伤害应用后瞬间触发",
+        "仅自身普通攻击造成击杀时可触发琉璃璧破碎/生成效果，单次普攻最多触发1次效果"
+      ],
+      "footnotes": []
+    },
+    "module": {
+      "id": "uniequip_003_lin",
+      "name": "“情与义”",
+      "level": 3,
+      "stage_changes_before_potential": {
+        "1": "特性追加：范围内敌人越多造成的伤害越高（最高提升15%） ※攻击范围内存在的每个敌人令自身造成的伤害提升3%，存在5个或以上敌人时达到最大值",
+        "2": "天赋【计出万全】更新 拥有可以抵挡所有伤害的琉璃璧；琉璃璧在受到单次超过200点伤害时破碎，对周围所有敌人造成相当于林攻击力105%的法术伤害、使其晕眩1秒，并在7秒后再次生成",
+        "3": "天赋【计出万全】更新 拥有可以抵挡所有伤害的琉璃璧；琉璃璧在受到单次超过200点伤害时破碎，对周围所有敌人造成相当于林攻击力110%的法术伤害、使其晕眩1秒，并在6秒后再次生成"
+      }
+    }
+  },
+  "events": [
+    {
+      "input": {
+        "kind": "range",
+        "frame": 100,
+        "rows": 8,
+        "cols": 12,
+        "placement": {
+          "row": 3,
+          "col": 4,
+          "direction": "RIGHT"
+        }
+      },
+      "result": {
+        "skill_id": "skchr_lin_3",
+        "status": "resolved",
+        "shape": "primary_grid",
+        "cells": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ],
+        "range_id": "x-2",
+        "forward_extension": 0
+      }
+    },
+    {
+      "input": {
+        "kind": "skill_timeline",
+        "frame": 100,
+        "phase": "after_tick",
+        "sp": 50,
+        "end_frame": 1110
+      },
+      "result": {
+        "start_status": "cast_and_active_buff_spell",
+        "controller": "CastSkillWithSuspendable",
+        "events": [
+          {
+            "kind": "trigger_delivery",
+            "frame": 100,
+            "phase": "after_tick"
+          },
+          {
+            "kind": "use_skill",
+            "frame": 100,
+            "route": "switch_to_skill_state"
+          },
+          {
+            "kind": "enter_skill_state",
+            "frame": 100,
+            "old_state": "idle",
+            "old_attack_exit_calls_interrupt_if_not": false
+          },
+          {
+            "kind": "begin_animation",
+            "frame": 100,
+            "action": "Skill_3_Begin",
+            "clip": "Skill_3_Begin",
+            "duration_seconds": 0.2666666805744171,
+            "fixed_resumes": 8
+          },
+          {
+            "kind": "cast_attempt",
+            "frame": 108
+          },
+          {
+            "kind": "cast_commit",
+            "frame": 108
+          },
+          {
+            "kind": "reduce_sp",
+            "frame": 108,
+            "cost": 50
+          },
+          {
+            "kind": "active_buff_spell",
+            "frame": 109,
+            "buffs": [
+              "lin_s_3[switch_mode]"
+            ]
+          },
+          {
+            "frame": 1010,
+            "kind": "natural_end"
+          },
+          {
+            "frame": 1011,
+            "kind": "first_unblocked_recovery_update"
+          }
+        ],
+        "cast_frame": 108,
+        "unresolved": [],
+        "through_frame": 1110
+      }
+    },
+    {
+      "input": {
+        "kind": "incoming_sp",
+        "frame": 110,
+        "phase": "OBJECTS",
+        "source": "enemy#1",
+        "index": 0,
+        "seed": 74,
+        "ignore_for_sp": false,
+        "sp_blocked": true
+      },
+      "result": {
+        "roll": {
+          "probability": 0.55,
+          "sp": 1
+        },
+        "proc": false,
+        "uncapped_sp_credit": 0
+      }
+    },
+    {
+      "input": {
+        "kind": "lin_impact",
+        "frame": 120,
+        "source": "Attack",
+        "aura_count": 2,
+        "receivers": {
+          "enemy#1": {
+            "hp_q32": 17179869184000,
+            "resistance_q32": 128849018880
+          }
+        }
+      },
+      "result": {
+        "hits": {
+          "enemy#1": {
+            "damage_q32": 9809172496456,
+            "hp_after_q32": 7370696687544,
+            "killed": false
+          }
+        },
+        "applies_stun_first": false,
+        "stun_seconds_before_resistance": null,
+        "kill_refresh": null
+      }
+    }
+  ],
+  "scope": "configuration_and_independent_combat_callbacks",
+  "projectile_assets": [],
+  "unresolved_assets": []
+}

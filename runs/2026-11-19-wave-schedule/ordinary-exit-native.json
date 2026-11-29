@@ -1,0 +1,304 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "enemy_slots": {
+    "0x890": "Enemy.FinishMe",
+    "0x8f0": "Enemy.OnFinish"
+  },
+  "subscriber": "Scheduler._OnUnitDestroyed",
+  "spawn_options": [
+    "unharmful",
+    "alwaysCountAsKilled",
+    "dontCountAsFinished",
+    "disableBornTweenColor",
+    "spawnedCnt",
+    "isSummon",
+    "hiddenGroupKey",
+    "actionExtraMeta",
+    "actionData",
+    "noLogInEnemyStatsWhenFinished",
+    "sourceScheduler"
+  ],
+  "instructions": {
+    "hp_zero_without_rebirth": {
+      "0x2b0b384": "b #0x2b5345c",
+      "0x2b534e8": "bl #0x2b51398",
+      "0x2b534ec": "tbz w0, #0, #0x2b53544",
+      "0x2b53554": "bl #0x2759488",
+      "0x2759518": "bl #0x270abb4",
+      "0x2759554": "mov w1, #2",
+      "0x2759558": "ldr x3, [x8, #0x890]",
+      "0x2b0bc84": "bl #0x27577a4",
+      "0x275783c": "bl #0x274862c",
+      "0x2757854": "bl #0x45f9750",
+      "0x2757880": "ldr x9, [x8, #0x8f0]",
+      "0x2757888": "blr x9"
+    },
+    "finish_event": {
+      "0x2b0fd44": "bl #0x2b51ae0",
+      "0x2b51cac": "bl #0x2b496fc",
+      "0x2b51cb0": "tbz w0, #0, #0x2b51cc4",
+      "0x2b51cf0": "b #0x268aefc",
+      "0x268afb0": "bl #0x266f280",
+      "0x268afc0": "mov w1, #6",
+      "0x268afcc": "bl #0x6cdbe40",
+      "0x29b0450": "adrp x8, #0xcaf4000",
+      "0x29b0454": "ldr x8, [x8, #0x4c8]",
+      "0x29b0468": "bl #0x98bb648",
+      "0x29b047c": "mov w1, #6",
+      "0x29b0490": "bl #0x6cdbd88"
+    },
+    "scheduler_count": {
+      "0x29b8074": "bl #0x29b8768",
+      "0x29b8078": "tbz w0, #0, #0x29b86c4",
+      "0x29b8154": "bl #0x5baf7a8",
+      "0x29b8158": "tbnz w0, #0, #0x29b8170",
+      "0x29b81cc": "ldrb w8, [sp, #0x192]",
+      "0x29b81d0": "tbnz w8, #0, #0x29b8604",
+      "0x29b81e4": "ldrb w8, [sp, #0x198]",
+      "0x29b81e8": "tbnz w8, #0, #0x29b8604",
+      "0x29b81f8": "add x21, x19, #0x2c",
+      "0x29b822c": "bl #0x97d4098",
+      "0x29b8250": "str q0, [x21]",
+      "0x29b8258": "ldrb w8, [sp, #0x191]",
+      "0x29b8268": "bl #0x27485b4",
+      "0x29b828c": "bl #0x275986c",
+      "0x27598d4": "cmp w19, #2",
+      "0x27598d8": "b.eq #0x27598e4",
+      "0x27598e4": "mov w0, #1",
+      "0x29b8290": "tbz w0, #0, #0x29b82f0",
+      "0x29b82a0": "add x21, x19, #0x40",
+      "0x29b82d4": "bl #0x97d4098",
+      "0x29b82ec": "str q0, [x21]",
+      "0x29ae120": "ldr q0, [x19, #0x40]"
+    },
+    "reach_exit": {
+      "0x2b0e1e8": "mov w1, #1",
+      "0x2b0e1ec": "ldr x3, [x8, #0x890]",
+      "0x2b0ff18": "cmp w20, #1",
+      "0x2b0ff1c": "b.ne #0x2b0ff50",
+      "0x2b0ff30": "tbnz w8, #0, #0x2b0ff50",
+      "0x2b0ff4c": "bl #0x268bf88",
+      "0x2cfbbd8": "bl #0x2afd928",
+      "0x2cfbbe0": "neg w1, w0",
+      "0x2cfbc04": "b #0x267a060"
+    }
+  },
+  "reviewed_stage_prefabs": {
+    "enemy_1353_esabr_2": {
+      "name": "匪帮混混头目",
+      "root_path_id": -1874072975669728981,
+      "ability_scripts": [
+        "ActiveBuffAbility",
+        "BoneFollower",
+        "BuffAfterAffecting",
+        "Enemy",
+        "EnergyBuffAbility",
+        "EnergyHudPluginTalent",
+        "FaceSwitcher",
+        "MeleeAttack",
+        "MoveController",
+        "PassiveBuffAbility",
+        "ShadowController",
+        "SingleSpineAnimator",
+        "SkeletonAnimation",
+        "Talent",
+        "UberEffectEmitter",
+        "UnitMode"
+      ],
+      "templates": [
+        "empty",
+        "enemy_esabr_clear_energy"
+      ],
+      "mode_count": 1,
+      "stun_immune": {
+        "m_defined": false,
+        "m_value": false
+      },
+      "motion": "WALK",
+      "life_cost": 1,
+      "prefab": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1353_esabr_2.prefab",
+        "root_path_id": -1874072975669728981,
+        "component_path_id": 522065726612826411
+      }
+    },
+    "enemy_1354_eghost_2": {
+      "name": "匪帮窃贼头目",
+      "root_path_id": -2673613574836837082,
+      "ability_scripts": [
+        "ActiveBuffAbility",
+        "BoneFollower",
+        "BuffAfterAffecting",
+        "Enemy",
+        "EnergyBuffAbility",
+        "EnergyHudPluginTalent",
+        "FaceSwitcher",
+        "MoveController",
+        "PassiveBuffAbility",
+        "ShadowController",
+        "SingleSpineAnimator",
+        "SkeletonAnimation",
+        "Talent",
+        "UnitMode"
+      ],
+      "templates": [
+        "empty",
+        "enemy_esabr_clear_energy"
+      ],
+      "mode_count": 1,
+      "stun_immune": {
+        "m_defined": false,
+        "m_value": false
+      },
+      "motion": "WALK",
+      "life_cost": 1,
+      "prefab": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1354_eghost_2.prefab",
+        "root_path_id": -2673613574836837082,
+        "component_path_id": 5297277823640085798
+      }
+    },
+    "enemy_1357_erob_2": {
+      "name": "匪帮斧手头目",
+      "root_path_id": 1036517997970214986,
+      "ability_scripts": [
+        "ActiveBuffAbility",
+        "BoneFollower",
+        "BuffAfterAffecting",
+        "Enemy",
+        "EnergyBuffAbility",
+        "EnergyHudPluginTalent",
+        "FaceSwitcher",
+        "MeleeAttack",
+        "MoveController",
+        "PassiveBuffAbility",
+        "ShadowController",
+        "SingleSpineAnimator",
+        "SkeletonAnimation",
+        "Talent",
+        "UberEffectEmitter",
+        "UnitMode"
+      ],
+      "templates": [
+        "empty",
+        "enemy_erob_steal_energy_ability",
+        "enemy_esabr_clear_energy"
+      ],
+      "mode_count": 1,
+      "stun_immune": {
+        "m_defined": false,
+        "m_value": false
+      },
+      "motion": "WALK",
+      "life_cost": 1,
+      "prefab": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1357_erob_2.prefab",
+        "root_path_id": 1036517997970214986,
+        "component_path_id": 409671367884165194
+      }
+    },
+    "enemy_1359_ekulsr_2": {
+      "name": "匪帮轰击者头目",
+      "root_path_id": 8929443117816749445,
+      "ability_scripts": [
+        "ActiveBuffAbility",
+        "AdvancedSelector",
+        "BoneFollower",
+        "BuffAfterAffecting",
+        "CircleRange",
+        "Enemy",
+        "EnergyBuffAbility",
+        "EnergyHudPluginTalent",
+        "FaceSwitcher",
+        "MeleeAttack",
+        "MoveController",
+        "PassiveBuffAbility",
+        "RangedAttack",
+        "SelectorTrigger",
+        "ShadowController",
+        "SingleSpineAnimator",
+        "SkeletonAnimation",
+        "Talent",
+        "UberEffectEmitter",
+        "UnitMode"
+      ],
+      "templates": [
+        "empty",
+        "enemy_esabr_clear_energy",
+        "enemy_esheld_dec_energy[trigger]"
+      ],
+      "mode_count": 1,
+      "stun_immune": {
+        "m_defined": false,
+        "m_value": false
+      },
+      "motion": "WALK",
+      "life_cost": 1,
+      "prefab": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1359_ekulsr_2.prefab",
+        "root_path_id": 8929443117816749445,
+        "component_path_id": -1024596917837554299
+      }
+    },
+    "enemy_1355_mrfly_2": {
+      "name": "护障·P",
+      "root_path_id": 8112284244071055079,
+      "ability_scripts": [
+        "AuraAbility",
+        "EmptyAnimatedAbility",
+        "Enemy",
+        "FaceSwitcher",
+        "MeleeAttack",
+        "MoveController",
+        "ShadowController",
+        "SilenceableTalent",
+        "SingleSpineAnimator",
+        "SkeletonAnimation",
+        "TargetValidator",
+        "UnitMode"
+      ],
+      "templates": [
+        "empty"
+      ],
+      "mode_count": 1,
+      "stun_immune": {
+        "m_defined": true,
+        "m_value": false
+      },
+      "motion": "FLY",
+      "life_cost": 1,
+      "prefab": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_14.ab",
+        "sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+        "official_md5": "6ce478f3d8b1f18e3b4dfc20d34d1e80",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1355_mrfly_2.prefab",
+        "root_path_id": 8112284244071055079,
+        "component_path_id": 5962413733478432487
+      }
+    }
+  },
+  "scope": "普通敌人、无复活、非召唤、计入关卡，默认事件和调度分支。视觉消失、尸体回收及画面计数刷新有各自时序。"
+}

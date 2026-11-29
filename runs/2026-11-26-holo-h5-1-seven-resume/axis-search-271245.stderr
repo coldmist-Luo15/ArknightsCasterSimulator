@@ -1,0 +1,115 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\adaptive_axis.py", line 17, in evaluate
+    root,cut,g=job;q,cp=node(root,cut);b=cp.node([decode(t) for t in g]);old=b.hostile.coroutines;hints=[];fd=cut
+                        ~~~~^^^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\adaptive_axis.py", line 14, in node
+    q=load(root);q.pop('end_frame',None);space[root,cut]=q,Checkpoint(q,cut)
+                                                           ~~~~~~~~~~^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 11, in __init__
+    self.prefix=RecalBattle(tables,original)
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 121, in __init__
+    self.scene=load_recal_scene(self.tables,request["stage_id"],request.get("recal_rune_ids"))
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\recal_scene.py", line 197, in load_recal_scene
+    slots=tables.placement(DEVICE)["_occupiedRemainingCharacterCnt"],buildable=buildable,
+          ~~~~~~~~~~~~~~~~^^^^^^^^
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 108, in placement
+    return self._component_fields(category, key, fields)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 229, in _component_fields
+    data, component = _read_fields(raw, entry, fields, component_type, children)
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 262, in _read_fields
+    env = bundle_environment(raw)
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 251, in bundle_environment
+    from UnityPy.enums import CompressionFlags
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\__init__.py", line 3, in <module>
+    from .environment import Environment as Environment
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 12, in <module>
+    from .files import BundleFile, File, ObjectReader, SerializedFile, WebFile
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\__init__.py", line 1, in <module>
+    from .BundleFile import BundleFile
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\BundleFile.py", line 8, in <module>
+    from ..helpers import ArchiveStorageManager, CompressionHelper
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\__init__.py", line 1, in <module>
+    from . import ArchiveStorageManager, CompressionHelper, ContainerHelper, ImportHelper, TypeTreeHelper, UnityVersion
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\TypeTreeHelper.py", line 8, in <module>
+    from .. import classes
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\classes\__init__.py", line 1, in <module>
+    from .generated import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\classes\generated.py", line 5907, in <module>
+    @unitypy_define
+     ^^^^^^^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\classes\generated.py", line 42, in unitypy_define
+    cls = attrs_define(cls, slots=False, unsafe_hash=True)
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_next_gen.py", line 430, in define
+    return wrap(maybe_cls)
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_next_gen.py", line 421, in wrap
+    return do_it(cls, True)
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_next_gen.py", line 366, in do_it
+    return attrs(
+        maybe_cls=cls,
+    ...<21 lines>...
+        force_kw_only=force_kw_only,
+    )
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_make.py", line 1583, in attrs
+    return wrap(maybe_cls)
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_make.py", line 1576, in wrap
+    return builder.build_class()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_make.py", line 802, in build_class
+    self._eval_snippets()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_make.py", line 787, in _eval_snippets
+    locs = _linecache_and_compile(
+        script,
+        _generate_unique_filename(self._cls, "methods"),
+        globs,
+    )
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_make.py", line 260, in _linecache_and_compile
+    _compile_and_eval(script, globs, locs, filename)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\attr\_make.py", line 226, in _compile_and_eval
+    bytecode = compile(script, filename, "exec")
+  File "<attrs generated methods UnityPy.classes.generated.DelayedCallManager>", line 17
+    if ther.__class__ is not self.__class__:
+       ^
+SyntaxError: invalid non-printable character U+007F
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\adaptive_axis.py", line 253, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\adaptive_axis.py", line 232, in main
+    for raw,(rec,ctx,g) in zip(todo,pool.map(evaluate,jobs,chunksize=3),strict=True):
+                           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 620, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "<attrs generated methods UnityPy.classes.generated.DelayedCallManager>", line 17
+    if ther.__class__ is not self.__class__:
+       ^
+SyntaxError: invalid non-printable character U+007F

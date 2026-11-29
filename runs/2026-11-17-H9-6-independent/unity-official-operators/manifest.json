@@ -1,0 +1,82 @@
+{
+  "unitypy_version": "1.25.4",
+  "input": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\official-operator-assets\\extracted",
+  "compression": "LZ4AK via Ark-Unpacker BSD-3-Clause; tools/vendor/source.json",
+  "scope": "serialized values; not runtime behavior verification",
+  "files": [
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\official-operator-assets\\extracted\\chararts\\char_2027_wang.ab",
+      "sha256": "bf3bb68d51887f21d6588811550d2a3c312aae51e39c0bf2a3deb61b9e945d42",
+      "export": "000-char_2027_wang.ab.jsonl",
+      "errors": [],
+      "types": {
+        "CanvasRenderer": 4,
+        "BoxCollider2D": 1,
+        "Transform": 14,
+        "GameObject": 18,
+        "MonoBehaviour": 25,
+        "Sprite": 4,
+        "Material": 3,
+        "TextAsset": 6,
+        "Texture2D": 7,
+        "AssetBundle": 1,
+        "MeshRenderer": 3,
+        "SpriteRenderer": 1,
+        "RectTransform": 4,
+        "MeshFilter": 3
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\official-operator-assets\\extracted\\chararts\\char_4217_makoto.ab",
+      "sha256": "9bae6d9697fe6d3b25d1329af6824678f32515e0af1e8d05a1ab77ac54c2585a",
+      "export": "001-char_4217_makoto.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MeshRenderer": 3,
+        "Transform": 14,
+        "CanvasRenderer": 4,
+        "GameObject": 18,
+        "MonoBehaviour": 25,
+        "Texture2D": 7,
+        "SpriteRenderer": 1,
+        "RectTransform": 4,
+        "TextAsset": 6,
+        "Sprite": 4,
+        "Material": 3,
+        "BoxCollider2D": 1,
+        "AssetBundle": 1,
+        "MeshFilter": 3
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\official-operator-assets\\extracted\\charpack\\char_2027_wang.ab",
+      "sha256": "2937ef14f99b88b3a4c1af2309f9047bbdbff684c9b5c48046db1958dd74e9b5",
+      "export": "002-char_2027_wang.ab.jsonl",
+      "errors": [],
+      "types": {
+        "GameObject": 41,
+        "MonoBehaviour": 43,
+        "CircleCollider2D": 1,
+        "Transform": 41,
+        "Rigidbody2D": 1,
+        "SpriteRenderer": 3,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-11-17-H9-6-independent\\official-operator-assets\\extracted\\charpack\\char_4217_makoto.ab",
+      "sha256": "3cb0926ff01a326a518f680b863c5452790894fa0a69b3d970090f997e8f3c87",
+      "export": "003-char_4217_makoto.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MonoBehaviour": 136,
+        "GameObject": 111,
+        "Transform": 111,
+        "SpriteRenderer": 3,
+        "Rigidbody2D": 3,
+        "AssetBundle": 1,
+        "CircleCollider2D": 1
+      }
+    }
+  ]
+}

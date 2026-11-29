@@ -1,0 +1,29 @@
+{
+  "source_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+  "tool_sha256": "b42091a177ffef1420748ec085bbb7248bfc859bc493a37352620c982931f730",
+  "counts": {
+    "types": 49681,
+    "methods": 301881,
+    "fields": 364690
+  },
+  "validation": [
+    "all header sections bounded",
+    "all names valid UTF-8 and terminated",
+    "all method declarations match type ranges",
+    "all fields have unique owning types",
+    "all member tokens have expected kinds"
+  ],
+  "layout": {
+    "header_bytes": 272,
+    "type_bytes": 92,
+    "method_bytes": 32,
+    "field_bytes": 12
+  },
+  "limits": [
+    "metadata magic/version not recovered",
+    "literal block 0x1000..0x5000 still unresolved",
+    "type word at +64 has unknown meaning",
+    "no method bodies or native method addresses recovered",
+    "hotfix fields indicate hooks only; actual hotfix overrides not checked"
+  ]
+}

@@ -1,0 +1,67 @@
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\volcano_decoy.py", line 10, in trial
+    cache[key]=q,Checkpoint(q,8000)
+                 ~~~~~~~~~~^^^^^^^^
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 12, in __init__
+    report=self.prefix.run()
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476, in run
+    self.player(a)
+    ~~~~~~~~~~~^^^
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402, in player
+    self.deploy(a)
+    ~~~~~~~~~~~^^^
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355, in deploy
+    actor.handler=factory(self,actor)
+                  ~~~~~~~^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\recal_sbell.py", line 96, in __init__
+    evidence=_assets(battle.tables,actor.card))
+             ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\arkengine\caster_model.py", line 246, in _assets
+    return caster_prefab_evidence(tables,c["operator_id"],c["skill"],skill_level=c["skill_level"],
+                                  module_id=c["module"],module_level=c["module_level"])
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 189, in caster_prefab_evidence
+    data = tables.read(file).get(key)
+           ~~~~~~~~~~~^^^^^^
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 99, in read
+    self._cache[relative] = json.loads(data)
+                            ~~~~~~~~~~^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\json\__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 632024 column 9 (char 23752682)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\volcano_decoy.py", line 63, in <module>
+    for v,q in pool.map(trial,[(i,r.choice(roots),r.choice(returns),r.randrange(2**31)) for i in range(n)],chunksize=4):
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 620, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 632024 column 9 (char 23752682)

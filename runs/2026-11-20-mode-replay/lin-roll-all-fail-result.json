@@ -1,0 +1,821 @@
+{
+  "request": "lin-roll-all-fail-request.json",
+  "lin_hit_talent_success": false,
+  "lin_hit_talent_seed": null,
+  "ready_frames": [
+    1651,
+    4293
+  ],
+  "buttons": [
+    {
+      "frame": 1964,
+      "before": 50,
+      "input_phase": "after_tick",
+      "outcome": "begin_animation",
+      "cast_frame": 1972,
+      "mode_buff_frame": 1973,
+      "scheduled_end": 2874,
+      "after": 50
+    },
+    {
+      "frame": 2792,
+      "before": 0,
+      "input_phase": "after_tick",
+      "outcome": "stopped",
+      "after": 0
+    },
+    {
+      "frame": 4574,
+      "before": 50,
+      "outcome": "begin_animation",
+      "cast_frame": 4581,
+      "mode_buff_frame": 4582,
+      "scheduled_end": 5483,
+      "after": 50
+    },
+    {
+      "frame": 5256,
+      "before": 0,
+      "input_phase": "after_tick",
+      "outcome": "stopped",
+      "after": 0
+    },
+    {
+      "frame": 5813,
+      "before": 18,
+      "outcome": "rejected",
+      "reason": "insufficient_sp",
+      "after": 18
+    }
+  ],
+  "skill_point_checks": [
+    {
+      "frame": 1964,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 2792,
+      "before": [
+        0,
+        0
+      ],
+      "possible_outcomes": [
+        "stopped"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 4574,
+      "before": [
+        50,
+        50
+      ],
+      "possible_outcomes": [
+        "begin_animation"
+      ]
+    },
+    {
+      "frame": 5256,
+      "before": [
+        0,
+        0
+      ],
+      "possible_outcomes": [
+        "stopped"
+      ],
+      "input_phase": "after_tick"
+    },
+    {
+      "frame": 5813,
+      "before": [
+        18,
+        18
+      ],
+      "possible_outcomes": [
+        "rejected"
+      ]
+    }
+  ],
+  "skill_point_checks_through": 5926,
+  "skill_point_boundary": null,
+  "received_hits": [
+    {
+      "frame": 1501,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 45,
+      "after": 45,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1531,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 46,
+      "after": 46,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1561,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 47,
+      "after": 47,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1591,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 48,
+      "after": 48,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1621,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 49,
+      "after": 49,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1651,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1681,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1711,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1741,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1771,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 1801,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2585,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2615,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2645,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2675,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2705,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2735,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2765,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2795,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2810,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 2825,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 1,
+      "after": 1,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2855,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 2,
+      "after": 2,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2885,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 3,
+      "after": 3,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 2945,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 5,
+      "after": 5,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 3080,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 9,
+      "after": 9,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 3215,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 14,
+      "after": 14,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 3350,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 18,
+      "after": 18,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 3840,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 34,
+      "after": 34,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 3971,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 39,
+      "after": 39,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4102,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 43,
+      "after": 43,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4235,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 48,
+      "after": 48,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4373,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4386,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4413,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 4416,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4446,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4476,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4506,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4510,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4536,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4548,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 4566,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 50,
+      "after": 50,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4596,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4626,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4656,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4671,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4683,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 4686,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 4808,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 4974,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "w0-f4-a2-n0"
+    },
+    {
+      "frame": 5173,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 0,
+      "after": 0,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 5305,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 1,
+      "after": 1,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 5348,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 3,
+      "after": 3,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5378,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 4,
+      "after": 4,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5408,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 5,
+      "after": 5,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5437,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 6,
+      "after": 6,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 5438,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 6,
+      "after": 6,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5443,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 6,
+      "after": 6,
+      "source": "w0-f5-a11-n0"
+    },
+    {
+      "frame": 5468,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 7,
+      "after": 7,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5498,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 8,
+      "after": 8,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5528,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 9,
+      "after": 9,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5558,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 10,
+      "after": 10,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5569,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 10,
+      "after": 10,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 5574,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 10,
+      "after": 10,
+      "source": "w0-f5-a11-n0"
+    },
+    {
+      "frame": 5588,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 11,
+      "after": 11,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5618,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 12,
+      "after": 12,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5648,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 13,
+      "after": 13,
+      "source": "trap_124_eradio#3"
+    },
+    {
+      "frame": 5703,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 14,
+      "after": 14,
+      "source": "w0-f5-a10-n0"
+    },
+    {
+      "frame": 5705,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 14,
+      "after": 14,
+      "source": "w0-f5-a11-n0"
+    },
+    {
+      "frame": 5838,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 19,
+      "after": 19,
+      "source": "w0-f5-a11-n0"
+    },
+    {
+      "frame": 5842,
+      "ignore_for_sp": false,
+      "rolled": true,
+      "dice_succeeded": false,
+      "before": 19,
+      "after": 19,
+      "source": "w0-f5-a10-n0"
+    }
+  ],
+  "combat": [
+    {
+      "through_frame": 5926,
+      "stop": "defeat",
+      "kills": 29,
+      "exits": [
+        {
+          "instance": "w0-f5-a9-n0",
+          "frame": 5878,
+          "hp_lower_q32": 4231509576331,
+          "outcomes": [
+            "reached_exit"
+          ],
+          "life_loss_min": 1,
+          "life_loss_max": 1,
+          "scheduler_release_window": [
+            5878,
+            5878
+          ]
+        },
+        {
+          "instance": "w0-f5-a8-n3",
+          "frame": 5897,
+          "hp_lower_q32": 18400327103091,
+          "outcomes": [
+            "reached_exit"
+          ],
+          "life_loss_min": 1,
+          "life_loss_max": 1,
+          "scheduler_release_window": [
+            5897,
+            5897
+          ]
+        },
+        {
+          "instance": "w0-f5-a1-n0",
+          "frame": 5926,
+          "hp_lower_q32": 7859790552000,
+          "outcomes": [
+            "reached_exit"
+          ],
+          "life_loss_min": 1,
+          "life_loss_max": 1,
+          "scheduler_release_window": [
+            5926,
+            5926
+          ]
+        }
+      ]
+    }
+  ],
+  "battle_outcome": {
+    "status": "defeat",
+    "through_frame": 5926,
+    "final_life_bounds": [
+      0,
+      0
+    ],
+    "projected_stars": null,
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      0,
+      0
+    ],
+    "first_possible_defeat_frame": 5926,
+    "all_scenarios_defeated_by_frame": 5926,
+    "total_targets": 40,
+    "confirmed_processed_by_scenario": [
+      32
+    ]
+  }
+}

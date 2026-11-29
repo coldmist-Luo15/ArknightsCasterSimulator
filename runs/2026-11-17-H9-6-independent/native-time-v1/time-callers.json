@@ -1,0 +1,66 @@
+{
+  "scan_start": "0x2488ddc",
+  "scan_end": "0x9990000",
+  "library_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "limits": [
+    "Direct B/BL only; no indirect, runtime or hotfix calls; final partial protected group excluded.",
+    "Nearest mapped method is a candidate owner, not proven function containment."
+  ],
+  "hits": [
+    {
+      "at": "0x27696d8",
+      "target": "0x25ae428",
+      "nearest_method_start": "0x2769690",
+      "nearest_methods": [
+        {
+          "name": "XLua.CSObjectWrap.TorappuBattleBattleControllerWrap._m_RestoreDeltaTimeScale_xlua_st_",
+          "method_id": 17519
+        }
+      ]
+    },
+    {
+      "at": "0x2769864",
+      "target": "0x25ae4e8",
+      "nearest_method_start": "0x27697c8",
+      "nearest_methods": [
+        {
+          "name": "XLua.CSObjectWrap.TorappuBattleBattleControllerWrap._m_ReqChangeDeltaTimeFPInStepMode_xlua_st_",
+          "method_id": 17520
+        }
+      ]
+    },
+    {
+      "at": "0x2acd9b4",
+      "target": "0x25ae428",
+      "nearest_method_start": "0x2acd85c",
+      "nearest_methods": [
+        {
+          "name": "Torappu.Battle.AutoChess.AutoChessGameManager.UpdateGameState",
+          "method_id": 79532
+        }
+      ]
+    },
+    {
+      "at": "0x2acf7d8",
+      "target": "0x25ae4e8",
+      "nearest_method_start": "0x2acf6d4",
+      "nearest_methods": [
+        {
+          "name": "Torappu.Battle.AutoChess.AutoChessGameManager.StartBattle",
+          "method_id": 79552
+        }
+      ]
+    },
+    {
+      "at": "0x3500f6c",
+      "target": "0x97ab59c",
+      "nearest_method_start": "0x3500f4c",
+      "nearest_methods": [
+        {
+          "name": "XLua.CSObjectWrap.UnityEngineTimeWrap._s_set_fixedDeltaTime",
+          "method_id": 20543
+        }
+      ]
+    }
+  ]
+}

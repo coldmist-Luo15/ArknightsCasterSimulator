@@ -1,0 +1,167 @@
+{
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "metadata_constants": {
+    "MIN_DIST_BTW_BLOCKEES_SQR": 0.010000000707805157,
+    "CLOSE_DIST_BTW_BLOCKEERS": 0.4000000059604645,
+    "CLOSE_DIST_BTW_BLOCKEES_SQR": 0.1600000113248825,
+    "MERGE_FACTOR_OF_SEPARATION": 0.20000000298023224
+  },
+  "instructions": {
+    "choose_and_register": {
+      "0x2adf124": "fmov s0, #0.50000000",
+      "0x2b34b74": "bl #0x2b7f6fc",
+      "0x2b7f8a8": "bl #0x2b8012c",
+      "0x2b7fa64": "bl #0x2aff220",
+      "0x2b7fa7c": "fcmp s0, s12",
+      "0x2b7fc60": "fcmp s8, s0",
+      "0x2b7fae8": "ldr s0, [x8, #0xc88]",
+      "0x2b7faec": "mov w8, #0x42480000",
+      "0x2b7fe84": "fneg s1, s8",
+      "0x2b7ff74": "fmul v8.2s, v0.2s, v1.2s",
+      "0x2b7ffb0": "fadd v4.2s, v0.2s, v8.2s",
+      "0x2b03aec": "fadd s0, s9, s0",
+      "0x2aff348": "ldr s0, [x19, #0x408]"
+    },
+    "interpolate_before_objects": {
+      "0x2b03cf8": "bl #0x266a444",
+      "0x2b03d64": "ldr s0, [x8, #0x6b4]",
+      "0x2b03da8": "bl #0x2688d98",
+      "0x3a11960": "str x0, [x19, #0x38]",
+      "0x3a11cf4": "bl #0x3a11da0",
+      "0x3a11f38": "bl #0x98a7bcc",
+      "0x98a7bd0": "cset w0, ge",
+      "0x3a12218": "ldr x1, [x0, #0x28]",
+      "0x3a12000": "bl #0x98a6fa4",
+      "0x3a12454": "fsub v3.2s, v9.2s, v8.2s",
+      "0x3a12468": "fmul v0.2s, v3.2s, v0.s[0]",
+      "0x3a1246c": "fadd v0.2s, v8.2s, v0.2s",
+      "0x2b1236c": "b #0x2b5b464",
+      "0x267e150": "bl #0x3a11c5c",
+      "0x267e270": "bl #0x29328c0"
+    }
+  },
+  "native_comparisons": [
+    {
+      "blocker": [
+        0,
+        0
+      ],
+      "enemy": [
+        0.25,
+        0
+      ],
+      "already_blocked": [],
+      "settled": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "blocker": [
+        2,
+        3
+      ],
+      "enemy": [
+        2,
+        3
+      ],
+      "already_blocked": [],
+      "settled": [
+        2.0,
+        3.0
+      ]
+    },
+    {
+      "blocker": [
+        0,
+        0
+      ],
+      "enemy": [
+        0.6,
+        0
+      ],
+      "already_blocked": [
+        [
+          0,
+          0.5
+        ]
+      ],
+      "settled": [
+        0.6000000238418579,
+        0.0
+      ]
+    },
+    {
+      "blocker": [
+        0,
+        0
+      ],
+      "enemy": [
+        0,
+        0.45
+      ],
+      "already_blocked": [
+        [
+          0,
+          0.5
+        ]
+      ],
+      "settled": [
+        -0.1856953501701355,
+        0.46423837542533875
+      ]
+    },
+    {
+      "blocker": [
+        2.0,
+        3.0
+      ],
+      "enemy": [
+        2.2,
+        3.1
+      ],
+      "already_blocked": [
+        [
+          2.45,
+          3.22
+        ],
+        [
+          2.3,
+          3.44
+        ],
+        [
+          1.5,
+          3.0
+        ]
+      ],
+      "settled": [
+        2.497098207473755,
+        3.05379056930542
+      ]
+    },
+    {
+      "blocker": [
+        2.0,
+        3.0
+      ],
+      "enemy": [
+        1.88,
+        2.93
+      ],
+      "already_blocked": [
+        [
+          1.56,
+          2.76
+        ],
+        [
+          1.66,
+          2.68
+        ]
+      ],
+      "settled": [
+        1.5128761529922485,
+        2.8872597217559814
+      ]
+    }
+  ]
+}

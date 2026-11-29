@@ -1,0 +1,19 @@
+{
+  "kind": "public_video_search_metadata",
+  "started_at": "2026-11-17T08:39:39.585762+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword=%E7%A7%8B%E7%94%B0%E6%A2%85%E9%9B%AA&order=pubdate&page=2",
+      "resolved_url": "https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword=%E7%A7%8B%E7%94%B0%E6%A2%85%E9%9B%AA&order=pubdate&page=2",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:39:39.711212+00:00",
+      "bytes": 28079,
+      "sha256": "38a80672c2ffe373ea8e57bf0d8108082b1a4e55aa98bf365bc87682e51fa0a8",
+      "file": "response.json"
+    }
+  ],
+  "api_code": 0,
+  "video_watched": false,
+  "finished_at": "2026-11-17T08:39:39.712184+00:00"
+}

@@ -1,0 +1,259 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 216,
+  "measured_calibration_samples": 216,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 156960,
+      "dp": 12,
+      "spent": 0,
+      "event": "开局空条",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_clock_frame": 0
+    },
+    {
+      "pts": 185248,
+      "dp": 15,
+      "spent": 0,
+      "event": "红门尚空",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_clock_frame": 90
+    },
+    {
+      "pts": 185792,
+      "dp": 15,
+      "spent": 0,
+      "event": "红门首见轮廓",
+      "width_pixels": 11.0,
+      "phase": 3,
+      "cost_clock_frame": 93
+    },
+    {
+      "pts": 187920,
+      "dp": 15,
+      "spent": 0,
+      "event": "敌人状态条与初始行带分离",
+      "width_pixels": 41.0,
+      "phase": 11,
+      "cost_clock_frame": 101
+    },
+    {
+      "pts": 256256,
+      "dp": 23,
+      "spent": 0,
+      "event": "黑键费用尚缺一点",
+      "width_pixels": 104.0,
+      "phase": 28,
+      "cost_clock_frame": 358
+    },
+    {
+      "pts": 256784,
+      "dp": 24,
+      "spent": 0,
+      "event": "费用达到黑键卡面",
+      "width_pixels": 3.0,
+      "phase": 1,
+      "cost_clock_frame": 361
+    },
+    {
+      "pts": 265872,
+      "dp": 25,
+      "spent": 0,
+      "event": "暂停画面",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_clock_frame": 390
+    },
+    {
+      "pts": 294160,
+      "dp": 25,
+      "spent": 0,
+      "event": "黑键扣费前",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_clock_frame": 390
+    },
+    {
+      "pts": 294688,
+      "dp": 1,
+      "spent": 24,
+      "event": "黑键扣费后",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_clock_frame": 390
+    },
+    {
+      "pts": 310176,
+      "dp": 2,
+      "spent": 24,
+      "event": "入口正常着色",
+      "width_pixels": 14.0,
+      "phase": 4,
+      "cost_clock_frame": 424
+    },
+    {
+      "pts": 310704,
+      "dp": 2,
+      "spent": 24,
+      "event": "入口开始变暗",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_clock_frame": 426
+    },
+    {
+      "pts": 318720,
+      "dp": 3,
+      "spent": 24,
+      "event": "出口尚空",
+      "width_pixels": 26.0,
+      "phase": 7,
+      "cost_clock_frame": 457
+    },
+    {
+      "pts": 319248,
+      "dp": 3,
+      "spent": 24,
+      "event": "出口初见淡影",
+      "width_pixels": 33.0,
+      "phase": 9,
+      "cost_clock_frame": 459
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

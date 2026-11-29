@@ -1,0 +1,85 @@
+{
+  "kind": "arknights_cn_gamedata",
+  "started_at": "2026-11-17T08:41:32.759097+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/character_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/character_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:39.231237+00:00",
+      "bytes": 15587745,
+      "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+      "file": "character.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/skill_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/skill_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:42.738892+00:00",
+      "bytes": 11823193,
+      "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+      "file": "skill.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/uniequip_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/uniequip_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:43.869429+00:00",
+      "bytes": 3446627,
+      "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+      "file": "uniequip.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/battle_equip_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/battle_equip_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:45.241726+00:00",
+      "bytes": 5875734,
+      "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+      "file": "battle_equip.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/range_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/range_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:45.795887+00:00",
+      "bytes": 53865,
+      "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+      "file": "range.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:49.132665+00:00",
+      "bytes": 15845352,
+      "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+      "file": "enemy.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/battle/buff_template_data.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/battle/buff_template_data.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:41:55.621986+00:00",
+      "bytes": 30929934,
+      "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+      "file": "buff.json"
+    }
+  ],
+  "repo": "Kengxxiao/ArknightsGameData",
+  "requested_ref": "7e560050b03c34661db1d322d008733072352b2a",
+  "commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "server": "zh_CN",
+  "tables": [
+    "character",
+    "skill",
+    "uniequip",
+    "battle_equip",
+    "range",
+    "enemy",
+    "buff"
+  ],
+  "scope": "raw tables; no roster or battle calculated",
+  "finished_at": "2026-11-17T08:41:55.779199+00:00"
+}

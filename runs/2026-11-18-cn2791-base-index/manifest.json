@@ -1,0 +1,154 @@
+{
+  "source_archive": "runs\\2026-11-18-core-cn2791\\client.apk",
+  "apk_sha256": "241ef60e814e872c88883f3d84005d503ba5ef6f4d70e65886c00f59662498a6",
+  "apk_bytes": 1934292597,
+  "entry_count": 3882,
+  "identical_to_remote_central_directory": true,
+  "crc_check_all_entries": "passed",
+  "extracted": [
+    {
+      "path": "AndroidManifest.xml",
+      "bytes": 47024,
+      "sha256": "47baff8d067c939bfb45301cf7cd0aa6ac75cb36b57226fafd0c0ac95a8170d3",
+      "crc32": "3680a1ba"
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "bytes": 221656544,
+      "sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+      "crc32": "3bd18771"
+    },
+    {
+      "path": "assets/AB/Android/battle/enm_pfb_base_0.ab",
+      "bytes": 147857,
+      "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+      "crc32": "29df19b6"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]dynamicabilities.ab",
+      "bytes": 138460,
+      "sha256": "715ad71e7de7ced5e3cd41b6f306aa95c59528445d91722be7b0ec500f950354",
+      "crc32": "cd3d96a2"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]envsystems.ab",
+      "bytes": 182403,
+      "sha256": "228100d4a0bbff99102958a4dd5d9c39e333af57bf589e16a1c07bcc85e21fb4",
+      "crc32": "7953b864"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]equips.ab",
+      "bytes": 749421,
+      "sha256": "b824ee8e03bacdf42222d3f7799d05c81a0d38bfabcefc6e2678cd0d325e3f07",
+      "crc32": "8991cf37"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]globalbuffs.ab",
+      "bytes": 243619,
+      "sha256": "09b4af359076bc96b5c4b245aa13399f19257ffd982b485f278408dcec73c0d9",
+      "crc32": "a076afd9"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]projectiles.ab",
+      "bytes": 1905476,
+      "sha256": "06f5fc287aa47294bc4c24245225f76860026ca5e099780a094604b31bd41f0d",
+      "crc32": "c10aaed6"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]skills.ab",
+      "bytes": 1367509,
+      "sha256": "6f0001ab02c39ee269baf1a6b61be15e2ee3b15e3aa9ff50a37ea1c1660bbcd3",
+      "crc32": "671e61a5"
+    },
+    {
+      "path": "assets/AB/Android/battle/prefabs/[uc]tiles.ab",
+      "bytes": 55552,
+      "sha256": "6eabf8100c0a99df85a205b9dc2aefa94972ced7edbc3de61707e64995470304",
+      "crc32": "66d768cf"
+    },
+    {
+      "path": "assets/AB/Android/battle/[pack]common.ab",
+      "bytes": 1030087,
+      "sha256": "da6fa94fbcb27667d7d7cd4c4a6f0bd563604d41a764a657123b95a496003d2a",
+      "crc32": "28b715f1"
+    },
+    {
+      "path": "assets/AB/Android/charpack/char_002_amiya.ab",
+      "bytes": 22195,
+      "sha256": "285a42509954801b2a232b81f72e921d833f0d71874bf737ba8c919c504ef03e",
+      "crc32": "fdfaae00"
+    },
+    {
+      "path": "assets/AB/Android/charpack/char_009_12fce.ab",
+      "bytes": 20498,
+      "sha256": "f421977714bd56bd793cb534b8dbcad37f9b8cd7ac79d40391fa44e412767fa2",
+      "crc32": "38180a0e"
+    },
+    {
+      "path": "assets/AB/Android/charpack/char_180_amgoat.ab",
+      "bytes": 23675,
+      "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+      "crc32": "137a0dde"
+    },
+    {
+      "path": "assets/AB/Android/config/buff_template_holder.ab",
+      "bytes": 2151022,
+      "sha256": "1948d14d6847cfec50d205cd0512e6eb7b7df6782c0b3f8b89b916b83396080a",
+      "crc32": "8d13350a"
+    },
+    {
+      "path": "assets/AB/Android/config/common.ab",
+      "bytes": 39755,
+      "sha256": "5d32d38e01fc7272c4eea14160d60992ac109bff4337ea22b2f6578ab72757a9",
+      "crc32": "40c8c9f4"
+    },
+    {
+      "path": "assets/AB/Android/hot_update_list.json",
+      "bytes": 414808,
+      "sha256": "64b8ec2df441bd8e5c6a49498daac36c49a5d2d0c444d25cb16093108700f4cf",
+      "crc32": "669b3542"
+    },
+    {
+      "path": "assets/AB/Android/pkgrps/btl_pfb_tokens_0.ab",
+      "bytes": 5040896,
+      "sha256": "257b95f9a7a3e17429b0df44e65a6f8d22b6126688f21b762053f170e6918745",
+      "crc32": "6c4cde38"
+    },
+    {
+      "path": "assets/AB/Android/scenes/obt/main/level_main_00-01/level_main_00-01.ab",
+      "bytes": 852860,
+      "sha256": "f24c17d7e44ef56014040a747352094f7390acfecfb812daeec3b5dfffee9d28",
+      "crc32": "f73f6c98"
+    },
+    {
+      "path": "assets/bin/Data/boot.config",
+      "bytes": 206,
+      "sha256": "3769d33a1a24214afab65d0cbc5256c4c7535653fde5d13437cbe799dec2ffc5",
+      "crc32": "317c385e"
+    },
+    {
+      "path": "assets/bin/Data/globalgamemanagers",
+      "bytes": 817660,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9",
+      "crc32": "b416bd92"
+    },
+    {
+      "path": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "bytes": 45036740,
+      "sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+      "crc32": "0c8b5a2a"
+    },
+    {
+      "path": "assets/bin/Data/RuntimeInitializeOnLoads.json",
+      "bytes": 2510,
+      "sha256": "691ae3e909bd6ec48a554d83cc3a2708248af8d6d2177182a0a22e2a80e587c5",
+      "crc32": "ea0dc581"
+    },
+    {
+      "path": "assets/bin/Data/ScriptingAssemblies.json",
+      "bytes": 4231,
+      "sha256": "f49644ffdbfb8f71ba042c17c40fcadd7990964f9357bd3274df3f7712fcf6c1",
+      "crc32": "35b6dce4"
+    }
+  ]
+}

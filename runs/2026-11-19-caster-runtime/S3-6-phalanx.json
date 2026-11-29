@@ -1,0 +1,252 @@
+{
+  "request_common": {
+    "stage_id": "sub_03-3-1",
+    "end_frame": 785,
+    "movement": {
+      "first_born_tick_delay_frames": 1
+    },
+    "clock": {
+      "fragment_start_frame": 490,
+      "cost_input_order": "cost_before_input",
+      "spawn_schedule": "native_wave"
+    },
+    "track_attack_range": true,
+    "track_ordinary_attack": true,
+    "track_damage": true
+  },
+  "cases": [
+    {
+      "unit": {
+        "operator_id": "char_344_beewax",
+        "elite": 2,
+        "level": 80,
+        "potential": 6,
+        "skill": 1,
+        "skill_level": 10,
+        "module": "uniequip_002_beewax",
+        "module_level": 3
+      },
+      "action": {
+        "frame": 618,
+        "row": 5,
+        "col": 7,
+        "direction": "RIGHT",
+        "operator_id": "char_344_beewax"
+      },
+      "contact": {
+        "frame": 670,
+        "instance_id": "w0-f0-a0-n0",
+        "earlier_tracks_complete": true
+      },
+      "default": {
+        "status": "phalanx_default_disarmed",
+        "through_frame": 785,
+        "from_deployment": 618,
+        "ordinary_attack_count": 0,
+        "disarm": {
+          "key": "beewax_c_disarmed",
+          "flag": "FORCE_DISARMED"
+        },
+        "next_skill_input": null,
+        "ordinary_trait_modifiers": {
+          "defense_ratio_added": 2.15,
+          "resistance_added": 25.0
+        },
+        "scope": "ordinary_attacks_while_in_default_mode",
+        "conditions": [
+          "separate_talent_damage_and_summons_not_in_ordinary_attack_count"
+        ]
+      }
+    },
+    {
+      "unit": {
+        "operator_id": "char_388_mint",
+        "elite": 2,
+        "level": 80,
+        "potential": 6,
+        "skill": 1,
+        "skill_level": 10,
+        "module": null,
+        "module_level": null
+      },
+      "action": {
+        "frame": 618,
+        "row": 5,
+        "col": 7,
+        "direction": "RIGHT",
+        "operator_id": "char_388_mint"
+      },
+      "contact": {
+        "frame": 670,
+        "instance_id": "w0-f0-a0-n0",
+        "earlier_tracks_complete": true
+      },
+      "default": {
+        "status": "phalanx_default_disarmed",
+        "through_frame": 785,
+        "from_deployment": 618,
+        "ordinary_attack_count": 0,
+        "disarm": {
+          "key": "mint_c[disarmed]",
+          "flag": "FORCE_DISARMED"
+        },
+        "next_skill_input": null,
+        "ordinary_trait_modifiers": {
+          "defense_ratio_added": 2.0,
+          "resistance_added": 20.0
+        },
+        "scope": "ordinary_attacks_while_in_default_mode",
+        "conditions": [
+          "separate_talent_damage_and_summons_not_in_ordinary_attack_count"
+        ]
+      }
+    },
+    {
+      "unit": {
+        "operator_id": "char_426_billro",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 1,
+        "skill_level": 10,
+        "module": "uniequip_002_billro",
+        "module_level": 3
+      },
+      "action": {
+        "frame": 618,
+        "row": 5,
+        "col": 7,
+        "direction": "RIGHT",
+        "operator_id": "char_426_billro"
+      },
+      "contact": {
+        "frame": 670,
+        "instance_id": "w0-f0-a0-n0",
+        "earlier_tracks_complete": true
+      },
+      "default": {
+        "status": "phalanx_default_disarmed",
+        "through_frame": 785,
+        "from_deployment": 618,
+        "ordinary_attack_count": 0,
+        "disarm": {
+          "key": "billro_c_disarmed",
+          "flag": "FORCE_DISARMED"
+        },
+        "next_skill_input": null,
+        "ordinary_trait_modifiers": {
+          "defense_ratio_added": 2.15,
+          "resistance_added": 25.0
+        },
+        "scope": "ordinary_attacks_while_in_default_mode",
+        "conditions": [
+          "separate_talent_damage_and_summons_not_in_ordinary_attack_count"
+        ]
+      }
+    },
+    {
+      "unit": {
+        "operator_id": "char_4080_lin",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 1,
+        "skill_level": 10,
+        "module": "uniequip_003_lin",
+        "module_level": 3
+      },
+      "action": {
+        "frame": 618,
+        "row": 5,
+        "col": 7,
+        "direction": "RIGHT",
+        "operator_id": "char_4080_lin"
+      },
+      "contact": {
+        "frame": 670,
+        "instance_id": "w0-f0-a0-n0",
+        "earlier_tracks_complete": true
+      },
+      "default": {
+        "status": "phalanx_default_disarmed",
+        "through_frame": 785,
+        "from_deployment": 618,
+        "ordinary_attack_count": 0,
+        "disarm": {
+          "key": "lin_c_disarmed",
+          "flag": "FORCE_DISARMED"
+        },
+        "next_skill_input": null,
+        "ordinary_trait_modifiers": {
+          "defense_ratio_added": 2.0,
+          "resistance_added": 20.0
+        },
+        "scope": "ordinary_attacks_while_in_default_mode",
+        "conditions": [
+          "separate_talent_damage_and_summons_not_in_ordinary_attack_count"
+        ]
+      }
+    },
+    {
+      "unit": {
+        "operator_id": "char_1046_sbell2",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 1,
+        "skill_level": 10,
+        "module": "uniequip_002_sbell2",
+        "module_level": 3
+      },
+      "action": {
+        "frame": 618,
+        "row": 5,
+        "col": 7,
+        "direction": "RIGHT",
+        "operator_id": "char_1046_sbell2"
+      },
+      "contact": {
+        "frame": 670,
+        "instance_id": "w0-f0-a0-n0",
+        "earlier_tracks_complete": true
+      },
+      "default": {
+        "status": "phalanx_default_disarmed",
+        "through_frame": 785,
+        "from_deployment": 618,
+        "ordinary_attack_count": 0,
+        "disarm": {
+          "key": "sbell2_m0_a[disarmed]",
+          "flag": "DISARMED"
+        },
+        "next_skill_input": null,
+        "ordinary_trait_modifiers": {
+          "defense_ratio_added": 2.0,
+          "resistance_added": 20.0
+        },
+        "scope": "ordinary_attacks_while_in_default_mode",
+        "conditions": [
+          "separate_talent_damage_and_summons_not_in_ordinary_attack_count"
+        ]
+      }
+    }
+  ],
+  "automatic_skill": {
+    "operator_id": "char_1046_sbell2",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 2,
+    "skill_level": 10,
+    "module": "uniequip_002_sbell2",
+    "module_level": 3
+  },
+  "automatic_boundary": "automatic_skill_changes_phalanx_mode",
+  "button_probe": {
+    "frame": 770,
+    "reason": "skill_configuration_unresolved",
+    "operator_id": "char_1046_sbell2",
+    "detail": "outside_single_charge_base_rate_one"
+  },
+  "mechanics_reference": "https://prts.wiki/w/薄绿"
+}

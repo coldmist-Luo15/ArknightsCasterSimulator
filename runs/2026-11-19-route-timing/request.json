@@ -1,0 +1,8 @@
+{
+  "description": "普通 CV-EX-7 首片段自由移动对照。假设出生下一帧首次更新 BORN，默认状态切换成功，随后一帧首次移动，到达当帧检查路线。逐帧编号仅用于复算。",
+  "stage_id": "act28side_ex07",
+  "squad": [],
+  "clock": {"first_cost_frame": 30, "fragment_start_frame": 0},
+  "movement": {"first_born_tick_delay_frames": 1},
+  "end_frame": 870
+}

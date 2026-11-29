@@ -1,0 +1,306 @@
+{
+  "stage": "S3-6",
+  "sources": [
+    "https://prts.wiki/w/12F",
+    "https://prts.wiki/w/炎熔",
+    "https://prts.wiki/w/作战机制"
+  ],
+  "cases": [
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_009_12fce",
+            "potential": 6,
+            "elite": 0,
+            "level": 30,
+            "skill": null,
+            "skill_level": null,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "frame": 618,
+            "row": 5,
+            "col": 7,
+            "direction": "RIGHT",
+            "operator_id": "char_009_12fce"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "end_frame": 785,
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "delivery": "direct_arts_impact",
+      "radius": 1.100000023841858,
+      "attack_q32": 2173253451776,
+      "first_start": 671,
+      "first_frame": 688,
+      "first_receivers": [
+        {
+          "instance": "w0-f0-a0-n0",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2173253403200,
+            2173253403200
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 4483945905600,
+          "hp_lower_after_q32": 4483945905600
+        },
+        {
+          "instance": "w0-f0-a0-n1",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2173253403200,
+            2173253403200
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 4483945905600,
+          "hp_lower_after_q32": 4483945905600
+        }
+      ],
+      "second_start": 758,
+      "second_frame": 775,
+      "second_primary_candidates": [
+        "w0-f0-a0-n0"
+      ],
+      "hp_history": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 688,
+            "hp_lower_q32": 4483945905600,
+            "hp_upper_q32": 4483945905600
+          },
+          {
+            "frame": 775,
+            "hp_lower_q32": 2310692502400,
+            "hp_upper_q32": 2310692502400
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 688,
+            "hp_lower_q32": 4483945905600,
+            "hp_upper_q32": 4483945905600
+          },
+          {
+            "frame": 775,
+            "hp_lower_q32": 2310692502400,
+            "hp_upper_q32": 2310692502400
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_121_lava",
+            "potential": 1,
+            "elite": 1,
+            "level": 55,
+            "skill": 1,
+            "skill_level": 7,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "frame": 618,
+            "row": 5,
+            "col": 7,
+            "direction": "RIGHT",
+            "operator_id": "char_121_lava"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "end_frame": 785,
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "delivery": "direct_arts_impact",
+      "radius": 1.100000023841858,
+      "attack_q32": 2757369004032,
+      "first_start": 650,
+      "first_frame": 688,
+      "first_receivers": [
+        {
+          "instance": "w0-f0-a0-n0",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2757368942400,
+            2757368942400
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 3899830366400,
+          "hp_lower_after_q32": 3899830366400
+        },
+        {
+          "instance": "w0-f0-a0-n1",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2757368942400,
+            2757368942400
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 3899830366400,
+          "hp_lower_after_q32": 3899830366400
+        }
+      ],
+      "second_start": 737,
+      "second_frame": 775,
+      "second_primary_candidates": [
+        "w0-f0-a0-n0",
+        "w0-f0-a0-n1"
+      ],
+      "hp_history": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 688,
+            "hp_lower_q32": 3899830366400,
+            "hp_upper_q32": 3899830366400
+          },
+          {
+            "frame": 775,
+            "hp_lower_q32": 1142461424000,
+            "hp_upper_q32": 3899830366400
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 688,
+            "hp_lower_q32": 3899830366400,
+            "hp_upper_q32": 3899830366400
+          },
+          {
+            "frame": 775,
+            "hp_lower_q32": 1142461424000,
+            "hp_upper_q32": 1142461424000
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_121_lava",
+            "potential": 6,
+            "elite": 1,
+            "level": 55,
+            "skill": 1,
+            "skill_level": 7,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "frame": 618,
+            "row": 5,
+            "col": 7,
+            "direction": "RIGHT",
+            "operator_id": "char_121_lava"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 490,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "end_frame": 785,
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "delivery": "direct_arts_impact",
+      "radius": 1.100000023841858,
+      "attack_q32": 2757369004032,
+      "first_start": 650,
+      "first_frame": 688,
+      "first_receivers": [
+        {
+          "instance": "w0-f0-a0-n0",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2757368942400,
+            2757368942400
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 3899830366400,
+          "hp_lower_after_q32": 3899830366400
+        },
+        {
+          "instance": "w0-f0-a0-n1",
+          "guaranteed": true,
+          "damage_if_hit_q32": [
+            2757368942400,
+            2757368942400
+          ],
+          "hp_upper_before_q32": 6657199308800,
+          "hp_upper_after_q32": 3899830366400,
+          "hp_lower_after_q32": 3899830366400
+        }
+      ],
+      "second_start": 731,
+      "second_frame": 769,
+      "second_primary_candidates": [
+        "w0-f0-a0-n0",
+        "w0-f0-a0-n1"
+      ],
+      "hp_history": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 688,
+            "hp_lower_q32": 3899830366400,
+            "hp_upper_q32": 3899830366400
+          },
+          {
+            "frame": 769,
+            "hp_lower_q32": 1142461424000,
+            "hp_upper_q32": 3899830366400
+          }
+        ],
+        "w0-f0-a0-n1": [
+          {
+            "frame": 688,
+            "hp_lower_q32": 3899830366400,
+            "hp_upper_q32": 3899830366400
+          },
+          {
+            "frame": 769,
+            "hp_lower_q32": 1142461424000,
+            "hp_upper_q32": 1142461424000
+          }
+        ]
+      }
+    }
+  ]
+}

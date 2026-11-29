@@ -1,0 +1,139 @@
+{
+  "build": "CN V079 2.7.91",
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "virtual": {
+    "PeriodicTimer.Update": {
+      "slot": "0x190",
+      "address": "0x3e388e4",
+      "token": "0x6006744"
+    },
+    "ChantBeforeSkill.StartChant": {
+      "slot": "0x290",
+      "address": "0x2db82a0",
+      "token": "0x60152d2"
+    },
+    "ChantBeforeSkill._WaitChantSeconds": {
+      "slot": "0x2c0",
+      "address": "0x2db843c",
+      "token": "0x60152d5"
+    },
+    "ChantBeforeSkill.InterruptChantIfNot": {
+      "slot": "0x2e0",
+      "address": "0x2db8d10",
+      "token": "0x60152db"
+    }
+  },
+  "sites": {
+    "born_gate_and_auto_order": {
+      "0x2af2d1c": "b #0x2ae0408",
+      "0x2ae052c": "ldrb w8, [x19, #0x2d3]",
+      "0x2ae0544": "fcsel s8, s0, s1, eq",
+      "0x2ae0598": "str x0, [x21]",
+      "0x2af2e90": "bl #0x98a6e30",
+      "0x2af2eb4": "bl #0x98a7bd8",
+      "0x2af2ed0": "b #0x2af2eec",
+      "0x2af3000": "b #0x82b2558",
+      "0x2aeaf90": "bl #0x2b52eac",
+      "0x2b52f34": "bl #0x275ce70",
+      "0x275cf3c": "bl #0x45f975c",
+      "0x2aeb208": "b #0x29d7cf4",
+      "0x29e5888": "bl #0x29d3ca4",
+      "0x29e58e4": "cmp w8, #2",
+      "0x29e5930": "ldr x9, [x8, #0x440]",
+      "0x29e5974": "ldr x3, [x8, #0x4a0]",
+      "0x29e5498": "ldrb w8, [x19, #0x12a]",
+      "0x29e549c": "cbnz w8, #0x29e54c4",
+      "0x29e54b4": "bl #0x2ae0e54",
+      "0x29e54bc": "mov w0, wzr",
+      "0x29e54d8": "bl #0x2ae2788"
+    },
+    "enter_or_stop_extra": {
+      "0x29e541c": "bl #0x29d5580",
+      "0x29e542c": "bl #0x29d7904",
+      "0x29e543c": "bl #0x29d8ff0",
+      "0x2af7278": "b #0x29d92bc",
+      "0x29d94b4": "bl #0x29d76c4",
+      "0x29d94ec": "ldr x9, [x8, #0x290]",
+      "0x29d94f4": "blr x9",
+      "0x29d9548": "bl #0x2688634"
+    },
+    "blackboard_and_two_timers": {
+      "0x2db7794": "bl #0x431f1ac",
+      "0x2db7798": "str s0, [x19, #0x7c]",
+      "0x2db77b0": "bl #0x431f1ac",
+      "0x2db77b8": "fadd s1, s0, s1",
+      "0x2db77bc": "stp s0, s1, [x19, #0x80]",
+      "0x2db92ac": "bl #0x3e38450",
+      "0x2db92b4": "str x20, [x0, #0x88]!",
+      "0x2db92dc": "bl #0x3e38450",
+      "0x2db92e4": "str x20, [x0, #0x90]!",
+      "0x2db94c8": "bl #0x2db8750",
+      "0x2db94ec": "bl #0x98a6c6c",
+      "0x2db9504": "bl #0x3e385a4",
+      "0x2db9530": "bl #0x3e38810"
+    },
+    "phases_and_control": {
+      "0x2db7628": "b #0x29d4304",
+      "0x2db7694": "bl #0x3e38244",
+      "0x2db769c": "ldrb w8, [x19, #0x38]",
+      "0x2db76b0": "bl #0x3e38244",
+      "0x2db76b8": "ldrb w8, [x19, #0x39]",
+      "0x2db7910": "bl #0x2db75b4",
+      "0x2db7958": "ldp x9, x2, [x8, #0x190]",
+      "0x2db7968": "bl #0x2db7aa0",
+      "0x2db7980": "bl #0x3e38810",
+      "0x2db79bc": "bl #0x3e385a4",
+      "0x2db7a10": "b #0x2ae2888",
+      "0x2db7a54": "ldp x9, x2, [x8, #0x190]",
+      "0x2db7a6c": "bl #0x3e38810",
+      "0x2db7a84": "b #0x2db7e38",
+      "0x2af7598": "bl #0x29d8e80",
+      "0x29d8f8c": "bl #0x29d5580",
+      "0x29d8fc4": "ldr x2, [x8, #0x2e0]",
+      "0x2db8d6c": "bl #0x2db8c88",
+      "0x2db8d74": "bl #0x2db81b0",
+      "0x2db8d84": "b #0x2db8b28"
+    },
+    "animation_and_commit": {
+      "0x2db9560": "bl #0x2db77d4",
+      "0x2db95dc": "ldr x9, [x8, #0x7d0]",
+      "0x2db97e0": "fadd s2, s9, s0",
+      "0x2db97e4": "fcmp s1, s2",
+      "0x2db97fc": "fsub s1, s1, s9",
+      "0x2db9800": "fsub s8, s1, s0",
+      "0x2db9834": "ldr x9, [x8, #0x2c0]",
+      "0x2db9894": "ldr x9, [x8, #0x2c0]",
+      "0x2db9688": "ldr x9, [x8, #0x2c0]",
+      "0x2db99e0": "bl #0x2db8674",
+      "0x2db9a98": "bl #0x2695428",
+      "0x2695bd0": "bl #0x26746b8",
+      "0x2695c00": "fdiv s9, s9, s8",
+      "0x2695c84": "tst x8, #1",
+      "0x2695c88": "fcsel d0, d0, d1, eq",
+      "0x2695cc0": "csinc w8, w8, wzr, gt",
+      "0x2db96d8": "bl #0x2db7aa0",
+      "0x2db96f4": "bl #0x2db7e38",
+      "0x2db9720": "bl #0x2db8c88",
+      "0x2db9738": "bl #0x29d8ff0",
+      "0x29d905c": "blr x9",
+      "0x2af7848": "bl #0x2af75f8",
+      "0x2af7780": "bl #0x29d0088",
+      "0x2db5d2c": "bl #0x29dba7c",
+      "0x2db5df0": "bl #0x2750930"
+    },
+    "regular_timer_cutoff": {
+      "0x3e38940": "bl #0x98a6e30",
+      "0x3e38964": "bl #0x98a7bd8",
+      "0x98a7bd8": "cmp x0, x1",
+      "0x98a7bdc": "cset w0, le",
+      "0x3e38990": "str x0, [x19, #0x18]"
+    }
+  },
+  "step_q32": 143165440,
+  "arm64_periodic_timer_expiry_ticks": {
+    "1.5": 46,
+    "5": 151,
+    "10": 301,
+    "11": 331
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "stage": "act28side_ex07",
+  "enemy": "enemy_1359_ekulsr_2",
+  "route": 10,
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "checked_instructions": {
+    "wait_timer": {
+      "0x28fdd40": "ldr s8, [x8, #0x14]",
+      "0x28fdd5c": "bl #0x98a6c6c",
+      "0x28fddf8": "bl #0x98a6e30",
+      "0x28fde20": "bl #0x98aa008",
+      "0x28fdcac": "b #0x98a7bd8",
+      "0x2b10460": "bl #0x2901748",
+      "0x2901828": "blr x9",
+      "0x2901864": "blr x9",
+      "0x2901880": "b #0x28fbcb4"
+    },
+    "cursor": {
+      "0x28fdce4": "ldp s0, s1, [x8]",
+      "0x28fc620": "add w0, w1, #1",
+      "0x28ff978": "blr x9",
+      "0x28ff9dc": "ldr x9, [x8, #0x220]",
+      "0x28ff3d0": "bl #0x98a4534",
+      "0x28ff3d4": "fcmp s9, s0",
+      "0x28f9bd4": "bl #0x2b5b284",
+      "0x28f9bdc": "fadd s0, s0, s2",
+      "0x2b09420": "bl #0x29070a0",
+      "0x2b094f0": "fneg s0, s9",
+      "0x2b09524": "bl #0x28f9d10"
+    },
+    "movement": {
+      "0x2b15c5c": "blr x9",
+      "0x2b15c68": "bl #0x2b15464",
+      "0x2b0c14c": "fmul s9, s0, s8",
+      "0x2b0c178": "blr x9",
+      "0x2b0c1ac": "bl #0x2b5b464",
+      "0x2b0c2d8": "blr x9",
+      "0x2b0c324": "blr x9",
+      "0x2930884": "ldp s1, s2, [x19, #0x38]",
+      "0x2930890": "fsub s0, s3, s1",
+      "0x29308ac": "fmul s0, s0, s2",
+      "0x29303cc": "fmul s9, s0, s8",
+      "0x29303e8": "fadd s11, s11, s9",
+      "0x2930460": "stp s11, s10, [x19, #0x38]",
+      "0x2930464": "fmul s0, s11, s8"
+    },
+    "attack_and_cursor": {
+      "0x2b15ae0": "bl #0x2b0cee4",
+      "0x2b15ae4": "tbz w0, #0, #0x2b15af4",
+      "0x2b15aec": "mov w1, #2",
+      "0x2b10324": "bl #0x2b52eac",
+      "0x2b1035c": "ldr x9, [x8, #0x3c0]",
+      "0x2b10368": "tbz w0, #0, #0x2b10524",
+      "0x2b10430": "ldr x9, [x8, #0xf60]",
+      "0x2b10448": "bl #0x2b0d3c0",
+      "0x290182c": "tbz w20, #0, #0x2901884"
+    },
+    "obstacle": {
+      "0x29300f0": "bl #0x2aff0ac",
+      "0x2930144": "stp s0, s1, [x19, #0x30]",
+      "0x2930a4c": "bl #0x3e38204",
+      "0x2930aa0": "bl #0x2aff138",
+      "0x2930ab0": "bl #0x2930d00",
+      "0x2930b14": "bl #0x2930e50",
+      "0x2930b30": "fsub s0, s0, s3",
+      "0x2930b38": "stp s0, s1, [x20, #0x40]",
+      "0x29310d4": "bl #0x28ef11c",
+      "0x2931150": "fmov s0, #-0.25000000",
+      "0x2931194": "fmov s0, #-0.25000000",
+      "0x2b0c3b0": "bl #0x28eef68",
+      "0x264facc": "ldr x0, [x19, #0xf0]",
+      "0x26511b0": "ldr x0, [x19, #0xf0]",
+      "0x28ef1a8": "bl #0x28eef68",
+      "0x2915450": "cmp w0, #0x3e7",
+      "0x29153b0": "mov w8, #0x3e8",
+      "0x29153b4": "csinc w0, w8, wzr, ne"
+    }
+  },
+  "approach_ticks": 198,
+  "entry_position": {
+    "row": 5.0474999999999985,
+    "col": 9.0
+  },
+  "entry_velocity": [
+    -0.29999999999999993,
+    0.0
+  ],
+  "waiting_ticks": 601,
+  "step_seconds": 0.03333330154418945,
+  "steering": {
+    "_steeringFactor": 8.0,
+    "_maxSteeringForce": 10.0,
+    "_halfBodyWidth": 0.20000000298023224
+  },
+  "following_moves": [
+    {
+      "row": 5,
+      "col": 10
+    },
+    {
+      "row": 2,
+      "col": 10
+    }
+  ],
+  "variants": [
+    {
+      "round_position": false,
+      "model": "zero_on_enter",
+      "wait_end": {
+        "row": 5.0474999999999985,
+        "col": 9.0
+      },
+      "to_first_turn": 98,
+      "first_turn_to_second": 298
+    },
+    {
+      "round_position": false,
+      "model": "zero_desired_velocity",
+      "wait_end": {
+        "row": 5.0199995040893555,
+        "col": 9.0
+      },
+      "to_first_turn": 98,
+      "first_turn_to_second": 298
+    },
+    {
+      "round_position": true,
+      "model": "zero_on_enter",
+      "wait_end": {
+        "row": 5.0474999999999985,
+        "col": 9.0
+      },
+      "to_first_turn": 98,
+      "first_turn_to_second": 298
+    },
+    {
+      "round_position": true,
+      "model": "zero_desired_velocity",
+      "wait_end": {
+        "row": 5.020299911499023,
+        "col": 9.0
+      },
+      "to_first_turn": 98,
+      "first_turn_to_second": 298
+    }
+  ],
+  "foot_offset_xyz": [
+    0.0,
+    -0.20000000298023224,
+    -0.05999999865889549
+  ],
+  "possible_obstacle_neighbors": {
+    "approach": [
+      {
+        "row": 5,
+        "col": 9,
+        "tile": "tile_floor",
+        "passable_mask": "ALL"
+      },
+      {
+        "row": 6,
+        "col": 9,
+        "tile": "tile_floor",
+        "passable_mask": "ALL"
+      },
+      {
+        "row": 7,
+        "col": 9,
+        "tile": "tile_start",
+        "passable_mask": "ALL"
+      }
+    ],
+    "wait": [],
+    "to_first_turn": [
+      {
+        "row": 5,
+        "col": 9,
+        "tile": "tile_floor",
+        "passable_mask": "ALL"
+      },
+      {
+        "row": 5,
+        "col": 10,
+        "tile": "tile_road",
+        "passable_mask": "ALL"
+      }
+    ]
+  },
+  "lin_circle": {
+    "radius_sum": 2.85,
+    "lin_position": [
+      3,
+      7
+    ],
+    "last_outside": {
+      "active_ticks": 3,
+      "row": 5.030900001525879,
+      "col": 9.0,
+      "speed": 0.11831124126911163,
+      "velocity": [
+        -0.11831124126911163,
+        0.0
+      ]
+    },
+    "first_inside": {
+      "active_ticks": 4,
+      "row": 5.0279998779296875,
+      "col": 9.0,
+      "speed": 0.08676160871982574,
+      "velocity": [
+        -0.08676160871982574,
+        0.0
+      ]
+    },
+    "search_phase": "before_MOVE"
+  },
+  "state_and_timer": "MoveState空搜时照常行走；搜到时在行走之前进入ATTACK。存活敌人在Unit.OnTick后仍更新普通路线游标，WAIT计时继续。",
+  "conditions": [
+    "连续普通MOVE，每次等待方向为零，下一位置目标在单步可吸附距离之外。",
+    "数值对照假设无其他施力。避障分支依赖当次检测的脚点、地图障碍和缓存的横向力。"
+  ],
+  "conclusion": "自由行动时四个分支抵达两个拐点的步数相同。等待第4次余移越过林的碰撞范围，随后的攻击停步必须另行计入。"
+}

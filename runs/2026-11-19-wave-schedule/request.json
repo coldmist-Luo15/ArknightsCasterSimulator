@@ -1,0 +1,84 @@
+{
+  "description": "大眼录像普通CV-EX-7局部回放。德克萨斯提供开局2费；黑键第390帧支付24费，选潜能2作与面板1685攻击、1853生命、135防御相符的代表配置。潜能3在这段的数值相同，录像无法区分。满信赖属性加成；技能输入来自录像第691、711帧。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 711
+    }
+  ],
+  "end_frame": 1100,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    390,
+    420,
+    660,
+    689,
+    690,
+    691,
+    692,
+    708,
+    710,
+    711,
+    712,
+    713,
+    741,
+    742,
+    743
+  ],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true
+}

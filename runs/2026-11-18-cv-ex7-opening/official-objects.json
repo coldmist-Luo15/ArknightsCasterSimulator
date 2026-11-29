@@ -1,0 +1,484 @@
+{
+  "version": {
+    "resVersion": "26-11-13-06-37-23-89286612",
+    "clientVersion": "2.7.91"
+  },
+  "community_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "asset_names": 202242,
+  "bundles": 15826,
+  "evidence": [
+    {
+      "asset": "gamedata/levels/activities/act28side/level_act28side_ex07",
+      "path": "dyn/gamedata/levels/activities/act28side/level_act28side_ex07.bytes",
+      "archive": "anon_fff8511094199d3d66df2854d7be3e24.dat",
+      "member": "anon/fff8511094199d3d66df2854d7be3e24.bin",
+      "sha256": "132c7b7248c782aaef16dca82e88be9a0b700f74e71798f7e007dea086934c1a",
+      "dependencies": [],
+      "object": {
+        "type": "TextAsset",
+        "path_id": -2185268035793988567,
+        "fields": [
+          "m_Name",
+          "m_Script"
+        ]
+      }
+    },
+    {
+      "asset": "battle/prefabs/characters/char_4046_ebnhlz",
+      "path": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+      "archive": "lpack_char.dat",
+      "member": "charpack/char_4046_ebnhlz.ab",
+      "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+      "dependencies": [
+        "[uc]shaders.ab",
+        "arts/[pack]common.ab",
+        "arts/ui/[uc]battlecommon.ab",
+        "arts/ui/[uc]fxcommon.ab",
+        "battle/[pack]common.ab",
+        "anon/a42ae1e97aac2952c83832c971ba1e63.bin",
+        "anon/12d257c4e2903e954f4f90d4d2c2f6cb.bin",
+        "anon/e4562f0c159b799ada716b4d12ef0003.bin"
+      ],
+      "object": {
+        "type": "GameObject",
+        "path_id": -1472800317542879372,
+        "fields": [
+          "m_Component",
+          "m_Layer",
+          "m_Name",
+          "m_Tag",
+          "m_IsActive"
+        ],
+        "name": "char_4046_ebnhlz",
+        "components": [
+          {
+            "file_id": 0,
+            "path_id": -7480134300788183180,
+            "type": "Transform",
+            "fields": [
+              "m_GameObject",
+              "m_LocalRotation",
+              "m_LocalPosition",
+              "m_LocalScale",
+              "m_Children",
+              "m_Father"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": -4516876467234459788,
+            "type": "MonoBehaviour",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Script",
+              "m_Name",
+              "_animator",
+              "_modes",
+              "_commonAbilities",
+              "_uiMountPoint",
+              "_effectTransform",
+              "_shadow",
+              "_defaultBodyColor",
+              "_hideShadowOnRecycle",
+              "_overrideGraphicBound",
+              "_hudPluginReplacePairs",
+              "_showDebugName",
+              "_skinHolder",
+              "_motionMode",
+              "_blockMode",
+              "_ignoreBlockMode",
+              "_isFixedRotation",
+              "_occupiedRemainingCharacterCnt",
+              "_useRealBornTimeFromAnim",
+              "_buildCondition",
+              "_traitAbility",
+              "_withdrawCostRecoverRatio",
+              "_maxWithdrawCostRatioOfRawCost",
+              "_directionTransform",
+              "_directionIndicator",
+              "_startEffect",
+              "_deadEffect",
+              "_playStartVocal",
+              "_showDeadTweenColor",
+              "_useSpecificDeadAnim",
+              "_onlyPlayStartEffectOnce",
+              "_dontMoveCameraWhenFocus",
+              "_disableCharInfoPanel",
+              "_disableRotateWhenDead",
+              "_disableSetDirectionWhenDummy",
+              "_clearProjectileWhenDead",
+              "_useIdForAudioSignalMask",
+              "_skipBornAudioOnMoveLikeRespawnSelf",
+              "_preprocessData",
+              "_disableClickCharacterInfo",
+              "_skillUiFollowHeadPint",
+              "m_overrideBornTime"
+            ],
+            "_modes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -399865072187658380
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -8463421283416920204
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -4811409738312896652
+              }
+            ],
+            "_commonAbilities": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -6897778024758235276
+              }
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": -6003789148251934860,
+            "type": "CircleCollider2D",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Density",
+              "m_Material",
+              "m_IsTrigger",
+              "m_UsedByEffector",
+              "m_UsedByComposite",
+              "m_Offset",
+              "m_Radius"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": 2150708649268359028,
+            "type": "Rigidbody2D",
+            "fields": [
+              "m_GameObject",
+              "m_BodyType",
+              "m_Simulated",
+              "m_UseFullKinematicContacts",
+              "m_UseAutoMass",
+              "m_Mass",
+              "m_LinearDrag",
+              "m_AngularDrag",
+              "m_GravityScale",
+              "m_Material",
+              "m_Interpolate",
+              "m_SleepingMode",
+              "m_CollisionDetection",
+              "m_Constraints"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": 8125442981595459444,
+            "type": "MonoBehaviour",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Script",
+              "m_Name",
+              "_config"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "asset": "battle/prefabs/characters/char_4080_lin",
+      "path": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+      "archive": "lpack_char.dat",
+      "member": "charpack/char_4080_lin.ab",
+      "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+      "dependencies": [
+        "[uc]shaders.ab",
+        "arts/[pack]common.ab",
+        "arts/ui/[uc]battlecommon.ab",
+        "arts/ui/[uc]fxcommon.ab",
+        "battle/[pack]common.ab",
+        "anon/a42ae1e97aac2952c83832c971ba1e63.bin",
+        "anon/12d257c4e2903e954f4f90d4d2c2f6cb.bin",
+        "anon/e4562f0c159b799ada716b4d12ef0003.bin"
+      ],
+      "object": {
+        "type": "GameObject",
+        "path_id": 6002893972811744381,
+        "fields": [
+          "m_Component",
+          "m_Layer",
+          "m_Name",
+          "m_Tag",
+          "m_IsActive"
+        ],
+        "name": "char_4080_lin",
+        "components": [
+          {
+            "file_id": 0,
+            "path_id": -7194798698214587267,
+            "type": "Transform",
+            "fields": [
+              "m_GameObject",
+              "m_LocalRotation",
+              "m_LocalPosition",
+              "m_LocalScale",
+              "m_Children",
+              "m_Father"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": -7094793000922053507,
+            "type": "MonoBehaviour",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Script",
+              "m_Name",
+              "_animator",
+              "_modes",
+              "_commonAbilities",
+              "_uiMountPoint",
+              "_effectTransform",
+              "_shadow",
+              "_defaultBodyColor",
+              "_hideShadowOnRecycle",
+              "_overrideGraphicBound",
+              "_hudPluginReplacePairs",
+              "_showDebugName",
+              "_skinHolder",
+              "_motionMode",
+              "_blockMode",
+              "_ignoreBlockMode",
+              "_isFixedRotation",
+              "_occupiedRemainingCharacterCnt",
+              "_useRealBornTimeFromAnim",
+              "_buildCondition",
+              "_traitAbility",
+              "_withdrawCostRecoverRatio",
+              "_maxWithdrawCostRatioOfRawCost",
+              "_directionTransform",
+              "_directionIndicator",
+              "_startEffect",
+              "_deadEffect",
+              "_playStartVocal",
+              "_showDeadTweenColor",
+              "_useSpecificDeadAnim",
+              "_onlyPlayStartEffectOnce",
+              "_dontMoveCameraWhenFocus",
+              "_disableCharInfoPanel",
+              "_disableRotateWhenDead",
+              "_disableSetDirectionWhenDummy",
+              "_clearProjectileWhenDead",
+              "_useIdForAudioSignalMask",
+              "_skipBornAudioOnMoveLikeRespawnSelf",
+              "_preprocessData",
+              "_disableClickCharacterInfo",
+              "_skillUiFollowHeadPint",
+              "m_overrideBornTime"
+            ],
+            "_modes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -2074280457372367747
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 5635951373257737341
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 8411689780611056765
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -6175238230654057347
+              }
+            ],
+            "_commonAbilities": []
+          },
+          {
+            "file_id": 0,
+            "path_id": 3969189555295421565,
+            "type": "CircleCollider2D",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Density",
+              "m_Material",
+              "m_IsTrigger",
+              "m_UsedByEffector",
+              "m_UsedByComposite",
+              "m_Offset",
+              "m_Radius"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": 6136049231097758845,
+            "type": "Rigidbody2D",
+            "fields": [
+              "m_GameObject",
+              "m_BodyType",
+              "m_Simulated",
+              "m_UseFullKinematicContacts",
+              "m_UseAutoMass",
+              "m_Mass",
+              "m_LinearDrag",
+              "m_AngularDrag",
+              "m_GravityScale",
+              "m_Material",
+              "m_Interpolate",
+              "m_SleepingMode",
+              "m_CollisionDetection",
+              "m_Constraints"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "asset": "battle/prefabs/characters/char_102_texas",
+      "path": "dyn/battle/prefabs/characters/char_102_texas.prefab",
+      "archive": "lpack_char.dat",
+      "member": "charpack/char_102_texas.ab",
+      "sha256": "85ba062e20b876e12c2e34774928cb46e06c0040fe49a4a672bb0d564be867d5",
+      "dependencies": [
+        "[uc]shaders.ab",
+        "arts/[pack]common.ab",
+        "arts/ui/[uc]battlecommon.ab",
+        "arts/ui/[uc]fxcommon.ab",
+        "battle/[pack]common.ab",
+        "anon/a42ae1e97aac2952c83832c971ba1e63.bin",
+        "anon/12d257c4e2903e954f4f90d4d2c2f6cb.bin",
+        "anon/e4562f0c159b799ada716b4d12ef0003.bin"
+      ],
+      "object": {
+        "type": "GameObject",
+        "path_id": -471208200391043433,
+        "fields": [
+          "m_Component",
+          "m_Layer",
+          "m_Name",
+          "m_Tag",
+          "m_IsActive"
+        ],
+        "name": "char_102_texas",
+        "components": [
+          {
+            "file_id": 0,
+            "path_id": -5573803671032768873,
+            "type": "Transform",
+            "fields": [
+              "m_GameObject",
+              "m_LocalRotation",
+              "m_LocalPosition",
+              "m_LocalScale",
+              "m_Children",
+              "m_Father"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": 6423699587879851671,
+            "type": "MonoBehaviour",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Script",
+              "m_Name",
+              "_animator",
+              "_modes",
+              "_commonAbilities",
+              "_uiMountPoint",
+              "_effectTransform",
+              "_shadow",
+              "_defaultBodyColor",
+              "_hideShadowOnRecycle",
+              "_overrideGraphicBound",
+              "_hudPluginReplacePairs",
+              "_showDebugName",
+              "_skinHolder",
+              "_motionMode",
+              "_blockMode",
+              "_ignoreBlockMode",
+              "_isFixedRotation",
+              "_occupiedRemainingCharacterCnt",
+              "_useRealBornTimeFromAnim",
+              "_buildCondition",
+              "_traitAbility",
+              "_withdrawCostRecoverRatio",
+              "_maxWithdrawCostRatioOfRawCost",
+              "_directionTransform",
+              "_directionIndicator",
+              "_startEffect",
+              "_deadEffect",
+              "_playStartVocal",
+              "_showDeadTweenColor",
+              "_useSpecificDeadAnim",
+              "_onlyPlayStartEffectOnce",
+              "_dontMoveCameraWhenFocus",
+              "_disableCharInfoPanel",
+              "_disableRotateWhenDead",
+              "_disableSetDirectionWhenDummy",
+              "_clearProjectileWhenDead",
+              "_useIdForAudioSignalMask",
+              "_skipBornAudioOnMoveLikeRespawnSelf",
+              "_preprocessData",
+              "_disableClickCharacterInfo",
+              "_skillUiFollowHeadPint",
+              "m_overrideBornTime"
+            ],
+            "_modes": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 8944948436146181783
+              }
+            ],
+            "_commonAbilities": []
+          },
+          {
+            "file_id": 0,
+            "path_id": 719959916500080279,
+            "type": "CircleCollider2D",
+            "fields": [
+              "m_GameObject",
+              "m_Enabled",
+              "m_Density",
+              "m_Material",
+              "m_IsTrigger",
+              "m_UsedByEffector",
+              "m_UsedByComposite",
+              "m_Offset",
+              "m_Radius"
+            ]
+          },
+          {
+            "file_id": 0,
+            "path_id": -412945269181786473,
+            "type": "Rigidbody2D",
+            "fields": [
+              "m_GameObject",
+              "m_BodyType",
+              "m_Simulated",
+              "m_UseFullKinematicContacts",
+              "m_UseAutoMass",
+              "m_Mass",
+              "m_LinearDrag",
+              "m_AngularDrag",
+              "m_GravityScale",
+              "m_Material",
+              "m_Interpolate",
+              "m_SleepingMode",
+              "m_CollisionDetection",
+              "m_Constraints"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

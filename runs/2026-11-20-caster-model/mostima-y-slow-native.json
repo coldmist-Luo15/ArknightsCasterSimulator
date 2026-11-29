@@ -1,0 +1,362 @@
+{
+  "library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "prts": "https://prts.wiki/index.php?oldid=442621",
+  "instructions": {
+    "attach_in_real_character_init": {
+      "0x2aeb7cc": "bl #0x29f966c",
+      "0x2aeb7dc": "bl #0x2b496fc",
+      "0x2aeb7e0": "tbz w0, #0, #0x2aeb808",
+      "0x2aeb814": "bl #0x29f9094",
+      "0x2fec988": "bl #0x2628a7c"
+    },
+    "present_now_and_later_born": {
+      "0x3004d00": "bl #0x266f174",
+      "0x3004d08": "ldr x21, [x0, #0x10]",
+      "0x3004d3c": "bl #0x83bb9a0",
+      "0x3004d60": "ldr x9, [x8, #0x7c0]",
+      "0x3004d68": "blr x9",
+      "0x3004d78": "b.lt #0x3004d30",
+      "0x3006f24": "ldr x9, [x8, #0x7c0]",
+      "0x3006f2c": "blr x9",
+      "0x30068a0": "bl #0x3006a64",
+      "0x300694c": "bl #0x2626ab0",
+      "0x3006974": "bl #0x2750930"
+    },
+    "priority_by_absolute_blackboard_and_only_one_enabled": {
+      "0x26ddfdc": "bl #0x431f254",
+      "0x26de000": "bl #0x98aa618",
+      "0x26de05c": "bl #0x98a6ee4",
+      "0x26de094": "b #0x98a2ae4",
+      "0x26e80d0": "tbz w24, #0, #0x26e80dc",
+      "0x26e80ec": "mov w1, wzr",
+      "0x26e80f4": "mov w1, #1",
+      "0x26e8100": "bl #0x26d95f8"
+    },
+    "local_physics_to_same_frame_coroutines": {
+      "0x2ff9f30": "b #0x2ffaa7c",
+      "0x2ffab5c": "b #0x267d928",
+      "0x267dab0": "b #0x6d34e10",
+      "0x6d35038": "bl #0x2695a58",
+      "0x660a024": "b #0x2688634",
+      "0x2697250": "bl #0x2696da0",
+      "0x2696cfc": "bl #0x7517990",
+      "0x2696d44": "bl #0x2696da0",
+      "0x2ff9688": "bl #0x2750930",
+      "0x2ff9740": "bl #0x2750e9c"
+    }
+  },
+  "request": {
+    "scene_model": "mostima_s2_channel",
+    "stage_id": "sub_03-3-1",
+    "squad": [
+      {
+        "operator_id": "char_213_mostma",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 2,
+        "skill_level": 10,
+        "module": "uniequip_002_mostma",
+        "module_level": 3
+      }
+    ],
+    "actions": [
+      {
+        "operator_id": "char_213_mostma",
+        "frame": 661,
+        "row": 6,
+        "col": 3,
+        "direction": "DOWN"
+      },
+      {
+        "kind": "skill",
+        "operator_id": "char_213_mostma",
+        "frame": 1353,
+        "phase": "after_tick"
+      }
+    ],
+    "clock": {
+      "fragment_start_frame": 490,
+      "cost_input_order": "cost_before_input",
+      "spawn_schedule": "native_wave"
+    },
+    "movement": {
+      "first_born_tick_delay_frames": 1
+    },
+    "end_frame": 1563
+  },
+  "replay": {
+    "status": "channel_finished",
+    "through_frame": 1563,
+    "first_contact": {
+      "frame": 1388,
+      "instance_id": "w0-f1-a0-n0",
+      "kind": "attack_range_enter"
+    },
+    "global_move_speed_delta": -0.18,
+    "local_move_speed_delta": -0.33,
+    "global_attachments": [
+      {
+        "frame": 661,
+        "instance_id": "w0-f0-a0-n0",
+        "phase": "INPUT"
+      },
+      {
+        "frame": 661,
+        "instance_id": "w0-f0-a0-n1",
+        "phase": "INPUT"
+      },
+      {
+        "frame": 794,
+        "instance_id": "w0-f0-a1-n0",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 855,
+        "instance_id": "w0-f0-a1-n1",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 916,
+        "instance_id": "w0-f0-a1-n2",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 947,
+        "instance_id": "w0-f0-a2-n0",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 978,
+        "instance_id": "w0-f0-a2-n1",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 1282,
+        "instance_id": "w0-f1-a0-n0",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 1343,
+        "instance_id": "w0-f1-a0-n1",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 1404,
+        "instance_id": "w0-f1-a0-n2",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 1495,
+        "instance_id": "w0-f1-a1-n0",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 1526,
+        "instance_id": "w0-f1-a1-n1",
+        "phase": "COROUTINES"
+      },
+      {
+        "frame": 1557,
+        "instance_id": "w0-f1-a1-n2",
+        "phase": "COROUTINES"
+      }
+    ],
+    "local_aura_contacts": [
+      {
+        "frame": 1388,
+        "instance_id": "w0-f1-a0-n0",
+        "phase": "COROUTINES",
+        "active": null
+      },
+      {
+        "frame": 1389,
+        "instance_id": "w0-f1-a0-n0",
+        "phase": "COROUTINES",
+        "active": true
+      },
+      {
+        "frame": 1449,
+        "instance_id": "w0-f1-a0-n1",
+        "phase": "COROUTINES",
+        "active": null
+      },
+      {
+        "frame": 1450,
+        "instance_id": "w0-f1-a0-n1",
+        "phase": "COROUTINES",
+        "active": true
+      },
+      {
+        "frame": 1510,
+        "instance_id": "w0-f1-a0-n2",
+        "phase": "COROUTINES",
+        "active": null
+      },
+      {
+        "frame": 1511,
+        "instance_id": "w0-f1-a0-n2",
+        "phase": "COROUTINES",
+        "active": true
+      }
+    ],
+    "pulse_targets": [
+      {
+        "frame": 1371,
+        "targets": []
+      },
+      {
+        "frame": 1401,
+        "targets": [
+          "w0-f1-a0-n0"
+        ]
+      },
+      {
+        "frame": 1431,
+        "targets": [
+          "w0-f1-a0-n0"
+        ]
+      },
+      {
+        "frame": 1461,
+        "targets": [
+          "w0-f1-a0-n1"
+        ]
+      },
+      {
+        "frame": 1491,
+        "targets": [
+          "w0-f1-a0-n1"
+        ]
+      },
+      {
+        "frame": 1521,
+        "targets": [
+          "w0-f1-a0-n2"
+        ]
+      },
+      {
+        "frame": 1551,
+        "targets": [
+          "w0-f1-a0-n2"
+        ]
+      }
+    ],
+    "hits": [
+      {
+        "id": "w0-f1-a0-n0",
+        "damage_q32": 6343666446368,
+        "hp_after_q32": 313532862432,
+        "stun_applied": true,
+        "frame": 1401,
+        "stun_seconds": 1.0,
+        "stationary_through_if_alive": 1432,
+        "possible_positions": [
+          [
+            4.0,
+            1.5456000566482544
+          ],
+          [
+            4.0,
+            1.5480999946594238
+          ]
+        ]
+      },
+      {
+        "id": "w0-f1-a0-n0",
+        "damage_q32": 6343666446368,
+        "hp_after_q32": 0,
+        "stun_applied": true,
+        "frame": 1431,
+        "stun_seconds": 1.0,
+        "stationary_through_if_alive": 1462,
+        "possible_positions": [
+          [
+            4.0,
+            1.5456000566482544
+          ],
+          [
+            4.0,
+            1.5480999946594238
+          ]
+        ]
+      },
+      {
+        "id": "w0-f1-a0-n1",
+        "damage_q32": 6343666446368,
+        "hp_after_q32": 313532862432,
+        "stun_applied": true,
+        "frame": 1461,
+        "stun_seconds": 1.0,
+        "stationary_through_if_alive": 1492,
+        "possible_positions": [
+          [
+            4.0,
+            1.5343999862670898
+          ],
+          [
+            4.0,
+            1.5369000434875488
+          ]
+        ]
+      },
+      {
+        "id": "w0-f1-a0-n1",
+        "damage_q32": 6343666446368,
+        "hp_after_q32": 0,
+        "stun_applied": true,
+        "frame": 1491,
+        "stun_seconds": 1.0,
+        "stationary_through_if_alive": 1522,
+        "possible_positions": [
+          [
+            4.0,
+            1.5343999862670898
+          ],
+          [
+            4.0,
+            1.5369000434875488
+          ]
+        ]
+      },
+      {
+        "id": "w0-f1-a0-n2",
+        "damage_q32": 6343666446368,
+        "hp_after_q32": 313532862432,
+        "stun_applied": true,
+        "frame": 1521,
+        "stun_seconds": 1.0,
+        "stationary_through_if_alive": 1552,
+        "possible_positions": [
+          [
+            4.0,
+            1.5232000350952148
+          ],
+          [
+            4.0,
+            1.5256999731063843
+          ]
+        ]
+      },
+      {
+        "id": "w0-f1-a0-n2",
+        "damage_q32": 6343666446368,
+        "hp_after_q32": 0,
+        "stun_applied": true,
+        "frame": 1551,
+        "stun_seconds": 1.0,
+        "stationary_through_if_alive": 1582,
+        "possible_positions": [
+          [
+            4.0,
+            1.5232000350952148
+          ],
+          [
+            4.0,
+            1.5256999731063843
+          ]
+        ]
+      }
+    ]
+  }
+}

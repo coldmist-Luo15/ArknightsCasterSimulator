@@ -1,0 +1,43 @@
+{
+  "description": "主线 5-9 首轮普通攻击对照",
+  "stage_id": "main_05-09",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input"
+  },
+  "actions": [
+    {
+      "when": "first_affordable",
+      "operator_id": "char_4046_ebnhlz",
+      "row": 5,
+      "col": 5,
+      "direction": "UP"
+    }
+  ],
+  "end_frame": 680,
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true
+}

@@ -1,0 +1,641 @@
+{
+  "version": "CN Android 2.7.91 V079 base",
+  "source": "runs/2026-11-18-cn2791-base-index",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "sqlite_sha256": "279a4f003005d4f6ef5dc2d1af6c8be2689853f2aa05b2a08e307310fa39c2e9",
+  "binding": "从同版元数据最大方法序号匹配候选模块表，以 token 取 ARM64 重定位后的入口。仅列出静态普通分支，未核定运行时热修复。",
+  "methods": [
+    {
+      "method": "Enemy.get_initState",
+      "type_id": 11539,
+      "token": "0x6012f7e",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd6b9a0",
+      "address": "0x2affa84",
+      "meaning": "敌人普通初始状态返回 6。",
+      "windows": [
+        {
+          "file_offset": 45087464,
+          "hex": "049e9214f37b41a9c0008052f553c2a8",
+          "instructions": [
+            "b #0x4fa72f8",
+            "ldp x19, x30, [sp, #0x10]",
+            "mov w0, #6",
+            "ldp x21, x20, [sp], #0x20"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Enemy.get_delayToBorn",
+      "type_id": 11539,
+      "token": "0x6012f81",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd6b9b8",
+      "address": "0x2affbec",
+      "meaning": "延时开关为零时直接读取配置值。",
+      "windows": [
+        {
+          "file_offset": 45087872,
+          "hex": "68724c39e8040034",
+          "instructions": [
+            "ldrb w8, [x19, #0x31c]",
+            "cbz w8, #0x2affd20"
+          ]
+        },
+        {
+          "file_offset": 45088032,
+          "hex": "681a43bdf37b42a9f55341a9001da84ee80743fc",
+          "instructions": [
+            "ldr s8, [x19, #0x318]",
+            "ldp x19, x30, [sp, #0x20]",
+            "ldp x21, x20, [sp, #0x10]",
+            "mov v0.16b, v8.16b",
+            "ldr d8, [sp], #0x30"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "States.ConstructStateMachine",
+      "type_id": 11528,
+      "token": "0x601306f",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd6c128",
+      "address": "0x2b135c0",
+      "meaning": "敌方出生和移动状态分别以 6、1 注册，只有移动注册设置默认标志。",
+      "windows": [
+        {
+          "file_offset": 45168452,
+          "hex": "07010094a40240f9c1008052e00313aae20314aae3031f2a3a2b0c95",
+          "instructions": [
+            "bl #0x2b13b60",
+            "ldr x4, [x21]",
+            "mov w1, #6",
+            "mov x0, x19",
+            "mov x2, x20",
+            "mov w3, wzr",
+            "bl #0x6e1e444"
+          ]
+        },
+        {
+          "file_offset": 45168504,
+          "hex": "22010094a40240f92100805223008052e00313aae20314aa2d2b0c95",
+          "instructions": [
+            "bl #0x2b13c00",
+            "ldr x4, [x21]",
+            "mov w1, #1",
+            "mov w3, #1",
+            "mov x0, x19",
+            "mov x2, x20",
+            "bl #0x6e1e444"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "BornState.OnEnter",
+      "type_id": 11501,
+      "token": "0x601308b",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd6c208",
+      "address": "0x2b14684",
+      "meaning": "出生普通路径先播放表现，再从有效 delayToBorn 或零初始化逻辑计时器。",
+      "windows": [
+        {
+          "file_offset": 45172512,
+          "hex": "e00313aa32000094",
+          "instructions": [
+            "mov x0, x19",
+            "bl #0x2b147ec"
+          ]
+        },
+        {
+          "file_offset": 45172548,
+          "hex": "2aadff97",
+          "instructions": [
+            "bl #0x2affbec"
+          ]
+        },
+        {
+          "file_offset": 45172580,
+          "hex": "e103271e001da84ee0031faabf3bb69500020036",
+          "instructions": [
+            "fmov s1, wzr",
+            "mov v0.16b, v8.16b",
+            "mov x0, xzr",
+            "bl #0x98a366c",
+            "tbz w0, #0, #0x2b147b4"
+          ]
+        },
+        {
+          "file_offset": 45172644,
+          "hex": "001da84ee0031faa3049b69508000014",
+          "instructions": [
+            "mov v0.16b, v8.16b",
+            "mov x0, xzr",
+            "bl #0x98a6c6c",
+            "b #0x2b147d0"
+          ]
+        },
+        {
+          "file_offset": 45172676,
+          "hex": "e0031f2ae1031faa014eb695600e00f9",
+          "instructions": [
+            "mov w0, wzr",
+            "mov x1, xzr",
+            "bl #0x98a7fd0",
+            "str x0, [x19, #0x18]"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "MathUtil.GT",
+      "type_id": 39085,
+      "token": "0x600028f",
+      "image": "Torappu.Common.dll",
+      "method_pointer_slot": "0xd308da8",
+      "address": "0x98a366c",
+      "meaning": "有效正延时比较含 binary32 容差；常量位置 0x9d7e49c。",
+      "windows": [
+        {
+          "file_offset": 160052844,
+          "hex": "c82600f0029d44bd2128221e2020201ee0579f1ac0035fd6",
+          "instructions": [
+            "adrp x8, #0x9d7e000",
+            "ldr s2, [x8, #0x49c]",
+            "fadd s1, s1, s2",
+            "fcmp s1, s0",
+            "cset w0, mi",
+            "ret"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "BornState.OnTick",
+      "type_id": 11501,
+      "token": "0x601308d",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd6c218",
+      "address": "0x2b14fa4",
+      "meaning": "出生更新先减本次 delta；剩余值小于等于零时传入状态值 0。",
+      "windows": [
+        {
+          "file_offset": 45174848,
+          "hex": "e00315aae10314aae2031faa7947b695f40300aa600e00f9e0031f2ae1031faadc4bb695e10300aae00314aae2031faada4ab69540010036",
+          "instructions": [
+            "mov x0, x21",
+            "mov x1, x20",
+            "mov x2, xzr",
+            "bl #0x98a6e30",
+            "mov x20, x0",
+            "str x0, [x19, #0x18]",
+            "mov w0, wzr",
+            "mov x1, xzr",
+            "bl #0x98a7fd0",
+            "mov x1, x0",
+            "mov x0, x20",
+            "mov x2, xzr",
+            "bl #0x98a7bd8",
+            "tbz w0, #0, #0x2b1509c"
+          ]
+        },
+        {
+          "file_offset": 45174924,
+          "hex": "020140f9e1031f2af60743f830755e15",
+          "instructions": [
+            "ldr x2, [x8]",
+            "mov w1, wzr",
+            "ldr x22, [sp], #0x30",
+            "b #0x82b2558"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Checkpoint.NextCursor",
+      "type_id": 10775,
+      "token": "0x60116a1",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f2b8",
+      "address": "0x28fc620",
+      "meaning": "普通检查点递增一个索引。",
+      "windows": [
+        {
+          "file_offset": 42976800,
+          "hex": "20040011c0035fd6",
+          "instructions": [
+            "add w0, w1, #1",
+            "ret"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "DirectionCursor.OnTick",
+      "type_id": 10789,
+      "token": "0x601170a",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f600",
+      "address": "0x2901748",
+      "meaning": "先更新当前检查点，再按许可检查到达；成功后尾调用推进方法。",
+      "windows": [
+        {
+          "file_offset": 42997784,
+          "hex": "c80240f9e00316aae10315aa09095da920013fd6d4020036e00313aad0e0ff97",
+          "instructions": [
+            "ldr x8, [x22]",
+            "mov x0, x22",
+            "mov x1, x21",
+            "ldp x9, x2, [x8, #0x1d0]",
+            "blr x9",
+            "tbz w20, #0, #0x2901884",
+            "mov x0, x19",
+            "bl #0x28f9b74"
+          ]
+        },
+        {
+          "file_offset": 42997840,
+          "hex": "c80240f9e00316aa001da84e211da94e09055ba920013fd6e0000036e00313aaf37b43a9f55342a9f75b41a9e923c46c0de9ff17",
+          "instructions": [
+            "ldr x8, [x22]",
+            "mov x0, x22",
+            "mov v0.16b, v8.16b",
+            "mov v1.16b, v9.16b",
+            "ldp x9, x1, [x8, #0x1b0]",
+            "blr x9",
+            "tbz w0, #0, #0x2901884",
+            "mov x0, x19",
+            "ldp x19, x30, [sp, #0x30]",
+            "ldp x21, x20, [sp, #0x20]",
+            "ldp x23, x22, [sp, #0x10]",
+            "ldp d9, d8, [sp], #0x40",
+            "b #0x28fbcb4"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "DisappearCheckpoint.OnBegin",
+      "type_id": 10779,
+      "token": "0x60116ba",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f380",
+      "address": "0x28fdaa4",
+      "meaning": "消失指令进入时对单位设置消失标志。",
+      "windows": [
+        {
+          "file_offset": 42982072,
+          "hex": "21008052e2031faafe0741f84164f717",
+          "instructions": [
+            "mov w1, #1",
+            "mov x2, xzr",
+            "ldr x30, [sp], #0x10",
+            "b #0x26d6bc8"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "DisappearCheckpoint.CheckReached",
+      "type_id": 10779,
+      "token": "0x60116b6",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f360",
+      "address": "0x28fda4c",
+      "meaning": "消失的到达检查返回真。",
+      "windows": [
+        {
+          "file_offset": 42981964,
+          "hex": "20008052c0035fd6",
+          "instructions": [
+            "mov w0, #1",
+            "ret"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "WaitForSecondsCheckpoint.CheckReached",
+      "type_id": 10781,
+      "token": "0x60116c9",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f3f8",
+      "address": "0x28fdcfc",
+      "meaning": "等待的到达检查调用剩余值判断。",
+      "windows": [
+        {
+          "file_offset": 42982652,
+          "hex": "d2ffff17",
+          "instructions": [
+            "b #0x28fdc44"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "WaitForSecondsCheckpoint.get_isReached",
+      "type_id": 10781,
+      "token": "0x60116c4",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f3d0",
+      "address": "0x28fdc44",
+      "meaning": "等待剩余值小于等于零即到达。",
+      "windows": [
+        {
+          "file_offset": 42982540,
+          "hex": "e0031f2ae1031faacfa8be95e10300aae00313aaf37b41a9e2031faaf553c2a8cba7be15",
+          "instructions": [
+            "mov w0, wzr",
+            "mov x1, xzr",
+            "bl #0x98a7fd0",
+            "mov x1, x0",
+            "mov x0, x19",
+            "ldp x19, x30, [sp, #0x10]",
+            "mov x2, xzr",
+            "ldp x21, x20, [sp], #0x20",
+            "b #0x98a7bd8"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "WaitForSecondsCheckpoint.OnBegin",
+      "type_id": 10781,
+      "token": "0x60116ca",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f400",
+      "address": "0x28fdd00",
+      "meaning": "将配置秒数转换为 FP 并写入等待计时器。",
+      "windows": [
+        {
+          "file_offset": 42982720,
+          "hex": "081540bd200140f9",
+          "instructions": [
+            "ldr s8, [x8, #0x14]",
+            "ldr x0, [x9]"
+          ]
+        },
+        {
+          "file_offset": 42982740,
+          "hex": "001da84ee0031faac4a3be95601200f9",
+          "instructions": [
+            "mov v0.16b, v8.16b",
+            "mov x0, xzr",
+            "bl #0x98a6c6c",
+            "str x0, [x19, #0x20]"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "WaitForSecondsCheckpoint.OnTick",
+      "type_id": 10781,
+      "token": "0x60116cb",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f408",
+      "address": "0x28fdd78",
+      "meaning": "普通等待扣除更新步长并取与零的较大值。",
+      "windows": [
+        {
+          "file_offset": 42982872,
+          "hex": "e0031f2ae1031faa7ca8be95681240f9f50300aae10314aae2031faae00308aa0ea4be95",
+          "instructions": [
+            "mov w0, wzr",
+            "mov x1, xzr",
+            "bl #0x98a7fd0",
+            "ldr x8, [x19, #0x20]",
+            "mov x21, x0",
+            "mov x1, x20",
+            "mov x2, xzr",
+            "mov x0, x8",
+            "bl #0x98a6e30"
+          ]
+        },
+        {
+          "file_offset": 42982932,
+          "hex": "e00315aae10314aae2031faa7ab0be95601200f9",
+          "instructions": [
+            "mov x0, x21",
+            "mov x1, x20",
+            "mov x2, xzr",
+            "bl #0x98aa008",
+            "str x0, [x19, #0x20]"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "AppearAtPosCheckpoint.OnBegin",
+      "type_id": 10780,
+      "token": "0x60116c3",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f3c8",
+      "address": "0x28fdbc8",
+      "meaning": "先设置位置，再清除消失标志。",
+      "windows": [
+        {
+          "file_offset": 42982396,
+          "hex": "e00313aa091141f9011541f920013fd6b40100b4e00314aae1031faa13760994",
+          "instructions": [
+            "mov x0, x19",
+            "ldr x9, [x8, #0x220]",
+            "ldr x1, [x8, #0x228]",
+            "blr x9",
+            "cbz x20, #0x28fdc40",
+            "mov x0, x20",
+            "mov x1, xzr",
+            "bl #0x2b5b464"
+          ]
+        },
+        {
+          "file_offset": 42982444,
+          "hex": "f37b41a9e1031f2ae2031faaf40742f8e363f717",
+          "instructions": [
+            "ldp x19, x30, [sp, #0x10]",
+            "mov w1, wzr",
+            "mov x2, xzr",
+            "ldr x20, [sp], #0x20",
+            "b #0x26d6bc8"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "AppearAtPosCheckpoint.get_targetPos",
+      "type_id": 10780,
+      "token": "0x60116bc",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f390",
+      "address": "0x28fdae8",
+      "meaning": "出口坐标由配置格位置加双轴偏移得到。",
+      "windows": [
+        {
+          "file_offset": 42982200,
+          "hex": "e00314aae1031faabb946094680a40f9e80000b4020d442df37b41a90028221e2128231ef40742f8c0035fd6",
+          "instructions": [
+            "mov x0, x20",
+            "mov x1, xzr",
+            "bl #0x4122e2c",
+            "ldr x8, [x19, #0x10]",
+            "cbz x8, #0x28fdb64",
+            "ldp s2, s3, [x8, #0x20]",
+            "ldp x19, x30, [sp, #0x10]",
+            "fadd s0, s0, s2",
+            "fadd s1, s1, s3",
+            "ldr x20, [sp], #0x20",
+            "ret"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "AppearAtPosCheckpoint.CheckReached",
+      "type_id": 10780,
+      "token": "0x60116bf",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f3a8",
+      "address": "0x28fdb70",
+      "meaning": "再现的到达检查返回真。",
+      "windows": [
+        {
+          "file_offset": 42982256,
+          "hex": "20008052c0035fd6",
+          "instructions": [
+            "mov w0, #1",
+            "ret"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Route.CheckReached",
+      "type_id": 10802,
+      "token": "0x601175e",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f8a0",
+      "address": "0x28ff1ec",
+      "meaning": "默认距离重载从常量读出半径，尾调用向量位置版本。",
+      "windows": [
+        {
+          "file_offset": 42988012,
+          "hex": "08a4039002814cbd3a0e0014",
+          "instructions": [
+            "adrp x8, #0x9d7f000",
+            "ldr s2, [x8, #0xc80]",
+            "b #0x2902adc"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "Route.CheckReached",
+      "type_id": 10802,
+      "token": "0x601175f",
+      "image": "Assembly-CSharp.dll",
+      "method_pointer_slot": "0xcd5f8a8",
+      "address": "0x2902adc",
+      "meaning": "先校验位置所在格等于终点，再以格中心、当前位置、半径判断距离。",
+      "windows": [
+        {
+          "file_offset": 43002692,
+          "hex": "401daa4e211da94ee0031faa42816094680e40f9480500b401c141f8e2031faa0e816094e0030036",
+          "instructions": [
+            "mov v0.16b, v10.16b",
+            "mov v1.16b, v9.16b",
+            "mov x0, xzr",
+            "bl #0x4123058",
+            "ldr x8, [x19, #0x18]",
+            "cbz x8, #0x2902c00",
+            "ldur x1, [x8, #0x1c]",
+            "mov x2, xzr",
+            "bl #0x4122f9c",
+            "tbz w0, #0, #0x2902be4"
+          ]
+        },
+        {
+          "file_offset": 43002768,
+          "hex": "e00313aae1031faaa5806094800240f90b1ca04e2c1ca14e",
+          "instructions": [
+            "mov x0, x19",
+            "mov x1, xzr",
+            "bl #0x4122e2c",
+            "ldr x0, [x20]",
+            "mov v11.16b, v0.16b",
+            "mov v12.16b, v1.16b"
+          ]
+        },
+        {
+          "file_offset": 43002804,
+          "hex": "601dab4e421daa4e231da94e041da84ef37b44a9f55343a9e923426deb2b416d811dac4ee0031faaec0745fc7c88be15",
+          "instructions": [
+            "mov v0.16b, v11.16b",
+            "mov v2.16b, v10.16b",
+            "mov v3.16b, v9.16b",
+            "mov v4.16b, v8.16b",
+            "ldp x19, x30, [sp, #0x40]",
+            "ldp x21, x20, [sp, #0x30]",
+            "ldp d9, d8, [sp, #0x20]",
+            "ldp d11, d10, [sp, #0x10]",
+            "mov v1.16b, v12.16b",
+            "mov x0, xzr",
+            "ldr d12, [sp], #0x50",
+            "b #0x98a4dd0"
+          ]
+        },
+        {
+          "file_offset": 43002868,
+          "hex": "e0031f2aec0745fcc0035fd6",
+          "instructions": [
+            "mov w0, wzr",
+            "ldr d12, [sp], #0x50",
+            "ret"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "MathUtil.CheckDistance",
+      "type_id": 39085,
+      "token": "0x60002d0",
+      "image": "Torappu.Common.dll",
+      "method_pointer_slot": "0xd308fb0",
+      "address": "0x98a4dd0",
+      "meaning": "有限 binary32 坐标的两轴差平方和与半径平方比较，包含等号。",
+      "windows": [
+        {
+          "file_offset": 160058832,
+          "hex": "0038221e2138231e0008201e2108211e0028211e8108241e0020211ee0879f1ac0035fd6",
+          "instructions": [
+            "fsub s0, s0, s2",
+            "fsub s1, s1, s3",
+            "fmul s0, s0, s0",
+            "fmul s1, s1, s1",
+            "fadd s0, s0, s1",
+            "fmul s1, s4, s4",
+            "fcmp s0, s1",
+            "cset w0, ls",
+            "ret"
+          ]
+        }
+      ]
+    }
+  ],
+  "epsilon_binary32": {
+    "file_offset": 165143708,
+    "hex": "acc52737"
+  },
+  "state_enum": {
+    "type_id": 11496,
+    "DEFAULT": 0,
+    "MOVE": 1,
+    "BORN": 6
+  },
+  "first_move_scope": "未对本版通用状态机的整个切换、首个对象更新或首个有效位移作逐帧运行验证。",
+  "end_radius_binary32": {
+    "file_offset": 165149824,
+    "hex": "cdcc4c3d"
+  }
+}

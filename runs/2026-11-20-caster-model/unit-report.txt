@@ -1,0 +1,484 @@
+test_losing_stored_speed_during_recovery (test_attack_cooldown.AttackCooldownTests.test_losing_stored_speed_during_recovery) ... ok
+test_next_shot_reaches_the_adjacent_lane_after_speed_loss (test_attack_cooldown.AttackCooldownTests.test_next_shot_reaches_the_adjacent_lane_after_speed_loss) ... ok
+test_v079_cooldown_and_reset (test_attack_cooldown.AttackCooldownTests.test_v079_cooldown_and_reset) ... ok
+test_baked_strict_boundary_and_latch_order (test_attack_delivery.AttackDelivery.test_baked_strict_boundary_and_latch_order) ... ok
+test_conditional_frame_windows (test_attack_delivery.AttackDelivery.test_conditional_frame_windows) ... ok
+test_event_and_timeout_release_distinctly (test_attack_delivery.AttackDelivery.test_event_and_timeout_release_distinctly) ... ok
+test_live_and_baked_are_not_duplicate_attacks (test_attack_delivery.AttackDelivery.test_live_and_baked_are_not_duplicate_attacks) ... ok
+test_first_encounter_and_cross_stage (test_attack_range.OpeningRangeTest.test_first_encounter_and_cross_stage) ... ok
+test_rotations_map_edge_and_round_corner (test_attack_range.OpeningRangeTest.test_rotations_map_edge_and_round_corner) ... ok
+test_rounding_and_y_module_levels (test_attack_range.OpeningRangeTest.test_rounding_and_y_module_levels) ... Windows fatal exception: access violation
+
+Current thread 0x00005cb4 (most recent call first):
+  File "E:\project\arkskill\.venv\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 831 in mem_map
+  File "E:\project\arkskill\tools\verify_mystic_rounding.py", line 41 in verify
+  File "E:\project\arkskill\tools\test_attack_range.py", line 18 in test_rounding_and_y_module_levels
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 669 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 725 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\runner.py", line 257 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 270 in runTests
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 104 in __init__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\__main__.py", line 18 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 203 in _run_module_as_main
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+ok
+test_v079_box_query_margin (test_attack_range.OpeningRangeTest.test_v079_box_query_margin) ... ok
+test_buff_window_agrees_with_individual_updates_including_epsilon_boundary (test_attack_switch.AttackSwitchTest.test_buff_window_agrees_with_individual_updates_including_epsilon_boundary) ... ok
+test_flight_cut_by_horizon (test_attack_switch.AttackSwitchTest.test_flight_cut_by_horizon) ... ok
+test_p146_after_tick_uses_completed_frames_and_preserves_launched_shots (test_attack_switch.AttackSwitchTest.test_p146_after_tick_uses_completed_frames_and_preserves_launched_shots) ... ok
+test_same_key_frame_and_unobserved_later_cast (test_attack_switch.AttackSwitchTest.test_same_key_frame_and_unobserved_later_cast) ... ok
+test_switches_and_hp_from_opening_inputs (test_attack_switch.AttackSwitchTest.test_switches_and_hp_from_opening_inputs) ... ok
+test_visible_air_wait_keeps_the_volley_issued_before_s3 (test_attack_switch.AttackSwitchTest.test_visible_air_wait_keeps_the_volley_issued_before_s3) ... ok
+test_absent_special_phases_cannot_be_silently_catalogued (test_audit_caster_scope.CasterScopeTests.test_absent_special_phases_cannot_be_silently_catalogued) ... ok
+test_all_real_phase_and_part_conditions_survive (test_audit_caster_scope.CasterScopeTests.test_all_real_phase_and_part_conditions_survive) ... ok
+test_cli_outputs_are_reproducible_and_protected (test_audit_caster_scope.CasterScopeTests.test_cli_outputs_are_reproducible_and_protected) ... ok
+test_core_template_and_unconfirmed_owner (test_audit_caster_scope.CasterScopeTests.test_core_template_and_unconfirmed_owner) ... ok
+test_other_missing_reference_is_not_resolved_as_template (test_audit_caster_scope.CasterScopeTests.test_other_missing_reference_is_not_resolved_as_template) ... ok
+test_overlapping_conflicting_sources_fail_even_with_resolved_edge (test_audit_caster_scope.CasterScopeTests.test_overlapping_conflicting_sources_fail_even_with_resolved_edge) ... ok
+test_patch_rejects_wrong_provenance_hash_length_or_duplicate_keys (test_audit_caster_scope.CasterScopeTests.test_patch_rejects_wrong_provenance_hash_length_or_duplicate_keys) ... ok
+test_real_templates_reference_both_records (test_audit_caster_scope.CasterScopeTests.test_real_templates_reference_both_records) ... ok
+test_template_index_listed_under_wrong_form_is_unresolved (test_audit_caster_scope.CasterScopeTests.test_template_index_listed_under_wrong_form_is_unresolved) ... ok
+test_comparison_includes_nonprofile_fields_and_unmatched_ids (test_audit_caster_skills.ConfigTests.test_comparison_includes_nonprofile_fields_and_unmatched_ids) ... ok
+test_counts_distinguish_bindings_from_unique_records (test_audit_caster_skills.ConfigTests.test_counts_distinguish_bindings_from_unique_records) ... ok
+test_invalid_numbers_are_not_classified_but_unknown_enum_is_retained (test_audit_caster_skills.ConfigTests.test_invalid_numbers_are_not_classified_but_unknown_enum_is_retained) ... ok
+test_missing_skill_or_unknown_scope_is_not_an_empty_skill_array (test_audit_caster_skills.ConfigTests.test_missing_skill_or_unknown_scope_is_not_an_empty_skill_array) ... ok
+test_same_profile_may_recur_without_merging_across_levels (test_audit_caster_skills.ConfigTests.test_same_profile_may_recur_without_merging_across_levels) ... ok
+test_every_level_of_every_candidate_slot_has_exactly_one_profile (test_audit_caster_skills.PinnedEvidenceTests.test_every_level_of_every_candidate_slot_has_exactly_one_profile) ... ok
+test_historical_changes_and_logos_anchor (test_audit_caster_skills.PinnedEvidenceTests.test_historical_changes_and_logos_anchor) ... ok
+test_last_and_extra_donors_and_stable_expiry_order (test_axe_overload.AxeOverloadTests.test_last_and_extra_donors_and_stable_expiry_order) ... ok
+test_stun_during_route_18_two_consecutive_waits (test_axe_overload.AxeOverloadTests.test_stun_during_route_18_two_consecutive_waits) ... ok
+test_all_scenarios_must_close_the_same_scheduled_instances (test_battle_outcome.BattleOutcomeTests.test_all_scenarios_must_close_the_same_scheduled_instances) ... ok
+test_exit_counts_as_finished_and_preserves_life_uncertainty (test_battle_outcome.BattleOutcomeTests.test_exit_counts_as_finished_and_preserves_life_uncertainty) ... ok
+test_final_wave_delay_and_death_window (test_battle_outcome.BattleOutcomeTests.test_final_wave_delay_and_death_window) ... ok
+test_nonblocking_target_still_required_at_final_gate (test_battle_outcome.BattleOutcomeTests.test_nonblocking_target_still_required_at_final_gate) ... ok
+test_source_final_list_recycle_option_and_normal_rank (test_battle_outcome.BattleOutcomeTests.test_source_final_list_recycle_option_and_normal_rank) ... ok
+test_v079_installed_and_hot_config_keep_native_recycle_default (test_battle_outcome.BattleOutcomeTests.test_v079_installed_and_hot_config_keep_native_recycle_default) ... ok
+test_zero_life_precedes_incomplete_wave_schedule (test_battle_outcome.BattleOutcomeTests.test_zero_life_precedes_incomplete_wave_schedule) ... ok
+test_equipped_host_ring_to_enemy_burst (test_blaze_ring.BlazeRingTests.test_equipped_host_ring_to_enemy_burst) ... ok
+test_attached_drone_clock (test_branch_skill_window.BranchWindowTest.test_attached_drone_clock) ... ok
+test_automatic_empty (test_branch_skill_window.BranchWindowTest.test_automatic_empty) ... ok
+test_explosion_child_uses_stop_time_and_live_circle (test_branch_skill_window.BranchWindowTest.test_explosion_child_uses_stop_time_and_live_circle) ... ok
+test_manual (test_branch_skill_window.BranchWindowTest.test_manual) ... ok
+test_native_drone_prd_changes_after_cursor (test_branch_skill_window.BranchWindowTest.test_native_drone_prd_changes_after_cursor) ... ok
+test_passenger_x_holds_past_full (test_branch_skill_window.BranchWindowTest.test_passenger_x_holds_past_full) ... ok
+test_storm (test_branch_skill_window.BranchWindowTest.test_storm) ... ok
+test_veen_bolt_and_dot (test_branch_skill_window.BranchWindowTest.test_veen_bolt_and_dot) ... ok
+test_veen_three_target_bounce (test_branch_skill_window.BranchWindowTest.test_veen_three_target_bounce) ... ok
+test_all_target_skill_and_module_selections (test_caster_catalog.CasterCatalogTests.test_all_target_skill_and_module_selections) ... ok
+test_ebnhlz_branches_and_lower_ranks (test_caster_catalog.CasterCatalogTests.test_ebnhlz_branches_and_lower_ranks) ... ok
+test_explicit_display_range (test_caster_catalog.CasterCatalogTests.test_explicit_display_range) ... ok
+test_special_modules_are_outside_the_requested_roster (test_caster_catalog.CasterCatalogTests.test_special_modules_are_outside_the_requested_roster) ... ok
+test_birth_and_repeated_input (test_caster_decisions.DecisionTests.test_birth_and_repeated_input) ... ok
+test_only_the_player_can_hold_a_manual_skill (test_caster_decisions.DecisionTests.test_only_the_player_can_hold_a_manual_skill) ... ok
+test_target_dependent_manual_and_automatic (test_caster_decisions.DecisionTests.test_target_dependent_manual_and_automatic) ... ok
+test_eben (test_caster_drone_chain_mystic.CasterBranchTest.test_eben) ... ok
+test_goldenglow (test_caster_drone_chain_mystic.CasterBranchTest.test_goldenglow) ... ok
+test_lappland (test_caster_drone_chain_mystic.CasterBranchTest.test_lappland) ... ok
+test_passenger (test_caster_drone_chain_mystic.CasterBranchTest.test_passenger) ... ok
+test_veen (test_caster_drone_chain_mystic.CasterBranchTest.test_veen) ... ok
+test_hidden_tooltips_script_and_nested_table_do_not_count (test_caster_max_configs.RowTests.test_hidden_tooltips_script_and_nested_table_do_not_count) ... ok
+test_module_highest_is_explicit_number_not_array_order (test_caster_max_configs.RowTests.test_module_highest_is_explicit_number_not_array_order) ... ok
+test_only_exact_skill_and_rank_are_used (test_caster_max_configs.RowTests.test_only_exact_skill_and_rank_are_used) ... ok
+test_shared_skill_row_count_does_not_grant_mastery (test_caster_max_configs.RowTests.test_shared_skill_row_count_does_not_grant_mastery) ... ok
+test_similar_wording_is_not_a_skill_effect (test_caster_max_configs.RowTests.test_similar_wording_is_not_a_skill_effect) ... ok
+test_rebuild_matches_published_report_and_all_wiki_rows (test_caster_max_configs.SnapshotTests.test_rebuild_matches_published_report_and_all_wiki_rows) ... ok
+test_attachment_uses_its_reach_callback (test_caster_model.CasterModelTest.test_attachment_uses_its_reach_callback) ... ok
+test_black_and_lin_equipment_branches (test_caster_model.CasterModelTest.test_black_and_lin_equipment_branches) ... ok
+test_cast_and_projectile (test_caster_model.CasterModelTest.test_cast_and_projectile) ... ok
+test_caster_team_aura_from_normal_stage_entry (test_caster_model.CasterModelTest.test_caster_team_aura_from_normal_stage_entry) ... ok
+test_core_skills (test_caster_model.CasterModelTest.test_core_skills) ... ok
+test_eyja_y_elite_start_preserves_the_next_random_value (test_caster_model.CasterModelTest.test_eyja_y_elite_start_preserves_the_next_random_value) ... ok
+test_global_buff_removed_mid_recharge (test_caster_model.CasterModelTest.test_global_buff_removed_mid_recharge) ... ok
+test_moving_paracurve_rechecks_mount_xy (test_caster_model.CasterModelTest.test_moving_paracurve_rechecks_mount_xy) ... ok
+test_shared_native_dice_ignore_then_recovery_gate (test_caster_model.CasterModelTest.test_shared_native_dice_ignore_then_recovery_gate) ... ok
+test_sparse_gauge_matches_independent_frame_loop (test_caster_model.CasterModelTest.test_sparse_gauge_matches_independent_frame_loop) ... ok
+test_bake_evidence_and_unity_tangents (test_caster_prefab_skills.CasterPrefabSkills.test_bake_evidence_and_unity_tangents) ... ok
+test_cast_and_replacement_clocks (test_caster_prefab_skills.CasterPrefabSkills.test_cast_and_replacement_clocks) ... ok
+test_cooldown_sources_and_conditional_ends (test_caster_prefab_skills.CasterPrefabSkills.test_cooldown_sources_and_conditional_ends) ... ok
+test_fifteen_selected_skills (test_caster_prefab_skills.CasterPrefabSkills.test_fifteen_selected_skills) ... ok
+test_ifrit_burning_attachment_precedes_magic (test_caster_prefab_skills.CasterPrefabSkills.test_ifrit_burning_attachment_precedes_magic) ... ok
+test_ifrit_s2_registered_attack_and_three_dots_outside_range (test_caster_prefab_skills.CasterPrefabSkills.test_ifrit_s2_registered_attack_and_three_dots_outside_range) ... ok
+test_marcil_full_chant_and_repeated_blasts (test_caster_prefab_skills.CasterPrefabSkills.test_marcil_full_chant_and_repeated_blasts) ... ok
+test_harmonie (test_caster_prts_effects.CasterEvidenceTest.test_harmonie) ... ok
+test_harmonie_active_volley (test_caster_prts_effects.CasterEvidenceTest.test_harmonie_active_volley) ... ok
+test_harmonie_deployment (test_caster_prts_effects.CasterEvidenceTest.test_harmonie_deployment) ... ok
+test_nightmare (test_caster_prts_effects.CasterEvidenceTest.test_nightmare) ... ok
+test_qanik (test_caster_prts_effects.CasterEvidenceTest.test_qanik) ... ok
+test_qanik_full_stationary_battle (test_caster_prts_effects.CasterEvidenceTest.test_qanik_full_stationary_battle) ... ok
+test_wiki_coverage (test_caster_prts_effects.CasterEvidenceTest.test_wiki_coverage) ... ok
+test_drones_and_spc (test_caster_ranges.CasterRangeTests.test_drones_and_spc) ... ok
+test_relay_and_revisited_tile (test_caster_ranges.CasterRangeTests.test_relay_and_revisited_tile) ... ok
+test_secondary_and_forward_shapes (test_caster_ranges.CasterRangeTests.test_secondary_and_forward_shapes) ... ok
+test_servant_center_is_continuous_and_independent_of_owner (test_caster_ranges.CasterRangeTests.test_servant_center_is_continuous_and_independent_of_owner) ... ok
+test_disabled_begin_key_is_not_a_start_delay (test_caster_skill_animations.SkillAnimations.test_disabled_begin_key_is_not_a_start_delay) ... ok
+test_empty_controller_key_has_separate_chant (test_caster_skill_animations.SkillAnimations.test_empty_controller_key_has_separate_chant) ... ok
+test_explicit_begin_track_has_front_and_back (test_caster_skill_animations.SkillAnimations.test_explicit_begin_track_has_front_and_back) ... ok
+test_attach (test_caster_special_start.SpecialStartTest.test_attach) ... ok
+test_replace (test_caster_special_start.SpecialStartTest.test_replace) ... ok
+test_toggle (test_caster_special_start.SpecialStartTest.test_toggle) ... ok
+test_aphris_full_beam_on_moving_tiles (test_caster_start.CastStart.test_aphris_full_beam_on_moving_tiles) ... ok
+test_custom_first_ability_callbacks (test_caster_start.CastStart.test_custom_first_ability_callbacks) ... ok
+test_gates_and_discard (test_caster_start.CastStart.test_gates_and_discard) ... ok
+test_ifrit_real_opening (test_caster_start.CastStart.test_ifrit_real_opening) ... ok
+test_ifrit_three_pulses_and_periodic_self_damage (test_caster_start.CastStart.test_ifrit_three_pulses_and_periodic_self_damage) ... ok
+test_marcil_chant_to_explosion_and_shards_on_moving_wave (test_caster_start.CastStart.test_marcil_chant_to_explosion_and_shards_on_moving_wave) ... ok
+test_mostima_y3_real_opening (test_caster_start.CastStart.test_mostima_y3_real_opening) ... ok
+test_queue_and_two_phases (test_caster_start.CastStart.test_queue_and_two_phases) ... ok
+test_crowd_uses_registered_destination_before_tween_finishes (test_character_blocking.BlockingTests.test_crowd_uses_registered_destination_before_tween_finishes) ... ok
+test_rereads_blocking_at_projectile_impact (test_character_blocking.BlockingTests.test_rereads_blocking_at_projectile_impact) ... ok
+test_same_weight_uses_native_instance_uid (test_character_blocking.BlockingTests.test_same_weight_uses_native_instance_uid) ... ok
+test_uses_centres_and_volume (test_character_blocking.BlockingTests.test_uses_centres_and_volume) ... ok
+test_no_hit_attachment_when_lin_kills_the_trace_target_in_flight (test_compare_kill_counter.CounterIntervalTests.test_no_hit_attachment_when_lin_kills_the_trace_target_in_flight) ... ok
+test_p146_lin_kills_swordsman_while_projectile_is_in_flight (test_compare_kill_counter.CounterIntervalTests.test_p146_lin_kills_swordsman_while_projectile_is_in_flight) ... ok
+test_relative_display_windows_use_last_death_in_each_jump (test_compare_kill_counter.CounterIntervalTests.test_relative_display_windows_use_last_death_in_each_jump) ... ok
+test_measured_recording_and_pause (test_cost_bar_clock.CostBarClockTests.test_measured_recording_and_pause) ... ok
+test_occlusion_or_absent_hud_is_not_phase_zero (test_cost_bar_clock.CostBarClockTests.test_occlusion_or_absent_hud_is_not_phase_zero) ... ok
+test_attachment_exception_not_global (test_crossbow_spell.SpellStart.test_attachment_exception_not_global) ... ok
+test_default_attack_family_bound_to_initialization (test_crossbow_spell.SpellStart.test_default_attack_family_bound_to_initialization) ... ERROR
+test_enemy_override_only_for_matching_family_and_effective_condition (test_crossbow_spell.SpellStart.test_enemy_override_only_for_matching_family_and_effective_condition) ... ok
+test_owner_gate_precedes_palsy (test_crossbow_spell.SpellStart.test_owner_gate_precedes_palsy) ... ok
+test_reject_invalid_windows_and_unspecified_changes (test_crossbow_spell.SpellStart.test_reject_invalid_windows_and_unspecified_changes) ... ok
+test_single_change_before_same_after_sample (test_crossbow_spell.SpellStart.test_single_change_before_same_after_sample) ... ok
+test_skeleton_and_variant_not_interchanged (test_crossbow_spell.SpellStart.test_skeleton_and_variant_not_interchanged) ... ok
+test_actual_rows_not_empty_templates (test_cv_buff_data.BuffDataBindings.test_actual_rows_not_empty_templates) ... ok
+test_caps_and_duration_belong_to_each_enemy (test_cv_buff_data.BuffDataBindings.test_caps_and_duration_belong_to_each_enemy) ... ok
+test_reference_template_or_unknown_merge_is_not_a_definition (test_cv_buff_data.BuffDataBindings.test_reference_template_or_unknown_merge_is_not_a_definition) ... ok
+test_ability_pointers_are_not_buff_entries (test_cv_buff_data.ReceiverVisibility.test_ability_pointers_are_not_buff_entries) ... ok
+test_disabled_overload_does_not_block (test_cv_buff_data.ReceiverVisibility.test_disabled_overload_does_not_block) ... ok
+test_only_enabled_matching_mark_counts (test_cv_buff_data.ReceiverVisibility.test_only_enabled_matching_mark_counts) ... ok
+test_partial_snapshot_never_invents_absence (test_cv_buff_data.ReceiverVisibility.test_partial_snapshot_never_invents_absence) ... ok
+test_action_success_does_not_imply_update (test_cv_energy.EnergyReceive.test_action_success_does_not_imply_update) ... ok
+test_entering_add_is_not_a_write (test_cv_energy.EnergyReceive.test_entering_add_is_not_a_write) ... ok
+test_existing_entry_uses_f32_no_max_clamp_in_add (test_cv_energy.EnergyReceive.test_existing_entry_uses_f32_no_max_clamp_in_add) ... ok
+test_existing_overload_stops_instead_of_skipping_ifnot (test_cv_energy.EnergyReceive.test_existing_overload_stops_instead_of_skipping_ifnot) ... ok
+test_failed_second_lookup_does_not_undo_write (test_cv_energy.EnergyReceive.test_failed_second_lookup_does_not_undo_write) ... ok
+test_invalid_test_inputs_are_rejected (test_cv_energy.EnergyReceive.test_invalid_test_inputs_are_rejected) ... ok
+test_null_and_missing_mark_do_not_probe_overload (test_cv_energy.EnergyReceive.test_null_and_missing_mark_do_not_probe_overload) ... ok
+test_unknown_blackboard_not_replaced_with_table_default (test_cv_energy.EnergyReceive.test_unknown_blackboard_not_replaced_with_table_default) ... ok
+test_unknown_guard_is_not_absence (test_cv_energy.EnergyReceive.test_unknown_guard_is_not_absence) ... ok
+test_count_is_spawns_not_actions_or_prefab_names (test_cv_shooters.CVShooters.test_count_is_spawns_not_actions_or_prefab_names) ... ok
+test_device_rows_and_skill_not_ordinary_attack (test_cv_shooters.CVShooters.test_device_rows_and_skill_not_ordinary_attack) ... ok
+test_route_controls_not_silent_straight_line (test_cv_shooters.CVShooters.test_route_controls_not_silent_straight_line) ... ok
+test_unsupported_condition_or_override_is_rejected (test_cv_shooters.CVShooters.test_unsupported_condition_or_override_is_rejected) ... ok
+test_binary_literals_and_resistance_branches (test_damage.OrdinaryArtsHitTests.test_binary_literals_and_resistance_branches) ... ok
+test_fractional_hits_stay_fractional_across_projectiles (test_damage.OrdinaryArtsHitTests.test_fractional_hits_stay_fractional_across_projectiles) ... ok
+test_health_write_and_life_predicate_boundaries (test_damage.OrdinaryArtsHitTests.test_health_write_and_life_predicate_boundaries) ... ok
+test_reject_dead_invalid_and_overflowing_inputs (test_damage.OrdinaryArtsHitTests.test_reject_dead_invalid_and_overflowing_inputs) ... ok
+test_compare_all_known_single_shot_replays (test_deploy_window.DeployWindows.test_compare_all_known_single_shot_replays) ... ok
+test_moving_target_changes_commit_window (test_deploy_window.DeployWindows.test_moving_target_changes_commit_window) ... ok
+test_refuses_other_profiles_and_unsorted_samples (test_deploy_window.DeployWindows.test_refuses_other_profiles_and_unsorted_samples) ... ok
+test_unknown_timing_and_damage_do_not_become_success (test_deploy_window.DeployWindows.test_unknown_timing_and_damage_do_not_become_success) ... ok
+test_window_exact_tie_and_one_frame_late (test_deploy_window.DeployWindows.test_window_exact_tie_and_one_frame_late) ... ok
+test_named_clip_and_end_boundary (test_egun_attack.ShooterClips.test_named_clip_and_end_boundary) ... ok
+test_official_shooter_samples (test_egun_attack.ShooterClips.test_official_shooter_samples) ... ok
+test_blaze (test_elemental_casters.ElementalEvents.test_blaze) ... ok
+test_mantra (test_elemental_casters.ElementalEvents.test_mantra) ... ok
+test_necrass (test_elemental_casters.ElementalEvents.test_necrass) ... ok
+test_nymph (test_elemental_casters.ElementalEvents.test_nymph) ... ok
+test_independent_gauges_and_chronology (test_enemy_elements.EnemyElementTests.test_independent_gauges_and_chronology) ... ok
+test_nymph_and_module_hit_to_burst (test_enemy_elements.EnemyElementTests.test_nymph_and_module_hit_to_burst) ... ok
+test_resistances_immune_and_water_stacks (test_enemy_elements.EnemyElementTests.test_resistances_immune_and_water_stacks) ... ok
+test_ground_wait_samples_enter_operator_radius_before_wait_ends (test_enemy_motion.EnemyMotionTests.test_ground_wait_samples_enter_operator_radius_before_wait_ends) ... ok
+test_hidden_wait_preserves_incoming_velocity_and_binary32_boundary (test_enemy_motion.EnemyMotionTests.test_hidden_wait_preserves_incoming_velocity_and_binary32_boundary) ... ok
+test_high_speed_snap_and_force_cap (test_enemy_motion.EnemyMotionTests.test_high_speed_snap_and_force_cap) ... ok
+test_horizontal_route_and_wait (test_enemy_motion.EnemyMotionTests.test_horizontal_route_and_wait) ... ok
+test_straight_exit_and_checkpoint_free_route (test_enemy_motion.EnemyMotionTests.test_straight_exit_and_checkpoint_free_route) ... ok
+test_turn_keeps_velocity_and_stops_at_unreviewed_geometry (test_enemy_motion.EnemyMotionTests.test_turn_keeps_velocity_and_stops_at_unreviewed_geometry) ... ok
+test_unknown_conditions_retain_no_arrival (test_enemy_motion.EnemyMotionTests.test_unknown_conditions_retain_no_arrival) ... ok
+test_vertical_route_closed_form (test_enemy_motion.EnemyMotionTests.test_vertical_route_closed_form) ... ok
+test_zero_direction_wait_coasts_along_incoming_velocity (test_enemy_motion.EnemyMotionTests.test_zero_direction_wait_coasts_along_incoming_velocity) ... ok
+test_existing_directory_never_overwritten (test_extract_video_frames.VideoTests.test_existing_directory_never_overwritten) ... ok
+test_first_presentation_frame_at_or_after_request (test_extract_video_frames.VideoTests.test_first_presentation_frame_at_or_after_request) ... ok
+test_invalid_times_do_not_create_output (test_extract_video_frames.VideoTests.test_invalid_times_do_not_create_output) ... ok
+test_unreached_time_is_error_not_success (test_extract_video_frames.VideoTests.test_unreached_time_is_error_not_success) ... ok
+test_countershot_creation_and_hp_write_are_separate_events (test_eyja_crossbow.EyjaCrossbow.test_countershot_creation_and_hp_write_are_separate_events) ... ok
+test_hp_store_requires_nonlethal_resolved_path (test_eyja_crossbow.EyjaCrossbow.test_hp_store_requires_nonlethal_resolved_path) ... ok
+test_issued_arrows_reference_the_same_damage_node (test_eyja_crossbow.EyjaCrossbow.test_issued_arrows_reference_the_same_damage_node) ... ok
+test_moves_match_independent_float32_trajectories (test_eyja_crossbow.EyjaCrossbow.test_moves_match_independent_float32_trajectories) ... ok
+test_paired_motion_vs_permission (test_eyja_crossbow.EyjaCrossbow.test_paired_motion_vs_permission) ... ok
+test_unsupported_inputs_do_not_silently_pass (test_eyja_crossbow.EyjaCrossbow.test_unsupported_inputs_do_not_silently_pass) ... ok
+test_dead_trace_target_cannot_receive_stop_packet (test_eyja_ignition.EyjaIgnitionTest.test_dead_trace_target_cannot_receive_stop_packet) ... ok
+test_shared_rng_after_single_and_multiple_target_selection (test_eyja_ignition.EyjaIgnitionTest.test_shared_rng_after_single_and_multiple_target_selection) ... ok
+test_stage_elite_gate_recomputes_when_placement_changes (test_eyja_ignition.EyjaIgnitionTest.test_stage_elite_gate_recomputes_when_placement_changes) ... ok
+test_three_charges_and_neighbour (test_eyja_ignition.EyjaIgnitionTest.test_three_charges_and_neighbour) ... ok
+test_finish_deadline_cannot_pass_an_exit_or_an_unreviewed_spawn (test_health_bounds.HealthBoundTests.test_finish_deadline_cannot_pass_an_exit_or_an_unreviewed_spawn) ... ok
+test_lower_bounds_include_possible_splash_and_persist_across_releases (test_health_bounds.HealthBoundTests.test_lower_bounds_include_possible_splash_and_persist_across_releases) ... ok
+test_only_covered_survivors_count_as_escapes (test_health_bounds.HealthBoundTests.test_only_covered_survivors_count_as_escapes) ... ok
+test_registered_cv_axe_bombardier_and_flying_aura_have_normal_finish (test_health_bounds.HealthBoundTests.test_registered_cv_axe_bombardier_and_flying_aura_have_normal_finish) ... ok
+test_shatter_and_isolated_surviving_projectile_target (test_health_bounds.HealthBoundTests.test_shatter_and_isolated_surviving_projectile_target) ... ok
+test_sparse_splash_and_damage_that_has_not_yet_landed (test_health_bounds.HealthBoundTests.test_sparse_splash_and_damage_that_has_not_yet_landed) ... ok
+test_exact_category_names_not_fuzzy_match (test_inventory_blacksteel.InventoryTests.test_exact_category_names_not_fuzzy_match) ... ok
+test_failed_snapshot_and_wrong_commit_rejected (test_inventory_blacksteel.InventoryTests.test_failed_snapshot_and_wrong_commit_rejected) ... ok
+test_hash_checked (test_inventory_blacksteel.InventoryTests.test_hash_checked) ... ok
+test_json_pointer_escaping (test_inventory_blacksteel.InventoryTests.test_json_pointer_escaping) ... ok
+test_lexical_reference_cycles_terminate (test_inventory_blacksteel.InventoryTests.test_lexical_reference_cycles_terminate) ... ok
+test_missing_device_explicitly_reported (test_inventory_blacksteel.InventoryTests.test_missing_device_explicitly_reported) ... ok
+test_missing_range_reported_without_default (test_inventory_blacksteel.InventoryTests.test_missing_range_reported_without_default) ... ok
+test_missing_skill_explicitly_reported (test_inventory_blacksteel.InventoryTests.test_missing_skill_explicitly_reported) ... ok
+test_null_skills_not_interpreted_as_no_abilities (test_inventory_blacksteel.InventoryTests.test_null_skills_not_interpreted_as_no_abilities) ... ok
+test_raw_inherited_level_stays_undefined (test_inventory_blacksteel.InventoryTests.test_raw_inherited_level_stays_undefined) ... ok
+test_real_counts_and_exact_scope (test_inventory_casters.RealSnapshotTests.test_real_counts_and_exact_scope) ... ok
+test_real_every_present_ref_resolves (test_inventory_casters.RealSnapshotTests.test_real_every_present_ref_resolves) ... ok
+test_real_low_rarity_and_shared_skills_preserved (test_inventory_casters.RealSnapshotTests.test_real_low_rarity_and_shared_skills_preserved) ... ok
+test_real_module_and_derived_references (test_inventory_casters.RealSnapshotTests.test_real_module_and_derived_references) ... ok
+test_survey_all_existing_gamedata_manifests (test_inventory_casters.RealSnapshotTests.test_survey_all_existing_gamedata_manifests) ... ok
+test_commit_response_hash_and_sha (test_inventory_casters.SnapshotTests.test_commit_response_hash_and_sha) ... ok
+test_cross_commit_source_rejected (test_inventory_casters.SnapshotTests.test_cross_commit_source_rejected) ... ok
+test_duplicate_json_keys_rejected (test_inventory_casters.SnapshotTests.test_duplicate_json_keys_rejected) ... ok
+test_hash_mismatch_stops_before_creating_output (test_inventory_casters.SnapshotTests.test_hash_mismatch_stops_before_creating_output) ... ok
+test_manifest_commit_mismatch_rejected (test_inventory_casters.SnapshotTests.test_manifest_commit_mismatch_rejected) ... ok
+test_missing_and_duplicate_manifest_entries (test_inventory_casters.SnapshotTests.test_missing_and_duplicate_manifest_entries) ... ok
+test_output_determinism_and_raw_unchanged (test_inventory_casters.SnapshotTests.test_output_determinism_and_raw_unchanged) ... ok
+test_output_inside_source_rejected (test_inventory_casters.SnapshotTests.test_output_inside_source_rejected) ... ok
+test_resolved_url_mismatch_rejected (test_inventory_casters.SnapshotTests.test_resolved_url_mismatch_rejected) ... ok
+test_blackboard_and_module_token_fields (test_inventory_casters.SyntheticTests.test_blackboard_and_module_token_fields) ... ok
+test_full_inventory_no_rarity_shortcut (test_inventory_casters.SyntheticTests.test_full_inventory_no_rarity_shortcut) ... ok
+test_missing_fields_nulls_and_unknown_classification (test_inventory_casters.SyntheticTests.test_missing_fields_nulls_and_unknown_classification) ... ok
+test_missing_references_are_visible_not_silently_dropped (test_inventory_casters.SyntheticTests.test_missing_references_are_visible_not_silently_dropped) ... ok
+test_modules_all_candidates_and_association_mismatch (test_inventory_casters.SyntheticTests.test_modules_all_candidates_and_association_mismatch) ... ok
+test_pointer_escaping (test_inventory_casters.SyntheticTests.test_pointer_escaping) ... ok
+test_recursive_units_cycles_and_false_display_key (test_inventory_casters.SyntheticTests.test_recursive_units_cycles_and_false_display_key) ... ok
+test_bombardier_shell_against_reference_lin (test_lin_active.LinActiveTest.test_bombardier_shell_against_reference_lin) ... ok
+test_first_reference_button_runs_through_normal_entry (test_lin_active.LinActiveTest.test_first_reference_button_runs_through_normal_entry) ... ok
+test_frozen_stop_after_lins_direct_hit (test_lin_active.LinActiveTest.test_frozen_stop_after_lins_direct_hit) ... ok
+test_live_mystic_and_lin_share_enemy_life_on_real_stage (test_lin_active.LinActiveTest.test_live_mystic_and_lin_share_enemy_life_on_real_stage) ... ok
+test_manual_stop_restores_disarmed_mode_until_next_input (test_lin_active.LinActiveTest.test_manual_stop_restores_disarmed_mode_until_next_input) ... ok
+test_rank_and_skin_damage_and_range (test_lin_active.LinActiveTest.test_rank_and_skin_damage_and_range) ... ok
+test_reference_kill_refresh_moves_only_the_surviving_axe (test_lin_active.LinActiveTest.test_reference_kill_refresh_moves_only_the_surviving_axe) ... ok
+test_second_cast_requires_readiness_after_the_prior_stop (test_lin_active.LinActiveTest.test_second_cast_requires_readiness_after_the_prior_stop) ... ok
+test_stop_with_pending_kill_refresh_keeps_the_mode_exit_boundary (test_lin_active.LinActiveTest.test_stop_with_pending_kill_refresh_keeps_the_mode_exit_boundary) ... ok
+test_threshold_and_incoming_break_restore (test_lin_active.LinActiveTest.test_threshold_and_incoming_break_restore) ... ok
+test_two_direct_kills_make_one_refresh_with_new_targets (test_lin_active.LinActiveTest.test_two_direct_kills_make_one_refresh_with_new_targets) ... ok
+test_unchanged_vent_alone_admits_attack_and_cannot_trigger_shatter (test_lin_active.LinActiveTest.test_unchanged_vent_alone_admits_attack_and_cannot_trigger_shatter) ... ok
+test_cv_ex7_regular_y_in_opening (test_lin_output_aura.LinOutputAuraTests.test_cv_ex7_regular_y_in_opening) ... ok
+test_enter_edge_leave_and_receiver_finish (test_lin_output_aura.LinOutputAuraTests.test_enter_edge_leave_and_receiver_finish) ... ok
+test_barrier_equality_and_piercing_are_per_packet (test_lin_skill.LinSkillTest.test_barrier_equality_and_piercing_are_per_packet) ... ok
+test_hit_events_roll_and_natural_timer_are_independent (test_lin_skill.LinSkillTest.test_hit_events_roll_and_natural_timer_are_independent) ... ok
+test_natural_end_precedes_input_on_expiry_frame (test_lin_skill.LinSkillTest.test_natural_end_precedes_input_on_expiry_frame) ... ok
+test_observed_begin_filters_only_reachable_joint_sp_states (test_lin_skill.LinSkillTest.test_observed_begin_filters_only_reachable_joint_sp_states) ... ok
+test_opening_and_manual_stop (test_lin_skill.LinSkillTest.test_opening_and_manual_stop) ... ok
+test_skin_and_cost_one_update_after_begin (test_lin_skill.LinSkillTest.test_skin_and_cost_one_update_after_begin) ... ok
+test_skill_to_lock_and_talent_projectiles (test_logos_lock.LogosLockTests.test_skill_to_lock_and_talent_projectiles) ... ok
+test_attack_recovery_and_sanity_extra (test_mantra_battle.MantraBattleTests.test_attack_recovery_and_sanity_extra) ... ok
+test_s2_bounce_and_real_hp_delta (test_mantra_battle.MantraBattleTests.test_s2_bounce_and_real_hp_delta) ... ok
+test_commit_not_preview_pause_not_elapsed_and_redeployment_is_fresh (test_manual_deployment.ManualDeploymentTests.test_commit_not_preview_pause_not_elapsed_and_redeployment_is_fresh) ... ok
+test_invalid_or_precommit_queries_do_not_silently_apply_rules (test_manual_deployment.ManualDeploymentTests.test_invalid_or_precommit_queries_do_not_silently_apply_rules) ... ok
+test_selection_and_damage_are_independent_at_both_boundaries (test_manual_deployment.ManualDeploymentTests.test_selection_and_damage_are_independent_at_both_boundaries) ... ok
+test_common_trigger_route_and_mana_gate (test_marcil_chant.MarcilleChant.test_common_trigger_route_and_mana_gate) ... ok
+test_default_skin_both_sides_and_each_wait (test_marcil_chant.MarcilleChant.test_default_skin_both_sides_and_each_wait) ... ok
+test_deployment_boundary_and_control (test_marcil_chant.MarcilleChant.test_deployment_boundary_and_control) ... ok
+test_eligible_repress_at_the_object_timer_boundary (test_marcil_chant.MarcilleChant.test_eligible_repress_at_the_object_timer_boundary) ... ok
+test_interrupt_and_mana_sample (test_marcil_chant.MarcilleChant.test_interrupt_and_mana_sample) ... ok
+test_first_speed_transition_and_first_target (test_mystic_cycle.MysticCycleTest.test_first_speed_transition_and_first_target) ... ok
+test_native_clock_and_strict_binary32_crossing (test_mystic_cycle.MysticCycleTest.test_native_clock_and_strict_binary32_crossing) ... Windows fatal exception: access violation
+
+Current thread 0x00005cb4 (most recent call first):
+  File "E:\project\arkskill\.venv\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 831 in mem_map
+  File "E:\project\arkskill\tools\verify_mystic_cycle.py", line 54 in verify
+  File "E:\project\arkskill\tools\test_mystic_cycle.py", line 16 in test_native_clock_and_strict_binary32_crossing
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 669 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 725 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\runner.py", line 257 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 270 in runTests
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 104 in __init__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\__main__.py", line 18 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 203 in _run_module_as_main
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+ok
+test_ambiguous_build_stays_unresolved (test_mystic_damage.MysticDamageInputsTest.test_ambiguous_build_stays_unresolved) ... ok
+test_distant_hidden_body_and_unknown_route_have_distinct_effects_on_isolation (test_mystic_damage.MysticDamageInputsTest.test_distant_hidden_body_and_unknown_route_have_distinct_effects_on_isolation) ... ok
+test_e2_max_stats (test_mystic_damage.MysticDamageInputsTest.test_e2_max_stats) ... ok
+test_isolated_and_splash_exclude_the_original_receiver (test_mystic_damage.MysticDamageInputsTest.test_isolated_and_splash_exclude_the_original_receiver) ... ok
+test_lungmen_swordsman_receiver_uses_each_actual_pose (test_mystic_damage.MysticDamageInputsTest.test_lungmen_swordsman_receiver_uses_each_actual_pose) ... ok
+test_mode_changes_observe_hit_tick_attack_and_retain_launch_charge_scale (test_mystic_damage.MysticDamageInputsTest.test_mode_changes_observe_hit_tick_attack_and_retain_launch_charge_scale) ... ok
+test_possible_early_primary_death_does_not_emit_all_splash_packets (test_mystic_damage.MysticDamageInputsTest.test_possible_early_primary_death_does_not_emit_all_splash_packets) ... ok
+test_potential_and_module_candidate_selection (test_mystic_damage.MysticDamageInputsTest.test_potential_and_module_candidate_selection) ... ok
+test_splash_uses_receiver_resistance_and_carried_hp (test_mystic_damage.MysticDamageInputsTest.test_splash_uses_receiver_resistance_and_carried_hp) ... ok
+test_uncertain_secondary_keeps_upper_and_receives_a_conservative_floor (test_mystic_damage.MysticDamageInputsTest.test_uncertain_secondary_keeps_upper_and_receives_a_conservative_floor) ... ok
+test_y_refresh_checks_both_storage_pools (test_mystic_damage.MysticDamageInputsTest.test_y_refresh_checks_both_storage_pools) ... ok
+test_existing_extra_is_preserved_on_restoring_default (test_mystic_storage.ChargeTransferTests.test_existing_extra_is_preserved_on_restoring_default) ... ok
+test_main_attack_and_extra_projectile_have_separate_target_checks (test_mystic_storage.ChargeTransferTests.test_main_attack_and_extra_projectile_have_separate_target_checks) ... ok
+test_reassign_only_overflow_and_clip_to_capacity (test_mystic_storage.ChargeTransferTests.test_reassign_only_overflow_and_clip_to_capacity) ... ok
+test_reject_unresolved_counts (test_mystic_storage.ChargeTransferTests.test_reject_unresolved_counts) ... ok
+test_s3_capacities_from_the_selected_configuration (test_mystic_storage.ChargeTransferTests.test_s3_capacities_from_the_selected_configuration) ... ok
+test_tracking_primary_secondary_and_modules (test_nymph_battle.NymphBattleTests.test_tracking_primary_secondary_and_modules) ... ok
+test_illegal_choices_and_unimplemented_rules (test_opening_cards.OpeningCardTests.test_illegal_choices_and_unimplemented_rules) ... ok
+test_other_stages_and_professions_use_the_same_rules (test_opening_cards.OpeningCardTests.test_other_stages_and_professions_use_the_same_rules) ... ok
+test_squad_dp_and_personal_first_deployment_are_independent (test_opening_cards.OpeningCardTests.test_squad_dp_and_personal_first_deployment_are_independent) ... ok
+test_unknown_potential_remains_a_set (test_opening_cards.OpeningCardTests.test_unknown_potential_remains_a_set) ... ok
+test_born_anchor_excludes_other_clock (test_opening_replay.OpeningReplayTest.test_born_anchor_excludes_other_clock) ... ok
+test_born_and_portal_with_independent_instance_clocks (test_opening_replay.OpeningReplayTest.test_born_and_portal_with_independent_instance_clocks) ... ok
+test_cost_clock_replays_recorded_deployment (test_opening_replay.OpeningReplayTest.test_cost_clock_replays_recorded_deployment) ... ok
+test_cost_precision_after_shifted_anchor_or_time_at_cap (test_opening_replay.OpeningReplayTest.test_cost_precision_after_shifted_anchor_or_time_at_cap) ... ok
+test_cross_stage_runs_and_history (test_opening_replay.OpeningReplayTest.test_cross_stage_runs_and_history) ... ok
+test_first_affordable_at_opening (test_opening_replay.OpeningReplayTest.test_first_affordable_at_opening) ... ok
+test_first_affordable_follows_clock_and_respects_tile_and_card_cost (test_opening_replay.OpeningReplayTest.test_first_affordable_follows_clock_and_respects_tile_and_card_cost) ... ok
+test_frame_zero_and_invalid_tile (test_opening_replay.OpeningReplayTest.test_frame_zero_and_invalid_tile) ... ok
+test_full_potential_on_first_affordable_frame (test_opening_replay.OpeningReplayTest.test_full_potential_on_first_affordable_frame) ... ok
+test_integer_deployment_keeps_nonzero_remainder (test_opening_replay.OpeningReplayTest.test_integer_deployment_keeps_nonzero_remainder) ... ok
+test_motion_clocks_and_distinct_births (test_opening_replay.OpeningReplayTest.test_motion_clocks_and_distinct_births) ... ok
+test_same_frame_alternatives (test_opening_replay.OpeningReplayTest.test_same_frame_alternatives) ... ok
+test_stage_wait_starts_at_route_entry_or_after_move (test_opening_replay.OpeningReplayTest.test_stage_wait_starts_at_route_entry_or_after_move) ... ok
+test_two_deployments_pay_once_and_keep_independent_gauges (test_opening_replay.OpeningReplayTest.test_two_deployments_pay_once_and_keep_independent_gauges) ... ok
+test_unanchored_and_unknown_potential (test_opening_replay.OpeningReplayTest.test_unanchored_and_unknown_potential) ... ok
+test_coordinates_at_route_landmarks (test_opening_scene.OpeningSceneTests.test_coordinates_at_route_landmarks) ... ok
+test_normal_scene_and_difficulty_selection (test_opening_scene.OpeningSceneTests.test_normal_scene_and_difficulty_selection) ... ok
+test_rejects_modified_table_and_index (test_opening_scene.OpeningSceneTests.test_rejects_modified_table_and_index) ... ok
+test_resolved_dependencies (test_opening_scene.OpeningSceneTests.test_resolved_dependencies) ... ok
+test_same_loader_on_other_stages (test_opening_scene.OpeningSceneTests.test_same_loader_on_other_stages) ... ok
+test_blocking_callbacks_finish_before_next_fragment (test_opening_spawns.OpeningSpawns.test_blocking_callbacks_finish_before_next_fragment) ... ok
+test_explicit_fragment_origin_does_not_add_parent_delays_twice (test_opening_spawns.OpeningSpawns.test_explicit_fragment_origin_does_not_add_parent_delays_twice) ... ok
+test_native_delay_to_born_and_start_origin (test_opening_spawns.OpeningSpawns.test_native_delay_to_born_and_start_origin) ... ok
+test_native_queue_births_previews_and_equal_delay_quicksort (test_opening_spawns.OpeningSpawns.test_native_queue_births_previews_and_equal_delay_quicksort) ... ok
+test_native_safe_prefix_at_unknown_born_or_conditional_group (test_opening_spawns.OpeningSpawns.test_native_safe_prefix_at_unknown_born_or_conditional_group) ... ok
+test_real_cv5_preview_and_display_have_no_enemy_instances (test_opening_spawns.OpeningSpawns.test_real_cv5_preview_and_display_have_no_enemy_instances) ... ok
+test_real_opening_rows_do_not_serialize_or_double_count_preview_flags (test_opening_spawns.OpeningSpawns.test_real_opening_rows_do_not_serialize_or_double_count_preview_flags) ... ok
+test_reject_unresolved_rows_before_emitting_schedule (test_opening_spawns.OpeningSpawns.test_reject_unresolved_rows_before_emitting_schedule) ... ok
+test_wave_poll_exit_timeout_and_post_pre_delays (test_opening_spawns.OpeningSpawns.test_wave_poll_exit_timeout_and_post_pre_delays) ... ok
+test_first_ready_deploy_to_damage (test_phalanx_deployment.PhalanxDeployment.test_first_ready_deploy_to_damage) ... ok
+test_full_charge_marks_and_recovery_talent (test_phalanx_deployment.PhalanxDeployment.test_full_charge_marks_and_recovery_talent) ... ok
+test_snow_auto_and_manual_begin_timing (test_phalanx_deployment.PhalanxDeployment.test_snow_auto_and_manual_begin_timing) ... ok
+test_beeswax_deploy_to_first_hp_hit (test_phalanx_skills.PhalanxTests.test_beeswax_deploy_to_first_hp_hit) ... ok
+test_beeswax_full_cycle_and_death_during_skill (test_phalanx_skills.PhalanxTests.test_beeswax_full_cycle_and_death_during_skill) ... ok
+test_charge_and_sp (test_phalanx_skills.PhalanxTests.test_charge_and_sp) ... ok
+test_every_skill_impact (test_phalanx_skills.PhalanxTests.test_every_skill_impact) ... ok
+test_other_phalanx_mode_clocks (test_phalanx_skills.PhalanxTests.test_other_phalanx_mode_clocks) ... ok
+test_snow_module_deployment_and_departure (test_phalanx_skills.PhalanxTests.test_snow_module_deployment_and_departure) ... ok
+test_base_cast_end_dispatch (test_projectile_gates.ProjectileGates.test_base_cast_end_dispatch) ... ok
+test_source_gate_is_short_circuited (test_projectile_gates.ProjectileGates.test_source_gate_is_short_circuited) ... ok
+test_stop_dispatch_order_and_idempotence (test_projectile_gates.ProjectileGates.test_stop_dispatch_order_and_idempotence) ... ok
+test_adjacent_decoded_frame_cannot_replace_requested_frame (test_reconcile_contract_selection.SelectionTests.test_adjacent_decoded_frame_cannot_replace_requested_frame) ... ok
+test_changed_cid_fails (test_reconcile_contract_selection.SelectionTests.test_changed_cid_fails) ... ok
+test_forged_image_fails_even_with_correct_timestamp (test_reconcile_contract_selection.SelectionTests.test_forged_image_fails_even_with_correct_timestamp) ... ok
+test_invalid_group_score_and_exclusive_selection_fail (test_reconcile_contract_selection.SelectionTests.test_invalid_group_score_and_exclusive_selection_fail) ... ok
+test_manifest_matching_observation_still_needs_matching_playback_request (test_reconcile_contract_selection.SelectionTests.test_manifest_matching_observation_still_needs_matching_playback_request) ... ok
+test_recording_and_observed_score (test_reconcile_contract_selection.SelectionTests.test_recording_and_observed_score) ... ok
+test_native_wait_subtracts_q32_until_zero (test_route_timing.RouteTimingTests.test_native_wait_subtracts_q32_until_zero) ... ok
+test_wait_clock_does_not_cross_unmodeled_command (test_route_timing.RouteTimingTests.test_wait_clock_does_not_cross_unmodeled_command) ... ok
+test_zero_positive_and_tile_dependent_birth (test_route_timing.RouteTimingTests.test_zero_positive_and_tile_dependent_birth) ... ok
+test_zero_wait_preserves_entry_position_then_applies_appear_offset (test_route_timing.RouteTimingTests.test_zero_wait_preserves_entry_position_then_applies_appear_offset) ... ok
+test_invalid_refs_and_undefined_speed (test_routes.RouteCompilerTest.test_invalid_refs_and_undefined_speed) ... ok
+test_other_stage_and_random_origin (test_routes.RouteCompilerTest.test_other_stage_and_random_origin) ... ok
+test_unknown_timing_and_clock_distinctions (test_routes.RouteCompilerTest.test_unknown_timing_and_clock_distinctions) ... ok
+test_vanishing_wait_and_reappearance (test_routes.RouteCompilerTest.test_vanishing_wait_and_reappearance) ... ok
+test_deployment_and_first_ready_frame (test_skill_recovery.SkillRecoveryTest.test_deployment_and_first_ready_frame) ... ok
+test_lin_seed_repeats_the_same_event_across_replay_passes (test_skill_recovery.SkillRecoveryTest.test_lin_seed_repeats_the_same_event_across_replay_passes) ... ok
+test_manual_stop_second_ready_and_affordable_frame_input (test_skill_recovery.SkillRecoveryTest.test_manual_stop_second_ready_and_affordable_frame_input) ... ok
+test_native_timer_boundaries (test_skill_recovery.SkillRecoveryTest.test_native_timer_boundaries) ... Windows fatal exception: access violation
+
+Current thread 0x00005cb4 (most recent call first):
+  File "E:\project\arkskill\.venv\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 831 in mem_map
+  File "E:\project\arkskill\tools\verify_wang_queues.py", line 38 in map
+  File "E:\project\arkskill\tools\verify_wang_queues.py", line 31 in __init__
+  File "E:\project\arkskill\tools\verify_skill_recovery.py", line 103 in verify
+  File "E:\project\arkskill\tools\test_skill_recovery.py", line 28 in test_native_timer_boundaries
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 669 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 725 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\runner.py", line 257 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 270 in runTests
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 104 in __init__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\__main__.py", line 18 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 203 in _run_module_as_main
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+Windows fatal exception: access violation
+
+Current thread 0x00005cb4 (most recent call first):
+  File "E:\project\arkskill\.venv\Lib\site-packages\unicorn\unicorn_py3\unicorn.py", line 763 in emu_start
+  File "E:\project\arkskill\tools\verify_skill_recovery.py", line 127 in execute
+  File "E:\project\arkskill\tools\verify_skill_recovery.py", line 179 in verify
+  File "E:\project\arkskill\tools\test_skill_recovery.py", line 28 in test_native_timer_boundaries
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 615 in _callTestMethod
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 669 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\case.py", line 725 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 122 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\suite.py", line 84 in __call__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\runner.py", line 257 in run
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 270 in runTests
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 104 in __init__
+  File "C:\Users\Administrator\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\__main__.py", line 18 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 203 in _run_module_as_main
+
+Current thread's C stack trace (most recent call first):
+  <cannot get C stack on this system>
+ok
+test_natural_end_and_button_on_the_last_frame (test_skill_recovery.SkillRecoveryTest.test_natural_end_and_button_on_the_last_frame) ... ok
+test_recovery_stop_full_and_rate_change (test_skill_recovery.SkillRecoveryTest.test_recovery_stop_full_and_rate_change) ... ok
+test_cross_route_distance_tie_uses_birth_order_and_respects_sample_order (test_target_priority.SharedLegTargetTest.test_cross_route_distance_tie_uses_birth_order_and_respects_sample_order) ... ok
+test_direct_corner_requires_the_same_winner_for_both_cursors (test_target_priority.SharedLegTargetTest.test_direct_corner_requires_the_same_winner_for_both_cursors) ... ok
+test_living_enemy_crosses_into_zero_cost_terminal_cell (test_target_priority.SharedLegTargetTest.test_living_enemy_crosses_into_zero_cost_terminal_cell) ... ok
+test_priority_works_across_identical_route_entries_and_leaves_close_weights_open (test_target_priority.SharedLegTargetTest.test_priority_works_across_identical_route_entries_and_leaves_close_weights_open) ... ok
+test_bombardier_drain_axe_steal_and_dead_target_excluded_from_live_vent (test_vent_timeline.VentTests.test_bombardier_drain_axe_steal_and_dead_target_excluded_from_live_vent) ... ok
+test_bombardier_impact_on_its_source_removal_tick (test_vent_timeline.VentTests.test_bombardier_impact_on_its_source_removal_tick) ... ok
+test_bombardier_search_intersects_bodies_then_ranks_deployment (test_vent_timeline.VentTests.test_bombardier_search_intersects_bodies_then_ranks_deployment) ... ok
+test_bombardier_shot_relative_to_confirmed_cast_entry (test_vent_timeline.VentTests.test_bombardier_shot_relative_to_confirmed_cast_entry) ... ok
+test_button_precedes_same_frame_vent_and_rng_branches (test_vent_timeline.VentTests.test_button_precedes_same_frame_vent_and_rng_branches) ... ok
+test_device_damage_shares_previous_hp_and_outstanding_projectiles_stop (test_vent_timeline.VentTests.test_device_damage_shares_previous_hp_and_outstanding_projectiles_stop) ... ok
+test_external_hit_before_and_after_poll (test_vent_timeline.VentTests.test_external_hit_before_and_after_poll) ... ok
+test_gunner_stun_before_and_after_release (test_vent_timeline.VentTests.test_gunner_stun_before_and_after_release) ... ok
+test_lin_rolls_change_sp_before_input_only_for_objects_hits (test_vent_timeline.VentTests.test_lin_rolls_change_sp_before_input_only_for_objects_hits) ... ok
+test_nonlethal_vent_before_projectile_applies_once_to_later_hp_bounds (test_vent_timeline.VentTests.test_nonlethal_vent_before_projectile_applies_once_to_later_hp_bounds) ... ok
+test_periodic_energy_retains_clock_remainder_and_uses_unit_centers (test_vent_timeline.VentTests.test_periodic_energy_retains_clock_remainder_and_uses_unit_centers) ... ok
+test_second_pulse_resamples_curved_route_and_two_vents_hit_independently (test_vent_timeline.VentTests.test_second_pulse_resamples_curved_route_and_two_vents_hit_independently) ... ok
+test_target_occupancy_barrier_energy (test_vent_timeline.VentTests.test_target_occupancy_barrier_energy) ... ok
+test_tenth_second_and_exact_divisor (test_vent_timeline.VentTests.test_tenth_second_and_exact_divisor) ... ok
+test_uncertain_aura_gives_enclosing_hp_and_requires_survival_for_precredit (test_vent_timeline.VentTests.test_uncertain_aura_gives_enclosing_hp_and_requires_survival_for_precredit) ... ok
+test_vent_slow_during_attack_preserves_bombardier_cooldown_and_resumes_walking (test_vent_timeline.VentTests.test_vent_slow_during_attack_preserves_bombardier_cooldown_and_resumes_walking) ... ok
+test_walker_surviving_stun_keeps_velocity_and_resumes_at_current_vent_speed (test_vent_timeline.VentTests.test_walker_surviving_stun_keeps_velocity_and_resumes_at_current_vent_speed) ... ok
+test_active_wave_keeps_fighting_while_awaiting_projected_kill (test_wave_lifecycle.WaveLifecycleTests.test_active_wave_keeps_fighting_while_awaiting_projected_kill) ... ok
+test_confirmed_kills_admit_next_wave_through_opening_entry (test_wave_lifecycle.WaveLifecycleTests.test_confirmed_kills_admit_next_wave_through_opening_entry) ... ok
+test_only_common_kills_constrain_the_scheduler (test_wave_lifecycle.WaveLifecycleTests.test_only_common_kills_constrain_the_scheduler) ... ok
+
+======================================================================
+ERROR: test_default_attack_family_bound_to_initialization (test_crossbow_spell.SpellStart.test_default_attack_family_bound_to_initialization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\project\arkskill\tools\test_crossbow_spell.py", line 24, in test_default_attack_family_bound_to_initialization
+    evidence = family_evidence()
+  File "E:\project\arkskill\tools\verify_crossbow_family.py", line 53, in collect
+    v = Native(); m = v.meta
+  File "E:\project\arkskill\tools\verify_crossbow_hit.py", line 31, in __init__
+    need(sha(d) == '53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b', 'lib hash')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\project\arkskill\tools\verify_crossbow_hit.py", line 23, in need
+    raise ValueError(msg)
+ValueError: lib hash
+
+----------------------------------------------------------------------
+Ran 365 tests in 559.201s
+
+FAILED (errors=1)

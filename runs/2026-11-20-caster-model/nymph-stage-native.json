@@ -1,0 +1,2287 @@
+{
+  "prts": "https://prts.wiki/index.php?oldid=446578",
+  "native": {
+    "build": "CN V079",
+    "sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+    "prts": "https://prts.wiki/index.php?oldid=446578",
+    "instructions": {
+      "freeze_at_primary_root_xy_before_fear": {
+        "0x2e5c014": "ldr x9, [x8, #0x2a0]",
+        "0x2e5c01c": "blr x9",
+        "0x293b908": "strb w8, [x19, #0x68]",
+        "0x293b910": "ldrb w8, [x19, #0x46]",
+        "0x293b914": "cbz w8, #0x293b974",
+        "0x293b984": "bl #0x294834c",
+        "0x293b9ac": "bl #0x9b4115c",
+        "0x293b9b0": "tbz w0, #0, #0x293b9d8",
+        "0x293ba48": "bl #0x2b5b284",
+        "0x293ba64": "bl #0x2b5b284",
+        "0x293ba68": "b #0x293b94c",
+        "0x293b958": "bl #0x29396c4",
+        "0x293b970": "b #0x2948e64",
+        "0x2e5ad6c": "ldrb w8, [x19, #0x68]",
+        "0x2e5ad70": "cbz w8, #0x2e5ad88",
+        "0x2e5ad74": "mov w0, wzr",
+        "0x2936564": "tbz w20, #0, #0x293659c",
+        "0x293657c": "stp x0, x1, [x19, #0x120]"
+      },
+      "reach_once_and_schedule": {
+        "0x2e5b34c": "bl #0x293ba70",
+        "0x2e5b350": "tbz w0, #0, #0x2e5b40c",
+        "0x2e5b3e8": "bl #0x29364a4",
+        "0x2e5b3f8": "cbnz w8, #0x2e5b40c",
+        "0x2e5b400": "bl #0x2e5b440",
+        "0x2e5b498": "ldr x1, [x19, #0x110]",
+        "0x2e5b4a8": "b #0x2e5b4ac",
+        "0x2e5b554": "bl #0x2e5a188",
+        "0x2e5b5a8": "bl #0x98a6a98",
+        "0x2e5b5b8": "bl #0x6609e94"
+      },
+      "invoke_fixed_seconds_generic": {
+        "0x6609ee4": "bl #0x660a1a0",
+        "0x6609f20": "b #0x2688634",
+        "0x660a210": "bl #0x77555a8",
+        "0x660a218": "str x19, [x0, #0x28]!",
+        "0x660a224": "str s8, [x21, #0x20]",
+        "0x77555d8": "ldr w8, [x0, #0x10]",
+        "0x77555ec": "ldr s0, [x19, #0x20]",
+        "0x77555fc": "bl #0x2695428",
+        "0x7755608": "str x1, [x0, #0x18]!",
+        "0x775561c": "ldr x8, [x19, #0x28]",
+        "0x7755638": "blr x9",
+        "0x2695c00": "fdiv s9, s9, s8",
+        "0x2695c54": "cmp w8, w9",
+        "0x2695c5c": "b.lt #0x2695cc8"
+      },
+      "stop_casts_hit_query": {
+        "0x2e5cd7c": "b #0x2948dec",
+        "0x2e149d8": "ldrb w8, [x19, #0x92]",
+        "0x2e149dc": "cbz w8, #0x2e14cac",
+        "0x2e14a8c": "bl #0x2a1b548"
+      }
+    },
+    "timing": "first fixed waiter already queued from OBJECTS before COROUTINES"
+  },
+  "cases": {
+    "S3-6-nymph-s2-x": {
+      "request": {
+        "scene_model": "caster_combat",
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator": "妮芙",
+            "skill": 2,
+            "module": "X"
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_4146_nymph",
+            "frame": 455,
+            "row": 2,
+            "col": 3,
+            "direction": "DOWN"
+          },
+          {
+            "operator_id": "char_4146_nymph",
+            "kind": "skill",
+            "frame": 1620,
+            "phase": "after_tick"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 900,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 1653
+      },
+      "replay": {
+        "stage": "S3-6",
+        "operator_id": "char_4146_nymph",
+        "skill": 2,
+        "module": "uniequip_002_nymph",
+        "module_level": 3,
+        "status": "horizon",
+        "stop": "horizon",
+        "through_frame": 1653,
+        "cast": {
+          "skill_id": "skchr_nymph_2",
+          "controller": "CastSkill",
+          "configured_trigger": "MANUAL",
+          "sp_before": 24,
+          "sp_after": 12,
+          "trigger": "MANUAL",
+          "events": [
+            {
+              "kind": "trigger_delivery",
+              "frame": 1620,
+              "phase": "after_tick"
+            },
+            {
+              "kind": "use_skill",
+              "frame": 1620,
+              "route": "switch_to_skill_state"
+            },
+            {
+              "kind": "enter_skill_state",
+              "frame": 1620,
+              "old_state": "idle",
+              "old_attack_exit_calls_interrupt_if_not": false
+            },
+            {
+              "kind": "cast_attempt",
+              "frame": 1620
+            },
+            {
+              "kind": "cast_commit",
+              "frame": 1620
+            },
+            {
+              "kind": "reduce_sp",
+              "frame": 1620,
+              "cost": 12
+            },
+            {
+              "kind": "baked_OnAttack",
+              "frame": 1629,
+              "key": "Skill_2",
+              "clip": "Skill_2",
+              "seconds": 0.266667
+            },
+            {
+              "kind": "projectile_release",
+              "frame": 1629,
+              "projectile": "projectile_chr_nymph_s2"
+            }
+          ],
+          "cast_frame": 1620,
+          "spell_frame": 1629,
+          "assumptions": [
+            "living_owner",
+            "no_external_timing_changes",
+            "conditions_hold_through_commit",
+            "one_scheduler_resume_per_advancing_tick"
+          ],
+          "abilities": [
+            "RangedAttack",
+            "BuffDuringCastingFixed",
+            "UberEffectEmitter"
+          ],
+          "ability_clock": {
+            "component": 688936433221968384,
+            "script": "RangedAttack",
+            "phase": "after_tick",
+            "cached_duration_seconds": 1.100000023841858,
+            "source": {
+              "archive": "lpack_crart2.dat",
+              "member": "chararts/char_4146_nymph.ab",
+              "sha256": "24be29c2b3ecfdf5b6af10c856b0559b3dd0ee8e051a8355c1747cd64d3640e8",
+              "official_md5": "fb007ec76757ec30bc071d3df725ee3d",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/skins/character/char_4146_nymph/defaultskin.prefab",
+              "root_path_id": 5160648362049802147,
+              "component_path_id": 3998152254412623779,
+              "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+            },
+            "action": "Skill_2",
+            "baked_sha256": "92c750bd014445bd405f3225df3150e768120111448dffabe5b3412b1e8e3802",
+            "playback_speed": 1.0,
+            "first_key_seconds": 0.266667,
+            "key_sample": 9,
+            "on_attack_keys": 2
+          },
+          "status": "cast_and_first_ability_spell"
+        },
+        "skill_end_frame": 1653,
+        "first_unblocked_recovery_tick": 1655,
+        "events": [
+          {
+            "kind": "deployed",
+            "frame": 455
+          },
+          {
+            "kind": "trigger_delivery",
+            "frame": 1620,
+            "phase": "after_tick"
+          },
+          {
+            "kind": "use_skill",
+            "frame": 1620,
+            "route": "switch_to_skill_state"
+          },
+          {
+            "kind": "enter_skill_state",
+            "frame": 1620,
+            "old_state": "idle",
+            "old_attack_exit_calls_interrupt_if_not": false
+          },
+          {
+            "kind": "cast_attempt",
+            "frame": 1620
+          },
+          {
+            "kind": "cast_commit",
+            "frame": 1620
+          },
+          {
+            "kind": "reduce_sp",
+            "frame": 1620,
+            "cost": 12
+          },
+          {
+            "kind": "baked_OnAttack",
+            "frame": 1629,
+            "key": "Skill_2",
+            "clip": "Skill_2",
+            "seconds": 0.266667
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 1629,
+            "projectile": "projectile_chr_nymph_s2"
+          },
+          {
+            "kind": "s2_lock",
+            "frame": 1620,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "primary_release",
+            "frame": 1629,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "primary_hit",
+            "frame": 1636,
+            "target": "w0-f0-a0-n0",
+            "damage_q32": 14637248217600,
+            "hp_q32": 0,
+            "dark_buildup": {
+              "frame": 1636,
+              "kind": "buildup_blocked",
+              "element": "DARK",
+              "reason": "dead"
+            },
+            "fear_request_seconds": 5.0,
+            "fear_immune": false,
+            "blast_center": [
+              0.9909999966621399,
+              4.32859992980957
+            ]
+          },
+          {
+            "kind": "splash_query",
+            "frame": 1645,
+            "targets": [
+              "w0-f0-a0-n1"
+            ],
+            "center": [
+              0.9909999966621399,
+              4.32859992980957
+            ]
+          },
+          {
+            "kind": "splash_hit",
+            "frame": 1645,
+            "target": "w0-f0-a0-n1",
+            "damage_q32": 14637248217600,
+            "hp_q32": 0,
+            "dark_buildup": {
+              "frame": 1645,
+              "kind": "buildup_blocked",
+              "element": "DARK",
+              "reason": "dead"
+            }
+          }
+        ],
+        "receivers": {
+          "w0-f0-a0-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a0-n1": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a1-n0": {
+            "hp_q32": 6657199308800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a1-n1": {
+            "hp_q32": 6657199308800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a1-n2": {
+            "hp_q32": 6657199308800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a2-n0": {
+            "hp_q32": 6657199308800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a2-n1": {
+            "hp_q32": 6657199308800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          }
+        },
+        "remaining_life": 3,
+        "escapes": [],
+        "battle_outcome": {
+          "status": "unresolved",
+          "through_frame": 1653,
+          "final_life_bounds": null,
+          "projected_stars": null,
+          "finish_game_frame": null,
+          "reason": "ordinary_stage_rules_not_established"
+        }
+      }
+    },
+    "S2-1-nymph-s2-x": {
+      "request": {
+        "scene_model": "caster_combat",
+        "stage_id": "sub_02-01",
+        "squad": [
+          {
+            "operator": "妮芙",
+            "skill": 2,
+            "module": "X"
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_4146_nymph",
+            "frame": 455,
+            "row": 3,
+            "col": 2,
+            "direction": "RIGHT"
+          },
+          {
+            "operator_id": "char_4146_nymph",
+            "kind": "skill",
+            "frame": 610,
+            "phase": "after_tick"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 600,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 643
+      },
+      "replay": {
+        "stage": "S2-1",
+        "operator_id": "char_4146_nymph",
+        "skill": 2,
+        "module": "uniequip_002_nymph",
+        "module_level": 3,
+        "status": "horizon",
+        "stop": "horizon",
+        "through_frame": 643,
+        "cast": {
+          "skill_id": "skchr_nymph_2",
+          "controller": "CastSkill",
+          "configured_trigger": "MANUAL",
+          "sp_before": 14,
+          "sp_after": 2,
+          "trigger": "MANUAL",
+          "events": [
+            {
+              "kind": "trigger_delivery",
+              "frame": 610,
+              "phase": "after_tick"
+            },
+            {
+              "kind": "use_skill",
+              "frame": 610,
+              "route": "switch_to_skill_state"
+            },
+            {
+              "kind": "enter_skill_state",
+              "frame": 610,
+              "old_state": "attack",
+              "old_attack_exit_calls_interrupt_if_not": true
+            },
+            {
+              "kind": "cast_attempt",
+              "frame": 610
+            },
+            {
+              "kind": "cast_commit",
+              "frame": 610
+            },
+            {
+              "kind": "reduce_sp",
+              "frame": 610,
+              "cost": 12
+            },
+            {
+              "kind": "baked_OnAttack",
+              "frame": 619,
+              "key": "Skill_2",
+              "clip": "Skill_2",
+              "seconds": 0.266667
+            },
+            {
+              "kind": "projectile_release",
+              "frame": 619,
+              "projectile": "projectile_chr_nymph_s2"
+            }
+          ],
+          "cast_frame": 610,
+          "spell_frame": 619,
+          "assumptions": [
+            "living_owner",
+            "no_external_timing_changes",
+            "conditions_hold_through_commit",
+            "one_scheduler_resume_per_advancing_tick"
+          ],
+          "abilities": [
+            "RangedAttack",
+            "BuffDuringCastingFixed",
+            "UberEffectEmitter"
+          ],
+          "ability_clock": {
+            "component": 688936433221968384,
+            "script": "RangedAttack",
+            "phase": "after_tick",
+            "cached_duration_seconds": 1.100000023841858,
+            "source": {
+              "archive": "lpack_crart2.dat",
+              "member": "chararts/char_4146_nymph.ab",
+              "sha256": "24be29c2b3ecfdf5b6af10c856b0559b3dd0ee8e051a8355c1747cd64d3640e8",
+              "official_md5": "fb007ec76757ec30bc071d3df725ee3d",
+              "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+              "container": "dyn/battle/prefabs/skins/character/char_4146_nymph/defaultskin.prefab",
+              "root_path_id": 5160648362049802147,
+              "component_path_id": 3998152254412623779,
+              "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+            },
+            "action": "Skill_2",
+            "baked_sha256": "92c750bd014445bd405f3225df3150e768120111448dffabe5b3412b1e8e3802",
+            "playback_speed": 1.0,
+            "first_key_seconds": 0.266667,
+            "key_sample": 9,
+            "on_attack_keys": 2
+          },
+          "status": "cast_and_first_ability_spell"
+        },
+        "skill_end_frame": 643,
+        "first_unblocked_recovery_tick": 645,
+        "events": [
+          {
+            "kind": "deployed",
+            "frame": 455
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 604,
+            "targets": [
+              "w0-f0-a0-n0"
+            ]
+          },
+          {
+            "kind": "trigger_delivery",
+            "frame": 610,
+            "phase": "after_tick"
+          },
+          {
+            "kind": "use_skill",
+            "frame": 610,
+            "route": "switch_to_skill_state"
+          },
+          {
+            "kind": "enter_skill_state",
+            "frame": 610,
+            "old_state": "attack",
+            "old_attack_exit_calls_interrupt_if_not": true
+          },
+          {
+            "kind": "cast_attempt",
+            "frame": 610
+          },
+          {
+            "kind": "cast_commit",
+            "frame": 610
+          },
+          {
+            "kind": "reduce_sp",
+            "frame": 610,
+            "cost": 12
+          },
+          {
+            "kind": "baked_OnAttack",
+            "frame": 619,
+            "key": "Skill_2",
+            "clip": "Skill_2",
+            "seconds": 0.266667
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 619,
+            "projectile": "projectile_chr_nymph_s2"
+          },
+          {
+            "kind": "s2_lock",
+            "frame": 610,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "primary_release",
+            "frame": 619,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "primary_hit",
+            "frame": 624,
+            "target": "w0-f0-a0-n0",
+            "damage_q32": 14637248217600,
+            "hp_q32": 11132555558400,
+            "dark_buildup": {
+              "frame": 624,
+              "kind": "buildup",
+              "element": "DARK",
+              "amount_q32": 3659312054400,
+              "remaining_ep_q32": 635655241600
+            },
+            "fear_request_seconds": 5.0,
+            "fear_immune": false,
+            "blast_center": [
+              3.0,
+              3.2406624002134747
+            ],
+            "max_displacement_before_splash": 0.1132198927116394
+          },
+          {
+            "kind": "splash_query",
+            "frame": 633,
+            "targets": [
+              "w0-f0-a0-n0"
+            ],
+            "center": [
+              3.0,
+              3.2406624002134747
+            ]
+          },
+          {
+            "kind": "splash_hit",
+            "frame": 633,
+            "target": "w0-f0-a0-n0",
+            "damage_q32": 14637248217600,
+            "hp_q32": 0,
+            "dark_buildup": {
+              "frame": 633,
+              "kind": "buildup_blocked",
+              "element": "DARK",
+              "reason": "dead"
+            }
+          }
+        ],
+        "receivers": {
+          "w0-f0-a5-n0": {
+            "hp_q32": 7086696038400,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a0-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 635655241600,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": "DARK",
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          }
+        },
+        "remaining_life": 8,
+        "escapes": [],
+        "battle_outcome": {
+          "status": "unresolved",
+          "through_frame": 643,
+          "final_life_bounds": null,
+          "projected_stars": null,
+          "finish_game_frame": null,
+          "initial_life": 8,
+          "life_bounds_at_horizon": [
+            8,
+            8
+          ],
+          "total_targets": 25,
+          "confirmed_processed_by_scenario": [
+            1
+          ],
+          "reason": "target_lifecycle_incomplete"
+        }
+      }
+    },
+    "SK-3-nymph-s3-y": {
+      "request": {
+        "scene_model": "caster_combat",
+        "stage_id": "wk_armor_3",
+        "squad": [
+          {
+            "operator": "妮芙",
+            "skill": 3,
+            "module": "Y"
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_4146_nymph",
+            "frame": 455,
+            "row": 4,
+            "col": 5,
+            "direction": "DOWN"
+          },
+          {
+            "operator_id": "char_4146_nymph",
+            "kind": "skill",
+            "frame": 2800,
+            "phase": "after_tick"
+          }
+        ],
+        "clock": {
+          "fragment_start_frame": 300,
+          "cost_input_order": "cost_before_input",
+          "spawn_schedule": "native_wave"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "end_frame": 3858
+      },
+      "replay": {
+        "stage": "SK-3",
+        "operator_id": "char_4146_nymph",
+        "skill": 3,
+        "module": "uniequip_003_nymph",
+        "module_level": 3,
+        "status": "horizon",
+        "stop": "horizon",
+        "through_frame": 3858,
+        "cast": {
+          "skill_id": "skchr_nymph_3",
+          "controller": "CastSkill",
+          "configured_trigger": "MANUAL",
+          "sp_before": 55,
+          "sp_after": 0,
+          "trigger": "MANUAL",
+          "events": [
+            {
+              "kind": "trigger_delivery",
+              "frame": 2800,
+              "phase": "after_tick"
+            },
+            {
+              "kind": "use_skill",
+              "frame": 2800,
+              "route": "switch_to_skill_state"
+            },
+            {
+              "kind": "enter_skill_state",
+              "frame": 2800,
+              "old_state": "idle",
+              "old_attack_exit_calls_interrupt_if_not": false
+            },
+            {
+              "kind": "begin_animation",
+              "frame": 2800,
+              "action": "Skill_3_Begin",
+              "clip": "Skill_3_Begin",
+              "duration_seconds": 0.2666666805744171,
+              "fixed_resumes": 8
+            },
+            {
+              "kind": "cast_attempt",
+              "frame": 2808
+            },
+            {
+              "kind": "cast_commit",
+              "frame": 2808
+            },
+            {
+              "kind": "reduce_sp",
+              "frame": 2808,
+              "cost": 55
+            },
+            {
+              "kind": "active_buff_spell",
+              "frame": 2809,
+              "buffs": [
+                "nymph_s_3[switch_mode]",
+                "nymph_s_3[range_effect]"
+              ]
+            }
+          ],
+          "cast_frame": 2808,
+          "spell_frame": 2809,
+          "assumptions": [
+            "living_owner",
+            "no_external_timing_changes",
+            "conditions_hold_through_commit",
+            "one_scheduler_resume_per_advancing_tick"
+          ],
+          "begin_animation_source": {
+            "archive": "lpack_crart2.dat",
+            "member": "chararts/char_4146_nymph.ab",
+            "sha256": "24be29c2b3ecfdf5b6af10c856b0559b3dd0ee8e051a8355c1747cd64d3640e8",
+            "official_md5": "fb007ec76757ec30bc071d3df725ee3d",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/skins/character/char_4146_nymph/defaultskin.prefab",
+            "root_path_id": 5160648362049802147,
+            "component_path_id": 3998152254412623779,
+            "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+          },
+          "abilities": [
+            "ActiveBuffAbility"
+          ],
+          "status": "cast_and_active_buff_spell"
+        },
+        "skill_end_frame": 3858,
+        "first_unblocked_recovery_tick": 3860,
+        "events": [
+          {
+            "kind": "deployed",
+            "frame": 455
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 661,
+            "targets": [
+              "w0-f0-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 678,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 688,
+            "target": "w0-f0-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5166845738400
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 709,
+            "targets": [
+              "w0-f0-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 726,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 737,
+            "target": "w0-f0-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1529008520000
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 934,
+            "targets": [
+              "w0-f0-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 951,
+            "target": "w0-f0-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 961,
+            "target": "w0-f0-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5166845738400
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 982,
+            "targets": [
+              "w0-f0-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 999,
+            "target": "w0-f0-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1010,
+            "target": "w0-f0-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1529008520000
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1081,
+            "targets": [
+              "w0-f0-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1098,
+            "target": "w0-f0-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1104,
+            "target": "w0-f0-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1207,
+            "targets": [
+              "w0-f0-a2-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1224,
+            "target": "w0-f0-a2-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1234,
+            "target": "w0-f0-a2-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5166845738400
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1255,
+            "targets": [
+              "w0-f0-a2-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1272,
+            "target": "w0-f0-a2-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1283,
+            "target": "w0-f0-a2-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1529008520000
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1354,
+            "targets": [
+              "w0-f0-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1371,
+            "target": "w0-f0-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1377,
+            "target": "w0-f0-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1402,
+            "targets": [
+              "w0-f0-a1-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1419,
+            "target": "w0-f0-a1-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1425,
+            "target": "w0-f0-a1-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5166845738400
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1450,
+            "targets": [
+              "w0-f0-a1-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1467,
+            "target": "w0-f0-a1-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1472,
+            "target": "w0-f0-a1-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1529008520000
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1498,
+            "targets": [
+              "w0-f0-a1-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1515,
+            "target": "w0-f0-a1-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1520,
+            "target": "w0-f0-a1-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1627,
+            "targets": [
+              "w0-f0-a2-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1644,
+            "target": "w0-f0-a2-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1650,
+            "target": "w0-f0-a2-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1675,
+            "targets": [
+              "w0-f0-a3-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1692,
+            "target": "w0-f0-a3-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1698,
+            "target": "w0-f0-a3-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5166845738400
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1723,
+            "targets": [
+              "w0-f0-a3-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1740,
+            "target": "w0-f0-a3-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1745,
+            "target": "w0-f0-a3-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1529008520000
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1771,
+            "targets": [
+              "w0-f0-a3-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1788,
+            "target": "w0-f0-a3-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1793,
+            "target": "w0-f0-a3-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1819,
+            "targets": [
+              "w0-f1-a1-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1836,
+            "target": "w0-f1-a1-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1846,
+            "target": "w0-f1-a1-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 9247064669600
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 1867,
+            "targets": [
+              "w0-f1-a1-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 1884,
+            "target": "w0-f1-a1-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 1895,
+            "target": "w0-f1-a1-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5609227451200
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2083,
+            "targets": [
+              "w0-f1-a1-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2100,
+            "target": "w0-f1-a1-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2110,
+            "target": "w0-f1-a1-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 9247064669600
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2131,
+            "targets": [
+              "w0-f1-a1-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2148,
+            "target": "w0-f1-a1-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2159,
+            "target": "w0-f1-a1-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5609227451200
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2200,
+            "targets": [
+              "w0-f1-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2217,
+            "target": "w0-f1-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2223,
+            "target": "w0-f1-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 9247064669600
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2248,
+            "targets": [
+              "w0-f1-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2265,
+            "target": "w0-f1-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2270,
+            "target": "w0-f1-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5609227451200
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2296,
+            "targets": [
+              "w0-f1-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2313,
+            "target": "w0-f1-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2318,
+            "target": "w0-f1-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1971390232800
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2344,
+            "targets": [
+              "w0-f1-a0-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2361,
+            "target": "w0-f1-a0-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2367,
+            "target": "w0-f1-a0-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2392,
+            "targets": [
+              "w0-f1-a1-n0"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2409,
+            "target": "w0-f1-a1-n0"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2416,
+            "target": "w0-f1-a1-n0",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1971390232800
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2473,
+            "targets": [
+              "w0-f1-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2490,
+            "target": "w0-f1-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2496,
+            "target": "w0-f1-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 9247064669600
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2521,
+            "targets": [
+              "w0-f1-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2538,
+            "target": "w0-f1-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2543,
+            "target": "w0-f1-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 5609227451200
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2569,
+            "targets": [
+              "w0-f1-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2586,
+            "target": "w0-f1-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2591,
+            "target": "w0-f1-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1971390232800
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2617,
+            "targets": [
+              "w0-f1-a0-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2634,
+            "target": "w0-f1-a0-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2640,
+            "target": "w0-f1-a0-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 0
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2665,
+            "targets": [
+              "w0-f1-a1-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2682,
+            "target": "w0-f1-a1-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2689,
+            "target": "w0-f1-a1-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 1971390232800
+          },
+          {
+            "kind": "ordinary_attack_start",
+            "frame": 2713,
+            "targets": [
+              "w0-f1-a3-n1"
+            ]
+          },
+          {
+            "kind": "ordinary_release",
+            "frame": 2730,
+            "target": "w0-f1-a3-n1"
+          },
+          {
+            "kind": "ordinary_hit",
+            "frame": 2741,
+            "target": "w0-f1-a3-n1",
+            "damage_q32": 3637837218400,
+            "hp_q32": 9247064669600
+          },
+          {
+            "kind": "trigger_delivery",
+            "frame": 2800,
+            "phase": "after_tick"
+          },
+          {
+            "kind": "use_skill",
+            "frame": 2800,
+            "route": "switch_to_skill_state"
+          },
+          {
+            "kind": "enter_skill_state",
+            "frame": 2800,
+            "old_state": "idle",
+            "old_attack_exit_calls_interrupt_if_not": false
+          },
+          {
+            "kind": "begin_animation",
+            "frame": 2800,
+            "action": "Skill_3_Begin",
+            "clip": "Skill_3_Begin",
+            "duration_seconds": 0.2666666805744171,
+            "fixed_resumes": 8
+          },
+          {
+            "kind": "cast_attempt",
+            "frame": 2808
+          },
+          {
+            "kind": "cast_commit",
+            "frame": 2808
+          },
+          {
+            "kind": "reduce_sp",
+            "frame": 2808,
+            "cost": 55
+          },
+          {
+            "kind": "active_buff_spell",
+            "frame": 2809,
+            "buffs": [
+              "nymph_s_3[switch_mode]",
+              "nymph_s_3[range_effect]"
+            ]
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 2810,
+            "targets": [
+              "w0-f1-a3-n2"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 2821,
+            "target": "w0-f1-a3-n2"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 2832,
+            "target": "w0-f1-a3-n2",
+            "damage_q32": 11641079272345,
+            "hp_q32": 1243822615655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 2840,
+            "targets": [
+              "w0-f1-a3-n2"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 2851,
+            "target": "w0-f1-a3-n2"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 2862,
+            "target": "w0-f1-a3-n2",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 2870,
+            "targets": [
+              "w0-f1-a2-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 2881,
+            "target": "w0-f1-a2-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 2887,
+            "target": "w0-f1-a2-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 1243822615655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 2900,
+            "targets": [
+              "w0-f1-a2-n0",
+              "w0-f1-a3-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 2911,
+            "target": "w0-f1-a2-n0"
+          },
+          {
+            "kind": "s3_release",
+            "frame": 2911,
+            "target": "w0-f1-a3-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 2916,
+            "target": "w0-f1-a2-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 2917,
+            "target": "w0-f1-a3-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 1243822615655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 2930,
+            "targets": [
+              "w0-f1-a3-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 2941,
+            "target": "w0-f1-a3-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 2947,
+            "target": "w0-f1-a3-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3047,
+            "targets": [
+              "w0-f1-a2-n1"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3058,
+            "target": "w0-f1-a2-n1"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3065,
+            "target": "w0-f1-a2-n1",
+            "damage_q32": 11641079272345,
+            "hp_q32": 1243822615655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3077,
+            "targets": [
+              "w0-f1-a2-n1",
+              "w0-f1-a3-n1"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3088,
+            "target": "w0-f1-a2-n1"
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3088,
+            "target": "w0-f1-a3-n1"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3094,
+            "target": "w0-f1-a2-n1",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3095,
+            "target": "w0-f1-a3-n1",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3227,
+            "targets": [
+              "w0-f1-a2-n2"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3238,
+            "target": "w0-f1-a2-n2"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3245,
+            "target": "w0-f1-a2-n2",
+            "damage_q32": 11641079272345,
+            "hp_q32": 1243822615655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3257,
+            "targets": [
+              "w0-f1-a2-n2"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3268,
+            "target": "w0-f1-a2-n2"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3274,
+            "target": "w0-f1-a2-n2",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3389,
+            "targets": [
+              "w0-f2-a0-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3400,
+            "target": "w0-f2-a0-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3411,
+            "target": "w0-f2-a0-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 14128724503655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3419,
+            "targets": [
+              "w0-f2-a0-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3430,
+            "target": "w0-f2-a0-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3440,
+            "target": "w0-f2-a0-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 2487645231310
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3449,
+            "targets": [
+              "w0-f2-a0-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3460,
+            "target": "w0-f2-a0-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3470,
+            "target": "w0-f2-a0-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3743,
+            "targets": [
+              "w0-f2-a4-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3754,
+            "target": "w0-f2-a4-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3765,
+            "target": "w0-f2-a4-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 1243822615655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3773,
+            "targets": [
+              "w0-f2-a4-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3784,
+            "target": "w0-f2-a4-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3795,
+            "target": "w0-f2-a4-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 0
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3803,
+            "targets": [
+              "w0-f2-a2-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3814,
+            "target": "w0-f2-a2-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3825,
+            "target": "w0-f2-a2-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 14128724503655
+          },
+          {
+            "kind": "s3_attack_start",
+            "frame": 3833,
+            "targets": [
+              "w0-f2-a2-n0"
+            ]
+          },
+          {
+            "kind": "s3_release",
+            "frame": 3844,
+            "target": "w0-f2-a2-n0"
+          },
+          {
+            "kind": "s3_hit",
+            "frame": 3854,
+            "target": "w0-f2-a2-n0",
+            "damage_q32": 11641079272345,
+            "hp_q32": 2487645231310
+          }
+        ],
+        "receivers": {
+          "w0-f0-a0-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a0-n1": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a1-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a2-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f0-a3-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a0-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a1-n0": {
+            "hp_q32": 1971390232800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a0-n1": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a1-n1": {
+            "hp_q32": 1971390232800,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a2-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a3-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a2-n1": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a3-n1": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a2-n2": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f1-a3-n2": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a0-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a1-n0": {
+            "hp_q32": 25769803776000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a2-n0": {
+            "hp_q32": 2487645231310,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a4-n0": {
+            "hp_q32": 0,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a3-n0": {
+            "hp_q32": 25769803776000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a5-n0": {
+            "hp_q32": 12884901888000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a4-n1": {
+            "hp_q32": 12884901888000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a2-n1": {
+            "hp_q32": 25769803776000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a5-n1": {
+            "hp_q32": 12884901888000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          },
+          "w0-f2-a3-n1": {
+            "hp_q32": 25769803776000,
+            "max_ep_q32": 4294967296000,
+            "remaining_ep_q32": {
+              "SANITY": 4294967296000,
+              "WATER": 4294967296000,
+              "FIRE": 4294967296000,
+              "DARK": 4294967296000,
+              "ANGER": 4294967296000
+            },
+            "min_ep_type": null,
+            "burst": null,
+            "def_add_q32": 0,
+            "arts_resistance_add_q32": 0,
+            "atk_ratio_q32": 0,
+            "attack_speed_add_q32": 0
+          }
+        },
+        "remaining_life": 1,
+        "escapes": [
+          {
+            "instance": "w0-f1-a1-n0",
+            "frame": 2442,
+            "scheduler_release_window": [
+              2442,
+              2442
+            ],
+            "outcomes": [
+              "reached_exit"
+            ],
+            "life_loss_min": 1,
+            "life_loss_max": 1
+          },
+          {
+            "instance": "w0-f1-a1-n1",
+            "frame": 2714,
+            "scheduler_release_window": [
+              2714,
+              2714
+            ],
+            "outcomes": [
+              "reached_exit"
+            ],
+            "life_loss_min": 1,
+            "life_loss_max": 1
+          }
+        ],
+        "battle_outcome": {
+          "status": "unresolved",
+          "through_frame": 3858,
+          "final_life_bounds": null,
+          "projected_stars": null,
+          "finish_game_frame": null,
+          "initial_life": 3,
+          "life_bounds_at_horizon": [
+            1,
+            1
+          ],
+          "total_targets": 27,
+          "confirmed_processed_by_scenario": [
+            17
+          ],
+          "reason": "target_lifecycle_incomplete"
+        }
+      }
+    }
+  }
+}

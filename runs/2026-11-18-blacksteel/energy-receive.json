@@ -1,0 +1,595 @@
+{
+  "scope": "2.7.91 asset and pinned config; CN 78.0 non-hotfix receiver path, not verified as the 2.7.91 runtime",
+  "config": {
+    "client_resources": {
+      "resVersion": "26-11-13-06-37-23-89286612",
+      "clientVersion": "2.7.91"
+    },
+    "holder_sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+    "holder_object": 6070581171229484677,
+    "template_index": 1488,
+    "template_count": 9181,
+    "template": "enemy_esabr_add_energy",
+    "event_key": 0,
+    "nodes": [
+      {
+        "_targetType": "TARGET",
+        "_buffKeys": [
+          "blacksteel_energy[mark]"
+        ],
+        "isAND": true,
+        "_loadFromBlackboard": false,
+        "_checkBuffSource": false,
+        "_buffSourceType": "BUFF_SOURCE",
+        "_checkSourceHost": false,
+        "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff"
+      },
+      {
+        "_targetType": "TARGET",
+        "_buffKeys": [
+          "act28side_over_energy_buff"
+        ],
+        "isAND": true,
+        "_loadFromBlackboard": false,
+        "_checkBuffSource": false,
+        "_buffSourceType": "BUFF_SOURCE",
+        "_checkSourceHost": false,
+        "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff"
+      },
+      {
+        "$type": "Torappu.Battle.Action.Nodes+IfNot"
+      },
+      {
+        "_blackboardKeys": "blacksteel_energy",
+        "_addBlackboardKey": "add_count",
+        "_fromOwnerBlackBoard": true,
+        "_isMinus": false,
+        "_isLimitValue": false,
+        "_limitValueKey": null,
+        "_limitValue": 0.0,
+        "_abilityName": "blacksteel_energy",
+        "_abilityOwnerType": "BUFF_OWNER",
+        "_isUpdateSelector": false,
+        "_overwrite": false,
+        "$type": "Torappu.Battle.Action.Nodes+AddAbilityBlackboard"
+      },
+      {
+        "_ownerType": "BUFF_OWNER",
+        "_targetType": "BUFF_OWNER",
+        "_abilityName": "blacksteel_energy",
+        "_checkCanUseAblityFlag": false,
+        "_triggerStealAttrAbility": false,
+        "_triggerEnergyBuffAbility": true,
+        "_triggerProjectileToTileOnceAbilityBySubSelector": false,
+        "$type": "Torappu.Battle.Action.Nodes+TriggerSpecifiedAbility"
+      }
+    ],
+    "enemy_bundle_sha256": "a2727e4e227085a7987d47f6020c8c7ccbe9a88dd9194b0df9e5d5c1c24393f8",
+    "cv4_level_sha256": "d2a92a7b3cd4f1c193eeb64fce0b9867bf8c45d983ceebbde6879c50f19e4af7",
+    "table_commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "buff_table_sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+    "enemy_table_sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+    "cv4_candidates": [
+      {
+        "prefab": "enemy_1353_esabr",
+        "marker_component": 3198934389336140985,
+        "energy_component": -7305844398714164039,
+        "overload_component": -8960194090804089671,
+        "attached_at_charge_time": null
+      },
+      {
+        "prefab": "enemy_1354_eghost",
+        "marker_component": -5800659824672514713,
+        "energy_component": 7471241019923750247,
+        "overload_component": 2459515858711076199,
+        "attached_at_charge_time": null
+      },
+      {
+        "prefab": "enemy_1356_egun",
+        "marker_component": 5459356188587340952,
+        "energy_component": -8506553255995231080,
+        "overload_component": -2104104082632002408,
+        "attached_at_charge_time": null
+      }
+    ]
+  },
+  "native_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "metadata_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+  "normalized_metadata_sha256": "8d02d1901dfb48eadcdd2f98dc07777fb4b940a800adc8c00ccc9cd6175f8b3a",
+  "slots": [
+    {
+      "concrete": "CheckContainsBuff",
+      "slot": 4,
+      "id": 99104,
+      "method": "CheckContainsBuff.get_allowedSource",
+      "va": "0x30f5b78",
+      "metadata_offset": 34957524
+    },
+    {
+      "concrete": "CheckContainsBuff",
+      "slot": 5,
+      "id": 95120,
+      "method": "ActionNode.get_executeCondition",
+      "va": "0x2f64758",
+      "metadata_offset": 34957528
+    },
+    {
+      "concrete": "CheckContainsBuff",
+      "slot": 6,
+      "id": 99106,
+      "method": "CheckContainsBuff.Execute",
+      "va": "0x30f5c48",
+      "metadata_offset": 34957532
+    },
+    {
+      "concrete": "IfNot",
+      "slot": 4,
+      "id": 99321,
+      "method": "IfNot.get_allowedSource",
+      "va": "0x3102dcc",
+      "metadata_offset": 34959876
+    },
+    {
+      "concrete": "IfNot",
+      "slot": 5,
+      "id": 99322,
+      "method": "IfNot.get_executeCondition",
+      "va": "0x3102e34",
+      "metadata_offset": 34959880
+    },
+    {
+      "concrete": "IfNot",
+      "slot": 6,
+      "id": 99323,
+      "method": "IfNot.Execute",
+      "va": "0x3102e9c",
+      "metadata_offset": 34959884
+    },
+    {
+      "concrete": "AddAbilityBlackboard",
+      "slot": 4,
+      "id": 99648,
+      "method": "AddAbilityBlackboard.get_allowedSource",
+      "va": "0x3118d64",
+      "metadata_offset": 34962912
+    },
+    {
+      "concrete": "AddAbilityBlackboard",
+      "slot": 5,
+      "id": 95120,
+      "method": "ActionNode.get_executeCondition",
+      "va": "0x2f64758",
+      "metadata_offset": 34962916
+    },
+    {
+      "concrete": "AddAbilityBlackboard",
+      "slot": 6,
+      "id": 99649,
+      "method": "AddAbilityBlackboard.Execute",
+      "va": "0x3118dcc",
+      "metadata_offset": 34962920
+    },
+    {
+      "concrete": "TriggerSpecifiedAbility",
+      "slot": 4,
+      "id": 99743,
+      "method": "TriggerSpecifiedAbility.get_allowedSource",
+      "va": "0x31227fc",
+      "metadata_offset": 34963832
+    },
+    {
+      "concrete": "TriggerSpecifiedAbility",
+      "slot": 5,
+      "id": 95120,
+      "method": "ActionNode.get_executeCondition",
+      "va": "0x2f64758",
+      "metadata_offset": 34963836
+    },
+    {
+      "concrete": "TriggerSpecifiedAbility",
+      "slot": 6,
+      "id": 99744,
+      "method": "TriggerSpecifiedAbility.Execute",
+      "va": "0x3122864",
+      "metadata_offset": 34963840
+    }
+  ],
+  "condition_enum": {
+    "ALWAYS": {
+      "value": 0,
+      "metadata_offset": 21052325,
+      "byte": 0
+    },
+    "PREVIOUS_SUCCEED": {
+      "value": 1,
+      "metadata_offset": 21052326,
+      "byte": 2
+    },
+    "PREVIOUS_FAILED": {
+      "value": 2,
+      "metadata_offset": 21052327,
+      "byte": 4
+    }
+  },
+  "offsets": {
+    "CheckContainsBuff": {
+      "_targetType": 16,
+      "_buffKeys": 24,
+      "isAND": 32,
+      "_loadFromBlackboard": 33,
+      "_checkBuffSource": 34,
+      "_buffSourceType": 36,
+      "_checkSourceHost": 40,
+      "m_result": 41
+    },
+    "AddAbilityBlackboard": {
+      "_blackboardKeys": 16,
+      "_addBlackboardKey": 24,
+      "_fromOwnerBlackBoard": 32,
+      "_isMinus": 33,
+      "_isLimitValue": 34,
+      "_limitValueKey": 40,
+      "_limitValue": 48,
+      "_abilityName": 56,
+      "_abilityOwnerType": 64,
+      "_isUpdateSelector": 68,
+      "_overwrite": 69
+    },
+    "TriggerSpecifiedAbility": {
+      "_ownerType": 16,
+      "_targetType": 20,
+      "_abilityName": 24,
+      "_checkCanUseAblityFlag": 32,
+      "_triggerStealAttrAbility": 33,
+      "_triggerEnergyBuffAbility": 34,
+      "_triggerProjectileToTileOnceAbilityBySubSelector": 35
+    }
+  },
+  "method_windows": [
+    {
+      "method": "Buff.OnStart",
+      "id": 65148,
+      "address": "0x25e152c",
+      "operands": "ldrb w8, [x19, #0x1f9];cbz w8, #0x25e1548"
+    },
+    {
+      "method": "Buff.OnStart",
+      "id": 65148,
+      "address": "0x25e154c",
+      "operands": "mov w2, #1;mov x0, x19;mov w1, wzr;mov w20, #1;bl #0x25e1088"
+    },
+    {
+      "method": "Buff._RunActions",
+      "id": 65256,
+      "address": "0x25e10b0",
+      "operands": "mov w22, w2;mov w21, w1;mov x20, x0"
+    },
+    {
+      "method": "Buff._RunActions",
+      "id": 65256,
+      "address": "0x25e1190",
+      "operands": "tbz w22, #0, #0x25e11ac;mov x0, x20;bl #0x25d9de8;mov x1, x0;add x0, sp, #0x2d8;mov x2, xzr;bl #0x2640138"
+    },
+    {
+      "method": "Buff._RunActions",
+      "id": 65256,
+      "address": "0x25e12ac",
+      "operands": "ldr x2, [x20, #0xb8];add x3, sp, #0x1e8;mov w1, #1;mov x0, x21;mov x4, xzr;bl #0x316a5d4"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a600",
+      "operands": "mov x19, x3;mov x21, x2;mov w20, w1;mov x22, x0"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a6f0",
+      "operands": "mov w23, wzr;mov w24, #1"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a764",
+      "operands": "cmp w23, w0;b.ge #0x316a8f8"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a7fc",
+      "operands": "ldp x9, x1, [x8, #0x180];blr x9;bics wzr, w20, w0;b.ne #0x316a854;and w1, w24, #1;mov x0, x25;bl #0x316a500;tbz w0, #0, #0x316a8f4"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a834",
+      "operands": "mov x1, x21;mov w2, w20;ldp x9, x4, [x8, #0x1a0];mov x3, x19;blr x9;mov w24, w0;add w23, w23, #1;b #0x316a6f8"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a8f4",
+      "operands": "mov w24, wzr;and w0, w24, #1"
+    },
+    {
+      "method": "ActionUtil.RunActions",
+      "id": 100613,
+      "address": "0x316a914",
+      "operands": "add sp, sp, #0x70;ret"
+    },
+    {
+      "method": "ActionUtil.CheckExecute",
+      "id": 100612,
+      "address": "0x316a51c",
+      "operands": "mov w19, w1;mov x20, x0"
+    },
+    {
+      "method": "ActionUtil.CheckExecute",
+      "id": 100612,
+      "address": "0x316a58c",
+      "operands": "ldp x9, x1, [x8, #0x190];blr x9;cmp w0, #2;b.eq #0x316a5b0;cmp w0, #1;b.eq #0x316a5bc;cbnz w0, #0x316a5b8;mov w19, #1;b #0x316a5bc;eor w19, w19, #1;b #0x316a5bc;mov w19, wzr;and w0, w19, #1"
+    },
+    {
+      "method": "ActionNode.get_executeCondition",
+      "id": 95120,
+      "address": "0x2f647b4",
+      "operands": "mov w0, #1;ldp x21, x20, [sp], #0x20;ret"
+    },
+    {
+      "method": "IfNot.get_executeCondition",
+      "id": 99322,
+      "address": "0x3102e90",
+      "operands": "mov w0, #2;ldp x21, x20, [sp], #0x20;ret"
+    },
+    {
+      "method": "IfNot.Execute",
+      "id": 99323,
+      "address": "0x3102f28",
+      "operands": "mov w0, #1;ldr x24, [sp], #0x40;ret"
+    },
+    {
+      "method": "CheckContainsBuff.Execute",
+      "id": 99106,
+      "address": "0x30f5d0c",
+      "operands": "bl #0x2f648d8"
+    },
+    {
+      "method": "CheckContainsBuff.Execute",
+      "id": 99106,
+      "address": "0x30f5d34",
+      "operands": "bl #0x97a4508;tbz w0, #0, #0x30f5d44;mov w0, wzr;b #0x30f5ecc"
+    },
+    {
+      "method": "CheckContainsBuff.Execute",
+      "id": 99106,
+      "address": "0x30f5d74",
+      "operands": "ldrb w8, [x19, #0x21];mov x21, x0;cbz w8, #0x30f5dd8"
+    },
+    {
+      "method": "CheckContainsBuff.Execute",
+      "id": 99106,
+      "address": "0x30f5de4",
+      "operands": "cbz w9, #0x30f5e58;mov w9, #1;strb w9, [x19, #0x29]"
+    },
+    {
+      "method": "CheckContainsBuff.Execute",
+      "id": 99106,
+      "address": "0x30f5e38",
+      "operands": "bl #0x30f5ee8;and w8, w0, w24;add x22, x22, #1;and w24, w8, #1;cmp x23, x22;strb w24, [x19, #0x29];b.ne #0x30f5e10;b #0x30f5ec0"
+    },
+    {
+      "method": "CheckContainsBuff.Execute",
+      "id": 99106,
+      "address": "0x30f5ec0",
+      "operands": "ldrb w8, [x19, #0x29];cmp w8, #0;cset w0, ne"
+    },
+    {
+      "method": "CheckContainsBuff._CheckContainsBuffInternal",
+      "id": 99107,
+      "address": "0x30f5f80",
+      "operands": "ldrb w8, [x22, #0x22];cbz w8, #0x30f5fcc"
+    },
+    {
+      "method": "CheckContainsBuff._CheckContainsBuffInternal",
+      "id": 99107,
+      "address": "0x30f5fcc",
+      "operands": "cbz x20, #0x30f60d4;mov x0, x20;mov x1, x19"
+    },
+    {
+      "method": "CheckContainsBuff._CheckContainsBuffInternal",
+      "id": 99107,
+      "address": "0x30f5fec",
+      "operands": "b #0x26732bc"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118df0",
+      "operands": "mov x21, x3;mov w22, w2;mov x20, x1;mov x19, x0"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118f1c",
+      "operands": "mov w0, wzr"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118f54",
+      "operands": "bl #0x2674c10"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118f90",
+      "operands": "bl #0x97a4508;tbnz w0, #0, #0x3118f1c"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118fa4",
+      "operands": "bl #0x254edc8;cbz x0, #0x3118f20"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118fd4",
+      "operands": "bl #0x41f49d0;ldr x1, [x19, #0x18];mov v9.16b, v0.16b"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3118ff0",
+      "operands": "bl #0x41f49d0;ldrb w8, [x19, #0x20];cbz w8, #0x3119018;cbz x20, #0x311911c;ldr x1, [x19, #0x18];fmov s0, #1.00000000;mov x0, x20;mov w2, wzr;mov x3, xzr;bl #0x41f49d0"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3119018",
+      "operands": "ldrb w8, [x19, #0x45];mov v8.16b, v0.16b;cbnz w8, #0x31190cc"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3119030",
+      "operands": "cbz w8, #0x3119080"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3119080",
+      "operands": "ldrb w8, [x19, #0x22];fadd s8, s9, s8;cbz w8, #0x31190cc"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x31190cc",
+      "operands": "ldr x1, [x19, #0x10];mov x0, x21;mov v0.16b, v8.16b;mov x2, xzr;bl #0x41f31ac;ldrb w8, [x19, #0x44];cbz w8, #0x3119114"
+    },
+    {
+      "method": "AddAbilityBlackboard.Execute",
+      "id": 99649,
+      "address": "0x3119114",
+      "operands": "mov w0, #1;b #0x3118f20"
+    },
+    {
+      "method": "Blackboard.Assign",
+      "id": 30814,
+      "address": "0x41f3294",
+      "operands": "str s8, [sp, #0x10]"
+    },
+    {
+      "method": "Blackboard.Assign",
+      "id": 30814,
+      "address": "0x41f32e4",
+      "operands": "bl #0x8b8e5d8;cbz w0, #0x41f33c0"
+    },
+    {
+      "method": "Blackboard.Assign",
+      "id": 30814,
+      "address": "0x41f33c0",
+      "operands": "ldur q0, [sp, #8];ldr x8, [sp, #0x18];ldr x3, [x22];add x2, sp, #0x60;mov x0, x19;mov w1, w21;str q0, [sp, #0x60];str x8, [sp, #0x70];bl #0x741eebc;b #0x41f3250"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.Execute",
+      "id": 99744,
+      "address": "0x3122a00",
+      "operands": "bl #0x41f4c7c"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.Execute",
+      "id": 99744,
+      "address": "0x3122a34",
+      "operands": "bl #0x2674c10;mov w8, w0;mov w0, wzr;tbz w8, #0, #0x3122a80"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.Execute",
+      "id": 99744,
+      "address": "0x3122b1c",
+      "operands": "ldrb w8, [x19, #0x22];cbz w8, #0x3122bb4"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.Execute",
+      "id": 99744,
+      "address": "0x3122b78",
+      "operands": "cmp x8, x1;csel x20, x20, xzr, eq"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.Execute",
+      "id": 99744,
+      "address": "0x3122b9c",
+      "operands": "bl #0x97a04d8;tbz w0, #0, #0x3122bb4;cbz x20, #0x3122c54;mov x0, x20;mov x1, xzr;bl #0x2ec9764;ldrb w8, [x19, #0x23];cbz w8, #0x3122c4c"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.Execute",
+      "id": 99744,
+      "address": "0x3122c4c",
+      "operands": "mov w0, #1;b #0x3122a80"
+    },
+    {
+      "method": "EnergyBuffAbility.UpdateEnergy",
+      "id": 92382,
+      "address": "0x2ec9824",
+      "operands": "bl #0x2ec9044;tbnz w0, #0, #0x2ec9b10;ldr x8, [x19, #0x118];cbz x8, #0x2ec9b10"
+    },
+    {
+      "method": "EnergyBuffAbility.UpdateEnergy",
+      "id": 92382,
+      "address": "0x2ec99d8",
+      "operands": "bl #0x25db7cc;mov w20, w0;mov x0, x19;bl #0x2ec8e98;cmp w20, w0;b.ne #0x2ec9b10"
+    },
+    {
+      "method": "EnergyBuffAbility.UpdateEnergy",
+      "id": 92382,
+      "address": "0x2ec9b28",
+      "operands": "add sp, sp, #0x70;ret"
+    },
+    {
+      "method": "CheckContainsBuff.get_allowedSource",
+      "id": 99104,
+      "address": "0x30f5bd4",
+      "operands": "mov w0, #0x3f;ldp x21, x20, [sp], #0x20;ret"
+    },
+    {
+      "method": "IfNot.get_allowedSource",
+      "id": 99321,
+      "address": "0x3102e28",
+      "operands": "mov w0, #0x3f;ldp x21, x20, [sp], #0x20;ret"
+    },
+    {
+      "method": "AddAbilityBlackboard.get_allowedSource",
+      "id": 99648,
+      "address": "0x3118dc0",
+      "operands": "mov w0, #0x3f;ldp x21, x20, [sp], #0x20;ret"
+    },
+    {
+      "method": "TriggerSpecifiedAbility.get_allowedSource",
+      "id": 99743,
+      "address": "0x3122858",
+      "operands": "mov w0, #0x3f;ldp x21, x20, [sp], #0x20;ret"
+    }
+  ],
+  "existing_entry_store_windows": [
+    {
+      "address": "0x741eed0",
+      "operands": "mov w20, w1;mov x21, x2;cmp w8, w1;b.hi #0x741eee8"
+    },
+    {
+      "address": "0x741eee8",
+      "operands": "ldr x8, [x19, #0x10];ldr x9, [x21, #0x10];ldr q0, [x21];str x9, [sp, #0x30];str q0, [sp, #0x20]"
+    },
+    {
+      "address": "0x741ef00",
+      "operands": "ldr q0, [sp, #0x20];ldr x9, [sp, #0x30];str q0, [sp];str x9, [sp, #0x10]"
+    },
+    {
+      "address": "0x741ef14",
+      "operands": "cmp w9, w20;b.ls #0x741ef64;ldr x11, [sp, #0x10];ldr q0, [sp];sxtw x9, w20;mov w10, #0x18;madd x8, x9, x10, x8;add x0, x8, #0x20;mov x1, xzr;str x11, [x8, #0x30];str q0, [x8, #0x20]"
+    }
+  ],
+  "actual_receivers": null,
+  "actual_energy_trajectory": null,
+  "overload_applied": null
+}

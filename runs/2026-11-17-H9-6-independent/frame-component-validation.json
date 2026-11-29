@@ -1,0 +1,21 @@
+{
+  "verification_layer": "component interaction scenarios with synthetic ability outcomes",
+  "game_runtime_validated": false,
+  "complete_battle_simulated": false,
+  "checks": {
+    "free_initial_build_plus_three_extra_attempts": true,
+    "retry_preserves_original_deadline_and_free_build": true,
+    "equal_deadlines_process_later_insertions_first": true,
+    "cancel_notifies_ability_owner_gone_only_removes_request": true,
+    "all_map_builds_before_all_map_explosions": true,
+    "failed_explosion_clears_pending_position_once": true,
+    "native_phase_order_and_pause_without_logic_frame": true,
+    "unknown_mechanism_stops_and_cannot_silently_resume": true,
+    "unverified_stacked_trigger_map_rejected": true
+  },
+  "source_hashes": {
+    "arkengine\\frames.py": "69726281f353fcb635fe5c77c0c2f42fb0c9737de835b8d8fdbf1fda368cf987",
+    "arkengine\\wang.py": "aa647cb38005945fcbf3d9197a353f8914e8a8707396ddb7c1b3a2afdee12cb6",
+    "tools\\verify_frame_components.py": "29608ed8788cc2d0c8ae885d3a77c4a2c7ae8f5d7de5cb3b71048b8bc63dfc05"
+  }
+}

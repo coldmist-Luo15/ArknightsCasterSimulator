@@ -1,0 +1,452 @@
+{
+  "request": "p146-cancel-and-storage-request.json",
+  "request_sha256": "3b8b7a8a54bdf939bc75b405dc319b187080649db780c25675fcef3ad8840b1e",
+  "replay": "p146-cancel-and-storage-replay.json.gz",
+  "replay_sha256": "9e0f5fdf75d1259a917927657eb3771afaa4c09747c7dcaee0efd516acdaf3c8",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "model_seed": 74,
+  "ready": [
+    {
+      "frame": 1531,
+      "observed_windows": [
+        [
+          1530,
+          1533
+        ]
+      ],
+      "within_display_window": true
+    },
+    {
+      "frame": 3993,
+      "observed_windows": [
+        [
+          3991,
+          3993
+        ]
+      ],
+      "within_display_window": true
+    },
+    {
+      "frame": 5797,
+      "observed_windows": [
+        [
+          5797,
+          5799
+        ]
+      ],
+      "within_display_window": true
+    }
+  ],
+  "branches": [
+    {
+      "stop": "horizon",
+      "through": 6560,
+      "kills": 40,
+      "exits": {},
+      "ordinary_events_before_kill_33": [
+        {
+          "observation": "关技后·两颗红弹",
+          "window": [
+            5360,
+            5363
+          ],
+          "frame": 5362,
+          "matches": true
+        },
+        {
+          "observation": "无人机·红主弹和蓝色储能弹",
+          "window": [
+            5447,
+            5450
+          ],
+          "frame": 5448,
+          "matches": true
+        },
+        {
+          "observation": "首次重新储能·左侧红球",
+          "window": [
+            5544,
+            5547
+          ],
+          "frame": 5545,
+          "matches": true
+        },
+        {
+          "observation": "窃贼·普通齐射",
+          "window": [
+            5623,
+            5626
+          ],
+          "frame": 5624,
+          "matches": true
+        },
+        {
+          "observation": "红帽剑士·普通单发",
+          "window": [
+            5714,
+            5717
+          ],
+          "frame": 5715,
+          "matches": true
+        },
+        {
+          "observation": "林面板打开·向蓝门窃贼单发",
+          "window": [
+            5804,
+            5806
+          ],
+          "frame": 5805,
+          "matches": true
+        }
+      ],
+      "attack_at_kill_33": {
+        "target": "w0-f5-a8-n3",
+        "lock_frame": 5882,
+        "target_death": 5894,
+        "resolution": "locked_target_dead_at_release",
+        "resolution_frame": 5895,
+        "next_action": "Attack_Charge",
+        "same_frame_charge": true,
+        "user_observation": "黑键已对窃贼起手，普攻取消，未发出普通弹，随后转身储能。"
+      },
+      "storage_before_last_switch": {
+        "model_gain_frames": [
+          5916,
+          6001,
+          6070
+        ],
+        "model_ordinary_volleys": [
+          {
+            "frame": 6133,
+            "stored": 3,
+            "target": "w0-f5-a13-n0",
+            "first_hit_frames": [
+              6137
+            ],
+            "flight_overlaps_observation": true,
+            "first_hit_within_window": true
+          }
+        ],
+        "observed_windows": {
+          "third_skill_previous_kill_33": [
+            5891,
+            5894
+          ],
+          "first_stored_ball": [
+            5915,
+            5918
+          ],
+          "second_stored_ball": [
+            6001,
+            6006
+          ],
+          "third_stored_ball": [
+            6067,
+            6072
+          ],
+          "ordinary_volley_in_flight": [
+            6129,
+            6134
+          ],
+          "ordinary_volley_hits_axe_while_panel_ready": [
+            6132,
+            6137
+          ],
+          "skill_panel_closed": [
+            6137,
+            6143
+          ]
+        },
+        "all_three_gains_within_windows": true,
+        "three_stored_shots_released_at_axe": true
+      },
+      "shatter_after_kill_34": {
+        "sword": "w0-f5-a1-n1",
+        "selection_frames": [
+          6202
+        ],
+        "surviving_sword_hit_frames": [
+          6202
+        ]
+      },
+      "unaccounted_spawns": [],
+      "unresolved": [],
+      "unsupported_stuns": [],
+      "inconsistent_removals": {},
+      "display_changes": 38,
+      "absolute_verdicts": {
+        "within_display_window": 29,
+        "includes_last_frame_showing_previous_count": 4,
+        "outside_display_window": 5
+      },
+      "outside_display_window": [
+        {
+          "counter": [
+            21,
+            22
+          ],
+          "pts": [
+            1992384,
+            1992928
+          ],
+          "displayed_between": [
+            4895,
+            4898
+          ],
+          "model_deaths": [
+            [
+              4893,
+              4893
+            ]
+          ],
+          "comparison": "outside_display_window",
+          "clock_basis": "independent_spawn_anchors_and_playback_speed",
+          "since_previous_display": {
+            "previous_after": 21,
+            "previous_pts": [
+              1896832,
+              1897360
+            ],
+            "elapsed_logic_frames": [
+              290,
+              295
+            ],
+            "model_elapsed_frames": [
+              292,
+              292
+            ],
+            "comparison": "within_elapsed_window"
+          }
+        },
+        {
+          "counter": [
+            23,
+            24
+          ],
+          "pts": [
+            2217152,
+            2217680
+          ],
+          "displayed_between": [
+            5136,
+            5138
+          ],
+          "model_deaths": [
+            [
+              5133,
+              5133
+            ]
+          ],
+          "comparison": "outside_display_window",
+          "clock_basis": "independent_spawn_anchors_and_playback_speed",
+          "since_previous_display": {
+            "previous_after": 23,
+            "previous_pts": [
+              2159488,
+              2160032
+            ],
+            "elapsed_logic_frames": [
+              60,
+              65
+            ],
+            "model_elapsed_frames": [
+              60,
+              60
+            ],
+            "comparison": "within_elapsed_window"
+          }
+        },
+        {
+          "counter": [
+            24,
+            25
+          ],
+          "pts": [
+            2220880,
+            2221424
+          ],
+          "displayed_between": [
+            5143,
+            5145
+          ],
+          "model_deaths": [
+            [
+              5141,
+              5141
+            ]
+          ],
+          "comparison": "outside_display_window",
+          "clock_basis": "independent_spawn_anchors_and_playback_speed",
+          "since_previous_display": {
+            "previous_after": 24,
+            "previous_pts": [
+              2217152,
+              2217680
+            ],
+            "elapsed_logic_frames": [
+              6,
+              9
+            ],
+            "model_elapsed_frames": [
+              8,
+              8
+            ],
+            "comparison": "within_elapsed_window"
+          }
+        },
+        {
+          "counter": [
+            25,
+            26
+          ],
+          "pts": [
+            2248112,
+            2248640
+          ],
+          "displayed_between": [
+            5194,
+            5196
+          ],
+          "model_deaths": [
+            [
+              5193,
+              5193
+            ]
+          ],
+          "comparison": "outside_display_window",
+          "clock_basis": "independent_spawn_anchors_and_playback_speed",
+          "since_previous_display": {
+            "previous_after": 25,
+            "previous_pts": [
+              2220880,
+              2221424
+            ],
+            "elapsed_logic_frames": [
+              50,
+              53
+            ],
+            "model_elapsed_frames": [
+              52,
+              52
+            ],
+            "comparison": "within_elapsed_window"
+          }
+        },
+        {
+          "counter": [
+            26,
+            27
+          ],
+          "pts": [
+            2248640,
+            2249184
+          ],
+          "displayed_between": [
+            5195,
+            5197
+          ],
+          "model_deaths": [
+            [
+              5194,
+              5194
+            ]
+          ],
+          "comparison": "outside_display_window",
+          "clock_basis": "independent_spawn_anchors_and_playback_speed",
+          "since_previous_display": {
+            "previous_after": 26,
+            "previous_pts": [
+              2248112,
+              2248640
+            ],
+            "elapsed_logic_frames": [
+              0,
+              3
+            ],
+            "model_elapsed_frames": [
+              1,
+              1
+            ],
+            "comparison": "within_elapsed_window"
+          }
+        }
+      ],
+      "outside_elapsed_window": [
+        [
+          38,
+          39
+        ]
+      ]
+    }
+  ],
+  "battle_outcome": {
+    "status": "victory_projected",
+    "through_frame": 6560,
+    "final_life_bounds": [
+      3,
+      3
+    ],
+    "projected_stars": [
+      3
+    ],
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      3,
+      3
+    ],
+    "total_targets": 40,
+    "confirmed_processed_by_scenario": [
+      40
+    ],
+    "last_wave_and_targets_ready_frames": [
+      6495,
+      6495
+    ],
+    "last_enemy_recycle_projection": {
+      "fixed_wait_ticks": 30,
+      "frames": [
+        6523,
+        6524
+      ],
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override"
+      ]
+    },
+    "finish_game_projection": {
+      "frames": [
+        6523,
+        6525
+      ],
+      "within_combat_horizon": true,
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override",
+        "single_ordinary_scheduler_without_after_battle_wave_or_finish_blocker",
+        "nested_coroutines_resume_parent_on_child_completion_without_an_additional_player_loop_delay"
+      ]
+    },
+    "conditions": [
+      "default_mode_no_external_finish_blocker",
+      "ordinary_final_enemies_eventually_recycled",
+      "no_after_battle_plugin_wave"
+    ]
+  },
+  "observed_settlement": {
+    "counter": [
+      40,
+      40
+    ],
+    "life": 3,
+    "stars": 3,
+    "banner_window": [
+      6510,
+      6526
+    ],
+    "source": "settlement-evidence/contact-sheet.jpg"
+  },
+  "banner_and_finish_windows_overlap": true
+}

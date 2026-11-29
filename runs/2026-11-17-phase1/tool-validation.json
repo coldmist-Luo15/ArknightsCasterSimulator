@@ -1,0 +1,43 @@
+{
+  "kind": "phase1_research_tools_only",
+  "tests": [
+    {
+      "command": [
+        "E:\\project\\arkskill\\.venv\\Scripts\\python.exe",
+        "-I",
+        "-X",
+        "utf8",
+        "E:\\project\\arkskill\\tools\\test_inventory_casters.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_real_counts_and_exact_scope (__main__.RealSnapshotTests.test_real_counts_and_exact_scope) ... ok\ntest_real_every_present_ref_resolves (__main__.RealSnapshotTests.test_real_every_present_ref_resolves) ... ok\ntest_real_low_rarity_and_shared_skills_preserved (__main__.RealSnapshotTests.test_real_low_rarity_and_shared_skills_preserved) ... ok\ntest_real_module_and_derived_references (__main__.RealSnapshotTests.test_real_module_and_derived_references) ... ok\ntest_survey_all_existing_gamedata_manifests (__main__.RealSnapshotTests.test_survey_all_existing_gamedata_manifests) ... ok\ntest_commit_response_hash_and_sha (__main__.SnapshotTests.test_commit_response_hash_and_sha) ... ok\ntest_cross_commit_source_rejected (__main__.SnapshotTests.test_cross_commit_source_rejected) ... ok\ntest_duplicate_json_keys_rejected (__main__.SnapshotTests.test_duplicate_json_keys_rejected) ... ok\ntest_hash_mismatch_stops_before_creating_output (__main__.SnapshotTests.test_hash_mismatch_stops_before_creating_output) ... ok\ntest_manifest_commit_mismatch_rejected (__main__.SnapshotTests.test_manifest_commit_mismatch_rejected) ... ok\ntest_missing_and_duplicate_manifest_entries (__main__.SnapshotTests.test_missing_and_duplicate_manifest_entries) ... ok\ntest_output_determinism_and_raw_unchanged (__main__.SnapshotTests.test_output_determinism_and_raw_unchanged) ... ok\ntest_output_inside_source_rejected (__main__.SnapshotTests.test_output_inside_source_rejected) ... ok\ntest_resolved_url_mismatch_rejected (__main__.SnapshotTests.test_resolved_url_mismatch_rejected) ... ok\ntest_blackboard_and_module_token_fields (__main__.SyntheticTests.test_blackboard_and_module_token_fields) ... ok\ntest_full_inventory_no_rarity_shortcut (__main__.SyntheticTests.test_full_inventory_no_rarity_shortcut) ... ok\ntest_missing_fields_nulls_and_unknown_classification (__main__.SyntheticTests.test_missing_fields_nulls_and_unknown_classification) ... ok\ntest_missing_references_are_visible_not_silently_dropped (__main__.SyntheticTests.test_missing_references_are_visible_not_silently_dropped) ... ok\ntest_modules_all_candidates_and_association_mismatch (__main__.SyntheticTests.test_modules_all_candidates_and_association_mismatch) ... ok\ntest_pointer_escaping (__main__.SyntheticTests.test_pointer_escaping) ... ok\ntest_recursive_units_cycles_and_false_display_key (__main__.SyntheticTests.test_recursive_units_cycles_and_false_display_key) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.412s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:\\project\\arkskill\\.venv\\Scripts\\python.exe",
+        "-I",
+        "-X",
+        "utf8",
+        "E:\\project\\arkskill\\tools\\test_inventory_blacksteel.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_exact_category_names_not_fuzzy_match (__main__.InventoryTests.test_exact_category_names_not_fuzzy_match) ... ok\ntest_failed_snapshot_and_wrong_commit_rejected (__main__.InventoryTests.test_failed_snapshot_and_wrong_commit_rejected) ... ok\ntest_hash_checked (__main__.InventoryTests.test_hash_checked) ... ok\ntest_json_pointer_escaping (__main__.InventoryTests.test_json_pointer_escaping) ... ok\ntest_lexical_reference_cycles_terminate (__main__.InventoryTests.test_lexical_reference_cycles_terminate) ... ok\ntest_missing_device_explicitly_reported (__main__.InventoryTests.test_missing_device_explicitly_reported) ... ok\ntest_missing_range_reported_without_default (__main__.InventoryTests.test_missing_range_reported_without_default) ... ok\ntest_missing_skill_explicitly_reported (__main__.InventoryTests.test_missing_skill_explicitly_reported) ... ok\ntest_null_skills_not_interpreted_as_no_abilities (__main__.InventoryTests.test_null_skills_not_interpreted_as_no_abilities) ... ok\ntest_raw_inherited_level_stays_undefined (__main__.InventoryTests.test_raw_inherited_level_stays_undefined) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "command": [
+        "E:\\project\\arkskill\\.venv\\Scripts\\python.exe",
+        "-I",
+        "-X",
+        "utf8",
+        "E:\\project\\arkskill\\tools\\test_extract_video_frames.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_existing_directory_never_overwritten (__main__.VideoTests.test_existing_directory_never_overwritten) ... ok\ntest_first_presentation_frame_at_or_after_request (__main__.VideoTests.test_first_presentation_frame_at_or_after_request) ... ok\ntest_invalid_times_do_not_create_output (__main__.VideoTests.test_invalid_times_do_not_create_output) ... ok\ntest_unreached_time_is_error_not_success (__main__.VideoTests.test_unreached_time_is_error_not_success) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.023s\n\nOK\n"
+    }
+  ],
+  "missing_local_doc_links": [],
+  "game_mechanisms_verified": false
+}

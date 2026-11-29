@@ -1,0 +1,111 @@
+{
+  "library_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "metadata_sha256": "48b712f1664a0a686fd26dfe981da52cc9741899c98e63548f3d76133f10b3fa",
+  "tool_sha256": "6c474fb31faa0ebec4d9c659b346405930008a8453c4c7ad7011d5bdf66cd349",
+  "game_runtime_validated": false,
+  "basis": "Static native instructions plus metadata field offsets and separately extracted serialized configuration",
+  "delay_units": "logical_frames",
+  "serialized_config_sha256": "f6113c8c1b5e78841d1e779a580bce6e14f2674943f1905a281765727e77998c",
+  "delays": {
+    "_stoneBuildDelay": 4,
+    "_tokenStoneExplodeDelay": 30,
+    "_projectileStoneExplodeDelay": 30
+  },
+  "evidence": [
+    {
+      "method": "AddBuildStoneSequence",
+      "listing": "Torappu.Battle.WangStoneTriggerManager.AddBuildStoneSequence-69009.asm",
+      "start": "0x279748c",
+      "end_exclusive": "0x27974bc",
+      "code_sha256": "a9a06c6211b576c917fdd813c1f32812123abdec30724839afe57d0d5c51fe76",
+      "source_spans": [
+        {
+          "virtual_start": "0x279748c",
+          "source_virtual_start": "0x279748c",
+          "source_file_offset": 41514124,
+          "bytes": 48,
+          "xor": 0,
+          "source_sha256": "a9a06c6211b576c917fdd813c1f32812123abdec30724839afe57d0d5c51fe76"
+        }
+      ],
+      "static_interpretation": "Read frame counter, add _stoneBuildDelay as uint32, convert to FP and store deadline."
+    },
+    {
+      "method": "OnTick",
+      "listing": "Torappu.Battle.WangStoneTriggerManager.OnTick-68994.asm",
+      "start": "0x2793a44",
+      "end_exclusive": "0x2793a78",
+      "code_sha256": "2f8ce50695c2349f0c0de4f6873c02f25dbb70c97fc9d48a268ac7b1c35b0d2f",
+      "source_spans": [
+        {
+          "virtual_start": "0x2793a44",
+          "source_virtual_start": "0x2793a44",
+          "source_file_offset": 41499204,
+          "bytes": 52,
+          "xor": 0,
+          "source_sha256": "2f8ce50695c2349f0c0de4f6873c02f25dbb70c97fc9d48a268ac7b1c35b0d2f"
+        }
+      ],
+      "static_interpretation": "Skip build sequence when stored deadline is greater than current logical frame."
+    },
+    {
+      "method": "_UpdateStoneTriggeredData",
+      "listing": "Torappu.Battle.WangStoneTriggerManager._UpdateStoneTriggeredData-69000.asm",
+      "start": "0x2795cc8",
+      "end_exclusive": "0x2795d08",
+      "code_sha256": "520883b31a70f7f838b90795a14889d0967149a7a2de2de38d0c229b0b9ef9b0",
+      "source_spans": [
+        {
+          "virtual_start": "0x2795cc8",
+          "source_virtual_start": "0x2795cc8",
+          "source_file_offset": 41508040,
+          "bytes": 64,
+          "xor": 0,
+          "source_sha256": "520883b31a70f7f838b90795a14889d0967149a7a2de2de38d0c229b0b9ef9b0"
+        }
+      ],
+      "static_interpretation": "Token deadline is current frame plus _tokenStoneExplodeDelay."
+    },
+    {
+      "method": "_UpdateStoneTriggeredData",
+      "listing": "Torappu.Battle.WangStoneTriggerManager._UpdateStoneTriggeredData-69000.asm",
+      "start": "0x2795e54",
+      "end_exclusive": "0x2795e94",
+      "code_sha256": "851595635083db57d732ace681e5f0b4001f5eaa4881da9673007b21f97c20f0",
+      "source_spans": [
+        {
+          "virtual_start": "0x2795e54",
+          "source_virtual_start": "0x2795e54",
+          "source_file_offset": 41508436,
+          "bytes": 64,
+          "xor": 0,
+          "source_sha256": "851595635083db57d732ace681e5f0b4001f5eaa4881da9673007b21f97c20f0"
+        }
+      ],
+      "static_interpretation": "Projectile deadline is current frame plus _projectileStoneExplodeDelay."
+    },
+    {
+      "method": "OnTick",
+      "listing": "Torappu.Battle.WangStoneTriggerManager.OnTick-68994.asm",
+      "start": "0x2793d24",
+      "end_exclusive": "0x2793d64",
+      "code_sha256": "7ddb561ca232589a4d16209cfa0a79a23b736f1cce4d3b1e94b6af5b57fa4680",
+      "source_spans": [
+        {
+          "virtual_start": "0x2793d24",
+          "source_virtual_start": "0x2793d24",
+          "source_file_offset": 41499940,
+          "bytes": 64,
+          "xor": 0,
+          "source_sha256": "7ddb561ca232589a4d16209cfa0a79a23b736f1cce4d3b1e94b6af5b57fa4680"
+        }
+      ],
+      "static_interpretation": "Invoke explosion when stored deadline is no greater than current logical frame."
+    }
+  ],
+  "limits": [
+    "The complete stone state machine is not implemented or tested in game.",
+    "Serialized configuration and APK/hotfix version binding remains unverified.",
+    "The delay starts inside the respective scheduling method, not necessarily at the player click or animation start."
+  ]
+}

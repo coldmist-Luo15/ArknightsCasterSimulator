@@ -1,0 +1,187 @@
+{
+  "base_request": "lin-roll-all-success-request.json",
+  "base_request_sha256": "1fd39939c7f9d09978c5f2591603537b027a54d6516f71efb533889b08bd36a3",
+  "replace_last_lin_button": {
+    "frame": 5815,
+    "phase": "input"
+  },
+  "end_frame": 6560,
+  "ebenholz": {
+    "launch_frame": 6199,
+    "target": "w0-f5-a13-n0",
+    "probe_count": 2,
+    "impact_frames": [
+      6202
+    ],
+    "isolation": "isolated",
+    "minimum_distance_to_another_enemy": 2.4263014793395996,
+    "hp_lower_after_q32": 23041488403450
+  },
+  "lin": {
+    "event": {
+      "frame": 6202,
+      "phase": "OBJECTS",
+      "kind": "lin_s3_shatter",
+      "start_frame": 6202,
+      "receiver_updates": {
+        "w0-f5-a11-n0": {
+          "damage_q32": [
+            10266689594880,
+            10266689594880
+          ],
+          "before_q32": [
+            14973976046080,
+            14973976046080
+          ],
+          "after_q32": [
+            4707286451200,
+            4707286451200
+          ],
+          "kill": "none"
+        }
+      },
+      "device_hits": [],
+      "kill_refresh_possible": false,
+      "stunned_survivors": [
+        "w0-f5-a11-n0"
+      ],
+      "confirmed_stuns": [
+        {
+          "instance_id": "w0-f5-a11-n0",
+          "frame": 6202,
+          "duration_ticks": 31,
+          "motion_source": "bombardier"
+        }
+      ]
+    }
+  },
+  "lifecycle": {
+    "through": 6501,
+    "stop": "lin_conditional_shatter_or_receiver_object_order",
+    "exits": [],
+    "unresolved": [],
+    "kills": 40,
+    "late_deaths": [
+      {
+        "instance": "w0-f5-a8-n3",
+        "enemy": "enemy_1354_eghost_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 5894,
+        "finished_by_frame": 5894,
+        "scheduler_killed_by_frame": 5894
+      },
+      {
+        "instance": "w0-f5-a10-n0",
+        "enemy": "enemy_1359_ekulsr_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6194,
+        "finished_by_frame": 6194,
+        "scheduler_killed_by_frame": 6194
+      },
+      {
+        "instance": "w0-f5-a11-n0",
+        "enemy": "enemy_1359_ekulsr_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6254,
+        "finished_by_frame": 6254,
+        "scheduler_killed_by_frame": 6254
+      },
+      {
+        "instance": "w0-f5-a1-n1",
+        "enemy": "enemy_1353_esabr_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6314,
+        "finished_by_frame": 6314,
+        "scheduler_killed_by_frame": 6314
+      },
+      {
+        "instance": "w0-f5-a13-n0",
+        "enemy": "enemy_1357_erob_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6323,
+        "finished_by_frame": 6323,
+        "scheduler_killed_by_frame": 6323
+      },
+      {
+        "instance": "w0-f5-a3-n1",
+        "enemy": "enemy_1353_esabr_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6323,
+        "finished_by_frame": 6323,
+        "scheduler_killed_by_frame": 6323
+      },
+      {
+        "instance": "w0-f5-a12-n0",
+        "enemy": "enemy_1357_erob_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6450,
+        "finished_by_frame": 6450,
+        "scheduler_killed_by_frame": 6450
+      },
+      {
+        "instance": "w0-f5-a4-n0",
+        "enemy": "enemy_1353_esabr_2",
+        "reason": "hp_zero",
+        "first_possible_frame": 6450,
+        "finished_by_frame": 6494,
+        "scheduler_killed_by_frame": 6494
+      }
+    ]
+  },
+  "outcome": {
+    "status": "victory_projected",
+    "through_frame": 6501,
+    "final_life_bounds": [
+      3,
+      3
+    ],
+    "projected_stars": [
+      3
+    ],
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      3,
+      3
+    ],
+    "total_targets": 40,
+    "confirmed_processed_by_scenario": [
+      40
+    ],
+    "last_wave_and_targets_ready_frames": [
+      6451,
+      6495
+    ],
+    "last_enemy_recycle_projection": {
+      "fixed_wait_ticks": 30,
+      "frames": [
+        6479,
+        6524
+      ],
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override"
+      ]
+    },
+    "finish_game_projection": {
+      "frames": [
+        6479,
+        6525
+      ],
+      "within_combat_horizon": false,
+      "conditions": [
+        "v079_default_enemy_delay_and_active_battle_pool",
+        "continuous_fixed_battle_updates",
+        "no_enemy_recycle_or_scheduler_override",
+        "single_ordinary_scheduler_without_after_battle_wave_or_finish_blocker",
+        "nested_coroutines_resume_parent_on_child_completion_without_an_additional_player_loop_delay"
+      ]
+    },
+    "conditions": [
+      "default_mode_no_external_finish_blocker",
+      "ordinary_final_enemies_eventually_recycled",
+      "no_after_battle_plugin_wave"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "enemy": "enemy_1359_ekulsr_2",
+  "stage": "act28side_ex07",
+  "attack_radius": 2.6,
+  "selector": {
+    "_targetSide": 2,
+    "_targetMotion": 1,
+    "_targetCategory": 1
+  },
+  "trigger": {
+    "_keepTarget": 0,
+    "_minTargetNum": 1,
+    "_overrideSearchTargetTick": -1
+  },
+  "ability": {
+    "_animKey": "Attack",
+    "_waitForAttackEvent": 1,
+    "_projectileKey": "projectile_enemy_ekulsr",
+    "_atkScale": 0.5,
+    "_damageType": 1
+  },
+  "animation": {
+    "name": "Attack",
+    "duration": 2,
+    "on_attack": 1.0333333015441895,
+    "playback_speed": 1.0,
+    "skeleton_sha256": "1e10c7d4ef3cead709f5a9bfcdb4ccf43e45c871505306da0f8034d575f4e2ac",
+    "skeleton_bundle": {
+      "archive": "refs_arts_enm_art_14.dat",
+      "member": "refs/arts/enm_art_14.ab",
+      "sha256": "ea4bbf07afd26a054d1f64dd57cd655fae0f5a103e20ede27ca5ba43cb919b3d",
+      "official_md5": "6379bd3913c9c6db62df4f024b25530f",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    }
+  },
+  "energy": {
+    "initial": 25.0,
+    "drain_period": 5.0,
+    "change": -1.0
+  },
+  "native_evidence": "runs/2026-11-19-device-timeline/native.json",
+  "projectile": {
+    "speed": 5.0,
+    "size": {
+      "x": 3.0,
+      "y": 3.0
+    },
+    "attack_scale": 0.5,
+    "factor_per_energy_stack": 0.1,
+    "source_at_hit": true
+  },
+  "selector_components": [
+    "Transform",
+    "CircleRange",
+    "CircleCollider2D",
+    "AdvancedSelector",
+    "SelectorTrigger"
+  ],
+  "key_update_count": 32,
+  "cast_updates": 60,
+  "cooldown_updates": 135,
+  "operator_bodies": {
+    "char_4080_lin": {
+      "body": {
+        "m_Radius": 0.25,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_Enabled": 1
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "base_taunt": 0
+    },
+    "char_4046_ebnhlz": {
+      "body": {
+        "m_Radius": 0.25,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "m_Enabled": 1
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "base_taunt": 0
+    }
+  },
+  "native_collision_and_hatred": {
+    "circle_query": {
+      "0x2a1cdec": "b #0x9b9b62c",
+      "0x2a1bdf8": "bl #0x2a1b310",
+      "0x2a1b33c": "bl #0x9b9b5f0",
+      "0x2a1b354": "bl #0x9b50294",
+      "0x2a1be58": "bl #0x6665928",
+      "0x2a1becc": "cbz w8, #0x2a1bfbc",
+      "0x2a1bfd0": "bl #0x9b4e6ac",
+      "0x2a1c024": "bl #0x9b9a2f0"
+    },
+    "operator_hatred": {
+      "0x2ae122c": "bl #0x266d70c",
+      "0x2ae1230": "str x0, [x19, #0x398]",
+      "0x2ae14ec": "add w9, w9, #1",
+      "0x2ae14f8": "bl #0x2ae81b4",
+      "0x2ae82a0": "ldr x21, [x19, #0x398]",
+      "0x2ae82cc": "bl #0x98a6ee4",
+      "0x2ae82dc": "bl #0x98a6d98",
+      "0x2ae8334": "bl #0x274d974",
+      "0x2ae8364": "str x0, [x19, #0x390]",
+      "0x2adca14": "ldr x0, [x19, #0x390]"
+    }
+  },
+  "mechanism_reference": "https://prts.wiki/w/作战机制#碰撞体积与位置识别",
+  "priority_reference": "https://prts.wiki/w/作战机制#索敌的概念",
+  "native_addresses": {
+    "owner_position": "0x2ac4508 -> 0x2ac4524 -> 0x2a79b94",
+    "first_poll": "0x2b15ae0 -> 0x2b221bc -> 0x2ac44c0",
+    "no_bounds_marker": "0x2a1be58 GetComponent<CircleColliderOverlapFixed>, 0x2a1becc -> 0x2a1bfd0",
+    "overlap": "0x2a1c024 Physics2D.OverlapCircleNonAlloc",
+    "attack_entry": "0x2b15aec -> 0x2b1644c",
+    "cast_duration": "0x2ff4e34 -> 0x2ff4e40 -> 0x2ff3db8",
+    "ignore_for_sp": "0x316b9e8 -> 0x2b7cc08 -> 0x292dd64 -> 0x292d96c",
+    "move_after_cast": "0x2b169c4 -> 0x2b169e0",
+    "move_enter_animation": "0x2b157fc",
+    "ready_before_selector": "0x2b22180 -> 0x2b22188 -> 0x2b2218c -> 0x2b22194"
+  },
+  "scope": "同版模板、烘焙、基础炮弹及静态索敌绑定。实际开火帧仍取决于炮手的接敌前轨迹。"
+}

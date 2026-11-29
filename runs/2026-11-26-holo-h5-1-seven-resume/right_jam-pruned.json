@@ -1,0 +1,29 @@
+{
+  "frame": 7119,
+  "operator_id": "char_1046_sbell2",
+  "source": "w0-f9-a5-n0",
+  "next_required_frame": 7150,
+  "job": "控住第九片段的上路",
+  "enemy_attack": {
+    "frame": 7108,
+    "kind": "enemy_attack_start",
+    "source": "w0-f9-a5-n0",
+    "enemy": "enemy_1041_lazerd",
+    "attack": "spell",
+    "targets": [
+      "char_1046_sbell2"
+    ],
+    "release_frame": 7115,
+    "ready_frame": 7173
+  },
+  "hit": {
+    "frame": 7119,
+    "kind": "enemy_spell_hit",
+    "source": "w0-f9-a5-n0",
+    "operator_id": "char_1046_sbell2",
+    "hp_after": 0.0,
+    "damage": 1344.1999699547887
+  },
+  "ready_again": 10795,
+  "kills": 23
+}

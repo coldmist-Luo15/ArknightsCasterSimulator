@@ -1,0 +1,58 @@
+{
+  "description": "普通 CV-EX-7 满潜费用基线，采用参考录像所见的变奏、Y 三级与三技能专三",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input"
+  },
+  "actions": [
+    {
+      "when": "first_affordable",
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT"
+    }
+  ],
+  "end_frame": 700,
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    390,
+    391,
+    419,
+    420,
+    659,
+    660,
+    688,
+    689,
+    690,
+    691
+  ]
+}

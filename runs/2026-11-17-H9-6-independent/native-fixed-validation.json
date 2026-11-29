@@ -1,0 +1,51 @@
+{
+  "library_sha256": "53c12224664f6fd4265905d12f5aaf74e315bc76584a5399d68c68defee14d2b",
+  "unicorn_version": "2.1.4",
+  "seed": 171117,
+  "random_samples_per_operation": 10000,
+  "verification_layer": "APK arithmetic leaf bytes executed in ARM64 emulation",
+  "game_runtime_validated": false,
+  "operations": [
+    {
+      "name": "add",
+      "cases": 10256,
+      "mismatches": 0,
+      "method_id": 220487,
+      "address": "0x9510114",
+      "code_sha256": "3d9196547eedaf90d031812ea65483677b81385d4e271093dd9e423d0aca43e9"
+    },
+    {
+      "name": "sub",
+      "cases": 10256,
+      "mismatches": 0,
+      "method_id": 220490,
+      "address": "0x95101ac",
+      "code_sha256": "8338d9b0c902e7b5315732265201b8e2b593edfa3a32f39c338f7a10d78117ea"
+    },
+    {
+      "name": "mul",
+      "cases": 10256,
+      "mismatches": 0,
+      "method_id": 220494,
+      "address": "0x9510260",
+      "code_sha256": "088da1eaf7abb845fc58d2748de99826f2db8f80e1bded7e64dbf7f4834ee602"
+    },
+    {
+      "name": "from_int",
+      "cases": 10016,
+      "mismatches": 0,
+      "method_id": 220519,
+      "address": "0x9510e6c",
+      "code_sha256": "f69f807f92d8b958cab3f922d9bdfeb3cc088dcaed4d1a1b56f3ed5e49fa4c12"
+    }
+  ],
+  "source_hashes": {
+    "arkengine\\fixed.py": "9c3c725195e26705d016b1f7804d66b8232f642411c315bce35b8b441cba6232",
+    "tools\\verify_native_fixed.py": "9d571eb2a0ad9e3a0b067debdb3fdb23965da26e3b2f408c854613ebe14f6471"
+  },
+  "limits": [
+    "symbol mapping uses method counts and needs further binding confirmation",
+    "only add/sub/mul/integer conversion; no division or floating conversion coverage",
+    "native game execution, hotfix overrides, and battle-level use are not validated"
+  ]
+}

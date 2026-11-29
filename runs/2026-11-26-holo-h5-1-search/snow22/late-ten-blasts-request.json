@@ -1,0 +1,287 @@
+{
+  "scene_model": "caster_combat",
+  "stage_id": "level_recalrune_01-03",
+  "squad": [
+    {
+      "operator": "谬因",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator": "艾雅法拉",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator": "逻各斯",
+      "skill": 3,
+      "module": "D"
+    },
+    {
+      "operator": "圣聆初雪",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator": "荒芜拉普兰德",
+      "skill": 1,
+      "module": "X"
+    },
+    {
+      "operator": "莫斯提马",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator": "玛露西尔",
+      "skill": 3,
+      "module": "Y"
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN",
+      "frame": 272,
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "kind": "skill",
+      "frame": 800,
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "kind": "deploy",
+      "row": 4,
+      "col": 4,
+      "direction": "RIGHT",
+      "frame": 934,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "kind": "deploy",
+      "row": 2,
+      "col": 5,
+      "direction": "UP",
+      "frame": 1505,
+      "operator_id": "char_4133_logos"
+    },
+    {
+      "kind": "skill",
+      "frame": 1592,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "kind": "deploy",
+      "row": 5,
+      "col": 4,
+      "direction": "LEFT",
+      "frame": 2110,
+      "operator_id": "char_1038_whitw2"
+    },
+    {
+      "kind": "skill",
+      "frame": 2170,
+      "operator_id": "char_4133_logos"
+    },
+    {
+      "kind": "deploy",
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT",
+      "frame": 2890,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 7,
+      "direction": "DOWN",
+      "relay": "east",
+      "frame": 2990,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "skill",
+      "frame": 3110,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 1200,
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "kind": "deploy",
+      "row": 4,
+      "col": 8,
+      "direction": "LEFT",
+      "frame": 3960,
+      "operator_id": "char_213_mostma"
+    },
+    {
+      "kind": "deploy",
+      "row": 3,
+      "col": 8,
+      "direction": "LEFT",
+      "frame": 4880,
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "kind": "skill",
+      "frame": 4610,
+      "operator_id": "char_213_mostma"
+    },
+    {
+      "kind": "skill",
+      "frame": 5185,
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN",
+      "relay": "center",
+      "frame": 4470,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "skill",
+      "frame": 5140,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 3,
+      "col": 6,
+      "direction": "RIGHT",
+      "relay": "line2",
+      "frame": 5150,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN",
+      "relay": "pivot",
+      "frame": 5143,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 2676,
+      "operator_id": "char_1038_whitw2"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 2834,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 3148,
+      "operator_id": "char_4133_logos"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 6211,
+      "operator_id": "char_180_amgoat"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 6287,
+      "operator_id": "char_213_mostma"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 6414,
+      "operator_id": "char_4229_aphris"
+    },
+    {
+      "kind": "deploy",
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT",
+      "frame": 6415,
+      "operator_id": "char_4141_marcil"
+    },
+    {
+      "kind": "skill",
+      "frame": 6550,
+      "operator_id": "char_4141_marcil"
+    },
+    {
+      "kind": "deploy",
+      "row": 4,
+      "col": 8,
+      "direction": "LEFT",
+      "frame": 6735,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "kind": "skill",
+      "frame": 7125,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "kind": "deploy",
+      "row": 4,
+      "col": 8,
+      "direction": "LEFT",
+      "frame": 6825,
+      "operator_id": "char_4133_logos"
+    },
+    {
+      "kind": "skill",
+      "frame": 7280,
+      "operator_id": "char_4133_logos"
+    },
+    {
+      "kind": "deploy",
+      "row": 3,
+      "col": 8,
+      "direction": "UP",
+      "frame": 6986,
+      "operator_id": "char_1038_whitw2"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 6747,
+      "operator_id": "char_1046_sbell2"
+    },
+    {
+      "kind": "withdraw",
+      "frame": 6998,
+      "operator_id": "char_1038_whitw2"
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "recal_rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_b",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_squadnum_2",
+    "char_exclude_tavasn_3"
+  ],
+  "battle_random_seed": 0
+}

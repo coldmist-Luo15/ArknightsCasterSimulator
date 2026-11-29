@@ -1,0 +1,81 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "image": "late-panel-eben-shots.jpg",
+  "crop": [
+    308,
+    226,
+    668,
+    405
+  ],
+  "spawn_anchor": {
+    "instance": "w0-f5-a4-n0",
+    "enemy": "enemy_1353_esabr_2",
+    "route": 15,
+    "row": 6,
+    "col": 2,
+    "native_birth_frame": 5953,
+    "pts": [
+      2810816,
+      2811344
+    ],
+    "signal": "左上右门最后一个混混地影，下一画面出现身体"
+  },
+  "shots": [
+    {
+      "displayed_count_after": 37,
+      "launch_first_visible_pts": [
+        2932000,
+        2932528
+      ],
+      "impact_first_visible_pts": [
+        2933056,
+        2933600
+      ],
+      "estimated_launch": [
+        6342.442,
+        6357.148
+      ],
+      "estimated_impact": [
+        6346.402,
+        6361.168
+      ],
+      "elapsed_to_impact": [
+        1.98,
+        6.0
+      ]
+    },
+    {
+      "displayed_count_after": 39,
+      "launch_first_visible_pts": [
+        2958688,
+        2959216
+      ],
+      "impact_first_visible_pts": [
+        2961360,
+        2961888
+      ],
+      "estimated_launch": [
+        6442.522,
+        6457.228
+      ],
+      "estimated_impact": [
+        6452.542,
+        6467.248
+      ],
+      "elapsed_to_impact": [
+        8.04,
+        12.0
+      ]
+    }
+  ],
+  "relative_launch_interval": [
+    98.1,
+    102.06
+  ],
+  "relative_impact_interval": [
+    104.1,
+    108.12
+  ],
+  "scope": "黑键杖前首次看见蓝弹飞出，近处斧手与右列斧手分别出现蓝色命中环时计数转 37、39。出弹和命中各存最后前态、首张可见；飞行长度包含显示采样误差。"
+}

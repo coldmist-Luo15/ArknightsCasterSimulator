@@ -1,0 +1,614 @@
+{
+  "开局、时钟、输入与结算": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65588,
+      "method": "StartGame",
+      "token": "0x6010035",
+      "metadata_offset": 13037160
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65644,
+      "method": "ManualFrameTick",
+      "token": "0x601006d",
+      "metadata_offset": 13038952
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65807,
+      "method": "OnTick",
+      "token": "0x6010110",
+      "metadata_offset": 13044168
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65789,
+      "method": "_UpdatePlayerOrReplayInput",
+      "token": "0x60100fe",
+      "metadata_offset": 13043592
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65590,
+      "method": "FinishGame",
+      "token": "0x6010037",
+      "metadata_offset": 13037224
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10878,
+      "namespace": "Torappu.Battle",
+      "type": "ObjectManager",
+      "method_id": 72256,
+      "method": "Register",
+      "token": "0x6011a41",
+      "metadata_offset": 13250536
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10878,
+      "namespace": "Torappu.Battle",
+      "type": "ObjectManager",
+      "method_id": 72259,
+      "method": "OnFixedUpdate",
+      "token": "0x6011a44",
+      "metadata_offset": 13250632
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10878,
+      "namespace": "Torappu.Battle",
+      "type": "ObjectManager",
+      "method_id": 72260,
+      "method": "OnLateFixedUpdate",
+      "token": "0x6011a45",
+      "metadata_offset": 13250664
+    }
+  ],
+  "关卡调度、地形、移动与阻挡": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11021,
+      "namespace": "Torappu.Battle",
+      "type": "Scheduler",
+      "method_id": 73267,
+      "method": "Init",
+      "token": "0x6011e34",
+      "metadata_offset": 13282888
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11021,
+      "namespace": "Torappu.Battle",
+      "type": "Scheduler",
+      "method_id": 73270,
+      "method": "UpdateWaves",
+      "token": "0x6011e37",
+      "metadata_offset": 13282984
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11021,
+      "namespace": "Torappu.Battle",
+      "type": "Scheduler",
+      "method_id": 73287,
+      "method": "FinishCurrentWave",
+      "token": "0x6011e48",
+      "metadata_offset": 13283528
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10759,
+      "namespace": "Torappu.Battle",
+      "type": "Map",
+      "method_id": 71175,
+      "method": "GenerateRuntimeRoute",
+      "token": "0x6011608",
+      "metadata_offset": 13215944
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10759,
+      "namespace": "Torappu.Battle",
+      "type": "Map",
+      "method_id": 71176,
+      "method": "GenerateRuntimeRoute",
+      "token": "0x6011609",
+      "metadata_offset": 13215976
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10759,
+      "namespace": "Torappu.Battle",
+      "type": "Map",
+      "method_id": 71177,
+      "method": "GenerateRuntimeRoute",
+      "token": "0x601160a",
+      "metadata_offset": 13216008
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10759,
+      "namespace": "Torappu.Battle",
+      "type": "Map",
+      "method_id": 71146,
+      "method": "CheckPassable",
+      "token": "0x60115eb",
+      "metadata_offset": 13215016
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10802,
+      "namespace": "Torappu.Battle",
+      "type": "Route",
+      "method_id": 71512,
+      "method": "WalkAlongPath",
+      "token": "0x6011759",
+      "metadata_offset": 13226728
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10802,
+      "namespace": "Torappu.Battle",
+      "type": "Route",
+      "method_id": 71517,
+      "method": "CheckReached",
+      "token": "0x601175e",
+      "metadata_offset": 13226888
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10802,
+      "namespace": "Torappu.Battle",
+      "type": "Route",
+      "method_id": 71518,
+      "method": "CheckReached",
+      "token": "0x601175f",
+      "metadata_offset": 13226920
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10802,
+      "namespace": "Torappu.Battle",
+      "type": "Route",
+      "method_id": 71519,
+      "method": "CheckReached",
+      "token": "0x6011760",
+      "metadata_offset": 13226952
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10802,
+      "namespace": "Torappu.Battle",
+      "type": "Route",
+      "method_id": 71504,
+      "method": "GetDistToFinal",
+      "token": "0x6011751",
+      "metadata_offset": 13226472
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10802,
+      "namespace": "Torappu.Battle",
+      "type": "Route",
+      "method_id": 71505,
+      "method": "GetDistToFinal",
+      "token": "0x6011752",
+      "metadata_offset": 13226504
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11560,
+      "namespace": "Torappu.Battle",
+      "type": "BlockManager",
+      "method_id": 78511,
+      "method": "UpdateBlockees",
+      "token": "0x60132b0",
+      "metadata_offset": 13450696
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11560,
+      "namespace": "Torappu.Battle",
+      "type": "BlockManager",
+      "method_id": 78509,
+      "method": "SearchBlockee",
+      "token": "0x60132ae",
+      "metadata_offset": 13450632
+    }
+  ],
+  "单位入场、退场与复活": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11492,
+      "namespace": "Torappu.Battle",
+      "type": "Character",
+      "method_id": 77258,
+      "method": "CheckBuildable",
+      "token": "0x6012dcb",
+      "metadata_offset": 13410600
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11492,
+      "namespace": "Torappu.Battle",
+      "type": "Character",
+      "method_id": 77244,
+      "method": "BuildAt",
+      "token": "0x6012dbd",
+      "metadata_offset": 13410152
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11492,
+      "namespace": "Torappu.Battle",
+      "type": "Character",
+      "method_id": 77247,
+      "method": "Born",
+      "token": "0x6012dc0",
+      "metadata_offset": 13410248
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11492,
+      "namespace": "Torappu.Battle",
+      "type": "Character",
+      "method_id": 77289,
+      "method": "FinishWithReason",
+      "token": "0x6012dea",
+      "metadata_offset": 13411592
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11492,
+      "namespace": "Torappu.Battle",
+      "type": "Character",
+      "method_id": 77285,
+      "method": "DoReborn",
+      "token": "0x6012de6",
+      "metadata_offset": 13411464
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11539,
+      "namespace": "Torappu.Battle",
+      "type": "Enemy",
+      "method_id": 77737,
+      "method": "Born",
+      "token": "0x6012faa",
+      "metadata_offset": 13425928
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11539,
+      "namespace": "Torappu.Battle",
+      "type": "Enemy",
+      "method_id": 77746,
+      "method": "CheckBlockable",
+      "token": "0x6012fb3",
+      "metadata_offset": 13426216
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11539,
+      "namespace": "Torappu.Battle",
+      "type": "Enemy",
+      "method_id": 77803,
+      "method": "DoFakeDeath",
+      "token": "0x6012fec",
+      "metadata_offset": 13428040
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11539,
+      "namespace": "Torappu.Battle",
+      "type": "Enemy",
+      "method_id": 77804,
+      "method": "DoReborn",
+      "token": "0x6012fed",
+      "metadata_offset": 13428072
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11604,
+      "namespace": "Torappu.Battle",
+      "type": "Unit",
+      "method_id": 79000,
+      "method": "AttachCommonAbilities",
+      "token": "0x6013499",
+      "metadata_offset": 13466344
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11604,
+      "namespace": "Torappu.Battle",
+      "type": "Unit",
+      "method_id": 78989,
+      "method": "GatherAbilities",
+      "token": "0x601348e",
+      "metadata_offset": 13465992
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11604,
+      "namespace": "Torappu.Battle",
+      "type": "Unit",
+      "method_id": 78986,
+      "method": "GatherBuffs",
+      "token": "0x601348b",
+      "metadata_offset": 13465896
+    }
+  ],
+  "卡片、部署与资源": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10277,
+      "namespace": "Torappu.Battle",
+      "type": "Deck",
+      "method_id": 66768,
+      "method": "FindCardById",
+      "token": "0x60104d1",
+      "metadata_offset": 13074920
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10277,
+      "namespace": "Torappu.Battle",
+      "type": "Deck",
+      "method_id": 66783,
+      "method": "OnCardSpawn",
+      "token": "0x60104e0",
+      "metadata_offset": 13075400
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10277,
+      "namespace": "Torappu.Battle",
+      "type": "Deck",
+      "method_id": 66778,
+      "method": "OnCardRecycle",
+      "token": "0x60104db",
+      "metadata_offset": 13075240
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10187,
+      "namespace": "Torappu.Battle",
+      "type": "BattleCostManager",
+      "method_id": 65901,
+      "method": "InitCostForSide",
+      "token": "0x601016e",
+      "metadata_offset": 13047176
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10187,
+      "namespace": "Torappu.Battle",
+      "type": "BattleCostManager",
+      "method_id": 65900,
+      "method": "UpdateCost",
+      "token": "0x601016d",
+      "metadata_offset": 13047144
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10187,
+      "namespace": "Torappu.Battle",
+      "type": "BattleCostManager",
+      "method_id": 65886,
+      "method": "IsCostEnough",
+      "token": "0x601015f",
+      "metadata_offset": 13046696
+    }
+  ],
+  "技能、目标选择与攻击": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10010,
+      "namespace": "Torappu.Battle",
+      "type": "Ability",
+      "method_id": 64020,
+      "method": "UpdateSelector",
+      "token": "0x600fa15",
+      "metadata_offset": 12986984
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10010,
+      "namespace": "Torappu.Battle",
+      "type": "Ability",
+      "method_id": 64027,
+      "method": "CastToTarget",
+      "token": "0x600fa1c",
+      "metadata_offset": 12987208
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10010,
+      "namespace": "Torappu.Battle",
+      "type": "Ability",
+      "method_id": 64067,
+      "method": "StartCastingInternal",
+      "token": "0x600fa44",
+      "metadata_offset": 12988488
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10010,
+      "namespace": "Torappu.Battle",
+      "type": "Ability",
+      "method_id": 64048,
+      "method": "GatherActionNodes",
+      "token": "0x600fa31",
+      "metadata_offset": 12987880
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11065,
+      "namespace": "Torappu.Battle",
+      "type": "CastSkill",
+      "method_id": 74098,
+      "method": "IsAvailable",
+      "token": "0x6012173",
+      "metadata_offset": 13309480
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11065,
+      "namespace": "Torappu.Battle",
+      "type": "CastSkill",
+      "method_id": 74113,
+      "method": "UseSkill",
+      "token": "0x6012182",
+      "metadata_offset": 13309960
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 11065,
+      "namespace": "Torappu.Battle",
+      "type": "CastSkill",
+      "method_id": 74112,
+      "method": "OnCastFinish",
+      "token": "0x6012181",
+      "metadata_offset": 13309928
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10907,
+      "namespace": "Torappu.Battle",
+      "type": "Projectile",
+      "method_id": 72548,
+      "method": "OnProjectileBorn",
+      "token": "0x6011b65",
+      "metadata_offset": 13259880
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10907,
+      "namespace": "Torappu.Battle",
+      "type": "Projectile",
+      "method_id": 72534,
+      "method": "DealHitTarget",
+      "token": "0x6011b57",
+      "metadata_offset": 13259432
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10907,
+      "namespace": "Torappu.Battle",
+      "type": "Projectile",
+      "method_id": 72549,
+      "method": "OnProjectileStop",
+      "token": "0x6011b66",
+      "metadata_offset": 13259912
+    }
+  ],
+  "状态、能力与衍生单位": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10208,
+      "namespace": "Torappu.Battle",
+      "type": "Buff",
+      "method_id": 66104,
+      "method": "Trigger",
+      "token": "0x6010239",
+      "metadata_offset": 13053672
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10208,
+      "namespace": "Torappu.Battle",
+      "type": "Buff",
+      "method_id": 66131,
+      "method": "OnTick",
+      "token": "0x6010254",
+      "metadata_offset": 13054536
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10208,
+      "namespace": "Torappu.Battle",
+      "type": "Buff",
+      "method_id": 66261,
+      "method": "FinishDerivedBuff",
+      "token": "0x60102d6",
+      "metadata_offset": 13058696
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65771,
+      "method": "CreateAndInitGlobalBuff",
+      "token": "0x60100ec",
+      "metadata_offset": 13043016
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65683,
+      "method": "CreateToken",
+      "token": "0x6010094",
+      "metadata_offset": 13040200
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65688,
+      "method": "CreateProjectile",
+      "token": "0x6010099",
+      "metadata_offset": 13040360
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65689,
+      "method": "CreateProjectile",
+      "token": "0x601009a",
+      "metadata_offset": 13040392
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65680,
+      "method": "CreateEnemy",
+      "token": "0x6010091",
+      "metadata_offset": 13040104
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "type_id": 10186,
+      "namespace": "Torappu.Battle",
+      "type": "BattleController",
+      "method_id": 65681,
+      "method": "CreateEnemy",
+      "token": "0x6010092",
+      "metadata_offset": 13040136
+    }
+  ]
+}

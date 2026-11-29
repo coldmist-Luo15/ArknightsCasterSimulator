@@ -1,0 +1,230 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "slots": {
+    "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+    "entries": [
+      {
+        "type": "Character",
+        "type_id": 11492,
+        "slot": 186,
+        "entry_offset": "0xce0",
+        "target": "Unit.OnSwitchMode",
+        "method_id": 79021
+      },
+      {
+        "type": "Character",
+        "type_id": 11492,
+        "slot": 150,
+        "entry_offset": "0xaa0",
+        "target": "Character.get_attack",
+        "method_id": 77158
+      },
+      {
+        "type": "Character",
+        "type_id": 11492,
+        "slot": 145,
+        "entry_offset": "0xa50",
+        "target": "Character.get_defaultMode",
+        "method_id": 77138
+      },
+      {
+        "type": "AttackState",
+        "type_id": 11479,
+        "slot": 11,
+        "entry_offset": "0x1f0",
+        "target": "AttackState.OnExit",
+        "method_id": 77508
+      },
+      {
+        "type": "MultiChargeRangedAttack",
+        "type_id": 13330,
+        "slot": 38,
+        "entry_offset": "0x3a0",
+        "target": "Ability.InterruptIfNot",
+        "method_id": 64030
+      },
+      {
+        "type": "MultiChargeRangedAttack",
+        "type_id": 13330,
+        "slot": 55,
+        "entry_offset": "0x4b0",
+        "target": "MultiChargeRangedAttack.OnCastEnd",
+        "method_id": 92666
+      },
+      {
+        "type": "MultiChargeRangedAttack",
+        "type_id": 13330,
+        "slot": 69,
+        "entry_offset": "0x590",
+        "target": "RangedAttack.ClearProjectile",
+        "method_id": 92844
+      },
+      {
+        "type": "Enemy",
+        "type_id": 11539,
+        "slot": 40,
+        "entry_offset": "0x3c0",
+        "target": "Entity.get_alive",
+        "method_id": 67353
+      },
+      {
+        "type": "MultiChargeRangedAttack",
+        "type_id": 13330,
+        "slot": 78,
+        "entry_offset": "0x620",
+        "target": "MultiChargeRangedAttack.OnCastOnTarget",
+        "method_id": 92663
+      }
+    ]
+  },
+  "config": {
+    "mode": 2.0,
+    "mode_buff": "ebnhlz_s_3[mode]",
+    "nodes": {
+      "0": {
+        "_modeIndex": 1,
+        "_loadModeFromBlackboard": true,
+        "_restoreDefault": false,
+        "_restartFSM": true,
+        "_targetType": "TARGET",
+        "$type": "Torappu.Battle.Action.Nodes+SwitchMode"
+      },
+      "1": {
+        "_modeIndex": 0,
+        "_loadModeFromBlackboard": false,
+        "_restoreDefault": true,
+        "_restartFSM": true,
+        "_targetType": "TARGET",
+        "$type": "Torappu.Battle.Action.Nodes+SwitchMode"
+      }
+    },
+    "modes": [
+      {
+        "name": "Default",
+        "attack_id": -1072699159664382092,
+        "projectile": "projectile_chr_ebnhlz",
+        "wait_for_invalid": 0,
+        "keep_on_cast_end": 0,
+        "interrupt_if_target_dead": 0,
+        "emit_to_invalid_input": 0,
+        "emit_to_invalid_tile": 0,
+        "interrupt_on_detach": 0
+      },
+      {
+        "name": "S1",
+        "attack_id": -8351239093255917708,
+        "projectile": "projectile_chr_ebnhlz_s1",
+        "wait_for_invalid": 0,
+        "keep_on_cast_end": 0,
+        "interrupt_if_target_dead": 0,
+        "emit_to_invalid_input": 0,
+        "emit_to_invalid_tile": 0,
+        "interrupt_on_detach": 0
+      },
+      {
+        "name": "S3",
+        "attack_id": -7812701761376735372,
+        "projectile": "projectile_chr_ebnhlz_s3_elite",
+        "wait_for_invalid": 0,
+        "keep_on_cast_end": 0,
+        "interrupt_if_target_dead": 0,
+        "emit_to_invalid_input": 0,
+        "emit_to_invalid_tile": 0,
+        "interrupt_on_detach": 0
+      }
+    ],
+    "skill": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]skills.ab",
+      "sha256": "1bd592399ad8b54aff029075ceb3c616c36d6bd2151f9a7fdae19bfca7846755",
+      "official_md5": "0de606ec99b3a9217a1fe791a260ce76",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "template": {
+      "archive": "config_buff_template_holder.dat",
+      "member": "config/buff_template_holder.ab",
+      "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb",
+      "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "actor": {
+      "archive": "lpack_char.dat",
+      "member": "charpack/char_4046_ebnhlz.ab",
+      "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+      "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "tables": {
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      }
+    }
+  },
+  "instructions": {
+    "0x3158bfc": "bl #0x431ee54",
+    "0x3158c18": "ldrb w1, [x19, #0x16]",
+    "0x3158c24": "bl #0x2b4ad44",
+    "0x3158c30": "ldrb w2, [x19, #0x16]",
+    "0x3158c34": "ldr w1, [sp, #0xc]",
+    "0x3158c40": "bl #0x2b4abc4",
+    "0x2b4ac54": "b #0x2b4ac58",
+    "0x2b4ad24": "b #0x2b4a954",
+    "0x2b4adcc": "ldr x9, [x8, #0xa50]",
+    "0x2b4adf8": "b #0x2b4a954",
+    "0x2b4aaf4": "bl #0x2b4e8c8",
+    "0x2b4ab04": "str x21, [x19, #0x200]",
+    "0x2b4ab1c": "bl #0x2b4ea60",
+    "0x2b4ab48": "ldr x9, [x8, #0xce0]",
+    "0x2b4ab54": "blr x9",
+    "0x2b51d78": "tbz w21, #0, #0x2b51db8",
+    "0x2b51d88": "bl #0x45f9108",
+    "0x2b51d8c": "tbz w0, #0, #0x2b51db8",
+    "0x2b51d98": "ldr w20, [x0, #0x48]",
+    "0x2b51da0": "bl #0x45f9750",
+    "0x2b51dac": "mov w1, w20",
+    "0x2b51db4": "bl #0x45f9210",
+    "0x45f9750": "mov w1, #-1",
+    "0x45f9758": "b #0x45f93e4",
+    "0x45f9274": "b #0x45f93e4",
+    "0x45f94e4": "bl #0x8eacae4",
+    "0x8ead470": "b #0x2af6b4c",
+    "0x2af6c18": "ldr x9, [x8, #0xaa0]",
+    "0x2af6c20": "blr x9",
+    "0x2af6c6c": "ldr x9, [x8, #0x3a0]",
+    "0x2af6c74": "blr x9",
+    "0x2b47988": "ldr x8, [x19, #0x200]",
+    "0x2b47990": "ldr x0, [x8, #0x40]",
+    "0x2fb5f94": "bl #0x2fb6004",
+    "0x2fbde18": "ldrb w0, [x19, #0x22c]",
+    "0x2fb607c": "ldrb w8, [x19, #0x22c]",
+    "0x2fb6080": "cbz w8, #0x2fb60b8",
+    "0x2fb6084": "ldrb w8, [x19, #0x22d]",
+    "0x2fb6088": "cbnz w8, #0x2fb60b8",
+    "0x2fb60ac": "ldr x9, [x8, #0x590]",
+    "0x2fb60b4": "blr x9",
+    "0x2fb60c8": "b #0x2fbe3dc",
+    "0x2fb70a0": "bl #0x2631ca8",
+    "0x2631db8": "bl #0x661d7b8",
+    "0x2631dbc": "tbz w0, #0, #0x2631ebc",
+    "0x2631e14": "ldr x9, [x8, #0x620]",
+    "0x661d89c": "bl #0x7e7b018",
+    "0x661d8dc": "ldr x9, [x8, #0x3c0]",
+    "0x661d8e4": "blr x9",
+    "0x2747d68": "bl #0x45f9108",
+    "0x2747dcc": "b #0x98a24e8",
+    "0x2fb70dc": "tbz w0, #0, #0x2fb7460",
+    "0x2fb7104": "cbz w8, #0x2fb7208",
+    "0x2fb722c": "tbz w0, #0, #0x2fb7460",
+    "0x2fb7460": "mov w0, wzr"
+  },
+  "limits": [
+    "运行中的状态机才执行 Stop/Start，重启传回已保存的状态编号。",
+    "当前模式先替换再重启；退出攻击状态查询当时的攻击能力，不能据此断言打断旧能力。",
+    "所读普通/S3普攻的本地 OnCastEnd 清弹分支关闭；未执行实战实例或全局弹体清理路径。"
+  ]
+}

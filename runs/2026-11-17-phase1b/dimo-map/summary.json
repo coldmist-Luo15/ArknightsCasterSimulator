@@ -1,0 +1,50 @@
+{
+  "requested_map": "crisis_v2_05-01",
+  "site_url": "http://lutonada.online/?id=crisis_v2_05-01",
+  "stage": {
+    "id": "crisis_v2_05-01",
+    "operation": "常驻图 墨染书阁",
+    "name": "",
+    "description": "",
+    "challenge": "",
+    "episode": "#5 涤墨作战",
+    "hasChallenge": false,
+    "levelId": "obt/crisis/v2/level_crisis_v2_05-01"
+  },
+  "groups": [
+    "危机合约RE",
+    "#5 涤墨作战"
+  ],
+  "level_id": "obt/crisis/v2/level_crisis_v2_05-01",
+  "source_version": "not_provided_by_site",
+  "raw_options": {
+    "characterLimit": 9,
+    "maxLifePoint": 3,
+    "initialCost": 10,
+    "maxCost": 99,
+    "costIncreaseTime": 1.0,
+    "moveMultiplier": 0.5,
+    "steeringEnabled": true,
+    "isTrainingLevel": false,
+    "isHardTrainingLevel": false,
+    "isPredefinedCardsSelectable": false,
+    "displayRestTime": false,
+    "maxPlayTime": -1.0,
+    "functionDisableMask": "NONE",
+    "configBlackBoard": null
+  },
+  "rows": 8,
+  "columns": 12,
+  "route_entries": 36,
+  "extra_route_entries": 1,
+  "wave_entries": 1,
+  "enemy_ref_entries": 8,
+  "enemy_response_entries": 8,
+  "matrix_selection": {
+    "status": "no_matrix_choices",
+    "selected_ids": []
+  },
+  "other_selection_data_present": true,
+  "input_url_parameters": {},
+  "scope": "raw acquisition only; overrides, modifiers and combat are not evaluated"
+}

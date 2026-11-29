@@ -1,0 +1,878 @@
+{
+  "source_lib": "runs/2026-11-18-cn2791-base-index/extracted/lib/arm64-v8a/libil2cpp.so",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "version": "CN 2.7.91 V079; default ordinary wave handler",
+  "clock": "First fragment action anchor; parent stage/wave setup is outside scope.",
+  "snapshot": "runs/2026-11-18-cn2791-gamedata/manifest.json",
+  "conditions": [
+    "ordinary non-skipping fragment, actions valid, default game mode, no hidden/conditional actions or world-altering queue callbacks",
+    "enemy resource was instantiated successfully; first rendered pixels depend on visual presentation",
+    "no later wave admission after this first wave"
+  ],
+  "methods": [
+    {
+      "method": "Scheduler._CreateEnemyItem / Enemy.get_delayToBorn",
+      "interpretation": "Ordinary prefab caches effective enemy.delayToBorn; zero for all five pinned enemy prefabs. Tile-dependent positive values remain unresolved.",
+      "evidence": [
+        {
+          "va": "0x29af4d8",
+          "file_offset": "0x29af4d8",
+          "stored_bytes": "c5410594",
+          "instruction": "bl #0x2affbec"
+        },
+        {
+          "va": "0x29af4e8",
+          "file_offset": "0x29af4e8",
+          "stored_bytes": "ff1300f9",
+          "instruction": "str xzr, [sp, #0x20]"
+        },
+        {
+          "va": "0x2affc80",
+          "file_offset": "0x2affc80",
+          "stored_bytes": "68724c39",
+          "instruction": "ldrb w8, [x19, #0x31c]"
+        },
+        {
+          "va": "0x2affc84",
+          "file_offset": "0x2affc84",
+          "stored_bytes": "e8040034",
+          "instruction": "cbz w8, #0x2affd20"
+        },
+        {
+          "va": "0x2affd20",
+          "file_offset": "0x2affd20",
+          "stored_bytes": "681a43bd",
+          "instruction": "ldr s8, [x19, #0x318]"
+        }
+      ]
+    },
+    {
+      "method": "Scheduler._DealAction",
+      "interpretation": "SPAWN first time max(0, fragment.preDelay+action.preDelay-delayToBorn); each occurrence adds index*interval, then append to actionQueue.",
+      "evidence": [
+        {
+          "va": "0x29b3240",
+          "file_offset": "0x29b3240",
+          "stored_bytes": "802640bd",
+          "instruction": "ldr s0, [x20, #0x24]"
+        },
+        {
+          "va": "0x29b3254",
+          "file_offset": "0x29b3254",
+          "stored_bytes": "0828281e",
+          "instruction": "fadd s8, s0, s8"
+        },
+        {
+          "va": "0x29b32ac",
+          "file_offset": "0x29b32ac",
+          "stored_bytes": "683c8295",
+          "instruction": "bl #0x8a4244c"
+        },
+        {
+          "va": "0x29b32b8",
+          "file_offset": "0x29b32b8",
+          "stored_bytes": "e02b40bd",
+          "instruction": "ldr s0, [sp, #0x28]"
+        },
+        {
+          "va": "0x29b32c0",
+          "file_offset": "0x29b32c0",
+          "stored_bytes": "0039201e",
+          "instruction": "fsub s0, s8, s0"
+        },
+        {
+          "va": "0x29b32c4",
+          "file_offset": "0x29b32c4",
+          "stored_bytes": "0848211e",
+          "instruction": "fmax s8, s0, s1"
+        },
+        {
+          "va": "0x29b32e8",
+          "file_offset": "0x29b32e8",
+          "stored_bytes": "802a40bd",
+          "instruction": "ldr s0, [x20, #0x28]"
+        },
+        {
+          "va": "0x29b32ec",
+          "file_offset": "0x29b32ec",
+          "stored_bytes": "a103221e",
+          "instruction": "scvtf s1, w29"
+        },
+        {
+          "va": "0x29b32f0",
+          "file_offset": "0x29b32f0",
+          "stored_bytes": "0008211e",
+          "instruction": "fmul s0, s0, s1"
+        },
+        {
+          "va": "0x29b32f4",
+          "file_offset": "0x29b32f4",
+          "stored_bytes": "0029201e",
+          "instruction": "fadd s0, s8, s0"
+        },
+        {
+          "va": "0x29b3340",
+          "file_offset": "0x29b3340",
+          "stored_bytes": "180400f9",
+          "instruction": "str x24, [x0, #8]"
+        }
+      ]
+    },
+    {
+      "method": "Scheduler._DealAction: preview and handbook",
+      "interpretation": "One synthesized route preview row per flagged spawn action at first queue time minus 3s; PREVIEW expands to two copies with binary32 interval 0.3. Auto info occurs once at adjusted first time.",
+      "evidence": [
+        {
+          "va": "0x29b3268",
+          "file_offset": "0x29b3268",
+          "stored_bytes": "49339352",
+          "instruction": "mov w9, #0x999a"
+        },
+        {
+          "va": "0x29b326c",
+          "file_offset": "0x29b326c",
+          "stored_bytes": "48008052",
+          "instruction": "mov w8, #2"
+        },
+        {
+          "va": "0x29b3270",
+          "file_offset": "0x29b3270",
+          "stored_bytes": "29d3a772",
+          "instruction": "movk w9, #0x3e99, lsl #16"
+        },
+        {
+          "va": "0x29b327c",
+          "file_offset": "0x29b327c",
+          "stored_bytes": "68431fb8",
+          "instruction": "stur w8, [x27, #-0xc]"
+        },
+        {
+          "va": "0x29b3280",
+          "file_offset": "0x29b3280",
+          "stored_bytes": "69c31fb8",
+          "instruction": "stur w9, [x27, #-4]"
+        },
+        {
+          "va": "0x29b341c",
+          "file_offset": "0x29b341c",
+          "stored_bytes": "88d64039",
+          "instruction": "ldrb w8, [x20, #0x35]"
+        },
+        {
+          "va": "0x29b3444",
+          "file_offset": "0x29b3444",
+          "stored_bytes": "0010311e",
+          "instruction": "fmov s0, #-3.00000000"
+        },
+        {
+          "va": "0x29b3458",
+          "file_offset": "0x29b3458",
+          "stored_bytes": "0029201e",
+          "instruction": "fadd s0, s8, s0"
+        },
+        {
+          "va": "0x29b3460",
+          "file_offset": "0x29b3460",
+          "stored_bytes": "081300b9",
+          "instruction": "str w8, [x24, #0x10]"
+        },
+        {
+          "va": "0x29b3494",
+          "file_offset": "0x29b3494",
+          "stored_bytes": "39ffff97",
+          "instruction": "bl #0x29b3178"
+        },
+        {
+          "va": "0x29b34a0",
+          "file_offset": "0x29b34a0",
+          "stored_bytes": "88da4039",
+          "instruction": "ldrb w8, [x20, #0x36]"
+        },
+        {
+          "va": "0x29b34d0",
+          "file_offset": "0x29b34d0",
+          "stored_bytes": "a8008052",
+          "instruction": "mov w8, #5"
+        },
+        {
+          "va": "0x29b34ec",
+          "file_offset": "0x29b34ec",
+          "stored_bytes": "082700bd",
+          "instruction": "str s8, [x24, #0x24]"
+        },
+        {
+          "va": "0x29b34f0",
+          "file_offset": "0x29b34f0",
+          "stored_bytes": "081300b9",
+          "instruction": "str w8, [x24, #0x10]"
+        },
+        {
+          "va": "0x29b34f8",
+          "file_offset": "0x29b34f8",
+          "stored_bytes": "20ffff97",
+          "instruction": "bl #0x29b3178"
+        }
+      ]
+    },
+    {
+      "method": "ActionData..ctor / ExecuteActionQueue",
+      "interpretation": "Created actions are enabled by default (isValid offset 0x5e, separate from managedByScheduler at 0x14). Handler posts event, then calls the type executor and yields it.",
+      "evidence": [
+        {
+          "va": "0x44026e0",
+          "file_offset": "0x44026e0",
+          "stored_bytes": "08500039",
+          "instruction": "strb w8, [x0, #0x14]"
+        },
+        {
+          "va": "0x44026e4",
+          "file_offset": "0x44026e4",
+          "stored_bytes": "082000b9",
+          "instruction": "str w8, [x0, #0x20]"
+        },
+        {
+          "va": "0x44026e8",
+          "file_offset": "0x44026e8",
+          "stored_bytes": "08780139",
+          "instruction": "strb w8, [x0, #0x5e]"
+        },
+        {
+          "va": "0x29ba19c",
+          "file_offset": "0x29ca19c",
+          "stored_bytes": "319f148d",
+          "instruction": "bl #0x6cdbe40"
+        },
+        {
+          "va": "0x29ba1a8",
+          "file_offset": "0x29ca1a8",
+          "stored_bytes": "10615921",
+          "instruction": "ldrb w8, [x8, #0x5e]"
+        },
+        {
+          "va": "0x29ba1ac",
+          "file_offset": "0x29ca1ac",
+          "stored_bytes": "901b182d",
+          "instruction": "cbnz w8, #0x29ba21c"
+        },
+        {
+          "va": "0x29ba2a8",
+          "file_offset": "0x29ca2a8",
+          "stored_bytes": "181927ce",
+          "instruction": "blr x8"
+        },
+        {
+          "va": "0x29ba2ac",
+          "file_offset": "0x29ca2ac",
+          "stored_bytes": "789619e0",
+          "instruction": "str x0, [x19, #0x18]!"
+        }
+      ]
+    },
+    {
+      "method": "Scheduler._DealFragment / sort",
+      "interpretation": "Fill one combined queue, including generated rows. Sort compares only the binary32 delay.",
+      "evidence": [
+        {
+          "va": "0x29bc62c",
+          "file_offset": "0x29bc62c",
+          "stored_bytes": "5dceff97",
+          "instruction": "bl #0x29affa0"
+        },
+        {
+          "va": "0x29bc63c",
+          "file_offset": "0x29bc63c",
+          "stored_bytes": "001140bd",
+          "instruction": "ldr s0, [x8, #0x10]"
+        },
+        {
+          "va": "0x29bc640",
+          "file_offset": "0x29bc640",
+          "stored_bytes": "815640f9",
+          "instruction": "ldr x1, [x20, #0xa8]"
+        },
+        {
+          "va": "0x29bc644",
+          "file_offset": "0x29bc644",
+          "stored_bytes": "825e40f9",
+          "instruction": "ldr x2, [x20, #0xb8]"
+        },
+        {
+          "va": "0x29bc654",
+          "file_offset": "0x29bc654",
+          "stored_bytes": "c9daff97",
+          "instruction": "bl #0x29b3178"
+        },
+        {
+          "va": "0x29bc6f8",
+          "file_offset": "0x29bc6f8",
+          "stored_bytes": "12ccf594",
+          "instruction": "bl #0x672f740"
+        },
+        {
+          "va": "0x29bc738",
+          "file_offset": "0x29bc738",
+          "stored_bytes": "09055ba9",
+          "instruction": "ldp x9, x1, [x8, #0x1b0]"
+        },
+        {
+          "va": "0x29bc344",
+          "file_offset": "0x29bc344",
+          "stored_bytes": "8000271e",
+          "instruction": "fmov s0, w4"
+        },
+        {
+          "va": "0x29bc34c",
+          "file_offset": "0x29bc34c",
+          "stored_bytes": "09d89c95",
+          "instruction": "bl #0x90f2370"
+        }
+      ]
+    },
+    {
+      "method": "Sort generic instantiation",
+      "interpretation": "Actual specialization sorts indices [0,count-1] around the middle pivot; compares keys strictly and swaps equal keys while left <= right. This is not a stable presentation tie.",
+      "evidence": [
+        {
+          "va": "0x672f79c",
+          "file_offset": "0x672f79c",
+          "stored_bytes": "d5040014",
+          "instruction": "b #0x6730af0"
+        },
+        {
+          "va": "0x6730bc8",
+          "file_offset": "0x6730bc8",
+          "stored_bytes": "c2060051",
+          "instruction": "sub w2, w22, #1"
+        },
+        {
+          "va": "0x6730bd4",
+          "file_offset": "0x6730bd4",
+          "stored_bytes": "e1031f2a",
+          "instruction": "mov w1, wzr"
+        },
+        {
+          "va": "0x6730bdc",
+          "file_offset": "0x6730bdc",
+          "stored_bytes": "6d0a0094",
+          "instruction": "bl #0x6733590"
+        },
+        {
+          "va": "0x67335e0",
+          "file_offset": "0x67335e0",
+          "stored_bytes": "0801174b",
+          "instruction": "sub w8, w8, w23"
+        },
+        {
+          "va": "0x6733618",
+          "file_offset": "0x6733618",
+          "stored_bytes": "f806950b",
+          "instruction": "add w24, w23, w21, asr #1"
+        },
+        {
+          "va": "0x6733774",
+          "file_offset": "0x6733774",
+          "stored_bytes": "00013fd6",
+          "instruction": "blr x8"
+        },
+        {
+          "va": "0x6733778",
+          "file_offset": "0x6733778",
+          "stored_bytes": "2001f836",
+          "instruction": "tbz w0, #0x1f, #0x673379c"
+        },
+        {
+          "va": "0x6733780",
+          "file_offset": "0x6733780",
+          "stored_bytes": "18070011",
+          "instruction": "add w24, w24, #1"
+        },
+        {
+          "va": "0x6733874",
+          "file_offset": "0x6733874",
+          "stored_bytes": "00013fd6",
+          "instruction": "blr x8"
+        },
+        {
+          "va": "0x6733878",
+          "file_offset": "0x6733878",
+          "stored_bytes": "a000f836",
+          "instruction": "tbz w0, #0x1f, #0x673388c"
+        },
+        {
+          "va": "0x673387c",
+          "file_offset": "0x673387c",
+          "stored_bytes": "39070051",
+          "instruction": "sub w25, w25, #1"
+        },
+        {
+          "va": "0x6733890",
+          "file_offset": "0x6733890",
+          "stored_bytes": "1f03196b",
+          "instruction": "cmp w24, w25"
+        },
+        {
+          "va": "0x6733894",
+          "file_offset": "0x6733894",
+          "stored_bytes": "4c010054",
+          "instruction": "b.gt #0x67338bc"
+        },
+        {
+          "va": "0x67338ac",
+          "file_offset": "0x67338ac",
+          "stored_bytes": "3e070094",
+          "instruction": "bl #0x67355a4"
+        },
+        {
+          "va": "0x67338b0",
+          "file_offset": "0x67338b0",
+          "stored_bytes": "18070011",
+          "instruction": "add w24, w24, #1"
+        },
+        {
+          "va": "0x67338b4",
+          "file_offset": "0x67338b4",
+          "stored_bytes": "39070051",
+          "instruction": "sub w25, w25, #1"
+        },
+        {
+          "va": "0x67338d8",
+          "file_offset": "0x67338d8",
+          "stored_bytes": "2effff97",
+          "instruction": "bl #0x6733590"
+        },
+        {
+          "va": "0x67338e4",
+          "file_offset": "0x67338e4",
+          "stored_bytes": "f703182a",
+          "instruction": "mov w23, w24"
+        }
+      ]
+    },
+    {
+      "method": "DefaultWaveHandler.ExecuteActionQueue",
+      "interpretation": "Compare the next queue delay against the previous row, wait for its positive DIFFERENCE, then store previous row delay.",
+      "evidence": [
+        {
+          "va": "0x29ba0e0",
+          "file_offset": "0x29ca0e0",
+          "stored_bytes": "f01b3f06",
+          "instruction": "fmov s8, wzr"
+        },
+        {
+          "va": "0x29ba148",
+          "file_offset": "0x29ca148",
+          "stored_bytes": "b81258a5",
+          "instruction": "ldr s0, [x21, #8]"
+        },
+        {
+          "va": "0x29ba14c",
+          "file_offset": "0x29ca14c",
+          "stored_bytes": "18383006",
+          "instruction": "fcmp s0, s8"
+        },
+        {
+          "va": "0x29ba150",
+          "file_offset": "0x29ca150",
+          "stored_bytes": "141d184c",
+          "instruction": "b.gt #0x29ba1f0"
+        },
+        {
+          "va": "0x29ba1b4",
+          "file_offset": "0x29ca1b4",
+          "stored_bytes": "702258a5",
+          "instruction": "ldr s8, [x19, #0x38]"
+        },
+        {
+          "va": "0x29ba1f4",
+          "file_offset": "0x29ca1f4",
+          "stored_bytes": "18203006",
+          "instruction": "fsub s0, s0, s8"
+        },
+        {
+          "va": "0x29ba1fc",
+          "file_offset": "0x29ca1fc",
+          "stored_bytes": "a974eb8f",
+          "instruction": "bl #0x26954c0"
+        },
+        {
+          "va": "0x29ba210",
+          "file_offset": "0x29ca210",
+          "stored_bytes": "3818984a",
+          "instruction": "mov w0, #1"
+        }
+      ]
+    },
+    {
+      "method": "AsyncUtil.WaitWhileForFixedSeconds(float)",
+      "interpretation": "Number of yields is max(1, RoundToEven(float32(difference/deltaPlayTime))) when not skipping.",
+      "evidence": [
+        {
+          "va": "0x2695dd8",
+          "file_offset": "0x2695dd8",
+          "stored_bytes": "387aff97",
+          "instruction": "bl #0x26746b8"
+        },
+        {
+          "va": "0x2695e08",
+          "file_offset": "0x2695e08",
+          "stored_bytes": "2919281e",
+          "instruction": "fdiv s9, s9, s8"
+        },
+        {
+          "va": "0x2695e1c",
+          "file_offset": "0x2695e1c",
+          "stored_bytes": "28c1221e",
+          "instruction": "fcvt d8, s9"
+        },
+        {
+          "va": "0x2695e28",
+          "file_offset": "0x2695e28",
+          "stored_bytes": "6241dd97",
+          "instruction": "bl #0x1de63b0"
+        },
+        {
+          "va": "0x2695e74",
+          "file_offset": "0x2695e74",
+          "stored_bytes": "08050011",
+          "instruction": "add w8, w8, #1"
+        },
+        {
+          "va": "0x2695e78",
+          "file_offset": "0x2695e78",
+          "stored_bytes": "1f01096b",
+          "instruction": "cmp w8, w9"
+        },
+        {
+          "va": "0x2695e80",
+          "file_offset": "0x2695e80",
+          "stored_bytes": "6b030054",
+          "instruction": "b.lt #0x2695eec"
+        },
+        {
+          "va": "0x2695e90",
+          "file_offset": "0x2695e90",
+          "stored_bytes": "0020611e",
+          "instruction": "fcmp d0, d1"
+        },
+        {
+          "va": "0x2695ea8",
+          "file_offset": "0x2695ea8",
+          "stored_bytes": "1f0140f2",
+          "instruction": "tst x8, #1"
+        },
+        {
+          "va": "0x2695eac",
+          "file_offset": "0x2695eac",
+          "stored_bytes": "000c611e",
+          "instruction": "fcsel d0, d0, d1, eq"
+        },
+        {
+          "va": "0x2695ee0",
+          "file_offset": "0x2695ee0",
+          "stored_bytes": "1f050071",
+          "instruction": "cmp w8, #1"
+        },
+        {
+          "va": "0x2695ee4",
+          "file_offset": "0x2695ee4",
+          "stored_bytes": "08c59f1a",
+          "instruction": "csinc w8, w8, wzr, gt"
+        },
+        {
+          "va": "0x2695f0c",
+          "file_offset": "0x2695f0c",
+          "stored_bytes": "010140f9",
+          "instruction": "ldr x1, [x8]"
+        },
+        {
+          "va": "0x2695f20",
+          "file_offset": "0x2695f20",
+          "stored_bytes": "60821fb8",
+          "instruction": "stur w0, [x19, #-8]"
+        }
+      ]
+    },
+    {
+      "method": "SPAWN / PREVIEW / DISPLAY executors",
+      "interpretation": "CreateEnemy is called synchronously on the create frame. Each ordinary executor yields Yields.sharedWaitForFixedUpdate before returning; no inference about the first rendered video image.",
+      "evidence": [
+        {
+          "va": "0x29b68a4",
+          "file_offset": "0x29b68a4",
+          "stored_bytes": "012ff397",
+          "instruction": "bl #0x26824a8"
+        },
+        {
+          "va": "0x29bd15c",
+          "file_offset": "0x29bd15c",
+          "stored_bytes": "69e5ff97",
+          "instruction": "bl #0x29b6700"
+        },
+        {
+          "va": "0x29bd178",
+          "file_offset": "0x29bd178",
+          "stored_bytes": "370905f0",
+          "instruction": "adrp x23, #0xcae4000"
+        },
+        {
+          "va": "0x29bd17c",
+          "file_offset": "0x29bd17c",
+          "stored_bytes": "f7e242f9",
+          "instruction": "ldr x23, [x23, #0x5c0]"
+        },
+        {
+          "va": "0x29bd370",
+          "file_offset": "0x29bd370",
+          "stored_bytes": "085c40f9",
+          "instruction": "ldr x8, [x0, #0xb8]"
+        },
+        {
+          "va": "0x29bd378",
+          "file_offset": "0x29bd378",
+          "stored_bytes": "010140f9",
+          "instruction": "ldr x1, [x8]"
+        },
+        {
+          "va": "0x29bd37c",
+          "file_offset": "0x29bd37c",
+          "stored_bytes": "018c01f8",
+          "instruction": "str x1, [x0, #0x18]!"
+        },
+        {
+          "va": "0x29bd388",
+          "file_offset": "0x29bd388",
+          "stored_bytes": "48008052",
+          "instruction": "mov w8, #2"
+        },
+        {
+          "va": "0x29bf74c",
+          "file_offset": "0x29bf74c",
+          "stored_bytes": "980af397",
+          "instruction": "bl #0x26821ac"
+        },
+        {
+          "va": "0x29bf768",
+          "file_offset": "0x29bf768",
+          "stored_bytes": "370905b0",
+          "instruction": "adrp x23, #0xcae4000"
+        },
+        {
+          "va": "0x29bf76c",
+          "file_offset": "0x29bf76c",
+          "stored_bytes": "f7e242f9",
+          "instruction": "ldr x23, [x23, #0x5c0]"
+        },
+        {
+          "va": "0x29bf80c",
+          "file_offset": "0x29bf80c",
+          "stored_bytes": "085c40f9",
+          "instruction": "ldr x8, [x0, #0xb8]"
+        },
+        {
+          "va": "0x29bf814",
+          "file_offset": "0x29bf814",
+          "stored_bytes": "010140f9",
+          "instruction": "ldr x1, [x8]"
+        },
+        {
+          "va": "0x29bf820",
+          "file_offset": "0x29bf820",
+          "stored_bytes": "20008052",
+          "instruction": "mov w0, #1"
+        },
+        {
+          "va": "0x29c04a0",
+          "file_offset": "0x29c04a0",
+          "stored_bytes": "686e0c95",
+          "instruction": "bl #0x6cdbe40"
+        },
+        {
+          "va": "0x29c04d4",
+          "file_offset": "0x29c04d4",
+          "stored_bytes": "085c40f9",
+          "instruction": "ldr x8, [x0, #0xb8]"
+        },
+        {
+          "va": "0x29c04dc",
+          "file_offset": "0x29c04dc",
+          "stored_bytes": "010140f9",
+          "instruction": "ldr x1, [x8]"
+        },
+        {
+          "va": "0x29c04e0",
+          "file_offset": "0x29c04e0",
+          "stored_bytes": "018c01f8",
+          "instruction": "str x1, [x0, #0x18]!"
+        }
+      ]
+    },
+    {
+      "method": "Yields..cctor / RuntimeHandler.MoveNext",
+      "interpretation": "The first static field of Yields is sharedWaitForFixedUpdate. Nested enumerators are pushed immediately, the fixed marker yields the remainder of this tick.",
+      "evidence": [
+        {
+          "va": "0x2625518",
+          "file_offset": "0x2625518",
+          "stored_bytes": "94e242f9",
+          "instruction": "ldr x20, [x20, #0x5c0]"
+        },
+        {
+          "va": "0x2625528",
+          "file_offset": "0x2625528",
+          "stored_bytes": "3888d495",
+          "instruction": "bl #0x9b47608"
+        },
+        {
+          "va": "0x2625538",
+          "file_offset": "0x2625538",
+          "stored_bytes": "130100f9",
+          "instruction": "str x19, [x8]"
+        },
+        {
+          "va": "0x2696ef8",
+          "file_offset": "0x2696ef8",
+          "stored_bytes": "00013fd6",
+          "instruction": "blr x8"
+        },
+        {
+          "va": "0x2696efc",
+          "file_offset": "0x2696efc",
+          "stored_bytes": "80030036",
+          "instruction": "tbz w0, #0, #0x2696f6c"
+        },
+        {
+          "va": "0x2696f98",
+          "file_offset": "0x2696f98",
+          "stored_bytes": "da92f697",
+          "instruction": "bl #0x243bb00"
+        },
+        {
+          "va": "0x2696f9c",
+          "file_offset": "0x2696f9c",
+          "stored_bytes": "600200b4",
+          "instruction": "cbz x0, #0x2696fe8"
+        },
+        {
+          "va": "0x2696fd8",
+          "file_offset": "0x2696fd8",
+          "stored_bytes": "4a637095",
+          "instruction": "bl #0x82afd00"
+        },
+        {
+          "va": "0x2696fe0",
+          "file_offset": "0x2696fe0",
+          "stored_bytes": "80f4ffb5",
+          "instruction": "cbnz x0, #0x2696e70"
+        },
+        {
+          "va": "0x2696ffc",
+          "file_offset": "0x2696ffc",
+          "stored_bytes": "3f0108eb",
+          "instruction": "cmp x9, x8"
+        },
+        {
+          "va": "0x2697000",
+          "file_offset": "0x2697000",
+          "stored_bytes": "e0020054",
+          "instruction": "b.eq #0x269705c"
+        }
+      ]
+    },
+    {
+      "method": "Default fragment -> next fragment",
+      "interpretation": "Iterate fragments by index. After queue execution WaitWhileFixed always returns the fixed marker once before evaluating blockCounter>0 on resume. All projected boundaries use zero blockers.",
+      "evidence": [
+        {
+          "va": "0x29bb878",
+          "file_offset": "0x29cb878",
+          "stored_bytes": "702258a1",
+          "instruction": "ldr w8, [x19, #0x38]"
+        },
+        {
+          "va": "0x29bb884",
+          "file_offset": "0x29cb884",
+          "stored_bytes": "101d1809",
+          "instruction": "add w8, w8, #1"
+        },
+        {
+          "va": "0x29bb888",
+          "file_offset": "0x29cb888",
+          "stored_bytes": "702218a1",
+          "instruction": "str w8, [x19, #0x38]"
+        },
+        {
+          "va": "0x29bbc34",
+          "file_offset": "0x29cbc34",
+          "stored_bytes": "11c5e78f",
+          "instruction": "bl #0x29b3058"
+        },
+        {
+          "va": "0x29bc598",
+          "file_offset": "0x29bc598",
+          "stored_bytes": "bf0e02b8",
+          "instruction": "str wzr, [x21, #0x20]!"
+        },
+        {
+          "va": "0x29bc668",
+          "file_offset": "0x29bc668",
+          "stored_bytes": "08008012",
+          "instruction": "mov w8, #-1"
+        },
+        {
+          "va": "0x29bc670",
+          "file_offset": "0x29bc670",
+          "stored_bytes": "39000014",
+          "instruction": "b #0x29bc754"
+        },
+        {
+          "va": "0x29bc78c",
+          "file_offset": "0x29bc78c",
+          "stored_bytes": "ce63f397",
+          "instruction": "bl #0x26956c4"
+        },
+        {
+          "va": "0x269642c",
+          "file_offset": "0x269642c",
+          "stored_bytes": "0a000014",
+          "instruction": "b #0x2696454"
+        },
+        {
+          "va": "0x269644c",
+          "file_offset": "0x269644c",
+          "stored_bytes": "20013fd6",
+          "instruction": "blr x9"
+        },
+        {
+          "va": "0x2696450",
+          "file_offset": "0x2696450",
+          "stored_bytes": "00020036",
+          "instruction": "tbz w0, #0, #0x2696490"
+        },
+        {
+          "va": "0x2696474",
+          "file_offset": "0x2696474",
+          "stored_bytes": "010140f9",
+          "instruction": "ldr x1, [x8]"
+        },
+        {
+          "va": "0x2696484",
+          "file_offset": "0x2696484",
+          "stored_bytes": "20008052",
+          "instruction": "mov w0, #1"
+        },
+        {
+          "va": "0x29b9420",
+          "file_offset": "0x29c9420",
+          "stored_bytes": "103858a1",
+          "instruction": "ldr w8, [x0, #0x20]"
+        },
+        {
+          "va": "0x29b9428",
+          "file_offset": "0x29c9428",
+          "stored_bytes": "f8cf8702",
+          "instruction": "cset w0, gt"
+        }
+      ]
+    }
+  ]
+}

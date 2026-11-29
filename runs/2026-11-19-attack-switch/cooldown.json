@@ -1,0 +1,352 @@
+{
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "mode_attack_components": {
+    "Default": {
+      "values": {
+        "_chargeAnimKey": "Attack_Charge",
+        "_interruptAbilityOnDetach": 0,
+        "_chargeAbility": {
+          "m_FileID": 0,
+          "m_PathID": 7662485925147127668
+        }
+      },
+      "source": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      },
+      "properties_hash": "deaf8a827468de1a0710c591336b13d8",
+      "script": {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle.Abilities",
+        "name": "MultiChargeRangedAttack",
+        "path_id": 11763
+      },
+      "charge_component_effects": [
+        "ebnhlz_attack_charge_orange",
+        "ebnhlz_attack_buff_orange",
+        "ebnhlz_attack_charge_orange_2",
+        "ebnhlz_attack_buff_orange_2",
+        "ebnhlz_attack_charge_orange_3",
+        "ebnhlz_attack_buff_orange_3",
+        "ebnhlz_attack_charge_orange_4",
+        "ebnhlz_attack_buff_orange_4",
+        "ebnhlz_attack_charge_red_5",
+        "ebnhlz_attack_buff_red_5"
+      ]
+    },
+    "S3": {
+      "values": {
+        "_chargeAnimKey": "Skill_3_Charge",
+        "_interruptAbilityOnDetach": 0,
+        "_chargeAbility": {
+          "m_FileID": 0,
+          "m_PathID": 4731054685143183220
+        }
+      },
+      "source": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7812701761376735372
+      },
+      "properties_hash": "deaf8a827468de1a0710c591336b13d8",
+      "script": {
+        "assembly": "Assembly-CSharp.dll",
+        "namespace": "Torappu.Battle.Abilities",
+        "name": "MultiChargeRangedAttack",
+        "path_id": 11763
+      },
+      "charge_component_effects": [
+        "ebnhlz_attack_charge_red",
+        "ebnhlz_attack_buff_red",
+        "ebnhlz_attack_charge_red_2",
+        "ebnhlz_attack_buff_red_2",
+        "ebnhlz_attack_charge_red_3",
+        "ebnhlz_attack_buff_red_3",
+        "ebnhlz_attack_charge_red_4",
+        "ebnhlz_attack_buff_red_4",
+        "ebnhlz_attack_charge_red_5",
+        "ebnhlz_attack_buff_red_5"
+      ]
+    }
+  },
+  "virtual_slots": {
+    "MultiChargeRangedAttack": {
+      "0x340": "AbstractAnimatedAbility.DoAttach",
+      "0x350": "Ability.DoDetach",
+      "0x400": "RangedAttack.Reset",
+      "0x4c0": "MultiChargeRangedAttack.OnAttached",
+      "0x4d0": "MultiChargeRangedAttack.OnDetached"
+    },
+    "Character": {
+      "0xce0": "Unit.OnSwitchMode",
+      "0x960": "Unit.OnAttackRangeChanged"
+    }
+  },
+  "charge_limits": {
+    "status": "conditional_charge_limits",
+    "modes": {
+      "Default": {
+        "normal_limit": 3,
+        "extra_limit": 1,
+        "force_ex_charge": false
+      },
+      "S3": {
+        "normal_limit": 0,
+        "extra_limit": 4,
+        "force_ex_charge": true
+      }
+    },
+    "group_component": -7497024810771599500
+  },
+  "charge_transfers": [
+    {
+      "destination": "S3",
+      "incoming": [
+        0,
+        0
+      ],
+      "resulting": [
+        0,
+        0
+      ]
+    },
+    {
+      "destination": "S3",
+      "incoming": [
+        1,
+        0
+      ],
+      "resulting": [
+        0,
+        1
+      ]
+    },
+    {
+      "destination": "S3",
+      "incoming": [
+        3,
+        1
+      ],
+      "resulting": [
+        0,
+        4
+      ]
+    },
+    {
+      "destination": "Default",
+      "incoming": [
+        0,
+        1
+      ],
+      "resulting": [
+        0,
+        1
+      ]
+    },
+    {
+      "destination": "Default",
+      "incoming": [
+        0,
+        2
+      ],
+      "resulting": [
+        1,
+        1
+      ]
+    },
+    {
+      "destination": "Default",
+      "incoming": [
+        0,
+        4
+      ],
+      "resulting": [
+        3,
+        1
+      ]
+    }
+  ],
+  "charge_sources": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      }
+    },
+    "official_prefabs": {},
+    "charge_capacity_flow": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 8125442981595459444
+      }
+    },
+    "charge_capacity_group": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7497024810771599500
+      }
+    },
+    "charge_trait_root": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      }
+    },
+    "charge_counter_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "charge_owner_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "charge_counter_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 4731054685143183220
+      }
+    },
+    "charge_owner_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -7812701761376735372
+      }
+    }
+  },
+  "instruction_checks": {
+    "0x2b58fb4": "ldr x0, [x0, #0x40]",
+    "0x2b5932c": "ldr x21, [x19, #0x90]",
+    "0x2b59338": "ldr x20, [x19, #0x40]",
+    "0x2b5936c": "str x20, [x0, #0x20]!",
+    "0x2b4aaf4": "bl #0x2b4e8c8",
+    "0x2b4ab1c": "bl #0x2b4ea60",
+    "0x2b4ab48": "ldr x9, [x8, #0xce0]",
+    "0x2b4e994": "ldr x21, [x19, #0x90]",
+    "0x2b4e9fc": "bl #0x2628b3c",
+    "0x2755e9c": "mov w8, #1",
+    "0x2755eac": "strb w8, [x19, #0x89]",
+    "0x2749c8c": "ldrb w0, [x19, #0x89]",
+    "0x2b4ebec": "bl #0x2749c24",
+    "0x2b4ebf4": "ldr x22, [x19, #0x90]",
+    "0x2b4ec60": "bl #0x2628a7c",
+    "0x2628b28": "ldr x3, [x8, #0x340]",
+    "0x2ff3b84": "bl #0x2628c6c",
+    "0x2628d4c": "ldr x9, [x8, #0x400]",
+    "0x2fba36c": "bl #0x262998c",
+    "0x2629ae0": "ldr x20, [x19, #0x70]",
+    "0x2629b18": "mov w2, wzr",
+    "0x2629b24": "b #0x3e385a4",
+    "0x2ff3b8c": "ldr x20, [x19, #0x70]",
+    "0x2ff3bcc": "b #0x3e38658",
+    "0x2b51d78": "tbz w21, #0, #0x2b51db8",
+    "0x2b51da0": "bl #0x45f9750",
+    "0x2b51db4": "bl #0x45f9210",
+    "0x2b51dd8": "ldr x9, [x8, #0x960]",
+    "0x2b51e08": "b #0x270b2d4",
+    "0x2fb50a4": "cbz w8, #0x2fb50cc",
+    "0x2fb50c8": "bl #0x2628a7c",
+    "0x2fb50e4": "cbz w8, #0x2fb5104",
+    "0x2fb51d0": "bl #0x2628b3c",
+    "0x2fe9344": "ldr x22, [x8, #0x20]",
+    "0x2fe9368": "bl #0x2628354",
+    "0x2fe9378": "bl #0x2faf19c",
+    "0x2faf204": "str x19, [x20, #0x2d8]",
+    "0x2fab8d8": "adrp x8, #0xcabd000",
+    "0x2fab8dc": "ldr x8, [x8, #0x298]",
+    "0x2fab8f0": "bl #0x431f3b0",
+    "0x2faf138": "adrp x8, #0xcae3000",
+    "0x2faf13c": "ldr x8, [x8, #0x4f0]",
+    "0x2faf150": "bl #0x431f3b0",
+    "0x2faf168": "cbz w8, #0x2faf078",
+    "0x2faf174": "add w8, w0, w20",
+    "0x2faf178": "str w8, [x19, #0x2bc]",
+    "0x2faf18c": "mov w1, wzr",
+    "0x2faf194": "b #0x2fab738",
+    "0x2faf360": "bl #0x2fe9878",
+    "0x2faf4d8": "bl #0x2fe9780"
+  },
+  "timer_samples": [
+    {
+      "first_period_q32": 12884901888,
+      "second_period_q32": 12884901888,
+      "final_remaining_q32": 0
+    },
+    {
+      "first_period_q32": 8589934592,
+      "second_period_q32": 12884901888,
+      "final_remaining_q32": 4294967296
+    },
+    {
+      "first_period_q32": 12884901888,
+      "second_period_q32": 8589934592,
+      "final_remaining_q32": 0
+    }
+  ],
+  "scope": "Configuration and native charge transfer do not identify any sphere by its video color. Initialized ordinary actor, distinct modes, attack detached and successfully reattached, same cooldown on both reads for zero remaining. State restart, targeting, casting and later buffs may affect when another attack actually starts."
+}

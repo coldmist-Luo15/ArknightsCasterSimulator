@@ -1,0 +1,19 @@
+{
+  "kind": "public_video_play_metadata",
+  "started_at": "2026-11-17T08:27:29.464495+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://api.bilibili.com/x/player/playurl?bvid=BV12SKp6fEph&cid=40131823026&qn=32&fnval=0&fourk=0",
+      "resolved_url": "https://api.bilibili.com/x/player/playurl?bvid=BV12SKp6fEph&cid=40131823026&qn=32&fnval=0&fourk=0",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T08:27:29.554051+00:00",
+      "bytes": 3333,
+      "sha256": "a3fcd238941ebe94a86be1a33041b3e6eeb2ff212e12134c13ac4a24cf33098e",
+      "file": "response.json"
+    }
+  ],
+  "api_code": 0,
+  "video_watched": false,
+  "finished_at": "2026-11-17T08:27:29.554845+00:00"
+}

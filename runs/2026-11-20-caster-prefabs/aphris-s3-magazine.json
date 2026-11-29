@@ -1,0 +1,1077 @@
+{
+  "loadout": {
+    "operator_id": "char_4229_aphris",
+    "name": "谬因",
+    "branch": "blastcaster",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 3,
+    "skill_id": "skchr_aphris_3",
+    "skill_level": 10,
+    "skill_row": {
+      "name": "混沌的本质",
+      "rangeId": null,
+      "description": "技能开启后停止攻击3秒，撤回已部署的“中继器”并重置再部署；攻击间隔<@ba.vup>较大幅度缩短</>，攻击力<@ba.vup>+{atk:0%}</>，攻击造成<@ba.vup>{attack@atk_scale:0%}</>的法术伤害，并使目标<$ba.sluggish>停顿</><@ba.vup>{attack@origin_sluggish}</>秒；攻击经过“中继器”后，额外造成一次攻击力<@ba.vup>{attack@extra_atk_scale:0%}</>的法术伤害，且<$ba.sluggish>停顿</>时间延长<@ba.vup>{attack@extra_sluggish}</>秒\\n<@ba.rem>技能期间可额外部署<@ba.vup>{token_recharge_cnt}</>个“中继器”，“中继器”不会撤退，技能结束时自动撤退</>\\n<@ba.rem>攻击装有{attack@trigger_time}发弹药，打完后结束（可随时停止技能）</>",
+      "skillType": "MANUAL",
+      "durationType": "AMMO",
+      "spData": {
+        "spType": "INCREASE_WITH_TIME",
+        "levelUpCost": null,
+        "maxChargeTime": 1,
+        "spCost": 40,
+        "initSp": 33,
+        "increment": 1.0
+      },
+      "prefabId": "skchr_aphris_3",
+      "duration": -1.0,
+      "blackboard": [
+        {
+          "key": "charge_time",
+          "value": 3.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 1.45,
+          "valueStr": null
+        },
+        {
+          "key": "attack@max_times",
+          "value": 1.0,
+          "valueStr": null
+        },
+        {
+          "key": "mode_default",
+          "value": 2.0,
+          "valueStr": null
+        },
+        {
+          "key": "token_recharge_cnt",
+          "value": 2.0,
+          "valueStr": null
+        },
+        {
+          "key": "mode_down",
+          "value": 3.0,
+          "valueStr": null
+        },
+        {
+          "key": "attack@atk_scale",
+          "value": 2.0,
+          "valueStr": null
+        },
+        {
+          "key": "attack@origin_sluggish",
+          "value": 0.4,
+          "valueStr": null
+        },
+        {
+          "key": "attack@extra_atk_scale",
+          "value": 0.3,
+          "valueStr": null
+        },
+        {
+          "key": "attack@extra_sluggish",
+          "value": 0.4,
+          "valueStr": null
+        },
+        {
+          "key": "base_attack_time",
+          "value": -1.1,
+          "valueStr": null
+        },
+        {
+          "key": "attack@trigger_time",
+          "value": 20.0,
+          "valueStr": null
+        }
+      ]
+    },
+    "skill_binding": {
+      "skillId": "skchr_aphris_3",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 28800,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 8,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31104",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30043",
+              "count": 6,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 57600,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 12,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31054",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30014",
+              "count": 10,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 86400,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 15,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30115",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31084",
+              "count": 5,
+              "type": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_2",
+        "level": 1
+      }
+    },
+    "base_range": {
+      "id": "5-1",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": 0,
+          "col": 4
+        },
+        {
+          "row": 0,
+          "col": 5
+        }
+      ]
+    },
+    "skill_range": null,
+    "base_talents": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 0,
+        "prefabKey": "1",
+        "name": "链路协议",
+        "description": "可以使用一个持续时间25秒的“中继器”，能改变自身的攻击方向，且使该次攻击距离+2；“中继器”在场时，自身攻击力+25%",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "cnt",
+            "value": 1.0,
+            "valueStr": null
+          },
+          {
+            "key": "atk",
+            "value": 0.25,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": "token_10070_aphris_pc",
+        "isHideTalent": false
+      },
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 5,
+        "prefabKey": "2",
+        "name": "取样优化",
+        "description": "攻击范围内的友方干员攻击时无视敌方13<@ba.talpu>（+3）</>点法术抗性",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "magic_resist_penetrate_fixed",
+            "value": 13.0,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      }
+    ],
+    "base_traits": [],
+    "base_attributes": {
+      "atk": 1021.0,
+      "def": 128,
+      "maxHp": 1660,
+      "magicResistance": 20.0,
+      "attackSpeed": 100.0,
+      "cost": 32.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 2.9,
+      "blockCnt": 1
+    },
+    "panel_attributes": {
+      "atk": 1091.0,
+      "def": 128,
+      "maxHp": 1860.0,
+      "magicResistance": 20.0,
+      "attackSpeed": 100.0,
+      "cost": 24.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 2.9,
+      "blockCnt": 1
+    },
+    "module": "uniequip_002_aphris",
+    "module_level": 3,
+    "module_ids": [
+      "uniequip_002_aphris"
+    ],
+    "module_phase": {
+      "equipLevel": 3,
+      "parts": [
+        {
+          "resKey": null,
+          "target": "TRAIT_DATA_ONLY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": null
+          },
+          "overrideTraitDataBundle": {
+            "candidates": [
+              {
+                "additionalDescription": "部署费用<@ba.kw>减少</>",
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "blackboard": [],
+                "overrideDescripton": null,
+                "prefabKey": null,
+                "rangeId": null
+              }
+            ]
+          }
+        },
+        {
+          "resKey": null,
+          "target": "TALENT_DATA_ONLY",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "可以使用一个持续时间35秒的“中继器”，“中继器”再部署时间变短，能改变自身的攻击方向，且使该次攻击距离+2；“中继器”在场时，自身攻击力+35%",
+                "talentIndex": 0,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "1",
+                "name": "链路协议",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk",
+                    "value": 0.35,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "cnt",
+                    "value": 1.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": "token_10070_aphris_pc",
+                "isHideTalent": false
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        },
+        {
+          "resKey": null,
+          "target": "TALENT_DATA_ONLY",
+          "isToken": true,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "",
+                "talentIndex": -1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "-1",
+                "name": null,
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "duration",
+                    "value": 35.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": true
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        }
+      ],
+      "attributeBlackboard": [
+        {
+          "key": "cost",
+          "value": -8.0,
+          "valueStr": null
+        },
+        {
+          "key": "max_hp",
+          "value": 200.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 70.0,
+          "valueStr": null
+        }
+      ],
+      "tokenAttributeBlackboard": {
+        "token_10070_aphris_pc": [
+          {
+            "key": "respawn_time",
+            "value": -10.0,
+            "valueStr": null
+          }
+        ]
+      }
+    },
+    "module_info": {
+      "uniEquipId": "uniequip_002_aphris",
+      "uniEquipName": "第三相态",
+      "uniEquipIcon": "uniequip_002_aphris",
+      "uniEquipDesc": "洛伦茨前几周交出的无人机源石电路改进方案已经化为现实，并且毫无悬念地在多项参数指标上都取得了相当亮眼的成绩。\n这本不会是一个十三岁的孩子参与的课题，但在特科马这样一个地方，那些父母是研究员的孩子们很难找到什么比学习更有趣的事情来做，而研究员中也有不少希望能够担任一些不用每天和疾病与死亡打交道的职务。尽管心理咨询团队努力提出了各种关于丰富娱乐活动的建议，试图让这里的生活变得更轻松舒适一些，但在一座“专注于医疗服务”的小镇中，还是难免会有种如果嬉闹过头就会像犯了错一样的压抑氛围。\n于是只要有学生愿意学，教师就敢教。这种与标准的教学模式迥然不同的授课方式，在特科马其实并不新鲜，出现在高等教育院校中的稚嫩面孔也不止洛伦茨一个。更何况，她是“那位罗伯特”的孩子。\n“不过，教授，我不太明白。”洛伦茨若有所思地看着无人机的飞行轨迹，“您说不应该用我的源石技艺实时直接干涉源石芯片来实现优化，所以我花了一年多学习如何用源石电路达成近似的效果。”\n“是的，因为独属于你的源石技艺自然难以像源石电路一样被量产，无法成为可以被广泛应用的成熟技术。”\n“但是我发现您错了，我们都搞错了。这并不是一个足够好的课题。”洛伦茨露出了由衷的，一名孩童对自己的杰作会有的笑容，而这却让教授感到有些不适，“作为对照，我也尝试了用源石技艺在若干颗源石中分别写下部分运算逻辑。在接入电路并添加反相器进行调试之后，我认为其几乎可以等效为对源石技艺的模仿。”\n“或许的确如此……可你不该这样做的。源石技艺仍旧有许多我们尚未探明的地方，这样的操作真的很危险。”\n“是的，源石技艺就像一个黑盒，我们似乎能在不知道原理的情况下调用能量做到我们想要做到的事。所以在经过这一年多的学习之后，我更加确信，源石能够在一定程度上接收并实现我们的意愿，无论我们自身是否掌握足够多的关于实现其过程的知识。”\n“你把源石当成一种原理不明的许愿机器，这不是对待科学时该有的严谨看法。”\n“所以，我的假设是，源石干涉物质或能量时与其接收指令时依赖的介质一样，既非波，也非粒子，其性质就像是幽灵，或者说‘信息’。这也就解释了为何我们观测不到源石在使用时有明显的质量与能量的变化。我想我不会是第一个提出这种假说的人，但您不认为这才是这个时代真正有价值的课题吗？”\n“……你早在来上我的课之前就已经有这种假设了，对吗？”\n“是的。那是我第一次摆弄源石相机，在取景器中看到已故的父亲时。”\n“我很抱歉。”\n“不，教授，那不是对待科学时该有的严谨看法。”少女的神色没有任何变化，“我很高兴自己的猜想得到了初步验证，并且愿意在这条路上走得更远。”",
+      "typeIcon": "bla-y",
+      "typeName1": "BLA",
+      "typeName2": "Y",
+      "equipShiningColor": "grey",
+      "showEvolvePhase": "PHASE_2",
+      "unlockEvolvePhase": "PHASE_2",
+      "charId": "char_4229_aphris",
+      "tmplId": null,
+      "showLevel": 1,
+      "unlockLevel": 60,
+      "missionList": [
+        "uniequip_002_aphris_1",
+        "uniequip_002_aphris_2"
+      ],
+      "unlockFavors": {
+        "1": 0,
+        "2": 2732,
+        "3": 10070
+      },
+      "itemCost": {
+        "1": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30145",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 80000,
+            "type": "GOLD"
+          }
+        ],
+        "2": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_1",
+            "count": 60,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30165",
+            "count": 3,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 100000,
+            "type": "GOLD"
+          }
+        ],
+        "3": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_2",
+            "count": 20,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30115",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 120000,
+            "type": "GOLD"
+          }
+        ]
+      },
+      "type": "ADVANCED",
+      "uniEquipGetTime": 1783638000,
+      "uniEquipShowEnd": 1785538800,
+      "charEquipOrder": 2,
+      "hasUnlockMission": true,
+      "isSpecialEquip": false,
+      "specialEquipDesc": null,
+      "specialEquipColor": null,
+      "charColor": "#1f8885"
+    }
+  },
+  "prts": {
+    "name": "谬因",
+    "source": {
+      "title": "谬因",
+      "revision": 446565,
+      "page_id": 93658,
+      "url": "https://prts.wiki/api.php?action=parse&page=%E8%B0%AC%E5%9B%A0&prop=text%7Crevid&format=json&formatversion=2",
+      "sha256": "376b6818e34b35b0aa7c6ec08efdefb058d3321cc82310f90e15d5a8ee76f917",
+      "snapshot": "runs/2026-11-18-phase1d/prts/char_4229_aphris/response.json",
+      "permalink": "https://prts.wiki/index.php?oldid=446565",
+      "retrieved_at": "2026-11-18T01:28:35.399529+00:00"
+    },
+    "branch": "轰击术师",
+    "trait": "攻击造成超远距离的群体法术伤害",
+    "branch_notes": [
+      "可对空。 普通攻击同时攻击范围内的所有敌人。"
+    ],
+    "talent_notes": {
+      "第一天赋": [
+        "谬因使用特殊的攻击范围逻辑，其以自己所在格为起点向部署方向延伸，直至达到延伸距离上限： 延伸距离默认为4格（精英化一阶段前）或5格（精英化一阶段后） 若延伸到了自身的中继器所在的地块，会令延伸距离上限增加（并非增加谬因的攻击距离属性）并改变接下来的延伸方向； 尝试延伸到已延伸到的地块或地图边界外时延伸会提前终止",
+        "谬因的索敌与攻击始终采用格子判定而非碰撞判定（只能攻击到格子坐标位于范围内地块上的敌人），除此之外其攻击范围通常与该分支同精英化等级下的表现无异",
+        "攻击力增加效果不可叠加"
+      ],
+      "第二天赋": [
+        "无视法抗效果为增加受益者的法术穿透属性（直接加算）。"
+      ]
+    },
+    "skill": {
+      "id": "skchr_aphris_3",
+      "name": "混沌的本质",
+      "description_m3": "技能开启后停止攻击3秒，撤回已部署的“中继器”并清空再部署[1]；攻击间隔较大幅度缩短(-1.1)，攻击力+145%，攻击造成200%的法术伤害，并使目标停顿0.4秒；攻击经过“中继器”后，额外造成一次攻击力30%的法术伤害，且停顿时间延长0.4秒 技能期间可额外部署2个“中继器”，“中继器”不会撤退，技能结束时自动撤退 攻击装有20发弹药，打完后结束（可随时停止技能）",
+      "notes": [
+        "技能开启后3秒内持有强制缴械，且期间无法关闭技能",
+        "“停顿时间延长”指的是增加本次攻击对该敌人施加的停顿的时间，而非使已有的停顿效果时间延长",
+        "技能开始/结束时强制撤回所有中继器；技能开启时，先增加上限，后令中继器的再部署时间归零"
+      ],
+      "footnotes": [
+        "此处游戏内原文是重置再部署，因描述与游戏实际表现不符合，我们对其进行了修正。"
+      ]
+    },
+    "module": {
+      "id": "uniequip_002_aphris",
+      "name": "第三相态",
+      "level": 3,
+      "stage_changes_before_potential": {
+        "1": "特性追加：部署费用减少 ※已计入基础数值",
+        "2": "天赋【链路协议】更新 可以使用一个持续时间35秒的“中继器”，能改变自身的攻击方向，且使该次攻击距离+2；“中继器”在场时，自身攻击力+30%",
+        "3": "天赋【链路协议】更新 可以使用一个持续时间35秒的“中继器”，“中继器”再部署时间变短(-10s)，能改变自身的攻击方向，且使该次攻击距离+2；“中继器”在场时，自身攻击力+35%"
+      }
+    }
+  },
+  "events": [
+    {
+      "input": {
+        "kind": "aphris_s3_magazine",
+        "frame": 0,
+        "skill_press_frame": 240,
+        "rows": 7,
+        "cols": 9,
+        "placement": {
+          "row": 3,
+          "col": 2,
+          "direction": "RIGHT"
+        },
+        "relays": [],
+        "target": {
+          "row": 3,
+          "col": 4,
+          "enter_frame": 332,
+          "hp": 160000,
+          "resistance": 0
+        }
+      },
+      "result": {
+        "status": "primary_stop_requested",
+        "hits": [
+          {
+            "attack_frame": 332,
+            "baked_on_attack_frame": 338,
+            "impact_frame": 339,
+            "cast_end_frame": 385,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 664234301758647,
+            "remaining_ammo": 19,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 386,
+            "baked_on_attack_frame": 392,
+            "impact_frame": 393,
+            "cast_end_frame": 439,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 641273836157294,
+            "remaining_ammo": 18,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 440,
+            "baked_on_attack_frame": 446,
+            "impact_frame": 447,
+            "cast_end_frame": 493,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 618313370555941,
+            "remaining_ammo": 17,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 494,
+            "baked_on_attack_frame": 500,
+            "impact_frame": 501,
+            "cast_end_frame": 547,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 595352904954588,
+            "remaining_ammo": 16,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 548,
+            "baked_on_attack_frame": 554,
+            "impact_frame": 555,
+            "cast_end_frame": 601,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 572392439353235,
+            "remaining_ammo": 15,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 602,
+            "baked_on_attack_frame": 608,
+            "impact_frame": 609,
+            "cast_end_frame": 655,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 549431973751882,
+            "remaining_ammo": 14,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 656,
+            "baked_on_attack_frame": 662,
+            "impact_frame": 663,
+            "cast_end_frame": 709,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 526471508150529,
+            "remaining_ammo": 13,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 710,
+            "baked_on_attack_frame": 716,
+            "impact_frame": 717,
+            "cast_end_frame": 763,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 503511042549176,
+            "remaining_ammo": 12,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 764,
+            "baked_on_attack_frame": 770,
+            "impact_frame": 771,
+            "cast_end_frame": 817,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 480550576947823,
+            "remaining_ammo": 11,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 818,
+            "baked_on_attack_frame": 824,
+            "impact_frame": 825,
+            "cast_end_frame": 871,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 457590111346470,
+            "remaining_ammo": 10,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 872,
+            "baked_on_attack_frame": 878,
+            "impact_frame": 879,
+            "cast_end_frame": 925,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 434629645745117,
+            "remaining_ammo": 9,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 926,
+            "baked_on_attack_frame": 932,
+            "impact_frame": 933,
+            "cast_end_frame": 979,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 411669180143764,
+            "remaining_ammo": 8,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 980,
+            "baked_on_attack_frame": 986,
+            "impact_frame": 987,
+            "cast_end_frame": 1033,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 388708714542411,
+            "remaining_ammo": 7,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1034,
+            "baked_on_attack_frame": 1040,
+            "impact_frame": 1041,
+            "cast_end_frame": 1087,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 365748248941058,
+            "remaining_ammo": 6,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1088,
+            "baked_on_attack_frame": 1094,
+            "impact_frame": 1095,
+            "cast_end_frame": 1141,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 342787783339705,
+            "remaining_ammo": 5,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1142,
+            "baked_on_attack_frame": 1148,
+            "impact_frame": 1149,
+            "cast_end_frame": 1195,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 319827317738352,
+            "remaining_ammo": 4,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1196,
+            "baked_on_attack_frame": 1202,
+            "impact_frame": 1203,
+            "cast_end_frame": 1249,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 296866852136999,
+            "remaining_ammo": 3,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1250,
+            "baked_on_attack_frame": 1256,
+            "impact_frame": 1257,
+            "cast_end_frame": 1303,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 273906386535646,
+            "remaining_ammo": 2,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1304,
+            "baked_on_attack_frame": 1310,
+            "impact_frame": 1311,
+            "cast_end_frame": 1357,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 250945920934293,
+            "remaining_ammo": 1,
+            "sluggish_seconds": 0.4
+          },
+          {
+            "attack_frame": 1358,
+            "baked_on_attack_frame": 1364,
+            "impact_frame": 1365,
+            "cast_end_frame": 1411,
+            "damage_q32": 22960465601353,
+            "hp_after_q32": 227985455332940,
+            "remaining_ammo": 0,
+            "sluggish_seconds": 0.4
+          }
+        ],
+        "counter": {
+          "skill_id": "skchr_aphris_3",
+          "maximum": 20,
+          "remaining": 0,
+          "reserved": 0,
+          "count_event": "spell_on",
+          "ready_to_reset": true,
+          "stop_primary_frame": 1412,
+          "through_frame": 1412,
+          "events": [
+            {
+              "kind": "ammo_counted",
+              "frame": 339,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 19
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 393,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 18
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 447,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 17
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 501,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 16
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 555,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 15
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 609,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 14
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 663,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 13
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 717,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 12
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 771,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 11
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 825,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 10
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 879,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 9
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 933,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 8
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 987,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 7
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1041,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 6
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1095,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 5
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1149,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 4
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1203,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 3
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1257,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 2
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1311,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 1
+            },
+            {
+              "kind": "ammo_counted",
+              "frame": 1365,
+              "event": "spell_on",
+              "spent": 1,
+              "remaining": 0
+            },
+            {
+              "kind": "ammo_ready_to_reset",
+              "frame": 1411,
+              "cause": "cast_end"
+            },
+            {
+              "kind": "stop_primary_ability_and_reset_cooldown",
+              "frame": 1412
+            }
+          ]
+        },
+        "hp_after_q32": 227985455332940,
+        "attack_q32": 11480233057280,
+        "attack_period": 54,
+        "range_cells": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "first_attack_frame": 332,
+        "through_frame": 1412,
+        "deployment": {
+          "deployment_frame": 0,
+          "first_full_sp_frame": 210,
+          "cast": {
+            "skill_id": "skchr_aphris_3",
+            "controller": "CastSkillWithLimitTimes",
+            "configured_trigger": "MANUAL",
+            "sp_before": 40,
+            "sp_after": 0,
+            "trigger": "MANUAL",
+            "events": [
+              {
+                "kind": "trigger_delivery",
+                "frame": 240,
+                "phase": "after_tick"
+              },
+              {
+                "kind": "use_skill",
+                "frame": 240,
+                "route": "direct_cast"
+              },
+              {
+                "kind": "cast_attempt",
+                "frame": 240
+              },
+              {
+                "kind": "cast_commit",
+                "frame": 240
+              },
+              {
+                "kind": "reduce_sp",
+                "frame": 240,
+                "cost": 40
+              },
+              {
+                "kind": "sequence_child_start",
+                "frame": 240,
+                "path": "Charge",
+                "script": "ActiveAbilityWrapper"
+              },
+              {
+                "kind": "attach_wrapped_abilities",
+                "frame": 241,
+                "abilities": [
+                  {
+                    "path": "Charge/ActiveBuff",
+                    "script": "PassiveBuffAbility"
+                  }
+                ]
+              }
+            ],
+            "cast_frame": 240,
+            "spell_frame": 241,
+            "assumptions": [
+              "living_owner",
+              "no_external_timing_changes",
+              "conditions_hold_through_commit",
+              "one_scheduler_resume_per_advancing_tick"
+            ],
+            "abilities": [
+              "AbilitySequenceGroup",
+              "BuffDuringCastingFixed"
+            ],
+            "ability_clock": {
+              "component": -4303161870961327889,
+              "script": "ActiveAbilityWrapper",
+              "phase": "after_tick",
+              "pre_delay_seconds": 0.0,
+              "wait_resumes": 1
+            },
+            "status": "cast_and_first_ability_spell"
+          },
+          "charge_end_frame": 330,
+          "mode_switch_frame": 331,
+          "mode_index": 2,
+          "first_search_frame": 332,
+          "target_entry_frame": 332,
+          "accepted_attack_frame": 332
+        },
+        "conditions": [
+          "solo_idle_until_charge_completed",
+          "target_enters_before_objects",
+          "solo_no_relays_or_other_modifiers",
+          "single_stationary_zero_resistance_receiver_continuously_in_range",
+          "uninterrupted_default_animation"
+        ]
+      }
+    }
+  ],
+  "scope": "configuration_and_independent_combat_callbacks",
+  "projectile_assets": [],
+  "unresolved_assets": []
+}

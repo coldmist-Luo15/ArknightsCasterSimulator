@@ -1,0 +1,61 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "input_case": "../2026-11-19-mode-replay/post-cap-clock-case.json",
+  "crop_xyxy": [
+    672,
+    335,
+    860,
+    478
+  ],
+  "image": "late-panel-ready.png",
+  "frames": [
+    {
+      "pts": 2694432,
+      "state": "49/50"
+    },
+    {
+      "pts": 2694960,
+      "state": "READY_appearing"
+    },
+    {
+      "pts": 2695488,
+      "state": "READY"
+    }
+  ],
+  "adjacent_transition_pts": [
+    2694432,
+    2694960
+  ],
+  "anchor_estimates": [
+    {
+      "instance": "w0-f5-a1-n1",
+      "birth_pts": [
+        2644768,
+        2645312
+      ],
+      "birth_frame": 5741,
+      "estimated_frames": [
+        5797.052,
+        5799.062
+      ]
+    },
+    {
+      "instance": "w0-f5-a3-n1",
+      "birth_pts": [
+        2747808,
+        2748352
+      ],
+      "birth_frame": 5832,
+      "estimated_frames": [
+        5794.164,
+        5798.574
+      ]
+    }
+  ],
+  "estimated_logic_frame_window": [
+    5797,
+    5799
+  ],
+  "scope": "原片按钮首次出现 READY 的显示区间。出生锚点及变速段均沿用独立时钟，游戏内部技力生效到首次显示的延迟未实测。"
+}

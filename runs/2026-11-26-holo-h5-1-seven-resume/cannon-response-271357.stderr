@@ -1,0 +1,78 @@
+Windows fatal exception: access violation
+
+Current thread 0x000052a0 (most recent call first):
+  Garbage-collecting
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\ObjectReader.py", line 67 in from_reader
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\SerializedFile.py", line 314 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ImportHelper.py", line 147 in parse_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\File.py", line 82 in read_files
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\BundleFile.py", line 53 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ImportHelper.py", line 149 in parse_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 154 in load_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 70 in __init__
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 244 in load_unity_data
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 258 in bundle_environment
+  File "E:\project\arkskill\arkengine\recal_enemy_attacks.py", line 34 in _spine_duration
+  File "E:\project\arkskill\arkengine\recal_enemy_attacks.py", line 67 in _profile
+  File "E:\project\arkskill\arkengine\recal_enemy_attacks.py", line 147 in objects
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 462 in run
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 12 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Windows fatal exception: access violation
+
+Current thread 0x00004d98 (most recent call first):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ContainerHelper.py", line 47 in parse_preload_table
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 225 in _build_container_index
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 230 in container
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 74 in _prefab
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 193 in caster_prefab_evidence
+  File "E:\project\arkskill\arkengine\caster_model.py", line 246 in _assets
+  File "E:\project\arkskill\arkengine\recal_mantra.py", line 29 in __init__
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355 in deploy
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402 in player
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476 in run
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 12 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Windows fatal exception: access violation
+
+Current thread 0x000018ac (most recent call first):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ContainerHelper.py", line 47 in parse_preload_table
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 225 in _build_container_index
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 230 in container
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 74 in _prefab
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 193 in caster_prefab_evidence
+  File "E:\project\arkskill\arkengine\caster_model.py", line 246 in _assets
+  File "E:\project\arkskill\arkengine\recal_mantra.py", line 29 in __init__
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355 in deploy
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402 in player
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476 in run
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 12 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Windows fatal exception: access violation
+
+Current thread 0x00003b68 (most recent call first):
+  Garbage-collecting
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\TypeTreeNode.py", line 142 in parse_blob
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\SerializedFile.py", line 148 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\SerializedFile.py", line 304 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ImportHelper.py", line 147 in parse_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\File.py", line 82 in read_files
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\files\BundleFile.py", line 53 in __init__
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ImportHelper.py", line 149 in parse_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 154 in load_file
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 70 in __init__
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 244 in load_unity_data
+  File "E:\project\arkskill\arkengine\opening_scene.py", line 258 in bundle_environment
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 73 in _prefab
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 193 in caster_prefab_evidence
+  File "E:\project\arkskill\arkengine\caster_model.py", line 246 in _assets
+  File "E:\project\arkskill\arkengine\recal_mantra.py", line 29 in __init__
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355 in deploy
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402 in player
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476 in run
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\checkpoint.py", line 12 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>

@@ -1,0 +1,712 @@
+{
+  "video": "../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "source": "https://www.bilibili.com/video/BV12Y411S7C7/?p=146",
+  "counter_roi": [
+    479,
+    52,
+    560,
+    74
+  ],
+  "interpretation": "每行是原片最后一次显示前一计数、第一次显示后一计数的相邻两张画面。费用未满且区间内只有已知开销时，逻辑时钟可由费用条读取。99费后的读数仅保留原片 PTS。跳数只表示该显示窗口包含两名敌人。",
+  "observed_rows": [
+    {
+      "before": 0,
+      "after": 1,
+      "pts": [
+        374768,
+        375312
+      ],
+      "dp": [
+        10,
+        10
+      ],
+      "phase": [
+        8,
+        10
+      ],
+      "logic_frame_if_natural_dp": [
+        668,
+        670
+      ]
+    },
+    {
+      "before": 1,
+      "after": 2,
+      "pts": [
+        505568,
+        506112
+      ],
+      "dp": [
+        21,
+        21
+      ],
+      "phase": [
+        11,
+        14
+      ],
+      "logic_frame_if_natural_dp": [
+        1001,
+        1004
+      ]
+    },
+    {
+      "before": 2,
+      "after": 3,
+      "pts": [
+        597392,
+        597936
+      ],
+      "dp": [
+        5,
+        5
+      ],
+      "phase": [
+        2,
+        4
+      ],
+      "logic_frame_if_natural_dp": [
+        1202,
+        1204
+      ]
+    },
+    {
+      "before": 3,
+      "after": 4,
+      "pts": [
+        766096,
+        766640
+      ],
+      "dp": [
+        10,
+        10
+      ],
+      "phase": [
+        14,
+        15
+      ],
+      "logic_frame_if_natural_dp": [
+        1364,
+        1365
+      ]
+    },
+    {
+      "before": 4,
+      "after": 5,
+      "pts": [
+        848848,
+        849376
+      ],
+      "dp": [
+        20,
+        20
+      ],
+      "phase": [
+        6,
+        8
+      ],
+      "logic_frame_if_natural_dp": [
+        1656,
+        1658
+      ]
+    },
+    {
+      "before": 5,
+      "after": 6,
+      "pts": [
+        902768,
+        903296
+      ],
+      "dp": [
+        26,
+        27
+      ],
+      "phase": [
+        28,
+        0
+      ],
+      "logic_frame_if_natural_dp": [
+        1858,
+        1860
+      ]
+    },
+    {
+      "before": 6,
+      "after": 7,
+      "pts": [
+        958288,
+        958832
+      ],
+      "dp": [
+        31,
+        31
+      ],
+      "phase": [
+        19,
+        21
+      ],
+      "logic_frame_if_natural_dp": [
+        1999,
+        2001
+      ]
+    },
+    {
+      "before": 7,
+      "after": 8,
+      "pts": [
+        1025552,
+        1026096
+      ],
+      "dp": [
+        37,
+        37
+      ],
+      "phase": [
+        1,
+        4
+      ],
+      "logic_frame_if_natural_dp": [
+        2161,
+        2164
+      ]
+    },
+    {
+      "before": 8,
+      "after": 9,
+      "pts": [
+        1038912,
+        1039440
+      ],
+      "dp": [
+        37,
+        37
+      ],
+      "phase": [
+        10,
+        13
+      ],
+      "logic_frame_if_natural_dp": [
+        2170,
+        2173
+      ]
+    },
+    {
+      "before": 9,
+      "after": 10,
+      "pts": [
+        1135008,
+        1135536
+      ],
+      "dp": [
+        48,
+        48
+      ],
+      "phase": [
+        8,
+        10
+      ],
+      "logic_frame_if_natural_dp": [
+        2498,
+        2500
+      ]
+    },
+    {
+      "before": 10,
+      "after": 12,
+      "pts": [
+        1206000,
+        1206544
+      ],
+      "dp": [
+        57,
+        57
+      ],
+      "phase": [
+        3,
+        5
+      ],
+      "logic_frame_if_natural_dp": [
+        2763,
+        2765
+      ]
+    },
+    {
+      "before": 12,
+      "after": 13,
+      "pts": [
+        1208672,
+        1209216
+      ],
+      "dp": [
+        57,
+        57
+      ],
+      "phase": [
+        11,
+        14
+      ],
+      "logic_frame_if_natural_dp": [
+        2771,
+        2774
+      ]
+    },
+    {
+      "before": 13,
+      "after": 14,
+      "pts": [
+        1304240,
+        1304768
+      ],
+      "dp": [
+        64,
+        64
+      ],
+      "phase": [
+        20,
+        23
+      ],
+      "logic_frame_if_natural_dp": [
+        2990,
+        2993
+      ]
+    },
+    {
+      "before": 14,
+      "after": 15,
+      "pts": [
+        1360288,
+        1360832
+      ],
+      "dp": [
+        71,
+        71
+      ],
+      "phase": [
+        22,
+        25
+      ],
+      "logic_frame_if_natural_dp": [
+        3202,
+        3205
+      ]
+    },
+    {
+      "before": 15,
+      "after": 16,
+      "pts": [
+        1448912,
+        1449456
+      ],
+      "dp": [
+        77,
+        78
+      ],
+      "phase": [
+        28,
+        0
+      ],
+      "logic_frame_if_natural_dp": [
+        3388,
+        3390
+      ]
+    },
+    {
+      "before": 16,
+      "after": 17,
+      "pts": [
+        1514576,
+        1515120
+      ],
+      "dp": [
+        85,
+        85
+      ],
+      "phase": [
+        18,
+        21
+      ],
+      "logic_frame_if_natural_dp": [
+        3618,
+        3621
+      ]
+    },
+    {
+      "before": 17,
+      "after": 18,
+      "pts": [
+        1570640,
+        1571168
+      ],
+      "dp": [
+        92,
+        92
+      ],
+      "phase": [
+        17,
+        19
+      ],
+      "logic_frame_if_natural_dp": [
+        3827,
+        3829
+      ]
+    },
+    {
+      "before": 18,
+      "after": 19,
+      "pts": [
+        1830624,
+        1831168
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 19,
+      "after": 20,
+      "pts": [
+        1894688,
+        1895232
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "pts": [
+        1896832,
+        1897360
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 21,
+      "after": 22,
+      "pts": [
+        1992384,
+        1992928
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "pts": [
+        2159488,
+        2160032
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 23,
+      "after": 24,
+      "pts": [
+        2217152,
+        2217680
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 24,
+      "after": 25,
+      "pts": [
+        2220880,
+        2221424
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 25,
+      "after": 26,
+      "pts": [
+        2248112,
+        2248640
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 26,
+      "after": 27,
+      "pts": [
+        2248640,
+        2249184
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 27,
+      "after": 28,
+      "pts": [
+        2446176,
+        2446704
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 28,
+      "after": 29,
+      "pts": [
+        2494224,
+        2494752
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 29,
+      "after": 30,
+      "pts": [
+        2748352,
+        2748880
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 30,
+      "after": 32,
+      "pts": [
+        2752624,
+        2753152
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 32,
+      "after": 33,
+      "pts": [
+        2779840,
+        2780384
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 33,
+      "after": 34,
+      "pts": [
+        2889280,
+        2889824
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 34,
+      "after": 35,
+      "pts": [
+        2905296,
+        2905840
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 35,
+      "after": 36,
+      "pts": [
+        2907968,
+        2908512
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 36,
+      "after": 37,
+      "pts": [
+        2933056,
+        2933600
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 37,
+      "after": 38,
+      "pts": [
+        2936800,
+        2937328
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 38,
+      "after": 39,
+      "pts": [
+        2961360,
+        2961888
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    },
+    {
+      "before": 39,
+      "after": 40,
+      "pts": [
+        2969360,
+        2969904
+      ],
+      "dp": [
+        99,
+        99
+      ],
+      "phase": [
+        null,
+        null
+      ],
+      "logic_frame_if_natural_dp": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "frame": 7100,
+  "operator_id": "char_180_amgoat",
+  "source": "w0-f9-a6-n0",
+  "next_required_frame": 7450,
+  "job": "第二轮火山",
+  "enemy_attack": {
+    "frame": 7091,
+    "kind": "enemy_attack_start",
+    "source": "w0-f9-a6-n0",
+    "enemy": "enemy_1041_lazerd",
+    "attack": "spell",
+    "targets": [
+      "char_180_amgoat"
+    ],
+    "release_frame": 7098,
+    "ready_frame": 7156
+  },
+  "hit": {
+    "frame": 7100,
+    "kind": "enemy_spell_hit",
+    "source": "w0-f9-a6-n0",
+    "operator_id": "char_180_amgoat",
+    "hp_after": 0.0,
+    "damage": 1654.3999630212784
+  },
+  "ready_again": 10776,
+  "kills": 23
+}

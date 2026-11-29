@@ -1,0 +1,265 @@
+{
+  "library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "buff_actions": {
+    "ON_BUFF_START": [
+      {
+        "$type": "Torappu.Battle.Action.Nodes+AddFearTargetTiles, Assembly-CSharp",
+        "_sourceType": "BUFF_SOURCE",
+        "_targetType": "BUFF_OWNER",
+        "_rangeRadius": 10.0,
+        "_maxDegree": 45.0
+      }
+    ],
+    "ON_BUFF_FINISH": [
+      {
+        "$type": "Torappu.Battle.Action.Nodes+RemoveFearTargetTiles, Assembly-CSharp",
+        "_targetType": "BUFF_OWNER"
+      }
+    ]
+  },
+  "methods": {
+    "102687": {
+      "name": "AddFearTargetTiles.Execute",
+      "va": "0x32b6898",
+      "token": "0x6019120"
+    },
+    "75393": {
+      "name": "LitePhysicsUtil.FindTilesInCircleByMapPos_DISPOSE",
+      "va": "0x2a2e334",
+      "token": "0x6012682"
+    },
+    "75399": {
+      "name": "LitePhysicsUtil.CheckPositionInArcUnsigned",
+      "va": "0x2a31c8c",
+      "token": "0x6012688"
+    },
+    "71522": {
+      "name": "Route.CheckReachable",
+      "va": "0x2907410",
+      "token": "0x6011763"
+    },
+    "78212": {
+      "name": "FearController.AddFearTargetTiles",
+      "va": "0x2b23fa8",
+      "token": "0x6013185"
+    },
+    "78213": {
+      "name": "FearController.RemoveFearTargetTiles",
+      "va": "0x2b240a0",
+      "token": "0x6013186"
+    },
+    "78214": {
+      "name": "FearController.UpdateFearCursor",
+      "va": "0x2b15c74",
+      "token": "0x6013187"
+    },
+    "78215": {
+      "name": "FearController._InitializeFearRouteData",
+      "va": "0x2b24178",
+      "token": "0x6013188"
+    },
+    "78216": {
+      "name": "FearController._TryGetFearRouteReachable",
+      "va": "0x2b2448c",
+      "token": "0x6013189"
+    },
+    "78217": {
+      "name": "FearController._UpdateFearRoute",
+      "va": "0x2b247b8",
+      "token": "0x601318a"
+    },
+    "71520": {
+      "name": "Route.CheckReachable",
+      "va": "0x29071d0",
+      "token": "0x6011761"
+    },
+    "71504": {
+      "name": "Route.GetDistToFinal",
+      "va": "0x2906628",
+      "token": "0x6011751"
+    },
+    "71505": {
+      "name": "Route.GetDistToFinal",
+      "va": "0x2906644",
+      "token": "0x6011752"
+    },
+    "71479": {
+      "name": "SPFA._GenerateNextMapImpl",
+      "va": "0x2903fdc",
+      "token": "0x6011738"
+    },
+    "71532": {
+      "name": "Route._ComplementFinalDistance",
+      "va": "0x2906d2c",
+      "token": "0x601176d"
+    },
+    "71832": {
+      "name": "Tile.get_moveCost",
+      "va": "0x291534c",
+      "token": "0x6011899"
+    },
+    "71833": {
+      "name": "Tile.GetMoveCost",
+      "va": "0x291a490",
+      "token": "0x601189a"
+    },
+    "71125": {
+      "name": "Map.Init",
+      "va": "0x28eb33c",
+      "token": "0x60115d6"
+    },
+    "71222": {
+      "name": "Map..ctor",
+      "va": "0x28f623c",
+      "token": "0x6011637"
+    },
+    "72119": {
+      "name": "BattleRandomWrapper.RandomVector2",
+      "va": "0x292acf4",
+      "token": "0x60119b8"
+    },
+    "22846": {
+      "name": "RandomExtensions.RandomVector2",
+      "va": "0x3afcb64",
+      "token": "0x600593f"
+    },
+    "22841": {
+      "name": "RandomExtensions.Range",
+      "va": "0x3afc9d0",
+      "token": "0x600593a"
+    },
+    "84094": {
+      "name": "DefaultGameMode.OnMapRandomReset",
+      "va": "0x2cf9ba0",
+      "token": "0x601487f"
+    }
+  },
+  "instructions": {
+    "geometry_and_native_collection_order": {
+      "0x32b6b04": "tbnz w0, #0, #0x32b6e44",
+      "0x32b6b10": "bl #0x2b5b284",
+      "0x32b6b30": "bl #0x2b5b284",
+      "0x32b6b68": "bl #0x431f1ac",
+      "0x32b6b88": "bl #0x431f1ac",
+      "0x32b6be0": "bl #0x2a2e334",
+      "0x2a2e444": "mov w1, w24",
+      "0x2a2e448": "mov w2, w22",
+      "0x2a2e454": "bl #0x4122e3c",
+      "0x2a2e47c": "bl #0x2b5b284",
+      "0x2a2e4c8": "fsqrt s11, s0",
+      "0x2a2e4e0": "bl #0x9899888",
+      "0x2a2e594": "add w24, w24, #1",
+      "0x2a2e5ac": "add w22, w22, #1",
+      "0x9899890": "fadd s1, s1, s2",
+      "0x9899894": "fcmp s1, s0",
+      "0x9899898": "cset w0, ge",
+      "0x32b6cac": "fsub s9, s9, s11",
+      "0x32b6cb0": "fsub s10, s10, s12",
+      "0x32b6d40": "bl #0x2a31c8c",
+      "0x2a31d24": "bl #0x98a53fc",
+      "0x2a31d44": "bl #0x98a6c6c",
+      "0x2a31d64": "b #0x98a2800",
+      "0x98a54f4": "mov w8, #0x42b40000",
+      "0x98a5570": "fsqrt s1, s1",
+      "0x98a5594": "fdiv s0, s0, s1",
+      "0x98a55b8": "bl #0x1de51d0",
+      "0x98a55c8": "fmul s0, s0, s1",
+      "0x98a6c78": "fcvtzs x9, s0, #0x20"
+    },
+    "original_cursor_and_end_or_hole_filter": {
+      "0x32b6d74": "bl #0x28f9850",
+      "0x32b6da8": "bl #0x2907410",
+      "0x2907480": "b #0x28fc994",
+      "0x32b6dc8": "bl #0x2918280",
+      "0x2918308": "b #0x8f25ca8",
+      "0x32b6ca4": "ldr x28, [x28, #0x870]",
+      "0x32b6e38": "cmp x8, x1",
+      "0x32b6e40": "b #0x32b6dd0",
+      "0x32b6ddc": "bl #0x7519a38",
+      "0x32b6de0": "subs w22, w22, #1",
+      "0x32b6e60": "bl #0x2b23fa8"
+    },
+    "ordinary_map_random_is_independent": {
+      "0x28f656c": "bl #0x292a480",
+      "0x28f6574": "str x20, [x0, #0xb0]!",
+      "0x28eb418": "ldr w26, [x20, #0xa8]",
+      "0x28eb424": "tbnz w26, #0x1f, #0x28eb458",
+      "0x28eb450": "bl #0x292a660",
+      "0x28eb47c": "bl #0x292a5e8",
+      "0x292a644": "bl #0x98d83f8",
+      "0x98d8484": "sub w8, w19, #1",
+      "0x98d848c": "b.hi #0x98d84f8",
+      "0x98d8514": "bl #0x96d17f4",
+      "0x96d1800": "bl #0x913144c",
+      "0x96d1810": "b #0x96d1814",
+      "0x292a6d4": "bl #0x98d85fc",
+      "0x98d8728": "bl #0x96d1814",
+      "0x28eb5f4": "bl #0x2cf9ba0",
+      "0x2cf9bec": "cbz x0, #0x2cf9c10",
+      "0x2cf9c1c": "ret",
+      "0x2b24310": "bl #0x28eb100",
+      "0x2b24344": "fmov s2, #0.25000000",
+      "0x2b24350": "ldp s0, s1, [x9, #8]",
+      "0x2b2437c": "bl #0x292acf4",
+      "0x2b24418": "stp s0, s1, [x21, #0x20]",
+      "0x3afcbc0": "bl #0x3afc9d0",
+      "0x3afcbd4": "bl #0x3afc9d0",
+      "0x3afca24": "bl #0x3afc938",
+      "0x3afca34": "fmul s0, s1, s0",
+      "0x3afca38": "fadd s0, s0, s8"
+    },
+    "tile_draw_mutable_list_and_route_gate": {
+      "0x2b24254": "bl #0x28fafc0",
+      "0x2b24278": "bl #0x2b56b7c",
+      "0x2b2427c": "stur x0, [x19, #0x14]",
+      "0x2b2454c": "fmov s8, #5.00000000",
+      "0x2b2457c": "bl #0x266d908",
+      "0x2b245d0": "bl #0x292aa14",
+      "0x2b246c0": "bl #0x75173a0",
+      "0x2b246d8": "stur x0, [x20, #0x1c]",
+      "0x2b246f0": "str x0, [x8, #0x18]",
+      "0x2b246fc": "bl #0x2b247b8",
+      "0x2b24730": "bl #0x29071d0",
+      "0x2b24744": "bl #0x2906628",
+      "0x2b24748": "fcmp s0, s8",
+      "0x2b2474c": "b.ls #0x2b24790",
+      "0x2b24778": "bl #0x7519a38",
+      "0x2b15dfc": "bl #0x2b56b7c",
+      "0x2b15e1c": "str x0, [x8, #0x18]",
+      "0x2b15e20": "stur x0, [x20, #0x1c]",
+      "0x2b15e2c": "bl #0x2b247b8",
+      "0x2b15ea4": "bl #0x28fafdc",
+      "0x2b15f38": "bl #0x28f9d10"
+    },
+    "dist_to_final_uses_weighted_tiles": {
+      "0x2906634": "ldur x1, [x8, #0x14]",
+      "0x29066f0": "ldr s0, [x8, #0x48]",
+      "0x29066f4": "scvtf s0, s0",
+      "0x2904250": "str wzr, [x8, #0x44]",
+      "0x290443c": "mov w24, #1",
+      "0x2904464": "bl #0x291a490",
+      "0x29044b8": "add w8, w8, w24",
+      "0x29044c8": "add w8, w8, w24",
+      "0x29044d4": "stur w8, [x9, #-8]",
+      "0x29153a4": "ldrb w8, [x19, #0x98]",
+      "0x29153b0": "mov w8, #0x3e8",
+      "0x29153b4": "csinc w0, w8, wzr, ne",
+      "0x2906d84": "mov w21, wzr",
+      "0x2906dfc": "ldr w9, [x8, #0x44]",
+      "0x2906e00": "add w9, w9, w21",
+      "0x2906e04": "str w9, [x8, #0x48]"
+    }
+  },
+  "string_literals": {
+    "0xcb7c988": "tile_end",
+    "0xcae2030": "range_radius",
+    "0xca8f7e0": "max_degree"
+  },
+  "float_constants": {
+    "0x9d7fc84": 1.0000000036274937e-15,
+    "0x9d7e49c": 9.999999747378752e-06,
+    "0x9d7e4a8": 57.295780181884766
+  },
+  "hole_type_definition": 10833
+}

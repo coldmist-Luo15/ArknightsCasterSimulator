@@ -1,0 +1,29 @@
+{
+  "frame": 6915,
+  "operator_id": "char_1046_sbell2",
+  "source": "w0-f7-a2-n0",
+  "next_required_frame": 7143,
+  "job": "清上路",
+  "enemy_attack": {
+    "frame": 6905,
+    "kind": "enemy_attack_start",
+    "source": "w0-f7-a2-n0",
+    "enemy": "enemy_1041_lazerd_2",
+    "attack": "spell",
+    "targets": [
+      "char_1046_sbell2"
+    ],
+    "release_frame": 6912,
+    "ready_frame": 7010
+  },
+  "hit": {
+    "frame": 6915,
+    "kind": "enemy_spell_hit",
+    "source": "w0-f7-a2-n0",
+    "operator_id": "char_1046_sbell2",
+    "hp_after": 0.0,
+    "damage": 3665.9999180585146
+  },
+  "ready_again": 10591,
+  "kills": 21
+}

@@ -1,0 +1,419 @@
+{
+  "library_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "prts": "https://prts.wiki/index.php?oldid=446487",
+  "instructions": {
+    "attack_scaling_and_parallel_children": {
+      "0x2ff4db0": "fdiv s0, s0, s9",
+      "0x2ff4e74": "fmul s0, s8, s9",
+      "0x2fec834": "blr x9",
+      "0x262ca5c": "bl #0x262aefc",
+      "0x262ca8c": "bl #0x2688634",
+      "0x2ff3494": "sub w9, w8, #2",
+      "0x2ff349c": "b.lo #0x2ff3624",
+      "0x2ff3628": "ldr s8, [x19, #0x178]",
+      "0x2ff3db8": "str x0, [x19, #0x120]",
+      "0x2ff769c": "ldr x2, [x20, #0x120]",
+      "0x2ff76a0": "mov w1, #0x13",
+      "0x2ff76a8": "bl #0x2ff6df0",
+      "0x2ff7560": "bl #0x26957f0",
+      "0x26967bc": "cmp w0, #1",
+      "0x26967c0": "csinc w8, w0, wzr, gt",
+      "0x2696838": "b.lt #0x26967c8"
+    },
+    "projectile_rng_age_and_behaviour_order": {
+      "0x2940f04": "bl #0x292aacc",
+      "0x294102c": "b #0x2695948",
+      "0x2938958": "bl #0x293f3fc",
+      "0x293896c": "bl #0x98a7bcc",
+      "0x2938a5c": "ldr x8, [x20, #0x150]",
+      "0x2938a80": "ldr x21, [x8, x25, lsl #3]"
+    },
+    "box_hit_then_linear_position": {
+      "0x2e477cc": "bl #0x3e385a4",
+      "0x2e49b10": "bl #0x3e389a8",
+      "0x2e483dc": "bl #0x2e47f50",
+      "0x2a1bf0c": "bl #0x9b9b42c",
+      "0x2a1bf28": "bl #0x9b16524",
+      "0x2a1bf5c": "bl #0x9b16594",
+      "0x2a1bfb4": "bl #0x9b9a3c4",
+      "0x2e65e74": "bl #0x27494d0",
+      "0x2e66304": "bl #0x2a319b8",
+      "0x2e66414": "bl #0x293951c",
+      "0x2e5a480": "sub w8, w8, #1",
+      "0x2e5a860": "bl #0x29394b4",
+      "0x2e5a88c": "fmul s2, s13, s0",
+      "0x2e5a898": "fadd s14, s10, s2",
+      "0x2e5c0d8": "bl #0x29396c4"
+    },
+    "first_hit_limit_and_damage_curve": {
+      "0x2936664": "cmp w8, w9",
+      "0x2936668": "b.ge #0x2936650",
+      "0x2936698": "add w8, w8, #1",
+      "0x2938fb8": "bl #0x2936d74",
+      "0x2939038": "bl #0x29499d8",
+      "0x2933c70": "bl #0x2933d24",
+      "0x2933c90": "bl #0x9b0b87c",
+      "0x2933cfc": "bl #0x98a2988",
+      "0x2933e04": "bl #0x98a6fa4"
+    }
+  },
+  "request": {
+    "scene_model": "caster_combat",
+    "stage_id": "sub_03-3-1",
+    "battle_random_seed": 35,
+    "squad": [
+      {
+        "operator_id": "char_4027_heyak",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 3,
+        "skill_level": 10,
+        "module": "uniequip_002_heyak",
+        "module_level": 3
+      }
+    ],
+    "actions": [
+      {
+        "operator_id": "char_4027_heyak",
+        "frame": 303,
+        "row": 2,
+        "col": 3,
+        "direction": "DOWN"
+      },
+      {
+        "operator_id": "char_4027_heyak",
+        "kind": "skill",
+        "frame": 1200,
+        "phase": "after_tick"
+      }
+    ],
+    "clock": {
+      "fragment_start_frame": 490,
+      "cost_input_order": "cost_before_input",
+      "spawn_schedule": "native_wave"
+    },
+    "movement": {
+      "first_born_tick_delay_frames": 1
+    },
+    "end_frame": 1360
+  },
+  "replay": {
+    "stage": "S3-6",
+    "deployment": {
+      "operator_id": "char_4027_heyak",
+      "row": 2,
+      "col": 3,
+      "direction": "DOWN",
+      "cost_before": 20,
+      "cost_after": 1,
+      "paid": 19,
+      "cost_units_before": 603,
+      "cost_units_after": 33,
+      "slots_before": 8,
+      "slots_after": 7,
+      "frame": 303,
+      "phase": "INPUT",
+      "order": 10,
+      "kind": "deployed"
+    },
+    "operator_id": "char_4027_heyak",
+    "skill": 3,
+    "module": "uniequip_002_heyak",
+    "status": "horizon",
+    "events": [
+      {
+        "kind": "deployed",
+        "frame": 303
+      },
+      {
+        "kind": "trigger_delivery",
+        "frame": 1200,
+        "phase": "after_tick"
+      },
+      {
+        "kind": "use_skill",
+        "frame": 1200,
+        "route": "direct_cast"
+      },
+      {
+        "kind": "cast_attempt",
+        "frame": 1200
+      },
+      {
+        "kind": "cast_commit",
+        "frame": 1200
+      },
+      {
+        "kind": "reduce_sp",
+        "frame": 1200,
+        "cost": 60
+      },
+      {
+        "kind": "active_buff_spell",
+        "frame": 1201,
+        "buffs": [
+          "heyak_s_2[switch_mode]",
+          "heyak_s_3[eff_2]"
+        ]
+      },
+      {
+        "kind": "tornado_attack",
+        "frame": 1211,
+        "volley": 1,
+        "parallel_ability_frame": 1224
+      },
+      {
+        "kind": "tornado_emit",
+        "frame": 1225,
+        "volley": 1,
+        "mount": 9,
+        "born_frame": 1230,
+        "first_fixed_update": 1231,
+        "birth_delay_seconds": 0.16324125230312347
+      },
+      {
+        "kind": "tornado_emit",
+        "frame": 1225,
+        "volley": 1,
+        "mount": 8,
+        "born_frame": 1230,
+        "first_fixed_update": 1231,
+        "birth_delay_seconds": 0.16546668112277985
+      },
+      {
+        "kind": "tornado_emit",
+        "frame": 1225,
+        "volley": 1,
+        "mount": 10,
+        "born_frame": 1229,
+        "first_fixed_update": 1230,
+        "birth_delay_seconds": 0.1181463822722435
+      },
+      {
+        "kind": "tornado_hit",
+        "frame": 1243,
+        "target": "w0-f0-a0-n0",
+        "mount_candidates": [
+          9,
+          8
+        ],
+        "volley": 1,
+        "age_q32": 1861150720,
+        "emission_frame": 1225,
+        "born_frame": 1230,
+        "position": [
+          0.9909999966621399,
+          4.0447001457214355
+        ],
+        "projected_damage_q32": [
+          13525538630477,
+          20288307369869
+        ],
+        "hp_lost_q32": 6657199308800,
+        "hp_after_q32": 0,
+        "silence_seconds": 5.0,
+        "levitate_applied": true,
+        "initial_levitate_lifetime_q32": 9448928256,
+        "airborne_after": true
+      },
+      {
+        "kind": "tornado_attack",
+        "frame": 1301,
+        "volley": 2,
+        "parallel_ability_frame": 1314
+      },
+      {
+        "kind": "tornado_emit",
+        "frame": 1315,
+        "volley": 2,
+        "mount": 9,
+        "born_frame": 1321,
+        "first_fixed_update": 1322,
+        "birth_delay_seconds": 0.2079632431268692
+      },
+      {
+        "kind": "tornado_emit",
+        "frame": 1315,
+        "volley": 2,
+        "mount": 8,
+        "born_frame": 1321,
+        "first_fixed_update": 1322,
+        "birth_delay_seconds": 0.18519167602062225
+      },
+      {
+        "kind": "tornado_emit",
+        "frame": 1315,
+        "volley": 2,
+        "mount": 10,
+        "born_frame": 1320,
+        "first_fixed_update": 1321,
+        "birth_delay_seconds": 0.17995184659957886
+      },
+      {
+        "kind": "tornado_hit",
+        "frame": 1334,
+        "target": "w0-f0-a0-n1",
+        "mount_candidates": [
+          9,
+          8
+        ],
+        "volley": 2,
+        "age_q32": 1861150720,
+        "emission_frame": 1315,
+        "born_frame": 1321,
+        "position": [
+          0.9909999966621399,
+          3.5436999797821045
+        ],
+        "projected_damage_q32": [
+          13525538630477,
+          20288307369869
+        ],
+        "hp_lost_q32": 6657199308800,
+        "hp_after_q32": 0,
+        "silence_seconds": 5.0,
+        "levitate_applied": true,
+        "initial_levitate_lifetime_q32": 9448928256,
+        "airborne_after": true
+      },
+      {
+        "kind": "tornado_lifetime",
+        "frame": 1350,
+        "mount_candidates": [
+          10
+        ],
+        "volley": 1
+      },
+      {
+        "kind": "tornado_lifetime",
+        "frame": 1351,
+        "mount_candidates": [
+          9,
+          8
+        ],
+        "volley": 1
+      }
+    ],
+    "through_frame": 1360,
+    "source": {
+      "server": "zh_CN",
+      "source": "Kengxxiao/ArknightsGameData community CN data export",
+      "commit": "7e560050b03c34661db1d322d008733072352b2a",
+      "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+      "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+      "files": {
+        "zh_CN/gamedata/excel/stage_table.json": {
+          "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+          "bytes": 20160966
+        },
+        "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+          "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+          "bytes": 76571
+        },
+        "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+          "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+          "bytes": 15845352
+        },
+        "zh_CN/gamedata/excel/character_table.json": {
+          "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+          "bytes": 15587745
+        },
+        "zh_CN/gamedata/excel/skill_table.json": {
+          "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+          "bytes": 11823193
+        },
+        "zh_CN/gamedata/bakemuzzledata/character/char_4027_heyak_defaultskin.json": {
+          "sha256": "09537213eafa74315d761c513f6455a84ec7ce90fda10215fcbde0c498010312",
+          "bytes": 372620
+        },
+        "zh_CN/gamedata/excel/uniequip_table.json": {
+          "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+          "bytes": 3446627
+        },
+        "zh_CN/gamedata/excel/battle_equip_table.json": {
+          "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+          "bytes": 5875734
+        },
+        "zh_CN/gamedata/battle/buff_template_data.json": {
+          "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+          "bytes": 30929934
+        },
+        "zh_CN/gamedata/buff_table.json": {
+          "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+          "bytes": 179395
+        },
+        "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+          "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+          "bytes": 709
+        }
+      },
+      "official_prefabs": {
+        "enemy_1007_slime_3": {
+          "archive": "lpack_init3.dat",
+          "member": "battle/enm_pfb_base_0.ab",
+          "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+          "official_md5": "a7f33272ca8e41d37a018675aa767043",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+          "root_path_id": -8120962904643938745,
+          "component_path_id": -8324436878011476409
+        }
+      },
+      "time_manager": {
+        "member": "assets/bin/Data/globalgamemanagers",
+        "path_id": 8,
+        "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+      },
+      "enemy_birth_prefabs": {
+        "enemy_1007_slime_3": {
+          "archive": "lpack_init3.dat",
+          "member": "battle/enm_pfb_base_0.ab",
+          "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+          "official_md5": "a7f33272ca8e41d37a018675aa767043",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+          "root_path_id": -8120962904643938745,
+          "component_path_id": -1432702467979487673
+        }
+      },
+      "enemy_circle_prefabs": {
+        "enemy_1007_slime_3": {
+          "archive": "lpack_init3.dat",
+          "member": "battle/enm_pfb_base_0.ab",
+          "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+          "official_md5": "a7f33272ca8e41d37a018675aa767043",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+          "root_path_id": -8120962904643938745,
+          "component_path_id": -7314494374896478649
+        }
+      },
+      "stage_geometry": {
+        "archive": "scenes_obt_main_level_sub_03-3-1_level_sub_03-3-1.dat",
+        "member": "scenes/obt/main/level_sub_03-3-1/level_sub_03-3-1.ab",
+        "sha256": "acaca5bc14c89f9cdfa93022a4ec71d23048455cb99ad03981b6239f761cc83f",
+        "official_md5": "4dc72b11b1956528dc54e26547144fa5",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "map_component": 1019,
+        "tile_count": 88
+      }
+    },
+    "stop": "horizon",
+    "remaining_hp_q32": {
+      "w0-f0-a0-n0": 0,
+      "w0-f0-a0-n1": 0,
+      "w0-f0-a1-n0": 6657199308800,
+      "w0-f0-a1-n1": 6657199308800,
+      "w0-f0-a1-n2": 6657199308800,
+      "w0-f0-a2-n0": 6657199308800,
+      "w0-f0-a2-n1": 6657199308800,
+      "w0-f1-a0-n0": 6657199308800,
+      "w0-f1-a0-n1": 6657199308800
+    },
+    "rng": {
+      "seed": 35,
+      "draws": 6
+    }
+  }
+}

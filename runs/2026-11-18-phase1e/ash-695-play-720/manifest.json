@@ -1,0 +1,21 @@
+{
+  "kind": "public_playback_metadata",
+  "started_at": "2026-11-18T01:48:48.744544+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://api.bilibili.com/x/player/playurl?bvid=BV18S421o7Pt&cid=1588095486&qn=64&fnval=0&fourk=0",
+      "resolved_url": "https://api.bilibili.com/x/player/playurl?bvid=BV18S421o7Pt&cid=1588095486&qn=64&fnval=0&fourk=0",
+      "method": "GET",
+      "retrieved_at": "2026-11-18T01:48:48.840768+00:00",
+      "bytes": 3345,
+      "sha256": "47462e6272ecee74992a95ed4f1342d7e2ca90fa049260b0e46bbcc26ac3935d",
+      "file": "response.json"
+    }
+  ],
+  "bvid": "BV18S421o7Pt",
+  "cid": 1588095486,
+  "requested_quality": 64,
+  "returned_quality": 64,
+  "finished_at": "2026-11-18T01:48:48.841380+00:00"
+}

@@ -1,0 +1,177 @@
+{
+  "unitypy_version": "1.25.4",
+  "input": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted",
+  "compression": "LZ4AK via Ark-Unpacker BSD-3-Clause; tools/vendor/source.json",
+  "scope": "serialized values; not runtime behavior verification",
+  "files": [
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\arts\\maps\\common\\trap\\s_043_dupilr\\trap_043_dupilr.ab",
+      "sha256": "c8af893cb833c0e017c1305e1f91e912f0eae1a34c944182f329d990490f784c",
+      "export": "000-trap_043_dupilr.ab.jsonl",
+      "errors": [],
+      "types": {
+        "Mesh": 7,
+        "GameObject": 10,
+        "MeshFilter": 7,
+        "MeshRenderer": 7,
+        "Transform": 10,
+        "AnimationClip": 6,
+        "Animation": 1,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\arts\\maps\\common\\trap\\s_043_dupilr\\trap_044_duruin.ab",
+      "sha256": "e5a46741bf2f250cc8255e05b20a583024e212aabbf36229e26ec789d2df2ed0",
+      "export": "001-trap_044_duruin.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MeshRenderer": 8,
+        "GameObject": 9,
+        "Transform": 9,
+        "MeshFilter": 8,
+        "Mesh": 8,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\enm_pfb_base_0.ab",
+      "sha256": "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+      "export": "002-enm_pfb_base_0.ab.jsonl",
+      "errors": [],
+      "types": {
+        "GameObject": 621,
+        "SpriteRenderer": 42,
+        "MonoBehaviour": 494,
+        "Transform": 621,
+        "CircleCollider2D": 61,
+        "MeshRenderer": 42,
+        "MeshFilter": 42,
+        "CapsuleCollider2D": 39,
+        "Rigidbody2D": 44,
+        "BoxCollider2D": 2,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\prefabs\\[uc]dynamicabilities.ab",
+      "sha256": "8472759d482ff110f5c40c773d5dee0d48ac7ae168f5c8a6ac7e7c51c62f992e",
+      "export": "003-[uc]dynamicabilities.ab.jsonl",
+      "errors": [],
+      "types": {
+        "GameObject": 262,
+        "MonoBehaviour": 475,
+        "Transform": 262,
+        "Rigidbody2D": 51,
+        "CircleCollider2D": 8,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\prefabs\\[uc]envsystems.ab",
+      "sha256": "23e4a7eb5ee868f7d9b626d7dc10df964e12b8698ef4b1fcc6ad9e3acc73ce42",
+      "export": "004-[uc]envsystems.ab.jsonl",
+      "errors": [],
+      "types": {
+        "Transform": 108,
+        "GameObject": 108,
+        "MonoBehaviour": 303,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\prefabs\\[uc]globalbuffs.ab",
+      "sha256": "d6cca615a6fecb4d4eb91939f55620fdb970a6aa5cfc40a102d64932300c862e",
+      "export": "005-[uc]globalbuffs.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MonoBehaviour": 766,
+        "GameObject": 766,
+        "Transform": 766,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\prefabs\\[uc]projectiles.ab",
+      "sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+      "export": "006-[uc]projectiles.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MonoBehaviour": 11195,
+        "Transform": 5927,
+        "GameObject": 5927,
+        "CircleCollider2D": 730,
+        "Rigidbody2D": 45,
+        "ParticleSystemRenderer": 4,
+        "LineRenderer": 1,
+        "SpriteRenderer": 29,
+        "BoxCollider2D": 90,
+        "MeshFilter": 2,
+        "TrailRenderer": 3,
+        "MeshRenderer": 2,
+        "Material": 3,
+        "ParticleSystem": 4,
+        "Texture2D": 1,
+        "AssetBundle": 1,
+        "Mesh": 1,
+        "BoxCollider": 2
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\prefabs\\[uc]skills.ab",
+      "sha256": "ae010453d18b122eff7321e4bb71f2f8c305af9e3a7f57679380e3409fa5745a",
+      "export": "007-[uc]skills.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MonoBehaviour": 7231,
+        "Transform": 2975,
+        "GameObject": 2975,
+        "Rigidbody2D": 90,
+        "CircleCollider2D": 35,
+        "BoxCollider2D": 9,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\AB\\Android\\battle\\prefabs\\[uc]tiles.ab",
+      "sha256": "3c343425d7bd5fb2f3441415729b9f5bea12cc342a40a7da5a6b70976f771623",
+      "export": "008-[uc]tiles.ab.jsonl",
+      "errors": [],
+      "types": {
+        "MonoBehaviour": 146,
+        "GameObject": 143,
+        "Transform": 143,
+        "CircleCollider2D": 6,
+        "SpriteRenderer": 1,
+        "BoxCollider2D": 3,
+        "AssetBundle": 1
+      }
+    },
+    {
+      "path": "E:\\project\\arkskill\\runs\\2026-10-30-H9-6\\apk-config\\extracted\\assets\\bin\\Data\\globalgamemanagers",
+      "sha256": "6d1ffcec028d346f6c1de06c4a6764d848fb6f272e59a189d9597dbda162220f",
+      "export": "009-globalgamemanagers.jsonl",
+      "errors": [],
+      "types": {
+        "PlayerSettings": 1,
+        "InputManager": 1,
+        "TagManager": 1,
+        "AudioManager": 1,
+        "ScriptMapper": 1,
+        "MonoManager": 1,
+        "GraphicsSettings": 1,
+        "TimeManager": 1,
+        "DelayedCallManager": 1,
+        "PhysicsManager": 1,
+        "BuildSettings": 1,
+        "QualitySettings": 1,
+        "ResourceManager": 1,
+        "NavMeshProjectSettings": 1,
+        "Physics2DSettings": 1,
+        "RuntimeInitializeOnLoadManager": 1,
+        "StreamingManager": 1,
+        "VFXManager": 1
+      }
+    }
+  ]
+}

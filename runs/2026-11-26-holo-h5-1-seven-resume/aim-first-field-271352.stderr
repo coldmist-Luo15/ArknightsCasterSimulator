@@ -1,0 +1,21 @@
+Windows fatal exception: access violation
+
+Current thread 0x00004c7c (most recent call first):
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\classes\PPtr.py", line 90 in deref
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\helpers\ContainerHelper.py", line 44 in parse_preload_table
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 225 in _build_container_index
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\runtime313\Lib\site-packages\UnityPy\environment.py", line 230 in container
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 74 in _prefab
+  File "E:\project\arkskill\arkengine\caster_prefabs.py", line 193 in caster_prefab_evidence
+  File "E:\project\arkskill\arkengine\caster_model.py", line 246 in _assets
+  File "E:\project\arkskill\arkengine\recal_mantra.py", line 29 in __init__
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 355 in deploy
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 402 in player
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 476 in run
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\aim_first_field.py", line 32 in play
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 254 in _process_worker
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\process.py", line 108 in run
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\process.py", line 313 in _bootstrap
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>

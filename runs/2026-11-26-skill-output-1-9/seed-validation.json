@@ -1,0 +1,37 @@
+{
+  "trials": 3,
+  "wins": 3,
+  "losses": 0,
+  "unsettled": 0,
+  "sample_win_rate": 1.0,
+  "unresolved_rate_bounds": null,
+  "runs": [
+    {
+      "battle_random_seed": 7677042,
+      "map_random_seed": 1594509517,
+      "outcome": "win",
+      "through_frame": 4389,
+      "remaining_life": 8
+    },
+    {
+      "battle_random_seed": 1856284586,
+      "map_random_seed": 703609941,
+      "outcome": "win",
+      "through_frame": 4389,
+      "remaining_life": 8
+    },
+    {
+      "battle_random_seed": 1699902282,
+      "map_random_seed": 870678197,
+      "outcome": "win",
+      "through_frame": 4395,
+      "remaining_life": 8
+    }
+  ],
+  "sample_seed": 2601,
+  "map_seed_mode": "sampled",
+  "wilson_95": [
+    0.4385029682449545,
+    1.0
+  ]
+}

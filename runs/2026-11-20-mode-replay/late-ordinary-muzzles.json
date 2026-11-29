@@ -1,0 +1,220 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "image": "late-ordinary-muzzles.jpg",
+  "clock": "../2026-11-19-mode-replay/post-cap-clock-result.json",
+  "events": [
+    {
+      "event": "关技后·两颗红弹",
+      "pts": [
+        2442448,
+        2442976
+      ],
+      "estimated_logic_frames": [
+        5360,
+        5363
+      ],
+      "crop": [
+        302,
+        210,
+        512,
+        398
+      ],
+      "marker_region_xyxy": [
+        417,
+        291,
+        432,
+        322
+      ],
+      "maximum_red_channel_increase": 193
+    },
+    {
+      "event": "无人机·红主弹和蓝色储能弹",
+      "pts": [
+        2488880,
+        2489424
+      ],
+      "estimated_logic_frames": [
+        5447,
+        5450
+      ],
+      "crop": [
+        302,
+        210,
+        512,
+        398
+      ],
+      "marker_region_xyxy": [
+        417,
+        291,
+        432,
+        322
+      ],
+      "maximum_red_channel_increase": 209
+    },
+    {
+      "event": "首次重新储能·左侧红球",
+      "pts": [
+        2540672,
+        2541200
+      ],
+      "estimated_logic_frames": [
+        5544,
+        5547
+      ],
+      "crop": [
+        286,
+        172,
+        496,
+        360
+      ],
+      "marker_region_xyxy": [
+        318,
+        270,
+        348,
+        300
+      ],
+      "maximum_red_channel_increase": 194
+    },
+    {
+      "event": "窃贼·普通齐射",
+      "pts": [
+        2582848,
+        2583376
+      ],
+      "estimated_logic_frames": [
+        5623,
+        5626
+      ],
+      "crop": [
+        302,
+        210,
+        512,
+        398
+      ],
+      "marker_region_xyxy": [
+        417,
+        291,
+        432,
+        322
+      ],
+      "maximum_red_channel_increase": 182
+    },
+    {
+      "event": "红帽剑士·普通单发",
+      "pts": [
+        2631424,
+        2631968
+      ],
+      "estimated_logic_frames": [
+        5714,
+        5717
+      ],
+      "crop": [
+        302,
+        210,
+        512,
+        398
+      ],
+      "marker_region_xyxy": [
+        417,
+        291,
+        432,
+        322
+      ],
+      "maximum_red_channel_increase": 216
+    },
+    {
+      "event": "林面板打开·向蓝门窃贼单发",
+      "pts": [
+        2713104,
+        2713648
+      ],
+      "estimated_logic_frames": [
+        5804,
+        5806
+      ],
+      "crop": [
+        298,
+        230,
+        508,
+        418
+      ],
+      "marker_region_xyxy": [
+        392,
+        286,
+        408,
+        320
+      ],
+      "maximum_red_channel_increase": 166
+    },
+    {
+      "event": "林击杀蓝门窃贼·计数32→33",
+      "pts": [
+        2779840,
+        2780384
+      ],
+      "estimated_logic_frames": [
+        5891,
+        5894
+      ],
+      "crop": [
+        355,
+        307,
+        565,
+        495
+      ]
+    }
+  ],
+  "relative": [
+    {
+      "from": "关技后·两颗红弹",
+      "to": "无人机·红主弹和蓝色储能弹",
+      "source_elapsed_logic_frames": [
+        86.07,
+        88.08
+      ]
+    },
+    {
+      "from": "无人机·红主弹和蓝色储能弹",
+      "to": "首次重新储能·左侧红球",
+      "source_elapsed_logic_frames": [
+        96.09,
+        98.1
+      ]
+    },
+    {
+      "from": "首次重新储能·左侧红球",
+      "to": "窃贼·普通齐射",
+      "source_elapsed_logic_frames": [
+        78.09,
+        80.07
+      ]
+    },
+    {
+      "from": "窃贼·普通齐射",
+      "to": "红帽剑士·普通单发",
+      "source_elapsed_logic_frames": [
+        90.09,
+        92.1
+      ]
+    },
+    {
+      "from": "红帽剑士·普通单发",
+      "to": "林面板打开·向蓝门窃贼单发",
+      "source_elapsed_logic_frames": [
+        88.074,
+        90.09
+      ]
+    },
+    {
+      "from": "林面板打开·向蓝门窃贼单发",
+      "to": "林击杀蓝门窃贼·计数32→33",
+      "source_elapsed_logic_frames": [
+        86.478,
+        90.894
+      ]
+    }
+  ],
+  "scope": "原片每行是显示标记出现前后相邻的两张画面。枪口取黑键身旁固定位置首次出现的红光，与弹体命中和入库分别测量。绝对窗口用相邻出生和实录速度变化换算并向外取整。相对区间记录显示时间，离散渲染和固定更新的相位不足以区分区间边界的百分之一帧差异。"
+}

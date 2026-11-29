@@ -1,0 +1,166 @@
+{
+  "metadata_sha256": "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0",
+  "native_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "enums": {
+    "EnemyLevelType": {
+      "NORMAL": 0,
+      "ELITE": 1,
+      "BOSS": 2,
+      "E_NUM": 3
+    },
+    "EnemyLevelMask": {
+      "NONE": 0,
+      "NORMAL": 1,
+      "ELITE": 2,
+      "BOSS": 4,
+      "ELITE_AND_NORMAL": 3,
+      "ELITE_AND_BOSS": 6,
+      "ALL": 7
+    }
+  },
+  "selectors": {
+    "status": "target_level_masks",
+    "modes": {
+      "Default": {
+        "main": 7,
+        "extra": 6
+      },
+      "S3": {
+        "main": 6,
+        "extra": 6
+      }
+    },
+    "level_bits": {
+      "NORMAL": 1,
+      "ELITE": 2,
+      "BOSS": 4
+    }
+  },
+  "undefined_base_level": {
+    "value": "NORMAL",
+    "enum_value": 0,
+    "native_sites": {
+      "instantiate_and_apply_rows_through_level": {
+        "0x43fc27c": "bl #0x243bb10",
+        "0x43fc290": "bl #0x43fc41c",
+        "0x43fc2d4": "cmp w8, w19",
+        "0x43fc2d8": "b.gt #0x43fc344",
+        "0x43fc2f8": "bl #0x43fc4f0",
+        "0x43fc574": "bl #0x43fc7a8"
+      },
+      "runtime_constructor_and_grade": {
+        "0x43fc438": "mov x19, x0",
+        "0x43fc480": "mov x21, x19",
+        "0x43fc484": "str x20, [x21, #0x28]!",
+        "0x43fc4a4": "str w8, [x21, #8]",
+        "0x43fc4a8": "str x9, [x21, #0x28]",
+        "0x43fc4ac": "str w10, [x21, #0x34]",
+        "0x43fc4c4": "mov x0, x19",
+        "0x43fc4c8": "str x20, [x0, #0x80]!",
+        "0x4402144": "ldr w8, [x0, #0x60]",
+        "0x4402148": "cmp w8, #2"
+      },
+      "skip_undefined_or_apply_value": {
+        "0x43fca0c": "bl #0x8ea9c34",
+        "0x43fca10": "tbz w0, #0, #0x43fcbf4",
+        "0x43fcbd8": "bl #0x8ea9b64",
+        "0x43fcbf0": "bl #0x8ffa6e0",
+        "0x43fcbf8": "add w26, w26, #1"
+      }
+    }
+  },
+  "prefab_sources": {
+    "main_selector_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -8952170564341900
+      }
+    },
+    "extra_validator_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -8328122387736285324
+      }
+    },
+    "extra_owner_Default": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "main_selector_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 575062509360394100
+      }
+    },
+    "extra_validator_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 6438769997259353972
+      }
+    },
+    "extra_owner_S3": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 4731054685143183220
+      }
+    }
+  },
+  "instructions": {
+    "0x2a3cf74": "bl #0x2afbc98",
+    "0x2a3cf7c": "ldr w19, [x0, #0x60]",
+    "0x2a3cf80": "ldr w23, [x20, #0x138]",
+    "0x2a3cf9c": "lsl w9, w9, w19",
+    "0x2a3cfa0": "tst w9, w23",
+    "0x2acd54c": "bl #0x2afbc98",
+    "0x2acd554": "ldr w25, [x0, #0x60]",
+    "0x2acd558": "ldr w27, [x19, #0x94]",
+    "0x2acd574": "lsl w10, w26, w25",
+    "0x2acd580": "tst w10, w27",
+    "0x2faf8cc": "bl #0x2faba98",
+    "0x2faf910": "bl #0x2faf5f0",
+    "0x2faf914": "tbz w0, #0, #0x2fafb98",
+    "0x2fafa0c": "bl #0x2683f9c",
+    "0x2fafb84": "ldr w8, [x20, #0x2b8]",
+    "0x2fafb90": "b.lt #0x2faf958",
+    "0x2fafb94": "str wzr, [x20, #0x2b8]"
+  },
+  "outcome": "普通储能弹先走基类发射。额外校验失败时直接跳到退出路径，跳过额外发射循环和额外计数清零。"
+}

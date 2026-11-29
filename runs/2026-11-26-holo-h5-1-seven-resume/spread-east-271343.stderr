@@ -1,0 +1,16 @@
+Windows fatal exception: access violation
+
+Current thread 0x00004f08 (most recent call first):
+  Garbage-collecting
+  File "E:\project\arkskill\arkengine\enemy_fear.py", line 45 in __init__
+  File "E:\project\arkskill\arkengine\recal_wolves.py", line 49 in apply_recal_fear
+  File "E:\project\arkskill\arkengine\recal_wolves.py", line 239 in _move_wolf
+  File "E:\project\arkskill\arkengine\recal_wolves.py", line 258 in coroutines
+  File "E:\project\arkskill\arkengine\recal_battle.py", line 470 in run
+  File "E:\project\arkskill\runs\2026-11-26-holo-h5-1-seven-resume\spread_east.py", line 37 in sim
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\process.py", line 254 in _process_worker
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\process.py", line 108 in run
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\process.py", line 313 in _bootstrap
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "C:\Users\Administrator\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>

@@ -1,0 +1,56 @@
+{
+  "status": "superseded_probe_contains_invalid_cross_module_assumption",
+  "note": "GlobalConsts belongs to Torappu.Common.dll; the initial Assembly-CSharp token lookup was invalid. Use native-methods/manifest.json instead.",
+  "original_probe": {
+    "('module', 'name')": {
+      "slot": "0xc134460",
+      "type": 1027,
+      "value": "0x9c7f804"
+    },
+    "('module', 'methods')": {
+      "slot": "0xc134470",
+      "type": 1027,
+      "value": "0xc831d40"
+    },
+    "('GlobalConsts', '.cctor')": {
+      "slot": "0xc832678",
+      "type": 1027,
+      "value": "0x24af81c"
+    },
+    "('BattleController', 'ManualFrameTick')": {
+      "slot": "0xc8b0238",
+      "type": 1027,
+      "value": "0x25a3740"
+    },
+    "('BattleController', 'FixedUpdate')": {
+      "slot": "0xc8b0728",
+      "type": 1027,
+      "value": "0x25b7e28"
+    },
+    "('BattleController', 'OnTick')": {
+      "slot": "0xc8b0730",
+      "type": 1027,
+      "value": "0x25a3938"
+    },
+    "('WangStoneTriggerManager', 'OnTick')": {
+      "slot": "0xc8b8950",
+      "type": 1027,
+      "value": "0x2793810"
+    },
+    "('WangStoneTriggerManager', '_TryTriggerStones')": {
+      "slot": "0xc8b8970",
+      "type": 1027,
+      "value": "0x2794c18"
+    },
+    "('WangStoneTriggerManager', '_UpdateStoneTriggeredData')": {
+      "slot": "0xc8b8980",
+      "type": 1027,
+      "value": "0x27959d8"
+    },
+    "('WangStoneTriggerManager', '_DoStoneExplode')": {
+      "slot": "0xc8b8988",
+      "type": 1027,
+      "value": "0x2793fb4"
+    }
+  }
+}

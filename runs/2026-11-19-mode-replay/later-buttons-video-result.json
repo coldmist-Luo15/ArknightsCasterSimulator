@@ -1,0 +1,262 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 723392,
+      "dp": 9,
+      "spent": 47,
+      "event": "暂停中黑键第二轮 READY 面板仍可见",
+      "width_pixels": 71.0,
+      "phase": 19,
+      "cost_units": 289,
+      "cost_clock_frame": 1339
+    },
+    {
+      "pts": 723920,
+      "dp": 9,
+      "spent": 47,
+      "event": "黑键 READY 面板收起",
+      "width_pixels": 71.0,
+      "phase": 19,
+      "cost_units": 289,
+      "cost_clock_frame": 1339
+    },
+    {
+      "pts": 738336,
+      "dp": 9,
+      "spent": 47,
+      "event": "重选黑键后 STOP 面板展开",
+      "width_pixels": 74.0,
+      "phase": 20,
+      "cost_units": 290,
+      "cost_clock_frame": 1340
+    },
+    {
+      "pts": 748480,
+      "dp": 9,
+      "spent": 47,
+      "event": "暂停中黑键 STOP 面板仍可见",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 291,
+      "cost_clock_frame": 1341
+    },
+    {
+      "pts": 749008,
+      "dp": 9,
+      "spent": 47,
+      "event": "黑键 STOP 面板收起",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 291,
+      "cost_clock_frame": 1341
+    },
+    {
+      "pts": 944416,
+      "dp": 30,
+      "spent": 47,
+      "event": "暂停中林的 READY 面板仍可见",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 914,
+      "cost_clock_frame": 1964
+    },
+    {
+      "pts": 944944,
+      "dp": 30,
+      "spent": 47,
+      "event": "林的 READY 面板收起",
+      "width_pixels": 52.0,
+      "phase": 14,
+      "cost_units": 914,
+      "cost_clock_frame": 1964
+    },
+    {
+      "pts": 950816,
+      "dp": 30,
+      "spent": 47,
+      "event": "恢复后林的技能动作可见",
+      "width_pixels": 74.0,
+      "phase": 20,
+      "cost_units": 920,
+      "cost_clock_frame": 1970
+    },
+    {
+      "pts": 979648,
+      "dp": 33,
+      "spent": 47,
+      "event": "暂停中黑键第三轮 READY 面板仍可见",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 996,
+      "cost_clock_frame": 2046
+    },
+    {
+      "pts": 980176,
+      "dp": 33,
+      "spent": 47,
+      "event": "黑键 READY 面板收起",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 996,
+      "cost_clock_frame": 2046
+    },
+    {
+      "pts": 1014352,
+      "dp": 35,
+      "spent": 47,
+      "event": "黑键 STOP 面板仍可见",
+      "width_pixels": 74.5,
+      "phase": 20,
+      "cost_units": 1070,
+      "cost_clock_frame": 2120
+    },
+    {
+      "pts": 1014880,
+      "dp": 35,
+      "spent": 47,
+      "event": "黑键 STOP 面板收起",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 1071,
+      "cost_clock_frame": 2121
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}

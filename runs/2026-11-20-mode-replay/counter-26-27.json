@@ -1,0 +1,493 @@
+{
+  "video": "../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "time_base": "1/16000",
+  "source_page": "https://www.bilibili.com/video/BV12Y411S7C7?p=146",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "model_comparison": {
+    "source": "../2026-11-19-mode-replay/post-cap-replay.json.gz",
+    "model_sword": "w0-f5-a2-n1",
+    "model_drone": "w0-f5-a6-n0",
+    "previous_black_key": {
+      "launch": 5116,
+      "arrival": 5124,
+      "sword_in_splash": false
+    },
+    "black_key": {
+      "launch": 5185,
+      "arrival": 5193,
+      "drone_hp_after": 845.0002
+    },
+    "lin": {
+      "hit": 5194,
+      "both_killed": true
+    }
+  },
+  "identification": "从上方地道下行的持剑敌人血条随移动降低；护障·P 在等待点悬停，血条稳定在 y273。26 杀画面中固定血条变浅，27 杀时该条消失。亮色残条无法用于测量剩余 HP。",
+  "interpretation": "同时出现的林群攻闪光、黑键普通弹道和两条血条退出的顺序支持林先击破剑士、黑键弹随后击破护障的解释。具体伤害回调与绝对逻辑帧由模型单独求解。",
+  "samples": [
+    {
+      "pts": 2211808,
+      "signal": "前一发黑键弹接近",
+      "sword_bar": {
+        "roi": [
+          578,
+          263,
+          648,
+          267
+        ],
+        "orange_px_by_row": [
+          60,
+          62,
+          62,
+          4
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          32,
+          34,
+          34,
+          14
+        ]
+      }
+    },
+    {
+      "pts": 2213952,
+      "signal": "前一发黑键弹命中后",
+      "sword_bar": {
+        "roi": [
+          578,
+          266,
+          648,
+          270
+        ],
+        "orange_px_by_row": [
+          11,
+          56,
+          58,
+          58
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          30,
+          30,
+          30,
+          19
+        ]
+      }
+    },
+    {
+      "pts": 2240640,
+      "signal": "剑士血条向下移动",
+      "sword_bar": {
+        "roi": [
+          578,
+          282,
+          648,
+          286
+        ],
+        "orange_px_by_row": [
+          12,
+          12,
+          12,
+          0
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          6,
+          8,
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "pts": 2244368,
+      "signal": "第二发黑键弹尚未可见",
+      "sword_bar": {
+        "roi": [
+          578,
+          288,
+          648,
+          292
+        ],
+        "orange_px_by_row": [
+          14,
+          14,
+          8,
+          8
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          8,
+          10,
+          10,
+          1
+        ]
+      }
+    },
+    {
+      "pts": 2244912,
+      "signal": "黑键第二发弹离手",
+      "sword_bar": {
+        "roi": [
+          578,
+          289,
+          648,
+          293
+        ],
+        "orange_px_by_row": [
+          4,
+          14,
+          14,
+          0
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          8,
+          10,
+          10,
+          1
+        ]
+      }
+    },
+    {
+      "pts": 2248112,
+      "signal": "25杀，弹接近右侧",
+      "sword_bar": {
+        "roi": [
+          578,
+          294,
+          648,
+          298
+        ],
+        "orange_px_by_row": [
+          4,
+          12,
+          14,
+          14
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          8,
+          10,
+          10,
+          1
+        ]
+      }
+    },
+    {
+      "pts": 2248640,
+      "signal": "26杀，剑士血条消失",
+      "sword_bar": {
+        "roi": [
+          578,
+          294,
+          648,
+          298
+        ],
+        "orange_px_by_row": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pts": 2249184,
+      "signal": "27杀，护障血条消失",
+      "sword_bar": {
+        "roi": [
+          578,
+          294,
+          648,
+          298
+        ],
+        "orange_px_by_row": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "drone_bar": {
+        "roi": [
+          584,
+          273,
+          649,
+          277
+        ],
+        "orange_px_by_row": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "clock_source": "../2026-11-19-mode-replay/post-cap-clock-result.json",
+  "visible_event_times": [
+    {
+      "signal": "黑键前一发首次出膛亮光",
+      "pts": [
+        2207536,
+        2208080
+      ],
+      "outward_display_frames": [
+        5117,
+        5120
+      ],
+      "anchor_bounds": [
+        {
+          "instance": "w0-f5-a1-n0",
+          "bounds": [
+            5117.03,
+            5121.08
+          ]
+        },
+        {
+          "instance": "w0-f5-a13-n0",
+          "bounds": [
+            5117.98,
+            5119.99
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n0",
+          "bounds": [
+            5117.94,
+            5119.95
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "bounds": [
+            5117.89,
+            5119.9
+          ]
+        }
+      ]
+    },
+    {
+      "signal": "前一发首次可辨命中圆环",
+      "pts": [
+        2212336,
+        2212880
+      ],
+      "outward_display_frames": [
+        5126,
+        5129
+      ],
+      "anchor_bounds": [
+        {
+          "instance": "w0-f5-a1-n0",
+          "bounds": [
+            5126.03,
+            5130.08
+          ]
+        },
+        {
+          "instance": "w0-f5-a13-n0",
+          "bounds": [
+            5126.98,
+            5128.99
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n0",
+          "bounds": [
+            5126.94,
+            5128.95
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "bounds": [
+            5126.89,
+            5128.9
+          ]
+        }
+      ]
+    },
+    {
+      "signal": "黑键后一发首次出膛亮光",
+      "pts": [
+        2244368,
+        2244912
+      ],
+      "outward_display_frames": [
+        5187,
+        5189
+      ],
+      "anchor_bounds": [
+        {
+          "instance": "w0-f5-a1-n0",
+          "bounds": [
+            5186.09,
+            5190.14
+          ]
+        },
+        {
+          "instance": "w0-f5-a13-n0",
+          "bounds": [
+            5187.04,
+            5189.05
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n0",
+          "bounds": [
+            5187.0,
+            5189.01
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "bounds": [
+            5186.95,
+            5188.96
+          ]
+        }
+      ]
+    },
+    {
+      "signal": "林群攻闪光及26杀首次显示",
+      "pts": [
+        2248112,
+        2248640
+      ],
+      "outward_display_frames": [
+        5194,
+        5196
+      ],
+      "anchor_bounds": [
+        {
+          "instance": "w0-f5-a1-n0",
+          "bounds": [
+            5193.11,
+            5197.13
+          ]
+        },
+        {
+          "instance": "w0-f5-a13-n0",
+          "bounds": [
+            5194.06,
+            5196.04
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n0",
+          "bounds": [
+            5194.02,
+            5196.0
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "bounds": [
+            5193.97,
+            5195.95
+          ]
+        }
+      ]
+    },
+    {
+      "signal": "27杀首次显示",
+      "pts": [
+        2248640,
+        2249184
+      ],
+      "outward_display_frames": [
+        5195,
+        5197
+      ],
+      "anchor_bounds": [
+        {
+          "instance": "w0-f5-a1-n0",
+          "bounds": [
+            5194.1,
+            5198.15
+          ]
+        },
+        {
+          "instance": "w0-f5-a13-n0",
+          "bounds": [
+            5195.05,
+            5197.06
+          ]
+        },
+        {
+          "instance": "w0-f5-a3-n0",
+          "bounds": [
+            5195.01,
+            5197.02
+          ]
+        },
+        {
+          "instance": "w0-f5-a12-n0",
+          "bounds": [
+            5194.96,
+            5196.97
+          ]
+        }
+      ]
+    }
+  ]
+}

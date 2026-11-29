@@ -1,0 +1,1171 @@
+{
+  "scope": "冻结 CN 78.0；已创建的普通弩手弩弹，默认动作无替换、无热更覆盖。接前证据，只读；非实机记录。",
+  "conclusion": "是缓存，不是“_useCachedAtkOnly=0 所以没有缓存”。在有有效 owner 的普通弹初始化中，ApplyDamage 构造时 FP(-1) 已被该 owner 此时的 Entity.get_atk 写回覆盖。之后 source 变为 Unity null 不会在 Execute 重新采样或把字段清为 -1；目标有效且命中时缓存非负就走 CalculateDamageByAtkNoSource。若缓存<0 则拒绝。",
+  "timing": "RangedAttack.CreateProjectile 取 ability.owner -> BattleController.CreateProjectile -> Projectile.Init（共同入口 0x2852edc；普通与逻辑/图形分支不同），在初始化内部 0x285319c 调 ActionController.Init；ev=0 经 RangedAttack.GetProjectileActions 先把当前 m_actions(+0x200) 交给槽66 Ability.PreprocessActionsForProjectile，再返回该列表供 RegisterActions。不是碰撞、到达或 Execute 才填。图形分身不作为伤害凭据。",
+  "sample": "Ability.PreprocessActionsForProjectile 再取传入能力的 owner(0x2552a54)，通过 Unity != null、列表非空、IDamageOrHealSourceNode 类型筛选后，以 owner 作 x1(0x2552c10) 调 ApplyDamage.PreprocessForProjectile。后者调 Entity.get_atk(0x3008d7c) -> Attributes.GetValue(ATK=1)，0x3008db0 写入该节点+0x28。采的是当时的实体属性，不是配置表裸 ATK、目标防御后的伤害或扣血值。",
+  "sentinel": "新节点 0x3008900 初始化 FP(-1)。外层 owner 已为 Unity null 时 0x2552a80 跳过整个预处理，保留原字段（新节点仍 -1；旧节点不能武断判 -1）。若单独给节点的内层方法空来源，则其 0x3008da0..db0 写 -1。这两条不是同一分支。命中时先检目标，再检来源与缓存，绝不把“来源死亡”直接等同于 Unity-null。",
+  "lifetime": "List<ActionNode>.AddRange 从能力列表复制引用至各弹 event list，不是深复制 ApplyDamage。普通配置没有给每弹创建新的缓存槽；单次采样后无重采/替换时就是发射初始化时的 ATK；若同一能力又预处理同一节点，较早弹也可能读到更新的字段。DeliverPreprocessPara 也有显式写点，不能外推任何情形都保留同一数值。",
+  "modifier": "无来源构造仍以 target 和 AttackInfo 进 BattleFormula.CalculateDamage。其结果进 Modifier.NewDamageModifierAfterCalculate：targetType=HP(0)，deltaType=MINUS(2)，source=null。默认 finalDelta 将非负 modifier.value 乘 -1；不要把 cacheAtk 直接当 finalDelta。",
+  "null_source_hooks": "Entity.ApplyModifier 读 modifier.source；为空时 0x267bbe4/0x267bc48 跳过来源上的 OnOutputModifier、OnBeforeTargetApplyModifier，不跳过受方 _OnApplyingModifier。Character 的 131 槽落到 Unit.OnTakeDamage -> Entity.OnTakeDamage。其 _VerifyAbilityDamageMiss 对 Unity-null modifier.source 在 0x267f7e8..7fc 返回 false，不因“无来源”本身触发 0x267fa5c 的 miss 取消；不排除其他取消原因。",
+  "hp_write": "给普通 Character、非致死、ES=0、无取消/保护/处理器改值，且游戏模式许可的 HP/MINUS 判例：Entity.ApplyModifier 的 0x267bafc 先拒绝 !alive；0x267bb24/0x267bc24 等可拒绝取消。成功经槽124 Entity.DoApplyModifier；targetType=0，负 finalDelta 且 ES=0，shared flag 8 未置位，0x267d848 加当前 HP，0x267d854 调 Entity.set_hp。槽111 Entity.SetHpInternal(value,false,false,false) 在 0x267801c..28 可再次拒绝非 alive；maxMinusHp=0、非不死、0<新HP<=maxHp 时，0x2678574 Clamp 后 0x2678578 STR X0,[X19,#0x40] 才是这个判例首个 HP 字段实写。Entity.get_hp 的 0x2669b50 独立从同一偏移读取。字段写入和数值下降不同。",
+  "gap": "要判具体一箭：先缺该发注册时 owner 的实际 ATK、命中前同一节点是否被重采/替换、命中时 source/target 解析值；没有战斗实例输入。对给定这些值的静态 HP 正路径，普通局实际 gameMode、回调/取消值并未从关卡绑定。另有明确静态缺口：ApplyModifier 的 default-mode 快速分派依赖 0x99ddebb；冻结文件原字节不能作为可信跳表（按 0x9a5 的首字节直译会落入另一调用的参数块）。已核实 DefaultGameMode 的元数据实现、其返回 true 的基线体、许可出口和之后的 HP 存储，但不把这些说成已还原该跳表或某关必走。",
+  "previous_sha256": {
+    "verifier": "c192074f7c1e90856a334206867406a05ca618e83b3e02e121bba26f971e68a4",
+    "evidence.json": "e8445e0fab4eb6e786ce0fc40c2316e8a90225a7e455b193cd93d0ad8bc0584e",
+    "branches.txt": "7dd549ad37ac7fe72150ad9aeb80edb142b00749ca37d17400bcae166caa8938"
+  },
+  "apk_entries": {
+    "assets/AB/Android/battle/enm_pfb_base_0.ab": {
+      "sha256": "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+      "existing_jsonl": "002-enm_pfb_base_0.ab.jsonl",
+      "jsonl_sha256": "90c7e1177db9f01f0a46936e8f735993383f27ad399ee65f6ea9b10b9489cc59",
+      "cab_sha256": "126a2516867c102839364c271256ca3c8bf2b4573292c0658634a7081665f2d9"
+    },
+    "assets/AB/Android/battle/prefabs/[uc]projectiles.ab": {
+      "sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+      "existing_jsonl": "006-[uc]projectiles.ab.jsonl",
+      "jsonl_sha256": "e015515f6e2e20fa10947c28ebb25b2561bf6a607cb8739be7c07cbcc23c2788",
+      "cab_sha256": "71788f2f5ee72dfe7d5fdbbddc5853b12c8e93cf8a288f4aaff5d2596ded99a6"
+    }
+  },
+  "virtual_dispatch": [
+    {
+      "concrete": "RangedAttack",
+      "slot": 46,
+      "id": 90822,
+      "method": "RangedAttack.GetProjectileActions",
+      "va": "0x2e5198c",
+      "metadata_offset": 34852276
+    },
+    {
+      "concrete": "RangedAttack",
+      "slot": 66,
+      "id": 63106,
+      "method": "Ability.PreprocessActionsForProjectile",
+      "va": "0x2552998",
+      "metadata_offset": 34852356
+    },
+    {
+      "concrete": "ApplyDamage",
+      "slot": 8,
+      "id": 96835,
+      "method": "ApplyDamage.PreprocessForProjectile",
+      "va": "0x3008cc4",
+      "metadata_offset": 34937732
+    },
+    {
+      "concrete": "Character",
+      "slot": 40,
+      "id": 75827,
+      "method": "Character.get_alive",
+      "va": "0x29b28b0",
+      "metadata_offset": 34712068
+    },
+    {
+      "concrete": "Character",
+      "slot": 131,
+      "id": 77698,
+      "method": "Unit.OnTakeDamage",
+      "va": "0x2a53014",
+      "metadata_offset": 34712432
+    },
+    {
+      "concrete": "Character",
+      "slot": 124,
+      "id": 66688,
+      "method": "Entity.DoApplyModifier",
+      "va": "0x267d360",
+      "metadata_offset": 34712404
+    },
+    {
+      "concrete": "Character",
+      "slot": 111,
+      "id": 66630,
+      "method": "Entity.SetHpInternal",
+      "va": "0x2677f14",
+      "metadata_offset": 34712352
+    },
+    {
+      "concrete": "DefaultGameMode",
+      "slot": 208,
+      "id": 82236,
+      "method": "DefaultGameMode.OnEntityApplyModifier",
+      "va": "0x2bbefa8",
+      "metadata_offset": 34775852
+    }
+  ],
+  "enums": [
+    {
+      "name": "AttributeType.ATK",
+      "value": 1,
+      "encoded_at": 21124670,
+      "encoded_byte": "0x2"
+    },
+    {
+      "name": "TargetType.HP",
+      "value": 0,
+      "encoded_at": 21033657,
+      "encoded_byte": "0x0"
+    },
+    {
+      "name": "DeltaType.MINUS",
+      "value": 2,
+      "encoded_at": 21033651,
+      "encoded_byte": "0x4"
+    }
+  ],
+  "generic_methods": [
+    {
+      "got": "0xc68b990",
+      "usage_cell": "0xcaf2738",
+      "usage": "0xc00343b1",
+      "spec_index": 106968,
+      "spec_va": "0x9e9adc8",
+      "class_inst": 6964,
+      "method_id": 251569,
+      "resolved": "List<ActionNode>.Add"
+    },
+    {
+      "got": "0xc621798",
+      "usage_cell": "0xcaf2740",
+      "usage": "0xc007f24b",
+      "spec_index": 260389,
+      "spec_va": "0xa05c564",
+      "class_inst": 6964,
+      "method_id": 251572,
+      "resolved": "List<ActionNode>.AddRange"
+    }
+  ],
+  "preprocess_dispatch": {
+    "interface": "IDamageOrHealSourceNode",
+    "interface_type_index": 53999,
+    "cast_token": "0x2001a5df",
+    "table": "0x99dbc01",
+    "coherent_cases": 33,
+    "crossbow": {
+      "tag": "0xa0b",
+      "byte": 0,
+      "landing": "0x2552c0c",
+      "bl": "0x2552c18",
+      "method_id": 96835,
+      "callee": "ApplyDamage.PreprocessForProjectile"
+    },
+    "table_sha256": "17c86516f443f8601019b06aaa7f15ef90574f883035ea5ea28848c97a218cf8"
+  },
+  "unresolved_mode_table": {
+    "va": "0x99ddebb",
+    "raw_file_bytes": "2354c8990029f9ab",
+    "raw_first_destination": "0x267bd44",
+    "candidate_default_block": "0x267bcb8"
+  },
+  "fixtures": {
+    "cache": [
+      "fresh -1, owner ATK=120, then source null -> no-source using 120",
+      "owner ATK=0 -> cache=0 passes negative sentinel check",
+      "fresh -1 + no owner at outer check -> -1 remains; no attempt",
+      "previous cache=75 + no owner at outer check -> remains 75, not unconditionally reset",
+      "owner ATK=120, hit-time source ATK=160 -> source path, not cached 120",
+      "same action reference sampled again with 180 -> earlier list sees 180"
+    ],
+    "hp": [
+      "synthetic independent input, NOT an ATK-to-damage calculation: hp=maxHp=100, modifier.value=25, hp target, MINUS, no ES/flags/cancellation, nonlethal -> first HP store 75",
+      "same with value=0 -> store can leave HP unchanged",
+      "target not alive, or already cancelled -> no store through this path"
+    ]
+  },
+  "window_count": 55,
+  "windows_sha256": "7a4f857ebe4a23dc027f4cb8acaf31b22baafc023cd70c913c75e5adbf84ed6d",
+  "windows": [
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 90830,
+      "method": "RangedAttack.CreateProjectile",
+      "lo": "0x2e52ca8",
+      "end_exclusive": "0x2e52cec",
+      "sha256": "d54fb4c49ee6c068c9d512cd1823fdd8510b34ec310dd1cbcf87202967d1043c",
+      "source": [
+        {
+          "virtual_start": "0x2e52ca8",
+          "source_virtual_start": "0x2e52ca8",
+          "source_file_offset": 48573608,
+          "bytes": 68,
+          "xor": 0,
+          "source_sha256": "d54fb4c49ee6c068c9d512cd1823fdd8510b34ec310dd1cbcf87202967d1043c"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 64714,
+      "method": "BattleController.CreateProjectile",
+      "lo": "0x25a98c8",
+      "end_exclusive": "0x25a98e4",
+      "sha256": "44e463069375c6ccfb0da62fa4d350c243d407629200390f14ec612df18ecbdb",
+      "source": [
+        {
+          "virtual_start": "0x25a98c8",
+          "source_virtual_start": "0x25a98c8",
+          "source_file_offset": 39491784,
+          "bytes": 28,
+          "xor": 0,
+          "source_sha256": "44e463069375c6ccfb0da62fa4d350c243d407629200390f14ec612df18ecbdb"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 64714,
+      "method": "BattleController.CreateProjectile",
+      "lo": "0x25a9af8",
+      "end_exclusive": "0x25a9b60",
+      "sha256": "334a2770e7dfedbe6848746c306899f7b614aeb79b78899f31f94520a0f44578",
+      "source": [
+        {
+          "virtual_start": "0x25a9af8",
+          "source_virtual_start": "0x25a9af8",
+          "source_file_offset": 39492344,
+          "bytes": 104,
+          "xor": 0,
+          "source_sha256": "334a2770e7dfedbe6848746c306899f7b614aeb79b78899f31f94520a0f44578"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 64714,
+      "method": "BattleController.CreateProjectile",
+      "lo": "0x25a9ba4",
+      "end_exclusive": "0x25a9bd0",
+      "sha256": "d858ef31a99bbcfbe8be5d4c51ef5e6bdf36c84075ceb910d30e005cdc2d6b8a",
+      "source": [
+        {
+          "virtual_start": "0x25a9ba4",
+          "source_virtual_start": "0x25a9ba4",
+          "source_file_offset": 39492516,
+          "bytes": 44,
+          "xor": 0,
+          "source_sha256": "d858ef31a99bbcfbe8be5d4c51ef5e6bdf36c84075ceb910d30e005cdc2d6b8a"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 71336,
+      "method": "Projectile.Init",
+      "lo": "0x2853050",
+      "end_exclusive": "0x285309c",
+      "sha256": "5b36d2e40c3ab38777b65c53ba64df9a67dde09f7ef330fb2323dcde6c6425ca",
+      "source": [
+        {
+          "virtual_start": "0x2853050",
+          "source_virtual_start": "0x2853050",
+          "source_file_offset": 42283088,
+          "bytes": 76,
+          "xor": 0,
+          "source_sha256": "5b36d2e40c3ab38777b65c53ba64df9a67dde09f7ef330fb2323dcde6c6425ca"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 71336,
+      "method": "Projectile.Init",
+      "lo": "0x285318c",
+      "end_exclusive": "0x28531a0",
+      "sha256": "27839b7194512a4da5022507295981ea0b323c8d538ee0c4f6c122fe93335c26",
+      "source": [
+        {
+          "virtual_start": "0x285318c",
+          "source_virtual_start": "0x285318c",
+          "source_file_offset": 42283404,
+          "bytes": 20,
+          "xor": 0,
+          "source_sha256": "27839b7194512a4da5022507295981ea0b323c8d538ee0c4f6c122fe93335c26"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 71441,
+      "method": "ActionController.Init",
+      "lo": "0x285392c",
+      "end_exclusive": "0x2853950",
+      "sha256": "92f1922d3ffd5b722e5a46191d8f5d8d88b9739030d13da1962a716d9d5dde43",
+      "source": [
+        {
+          "virtual_start": "0x285392c",
+          "source_virtual_start": "0x285392c",
+          "source_file_offset": 42285356,
+          "bytes": 36,
+          "xor": 0,
+          "source_sha256": "92f1922d3ffd5b722e5a46191d8f5d8d88b9739030d13da1962a716d9d5dde43"
+        }
+      ]
+    },
+    {
+      "topic": "ordinary creation and initialization",
+      "id": 71441,
+      "method": "ActionController.Init",
+      "lo": "0x2853984",
+      "end_exclusive": "0x28539c0",
+      "sha256": "3bd62b99bdd11d98e1f73cb1504357e2856defe66a351d7e8c4eb7a96fc4ab65",
+      "source": [
+        {
+          "virtual_start": "0x2853984",
+          "source_virtual_start": "0x2853984",
+          "source_file_offset": 42285444,
+          "bytes": 60,
+          "xor": 0,
+          "source_sha256": "3bd62b99bdd11d98e1f73cb1504357e2856defe66a351d7e8c4eb7a96fc4ab65"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 96830,
+      "method": "ApplyDamage..ctor",
+      "lo": "0x30088f4",
+      "end_exclusive": "0x3008904",
+      "sha256": "006237cbddbe17d4076e08940a32cb516afcef63a94cc879bbd398e55d7ee71d",
+      "source": [
+        {
+          "virtual_start": "0x30088f4",
+          "source_virtual_start": "0x30088f4",
+          "source_file_offset": 50366708,
+          "bytes": 16,
+          "xor": 0,
+          "source_sha256": "006237cbddbe17d4076e08940a32cb516afcef63a94cc879bbd398e55d7ee71d"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 90314,
+      "method": "AbstractBasicAttack.DoSetData",
+      "lo": "0x2e3dc44",
+      "end_exclusive": "0x2e3dca8",
+      "sha256": "47263e8fdc1248cfcb8ff3a9a498c5e7d95fb77496c0001444a296c27d11125a",
+      "source": [
+        {
+          "virtual_start": "0x2e3dc44",
+          "source_virtual_start": "0x2e7dc44",
+          "source_file_offset": 48749636,
+          "bytes": 100,
+          "xor": 173,
+          "source_sha256": "a38bc2a04853673c7789c51c80515059558210642805826848b7f213d14aa938"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 90314,
+      "method": "AbstractBasicAttack.DoSetData",
+      "lo": "0x2e3dcc8",
+      "end_exclusive": "0x2e3dcec",
+      "sha256": "286e9d2fa1a75875d29f0f76176025230d9dc1c90e550aec312f3fcca0598636",
+      "source": [
+        {
+          "virtual_start": "0x2e3dcc8",
+          "source_virtual_start": "0x2e7dcc8",
+          "source_file_offset": 48749768,
+          "bytes": 36,
+          "xor": 173,
+          "source_sha256": "ddf51d63683df63a236e9b8164e5859fe09f8b64952ab6ad7349a41396b630f6"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 90822,
+      "method": "RangedAttack.GetProjectileActions",
+      "lo": "0x2e519fc",
+      "end_exclusive": "0x2e51a50",
+      "sha256": "cd93c4e171b1a64ca1fd53342b419ffa58cae50e33449cc47e1ac44f9997bdaf",
+      "source": [
+        {
+          "virtual_start": "0x2e519fc",
+          "source_virtual_start": "0x2e519fc",
+          "source_file_offset": 48568828,
+          "bytes": 84,
+          "xor": 0,
+          "source_sha256": "cd93c4e171b1a64ca1fd53342b419ffa58cae50e33449cc47e1ac44f9997bdaf"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 63106,
+      "method": "Ability.PreprocessActionsForProjectile",
+      "lo": "0x25529c0",
+      "end_exclusive": "0x25529cc",
+      "sha256": "4ecaa0b981625a893d98dde910bbbf878f428837c0e84ffc0818b706aae5600a",
+      "source": [
+        {
+          "virtual_start": "0x25529c0",
+          "source_virtual_start": "0x25529c0",
+          "source_file_offset": 39135680,
+          "bytes": 12,
+          "xor": 0,
+          "source_sha256": "4ecaa0b981625a893d98dde910bbbf878f428837c0e84ffc0818b706aae5600a"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 63106,
+      "method": "Ability.PreprocessActionsForProjectile",
+      "lo": "0x2552a48",
+      "end_exclusive": "0x2552ad4",
+      "sha256": "fe8fa8bb83fa4d6a31f322a016ac9acbc54be542331cf6297bdd3fc8001a839f",
+      "source": [
+        {
+          "virtual_start": "0x2552a48",
+          "source_virtual_start": "0x2552a48",
+          "source_file_offset": 39135816,
+          "bytes": 140,
+          "xor": 0,
+          "source_sha256": "fe8fa8bb83fa4d6a31f322a016ac9acbc54be542331cf6297bdd3fc8001a839f"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 63106,
+      "method": "Ability.PreprocessActionsForProjectile",
+      "lo": "0x2552b34",
+      "end_exclusive": "0x2552b58",
+      "sha256": "82bd5857ddf6178c63383e0350bc5b88d1daa7bc32447ab91b24f9f13f0526ef",
+      "source": [
+        {
+          "virtual_start": "0x2552b34",
+          "source_virtual_start": "0x2552b34",
+          "source_file_offset": 39136052,
+          "bytes": 36,
+          "xor": 0,
+          "source_sha256": "82bd5857ddf6178c63383e0350bc5b88d1daa7bc32447ab91b24f9f13f0526ef"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 63106,
+      "method": "Ability.PreprocessActionsForProjectile",
+      "lo": "0x2552bb0",
+      "end_exclusive": "0x2552c20",
+      "sha256": "71feecf9a32089e71133171bf048c17560e059f42ac6c72f1070eeb4646ba1d2",
+      "source": [
+        {
+          "virtual_start": "0x2552bb0",
+          "source_virtual_start": "0x2552bb0",
+          "source_file_offset": 39136176,
+          "bytes": 112,
+          "xor": 0,
+          "source_sha256": "71feecf9a32089e71133171bf048c17560e059f42ac6c72f1070eeb4646ba1d2"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 63106,
+      "method": "Ability.PreprocessActionsForProjectile",
+      "lo": "0x2552fbc",
+      "end_exclusive": "0x2552fe4",
+      "sha256": "31f0c5dc9385bd97f0d3eb0d68febb7b972bf973e1358a51e165feccd7535f9c",
+      "source": [
+        {
+          "virtual_start": "0x2552fbc",
+          "source_virtual_start": "0x2552fbc",
+          "source_file_offset": 39137212,
+          "bytes": 40,
+          "xor": 0,
+          "source_sha256": "31f0c5dc9385bd97f0d3eb0d68febb7b972bf973e1358a51e165feccd7535f9c"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 96835,
+      "method": "ApplyDamage.PreprocessForProjectile",
+      "lo": "0x3008d44",
+      "end_exclusive": "0x3008dc4",
+      "sha256": "580ddaa8f863f64754da5721256ebf390b5be75323a2340d73b2a6efe57f725d",
+      "source": [
+        {
+          "virtual_start": "0x3008d44",
+          "source_virtual_start": "0x3008d44",
+          "source_file_offset": 50367812,
+          "bytes": 128,
+          "xor": 0,
+          "source_sha256": "580ddaa8f863f64754da5721256ebf390b5be75323a2340d73b2a6efe57f725d"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 66463,
+      "method": "Entity.get_atk",
+      "lo": "0x266e94c",
+      "end_exclusive": "0x266e970",
+      "sha256": "91dc192ac9be101721e5e46d2456334db05ec79a438b35c5ddcc1a455b4e1d2a",
+      "source": [
+        {
+          "virtual_start": "0x266e94c",
+          "source_virtual_start": "0x266e94c",
+          "source_file_offset": 40298828,
+          "bytes": 36,
+          "xor": 0,
+          "source_sha256": "91dc192ac9be101721e5e46d2456334db05ec79a438b35c5ddcc1a455b4e1d2a"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 71443,
+      "method": "ActionController.RegisterActions",
+      "lo": "0x2855c28",
+      "end_exclusive": "0x2855c38",
+      "sha256": "b290499f0a2f1c18a7ef404638fa3e70f448a02db33d8cf0fc82f3962c065972",
+      "source": [
+        {
+          "virtual_start": "0x2855c28",
+          "source_virtual_start": "0x2855c28",
+          "source_file_offset": 42294312,
+          "bytes": 16,
+          "xor": 0,
+          "source_sha256": "b290499f0a2f1c18a7ef404638fa3e70f448a02db33d8cf0fc82f3962c065972"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 71443,
+      "method": "ActionController.RegisterActions",
+      "lo": "0x2855c80",
+      "end_exclusive": "0x2855ce4",
+      "sha256": "87c1df4cb98dc9ccf0a9172e10a38ecdf7a9b543423d764d8c01f58034d95d01",
+      "source": [
+        {
+          "virtual_start": "0x2855c80",
+          "source_virtual_start": "0x2855c80",
+          "source_file_offset": 42294400,
+          "bytes": 100,
+          "xor": 0,
+          "source_sha256": "87c1df4cb98dc9ccf0a9172e10a38ecdf7a9b543423d764d8c01f58034d95d01"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 71443,
+      "method": "ActionController.RegisterActions",
+      "lo": "0x2855d68",
+      "end_exclusive": "0x2855dac",
+      "sha256": "074f7709854f95528a0a3dcc01be3f7b15dbd12a0d27ec6f41fe4dba459baf11",
+      "source": [
+        {
+          "virtual_start": "0x2855d68",
+          "source_virtual_start": "0x2855d68",
+          "source_file_offset": 42294632,
+          "bytes": 68,
+          "xor": 0,
+          "source_sha256": "074f7709854f95528a0a3dcc01be3f7b15dbd12a0d27ec6f41fe4dba459baf11"
+        }
+      ]
+    },
+    {
+      "topic": "same ApplyDamage object, construction / preprocess / AddRange",
+      "id": 96836,
+      "method": "ApplyDamage.DeliverPreprocessPara",
+      "lo": "0x3008e2c",
+      "end_exclusive": "0x3008e48",
+      "sha256": "522d24993b501fe3b31abf7856b4c920d3c68e74a31c6f5082f6cf5895a5ec4c",
+      "source": [
+        {
+          "virtual_start": "0x3008e2c",
+          "source_virtual_start": "0x3008e2c",
+          "source_file_offset": 50368044,
+          "bytes": 28,
+          "xor": 0,
+          "source_sha256": "522d24993b501fe3b31abf7856b4c920d3c68e74a31c6f5082f6cf5895a5ec4c"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 96828,
+      "method": "ApplyDamage.Execute",
+      "lo": "0x3008498",
+      "end_exclusive": "0x3008534",
+      "sha256": "5ab106acc2faf55dc2c67dd2a04943c0715013db87d4c51c35c1273db4f02cc9",
+      "source": [
+        {
+          "virtual_start": "0x3008498",
+          "source_virtual_start": "0x3008498",
+          "source_file_offset": 50365592,
+          "bytes": 156,
+          "xor": 0,
+          "source_sha256": "5ab106acc2faf55dc2c67dd2a04943c0715013db87d4c51c35c1273db4f02cc9"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 96831,
+      "method": "ApplyDamage.CreateDamageModifier",
+      "lo": "0x3008a3c",
+      "end_exclusive": "0x3008a50",
+      "sha256": "864148b4ab941746b2c97c5fb45d3d98d5a1ba0d72e218a88ac7643cfd871832",
+      "source": [
+        {
+          "virtual_start": "0x3008a3c",
+          "source_virtual_start": "0x3008a3c",
+          "source_file_offset": 50367036,
+          "bytes": 20,
+          "xor": 0,
+          "source_sha256": "864148b4ab941746b2c97c5fb45d3d98d5a1ba0d72e218a88ac7643cfd871832"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 96831,
+      "method": "ApplyDamage.CreateDamageModifier",
+      "lo": "0x3008a88",
+      "end_exclusive": "0x3008b18",
+      "sha256": "45f942b0d4f848c52e6f3f6c7c6a7e57cdb64b03ae009c9c5c6af8de5579ac78",
+      "source": [
+        {
+          "virtual_start": "0x3008a88",
+          "source_virtual_start": "0x3008a88",
+          "source_file_offset": 50367112,
+          "bytes": 144,
+          "xor": 0,
+          "source_sha256": "45f942b0d4f848c52e6f3f6c7c6a7e57cdb64b03ae009c9c5c6af8de5579ac78"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 78248,
+      "method": "BattleUtil.CalculateDamageByAtkNoSource",
+      "lo": "0x2a79ab4",
+      "end_exclusive": "0x2a79acc",
+      "sha256": "8e391c4e835270a5be434ec878626bd1d8e2ee6a75fb5d0eea7d8b8bb3b35f7c",
+      "source": [
+        {
+          "virtual_start": "0x2a79ab4",
+          "source_virtual_start": "0x2a79ab4",
+          "source_file_offset": 44538548,
+          "bytes": 24,
+          "xor": 0,
+          "source_sha256": "8e391c4e835270a5be434ec878626bd1d8e2ee6a75fb5d0eea7d8b8bb3b35f7c"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 78248,
+      "method": "BattleUtil.CalculateDamageByAtkNoSource",
+      "lo": "0x2a79b48",
+      "end_exclusive": "0x2a79bf4",
+      "sha256": "0e96a5f9a7d4e1ab6d89ebaf0598c9cd8dc85b439a945be1cb55d4d88baf87f2",
+      "source": [
+        {
+          "virtual_start": "0x2a79b48",
+          "source_virtual_start": "0x2a79b48",
+          "source_file_offset": 44538696,
+          "bytes": 172,
+          "xor": 0,
+          "source_sha256": "0e96a5f9a7d4e1ab6d89ebaf0598c9cd8dc85b439a945be1cb55d4d88baf87f2"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 71007,
+      "method": "Modifier.NewDamageModifierAfterCalculate",
+      "lo": "0x283f32c",
+      "end_exclusive": "0x283f348",
+      "sha256": "725c109023571287edd55c8c8a11b04c1a934aee803d173653b2ccbd834fe7e0",
+      "source": [
+        {
+          "virtual_start": "0x283f32c",
+          "source_virtual_start": "0x283f32c",
+          "source_file_offset": 42201900,
+          "bytes": 28,
+          "xor": 0,
+          "source_sha256": "725c109023571287edd55c8c8a11b04c1a934aee803d173653b2ccbd834fe7e0"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 71007,
+      "method": "Modifier.NewDamageModifierAfterCalculate",
+      "lo": "0x283f3d0",
+      "end_exclusive": "0x283f424",
+      "sha256": "2415a052ed0115b9ce59f91ea57b726fe7b1160e13738f2f881620f0fdcb8e78",
+      "source": [
+        {
+          "virtual_start": "0x283f3d0",
+          "source_virtual_start": "0x283f3d0",
+          "source_file_offset": 42202064,
+          "bytes": 84,
+          "xor": 0,
+          "source_sha256": "2415a052ed0115b9ce59f91ea57b726fe7b1160e13738f2f881620f0fdcb8e78"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 71006,
+      "method": "Modifier..ctor",
+      "lo": "0x283f274",
+      "end_exclusive": "0x283f298",
+      "sha256": "5c0e32a1be0968dbf6ebd8fae262e0cab11b002cb8c979cd706c68aa2d98c45d",
+      "source": [
+        {
+          "virtual_start": "0x283f274",
+          "source_virtual_start": "0x283f274",
+          "source_file_offset": 42201716,
+          "bytes": 36,
+          "xor": 0,
+          "source_sha256": "5c0e32a1be0968dbf6ebd8fae262e0cab11b002cb8c979cd706c68aa2d98c45d"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 71005,
+      "method": "Modifier..ctor",
+      "lo": "0x283f098",
+      "end_exclusive": "0x283f0bc",
+      "sha256": "6c6aca2f7e0b839988279b50114102e64d4233d6b476fb1d248cd1ee8c8f831f",
+      "source": [
+        {
+          "virtual_start": "0x283f098",
+          "source_virtual_start": "0x283f098",
+          "source_file_offset": 42201240,
+          "bytes": 36,
+          "xor": 0,
+          "source_sha256": "6c6aca2f7e0b839988279b50114102e64d4233d6b476fb1d248cd1ee8c8f831f"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 70984,
+      "method": "Modifier.get_finalDelta",
+      "lo": "0x283de78",
+      "end_exclusive": "0x283deac",
+      "sha256": "31f1114718d40414196ce35453f9f7f1d1577b9a865501a088751be9807ef4d1",
+      "source": [
+        {
+          "virtual_start": "0x283de78",
+          "source_virtual_start": "0x287de78",
+          "source_file_offset": 42458744,
+          "bytes": 52,
+          "xor": 173,
+          "source_sha256": "4e93f65f10328be3202d975d9b411b2d6ce4d6cf9dfc640185d13445cc1fbcb6"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 70984,
+      "method": "Modifier.get_finalDelta",
+      "lo": "0x283dec4",
+      "end_exclusive": "0x283df48",
+      "sha256": "983f7fe43a6f6d6561df19a22ad270d908831722ee07d0831bdffff89cd69c14",
+      "source": [
+        {
+          "virtual_start": "0x283dec4",
+          "source_virtual_start": "0x287dec4",
+          "source_file_offset": 42458820,
+          "bytes": 132,
+          "xor": 173,
+          "source_sha256": "d93800996080998f37a312808cd80e258b1ce4150709f167a2edc507bb2bf92a"
+        }
+      ]
+    },
+    {
+      "topic": "missing source at hit and physical HP modifier",
+      "id": 96828,
+      "method": "ApplyDamage.Execute",
+      "lo": "0x3008608",
+      "end_exclusive": "0x3008620",
+      "sha256": "23448543efaa5a4c0fddad7214eeab579d7f9deb8d1b386aa331d8e6e423f549",
+      "source": [
+        {
+          "virtual_start": "0x3008608",
+          "source_virtual_start": "0x3008608",
+          "source_file_offset": 50365960,
+          "bytes": 24,
+          "xor": 0,
+          "source_sha256": "23448543efaa5a4c0fddad7214eeab579d7f9deb8d1b386aa331d8e6e423f549"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66670,
+      "method": "Entity.ApplyModifier",
+      "lo": "0x267bae8",
+      "end_exclusive": "0x267bb28",
+      "sha256": "9256ce851722a576d6d21405ed2e8d738b0f6032164326d0ba5a1c25934e592c",
+      "source": [
+        {
+          "virtual_start": "0x267bae8",
+          "source_virtual_start": "0x264bae8",
+          "source_file_offset": 40155880,
+          "bytes": 64,
+          "xor": 173,
+          "source_sha256": "664f067b0d0d01027acf9089731176282350153720142242927803ad5841d151"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66670,
+      "method": "Entity.ApplyModifier",
+      "lo": "0x267bb40",
+      "end_exclusive": "0x267bc60",
+      "sha256": "57cd795f8e1be4122a5dbe68d025c5b03ea90dc00e670a47d39471f81b421be1",
+      "source": [
+        {
+          "virtual_start": "0x267bb40",
+          "source_virtual_start": "0x264bb40",
+          "source_file_offset": 40155968,
+          "bytes": 288,
+          "xor": 173,
+          "source_sha256": "a9cde8f0d1c941c9bb1ed8ad3e525ba666078f30d5768fa0f328b74834fb3aeb"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66672,
+      "method": "Entity._OnApplyingModifier",
+      "lo": "0x267c220",
+      "end_exclusive": "0x267c25c",
+      "sha256": "096eb4bd95524d8ce75cb008e62df52c964331c575e1ef5ac209c29b3355aa97",
+      "source": [
+        {
+          "virtual_start": "0x267c220",
+          "source_virtual_start": "0x264c220",
+          "source_file_offset": 40157728,
+          "bytes": 60,
+          "xor": 173,
+          "source_sha256": "533822777897242ffa4d5517c908bdf89c4597fe793299198a098e5d91faa242"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 77698,
+      "method": "Unit.OnTakeDamage",
+      "lo": "0x2a53090",
+      "end_exclusive": "0x2a530dc",
+      "sha256": "239c1f90f9371965b034f24e60177eef6f6a30f281cfe7c9e1f511b25a51ec30",
+      "source": [
+        {
+          "virtual_start": "0x2a53090",
+          "source_virtual_start": "0x2a53090",
+          "source_file_offset": 44380304,
+          "bytes": 76,
+          "xor": 0,
+          "source_sha256": "239c1f90f9371965b034f24e60177eef6f6a30f281cfe7c9e1f511b25a51ec30"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66714,
+      "method": "Entity.OnTakeDamage",
+      "lo": "0x267fa2c",
+      "end_exclusive": "0x267fa60",
+      "sha256": "d5d274763fad214ddafce8de64fb97e987c421295d8881e0597f247c265bd8ee",
+      "source": [
+        {
+          "virtual_start": "0x267fa2c",
+          "source_virtual_start": "0x267fa2c",
+          "source_file_offset": 40368684,
+          "bytes": 52,
+          "xor": 0,
+          "source_sha256": "d5d274763fad214ddafce8de64fb97e987c421295d8881e0597f247c265bd8ee"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66713,
+      "method": "Entity._VerifyAbilityDamageMiss",
+      "lo": "0x267f7b4",
+      "end_exclusive": "0x267f800",
+      "sha256": "fe52a152559bf7c47462dabf27cae8de60c229f1dc97a94f2c6d4bb7f625044a",
+      "source": [
+        {
+          "virtual_start": "0x267f7b4",
+          "source_virtual_start": "0x267f7b4",
+          "source_file_offset": 40368052,
+          "bytes": 76,
+          "xor": 0,
+          "source_sha256": "fe52a152559bf7c47462dabf27cae8de60c229f1dc97a94f2c6d4bb7f625044a"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66670,
+      "method": "Entity.ApplyModifier",
+      "lo": "0x267bc74",
+      "end_exclusive": "0x267bd00",
+      "sha256": "5b09044e0475d9cc3c9bfb45e1d525deeb6eca6a44e299bb6f9aba25d7633100",
+      "source": [
+        {
+          "virtual_start": "0x267bc74",
+          "source_virtual_start": "0x264bc74",
+          "source_file_offset": 40156276,
+          "bytes": 140,
+          "xor": 173,
+          "source_sha256": "04db68f7a47bf7babf51a87411a912069c9d53c6ecd9aa846a3b22e38511423b"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66670,
+      "method": "Entity.ApplyModifier",
+      "lo": "0x267be0c",
+      "end_exclusive": "0x267be28",
+      "sha256": "069186bc9acec4ceacffc6b9079b6ec13e06a2dceb2a5ffcd99a61c88d91d741",
+      "source": [
+        {
+          "virtual_start": "0x267be0c",
+          "source_virtual_start": "0x264be0c",
+          "source_file_offset": 40156684,
+          "bytes": 28,
+          "xor": 173,
+          "source_sha256": "37baa356ab00a67823ecc1d81b9f7b1cab2833f6e1321098c1f93ecd1298dad4"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 82236,
+      "method": "DefaultGameMode.OnEntityApplyModifier",
+      "lo": "0x2bbf018",
+      "end_exclusive": "0x2bbf02c",
+      "sha256": "a37d31f5bf10b50c220da0255ef2f0b8ce31035a142de50505b9192d8772bdcc",
+      "source": [
+        {
+          "virtual_start": "0x2bbf018",
+          "source_virtual_start": "0x2bbf018",
+          "source_file_offset": 45871128,
+          "bytes": 20,
+          "xor": 0,
+          "source_sha256": "a37d31f5bf10b50c220da0255ef2f0b8ce31035a142de50505b9192d8772bdcc"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66688,
+      "method": "Entity.DoApplyModifier",
+      "lo": "0x267d444",
+      "end_exclusive": "0x267d4dc",
+      "sha256": "d39659becdbb6a12c1b6d2a6212faf6b9040d052a9c01a90dd89296e93486746",
+      "source": [
+        {
+          "virtual_start": "0x267d444",
+          "source_virtual_start": "0x264d444",
+          "source_file_offset": 40162372,
+          "bytes": 152,
+          "xor": 173,
+          "source_sha256": "f8656ced8e8a0659c75671029e54e4471809906756cf73135a2f1a5ef1f0dd60"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66688,
+      "method": "Entity.DoApplyModifier",
+      "lo": "0x267d5dc",
+      "end_exclusive": "0x267d63c",
+      "sha256": "951be3972583837dc40c285e0216030dac882fec2cba330b04ae4b4d31510f0c",
+      "source": [
+        {
+          "virtual_start": "0x267d5dc",
+          "source_virtual_start": "0x264d5dc",
+          "source_file_offset": 40162780,
+          "bytes": 96,
+          "xor": 173,
+          "source_sha256": "bcc40cb5f6e0a5fc915fe7f06c0f002185f228ec241be371fbe00878a3fec2ee"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66688,
+      "method": "Entity.DoApplyModifier",
+      "lo": "0x267d6f8",
+      "end_exclusive": "0x267d71c",
+      "sha256": "fe6b2f3e5ad6146d1bd6108f64f7329b22b8c23772582e4cd74be543e279c29c",
+      "source": [
+        {
+          "virtual_start": "0x267d6f8",
+          "source_virtual_start": "0x264d6f8",
+          "source_file_offset": 40163064,
+          "bytes": 36,
+          "xor": 173,
+          "source_sha256": "86fc2e43579af4fbe855bbea4b1ae8a8047b4c4cf6c36b76313bcab8c65cec8c"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66688,
+      "method": "Entity.DoApplyModifier",
+      "lo": "0x267d81c",
+      "end_exclusive": "0x267d85c",
+      "sha256": "783e53ee8ace51c20655d987d49a64b762078ffab757fc2ce8271c6cff095e24",
+      "source": [
+        {
+          "virtual_start": "0x267d81c",
+          "source_virtual_start": "0x264d81c",
+          "source_file_offset": 40163356,
+          "bytes": 64,
+          "xor": 173,
+          "source_sha256": "15cd1c2a2e7f486bd960e5fc4f11bd25c9012d047bb128009c59d1fb4b1da5db"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66440,
+      "method": "Entity.set_hp",
+      "lo": "0x266d5f4",
+      "end_exclusive": "0x266d624",
+      "sha256": "8ad49efde1e577d2a259136611fed773a8898e9c1015fe0a5750c30de86e79e8",
+      "source": [
+        {
+          "virtual_start": "0x266d5f4",
+          "source_virtual_start": "0x263d5f4",
+          "source_file_offset": 40097268,
+          "bytes": 48,
+          "xor": 173,
+          "source_sha256": "7a7e9ec4cf5f31cb8f41baf2ea104781cb7d673a34c0b43351153e6742c1f13b"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66630,
+      "method": "Entity.SetHpInternal",
+      "lo": "0x2677f40",
+      "end_exclusive": "0x2677f54",
+      "sha256": "7fc1606073861b2cb12c64050aa3f9a900cb430278da3ada03dc3df5ba4918c7",
+      "source": [
+        {
+          "virtual_start": "0x2677f40",
+          "source_virtual_start": "0x2677f40",
+          "source_file_offset": 40337216,
+          "bytes": 20,
+          "xor": 0,
+          "source_sha256": "7fc1606073861b2cb12c64050aa3f9a900cb430278da3ada03dc3df5ba4918c7"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66630,
+      "method": "Entity.SetHpInternal",
+      "lo": "0x2678008",
+      "end_exclusive": "0x267802c",
+      "sha256": "7ff4930c089c9b669906c27c8d7a1d85d3b4934d9ec3afbf9fbf798490eb5240",
+      "source": [
+        {
+          "virtual_start": "0x2678008",
+          "source_virtual_start": "0x2678008",
+          "source_file_offset": 40337416,
+          "bytes": 36,
+          "xor": 0,
+          "source_sha256": "7ff4930c089c9b669906c27c8d7a1d85d3b4934d9ec3afbf9fbf798490eb5240"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66630,
+      "method": "Entity.SetHpInternal",
+      "lo": "0x267803c",
+      "end_exclusive": "0x26780b8",
+      "sha256": "45f0f7b09431b5c5c9bd001ab477252f21995c2cb254534c5dcb48848f300894",
+      "source": [
+        {
+          "virtual_start": "0x267803c",
+          "source_virtual_start": "0x267803c",
+          "source_file_offset": 40337468,
+          "bytes": 124,
+          "xor": 0,
+          "source_sha256": "45f0f7b09431b5c5c9bd001ab477252f21995c2cb254534c5dcb48848f300894"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66630,
+      "method": "Entity.SetHpInternal",
+      "lo": "0x26781b8",
+      "end_exclusive": "0x26781cc",
+      "sha256": "34639cdada4503157c62b40bb958a27e2e963b6aecd310e71a5cf98181e55201",
+      "source": [
+        {
+          "virtual_start": "0x26781b8",
+          "source_virtual_start": "0x26781b8",
+          "source_file_offset": 40337848,
+          "bytes": 20,
+          "xor": 0,
+          "source_sha256": "34639cdada4503157c62b40bb958a27e2e963b6aecd310e71a5cf98181e55201"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66630,
+      "method": "Entity.SetHpInternal",
+      "lo": "0x2678504",
+      "end_exclusive": "0x267857c",
+      "sha256": "512062c86afce68bb5a382e9d9d16f78feb7d5966d0f9fb70b8a7a88a2d31223",
+      "source": [
+        {
+          "virtual_start": "0x2678504",
+          "source_virtual_start": "0x2678504",
+          "source_file_offset": 40338692,
+          "bytes": 120,
+          "xor": 0,
+          "source_sha256": "512062c86afce68bb5a382e9d9d16f78feb7d5966d0f9fb70b8a7a88a2d31223"
+        }
+      ]
+    },
+    {
+      "topic": "receiver gates, ordinary HP path and first store",
+      "id": 66439,
+      "method": "Entity.get_hp",
+      "lo": "0x2669b50",
+      "end_exclusive": "0x2669b60",
+      "sha256": "80fb90fc2d513149a95ae901934a03ea23aabf4876c71d5e219ceb5da3934b20",
+      "source": [
+        {
+          "virtual_start": "0x2669b50",
+          "source_virtual_start": "0x2669b50",
+          "source_file_offset": 40278864,
+          "bytes": 16,
+          "xor": 0,
+          "source_sha256": "80fb90fc2d513149a95ae901934a03ea23aabf4876c71d5e219ceb5da3934b20"
+        }
+      ]
+    }
+  ],
+  "reproduce": "从项目根运行 python -I -S -B tools/verify_crossbow_cache_hp.py --compare runs/2026-11-18-projectiles/crossbow-cache-hp；--out 只允许创建新目录。"
+}

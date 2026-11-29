@@ -1,0 +1,22 @@
+{
+  "kind": "arknights_cn_gamedata",
+  "started_at": "2026-10-30T06:25:53.031601+00:00",
+  "status": "failed",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad/zh_CN/gamedata/levels/enemydata/enemy_database.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:26:09.376669+00:00",
+      "bytes": 15281250,
+      "sha256": "14c6c04b6f3ee2ca07b4185448dbf768f7028b7531df4f480f9993b51ced7899",
+      "file": "enemy.json"
+    }
+  ],
+  "repo": "Kengxxiao/ArknightsGameData",
+  "requested_ref": "fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad",
+  "commit": "fe7d8d05edc36cf5678a24bfe9e84e891f6cf7ad",
+  "server": "zh_CN",
+  "error": "HTTP Error 404: Not Found",
+  "finished_at": "2026-10-30T06:26:12.319667+00:00"
+}

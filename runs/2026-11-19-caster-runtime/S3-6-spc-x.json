@@ -1,0 +1,226 @@
+{
+  "expanded_ranges": {
+    "char_2015_dusk": "uniequip_002_dusk",
+    "char_1011_lava2": "uniequip_002_lava2",
+    "char_373_lionhd": "uniequip_002_lionhd",
+    "char_109_fmout": "uniequip_002_fmout",
+    "char_213_mostma": "uniequip_003_mostma"
+  },
+  "levels_verified": [
+    1,
+    2,
+    3
+  ],
+  "stage": "S3-6",
+  "cases": [
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_1011_lava2",
+            "elite": 2,
+            "level": 80,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 10,
+            "module": null,
+            "module_level": null
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_1011_lava2",
+            "frame": 670,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "end_frame": 985,
+        "clock": {
+          "fragment_start_frame": 490,
+          "spawn_schedule": "native_wave",
+          "cost_input_order": "cost_before_input"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "range_id": "3-6",
+      "first_contact": 790,
+      "first_impact": 807,
+      "ordinary_attack": 888,
+      "second_impacts": [
+        894
+      ]
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_1011_lava2",
+            "elite": 2,
+            "level": 80,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 10,
+            "module": "SPC-X",
+            "module_level": 1
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_1011_lava2",
+            "frame": 670,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "end_frame": 985,
+        "clock": {
+          "fragment_start_frame": 490,
+          "spawn_schedule": "native_wave",
+          "cost_input_order": "cost_before_input"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "range_id": "3-1",
+      "first_contact": 730,
+      "first_impact": 747,
+      "ordinary_attack": 931,
+      "second_impacts": [
+        834
+      ]
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_1011_lava2",
+            "elite": 2,
+            "level": 80,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 10,
+            "module": "SPC-X",
+            "module_level": 2
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_1011_lava2",
+            "frame": 670,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "end_frame": 985,
+        "clock": {
+          "fragment_start_frame": 490,
+          "spawn_schedule": "native_wave",
+          "cost_input_order": "cost_before_input"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "range_id": "3-1",
+      "first_contact": 730,
+      "first_impact": 747,
+      "ordinary_attack": 943,
+      "second_impacts": [
+        834
+      ]
+    },
+    {
+      "request": {
+        "stage_id": "sub_03-3-1",
+        "squad": [
+          {
+            "operator_id": "char_1011_lava2",
+            "elite": 2,
+            "level": 80,
+            "potential": 6,
+            "skill": 1,
+            "skill_level": 10,
+            "module": "SPC-X",
+            "module_level": 3
+          }
+        ],
+        "actions": [
+          {
+            "operator_id": "char_1011_lava2",
+            "frame": 670,
+            "row": 6,
+            "col": 4,
+            "direction": "RIGHT"
+          }
+        ],
+        "end_frame": 985,
+        "clock": {
+          "fragment_start_frame": 490,
+          "spawn_schedule": "native_wave",
+          "cost_input_order": "cost_before_input"
+        },
+        "movement": {
+          "first_born_tick_delay_frames": 1
+        },
+        "track_attack_range": true,
+        "track_ordinary_attack": true,
+        "track_damage": true
+      },
+      "range_id": "3-1",
+      "first_contact": 730,
+      "first_impact": 747,
+      "ordinary_attack": 950,
+      "second_impacts": [
+        834
+      ]
+    }
+  ],
+  "native_birth": {
+    "born_clip_speed": {
+      "0x2af2d00": "add x1, x19, #0x18",
+      "0x2af2d1c": "b #0x2ae0408",
+      "0x2ae0514": "ldr x9, [x8, #0x7d0]",
+      "0x2ae052c": "ldrb w8, [x19, #0x2d3]",
+      "0x2ae0530": "ldr s0, [sp, #0xc]",
+      "0x2ae053c": "cmp w8, #0",
+      "0x2ae0540": "fmov s1, #1.00000000",
+      "0x2ae0544": "fcsel s8, s0, s1, eq",
+      "0x2ae0564": "ldr x9, [x8, #0x7b0]",
+      "0x2ae056c": "mov v0.16b, v8.16b",
+      "0x2ae0574": "blr x9",
+      "0x2656810": "fmul s8, s10, s8",
+      "0x2656a3c": "fdiv s9, s0, s8",
+      "0x2ae0598": "str x0, [x21]",
+      "0x2af2e18": "fcmp s0, #0.0",
+      "0x2af2e1c": "b.le #0x2af2e70",
+      "0x2af2e74": "ldr x21, [x19, #0x18]"
+    }
+  },
+  "module_bundle": {
+    "archive": "lpack_init3.dat",
+    "member": "battle/prefabs/[uc]equips.ab",
+    "sha256": "5062b72e5c772b9e5941ef99dcfffcb5d34fc98372cc4645a78d959b0cd66c76",
+    "official_md5": "d97eceff98ed501a97d130d34ff62da0",
+    "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+  },
+  "reference": "https://prts.wiki/w/干员模组一览/简表"
+}

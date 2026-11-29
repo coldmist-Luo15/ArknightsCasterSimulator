@@ -1,0 +1,349 @@
+{
+  "image": "late-eben-volley-timing.jpg",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "crop_xyxy": [
+    294,
+    145,
+    782,
+    445
+  ],
+  "hud_crop_xyxy": [
+    483,
+    43,
+    558,
+    81
+  ],
+  "evidence_request": "late-panel-request.json",
+  "counter_source": "late-panel-counter-comparison.json",
+  "events_pts": {
+    "34": [
+      2889280,
+      2889824
+    ],
+    "35": [
+      2905296,
+      2905840
+    ],
+    "36": [
+      2907968,
+      2908512
+    ],
+    "37": [
+      2933056,
+      2933600
+    ],
+    "38": [
+      2936800,
+      2937328
+    ],
+    "39": [
+      2961360,
+      2961888
+    ],
+    "40": [
+      2969360,
+      2969904
+    ],
+    "panel": [
+      2874880,
+      2875408
+    ],
+    "blue1": [
+      2878608,
+      2879136
+    ],
+    "blue2": [
+      2892496,
+      2893024
+    ],
+    "blue3": [
+      2905296,
+      2905840
+    ],
+    "blue4": [
+      2918656,
+      2919184
+    ],
+    "blue5": [
+      2932000,
+      2932528
+    ],
+    "blue6": [
+      2944816,
+      2945344
+    ],
+    "blue7": [
+      2958688,
+      2959216
+    ],
+    "lin_nokill": [
+      2952816,
+      2953344
+    ]
+  },
+  "pairs_are_adjacent_source_frames": true,
+  "clock_edge": {
+    "pts": [
+      2874880,
+      2877536
+    ],
+    "rate": 2.0,
+    "visible_edges": [
+      [
+        2874880,
+        2875408
+      ],
+      [
+        2877008,
+        2877536
+      ]
+    ],
+    "signal": "收面板后再现2X播放；区间覆盖图标恢复所需时间。"
+  },
+  "model_frames": {
+    "panel": 6139,
+    "blue1": 6149,
+    "blue2": 6199,
+    "blue3": 6249,
+    "blue4": 6299,
+    "blue5": 6349,
+    "blue6": 6399,
+    "blue7": 6449,
+    "34": 6195,
+    "35": 6255,
+    "36": 6263,
+    "37": [
+      6352,
+      6353
+    ],
+    "38": 6375,
+    "39": 6457,
+    "40": 6495,
+    "lin_nokill": 6435
+  },
+  "relative": [
+    {
+      "start": "panel",
+      "end": "blue1",
+      "source_elapsed_ticks": [
+        4.818,
+        15.96
+      ],
+      "model_elapsed_ticks": [
+        10,
+        10
+      ]
+    },
+    {
+      "start": "panel",
+      "end": "blue5",
+      "source_elapsed_ticks": [
+        205.038,
+        216.18
+      ],
+      "model_elapsed_ticks": [
+        210,
+        210
+      ]
+    },
+    {
+      "start": "panel",
+      "end": "blue7",
+      "source_elapsed_ticks": [
+        305.118,
+        316.26
+      ],
+      "model_elapsed_ticks": [
+        310,
+        310
+      ]
+    },
+    {
+      "start": "panel",
+      "end": "37",
+      "source_elapsed_ticks": [
+        208.998,
+        220.2
+      ],
+      "model_elapsed_ticks": [
+        213,
+        214
+      ]
+    },
+    {
+      "start": "panel",
+      "end": "39",
+      "source_elapsed_ticks": [
+        315.138,
+        326.28
+      ],
+      "model_elapsed_ticks": [
+        318,
+        318
+      ]
+    },
+    {
+      "start": "blue1",
+      "end": "blue5",
+      "source_elapsed_ticks": [
+        198.24,
+        202.2
+      ],
+      "model_elapsed_ticks": [
+        200,
+        200
+      ]
+    },
+    {
+      "start": "blue5",
+      "end": "blue7",
+      "source_elapsed_ticks": [
+        98.1,
+        102.06
+      ],
+      "model_elapsed_ticks": [
+        100,
+        100
+      ]
+    },
+    {
+      "start": "blue1",
+      "end": "34",
+      "source_elapsed_ticks": [
+        38.04,
+        42.06
+      ],
+      "model_elapsed_ticks": [
+        46,
+        46
+      ]
+    },
+    {
+      "start": "blue5",
+      "end": "37",
+      "source_elapsed_ticks": [
+        1.98,
+        6.0
+      ],
+      "model_elapsed_ticks": [
+        3,
+        4
+      ]
+    },
+    {
+      "start": "blue7",
+      "end": "39",
+      "source_elapsed_ticks": [
+        8.04,
+        12.0
+      ],
+      "model_elapsed_ticks": [
+        8,
+        8
+      ]
+    },
+    {
+      "start": "36",
+      "end": "blue5",
+      "source_elapsed_ticks": [
+        88.08,
+        92.1
+      ],
+      "model_elapsed_ticks": [
+        86,
+        86
+      ]
+    },
+    {
+      "start": "blue5",
+      "end": "38",
+      "source_elapsed_ticks": [
+        16.02,
+        19.98
+      ],
+      "model_elapsed_ticks": [
+        26,
+        26
+      ]
+    },
+    {
+      "start": "38",
+      "end": "blue7",
+      "source_elapsed_ticks": [
+        80.1,
+        84.06
+      ],
+      "model_elapsed_ticks": [
+        74,
+        74
+      ]
+    },
+    {
+      "start": "lin_nokill",
+      "end": "blue7",
+      "source_elapsed_ticks": [
+        20.04,
+        24.0
+      ],
+      "model_elapsed_ticks": [
+        14,
+        14
+      ]
+    },
+    {
+      "start": "blue7",
+      "end": "40",
+      "source_elapsed_ticks": [
+        38.04,
+        42.06
+      ],
+      "model_elapsed_ticks": [
+        46,
+        46
+      ]
+    },
+    {
+      "start": "34",
+      "end": "40",
+      "source_elapsed_ticks": [
+        298.26,
+        302.34
+      ],
+      "model_elapsed_ticks": [
+        300,
+        300
+      ]
+    },
+    {
+      "start": "35",
+      "end": "38",
+      "source_elapsed_ticks": [
+        116.1,
+        120.12
+      ],
+      "model_elapsed_ticks": [
+        120,
+        120
+      ]
+    },
+    {
+      "start": "38",
+      "end": "40",
+      "source_elapsed_ticks": [
+        120.12,
+        124.14
+      ],
+      "model_elapsed_ticks": [
+        120,
+        120
+      ]
+    }
+  ],
+  "measurements": [
+    "最后一次黑键面板收起之后共辨认七次枪口蓝光，后两次击破均只见一束朝目标运动的弹道。第37杀在黑键右下近处，第39杀在林左上远处。两名均为斧手。对于重合的弹道，不据尾迹数量反推储能消耗。",
+    "第37、39杀分别在近处、远处斧手出现蓝色命中环的同一张画面跳数。第38、40杀出现在林群攻白色特效期间。",
+    "首发到第5发的绝对间隔约200帧，第5发到第7发约100帧；首发到林第34杀与第7发到林第40杀都是38.04至42.06帧。F6139代表输入的两段为46帧。该差值在首发已经存在，六个黑键攻击周期后仍同量级。",
+    "末次黑键按钮只有前方出生锚点，原片无法精确到一次固定更新。模型与录像间约4至8帧的两干员相位差，尚不能唯一归因于收面板时点、图像显示延迟或林的第三次开技时点。"
+  ]
+}

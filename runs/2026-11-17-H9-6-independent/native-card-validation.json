@@ -1,0 +1,27 @@
+{
+  "verification_layer": "native Card.Draw branch with controlled runtime dependencies",
+  "cases": 120,
+  "mismatches": 0,
+  "native_code": [
+    {
+      "start": "0x2645920",
+      "end_exclusive": "0x2645aa0",
+      "sha256": "fe069a302d9e7dfcab7f683844e1a86d4f1bcf1b8fbe28c85061f5e449419e0b",
+      "source_spans": [
+        {
+          "virtual_start": "0x2645920",
+          "source_virtual_start": "0x2645920",
+          "source_file_offset": 40130848,
+          "bytes": 384,
+          "xor": 0,
+          "source_sha256": "fe069a302d9e7dfcab7f683844e1a86d4f1bcf1b8fbe28c85061f5e449419e0b"
+        }
+      ]
+    }
+  ],
+  "source_sha256": "cb02f6227c175c727f604a4822253003b3bd560e2878680fd770d3a9ef63d3a3",
+  "limitations": [
+    "Availability, default policy, finite stock and timer reset are explicit stubs.",
+    "Does not validate spawn, target legality, full card buffs or actual game playback."
+  ]
+}

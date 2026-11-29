@@ -1,0 +1,108 @@
+{
+  "input": "../2026-11-19-wave-schedule/request.json",
+  "change_between_runs": "clock.position_rounding=true or false, shared by enemy continued MOVE and projectile position writes",
+  "native": "portal-native.json",
+  "video_observations": "video-result.json",
+  "fixed_camera_star_positions": "star-centers.json",
+  "branches": [
+    {
+      "position_rounding": true,
+      "contacts": [
+        618,
+        982
+      ],
+      "first_start": 650,
+      "second_start": 983,
+      "projectiles": [
+        {
+          "launch": 660,
+          "arrivals_by_face": {
+            "front": [
+              668,
+              669,
+              669,
+              669
+            ],
+            "back": [
+              668,
+              669,
+              669,
+              669
+            ]
+          }
+        },
+        {
+          "launch": 993,
+          "arrivals_by_face": {
+            "front": [
+              1001,
+              1002,
+              1002,
+              1003
+            ],
+            "back": [
+              1001,
+              1002,
+              1002,
+              1003
+            ]
+          }
+        }
+      ],
+      "death_upper_frames": [
+        669,
+        1003
+      ]
+    },
+    {
+      "position_rounding": false,
+      "contacts": [
+        619,
+        983
+      ],
+      "first_start": 650,
+      "second_start": 984,
+      "projectiles": [
+        {
+          "launch": 660,
+          "arrivals_by_face": {
+            "front": [
+              668,
+              669,
+              669,
+              669
+            ],
+            "back": [
+              668,
+              669,
+              669,
+              669
+            ]
+          }
+        },
+        {
+          "launch": 994,
+          "arrivals_by_face": {
+            "front": [
+              1002,
+              1003,
+              1003,
+              1004
+            ],
+            "back": [
+              1002,
+              1003,
+              1003,
+              1004
+            ]
+          }
+        }
+      ],
+      "death_upper_frames": [
+        669,
+        1004
+      ]
+    }
+  ],
+  "limits": "Ordinary first leg uses scalar approximation and matches the checkpoint tick here. No historical game-mode metadata or physics-world contact dump was available. Geometry uses the root circle against ordinary grid cells."
+}

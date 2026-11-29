@@ -1,0 +1,275 @@
+{
+  "video": "../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "resolution": [
+    1152,
+    720
+  ],
+  "time_base": "1/16000",
+  "window_pts": [
+    150000,
+    518384
+  ],
+  "calibration_pts": [
+    [
+      193600,
+      256000
+    ],
+    [
+      321600,
+      335000
+    ],
+    [
+      340000,
+      350000
+    ]
+  ],
+  "pause_pts": [
+    265872,
+    297904
+  ],
+  "roi": {
+    "bar": [
+      1044,
+      522,
+      1152,
+      526
+    ],
+    "icon": [
+      1048,
+      487,
+      1077,
+      514
+    ],
+    "background": [
+      1044,
+      519,
+      1088,
+      520
+    ]
+  },
+  "frames_per_cost": 30,
+  "initial_dp": 12,
+  "observations": [
+    {
+      "pts": 369968,
+      "dp": 9,
+      "spent": 24,
+      "event": "三颗红星在身后固定位置"
+    },
+    {
+      "pts": 370496,
+      "dp": 9,
+      "spent": 24,
+      "event": "三颗红星仍分开"
+    },
+    {
+      "pts": 371040,
+      "dp": 9,
+      "spent": 24,
+      "event": "身后固定红星开始聚至面前"
+    },
+    {
+      "pts": 371568,
+      "dp": 9,
+      "spent": 24,
+      "event": "红星团靠近手边"
+    },
+    {
+      "pts": 372112,
+      "dp": 9,
+      "spent": 24,
+      "event": "红星仍集中手边，前方无独立十字星"
+    },
+    {
+      "pts": 372640,
+      "dp": 10,
+      "spent": 24,
+      "event": "手边闪光及右侧分离星点"
+    },
+    {
+      "pts": 373168,
+      "dp": 10,
+      "spent": 24,
+      "event": "沿弹道出现多个远离角色的十字星"
+    },
+    {
+      "pts": 373712,
+      "dp": 10,
+      "spent": 24,
+      "event": "离手拖迹继续向靶移动"
+    },
+    {
+      "pts": 374240,
+      "dp": 10,
+      "spent": 24,
+      "event": "拖迹接近靶身，计数0/40"
+    },
+    {
+      "pts": 374768,
+      "dp": 10,
+      "spent": 24,
+      "event": "靶身红光及血条可辨下降，仍为0/40"
+    },
+    {
+      "pts": 375312,
+      "dp": 10,
+      "spent": 24,
+      "event": "靶身圆形命中特效，计数1/40"
+    },
+    {
+      "pts": 375840,
+      "dp": 10,
+      "spent": 24,
+      "event": "命中环仍在"
+    },
+    {
+      "pts": 376384,
+      "dp": 10,
+      "spent": 24,
+      "event": "白环变淡，计数1/40"
+    },
+    {
+      "pts": 376912,
+      "dp": 10,
+      "spent": 24,
+      "event": "相同费用相位、相同计数"
+    },
+    {
+      "pts": 377440,
+      "dp": 10,
+      "spent": 24,
+      "event": "命中环进一步消散"
+    },
+    {
+      "pts": 500768,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗红星在身后固定位置，右手蓝星另存"
+    },
+    {
+      "pts": 501296,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗红星仍在固定位置"
+    },
+    {
+      "pts": 501840,
+      "dp": 20,
+      "spent": 24,
+      "event": "三颗红星开始向身前聚拢"
+    },
+    {
+      "pts": 502368,
+      "dp": 20,
+      "spent": 24,
+      "event": "红星集中手边，右手仍有蓝星"
+    },
+    {
+      "pts": 502896,
+      "dp": 21,
+      "spent": 24,
+      "event": "手边红光，右手蓝光可辨"
+    },
+    {
+      "pts": 503440,
+      "dp": 21,
+      "spent": 24,
+      "event": "手边有红光，离手区域无贯穿的拖迹"
+    },
+    {
+      "pts": 503968,
+      "dp": 21,
+      "spent": 24,
+      "event": "手边闪光及右侧分离星点，右手蓝星仍在"
+    },
+    {
+      "pts": 504512,
+      "dp": 21,
+      "spent": 24,
+      "event": "跨格红色十字星拖迹，右手蓝星仍在"
+    },
+    {
+      "pts": 505040,
+      "dp": 21,
+      "spent": 24,
+      "event": "拖迹继续向靶身移动"
+    },
+    {
+      "pts": 505568,
+      "dp": 21,
+      "spent": 24,
+      "event": "拖迹在靶前，计数1/40"
+    },
+    {
+      "pts": 506112,
+      "dp": 21,
+      "spent": 24,
+      "event": "靶身圆形命中特效，计数2/40"
+    },
+    {
+      "pts": 506640,
+      "dp": 21,
+      "spent": 24,
+      "event": "命中环继续，右手蓝星仍在"
+    },
+    {
+      "pts": 507168,
+      "dp": 21,
+      "spent": 24,
+      "event": "双环变淡，计数2/40"
+    },
+    {
+      "pts": 507712,
+      "dp": 21,
+      "spent": 24,
+      "event": "相同费用相位，画面相当，计数2/40"
+    }
+  ],
+  "visual_review": {
+    "speed": "2X HUD throughout both windows; no selection panel; no second operator deployed.",
+    "frame_interpretation": "Every decoded presentation frame in each window. Cost phases supply simulation-time labels. Duplicate phases are reported separately. No interpolation across missing frames.",
+    "windows": [
+      [
+        369968,
+        377440
+      ],
+      [
+        500768,
+        507712
+      ]
+    ],
+    "source_crops": {
+      "playfield": [
+        295,
+        150,
+        750,
+        380
+      ],
+      "counter": [
+        472,
+        25,
+        567,
+        70
+      ],
+      "cost_digits": [
+        1072,
+        482,
+        1148,
+        519
+      ],
+      "speed": [
+        967,
+        0,
+        1152,
+        78
+      ]
+    },
+    "montages": [
+      "one.png",
+      "two.png"
+    ],
+    "one_consecutive_frames": 15,
+    "two_consecutive_frames": 14
+  }
+}

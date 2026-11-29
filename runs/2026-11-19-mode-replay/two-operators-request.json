@@ -1,0 +1,87 @@
+{
+  "description": "CV-EX-7 录像两次部署。黑键与林均以潜能2代表这个面板也相符的潜能3。林采用满信赖、PLX-X三级、专三。两人的战斗交互单列，费用、占位和技力按同一时钟推进。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": 3,
+      "skill_level": 10,
+      "skin_id": "char_4046_ebnhlz@boc#6"
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": 3,
+      "skill_level": 10
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "actions": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "frame": 390
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 691
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4046_ebnhlz",
+      "frame": 711
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "row": 3,
+      "col": 7,
+      "direction": "LEFT",
+      "frame": 1050
+    }
+  ],
+  "end_frame": 1081,
+  "track_skill_points": true,
+  "sp_sample_frames": [
+    1050,
+    1051,
+    1081
+  ],
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "track_attack_range": true,
+  "track_ordinary_attack": true,
+  "track_damage": true,
+  "cost_sample_frames": [
+    1049,
+    1050,
+    1051,
+    1080,
+    1081
+  ]
+}

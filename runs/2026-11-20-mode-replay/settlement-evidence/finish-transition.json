@@ -1,0 +1,69 @@
+{
+  "video": "../../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "capture": "finish-transition.jpg",
+  "capture_sha256": "14017f3c44bc6b787b3d04435729575d6b426bf7855a7c335dea18030ffdc3ae",
+  "pts_in_reading_order": [
+    2969360,
+    2969904,
+    2972576,
+    2973104,
+    2974704,
+    2975232,
+    2976848,
+    2977376
+  ],
+  "counter_39_to_40_pts": [
+    2969360,
+    2969904
+  ],
+  "final_enemy": "enemy_1353_esabr_2",
+  "colored_to_dark_silhouette_pts": [
+    2972576,
+    2973104
+  ],
+  "solid_to_fading_silhouette_pts": [
+    2974704,
+    2975232
+  ],
+  "normal_double_speed_to_first_banner_and_single_speed_pts": [
+    2976848,
+    2977376
+  ],
+  "counter_to_first_banner_video_seconds_bounds": [
+    0.434,
+    0.501
+  ],
+  "double_speed_30hz_equivalent_ticks_bounds": [
+    26.04,
+    30.06
+  ],
+  "v079": {
+    "config_bundle": "anon/a42ae1e97aac2952c83832c971ba1e63.bin",
+    "apk_and_hot_unwrapped_bundle_sha256": "b8dee0ccfe9b0a8771368e78f222e21692889cf9aa8f40e89c256cb805e4dee4",
+    "config_text_asset": "dyn/config/config.json",
+    "config_text_sha256": "16b52daaa7de021e951dd6a295a645d300763e379a35b7623bfa0ce93b4131a2",
+    "serialized_recycle_to_finish_override": null,
+    "native_constructor_recycle_to_finish_default": true,
+    "native_default_enemy_recycle_delay_battle_seconds": 1.0,
+    "executable_checks": "tools.test_battle_outcome.BattleOutcomeTests",
+    "fixed_wait_dispatch": "普通非确定性模式走 Unity 固定更新协程。等待按一秒除以战斗步长取整，每次固定恢复递增。调度的 WaitWhileFixed 在计数容器清空后结束，随后检查关后插件与所有调度器，再调用 FinishGame。",
+    "unity_reference": "https://docs.unity3d.com/cn/2022.3/Manual/Coroutines.html"
+  },
+  "scope": "双倍速画面在未见横幅到首见横幅之间切回一倍速。等效帧是把两个可见标志之间的时间按双倍速换算的区间。最后红帽剑士的变黑和消散可观察。历史录像的原生回收回调、FinishGame 调用及当年配置无法从这些像素定帧。",
+  "first_banner_clock": {
+    "source": "../post-cap-events-result.json",
+    "anchor_instance": "w0-f5-a4-n0",
+    "last_counter_unrounded_frames": [
+      6482.542000104338,
+      6497.308000086546
+    ],
+    "estimated_frames": [
+      6510,
+      6526
+    ],
+    "basis": "以最后一名混混出生为锚点。沿用该时钟的绝对误差，从末杀区间的两个同侧端点分别累计到横幅跳变，取整向外扩。末段倍速切换保留在最后的观测窗内。"
+  },
+  "historical_finish_game_frame": null
+}

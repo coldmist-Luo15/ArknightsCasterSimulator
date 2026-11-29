@@ -1,0 +1,1528 @@
+[
+  {
+    "request": {
+      "description": "杜林 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_501_durin",
+          "elite": 0,
+          "level": 30,
+          "potential": 6,
+          "skill": null,
+          "module": null,
+          "module_level": null
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_501_durin",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": true
+    },
+    "status": "conditional_projection",
+    "first_release": [
+      {
+        "target_motion_lag": 0,
+        "stop": "first_projectile_released",
+        "start_frame": 374,
+        "target": "w0-f0-a0-n0",
+        "baked_event_frame": 397,
+        "launch_frame": 398,
+        "projectile": "projectile_magic_ball"
+      },
+      {
+        "target_motion_lag": 1,
+        "stop": "first_projectile_released",
+        "start_frame": 374,
+        "target": "w0-f0-a0-n0",
+        "baked_event_frame": 397,
+        "launch_frame": 398,
+        "projectile": "projectile_magic_ball"
+      }
+    ],
+    "projectiles": {
+      "status": "conditional_projectile_reach",
+      "conditions": [
+        "single_targeted_main_projectile",
+        "no_animation_mixing_or_runtime_graphic_transform_override",
+        "ordinary_tile_locate_height_static_ground_or_reviewed_constant_airborne_height",
+        "first_effective_movement_on_next_object_update_without_delay",
+        "valid_trace_target_no_early_stop_or_interception",
+        "ordinary_speed_10_mover"
+      ],
+      "position_rounding": true,
+      "prefabs": {
+        "projectile_magic_ball": {
+          "projectile_magic_ball": {
+            "root_id": 7352739266350928152,
+            "lifecycle": {
+              "_randomDelayToBorn": 0.0,
+              "_randomDelayToBornKey": "",
+              "_alwaysHitTraceTargetInTheEnd": 1,
+              "_alwaysHitTraceTargetWhenReached": 0,
+              "_alwaysReachInTheEnd": 0,
+              "_lifeTime": 10.0,
+              "_stopWhenSourceInvalid": 0
+            },
+            "projectile_id": 8157688613801546008,
+            "movement": {
+              "_moveType": 1,
+              "_speed": 10.0,
+              "_speedKey": "",
+              "_delayToStart": 0.0,
+              "_delayAfterReached": 0.0,
+              "_onlyReachedInTime": 0.0,
+              "_addInertia": 0,
+              "_useDynamicSpeed": 0,
+              "_flyToPredefinedLocation": 0,
+              "_flyToTargetLocationOnly": 0,
+              "_comeBack": 0,
+              "_forceUseTargetMountPoint": 0
+            },
+            "movement_id": -4642390364678598376,
+            "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+          },
+          "projectile_magic_ball_logic": {
+            "root_id": 7178484836753925299,
+            "lifecycle": {
+              "_randomDelayToBorn": 0.0,
+              "_randomDelayToBornKey": "",
+              "_alwaysHitTraceTargetInTheEnd": 1,
+              "_alwaysHitTraceTargetWhenReached": 0,
+              "_alwaysReachInTheEnd": 0,
+              "_lifeTime": 10.0,
+              "_stopWhenSourceInvalid": 0
+            },
+            "projectile_id": -7276599728684079949,
+            "movement": {
+              "_moveType": 1,
+              "_speed": 10.0,
+              "_speedKey": "",
+              "_delayToStart": 0.0,
+              "_delayAfterReached": 0.0,
+              "_onlyReachedInTime": 0.0,
+              "_addInertia": 0,
+              "_useDynamicSpeed": 0,
+              "_flyToPredefinedLocation": 0,
+              "_flyToTargetLocationOnly": 0,
+              "_comeBack": 0,
+              "_forceUseTargetMountPoint": 0
+            },
+            "movement_id": 7085605644414084275,
+            "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+          }
+        }
+      },
+      "scenarios": [
+        {
+          "target": "w0-f0-a0-n0",
+          "mode": "Default",
+          "animation_clip": "Attack",
+          "launch_frame": 398,
+          "first_movement_frame": 399,
+          "receiver_spawn_frame": 182,
+          "face": "front",
+          "x_sign": -1,
+          "shots": [
+            {
+              "key": "projectile_magic_ball",
+              "packet": "main",
+              "mount": 2,
+              "origin_map_xyz": [
+                4.792117074131966,
+                5.666822850704193,
+                -0.8004603385925293
+              ],
+              "arrivals": [
+                {
+                  "receiver_sample_lag": 0,
+                  "frame": 402,
+                  "stop": "ordinary_reach"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "target": "w0-f0-a0-n0",
+          "mode": "Default",
+          "animation_clip": "Attack",
+          "launch_frame": 398,
+          "first_movement_frame": 399,
+          "receiver_spawn_frame": 182,
+          "face": "back",
+          "x_sign": -1,
+          "shots": [
+            {
+              "key": "projectile_magic_ball",
+              "packet": "main",
+              "mount": 2,
+              "origin_map_xyz": [
+                4.7921159863471985,
+                5.66687548160553,
+                -0.8004907369613647
+              ],
+              "arrivals": [
+                {
+                  "receiver_sample_lag": 0,
+                  "frame": 402,
+                  "stop": "ordinary_reach"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "first_damage": {
+      "status": "conditional_ordinary_caster_damage",
+      "attack_q32": 1589137899520,
+      "scenarios": [
+        {
+          "target": "w0-f0-a0-n0",
+          "launch_frame": 398,
+          "face": "front",
+          "x_sign": -1,
+          "arrival_stop": "ordinary_reach",
+          "resistance_cases": [
+            {
+              "resistance": 0.0,
+              "frames": [
+                {
+                  "frame": 402,
+                  "damage_q32": 1589137864000,
+                  "hp_upper_before_q32": 13743895347200,
+                  "hp_upper_after_q32": 12154757483200
+                }
+              ],
+              "receiver_lower_updates": [
+                {
+                  "instance": "w0-f0-a0-n0",
+                  "frame": 402,
+                  "resistance": 0.0,
+                  "hp_lower_after_q32": 12154757483200
+                }
+              ],
+              "receiver_lower_coverage_complete": true,
+              "not_alive_by_frame": null
+            }
+          ]
+        },
+        {
+          "target": "w0-f0-a0-n0",
+          "launch_frame": 398,
+          "face": "back",
+          "x_sign": -1,
+          "arrival_stop": "ordinary_reach",
+          "resistance_cases": [
+            {
+              "resistance": 0.0,
+              "frames": [
+                {
+                  "frame": 402,
+                  "damage_q32": 1589137864000,
+                  "hp_upper_before_q32": 13743895347200,
+                  "hp_upper_after_q32": 12154757483200
+                }
+              ],
+              "receiver_lower_updates": [
+                {
+                  "instance": "w0-f0-a0-n0",
+                  "frame": 402,
+                  "resistance": 0.0,
+                  "hp_lower_after_q32": 12154757483200
+                }
+              ],
+              "receiver_lower_coverage_complete": true,
+              "not_alive_by_frame": null
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        "maximum_trust",
+        "ordinary_receiver_without_shield_healing_or_interception",
+        "only_modelled_damage_applied"
+      ]
+    },
+    "repeat": {
+      "status": "conditional_repeat",
+      "hp_intervals": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 402,
+            "hp_lower_q32": 12154757483200,
+            "hp_upper_q32": 12154757483200
+          },
+          {
+            "frame": 448,
+            "hp_lower_q32": 10565619619200,
+            "hp_upper_q32": 10565619619200
+          }
+        ]
+      },
+      "first_ready_frame": 422,
+      "casts": [
+        {
+          "target_motion_lag": 0,
+          "stop": "first_projectile_released",
+          "start_frame": 422,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 445,
+          "launch_frame": 446,
+          "projectile": "projectile_magic_ball"
+        },
+        {
+          "target_motion_lag": 1,
+          "stop": "first_projectile_released",
+          "start_frame": 422,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 445,
+          "launch_frame": 446,
+          "projectile": "projectile_magic_ball"
+        }
+      ],
+      "projectiles": {
+        "status": "conditional_projectile_reach",
+        "conditions": [
+          "single_targeted_main_projectile",
+          "no_animation_mixing_or_runtime_graphic_transform_override",
+          "ordinary_tile_locate_height_static_ground_or_reviewed_constant_airborne_height",
+          "first_effective_movement_on_next_object_update_without_delay",
+          "valid_trace_target_no_early_stop_or_interception",
+          "ordinary_speed_10_mover"
+        ],
+        "position_rounding": true,
+        "prefabs": {
+          "projectile_magic_ball": {
+            "projectile_magic_ball": {
+              "root_id": 7352739266350928152,
+              "lifecycle": {
+                "_randomDelayToBorn": 0.0,
+                "_randomDelayToBornKey": "",
+                "_alwaysHitTraceTargetInTheEnd": 1,
+                "_alwaysHitTraceTargetWhenReached": 0,
+                "_alwaysReachInTheEnd": 0,
+                "_lifeTime": 10.0,
+                "_stopWhenSourceInvalid": 0
+              },
+              "projectile_id": 8157688613801546008,
+              "movement": {
+                "_moveType": 1,
+                "_speed": 10.0,
+                "_speedKey": "",
+                "_delayToStart": 0.0,
+                "_delayAfterReached": 0.0,
+                "_onlyReachedInTime": 0.0,
+                "_addInertia": 0,
+                "_useDynamicSpeed": 0,
+                "_flyToPredefinedLocation": 0,
+                "_flyToTargetLocationOnly": 0,
+                "_comeBack": 0,
+                "_forceUseTargetMountPoint": 0
+              },
+              "movement_id": -4642390364678598376,
+              "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+            },
+            "projectile_magic_ball_logic": {
+              "root_id": 7178484836753925299,
+              "lifecycle": {
+                "_randomDelayToBorn": 0.0,
+                "_randomDelayToBornKey": "",
+                "_alwaysHitTraceTargetInTheEnd": 1,
+                "_alwaysHitTraceTargetWhenReached": 0,
+                "_alwaysReachInTheEnd": 0,
+                "_lifeTime": 10.0,
+                "_stopWhenSourceInvalid": 0
+              },
+              "projectile_id": -7276599728684079949,
+              "movement": {
+                "_moveType": 1,
+                "_speed": 10.0,
+                "_speedKey": "",
+                "_delayToStart": 0.0,
+                "_delayAfterReached": 0.0,
+                "_onlyReachedInTime": 0.0,
+                "_addInertia": 0,
+                "_useDynamicSpeed": 0,
+                "_flyToPredefinedLocation": 0,
+                "_flyToTargetLocationOnly": 0,
+                "_comeBack": 0,
+                "_forceUseTargetMountPoint": 0
+              },
+              "movement_id": 7085605644414084275,
+              "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+            }
+          }
+        },
+        "scenarios": [
+          {
+            "target": "w0-f0-a0-n0",
+            "mode": "Default",
+            "animation_clip": "Attack",
+            "launch_frame": 446,
+            "first_movement_frame": 447,
+            "receiver_spawn_frame": 182,
+            "face": "front",
+            "x_sign": -1,
+            "shots": [
+              {
+                "key": "projectile_magic_ball",
+                "packet": "main",
+                "mount": 2,
+                "origin_map_xyz": [
+                  4.792117074131966,
+                  5.666822850704193,
+                  -0.8004603385925293
+                ],
+                "arrivals": [
+                  {
+                    "receiver_sample_lag": 0,
+                    "frame": 448,
+                    "stop": "ordinary_reach"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "w0-f0-a0-n0",
+            "mode": "Default",
+            "animation_clip": "Attack",
+            "launch_frame": 446,
+            "first_movement_frame": 447,
+            "receiver_spawn_frame": 182,
+            "face": "back",
+            "x_sign": -1,
+            "shots": [
+              {
+                "key": "projectile_magic_ball",
+                "packet": "main",
+                "mount": 2,
+                "origin_map_xyz": [
+                  4.7921159863471985,
+                  5.66687548160553,
+                  -0.8004907369613647
+                ],
+                "arrivals": [
+                  {
+                    "receiver_sample_lag": 0,
+                    "frame": 448,
+                    "stop": "ordinary_reach"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "damage": {
+        "status": "conditional_ordinary_caster_damage",
+        "attack_q32": 1589137899520,
+        "scenarios": [
+          {
+            "target": "w0-f0-a0-n0",
+            "launch_frame": 446,
+            "face": "front",
+            "x_sign": -1,
+            "arrival_stop": "ordinary_reach",
+            "resistance_cases": [
+              {
+                "resistance": 0.0,
+                "frames": [
+                  {
+                    "frame": 448,
+                    "damage_q32": 1589137864000,
+                    "hp_upper_before_q32": 12154757483200,
+                    "hp_upper_after_q32": 10565619619200
+                  }
+                ],
+                "receiver_lower_updates": [
+                  {
+                    "instance": "w0-f0-a0-n0",
+                    "frame": 448,
+                    "resistance": 0.0,
+                    "hp_lower_after_q32": 10565619619200
+                  }
+                ],
+                "receiver_lower_coverage_complete": true,
+                "not_alive_by_frame": null
+              }
+            ]
+          },
+          {
+            "target": "w0-f0-a0-n0",
+            "launch_frame": 446,
+            "face": "back",
+            "x_sign": -1,
+            "arrival_stop": "ordinary_reach",
+            "resistance_cases": [
+              {
+                "resistance": 0.0,
+                "frames": [
+                  {
+                    "frame": 448,
+                    "damage_q32": 1589137864000,
+                    "hp_upper_before_q32": 12154757483200,
+                    "hp_upper_after_q32": 10565619619200
+                  }
+                ],
+                "receiver_lower_updates": [
+                  {
+                    "instance": "w0-f0-a0-n0",
+                    "frame": 448,
+                    "resistance": 0.0,
+                    "hp_lower_after_q32": 10565619619200
+                  }
+                ],
+                "receiver_lower_coverage_complete": true,
+                "not_alive_by_frame": null
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          "maximum_trust",
+          "ordinary_receiver_without_shield_healing_or_interception",
+          "only_modelled_damage_applied"
+        ]
+      },
+      "stop": "second_impact"
+    }
+  },
+  {
+    "request": {
+      "description": "史都华德 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_210_stward",
+          "elite": 1,
+          "level": 55,
+          "potential": 6,
+          "skill": 1,
+          "module": null,
+          "module_level": null,
+          "skill_level": 7
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_210_stward",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": true
+    },
+    "status": "conditional_projection",
+    "first_release": [
+      {
+        "target_motion_lag": 0,
+        "stop": "first_projectile_released",
+        "start_frame": 374,
+        "target": "w0-f0-a0-n0",
+        "baked_event_frame": 389,
+        "launch_frame": 390,
+        "projectile": "projectile_magic_ball"
+      },
+      {
+        "target_motion_lag": 1,
+        "stop": "first_projectile_released",
+        "start_frame": 374,
+        "target": "w0-f0-a0-n0",
+        "baked_event_frame": 389,
+        "launch_frame": 390,
+        "projectile": "projectile_magic_ball"
+      }
+    ],
+    "projectiles": {
+      "status": "conditional_projectile_reach",
+      "conditions": [
+        "single_targeted_main_projectile",
+        "no_animation_mixing_or_runtime_graphic_transform_override",
+        "ordinary_tile_locate_height_static_ground_or_reviewed_constant_airborne_height",
+        "first_effective_movement_on_next_object_update_without_delay",
+        "valid_trace_target_no_early_stop_or_interception",
+        "ordinary_speed_10_mover"
+      ],
+      "position_rounding": true,
+      "prefabs": {
+        "projectile_magic_ball": {
+          "projectile_magic_ball": {
+            "root_id": 7352739266350928152,
+            "lifecycle": {
+              "_randomDelayToBorn": 0.0,
+              "_randomDelayToBornKey": "",
+              "_alwaysHitTraceTargetInTheEnd": 1,
+              "_alwaysHitTraceTargetWhenReached": 0,
+              "_alwaysReachInTheEnd": 0,
+              "_lifeTime": 10.0,
+              "_stopWhenSourceInvalid": 0
+            },
+            "projectile_id": 8157688613801546008,
+            "movement": {
+              "_moveType": 1,
+              "_speed": 10.0,
+              "_speedKey": "",
+              "_delayToStart": 0.0,
+              "_delayAfterReached": 0.0,
+              "_onlyReachedInTime": 0.0,
+              "_addInertia": 0,
+              "_useDynamicSpeed": 0,
+              "_flyToPredefinedLocation": 0,
+              "_flyToTargetLocationOnly": 0,
+              "_comeBack": 0,
+              "_forceUseTargetMountPoint": 0
+            },
+            "movement_id": -4642390364678598376,
+            "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+          },
+          "projectile_magic_ball_logic": {
+            "root_id": 7178484836753925299,
+            "lifecycle": {
+              "_randomDelayToBorn": 0.0,
+              "_randomDelayToBornKey": "",
+              "_alwaysHitTraceTargetInTheEnd": 1,
+              "_alwaysHitTraceTargetWhenReached": 0,
+              "_alwaysReachInTheEnd": 0,
+              "_lifeTime": 10.0,
+              "_stopWhenSourceInvalid": 0
+            },
+            "projectile_id": -7276599728684079949,
+            "movement": {
+              "_moveType": 1,
+              "_speed": 10.0,
+              "_speedKey": "",
+              "_delayToStart": 0.0,
+              "_delayAfterReached": 0.0,
+              "_onlyReachedInTime": 0.0,
+              "_addInertia": 0,
+              "_useDynamicSpeed": 0,
+              "_flyToPredefinedLocation": 0,
+              "_flyToTargetLocationOnly": 0,
+              "_comeBack": 0,
+              "_forceUseTargetMountPoint": 0
+            },
+            "movement_id": 7085605644414084275,
+            "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+          }
+        }
+      },
+      "scenarios": [
+        {
+          "target": "w0-f0-a0-n0",
+          "mode": "Default",
+          "animation_clip": "Attack",
+          "launch_frame": 390,
+          "first_movement_frame": 391,
+          "receiver_spawn_frame": 182,
+          "face": "front",
+          "x_sign": -1,
+          "shots": [
+            {
+              "key": "projectile_magic_ball",
+              "packet": "main",
+              "mount": 2,
+              "origin_map_xyz": [
+                4.484132289886475,
+                5.089391820132732,
+                -0.4670804440975189
+              ],
+              "arrivals": [
+                {
+                  "receiver_sample_lag": 0,
+                  "frame": 394,
+                  "stop": "ordinary_reach"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "target": "w0-f0-a0-n0",
+          "mode": "Default",
+          "animation_clip": "Attack",
+          "launch_frame": 390,
+          "first_movement_frame": 391,
+          "receiver_spawn_frame": 182,
+          "face": "back",
+          "x_sign": -1,
+          "shots": [
+            {
+              "key": "projectile_magic_ball",
+              "packet": "main",
+              "mount": 2,
+              "origin_map_xyz": [
+                4.466830492019653,
+                5.179000839591026,
+                -0.5188162326812744
+              ],
+              "arrivals": [
+                {
+                  "receiver_sample_lag": 0,
+                  "frame": 394,
+                  "stop": "ordinary_reach"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "first_damage": {
+      "status": "conditional_ordinary_caster_damage",
+      "attack_q32": 2472097273104,
+      "scenarios": [
+        {
+          "target": "w0-f0-a0-n0",
+          "launch_frame": 390,
+          "face": "front",
+          "x_sign": -1,
+          "arrival_stop": "ordinary_reach",
+          "resistance_cases": [
+            {
+              "resistance": 0.0,
+              "frames": [
+                {
+                  "frame": 394,
+                  "damage_q32": 2472097217848,
+                  "hp_upper_before_q32": 13743895347200,
+                  "hp_upper_after_q32": 11271798129352
+                }
+              ],
+              "receiver_lower_updates": [
+                {
+                  "instance": "w0-f0-a0-n0",
+                  "frame": 394,
+                  "resistance": 0.0,
+                  "hp_lower_after_q32": 11271798129352
+                }
+              ],
+              "receiver_lower_coverage_complete": true,
+              "not_alive_by_frame": null
+            }
+          ]
+        },
+        {
+          "target": "w0-f0-a0-n0",
+          "launch_frame": 390,
+          "face": "back",
+          "x_sign": -1,
+          "arrival_stop": "ordinary_reach",
+          "resistance_cases": [
+            {
+              "resistance": 0.0,
+              "frames": [
+                {
+                  "frame": 394,
+                  "damage_q32": 2472097217848,
+                  "hp_upper_before_q32": 13743895347200,
+                  "hp_upper_after_q32": 11271798129352
+                }
+              ],
+              "receiver_lower_updates": [
+                {
+                  "instance": "w0-f0-a0-n0",
+                  "frame": 394,
+                  "resistance": 0.0,
+                  "hp_lower_after_q32": 11271798129352
+                }
+              ],
+              "receiver_lower_coverage_complete": true,
+              "not_alive_by_frame": null
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        "maximum_trust",
+        "ordinary_receiver_without_shield_healing_or_interception",
+        "only_modelled_damage_applied"
+      ]
+    },
+    "repeat": {
+      "status": "conditional_repeat",
+      "hp_intervals": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 394,
+            "hp_lower_q32": 11271798129352,
+            "hp_upper_q32": 11271798129352
+          },
+          {
+            "frame": 441,
+            "hp_lower_q32": 8799700911504,
+            "hp_upper_q32": 8799700911504
+          }
+        ]
+      },
+      "first_ready_frame": 422,
+      "casts": [
+        {
+          "target_motion_lag": 0,
+          "stop": "first_projectile_released",
+          "start_frame": 422,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 437,
+          "launch_frame": 438,
+          "projectile": "projectile_magic_ball"
+        },
+        {
+          "target_motion_lag": 1,
+          "stop": "first_projectile_released",
+          "start_frame": 422,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 437,
+          "launch_frame": 438,
+          "projectile": "projectile_magic_ball"
+        }
+      ],
+      "projectiles": {
+        "status": "conditional_projectile_reach",
+        "conditions": [
+          "single_targeted_main_projectile",
+          "no_animation_mixing_or_runtime_graphic_transform_override",
+          "ordinary_tile_locate_height_static_ground_or_reviewed_constant_airborne_height",
+          "first_effective_movement_on_next_object_update_without_delay",
+          "valid_trace_target_no_early_stop_or_interception",
+          "ordinary_speed_10_mover"
+        ],
+        "position_rounding": true,
+        "prefabs": {
+          "projectile_magic_ball": {
+            "projectile_magic_ball": {
+              "root_id": 7352739266350928152,
+              "lifecycle": {
+                "_randomDelayToBorn": 0.0,
+                "_randomDelayToBornKey": "",
+                "_alwaysHitTraceTargetInTheEnd": 1,
+                "_alwaysHitTraceTargetWhenReached": 0,
+                "_alwaysReachInTheEnd": 0,
+                "_lifeTime": 10.0,
+                "_stopWhenSourceInvalid": 0
+              },
+              "projectile_id": 8157688613801546008,
+              "movement": {
+                "_moveType": 1,
+                "_speed": 10.0,
+                "_speedKey": "",
+                "_delayToStart": 0.0,
+                "_delayAfterReached": 0.0,
+                "_onlyReachedInTime": 0.0,
+                "_addInertia": 0,
+                "_useDynamicSpeed": 0,
+                "_flyToPredefinedLocation": 0,
+                "_flyToTargetLocationOnly": 0,
+                "_comeBack": 0,
+                "_forceUseTargetMountPoint": 0
+              },
+              "movement_id": -4642390364678598376,
+              "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+            },
+            "projectile_magic_ball_logic": {
+              "root_id": 7178484836753925299,
+              "lifecycle": {
+                "_randomDelayToBorn": 0.0,
+                "_randomDelayToBornKey": "",
+                "_alwaysHitTraceTargetInTheEnd": 1,
+                "_alwaysHitTraceTargetWhenReached": 0,
+                "_alwaysReachInTheEnd": 0,
+                "_lifeTime": 10.0,
+                "_stopWhenSourceInvalid": 0
+              },
+              "projectile_id": -7276599728684079949,
+              "movement": {
+                "_moveType": 1,
+                "_speed": 10.0,
+                "_speedKey": "",
+                "_delayToStart": 0.0,
+                "_delayAfterReached": 0.0,
+                "_onlyReachedInTime": 0.0,
+                "_addInertia": 0,
+                "_useDynamicSpeed": 0,
+                "_flyToPredefinedLocation": 0,
+                "_flyToTargetLocationOnly": 0,
+                "_comeBack": 0,
+                "_forceUseTargetMountPoint": 0
+              },
+              "movement_id": 7085605644414084275,
+              "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+            }
+          }
+        },
+        "scenarios": [
+          {
+            "target": "w0-f0-a0-n0",
+            "mode": "Default",
+            "animation_clip": "Attack",
+            "launch_frame": 438,
+            "first_movement_frame": 439,
+            "receiver_spawn_frame": 182,
+            "face": "front",
+            "x_sign": -1,
+            "shots": [
+              {
+                "key": "projectile_magic_ball",
+                "packet": "main",
+                "mount": 2,
+                "origin_map_xyz": [
+                  4.484132289886475,
+                  5.089391820132732,
+                  -0.4670804440975189
+                ],
+                "arrivals": [
+                  {
+                    "receiver_sample_lag": 0,
+                    "frame": 441,
+                    "stop": "ordinary_reach"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "w0-f0-a0-n0",
+            "mode": "Default",
+            "animation_clip": "Attack",
+            "launch_frame": 438,
+            "first_movement_frame": 439,
+            "receiver_spawn_frame": 182,
+            "face": "back",
+            "x_sign": -1,
+            "shots": [
+              {
+                "key": "projectile_magic_ball",
+                "packet": "main",
+                "mount": 2,
+                "origin_map_xyz": [
+                  4.466830492019653,
+                  5.179000839591026,
+                  -0.5188162326812744
+                ],
+                "arrivals": [
+                  {
+                    "receiver_sample_lag": 0,
+                    "frame": 441,
+                    "stop": "ordinary_reach"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "damage": {
+        "status": "conditional_ordinary_caster_damage",
+        "attack_q32": 2472097273104,
+        "scenarios": [
+          {
+            "target": "w0-f0-a0-n0",
+            "launch_frame": 438,
+            "face": "front",
+            "x_sign": -1,
+            "arrival_stop": "ordinary_reach",
+            "resistance_cases": [
+              {
+                "resistance": 0.0,
+                "frames": [
+                  {
+                    "frame": 441,
+                    "damage_q32": 2472097217848,
+                    "hp_upper_before_q32": 11271798129352,
+                    "hp_upper_after_q32": 8799700911504
+                  }
+                ],
+                "receiver_lower_updates": [
+                  {
+                    "instance": "w0-f0-a0-n0",
+                    "frame": 441,
+                    "resistance": 0.0,
+                    "hp_lower_after_q32": 8799700911504
+                  }
+                ],
+                "receiver_lower_coverage_complete": true,
+                "not_alive_by_frame": null
+              }
+            ]
+          },
+          {
+            "target": "w0-f0-a0-n0",
+            "launch_frame": 438,
+            "face": "back",
+            "x_sign": -1,
+            "arrival_stop": "ordinary_reach",
+            "resistance_cases": [
+              {
+                "resistance": 0.0,
+                "frames": [
+                  {
+                    "frame": 441,
+                    "damage_q32": 2472097217848,
+                    "hp_upper_before_q32": 11271798129352,
+                    "hp_upper_after_q32": 8799700911504
+                  }
+                ],
+                "receiver_lower_updates": [
+                  {
+                    "instance": "w0-f0-a0-n0",
+                    "frame": 441,
+                    "resistance": 0.0,
+                    "hp_lower_after_q32": 8799700911504
+                  }
+                ],
+                "receiver_lower_coverage_complete": true,
+                "not_alive_by_frame": null
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          "maximum_trust",
+          "ordinary_receiver_without_shield_healing_or_interception",
+          "only_modelled_damage_applied"
+        ]
+      },
+      "stop": "second_impact"
+    }
+  },
+  {
+    "request": {
+      "description": "特米米 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_411_tomimi",
+          "elite": 2,
+          "level": 80,
+          "potential": 6,
+          "skill": 1,
+          "module": null,
+          "module_level": null,
+          "skill_level": 10
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_411_tomimi",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": true
+    },
+    "status": "conditional_projection",
+    "first_release": [
+      {
+        "target_motion_lag": 0,
+        "stop": "first_projectile_released",
+        "start_frame": 374,
+        "target": "w0-f0-a0-n0",
+        "baked_event_frame": 391,
+        "launch_frame": 392,
+        "projectile": "projectile_chr_tomimi"
+      },
+      {
+        "target_motion_lag": 1,
+        "stop": "first_projectile_released",
+        "start_frame": 374,
+        "target": "w0-f0-a0-n0",
+        "baked_event_frame": 391,
+        "launch_frame": 392,
+        "projectile": "projectile_chr_tomimi"
+      }
+    ],
+    "projectiles": {
+      "status": "conditional_projectile_reach",
+      "conditions": [
+        "single_targeted_main_projectile",
+        "no_animation_mixing_or_runtime_graphic_transform_override",
+        "ordinary_tile_locate_height_static_ground_or_reviewed_constant_airborne_height",
+        "first_effective_movement_on_next_object_update_without_delay",
+        "valid_trace_target_no_early_stop_or_interception",
+        "ordinary_speed_10_mover"
+      ],
+      "position_rounding": true,
+      "prefabs": {
+        "projectile_chr_tomimi": {
+          "projectile_chr_tomimi": {
+            "root_id": 7438827294739596399,
+            "lifecycle": {
+              "_randomDelayToBorn": 0.0,
+              "_randomDelayToBornKey": "",
+              "_alwaysHitTraceTargetInTheEnd": 1,
+              "_alwaysHitTraceTargetWhenReached": 0,
+              "_alwaysReachInTheEnd": 0,
+              "_lifeTime": 10.0,
+              "_stopWhenSourceInvalid": 0
+            },
+            "projectile_id": -6419379873505541009,
+            "movement": {
+              "_moveType": 1,
+              "_speed": 10.0,
+              "_speedKey": "",
+              "_delayToStart": 0.0,
+              "_delayAfterReached": 0.0,
+              "_onlyReachedInTime": 0.0,
+              "_addInertia": 0,
+              "_useDynamicSpeed": 0,
+              "_flyToPredefinedLocation": 0,
+              "_flyToTargetLocationOnly": 0,
+              "_comeBack": 0,
+              "_forceUseTargetMountPoint": 0
+            },
+            "movement_id": -6323701538667625361,
+            "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+          },
+          "projectile_chr_tomimi_logic": {
+            "root_id": -396372446249243704,
+            "lifecycle": {
+              "_randomDelayToBorn": 0.0,
+              "_randomDelayToBornKey": "",
+              "_alwaysHitTraceTargetInTheEnd": 1,
+              "_alwaysHitTraceTargetWhenReached": 0,
+              "_alwaysReachInTheEnd": 0,
+              "_lifeTime": 10.0,
+              "_stopWhenSourceInvalid": 0
+            },
+            "projectile_id": 6936117790510263240,
+            "movement": {
+              "_moveType": 1,
+              "_speed": 10.0,
+              "_speedKey": "",
+              "_delayToStart": 0.0,
+              "_delayAfterReached": 0.0,
+              "_onlyReachedInTime": 0.0,
+              "_addInertia": 0,
+              "_useDynamicSpeed": 0,
+              "_flyToPredefinedLocation": 0,
+              "_flyToTargetLocationOnly": 0,
+              "_comeBack": 0,
+              "_forceUseTargetMountPoint": 0
+            },
+            "movement_id": 79389790243564488,
+            "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+          }
+        }
+      },
+      "scenarios": [
+        {
+          "target": "w0-f0-a0-n0",
+          "mode": "Default",
+          "animation_clip": "Attack",
+          "launch_frame": 392,
+          "first_movement_frame": 393,
+          "receiver_spawn_frame": 182,
+          "face": "front",
+          "x_sign": -1,
+          "shots": [
+            {
+              "key": "projectile_chr_tomimi",
+              "packet": "main",
+              "mount": 2,
+              "origin_map_xyz": [
+                4.646426141262054,
+                5.9049206376075745,
+                -0.937926173210144
+              ],
+              "arrivals": [
+                {
+                  "receiver_sample_lag": 0,
+                  "frame": 395,
+                  "stop": "ordinary_reach"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "target": "w0-f0-a0-n0",
+          "mode": "Default",
+          "animation_clip": "Attack",
+          "launch_frame": 392,
+          "first_movement_frame": 393,
+          "receiver_spawn_frame": 182,
+          "face": "back",
+          "x_sign": -1,
+          "shots": [
+            {
+              "key": "projectile_chr_tomimi",
+              "packet": "main",
+              "mount": 2,
+              "origin_map_xyz": [
+                4.646426141262054,
+                5.9049206376075745,
+                -0.937926173210144
+              ],
+              "arrivals": [
+                {
+                  "receiver_sample_lag": 0,
+                  "frame": 395,
+                  "stop": "ordinary_reach"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "first_damage": {
+      "status": "conditional_ordinary_caster_damage",
+      "attack_q32": 2727304232960,
+      "scenarios": [
+        {
+          "target": "w0-f0-a0-n0",
+          "launch_frame": 392,
+          "face": "front",
+          "x_sign": -1,
+          "arrival_stop": "ordinary_reach",
+          "resistance_cases": [
+            {
+              "resistance": 0.0,
+              "frames": [
+                {
+                  "frame": 395,
+                  "damage_q32": 2727304172000,
+                  "hp_upper_before_q32": 13743895347200,
+                  "hp_upper_after_q32": 11016591175200
+                }
+              ],
+              "receiver_lower_updates": [
+                {
+                  "instance": "w0-f0-a0-n0",
+                  "frame": 395,
+                  "resistance": 0.0,
+                  "hp_lower_after_q32": 11016591175200
+                }
+              ],
+              "receiver_lower_coverage_complete": true,
+              "not_alive_by_frame": null
+            }
+          ]
+        },
+        {
+          "target": "w0-f0-a0-n0",
+          "launch_frame": 392,
+          "face": "back",
+          "x_sign": -1,
+          "arrival_stop": "ordinary_reach",
+          "resistance_cases": [
+            {
+              "resistance": 0.0,
+              "frames": [
+                {
+                  "frame": 395,
+                  "damage_q32": 2727304172000,
+                  "hp_upper_before_q32": 13743895347200,
+                  "hp_upper_after_q32": 11016591175200
+                }
+              ],
+              "receiver_lower_updates": [
+                {
+                  "instance": "w0-f0-a0-n0",
+                  "frame": 395,
+                  "resistance": 0.0,
+                  "hp_lower_after_q32": 11016591175200
+                }
+              ],
+              "receiver_lower_coverage_complete": true,
+              "not_alive_by_frame": null
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        "maximum_trust",
+        "ordinary_receiver_without_shield_healing_or_interception",
+        "only_modelled_damage_applied"
+      ]
+    },
+    "repeat": {
+      "status": "conditional_repeat",
+      "hp_intervals": {
+        "w0-f0-a0-n0": [
+          {
+            "frame": 395,
+            "hp_lower_q32": 11016591175200,
+            "hp_upper_q32": 11016591175200
+          },
+          {
+            "frame": 442,
+            "hp_lower_q32": 8289287003200,
+            "hp_upper_q32": 8289287003200
+          }
+        ]
+      },
+      "first_ready_frame": 422,
+      "casts": [
+        {
+          "target_motion_lag": 0,
+          "stop": "first_projectile_released",
+          "start_frame": 422,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 439,
+          "launch_frame": 440,
+          "projectile": "projectile_chr_tomimi"
+        },
+        {
+          "target_motion_lag": 1,
+          "stop": "first_projectile_released",
+          "start_frame": 422,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 439,
+          "launch_frame": 440,
+          "projectile": "projectile_chr_tomimi"
+        }
+      ],
+      "projectiles": {
+        "status": "conditional_projectile_reach",
+        "conditions": [
+          "single_targeted_main_projectile",
+          "no_animation_mixing_or_runtime_graphic_transform_override",
+          "ordinary_tile_locate_height_static_ground_or_reviewed_constant_airborne_height",
+          "first_effective_movement_on_next_object_update_without_delay",
+          "valid_trace_target_no_early_stop_or_interception",
+          "ordinary_speed_10_mover"
+        ],
+        "position_rounding": true,
+        "prefabs": {
+          "projectile_chr_tomimi": {
+            "projectile_chr_tomimi": {
+              "root_id": 7438827294739596399,
+              "lifecycle": {
+                "_randomDelayToBorn": 0.0,
+                "_randomDelayToBornKey": "",
+                "_alwaysHitTraceTargetInTheEnd": 1,
+                "_alwaysHitTraceTargetWhenReached": 0,
+                "_alwaysReachInTheEnd": 0,
+                "_lifeTime": 10.0,
+                "_stopWhenSourceInvalid": 0
+              },
+              "projectile_id": -6419379873505541009,
+              "movement": {
+                "_moveType": 1,
+                "_speed": 10.0,
+                "_speedKey": "",
+                "_delayToStart": 0.0,
+                "_delayAfterReached": 0.0,
+                "_onlyReachedInTime": 0.0,
+                "_addInertia": 0,
+                "_useDynamicSpeed": 0,
+                "_flyToPredefinedLocation": 0,
+                "_flyToTargetLocationOnly": 0,
+                "_comeBack": 0,
+                "_forceUseTargetMountPoint": 0
+              },
+              "movement_id": -6323701538667625361,
+              "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+            },
+            "projectile_chr_tomimi_logic": {
+              "root_id": -396372446249243704,
+              "lifecycle": {
+                "_randomDelayToBorn": 0.0,
+                "_randomDelayToBornKey": "",
+                "_alwaysHitTraceTargetInTheEnd": 1,
+                "_alwaysHitTraceTargetWhenReached": 0,
+                "_alwaysReachInTheEnd": 0,
+                "_lifeTime": 10.0,
+                "_stopWhenSourceInvalid": 0
+              },
+              "projectile_id": 6936117790510263240,
+              "movement": {
+                "_moveType": 1,
+                "_speed": 10.0,
+                "_speedKey": "",
+                "_delayToStart": 0.0,
+                "_delayAfterReached": 0.0,
+                "_onlyReachedInTime": 0.0,
+                "_addInertia": 0,
+                "_useDynamicSpeed": 0,
+                "_flyToPredefinedLocation": 0,
+                "_flyToTargetLocationOnly": 0,
+                "_comeBack": 0,
+                "_forceUseTargetMountPoint": 0
+              },
+              "movement_id": 79389790243564488,
+              "movement_script_id": "24e93061e69052d3a8d4fffb3590e907"
+            }
+          }
+        },
+        "scenarios": [
+          {
+            "target": "w0-f0-a0-n0",
+            "mode": "Default",
+            "animation_clip": "Attack",
+            "launch_frame": 440,
+            "first_movement_frame": 441,
+            "receiver_spawn_frame": 182,
+            "face": "front",
+            "x_sign": -1,
+            "shots": [
+              {
+                "key": "projectile_chr_tomimi",
+                "packet": "main",
+                "mount": 2,
+                "origin_map_xyz": [
+                  4.646426141262054,
+                  5.9049206376075745,
+                  -0.937926173210144
+                ],
+                "arrivals": [
+                  {
+                    "receiver_sample_lag": 0,
+                    "frame": 442,
+                    "stop": "ordinary_reach"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "w0-f0-a0-n0",
+            "mode": "Default",
+            "animation_clip": "Attack",
+            "launch_frame": 440,
+            "first_movement_frame": 441,
+            "receiver_spawn_frame": 182,
+            "face": "back",
+            "x_sign": -1,
+            "shots": [
+              {
+                "key": "projectile_chr_tomimi",
+                "packet": "main",
+                "mount": 2,
+                "origin_map_xyz": [
+                  4.646426141262054,
+                  5.9049206376075745,
+                  -0.937926173210144
+                ],
+                "arrivals": [
+                  {
+                    "receiver_sample_lag": 0,
+                    "frame": 442,
+                    "stop": "ordinary_reach"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "damage": {
+        "status": "conditional_ordinary_caster_damage",
+        "attack_q32": 2727304232960,
+        "scenarios": [
+          {
+            "target": "w0-f0-a0-n0",
+            "launch_frame": 440,
+            "face": "front",
+            "x_sign": -1,
+            "arrival_stop": "ordinary_reach",
+            "resistance_cases": [
+              {
+                "resistance": 0.0,
+                "frames": [
+                  {
+                    "frame": 442,
+                    "damage_q32": 2727304172000,
+                    "hp_upper_before_q32": 11016591175200,
+                    "hp_upper_after_q32": 8289287003200
+                  }
+                ],
+                "receiver_lower_updates": [
+                  {
+                    "instance": "w0-f0-a0-n0",
+                    "frame": 442,
+                    "resistance": 0.0,
+                    "hp_lower_after_q32": 8289287003200
+                  }
+                ],
+                "receiver_lower_coverage_complete": true,
+                "not_alive_by_frame": null
+              }
+            ]
+          },
+          {
+            "target": "w0-f0-a0-n0",
+            "launch_frame": 440,
+            "face": "back",
+            "x_sign": -1,
+            "arrival_stop": "ordinary_reach",
+            "resistance_cases": [
+              {
+                "resistance": 0.0,
+                "frames": [
+                  {
+                    "frame": 442,
+                    "damage_q32": 2727304172000,
+                    "hp_upper_before_q32": 11016591175200,
+                    "hp_upper_after_q32": 8289287003200
+                  }
+                ],
+                "receiver_lower_updates": [
+                  {
+                    "instance": "w0-f0-a0-n0",
+                    "frame": 442,
+                    "resistance": 0.0,
+                    "hp_lower_after_q32": 8289287003200
+                  }
+                ],
+                "receiver_lower_coverage_complete": true,
+                "not_alive_by_frame": null
+              }
+            ]
+          }
+        ],
+        "conditions": [
+          "maximum_trust",
+          "ordinary_receiver_without_shield_healing_or_interception",
+          "only_modelled_damage_applied"
+        ]
+      },
+      "stop": "second_impact"
+    }
+  }
+]

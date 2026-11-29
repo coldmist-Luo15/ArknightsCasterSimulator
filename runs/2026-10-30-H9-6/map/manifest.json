@@ -1,0 +1,166 @@
+{
+  "kind": "lutonada_map",
+  "started_at": "2026-10-30T06:21:20.759890+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "http://lutonada.online/",
+      "resolved_url": "http://lutonada.online/",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:21:20.837746+00:00",
+      "bytes": 454,
+      "sha256": "05c0501e15f45622bc21008a6ab595d4d8bd91e974471622f9a455106ebfb716",
+      "file": "site.html"
+    },
+    {
+      "url": "http://lutonada.online/assets/index-C1QDkgul.js",
+      "resolved_url": "http://lutonada.online/assets/index-C1QDkgul.js",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:21:21.122968+00:00",
+      "bytes": 1194908,
+      "sha256": "96c12a4ef62475c7d8cdfc9052fa4353c5f7c74311389d2bfc6f4a2cd4aea0eb",
+      "file": "entry.js"
+    },
+    {
+      "url": "http://lutonada.online/assets/Home-CcA1ZZ-w.js",
+      "resolved_url": "http://lutonada.online/assets/Home-CcA1ZZ-w.js",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:21:21.421639+00:00",
+      "bytes": 1007269,
+      "sha256": "7e052c8f4ab671275b88003c0b041b9cec2da10411128821f62b71af74027d30",
+      "file": "home.js"
+    },
+    {
+      "url": "http://152.136.189.98:3000/json/storyCN.json",
+      "resolved_url": "http://152.136.189.98:3000/json/storyCN.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:21:21.746002+00:00",
+      "bytes": 1542929,
+      "sha256": "48b7c1bc3afe6f37ffe6d68dd9b441aad867b6e336d4173be52d0480132f37cb",
+      "file": "index.raw.json"
+    },
+    {
+      "url": "http://152.136.189.98:3000/levels/obt/hard/level_hard_09-06.json",
+      "resolved_url": "http://152.136.189.98:3000/levels/obt/hard/level_hard_09-06.json",
+      "method": "GET",
+      "retrieved_at": "2026-10-30T06:21:21.961376+00:00",
+      "bytes": 136067,
+      "sha256": "3aa02a00c4e9904e10e62faf1068abb8a60a33db6da54ef9339e0b28f29935cb",
+      "file": "level.raw.json"
+    },
+    {
+      "url": "http://152.136.189.98:3000/enemy/data",
+      "resolved_url": "http://152.136.189.98:3000/enemy/data",
+      "method": "POST",
+      "retrieved_at": "2026-10-30T06:21:22.081235+00:00",
+      "bytes": 22640,
+      "sha256": "dc0e522e5cd84a427d755f834f283be907e78db96d0bde4ad84f01f1776ae38a",
+      "file": "enemies.response.json",
+      "request_body": {
+        "language": "CN",
+        "enemyRefs": [
+          {
+            "useDb": true,
+            "id": "enemy_1523_mandra",
+            "level": 1,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1172_dugago_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1174_duholy_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1175_dushdo_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1176_dusocr_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1166_dusbr_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1168_dumage_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1169_duphlx_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1170_dushld_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1171_durokt_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1165_duhond_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1167_dubow_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1177_dufrbl_2",
+            "level": 0,
+            "overwrittenData": null
+          },
+          {
+            "useDb": true,
+            "id": "enemy_1173_duspfr_2",
+            "level": 0,
+            "overwrittenData": null
+          }
+        ]
+      }
+    },
+    {
+      "url": "http://152.136.189.98:3000/ccb/getData",
+      "resolved_url": "http://152.136.189.98:3000/ccb/getData",
+      "method": "POST",
+      "retrieved_at": "2026-10-30T06:21:22.175014+00:00",
+      "bytes": 13,
+      "sha256": "ba5f3ea40e95f49bce11942f375ebd3882eb837976eda5c0cb78b9b99ca7b485",
+      "file": "contracts.response.json",
+      "request_body": {
+        "mapId": "H9-6"
+      }
+    }
+  ],
+  "backend": "http://152.136.189.98:3000/",
+  "selected_map_id": "H9-6",
+  "level_id": "obt/hard/level_hard_09-06",
+  "finished_at": "2026-10-30T06:21:22.176167+00:00"
+}

@@ -1,0 +1,768 @@
+{
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "native_type": "Torappu.LegacyRandom",
+  "literals": {
+    "0x9ff3a38": {
+      "source": "0xa003a38",
+      "xor": 24,
+      "value": [
+        0,
+        31
+      ]
+    },
+    "0x9ff1d18": {
+      "source": "0xa001d18",
+      "xor": 24,
+      "value": [
+        4.656612875245797e-10
+      ]
+    }
+  },
+  "methods": {
+    "ordinary_wrapper_seed": {
+      "0x292a5a8": "bl #0x292a660",
+      "0x292a6cc": "mov w1, wzr",
+      "0x292a6d4": "bl #0x98d85fc",
+      "0x98d8694": "b.hi #0x98d8708",
+      "0x98d8728": "bl #0x96d1814",
+      "0x96d187c": "mov w1, #0x38",
+      "0x96d191c": "sub w2, w2, w1",
+      "0x96d1a14": "cmp w11, #5",
+      "0x96d1a24": "str d0, [x19, #0x20]"
+    },
+    "random_setter_then_sp": {
+      "0x32090c0": "bl #0x266d908",
+      "0x32090f8": "bl #0x292ac3c",
+      "0x292acf0": "b #0x3afcaa0",
+      "0x3afc968": "blr x9",
+      "0x3afc96c": "fcvt s0, d0",
+      "0x3afcb30": "bl #0x3afc938",
+      "0x3afcb38": "bl #0x98a6c6c",
+      "0x3afcb48": "bl #0x98a6ee4",
+      "0x3afcb60": "b #0x98a6d98",
+      "0x32091cc": "cbz w8, #0x320920c",
+      "0x32091f0": "bl #0x98a6b6c",
+      "0x3209218": "bl #0x431dcfc",
+      "0x431dda4": "bl #0x98a6a98",
+      "0x3158404": "bl #0x431f3b0",
+      "0x431f434": "bl #0x431ee54",
+      "0x431ef20": "fcvtms w8, s8"
+    },
+    "lin_dice": {
+      "0x320812c": "bl #0x431f254",
+      "0x320814c": "bl #0x266d908",
+      "0x320818c": "b #0x292b098",
+      "0x292b140": "b #0x3afcf34",
+      "0x3afcf9c": "bl #0x98a6a98",
+      "0x3afcfbc": "bl #0x3afce5c",
+      "0x3afcec0": "bl #0x98a366c",
+      "0x98a367c": "cset w0, mi",
+      "0x3afceec": "bl #0x3afc9d0",
+      "0x3afca24": "bl #0x3afc938",
+      "0x3afcf1c": "b #0x9899888",
+      "0x9899890": "fadd s1, s1, s2",
+      "0x9899898": "cset w0, ge"
+    },
+    "selector_partial_shuffle": {
+      "0x2a6bdd4": "csel w21, w2, w8, lt",
+      "0x2a6bdec": "bl #0x266d908",
+      "0x2a6beb8": "mov w2, w21",
+      "0x2a6bebc": "blr x8",
+      "0x2a6becc": "bl #0x663f02c",
+      "0x67ed220": "csel w29, w0, w22, lt",
+      "0x67ed22c": "mov w22, wzr",
+      "0x67ed2d8": "mov w1, w22",
+      "0x67ed2dc": "mov w2, w23",
+      "0x67ed2e4": "bl #0x3afc97c",
+      "0x67ed488": "mov w1, w22",
+      "0x67ed518": "mov w1, w23",
+      "0x67ed52c": "b.lt #0x67ed230",
+      "0x3afc9bc": "ldp x4, x3, [x8, #0x1a0]",
+      "0x96d1bf4": "cmp w21, #2",
+      "0x96d1bf8": "b.lo #0x96d1c44",
+      "0x96d1c24": "blr x9"
+    },
+    "legacy_random_sample": {
+      "0x96d1a68": "stp w10, w9, [x0, #0x20]",
+      "0x96d1aa4": "sub w8, w10, w8",
+      "0x96d1ab0": "csel w8, w8, w10, ge",
+      "0x96d1ab8": "fmul d0, d1, d0",
+      "0x96d1abc": "str w8, [x9]",
+      "0x96d1b74": "fmul d0, d0, d1",
+      "0x96d1b7c": "fcvtzs w8, d0",
+      "0x96d1dc0": "br x2"
+    }
+  },
+  "comparisons": [
+    {
+      "seed": 0,
+      "verified_draws": 128,
+      "first_three": [
+        0.920463917274244,
+        0.2566517648550923,
+        0.9992869980629938
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 8,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 12,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 3,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": -2,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "verified_draws": 128,
+      "first_three": [
+        0.3668545910002918,
+        0.20793473031741322,
+        0.9534165486476461
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 9,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 14,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 6,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": 7,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": -1,
+      "verified_draws": 128,
+      "first_three": [
+        0.3668545910002918,
+        0.20793473031741322,
+        0.9534165486476461
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 9,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 14,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 6,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": 7,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": 74,
+      "verified_draws": 128,
+      "first_three": [
+        0.9533737730017741,
+        0.6515912090668414,
+        0.6048737413272605
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 9,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 4,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 3,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": 0,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": 75,
+      "verified_draws": 128,
+      "first_three": [
+        0.3997644467278218,
+        0.6028741745291624,
+        0.5590032919119128
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 8,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 7,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 5,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": -1,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": 161803398,
+      "verified_draws": 128,
+      "first_three": [
+        0.7648477567196115,
+        0.5279719329103697,
+        0.41609661905844536
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 8,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 12,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 7,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": 2,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": 1000000000,
+      "verified_draws": 128,
+      "first_three": [
+        0.6465116202116532,
+        0.7189726986545011,
+        0.5839392489678875
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 8,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 11,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 5,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": -2,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": -2000000000,
+      "verified_draws": 128,
+      "first_three": [
+        0.37255932314906237,
+        0.1812936324539099,
+        0.16859149428484566
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 8,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 11,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 6,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": -2,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": 2147483647,
+      "verified_draws": 128,
+      "first_three": [
+        0.920463917274244,
+        0.2566517648550923,
+        0.9992869906124132
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 8,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 12,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 3,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": -2,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "seed": -2147483648,
+      "verified_draws": 128,
+      "first_three": [
+        0.3668545910002918,
+        0.20793473031741322,
+        0.9534165411970655
+      ],
+      "integer_ranges": [
+        {
+          "bounds": [
+            8,
+            8
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            9
+          ],
+          "value": 8,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            8,
+            10
+          ],
+          "value": 9,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            0,
+            17
+          ],
+          "value": 14,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            3,
+            9
+          ],
+          "value": 6,
+          "samples": 1
+        },
+        {
+          "bounds": [
+            1,
+            2
+          ],
+          "value": 1,
+          "samples": 0
+        },
+        {
+          "bounds": [
+            -2,
+            8
+          ],
+          "value": 7,
+          "samples": 1
+        }
+      ]
+    }
+  ]
+}

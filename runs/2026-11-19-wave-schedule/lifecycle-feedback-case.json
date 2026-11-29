@@ -1,0 +1,52 @@
+{
+  "fixture": "tools/test_wave_lifecycle.py::TwoWaveTables; deliberately modified ordinary CV-EX-7 setup to demonstrate cross-wave feedback",
+  "release_windows": {
+    "w0-f0-a0-n0": [
+      669,
+      669
+    ],
+    "w0-f0-a0-n1": [
+      1002,
+      1003
+    ]
+  },
+  "waves": [
+    {
+      "wave_index": 0,
+      "fragments_complete_frame": 1004,
+      "barrier": {
+        "first_poll": 1005,
+        "timeout_frame": null,
+        "earliest_exit_frame": 1005,
+        "release_frames": {
+          "w0-f0-a0-n0": [
+            669,
+            669
+          ],
+          "w0-f0-a0-n1": [
+            1002,
+            1003
+          ]
+        },
+        "post_delay_ticks": 1,
+        "next_wave_pre_delay_ticks": 1,
+        "exit_frame": 1005
+      }
+    },
+    {
+      "wave_index": 1,
+      "fragments_complete_frame": 1009
+    }
+  ],
+  "admitted_birth": {
+    "enemy": "enemy_1353_esabr_2",
+    "route": 1,
+    "spawn_frame": 1007,
+    "scheduler_regular_enemy": true,
+    "spawn_position": {
+      "row": 6,
+      "col": 1
+    }
+  },
+  "horizon": 1100
+}

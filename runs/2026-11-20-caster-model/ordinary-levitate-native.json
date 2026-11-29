@@ -1,0 +1,90 @@
+{
+  "binary_sha256": "8cc0ab1328afd3c9d0d5674f4be300c5f2368a8a36d02fc293e9345e153b973e",
+  "instructions": {
+    "BuffContainer._CheckThroughLevitateBuffCondition": {
+      "0x26e91e0": "mov w1, #0x19",
+      "0x26e9294": "bl #0x2748ec4",
+      "0x26e9298": "cbz w0, #0x26e92ac",
+      "0x26e92a4": "bl #0x274dd3c",
+      "0x26e92a8": "tbz w0, #0, #0x26e92f4",
+      "0x26e92b4": "bl #0x274a3c0",
+      "0x26e92b8": "tbz w0, #0, #0x26e92e0",
+      "0x26e92d4": "mov w1, #0x24",
+      "0x26e92f4": "mov w0, wzr"
+    },
+    "Buff._ModifyLifeTimeFinally": {
+      "0x26db270": "mov w1, #0x19",
+      "0x26db290": "bl #0x2afdb30",
+      "0x26db294": "cmp w0, #4",
+      "0x26db298": "b.ge #0x26db2d8",
+      "0x26db2dc": "ldr x20, [x19, #0x80]",
+      "0x26db2ec": "mov w0, #2",
+      "0x26db304": "bl #0x98a6fa4",
+      "0x26db308": "str x0, [x19, #0x80]"
+    },
+    "Entity._UpdateAbnormalPresentSeq": {
+      "0x275da94": "cmp w20, #0x19",
+      "0x275da9c": "cmp w20, #0x2d",
+      "0x275dabc": "add x8, x8, #1",
+      "0x275dac0": "stp x8, x8, [x19, #0x98]",
+      "0x275dae0": "add x8, x8, #1",
+      "0x275dae8": "str x8, [x19, #0xa8]",
+      "0x275daf0": "str xzr, [x19, #0xa0]",
+      "0x275daf8": "str xzr, [x19, #0xa8]"
+    },
+    "Entity.get_changeableMotionMode": {
+      "0x2748d40": "bl #0x2748d74",
+      "0x2748d48": "mov w0, wzr",
+      "0x2748d54": "bl #0x2748e1c",
+      "0x2748d5c": "mov w0, #1",
+      "0x2748d64": "ldr w0, [x19, #0x94]",
+      "0x2748df8": "cmp x8, x9",
+      "0x2748dfc": "cset w0, gt",
+      "0x2748ea0": "cmp x9, x8",
+      "0x2748ea4": "cset w0, gt"
+    }
+  },
+  "templates": {
+    "heyak_s_1": {
+      "start": [
+        "CheckContainsBuff",
+        "FinishBuffsById",
+        "CheckAbnormalImmune",
+        "CreateBuff"
+      ],
+      "buff": "heyak_s_1[levitate]",
+      "duration_key": "levitate"
+    },
+    "heyak_s_2[hit_levitate]": {
+      "start": [
+        "Dice",
+        "CheckAbnormalImmune",
+        "CreateBuff"
+      ],
+      "buff": "heyak_s[levitate]",
+      "duration_key": "levitate"
+    },
+    "heyak_s_3[hit_levitate]": {
+      "start": [
+        "CheckAbnormalImmune",
+        "CreateBuff"
+      ],
+      "buff": "heyak_s[levitate]",
+      "duration_key": "levitate"
+    },
+    "qanik_s_2": {
+      "start": [
+        "CheckContainsBuff",
+        "IfNot",
+        "CheckAbnormalImmune",
+        "CreateBuff"
+      ],
+      "buff": "qanik_s_2[derived]",
+      "duration_key": "levitate_duration"
+    }
+  },
+  "prts": [
+    "https://prts.wiki/w/Hoolheyak",
+    "https://prts.wiki/w/Qanipalaat"
+  ]
+}

@@ -1,0 +1,1639 @@
+[
+  {
+    "request": "examples\\1-9-eben-s2-x.json",
+    "result": {
+      "stage": "1-9",
+      "stop": "first_remnant_explosion",
+      "through_frame": 962,
+      "events": [
+        {
+          "kind": "deploy",
+          "frame": 430,
+          "row": 5,
+          "col": 7,
+          "direction": "RIGHT"
+        },
+        {
+          "frame": 462,
+          "kind": "cast_started",
+          "mode": "Default",
+          "normal": 0,
+          "extra": 0,
+          "action": "Attack_Charge",
+          "target": null,
+          "attack_speed": 105,
+          "first_animation_sample": 462,
+          "baked_event_frame": 481,
+          "apply_frame": 482,
+          "nominal_end": 548
+        },
+        {
+          "frame": 482,
+          "kind": "charge_gained",
+          "mode": "Default",
+          "normal": 1,
+          "extra": 0,
+          "slot": "normal"
+        },
+        {
+          "frame": 548,
+          "kind": "cast_started",
+          "mode": "Default",
+          "normal": 1,
+          "extra": 0,
+          "action": "Attack_Charge",
+          "target": null,
+          "attack_speed": 105,
+          "first_animation_sample": 548,
+          "baked_event_frame": 567,
+          "apply_frame": 568,
+          "nominal_end": 634
+        },
+        {
+          "frame": 568,
+          "kind": "charge_gained",
+          "mode": "Default",
+          "normal": 2,
+          "extra": 0,
+          "slot": "normal"
+        },
+        {
+          "frame": 634,
+          "kind": "cast_started",
+          "mode": "Default",
+          "normal": 2,
+          "extra": 0,
+          "action": "Attack_Charge",
+          "target": null,
+          "attack_speed": 105,
+          "first_animation_sample": 634,
+          "baked_event_frame": 653,
+          "apply_frame": 654,
+          "nominal_end": 720
+        },
+        {
+          "frame": 654,
+          "kind": "charge_gained",
+          "mode": "Default",
+          "normal": 3,
+          "extra": 0,
+          "slot": "normal"
+        },
+        {
+          "frame": 720,
+          "kind": "cast_started",
+          "mode": "Default",
+          "normal": 3,
+          "extra": 0,
+          "action": "Attack_Charge",
+          "target": null,
+          "attack_speed": 105,
+          "first_animation_sample": 720,
+          "baked_event_frame": 739,
+          "apply_frame": 740,
+          "nominal_end": 806
+        },
+        {
+          "frame": 740,
+          "kind": "charge_gained",
+          "mode": "Default",
+          "normal": 4,
+          "extra": 0,
+          "slot": "normal"
+        },
+        {
+          "frame": 806,
+          "kind": "cast_started",
+          "mode": "Default",
+          "normal": 4,
+          "extra": 0,
+          "action": "Attack_Charge",
+          "target": null,
+          "attack_speed": 105,
+          "first_animation_sample": 806,
+          "baked_event_frame": 825,
+          "apply_frame": 826,
+          "nominal_end": 892
+        },
+        {
+          "kind": "skill_ready",
+          "frame": 821,
+          "sp": 13
+        },
+        {
+          "kind": "replacement_registration_window",
+          "frame": 821,
+          "frames": [
+            821,
+            825
+          ],
+          "sp_after": 0
+        },
+        {
+          "frame": 826,
+          "kind": "charge_gained",
+          "mode": "Default",
+          "normal": 4,
+          "extra": 1,
+          "slot": "extra"
+        },
+        {
+          "kind": "replacement_attack_start",
+          "frame": 892,
+          "normal": 4,
+          "extra": 1
+        },
+        {
+          "kind": "remnants_spawned",
+          "frame": 904,
+          "tile_set": [
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "token": "token_10024_ebnhlz_rcube",
+          "normal_after": 3,
+          "extra_after": 0,
+          "lifetime_seconds": 30
+        },
+        {
+          "kind": "flashback_triggered",
+          "frame": 935,
+          "tile": [
+            4,
+            8
+          ],
+          "targets": [
+            "w0-f0-a1-n1"
+          ],
+          "spell_frame": 962
+        },
+        {
+          "kind": "flashback_explosion",
+          "frame": 962,
+          "tile": [
+            4,
+            8
+          ],
+          "affected": [
+            "w0-f0-a1-n1"
+          ],
+          "source": "token_10024_ebnhlz_rcube",
+          "host_atk": 1692.0,
+          "attack_q32": 17804357775400,
+          "force": 1.0
+        },
+        {
+          "kind": "remnant_arts_damage",
+          "frame": 962,
+          "target": "w0-f0-a1-n1",
+          "damage_q32": 17804357377441,
+          "hp_after_q32": 0
+        }
+      ],
+      "source": {
+        "server": "zh_CN",
+        "source": "Kengxxiao/ArknightsGameData community CN data export",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+        "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+        "files": {
+          "zh_CN/gamedata/excel/stage_table.json": {
+            "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+            "bytes": 20160966
+          },
+          "zh_CN/gamedata/levels/obt/main/level_main_01-09.json": {
+            "sha256": "80b0c18959263c7917ccd076f20882d46ddc3e3f507c75a5eb91dafa1bc27db5",
+            "bytes": 81758
+          },
+          "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+            "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+            "bytes": 15845352
+          },
+          "zh_CN/gamedata/excel/character_table.json": {
+            "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+            "bytes": 15587745
+          },
+          "zh_CN/gamedata/excel/skill_table.json": {
+            "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+            "bytes": 11823193
+          },
+          "zh_CN/gamedata/bakemuzzledata/character/char_4046_ebnhlz_defaultskin.json": {
+            "sha256": "392c63d7fb480c48d324b33d6a49007e8af59d5a126fafdc17148a7a441963c9",
+            "bytes": 1105066
+          },
+          "zh_CN/gamedata/excel/uniequip_table.json": {
+            "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+            "bytes": 3446627
+          },
+          "zh_CN/gamedata/excel/battle_equip_table.json": {
+            "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+            "bytes": 5875734
+          },
+          "zh_CN/gamedata/battle/buff_template_data.json": {
+            "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+            "bytes": 30929934
+          }
+        },
+        "official_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": -5457152733756881741
+          },
+          "enemy_1000_gopro": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+            "root_path_id": 3271251570051877151,
+            "component_path_id": -1574454698181031649
+          }
+        },
+        "time_manager": {
+          "member": "assets/bin/Data/globalgamemanagers",
+          "path_id": 8,
+          "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+        },
+        "enemy_birth_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 9155688708999578803
+          },
+          "enemy_1000_gopro": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+            "root_path_id": 3271251570051877151,
+            "component_path_id": -2249318070340056801
+          }
+        },
+        "enemy_circle_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 877597557532492979
+          },
+          "enemy_1000_gopro": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+            "root_path_id": 3271251570051877151,
+            "component_path_id": -6719724142138259169
+          }
+        },
+        "stage_geometry": {
+          "archive": "scenes_obt_main_level_main_01-09_level_main_01-09.dat",
+          "member": "scenes/obt/main/level_main_01-09/level_main_01-09.ab",
+          "sha256": "963238b3b6345824f4f8479659fc30142d466c1bbb45d0618846f6aa7423f94e",
+          "official_md5": "99ce6cbf37ed050250c7c93024aefc66",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "map_component": 876,
+          "tile_count": 80
+        },
+        "mystic_attack_prefabs": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -1072699159664382092
+          }
+        },
+        "character_birth_prefabs": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -4516876467234459788
+          }
+        },
+        "mystic_storage_binding": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -1072699159664382092
+          }
+        },
+        "mystic_storage_prefabs": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 7662485925147127668
+          }
+        },
+        "ordinary_animation_skins": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_crart2.dat",
+            "member": "chararts/char_4046_ebnhlz.ab",
+            "sha256": "9b81ea4f20de8204602de9897f87bf234430d38cb8ec6d7fc2be0add8483fb72",
+            "official_md5": "f626b643bb14c8156fd23fbb3e541f15",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/defaultskin.prefab",
+            "root_path_id": -4880298254725330713,
+            "component_path_id": 8287981292314314983,
+            "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+            "skeletons": {
+              "front": "baf3a8a8493c632dd6024ee7fbfbfbbbedc647e8b363057bb74a6603fd314b21",
+              "back": "980f8831ecce28e904b6a28848f74282253fc3c7dec4ad8fe9ead70d2a89f542"
+            }
+          }
+        },
+        "character_graphic": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -1521960452546875532
+          }
+        },
+        "ordinary_mode_attack": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -1072699159664382092
+          }
+        },
+        "switch_animation": {
+          "archive": "lpack_crart2.dat",
+          "member": "chararts/char_4046_ebnhlz.ab",
+          "sha256": "9b81ea4f20de8204602de9897f87bf234430d38cb8ec6d7fc2be0add8483fb72",
+          "official_md5": "f626b643bb14c8156fd23fbb3e541f15",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/defaultskin.prefab",
+          "root_path_id": -4880298254725330713,
+          "component_path_id": 8287981292314314983,
+          "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1"
+        },
+        "main_selector_Default": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -8952170564341900
+          }
+        },
+        "extra_validator_Default": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -8328122387736285324
+          }
+        },
+        "extra_owner_Default": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 7662485925147127668
+          }
+        },
+        "main_selector_S3": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 575062509360394100
+          }
+        },
+        "extra_validator_S3": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 6438769997259353972
+          }
+        },
+        "extra_owner_S3": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 4731054685143183220
+          }
+        },
+        "charge_capacity_flow": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 8125442981595459444
+          }
+        },
+        "charge_capacity_group": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -7497024810771599500
+          }
+        },
+        "charge_trait_root": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -4516876467234459788
+          }
+        },
+        "charge_counter_Default": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 7662485925147127668
+          }
+        },
+        "charge_owner_Default": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -1072699159664382092
+          }
+        },
+        "charge_counter_S3": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": 4731054685143183220
+          }
+        },
+        "charge_owner_S3": {
+          "char_4046_ebnhlz": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4046_ebnhlz.ab",
+            "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+            "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+            "root_path_id": -1472800317542879372,
+            "component_path_id": -7812701761376735372
+          }
+        }
+      },
+      "remaining_life": 7,
+      "escapes": [
+        {
+          "instance": "w0-f0-a0-n0",
+          "frame": 749,
+          "scheduler_release_window": [
+            749,
+            749
+          ],
+          "outcomes": [
+            "reached_exit"
+          ],
+          "life_loss_min": 1,
+          "life_loss_max": 1
+        }
+      ],
+      "battle_outcome": {
+        "status": "unresolved",
+        "through_frame": 962,
+        "final_life_bounds": null,
+        "projected_stars": null,
+        "finish_game_frame": null,
+        "initial_life": 8,
+        "life_bounds_at_horizon": [
+          7,
+          7
+        ],
+        "reason": "wave_schedule_incomplete"
+      }
+    }
+  },
+  {
+    "request": "examples\\1-9-lin-s1-x.json",
+    "result": {
+      "stage": "1-9",
+      "stop": "ordinary_speed_restored",
+      "through_frame": 596,
+      "remaining_life": 8,
+      "events": [
+        {
+          "kind": "deploy",
+          "frame": 365
+        },
+        {
+          "kind": "skill_button",
+          "frame": 540,
+          "sp": 5
+        },
+        {
+          "kind": "skill_cast",
+          "frame": 550,
+          "sp": 0
+        },
+        {
+          "kind": "mode_switch",
+          "frame": 550,
+          "mode": 1
+        },
+        {
+          "kind": "attack_start",
+          "frame": 551,
+          "targets": [
+            "w0-f0-a0-n0"
+          ],
+          "interval_ticks": 90
+        },
+        {
+          "kind": "area_arts_damage",
+          "frame": 564,
+          "hits": {
+            "w0-f0-a0-n0": {
+              "damage_q32": 7078106051071,
+              "hp_after_q32": 8589987329,
+              "sluggish_seconds": 1.0
+            }
+          },
+          "aura_members": []
+        },
+        {
+          "kind": "sluggish_motion",
+          "frame": 565,
+          "enemy": "w0-f0-a0-n0",
+          "sluggish_active": true,
+          "position": [
+            2.41729998588562,
+            7.004000186920166
+          ]
+        },
+        {
+          "kind": "sluggish_motion",
+          "frame": 595,
+          "enemy": "w0-f0-a0-n0",
+          "sluggish_active": true,
+          "position": [
+            2.306299924850464,
+            7.004000186920166
+          ]
+        },
+        {
+          "kind": "sluggish_motion",
+          "frame": 596,
+          "enemy": "w0-f0-a0-n0",
+          "sluggish_active": false,
+          "position": [
+            2.2987000942230225,
+            7.004000186920166
+          ]
+        }
+      ],
+      "deployment": {
+        "operator_id": "char_4080_lin",
+        "row": 2,
+        "col": 6,
+        "direction": "LEFT",
+        "cost_before": 22,
+        "cost_after": 0,
+        "paid": 22,
+        "cost_units_before": 665,
+        "cost_units_after": 5,
+        "slots_before": 8,
+        "slots_after": 7,
+        "frame": 365,
+        "phase": "INPUT",
+        "order": 27,
+        "kind": "deployed"
+      },
+      "spawns": {
+        "w0-f0-a0-n0": {
+          "frame": 92,
+          "enemy": "enemy_1002_nsabr",
+          "route": 0
+        },
+        "w0-f0-a1-n0": {
+          "frame": 423,
+          "enemy": "enemy_1002_nsabr",
+          "route": 1
+        },
+        "w0-f0-a1-n1": {
+          "frame": 544,
+          "enemy": "enemy_1002_nsabr",
+          "route": 1
+        }
+      },
+      "source": {
+        "server": "zh_CN",
+        "source": "Kengxxiao/ArknightsGameData community CN data export",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+        "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+        "files": {
+          "zh_CN/gamedata/excel/stage_table.json": {
+            "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+            "bytes": 20160966
+          },
+          "zh_CN/gamedata/levels/obt/main/level_main_01-09.json": {
+            "sha256": "80b0c18959263c7917ccd076f20882d46ddc3e3f507c75a5eb91dafa1bc27db5",
+            "bytes": 81758
+          },
+          "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+            "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+            "bytes": 15845352
+          },
+          "zh_CN/gamedata/excel/character_table.json": {
+            "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+            "bytes": 15587745
+          },
+          "zh_CN/gamedata/excel/skill_table.json": {
+            "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+            "bytes": 11823193
+          },
+          "zh_CN/gamedata/bakemuzzledata/character/char_4080_lin_defaultskin.json": {
+            "sha256": "4b59fe5395dbb8e9abbdbaacc9dfc3f5af836aaf50d8feafc1bce83cefc66aae",
+            "bytes": 587261
+          },
+          "zh_CN/gamedata/excel/uniequip_table.json": {
+            "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+            "bytes": 3446627
+          },
+          "zh_CN/gamedata/excel/battle_equip_table.json": {
+            "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+            "bytes": 5875734
+          },
+          "zh_CN/gamedata/battle/buff_template_data.json": {
+            "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+            "bytes": 30929934
+          },
+          "zh_CN/gamedata/buff_table.json": {
+            "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+            "bytes": 179395
+          }
+        },
+        "official_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": -5457152733756881741
+          }
+        },
+        "caster_prefabs": {
+          "char_4080_lin": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4080_lin.ab",
+            "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+            "official_md5": "6470db5fa911f57d51c1d631025225cf",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+            "root_path_id": 6002893972811744381,
+            "component_path_id": -7094793000922053507
+          }
+        },
+        "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+        "time_manager": {
+          "member": "assets/bin/Data/globalgamemanagers",
+          "path_id": 8,
+          "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+        },
+        "enemy_birth_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 9155688708999578803
+          }
+        },
+        "enemy_circle_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 877597557532492979
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": "examples\\1-9-lin-s2-y.json",
+    "result": {
+      "stage": "1-9",
+      "stop": "enemy_defeated",
+      "through_frame": 1088,
+      "remaining_life": 6,
+      "events": [
+        {
+          "kind": "deploy",
+          "frame": 365
+        },
+        {
+          "kind": "enemy_escaped",
+          "frame": 749,
+          "enemy": "w0-f0-a0-n0",
+          "remaining_life": 7
+        },
+        {
+          "kind": "ally_deploy",
+          "frame": 1030,
+          "operator": "char_426_billro"
+        },
+        {
+          "kind": "skill_button",
+          "frame": 1050,
+          "sp": 30
+        },
+        {
+          "kind": "skill_cast",
+          "frame": 1060,
+          "sp": 0
+        },
+        {
+          "kind": "mode_switch",
+          "frame": 1061,
+          "mode": 2
+        },
+        {
+          "kind": "attack_start",
+          "frame": 1062,
+          "targets": [
+            "w0-f0-a1-n1",
+            "w0-f0-a2-n0"
+          ],
+          "interval_ticks": 26
+        },
+        {
+          "kind": "barrier_holders_snapshot",
+          "frame": 1063,
+          "holders": [
+            "char_4080_lin",
+            "char_426_billro"
+          ],
+          "threshold": 200.0,
+          "recovery_seconds": 6.0,
+          "atk_speed_bonus": 130.0,
+          "taunt_delta": -1.0
+        },
+        {
+          "kind": "enemy_escaped",
+          "frame": 1080,
+          "enemy": "w0-f0-a1-n0",
+          "remaining_life": 6
+        },
+        {
+          "kind": "area_arts_damage",
+          "frame": 1088,
+          "hits": {
+            "w0-f0-a1-n1": {
+              "damage_q32": 4671034522122,
+              "hp_after_q32": 2415661516278
+            },
+            "w0-f0-a2-n0": {
+              "damage_q32": 3736827617697,
+              "hp_after_q32": 0
+            }
+          },
+          "aura_members": [
+            "w0-f0-a1-n1",
+            "w0-f0-a2-n0"
+          ]
+        }
+      ],
+      "deployment": {
+        "operator_id": "char_4080_lin",
+        "row": 2,
+        "col": 6,
+        "direction": "LEFT",
+        "cost_before": 22,
+        "cost_after": 0,
+        "paid": 22,
+        "cost_units_before": 665,
+        "cost_units_after": 5,
+        "slots_before": 8,
+        "slots_after": 7,
+        "frame": 365,
+        "phase": "INPUT",
+        "order": 27,
+        "kind": "deployed"
+      },
+      "spawns": {
+        "w0-f0-a0-n0": {
+          "frame": 92,
+          "enemy": "enemy_1002_nsabr",
+          "route": 0
+        },
+        "w0-f0-a1-n0": {
+          "frame": 423,
+          "enemy": "enemy_1002_nsabr",
+          "route": 1
+        },
+        "w0-f0-a1-n1": {
+          "frame": 544,
+          "enemy": "enemy_1002_nsabr",
+          "route": 1
+        },
+        "w0-f0-a2-n0": {
+          "frame": 817,
+          "enemy": "enemy_1000_gopro",
+          "route": 2
+        },
+        "w0-f0-a4-n0": {
+          "frame": 1000,
+          "enemy": "enemy_1000_gopro",
+          "route": 4
+        }
+      },
+      "source": {
+        "server": "zh_CN",
+        "source": "Kengxxiao/ArknightsGameData community CN data export",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+        "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+        "files": {
+          "zh_CN/gamedata/excel/stage_table.json": {
+            "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+            "bytes": 20160966
+          },
+          "zh_CN/gamedata/levels/obt/main/level_main_01-09.json": {
+            "sha256": "80b0c18959263c7917ccd076f20882d46ddc3e3f507c75a5eb91dafa1bc27db5",
+            "bytes": 81758
+          },
+          "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+            "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+            "bytes": 15845352
+          },
+          "zh_CN/gamedata/excel/character_table.json": {
+            "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+            "bytes": 15587745
+          },
+          "zh_CN/gamedata/excel/skill_table.json": {
+            "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+            "bytes": 11823193
+          },
+          "zh_CN/gamedata/bakemuzzledata/character/char_4080_lin_defaultskin.json": {
+            "sha256": "4b59fe5395dbb8e9abbdbaacc9dfc3f5af836aaf50d8feafc1bce83cefc66aae",
+            "bytes": 587261
+          },
+          "zh_CN/gamedata/excel/uniequip_table.json": {
+            "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+            "bytes": 3446627
+          },
+          "zh_CN/gamedata/excel/battle_equip_table.json": {
+            "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+            "bytes": 5875734
+          },
+          "zh_CN/gamedata/battle/buff_template_data.json": {
+            "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+            "bytes": 30929934
+          },
+          "zh_CN/gamedata/buff_table.json": {
+            "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+            "bytes": 179395
+          },
+          "zh_CN/gamedata/excel/range_table.json": {
+            "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+            "bytes": 53865
+          }
+        },
+        "official_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": -5457152733756881741
+          },
+          "enemy_1000_gopro": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+            "root_path_id": 3271251570051877151,
+            "component_path_id": -1574454698181031649
+          }
+        },
+        "caster_prefabs": {
+          "char_4080_lin": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_4080_lin.ab",
+            "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+            "official_md5": "6470db5fa911f57d51c1d631025225cf",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+            "root_path_id": 6002893972811744381,
+            "component_path_id": -7094793000922053507
+          },
+          "char_426_billro": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_426_billro.ab",
+            "sha256": "42154f78afe117c6f7e9c5297237a37fba818bf60f1ce135cb52f7c7890a2501",
+            "official_md5": "bf0a54e6bf95a9e22d6869ad908a2a00",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_426_billro.prefab",
+            "root_path_id": -8698406364338815055,
+            "component_path_id": -4699224431073656911
+          }
+        },
+        "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+        "time_manager": {
+          "member": "assets/bin/Data/globalgamemanagers",
+          "path_id": 8,
+          "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+        },
+        "enemy_birth_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 9155688708999578803
+          },
+          "enemy_1000_gopro": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+            "root_path_id": 3271251570051877151,
+            "component_path_id": -2249318070340056801
+          }
+        },
+        "enemy_circle_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 877597557532492979
+          },
+          "enemy_1000_gopro": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1000_gopro.prefab",
+            "root_path_id": 3271251570051877151,
+            "component_path_id": -6719724142138259169
+          }
+        }
+      },
+      "defeated": [
+        "w0-f0-a2-n0"
+      ]
+    }
+  },
+  {
+    "request": "examples\\S3-6-eyja-s1.json",
+    "result": {
+      "stage": "S3-6",
+      "deployment": {
+        "operator_id": "char_180_amgoat",
+        "row": 6,
+        "col": 3,
+        "direction": "RIGHT",
+        "cost_before": 32,
+        "cost_after": 13,
+        "paid": 19,
+        "cost_units_before": 961,
+        "cost_units_after": 391,
+        "slots_before": 8,
+        "slots_after": 7,
+        "frame": 661,
+        "phase": "INPUT",
+        "order": 22,
+        "kind": "deployed"
+      },
+      "events": [
+        {
+          "kind": "deployment",
+          "frame": 661,
+          "sp": 35,
+          "talent": {
+            "sp": 19,
+            "attack_speed": 0,
+            "caster_attack_bonus": 0.24,
+            "forced_max": false,
+            "rng": "battle_legacy_random",
+            "draws_used": 1
+          }
+        },
+        {
+          "kind": "duetto_attached",
+          "frame": 700,
+          "buff": "amgoat_s_1[a]",
+          "sp": 0,
+          "attack_speed": 60.0,
+          "attack_bonus": 0
+        },
+        {
+          "kind": "duetto_detached",
+          "frame": 1451
+        },
+        {
+          "kind": "duetto_attached",
+          "frame": 2515,
+          "buff": "amgoat_s_1[b]",
+          "sp": 0,
+          "attack_speed": 60.0,
+          "attack_bonus": 0.6
+        },
+        {
+          "kind": "duetto_attack",
+          "frame": 2592,
+          "target": "w0-f0-a0-n0",
+          "interval_seconds": 1.0
+        },
+        {
+          "kind": "projectile_release",
+          "frame": 2609,
+          "target": "w0-f0-a0-n0",
+          "projectile": "projectile_amgoat"
+        },
+        {
+          "kind": "duetto_hit",
+          "frame": 2618,
+          "receiver": "w0-f0-a0-n0",
+          "damage_q32": 6535565754526,
+          "hp_q32": 121633554274
+        }
+      ],
+      "sp": 0,
+      "stop": "first_duetto_impact",
+      "through_frame": 2618,
+      "hp_q32": {
+        "w0-f0-a0-n0": 121633554274,
+        "w0-f0-a0-n1": 6657199308800,
+        "w0-f0-a1-n0": 6657199308800
+      },
+      "remaining_life": 3,
+      "escapes": [],
+      "battle_outcome": {
+        "status": "unresolved",
+        "through_frame": 2618,
+        "final_life_bounds": null,
+        "projected_stars": null,
+        "finish_game_frame": null,
+        "reason": "ordinary_stage_rules_not_established"
+      },
+      "source": {
+        "server": "zh_CN",
+        "source": "Kengxxiao/ArknightsGameData community CN data export",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+        "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+        "files": {
+          "zh_CN/gamedata/excel/stage_table.json": {
+            "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+            "bytes": 20160966
+          },
+          "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+            "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+            "bytes": 76571
+          },
+          "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+            "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+            "bytes": 15845352
+          },
+          "zh_CN/gamedata/excel/character_table.json": {
+            "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+            "bytes": 15587745
+          },
+          "zh_CN/gamedata/excel/skill_table.json": {
+            "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+            "bytes": 11823193
+          },
+          "zh_CN/gamedata/bakemuzzledata/character/char_180_amgoat_defaultskin.json": {
+            "sha256": "6e3e76e90a6cec8bc5a1eb30f1f6d36f3b6e999235586528f467b55d551d2c60",
+            "bytes": 199312
+          },
+          "zh_CN/gamedata/excel/uniequip_table.json": {
+            "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+            "bytes": 3446627
+          },
+          "zh_CN/gamedata/excel/battle_equip_table.json": {
+            "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+            "bytes": 5875734
+          },
+          "zh_CN/gamedata/battle/buff_template_data.json": {
+            "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+            "bytes": 30929934
+          },
+          "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1007_slime_3.json": {
+            "sha256": "0502831e1b20fed5e25e3164fbedd3267956d1ad9cbd0711d1c08d1307501e47",
+            "bytes": 9094
+          }
+        },
+        "official_prefabs": {
+          "enemy_1007_slime_3": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+            "root_path_id": -8120962904643938745,
+            "component_path_id": -8324436878011476409
+          }
+        },
+        "time_manager": {
+          "member": "assets/bin/Data/globalgamemanagers",
+          "path_id": 8,
+          "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+        },
+        "enemy_birth_prefabs": {
+          "enemy_1007_slime_3": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+            "root_path_id": -8120962904643938745,
+            "component_path_id": -1432702467979487673
+          }
+        },
+        "enemy_circle_prefabs": {
+          "enemy_1007_slime_3": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+            "root_path_id": -8120962904643938745,
+            "component_path_id": -7314494374896478649
+          }
+        },
+        "stage_geometry": {
+          "archive": "scenes_obt_main_level_sub_03-3-1_level_sub_03-3-1.dat",
+          "member": "scenes/obt/main/level_sub_03-3-1/level_sub_03-3-1.ab",
+          "sha256": "acaca5bc14c89f9cdfa93022a4ec71d23048455cb99ad03981b6239f761cc83f",
+          "official_md5": "4dc72b11b1956528dc54e26547144fa5",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "map_component": 1019,
+          "tile_count": 88
+        },
+        "caster_prefabs": {
+          "char_180_amgoat": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_180_amgoat.ab",
+            "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+            "official_md5": "17998f026159ccab138435682e3ccb87",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+            "root_path_id": 4757003855357789155,
+            "component_path_id": -9088785073334467613
+          }
+        },
+        "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+        "character_graphic": {
+          "char_180_amgoat": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_180_amgoat.ab",
+            "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+            "official_md5": "17998f026159ccab138435682e3ccb87",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+            "root_path_id": 4757003855357789155,
+            "component_path_id": 4482676102688850915
+          }
+        },
+        "enemy_hit_mount": {
+          "enemy_1007_slime_3": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+            "root_path_id": -8120962904643938745,
+            "component_path_id": 6283147306918467143
+          }
+        },
+        "enemy_projectile_height": {
+          "enemy_1007_slime_3": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+            "root_path_id": -8120962904643938745,
+            "component_path_id": -1432702467979487673
+          }
+        },
+        "receiver_hit_pose": {
+          "enemy_1007_slime_3": {
+            "bake_file": "bakemuzzledata/enemy/enemy_1007_slime_3.json",
+            "clips_by_facing": {
+              "Default": [
+                "Attack",
+                "Default",
+                "Die",
+                "Idle",
+                "Move_Loop"
+              ]
+            },
+            "local_position": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "transform_id": -4138740029460916665,
+            "initial_height": 0.0
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": "examples\\1-9-eyja-s3.json",
+    "result": {
+      "stage": "1-9",
+      "deployment": {
+        "operator_id": "char_180_amgoat",
+        "row": 1,
+        "col": 5,
+        "direction": "RIGHT",
+        "cost_before": 20,
+        "cost_after": 1,
+        "paid": 19,
+        "cost_units_before": 610,
+        "cost_units_after": 40,
+        "slots_before": 8,
+        "slots_after": 7,
+        "frame": 310,
+        "phase": "INPUT",
+        "order": 23,
+        "kind": "deployed"
+      },
+      "events": [
+        {
+          "kind": "deployment",
+          "frame": 310,
+          "sp": 74,
+          "talent": {
+            "sp": 19,
+            "attack_speed": 0,
+            "caster_attack_bonus": 0.24,
+            "forced_max": false,
+            "rng": "battle_legacy_random",
+            "draws_used": 1
+          }
+        },
+        {
+          "kind": "volcano_cast",
+          "frame": 492,
+          "sp": 0
+        },
+        {
+          "kind": "volcano_mode",
+          "frame": 493
+        },
+        {
+          "kind": "volcano_attack",
+          "frame": 554,
+          "target_set": [
+            "w0-f0-a0-n0"
+          ],
+          "interval_ticks": 15
+        },
+        {
+          "kind": "volcano_projectiles",
+          "frame": 569,
+          "projectile": "projectile_amgoat_s3",
+          "target_set": [
+            "w0-f0-a0-n0"
+          ]
+        },
+        {
+          "kind": "volcano_hit",
+          "frame": 577,
+          "receiver": "w0-f0-a0-n0",
+          "damage_q32": 9021922012552,
+          "hp_q32": 0
+        }
+      ],
+      "through_frame": 577,
+      "stop": "first_volcano_volley",
+      "sp": 0,
+      "arrival_windows": {
+        "w0-f0-a0-n0": [
+          577,
+          577
+        ]
+      },
+      "remaining_life": 8,
+      "escapes": [],
+      "battle_outcome": {
+        "status": "unresolved",
+        "through_frame": 577,
+        "final_life_bounds": null,
+        "projected_stars": null,
+        "finish_game_frame": null,
+        "initial_life": 8,
+        "life_bounds_at_horizon": [
+          8,
+          8
+        ],
+        "reason": "wave_schedule_incomplete"
+      },
+      "source": {
+        "server": "zh_CN",
+        "source": "Kengxxiao/ArknightsGameData community CN data export",
+        "commit": "7e560050b03c34661db1d322d008733072352b2a",
+        "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+        "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+        "files": {
+          "zh_CN/gamedata/excel/stage_table.json": {
+            "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+            "bytes": 20160966
+          },
+          "zh_CN/gamedata/levels/obt/main/level_main_01-09.json": {
+            "sha256": "80b0c18959263c7917ccd076f20882d46ddc3e3f507c75a5eb91dafa1bc27db5",
+            "bytes": 81758
+          },
+          "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+            "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+            "bytes": 15845352
+          },
+          "zh_CN/gamedata/excel/character_table.json": {
+            "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+            "bytes": 15587745
+          },
+          "zh_CN/gamedata/excel/skill_table.json": {
+            "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+            "bytes": 11823193
+          },
+          "zh_CN/gamedata/bakemuzzledata/character/char_180_amgoat_defaultskin.json": {
+            "sha256": "6e3e76e90a6cec8bc5a1eb30f1f6d36f3b6e999235586528f467b55d551d2c60",
+            "bytes": 199312
+          },
+          "zh_CN/gamedata/excel/uniequip_table.json": {
+            "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+            "bytes": 3446627
+          },
+          "zh_CN/gamedata/excel/battle_equip_table.json": {
+            "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+            "bytes": 5875734
+          },
+          "zh_CN/gamedata/battle/buff_template_data.json": {
+            "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+            "bytes": 30929934
+          },
+          "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1002_nsabr.json": {
+            "sha256": "19db3ec26c9f3b180929153ffad952ec885c4a61ef8fa11a548a9aab43c5e1e9",
+            "bytes": 9096
+          }
+        },
+        "official_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": -5457152733756881741
+          }
+        },
+        "time_manager": {
+          "member": "assets/bin/Data/globalgamemanagers",
+          "path_id": 8,
+          "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+        },
+        "enemy_birth_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 9155688708999578803
+          }
+        },
+        "enemy_circle_prefabs": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 877597557532492979
+          }
+        },
+        "stage_geometry": {
+          "archive": "scenes_obt_main_level_main_01-09_level_main_01-09.dat",
+          "member": "scenes/obt/main/level_main_01-09/level_main_01-09.ab",
+          "sha256": "963238b3b6345824f4f8479659fc30142d466c1bbb45d0618846f6aa7423f94e",
+          "official_md5": "99ce6cbf37ed050250c7c93024aefc66",
+          "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+          "map_component": 876,
+          "tile_count": 80
+        },
+        "caster_prefabs": {
+          "char_180_amgoat": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_180_amgoat.ab",
+            "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+            "official_md5": "17998f026159ccab138435682e3ccb87",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+            "root_path_id": 4757003855357789155,
+            "component_path_id": -9088785073334467613
+          }
+        },
+        "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+        "character_graphic": {
+          "char_180_amgoat": {
+            "archive": "lpack_char.dat",
+            "member": "charpack/char_180_amgoat.ab",
+            "sha256": "0bd5411b7cb4b3020059e70a3167337a7c2a853a5fb6365128823c87529d4d5f",
+            "official_md5": "17998f026159ccab138435682e3ccb87",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/characters/char_180_amgoat.prefab",
+            "root_path_id": 4757003855357789155,
+            "component_path_id": 4482676102688850915
+          }
+        },
+        "enemy_hit_mount": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": -777046212822793037
+          }
+        },
+        "enemy_projectile_height": {
+          "enemy_1002_nsabr": {
+            "archive": "lpack_init3.dat",
+            "member": "battle/enm_pfb_base_0.ab",
+            "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+            "official_md5": "a7f33272ca8e41d37a018675aa767043",
+            "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+            "container": "dyn/battle/prefabs/enemies/enemy_1002_nsabr.prefab",
+            "root_path_id": 3635615807086625971,
+            "component_path_id": 9155688708999578803
+          }
+        },
+        "receiver_hit_pose": {
+          "enemy_1002_nsabr": {
+            "bake_file": "bakemuzzledata/enemy/enemy_1002_nsabr.json",
+            "clips_by_facing": {
+              "Default": [
+                "Attack",
+                "Default",
+                "Die",
+                "Idle",
+                "Run_Loop_02"
+              ]
+            },
+            "local_position": [
+              0.0,
+              1.600000023841858,
+              0.0
+            ],
+            "transform_id": 1907241661587752115,
+            "initial_height": 0.0
+          }
+        }
+      }
+    }
+  }
+]

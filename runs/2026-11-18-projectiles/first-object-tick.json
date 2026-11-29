@@ -1,0 +1,285 @@
+{
+  "scope": "new instance created in deterministic coroutine pass f, after ordinary object pass; no pooled alias, reentry, hotfix, custom ticking, early hit or time manipulation",
+  "profiles": {
+    "projectile_crossbow": {
+      "projectile": 5238304719443313584,
+      "random_delay_to_born": 0.0,
+      "movement": -2310959377298832464,
+      "delay_to_start": 0.0
+    },
+    "projectile_crossbow_logic": {
+      "projectile": 5817916136774037088,
+      "random_delay_to_born": 0.0,
+      "movement": -5354178854122688928,
+      "delay_to_start": 0.0
+    },
+    "projectile_amgoat": {
+      "projectile": -6157784580918345756,
+      "random_delay_to_born": 0.0,
+      "movement": -4998646376717352988,
+      "delay_to_start": 0.0
+    },
+    "projectile_amgoat_logic": {
+      "projectile": 752421847690913729,
+      "random_delay_to_born": 0.0,
+      "movement": 7777214029039478721,
+      "delay_to_start": 0.0
+    }
+  },
+  "projectiles_sha256": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c",
+  "field_offsets": {
+    "_randomDelayToBorn": 56,
+    "_delayToStart": 200,
+    "m_delayToStart": 252
+  },
+  "slots": [
+    {
+      "concrete": "SimpleProjectile",
+      "slot": 52,
+      "id": 71365,
+      "method": "Projectile.OnProjectileBorn",
+      "va": "0x284b720",
+      "metadata_offset": 34657848
+    },
+    {
+      "concrete": "SimpleProjectile",
+      "slot": 24,
+      "id": 65031,
+      "method": "BObject.Born",
+      "va": "0x25d87dc",
+      "metadata_offset": 34657736
+    },
+    {
+      "concrete": "SimpleProjectile",
+      "slot": 32,
+      "id": 65046,
+      "method": "BObject.OnBorn",
+      "va": "0x25d8f48",
+      "metadata_offset": 34657768
+    },
+    {
+      "concrete": "SimpleProjectile",
+      "slot": 27,
+      "id": 71349,
+      "method": "Projectile.OnTick",
+      "va": "0x284b3b0",
+      "metadata_offset": 34657748
+    },
+    {
+      "concrete": "SimpleProjectile",
+      "slot": 28,
+      "id": 65042,
+      "method": "BObject.OnLateTick",
+      "va": "0x25d8f38",
+      "metadata_offset": 34657752
+    },
+    {
+      "concrete": "AdvancedMovement",
+      "slot": 5,
+      "id": 86739,
+      "method": "AdvancedMovement.OnTick",
+      "va": "0x2cf4524",
+      "metadata_offset": 34815076
+    }
+  ],
+  "checks": [
+    {
+      "method": "Projectile.OnAllocate",
+      "id": 71335,
+      "address": "0x2852ec8",
+      "operands": "bl #0x25d8e40"
+    },
+    {
+      "method": "BObject.OnAllocate",
+      "id": 65039,
+      "address": "0x25d8ecc",
+      "operands": "b #0x25a4588"
+    },
+    {
+      "method": "BattleController.RegisterBObject",
+      "id": 64675,
+      "address": "0x25a4628",
+      "operands": "b #0x2844d34"
+    },
+    {
+      "method": "Projectile.Init",
+      "id": 71336,
+      "address": "0x28532b8",
+      "operands": "bl #0x25d88cc"
+    },
+    {
+      "method": "Projectile.Init",
+      "id": 71336,
+      "address": "0x28532c8",
+      "operands": "bl #0x2853a00"
+    },
+    {
+      "method": "Projectile._InitInline",
+      "id": 71339,
+      "address": "0x2853cd0",
+      "operands": "ldr s8, [x19, #0x38]"
+    },
+    {
+      "method": "Projectile._InitInline",
+      "id": 71339,
+      "address": "0x2853ce8",
+      "operands": "bl #0x950e388;fmov s8, wzr;tbnz w0, #0, #0x2853da4"
+    },
+    {
+      "method": "Projectile._InitInline",
+      "id": 71339,
+      "address": "0x2853db4",
+      "operands": "fmov s1, wzr;mov v0.16b, v8.16b;mov x0, xzr;bl #0x950dac8;tbz w0, #0, #0x2853e30"
+    },
+    {
+      "method": "Projectile._InitInline",
+      "id": 71339,
+      "address": "0x2853e2c",
+      "operands": "b #0x25bad60"
+    },
+    {
+      "method": "Projectile._InitInline",
+      "id": 71339,
+      "address": "0x2853e50",
+      "operands": "ldr x2, [x8, #0x480];ldr x1, [x8, #0x488]"
+    },
+    {
+      "method": "Projectile._InitInline",
+      "id": 71339,
+      "address": "0x2853e6c",
+      "operands": "br x2"
+    },
+    {
+      "method": "Projectile.OnProjectileBorn",
+      "id": 71365,
+      "address": "0x284b7e4",
+      "operands": "bl #0x285bd8c"
+    },
+    {
+      "method": "Projectile.OnProjectileBorn",
+      "id": 71365,
+      "address": "0x284b844",
+      "operands": "bl #0x267ce10"
+    },
+    {
+      "method": "Projectile.OnProjectileBorn",
+      "id": 71365,
+      "address": "0x284b8ac",
+      "operands": "ldp x9, x1, [x8, #0x1a0];blr x9"
+    },
+    {
+      "method": "Projectile.OnProjectileBorn",
+      "id": 71365,
+      "address": "0x284b8dc",
+      "operands": "ldr x9, [x8, #0x2c0];ldr x1, [x8, #0x2c8];blr x9"
+    },
+    {
+      "method": "BObject.Born",
+      "id": 65031,
+      "address": "0x25d8804",
+      "operands": "ldr x9, [x8, #0x340];ldr x1, [x8, #0x348];blr x9;mov w8, #1;strb w8, [x19, #0x25]"
+    },
+    {
+      "method": "BObject.get_validAndBorned",
+      "id": 65024,
+      "address": "0x25d85dc",
+      "operands": "ldrb w8, [x0, #0x25];cbz w8, #0x25d85f4;ldr w8, [x0, #0x18];cmp w8, #0;cset w0, ne"
+    },
+    {
+      "method": "ObjectManager.OnFixedUpdate",
+      "id": 71082,
+      "address": "0x2845184",
+      "operands": "bl #0x25d85dc;tbz w0, #0, #0x2845224"
+    },
+    {
+      "method": "ObjectManager.OnFixedUpdate",
+      "id": 71082,
+      "address": "0x284522c",
+      "operands": "b.ne #0x2845168"
+    },
+    {
+      "method": "ObjectManager.OnFixedUpdate",
+      "id": 71082,
+      "address": "0x2845238",
+      "operands": "ldr w23, [x0, #0x18]"
+    },
+    {
+      "method": "ObjectManager.OnFixedUpdate",
+      "id": 71082,
+      "address": "0x2845288",
+      "operands": "ldr x9, [x8, #0x2f0];ldr x2, [x8, #0x2f8];blr x9;add w21, w21, #1;cmp w23, w21;b.eq #0x28452ac"
+    },
+    {
+      "method": "Projectile.OnTick",
+      "id": 71349,
+      "address": "0x284b444",
+      "operands": "ldrb w8, [x20, #0xa4];cbnz w8, #0x284b674"
+    },
+    {
+      "method": "Projectile.OnTick",
+      "id": 71349,
+      "address": "0x284b61c",
+      "operands": "bl #0x9510260"
+    },
+    {
+      "method": "Projectile.OnTick",
+      "id": 71349,
+      "address": "0x284b65c",
+      "operands": "ldp x9, x2, [x8, #0x190];blr x9"
+    },
+    {
+      "method": "BObject.OnLateTick",
+      "id": 65042,
+      "address": "0x25d8f38",
+      "operands": "ret"
+    },
+    {
+      "method": "AdvancedMovement.Init",
+      "id": 86738,
+      "address": "0x2cf41d8",
+      "operands": "ldr w9, [x19, #0xc8]"
+    },
+    {
+      "method": "AdvancedMovement.Init",
+      "id": 86738,
+      "address": "0x2cf41ec",
+      "operands": "str w9, [x19, #0xfc]"
+    },
+    {
+      "method": "AdvancedMovement.OnTick",
+      "id": 86739,
+      "address": "0x2cf45dc",
+      "operands": "bl #0x2cf4f0c"
+    },
+    {
+      "method": "AdvancedMovement.CheckStartTick",
+      "id": 86751,
+      "address": "0x2cf4fc8",
+      "operands": "ldr s9, [x19, #0xfc]"
+    },
+    {
+      "method": "AdvancedMovement.CheckStartTick",
+      "id": 86751,
+      "address": "0x2cf4fe8",
+      "operands": "bl #0x950dac8;tbz w0, #0, #0x2cf5004"
+    },
+    {
+      "method": "AdvancedMovement.CheckStartTick",
+      "id": 86751,
+      "address": "0x2cf4ff0",
+      "operands": "ldr s0, [x19, #0xfc];mov w0, wzr;fsub s0, s0, s8;str s0, [x19, #0xfc]"
+    },
+    {
+      "method": "AdvancedMovement.CheckStartTick",
+      "id": 86751,
+      "address": "0x2cf5004",
+      "operands": "mov w0, #1"
+    }
+  ],
+  "earliest_normal_object_tick_relative_to_creation": 1,
+  "guaranteed_first_effective_step_frame": null,
+  "conditions_for_f_plus_1": "still registered, valid uid and Born when collected; not stopped or expired, movement active and CheckStartTick permits, positive effective delta; normal object ticking only",
+  "late_phase": "SimpleProjectile late slot resolves to BObject.OnLateTick, just ret in the frozen implementation",
+  "startup_delay": "if GT(remaining,0) on entry, subtract this delta and return false even if the subtraction consumes the delay",
+  "phase_evidence": "attack-delivery.json: ObjectManager.OnFixedUpdate, deterministic SimulateTick, ObjectManager.OnLateFixedUpdate"
+}

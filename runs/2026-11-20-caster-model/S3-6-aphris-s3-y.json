@@ -1,0 +1,516 @@
+{
+  "stage": "S3-6",
+  "deployment": {
+    "operator_id": "char_4229_aphris",
+    "row": 6,
+    "col": 3,
+    "direction": "DOWN",
+    "cost_before": 30,
+    "cost_after": 6,
+    "paid": 24,
+    "cost_units_before": 920,
+    "cost_units_after": 200,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 620,
+    "phase": "INPUT",
+    "order": 20,
+    "kind": "deployed"
+  },
+  "status": "aphris_s3_moving_wave",
+  "through_frame": 2080,
+  "stop": "horizon",
+  "events": [
+    {
+      "kind": "deploy",
+      "frame": 620
+    },
+    {
+      "kind": "trigger_delivery",
+      "frame": 910,
+      "phase": "after_tick"
+    },
+    {
+      "kind": "use_skill",
+      "frame": 910,
+      "route": "direct_cast"
+    },
+    {
+      "kind": "cast_attempt",
+      "frame": 910
+    },
+    {
+      "kind": "cast_commit",
+      "frame": 910
+    },
+    {
+      "kind": "reduce_sp",
+      "frame": 910,
+      "cost": 40
+    },
+    {
+      "kind": "sequence_child_start",
+      "frame": 910,
+      "path": "Charge",
+      "script": "ActiveAbilityWrapper"
+    },
+    {
+      "kind": "attach_wrapped_abilities",
+      "frame": 911,
+      "abilities": [
+        {
+          "path": "Charge/ActiveBuff",
+          "script": "PassiveBuffAbility"
+        }
+      ]
+    },
+    {
+      "kind": "mode_switch",
+      "frame": 1001
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1689,
+      "targets": [
+        "w0-f0-a0-n0"
+      ]
+    },
+    {
+      "kind": "beam_spell",
+      "frame": 1696,
+      "attack_frame": 1689,
+      "baked_on_attack_frame": 1695,
+      "trigger_targets": [
+        "w0-f0-a0-n0"
+      ],
+      "targets": [
+        "w0-f0-a0-n0"
+      ],
+      "remaining_ammo": 19
+    },
+    {
+      "frame": 1696,
+      "kind": "beam_impact",
+      "target": "w0-f0-a0-n0",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1749,
+      "targets": [
+        "w0-f0-a0-n1"
+      ]
+    },
+    {
+      "kind": "beam_spell",
+      "frame": 1756,
+      "attack_frame": 1749,
+      "baked_on_attack_frame": 1755,
+      "trigger_targets": [
+        "w0-f0-a0-n1"
+      ],
+      "targets": [
+        "w0-f0-a0-n1"
+      ],
+      "remaining_ammo": 18
+    },
+    {
+      "frame": 1756,
+      "kind": "beam_impact",
+      "target": "w0-f0-a0-n1",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1848,
+      "targets": [
+        "w0-f1-a0-n0"
+      ]
+    },
+    {
+      "kind": "beam_spell",
+      "frame": 1855,
+      "attack_frame": 1848,
+      "baked_on_attack_frame": 1854,
+      "trigger_targets": [
+        "w0-f1-a0-n0"
+      ],
+      "targets": [
+        "w0-f1-a0-n0"
+      ],
+      "remaining_ammo": 17
+    },
+    {
+      "frame": 1855,
+      "kind": "beam_impact",
+      "target": "w0-f1-a0-n0",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1902,
+      "targets": [
+        "w0-f0-a1-n0"
+      ]
+    },
+    {
+      "kind": "beam_spell",
+      "frame": 1909,
+      "attack_frame": 1902,
+      "baked_on_attack_frame": 1908,
+      "trigger_targets": [
+        "w0-f0-a1-n0"
+      ],
+      "targets": [
+        "w0-f0-a1-n0",
+        "w0-f1-a0-n1"
+      ],
+      "remaining_ammo": 16
+    },
+    {
+      "frame": 1909,
+      "kind": "beam_impact",
+      "target": "w0-f0-a1-n0",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "frame": 1909,
+      "kind": "beam_impact",
+      "target": "w0-f1-a0-n1",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "kind": "attack_start",
+      "frame": 1962,
+      "targets": [
+        "w0-f0-a1-n1"
+      ]
+    },
+    {
+      "kind": "beam_spell",
+      "frame": 1969,
+      "attack_frame": 1962,
+      "baked_on_attack_frame": 1968,
+      "trigger_targets": [
+        "w0-f0-a1-n1"
+      ],
+      "targets": [
+        "w0-f0-a1-n1",
+        "w0-f1-a0-n2"
+      ],
+      "remaining_ammo": 15
+    },
+    {
+      "frame": 1969,
+      "kind": "beam_impact",
+      "target": "w0-f0-a1-n1",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "frame": 1969,
+      "kind": "beam_impact",
+      "target": "w0-f1-a0-n2",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2022,
+      "targets": [
+        "w0-f0-a1-n2"
+      ]
+    },
+    {
+      "kind": "beam_spell",
+      "frame": 2029,
+      "attack_frame": 2022,
+      "baked_on_attack_frame": 2028,
+      "trigger_targets": [
+        "w0-f0-a1-n2"
+      ],
+      "targets": [
+        "w0-f0-a1-n2"
+      ],
+      "remaining_ammo": 14
+    },
+    {
+      "frame": 2029,
+      "kind": "beam_impact",
+      "target": "w0-f0-a1-n2",
+      "damage_q32": 22960465601353,
+      "hp_after_q32": 0
+    },
+    {
+      "kind": "attack_start",
+      "frame": 2076,
+      "targets": [
+        "w0-f0-a2-n0",
+        "w0-f1-a1-n0"
+      ]
+    }
+  ],
+  "remaining_hp_q32": {
+    "w0-f0-a0-n0": 0,
+    "w0-f0-a0-n1": 0,
+    "w0-f0-a1-n0": 0,
+    "w0-f0-a1-n1": 0,
+    "w0-f0-a1-n2": 0,
+    "w0-f0-a2-n0": 6657199308800,
+    "w0-f0-a2-n1": 6657199308800,
+    "w0-f1-a0-n0": 0,
+    "w0-f1-a0-n1": 0,
+    "w0-f1-a0-n2": 0,
+    "w0-f1-a1-n0": 6657199308800,
+    "w0-f1-a1-n1": 6657199308800,
+    "w0-f1-a1-n2": 6657199308800,
+    "w0-f1-a1-n3": 6657199308800
+  },
+  "magazine": {
+    "skill_id": "skchr_aphris_3",
+    "maximum": 20,
+    "remaining": 14,
+    "reserved": 0,
+    "count_event": "spell_on",
+    "ready_to_reset": false,
+    "stop_primary_frame": null,
+    "through_frame": 2075,
+    "events": [
+      {
+        "kind": "ammo_counted",
+        "frame": 1696,
+        "event": "spell_on",
+        "spent": 1,
+        "remaining": 19
+      },
+      {
+        "kind": "ammo_counted",
+        "frame": 1756,
+        "event": "spell_on",
+        "spent": 1,
+        "remaining": 18
+      },
+      {
+        "kind": "ammo_counted",
+        "frame": 1855,
+        "event": "spell_on",
+        "spent": 1,
+        "remaining": 17
+      },
+      {
+        "kind": "ammo_counted",
+        "frame": 1909,
+        "event": "spell_on",
+        "spent": 1,
+        "remaining": 16
+      },
+      {
+        "kind": "ammo_counted",
+        "frame": 1969,
+        "event": "spell_on",
+        "spent": 1,
+        "remaining": 15
+      },
+      {
+        "kind": "ammo_counted",
+        "frame": 2029,
+        "event": "spell_on",
+        "spent": 1,
+        "remaining": 14
+      }
+    ]
+  },
+  "charge": {
+    "deployment_frame": 620,
+    "first_full_sp_frame": 830,
+    "cast": {
+      "skill_id": "skchr_aphris_3",
+      "controller": "CastSkillWithLimitTimes",
+      "configured_trigger": "MANUAL",
+      "sp_before": 40,
+      "sp_after": 0,
+      "trigger": "MANUAL",
+      "events": [
+        {
+          "kind": "trigger_delivery",
+          "frame": 910,
+          "phase": "after_tick"
+        },
+        {
+          "kind": "use_skill",
+          "frame": 910,
+          "route": "direct_cast"
+        },
+        {
+          "kind": "cast_attempt",
+          "frame": 910
+        },
+        {
+          "kind": "cast_commit",
+          "frame": 910
+        },
+        {
+          "kind": "reduce_sp",
+          "frame": 910,
+          "cost": 40
+        },
+        {
+          "kind": "sequence_child_start",
+          "frame": 910,
+          "path": "Charge",
+          "script": "ActiveAbilityWrapper"
+        },
+        {
+          "kind": "attach_wrapped_abilities",
+          "frame": 911,
+          "abilities": [
+            {
+              "path": "Charge/ActiveBuff",
+              "script": "PassiveBuffAbility"
+            }
+          ]
+        }
+      ],
+      "cast_frame": 910,
+      "spell_frame": 911,
+      "assumptions": [
+        "living_owner",
+        "no_external_timing_changes",
+        "conditions_hold_through_commit",
+        "one_scheduler_resume_per_advancing_tick"
+      ],
+      "abilities": [
+        "AbilitySequenceGroup",
+        "BuffDuringCastingFixed"
+      ],
+      "ability_clock": {
+        "component": -4303161870961327889,
+        "script": "ActiveAbilityWrapper",
+        "phase": "after_tick",
+        "pre_delay_seconds": 0.0,
+        "wait_resumes": 1
+      },
+      "status": "cast_and_first_ability_spell"
+    },
+    "charge_end_frame": 1000,
+    "mode_switch_frame": 1001,
+    "mode_index": 3,
+    "first_search_frame": 1002,
+    "target_entry_frame": null,
+    "accepted_attack_frame": 1689
+  },
+  "remaining_life": 3,
+  "escapes": [],
+  "battle_outcome": {
+    "status": "unresolved",
+    "through_frame": 2080,
+    "final_life_bounds": null,
+    "projected_stars": null,
+    "finish_game_frame": null,
+    "reason": "ordinary_stage_rules_not_established"
+  },
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+        "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+        "bytes": 76571
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_4229_aphris_defaultskin.json": {
+        "sha256": "825d9db70c968111493a747ad2f7775276955d78dc1eb4b50f846bd6aa3c46aa",
+        "bytes": 386182
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      }
+    },
+    "official_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -8324436878011476409
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -7314494374896478649
+      }
+    },
+    "stage_geometry": {
+      "archive": "scenes_obt_main_level_sub_03-3-1_level_sub_03-3-1.dat",
+      "member": "scenes/obt/main/level_sub_03-3-1/level_sub_03-3-1.ab",
+      "sha256": "acaca5bc14c89f9cdfa93022a4ec71d23048455cb99ad03981b6239f761cc83f",
+      "official_md5": "4dc72b11b1956528dc54e26547144fa5",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 1019,
+      "tile_count": 88
+    }
+  }
+}

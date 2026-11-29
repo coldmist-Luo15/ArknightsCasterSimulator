@@ -1,0 +1,2462 @@
+{
+  "stage": "SK-3",
+  "stop": "stage_defeat",
+  "through_frame": 4763,
+  "deployment": {
+    "operator_id": "char_4204_mantra",
+    "row": 4,
+    "col": 5,
+    "direction": "DOWN",
+    "cost_before": 20,
+    "cost_after": 1,
+    "paid": 19,
+    "cost_units_before": 601,
+    "cost_units_after": 31,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 301,
+    "phase": "INPUT",
+    "order": 11,
+    "kind": "deployed"
+  },
+  "sp": 0,
+  "entry_talent": {
+    "nearest_start_tiles": [
+      [
+        5,
+        0
+      ]
+    ],
+    "eligible_spawn_instances": [
+      "w0-f0-a1-n0",
+      "w0-f0-a3-n0",
+      "w0-f1-a0-n0",
+      "w0-f1-a0-n1",
+      "w0-f1-a2-n0",
+      "w0-f1-a2-n1",
+      "w0-f1-a2-n2",
+      "w0-f2-a1-n0",
+      "w0-f2-a3-n0",
+      "w0-f2-a5-n0",
+      "w0-f2-a5-n1",
+      "w0-f2-a3-n1",
+      "w0-f2-a8-n0"
+    ],
+    "first_trigger_interval_seconds": 0.10000000149011612,
+    "source_template": "mantra_t_2[make_palsy]",
+    "exact_stack_grant_frames": null,
+    "ordinary_enemy_attack_interrupts": 0
+  },
+  "events": [
+    {
+      "kind": "deployment",
+      "frame": 301,
+      "sp": 0
+    },
+    {
+      "kind": "ordinary",
+      "frame": 663,
+      "target": "w0-f0-a0-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 677,
+      "target": "w0-f0-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 683,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5055176591200,
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 711,
+      "target": "w0-f0-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 725,
+      "target": "w0-f0-a0-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 732,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 1305670225600,
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 936,
+      "target": "w0-f0-a0-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 950,
+      "target": "w0-f0-a0-n1",
+      "sp": 0
+    },
+    {
+      "frame": 959,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 8804682956800,
+      "buildup": {
+        "frame": 959,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f0-a0-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1083,
+      "target": "w0-f0-a0-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1097,
+      "target": "w0-f0-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1101,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1206,
+      "target": "w0-f0-a2-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1220,
+      "target": "w0-f0-a2-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1226,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5055176591200,
+      "target": "w0-f0-a2-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 1254,
+      "target": "w0-f0-a2-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1268,
+      "target": "w0-f0-a2-n0",
+      "sp": 0
+    },
+    {
+      "frame": 1278,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 5055176591200,
+      "buildup": {
+        "frame": 1278,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f0-a2-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1386,
+      "target": "w0-f0-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1400,
+      "target": "w0-f0-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1404,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5055176591200,
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1434,
+      "target": "w0-f0-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1448,
+      "target": "w0-f0-a1-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1451,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 1305670225600,
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 1482,
+      "target": "w0-f0-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1496,
+      "target": "w0-f0-a1-n0",
+      "sp": 0
+    },
+    {
+      "frame": 1500,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 1305670225600,
+      "buildup": {
+        "frame": 1500,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1659,
+      "target": "w0-f0-a3-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1673,
+      "target": "w0-f0-a3-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1677,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5055176591200,
+      "target": "w0-f0-a3-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1707,
+      "target": "w0-f0-a3-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1721,
+      "target": "w0-f0-a3-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1724,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 1305670225600,
+      "target": "w0-f0-a3-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 1755,
+      "target": "w0-f0-a3-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1769,
+      "target": "w0-f0-a3-n0",
+      "sp": 0
+    },
+    {
+      "frame": 1773,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 1305670225600,
+      "buildup": {
+        "frame": 1773,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f0-a3-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1812,
+      "target": "w0-f1-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1826,
+      "target": "w0-f1-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1832,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 1860,
+      "target": "w0-f1-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 1874,
+      "target": "w0-f1-a1-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 1881,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5385889156800,
+      "target": "w0-f1-a1-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2082,
+      "target": "w0-f1-a1-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2096,
+      "target": "w0-f1-a1-n1",
+      "sp": 0
+    },
+    {
+      "frame": 2105,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 12884901888000,
+      "buildup": {
+        "frame": 2105,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 699006199800,
+      "kind": "skill_impact",
+      "target": "w0-f1-a1-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2130,
+      "target": "w0-f1-a1-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2144,
+      "target": "w0-f1-a1-n1",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2151,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f1-a1-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2199,
+      "target": "w0-f1-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2213,
+      "target": "w0-f1-a0-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2217,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a0-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2247,
+      "target": "w0-f1-a0-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2261,
+      "target": "w0-f1-a0-n0",
+      "sp": 0
+    },
+    {
+      "frame": 2265,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 9135395522400,
+      "buildup": {
+        "frame": 2265,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f1-a0-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2295,
+      "target": "w0-f1-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2309,
+      "target": "w0-f1-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2312,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 1636382791200,
+      "target": "w0-f1-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2343,
+      "target": "w0-f1-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2357,
+      "target": "w0-f1-a1-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2360,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f1-a1-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2472,
+      "target": "w0-f1-a0-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2486,
+      "target": "w0-f1-a0-n1",
+      "sp": 0
+    },
+    {
+      "frame": 2492,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 12884901888000,
+      "buildup": {
+        "frame": 2492,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 699006199800,
+      "kind": "skill_impact",
+      "target": "w0-f1-a0-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2520,
+      "target": "w0-f1-a0-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2534,
+      "target": "w0-f1-a0-n1",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2537,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f1-a0-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2658,
+      "target": "w0-f1-a3-n1",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2672,
+      "target": "w0-f1-a3-n1",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2678,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a3-n1"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2706,
+      "target": "w0-f1-a3-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2720,
+      "target": "w0-f1-a3-n1",
+      "sp": 0
+    },
+    {
+      "frame": 2730,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 9135395522400,
+      "buildup": {
+        "frame": 2730,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f1-a3-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2838,
+      "target": "w0-f1-a3-n2",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2852,
+      "target": "w0-f1-a3-n2",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2858,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a3-n2"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2886,
+      "target": "w0-f1-a2-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2900,
+      "target": "w0-f1-a2-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2904,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a2-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 2934,
+      "target": "w0-f1-a2-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2948,
+      "target": "w0-f1-a2-n0",
+      "sp": 0
+    },
+    {
+      "frame": 2952,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 9135395522400,
+      "buildup": {
+        "frame": 2952,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f1-a2-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 2982,
+      "target": "w0-f1-a3-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 2996,
+      "target": "w0-f1-a3-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 2998,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a3-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3030,
+      "target": "w0-f1-a3-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3044,
+      "target": "w0-f1-a3-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3048,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5385889156800,
+      "target": "w0-f1-a3-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3078,
+      "target": "w0-f1-a3-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3092,
+      "target": "w0-f1-a3-n0",
+      "sp": 0
+    },
+    {
+      "frame": 3100,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 5385889156800,
+      "buildup": {
+        "frame": 3100,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f1-a3-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3126,
+      "target": "w0-f1-a2-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3140,
+      "target": "w0-f1-a2-n1",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3142,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a2-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3174,
+      "target": "w0-f1-a2-n1",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3188,
+      "target": "w0-f1-a2-n1",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3192,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5385889156800,
+      "target": "w0-f1-a2-n1"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3222,
+      "target": "w0-f1-a2-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3236,
+      "target": "w0-f1-a2-n1",
+      "sp": 0
+    },
+    {
+      "frame": 3243,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 5385889156800,
+      "buildup": {
+        "frame": 3243,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f1-a2-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3270,
+      "target": "w0-f1-a2-n2",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3284,
+      "target": "w0-f1-a2-n2",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3287,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f1-a2-n2"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3318,
+      "target": "w0-f1-a2-n2",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3332,
+      "target": "w0-f1-a2-n2",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3334,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5385889156800,
+      "target": "w0-f1-a2-n2"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3366,
+      "target": "w0-f1-a2-n2",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3380,
+      "target": "w0-f1-a2-n2",
+      "sp": 0
+    },
+    {
+      "frame": 3386,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 5385889156800,
+      "buildup": {
+        "frame": 3386,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f1-a2-n2"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3414,
+      "target": "w0-f1-a3-n2",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3428,
+      "target": "w0-f1-a3-n2",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3432,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5385889156800,
+      "target": "w0-f1-a3-n2"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3468,
+      "target": "w0-f2-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3482,
+      "target": "w0-f2-a0-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3488,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 22020297410400,
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3516,
+      "target": "w0-f2-a0-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3530,
+      "target": "w0-f2-a0-n0",
+      "sp": 0
+    },
+    {
+      "frame": 3539,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 22020297410400,
+      "buildup": {
+        "frame": 3539,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 9834401722200,
+      "kind": "skill_impact",
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3564,
+      "target": "w0-f2-a0-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3578,
+      "target": "w0-f2-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3584,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 6084895356600,
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3804,
+      "target": "w0-f2-a4-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3818,
+      "target": "w0-f2-a4-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3824,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f2-a4-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3852,
+      "target": "w0-f2-a4-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3866,
+      "target": "w0-f2-a4-n0",
+      "sp": 0
+    },
+    {
+      "frame": 3876,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 9135395522400,
+      "buildup": {
+        "frame": 3876,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f2-a4-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3900,
+      "target": "w0-f2-a2-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3914,
+      "target": "w0-f2-a2-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3920,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 22020297410400,
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 3948,
+      "target": "w0-f2-a2-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 3962,
+      "target": "w0-f2-a2-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 3968,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 18270791044800,
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 3996,
+      "target": "w0-f2-a4-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4010,
+      "target": "w0-f2-a4-n1",
+      "sp": 0
+    },
+    {
+      "frame": 4019,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 12884901888000,
+      "buildup": {
+        "frame": 4019,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 699006199800,
+      "kind": "skill_impact",
+      "target": "w0-f2-a4-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4044,
+      "target": "w0-f2-a0-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4058,
+      "target": "w0-f2-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4062,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 2335388991000,
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4092,
+      "target": "w0-f2-a0-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4106,
+      "target": "w0-f2-a0-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4109,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f2-a0-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4140,
+      "target": "w0-f2-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4154,
+      "target": "w0-f2-a1-n0",
+      "sp": 0
+    },
+    {
+      "frame": 4158,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 25769803776000,
+      "buildup": {
+        "frame": 4158,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 13583908087800,
+      "kind": "skill_impact",
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4188,
+      "target": "w0-f2-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4202,
+      "target": "w0-f2-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4204,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9834401722200,
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4236,
+      "target": "w0-f2-a1-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4250,
+      "target": "w0-f2-a1-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4253,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 6084895356600,
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4284,
+      "target": "w0-f2-a1-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4298,
+      "target": "w0-f2-a1-n0",
+      "sp": 0
+    },
+    {
+      "frame": 4303,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 6084895356600,
+      "buildup": {
+        "frame": 4303,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f2-a1-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4332,
+      "target": "w0-f2-a5-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4346,
+      "target": "w0-f2-a5-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4349,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 9135395522400,
+      "target": "w0-f2-a5-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4380,
+      "target": "w0-f2-a5-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4394,
+      "target": "w0-f2-a5-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4396,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 5385889156800,
+      "target": "w0-f2-a5-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4428,
+      "target": "w0-f2-a5-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4442,
+      "target": "w0-f2-a5-n0",
+      "sp": 0
+    },
+    {
+      "frame": 4448,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 5385889156800,
+      "buildup": {
+        "frame": 4448,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      },
+      "extra": null,
+      "hp_after_q32": 0,
+      "kind": "skill_impact",
+      "target": "w0-f2-a5-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4476,
+      "target": "w0-f2-a4-n1",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4490,
+      "target": "w0-f2-a4-n1",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4493,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f2-a4-n1"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4524,
+      "target": "w0-f2-a2-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4538,
+      "target": "w0-f2-a2-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4540,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 14521284679200,
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4572,
+      "target": "w0-f2-a2-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4586,
+      "target": "w0-f2-a2-n0",
+      "sp": 0
+    },
+    {
+      "frame": 4590,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 14521284679200,
+      "buildup": {
+        "frame": 4590,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 2335388991000,
+      "kind": "skill_impact",
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4620,
+      "target": "w0-f2-a2-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4634,
+      "target": "w0-f2-a2-n0",
+      "sp": 1
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4638,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 0,
+      "target": "w0-f2-a2-n0"
+    },
+    {
+      "kind": "ordinary",
+      "frame": 4668,
+      "target": "w0-f2-a3-n0",
+      "sp": 1
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4682,
+      "target": "w0-f2-a3-n0",
+      "sp": 2
+    },
+    {
+      "kind": "ordinary_impact",
+      "frame": 4686,
+      "source": "char_4204_mantra",
+      "damage_type": "arts",
+      "attack_q32": 3749506449408,
+      "damage_q32": 3749506365600,
+      "hp_after_q32": 22020297410400,
+      "target": "w0-f2-a3-n0"
+    },
+    {
+      "kind": "replacement",
+      "frame": 4716,
+      "target": "w0-f2-a3-n0",
+      "sp": 0
+    },
+    {
+      "kind": "projectile_release",
+      "frame": 4730,
+      "target": "w0-f2-a3-n0",
+      "sp": 0
+    },
+    {
+      "frame": 4737,
+      "arts_damage_q32": 12185895688200,
+      "hp_before_q32": 22020297410400,
+      "buildup": {
+        "frame": 4737,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      "extra": null,
+      "hp_after_q32": 9834401722200,
+      "kind": "skill_impact",
+      "target": "w0-f2-a3-n0"
+    }
+  ],
+  "remaining_hp_q32": {
+    "w0-f0-a0-n0": 0,
+    "w0-f0-a0-n1": 0,
+    "w0-f0-a1-n0": 0,
+    "w0-f0-a2-n0": 0,
+    "w0-f0-a3-n0": 0,
+    "w0-f1-a0-n0": 0,
+    "w0-f1-a1-n0": 0,
+    "w0-f1-a0-n1": 0,
+    "w0-f1-a1-n1": 0,
+    "w0-f1-a2-n0": 0,
+    "w0-f1-a3-n0": 0,
+    "w0-f1-a2-n1": 0,
+    "w0-f1-a3-n1": 0,
+    "w0-f1-a2-n2": 0,
+    "w0-f1-a3-n2": 5385889156800,
+    "w0-f2-a0-n0": 0,
+    "w0-f2-a1-n0": 0,
+    "w0-f2-a2-n0": 0,
+    "w0-f2-a4-n0": 0,
+    "w0-f2-a3-n0": 9834401722200,
+    "w0-f2-a5-n0": 0,
+    "w0-f2-a4-n1": 0,
+    "w0-f2-a2-n1": 25769803776000,
+    "w0-f2-a5-n1": 12884901888000,
+    "w0-f2-a3-n1": 25769803776000,
+    "w0-f2-a7-n0": 51539607552000,
+    "w0-f2-a8-n0": 51539607552000
+  },
+  "element_events": {
+    "w0-f0-a0-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 683,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5055176591200
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 732,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 1305670225600
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 1101,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ],
+    "w0-f0-a0-n1": [
+      {
+        "frame": 959,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f0-a1-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 1404,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5055176591200
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 1451,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 1305670225600
+      },
+      {
+        "frame": 1500,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f0-a2-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 1226,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5055176591200
+      },
+      {
+        "frame": 1278,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f0-a3-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 1677,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5055176591200
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 1724,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 1305670225600
+      },
+      {
+        "frame": 1773,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a0-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 2217,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "frame": 2265,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a1-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 1832,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 1881,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5385889156800
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 2312,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 1636382791200
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 2360,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ],
+    "w0-f1-a0-n1": [
+      {
+        "frame": 2492,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 2537,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ],
+    "w0-f1-a1-n1": [
+      {
+        "frame": 2105,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 2151,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ],
+    "w0-f1-a2-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 2904,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "frame": 2952,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a3-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 2998,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 3048,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5385889156800
+      },
+      {
+        "frame": 3100,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a2-n1": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 3142,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 3192,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5385889156800
+      },
+      {
+        "frame": 3243,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a3-n1": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 2678,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "frame": 2730,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a2-n2": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 3287,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 3334,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5385889156800
+      },
+      {
+        "frame": 3386,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f1-a3-n2": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 2858,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 3432,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5385889156800
+      }
+    ],
+    "w0-f2-a0-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 3488,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 22020297410400
+      },
+      {
+        "frame": 3539,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 3584,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 6084895356600
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4062,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 2335388991000
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4109,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ],
+    "w0-f2-a1-n0": [
+      {
+        "frame": 4158,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4204,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9834401722200
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4253,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 6084895356600
+      },
+      {
+        "frame": 4303,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f2-a2-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 3920,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 22020297410400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 3968,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 18270791044800
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4540,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 14521284679200
+      },
+      {
+        "frame": 4590,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4638,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ],
+    "w0-f2-a4-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 3824,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "frame": 3876,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f2-a3-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 4686,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 22020297410400
+      },
+      {
+        "frame": 4737,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      }
+    ],
+    "w0-f2-a5-n0": [
+      {
+        "kind": "ordinary_hit",
+        "frame": 4349,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 9135395522400
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4396,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 5385889156800
+      },
+      {
+        "frame": 4448,
+        "kind": "buildup_blocked",
+        "element": "SANITY",
+        "reason": "dead"
+      }
+    ],
+    "w0-f2-a4-n1": [
+      {
+        "frame": 4019,
+        "kind": "buildup",
+        "element": "SANITY",
+        "amount_q32": 3655768851727,
+        "remaining_ep_q32": 639198444273
+      },
+      {
+        "kind": "ordinary_hit",
+        "frame": 4493,
+        "source": "char_4204_mantra",
+        "damage_type": "arts",
+        "attack_q32": 3749506449408,
+        "damage_q32": 3749506365600,
+        "hp_after_q32": 0
+      }
+    ]
+  },
+  "remaining_life": 0,
+  "escapes": [
+    {
+      "instance": "w0-f1-a3-n2",
+      "frame": 3470,
+      "scheduler_release_window": [
+        3470,
+        3470
+      ],
+      "outcomes": [
+        "reached_exit"
+      ],
+      "life_loss_min": 1,
+      "life_loss_max": 1
+    },
+    {
+      "instance": "w0-f2-a5-n1",
+      "frame": 4680,
+      "scheduler_release_window": [
+        4680,
+        4680
+      ],
+      "outcomes": [
+        "reached_exit"
+      ],
+      "life_loss_min": 1,
+      "life_loss_max": 1
+    },
+    {
+      "instance": "w0-f2-a3-n0",
+      "frame": 4763,
+      "scheduler_release_window": [
+        4763,
+        4763
+      ],
+      "outcomes": [
+        "reached_exit"
+      ],
+      "life_loss_min": 1,
+      "life_loss_max": 1
+    }
+  ],
+  "battle_outcome": {
+    "status": "defeat",
+    "through_frame": 4763,
+    "final_life_bounds": [
+      0,
+      0
+    ],
+    "projected_stars": null,
+    "finish_game_frame": null,
+    "initial_life": 3,
+    "life_bounds_at_horizon": [
+      0,
+      0
+    ],
+    "first_possible_defeat_frame": 4763,
+    "all_scenarios_defeated_by_frame": 4763,
+    "total_targets": 27,
+    "confirmed_processed_by_scenario": [
+      23
+    ]
+  },
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/weekly/level_weekly_armor_3.json": {
+        "sha256": "b32a9c3e9e9623b22542b210318860e3249e54e1339f8831119cd749a4051a6d",
+        "bytes": 50606
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_4204_mantra_defaultskin.json": {
+        "sha256": "a3130cf84f8eda1a96fbe14694e5a57d1fd42672e4817b32ec2377dd02cbfed5",
+        "bytes": 59603
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/buff_table.json": {
+        "sha256": "f9c67db93cd9e8d40a3ff76ec6375d232993f1b61f3d277cb96b05e32fe537c3",
+        "bytes": 179395
+      },
+      "zh_CN/gamedata/battle/ep_breakbuff_table.json": {
+        "sha256": "5d2df31b72546fe0b320173311b44231473080a788a0ac9575eeec58f1c7e8a4",
+        "bytes": 709
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1029_shdsbr.json": {
+        "sha256": "d173eb757cad1e4a978828dfcf69586c892f9e1f7367a4e88720dc9383c9f47d",
+        "bytes": 9093
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1029_shdsbr_2.json": {
+        "sha256": "6b6a75fc3b5e9105b232ba516ab8d18757c0f26f7108dce09c0efe075da13535",
+        "bytes": 9093
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1006_shield.json": {
+        "sha256": "77e58320c84c6d42385ea3f0d0a5f78e119b986d97cf8c34debadbe7542535ac",
+        "bytes": 9099
+      }
+    },
+    "official_prefabs": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": 9030650552226314241
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -6293852394274541148
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 4772326392019874804
+      },
+      "enemy_1035_haxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1035_haxe.prefab",
+        "root_path_id": 3965273782806952753,
+        "component_path_id": -4644538411987059919
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -4542145634182334463
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -2569664773016374876
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 6914104336098980852
+      },
+      "enemy_1035_haxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1035_haxe.prefab",
+        "root_path_id": 3965273782806952753,
+        "component_path_id": 920127953857592113
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -744687029795325951
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -3349478447856799324
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 8279318307604722676
+      },
+      "enemy_1035_haxe": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1035_haxe.prefab",
+        "root_path_id": 3965273782806952753,
+        "component_path_id": 7766567934917393201
+      }
+    },
+    "stage_geometry": {
+      "archive": "lpack_scene5.dat",
+      "member": "scenes/obt/weekly/level_weekly_armor_3/level_weekly_armor_3.ab",
+      "sha256": "49b49e9453338983d75ad63be895c00c2a996305645cbd22e3215246ce5bad6f",
+      "official_md5": "bf1994de0e9729a0a84a4fea08fe3c35",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 976,
+      "tile_count": 70
+    },
+    "caster_prefabs": {
+      "char_4204_mantra": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4204_mantra.ab",
+        "sha256": "60dd9f8c9228d09b83cdb485c0f7b9b9261a67427dab7b9e28acec4f5ba10594",
+        "official_md5": "9ec35c84a35a8b3a05429b27f4953277",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4204_mantra.prefab",
+        "root_path_id": -4161853842762103906,
+        "component_path_id": 7422413533458203550
+      }
+    },
+    "caster_player_scripts_sha256": "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91",
+    "character_graphic": {
+      "char_4204_mantra": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4204_mantra.ab",
+        "sha256": "60dd9f8c9228d09b83cdb485c0f7b9b9261a67427dab7b9e28acec4f5ba10594",
+        "official_md5": "9ec35c84a35a8b3a05429b27f4953277",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4204_mantra.prefab",
+        "root_path_id": -4161853842762103906,
+        "component_path_id": 715574920770618270
+      }
+    },
+    "enemy_hit_mount": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -2138638710512453631
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -3685958157067406940
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 93524315538977780
+      }
+    },
+    "enemy_projectile_height": {
+      "enemy_1029_shdsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr.prefab",
+        "root_path_id": 3392474407191738369,
+        "component_path_id": -4542145634182334463
+      },
+      "enemy_1029_shdsbr_2": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_3.ab",
+        "sha256": "0b8327d59f7589e83fb9233cafbce8d6234e3065d3bfb5e25c59aae4c13c1bd4",
+        "official_md5": "96a763598f48e6f9bfe2af6d0ccb7dd4",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1029_shdsbr_2.prefab",
+        "root_path_id": -480906981681974876,
+        "component_path_id": -2569664773016374876
+      },
+      "enemy_1006_shield": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1006_shield.prefab",
+        "root_path_id": -1015300992009309196,
+        "component_path_id": 6914104336098980852
+      }
+    },
+    "receiver_hit_pose": {
+      "enemy_1029_shdsbr": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1029_shdsbr.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Run_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": 8148723038176638977,
+        "initial_height": 0.0
+      },
+      "enemy_1029_shdsbr_2": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1029_shdsbr_2.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Run_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.600000023841858,
+          0.0
+        ],
+        "transform_id": 2571995475207664036,
+        "initial_height": 0.0
+      },
+      "enemy_1006_shield": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1006_shield.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Move_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          2.200000047683716,
+          0.0
+        ],
+        "transform_id": 2347279932338926580,
+        "initial_height": 0.0
+      }
+    }
+  }
+}

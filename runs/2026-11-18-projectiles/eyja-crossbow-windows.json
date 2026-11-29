@@ -1,0 +1,2478 @@
+{
+  "version": "CN 78.0 base implementations; synthetic game frames, not measured frames",
+  "inputs": "Existing Eyja Default projectile; first effective move on game frame 1, valid mount, frozen dt, scale=1, deterministic rounding. Active object and normal stop, effective projectile_delay_time=0, callback does not alter flight. Hit outcome and its delivery within the object pass are stipulated, not a damage formula. Previously yielded, uncancelled enemy cast reads permission in the deterministic coroutine pass.",
+  "samples": [
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "lethal",
+      "enemy_read_frame": 2,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 3,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "lethal",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "resolver_input"
+        },
+        {
+          "alive": false,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "enemy_alive_changed"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "lethal",
+      "enemy_read_frame": 3,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "OWNER_DEAD",
+      "enemy_shot_created": false,
+      "operator_hp_loss_from_this_shot": 0,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "lethal",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "resolver_input"
+        },
+        {
+          "alive": false,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "enemy_alive_changed"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_stop_finished"
+        },
+        {
+          "result": "event_observed",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 11,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "OWNER_DEAD",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 12,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "lethal",
+      "enemy_read_frame": 4,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "OWNER_DEAD",
+      "enemy_shot_created": false,
+      "operator_hp_loss_from_this_shot": 0,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "lethal",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "resolver_input"
+        },
+        {
+          "alive": false,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "enemy_alive_changed"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_stop_finished"
+        },
+        {
+          "result": "yield_again",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 10,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "event_observed",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 12,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "OWNER_DEAD",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 13,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "nonlethal",
+      "enemy_read_frame": 2,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 3,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "nonlethal",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "nonlethal",
+      "enemy_read_frame": 3,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "nonlethal",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_stop_finished"
+        },
+        {
+          "result": "event_observed",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 10,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 11,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "nonlethal",
+      "enemy_read_frame": 4,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "nonlethal",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_stop_finished"
+        },
+        {
+          "result": "yield_again",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 9,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "event_observed",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 11,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 12,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "cancelled",
+      "enemy_read_frame": 2,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 3,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "cancelled",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "cancelled",
+      "enemy_read_frame": 3,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "cancelled",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_stop_finished"
+        },
+        {
+          "result": "event_observed",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 10,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 11,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "target_path": "stationary",
+      "resolved_caster_effect_input": "cancelled",
+      "enemy_read_frame": 4,
+      "caster_first_reach_frame": 3,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "cancelled",
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_stop_finished"
+        },
+        {
+          "result": "yield_again",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 9,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "result": "event_observed",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 11,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 12,
+          "kind": "enemy_permission"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "lethal",
+      "enemy_read_frame": 2,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 3,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "lethal",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "resolver_input"
+        },
+        {
+          "alive": false,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "enemy_alive_changed"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "lethal",
+      "enemy_read_frame": 3,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 6,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 7,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "lethal",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "resolver_input"
+        },
+        {
+          "alive": false,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "enemy_alive_changed"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "lethal",
+      "enemy_read_frame": 4,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 8,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 9,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "lethal",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "resolver_input"
+        },
+        {
+          "alive": false,
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "enemy_alive_changed"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 15,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "nonlethal",
+      "enemy_read_frame": 2,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 3,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "nonlethal",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "nonlethal",
+      "enemy_read_frame": 3,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 6,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 7,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "nonlethal",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "nonlethal",
+      "enemy_read_frame": 4,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 8,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 9,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "nonlethal",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "cancelled",
+      "enemy_read_frame": 2,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 3,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 4,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "cancelled",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "cancelled",
+      "enemy_read_frame": 3,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 5,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 6,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 7,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 8,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 9,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "cancelled",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    },
+    {
+      "target_path": "retreating",
+      "resolved_caster_effect_input": "cancelled",
+      "enemy_read_frame": 4,
+      "caster_first_reach_frame": 5,
+      "enemy_permission": "pass_to_target_processing",
+      "enemy_shot_created": null,
+      "operator_hp_loss_from_this_shot": null,
+      "trace": [
+        {
+          "position": [
+            0.33329999446868896,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.08,
+            0.0,
+            0.0
+          ],
+          "frame": 1,
+          "phase": "OBJECTS",
+          "order": 0,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 1,
+          "phase": "COROUTINES",
+          "order": 1,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.6665999889373779,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 2,
+          "phase": "OBJECTS",
+          "order": 2,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 2,
+          "phase": "COROUTINES",
+          "order": 3,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "position": [
+            0.9998999834060669,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 3,
+          "phase": "OBJECTS",
+          "order": 4,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "yield_again",
+          "frame": 3,
+          "phase": "COROUTINES",
+          "order": 5,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "event_id": 19,
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 6,
+          "kind": "enemy_attack_event_received"
+        },
+        {
+          "position": [
+            1.3331999778747559,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 4,
+          "phase": "OBJECTS",
+          "order": 7,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "result": "event_observed",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 8,
+          "kind": "enemy_wait_poll"
+        },
+        {
+          "result": "pass_to_target_processing",
+          "frame": 4,
+          "phase": "COROUTINES",
+          "order": 9,
+          "kind": "enemy_permission"
+        },
+        {
+          "position": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "target": [
+            1.5,
+            0.0,
+            0.0
+          ],
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 10,
+          "kind": "caster_projectile_move"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 11,
+          "kind": "caster_projectile_spatial_reach"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 12,
+          "kind": "caster_forced_hit_attempt"
+        },
+        {
+          "outcome": "cancelled",
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 13,
+          "kind": "resolver_input"
+        },
+        {
+          "frame": 5,
+          "phase": "OBJECTS",
+          "order": 14,
+          "kind": "caster_projectile_stop_finished"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+[
+  {
+    "request": {
+      "description": "杜林 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_501_durin",
+          "elite": 0,
+          "level": 30,
+          "potential": 6,
+          "skill": null,
+          "module": null,
+          "module_level": null
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_501_durin",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": false
+    },
+    "status": "conditional_projection",
+    "stage": "5-9",
+    "deployment": {
+      "operator_id": "char_501_durin",
+      "row": 5,
+      "col": 5,
+      "direction": "UP",
+      "frame": 0,
+      "first_affordable_frame": 0,
+      "frames_after_first_affordable": 0,
+      "continuously_affordable_since_frame": 0,
+      "protection_end_exclusive": 30
+    },
+    "range": {
+      "frame": 372,
+      "instance_id": "w0-f0-a0-n0",
+      "earlier_tracks_complete": true
+    },
+    "first_attack": {
+      "status": "conditional_first_arts_projectile",
+      "ability": "RangedAttack",
+      "first_idle_frame": 32,
+      "search_period_frames": 3,
+      "animation_seconds_at_key": 0.7999992370605469,
+      "ticks_to_key": 24,
+      "scenarios": [
+        {
+          "target_motion_lag": 0,
+          "stop": "first_projectile_released",
+          "start_frame": 374,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 397,
+          "launch_frame": 398,
+          "projectile": "projectile_magic_ball"
+        },
+        {
+          "target_motion_lag": 1,
+          "stop": "first_projectile_released",
+          "start_frame": 374,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 397,
+          "launch_frame": 398,
+          "projectile": "projectile_magic_ball"
+        }
+      ],
+      "conditions": [
+        "default_mode_no_external_speed_range_targetability_or_animation_modifiers",
+        "eligible_receiver_survives_to_release_and_is_selectable",
+        "no_replacement_skill_or_passive_attack_proc"
+      ]
+    }
+  },
+  {
+    "request": {
+      "description": "史都华德 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_210_stward",
+          "elite": 1,
+          "level": 55,
+          "potential": 6,
+          "skill": 1,
+          "module": null,
+          "module_level": null,
+          "skill_level": 7
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_210_stward",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": false
+    },
+    "status": "conditional_projection",
+    "stage": "5-9",
+    "deployment": {
+      "operator_id": "char_210_stward",
+      "row": 5,
+      "col": 5,
+      "direction": "UP",
+      "frame": 180,
+      "first_affordable_frame": 180,
+      "frames_after_first_affordable": 0,
+      "continuously_affordable_since_frame": 180,
+      "protection_end_exclusive": 210
+    },
+    "range": {
+      "frame": 372,
+      "instance_id": "w0-f0-a0-n0",
+      "earlier_tracks_complete": true
+    },
+    "first_attack": {
+      "status": "conditional_first_arts_projectile",
+      "ability": "RangedAttack",
+      "first_idle_frame": 212,
+      "search_period_frames": 3,
+      "animation_seconds_at_key": 0.5333328247070312,
+      "ticks_to_key": 16,
+      "scenarios": [
+        {
+          "target_motion_lag": 0,
+          "stop": "first_projectile_released",
+          "start_frame": 374,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 389,
+          "launch_frame": 390,
+          "projectile": "projectile_magic_ball"
+        },
+        {
+          "target_motion_lag": 1,
+          "stop": "first_projectile_released",
+          "start_frame": 374,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 389,
+          "launch_frame": 390,
+          "projectile": "projectile_magic_ball"
+        }
+      ],
+      "conditions": [
+        "default_mode_no_external_speed_range_targetability_or_animation_modifiers",
+        "eligible_receiver_survives_to_release_and_is_selectable",
+        "no_replacement_skill_or_passive_attack_proc"
+      ]
+    }
+  },
+  {
+    "request": {
+      "description": "特米米 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_411_tomimi",
+          "elite": 2,
+          "level": 80,
+          "potential": 6,
+          "skill": 1,
+          "module": null,
+          "module_level": null,
+          "skill_level": 10
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_411_tomimi",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": false
+    },
+    "status": "conditional_projection",
+    "stage": "5-9",
+    "deployment": {
+      "operator_id": "char_411_tomimi",
+      "row": 5,
+      "col": 5,
+      "direction": "UP",
+      "frame": 270,
+      "first_affordable_frame": 270,
+      "frames_after_first_affordable": 0,
+      "continuously_affordable_since_frame": 270,
+      "protection_end_exclusive": 300
+    },
+    "range": {
+      "frame": 372,
+      "instance_id": "w0-f0-a0-n0",
+      "earlier_tracks_complete": true
+    },
+    "first_attack": {
+      "status": "conditional_first_arts_projectile",
+      "ability": "RangedAttack",
+      "first_idle_frame": 302,
+      "search_period_frames": 3,
+      "animation_seconds_at_key": 0.5999994277954102,
+      "ticks_to_key": 18,
+      "scenarios": [
+        {
+          "target_motion_lag": 0,
+          "stop": "first_projectile_released",
+          "start_frame": 374,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 391,
+          "launch_frame": 392,
+          "projectile": "projectile_chr_tomimi"
+        },
+        {
+          "target_motion_lag": 1,
+          "stop": "first_projectile_released",
+          "start_frame": 374,
+          "target": "w0-f0-a0-n0",
+          "baked_event_frame": 391,
+          "launch_frame": 392,
+          "projectile": "projectile_chr_tomimi"
+        }
+      ],
+      "conditions": [
+        "default_mode_no_external_speed_range_targetability_or_animation_modifiers",
+        "eligible_receiver_survives_to_release_and_is_selectable",
+        "no_replacement_skill_or_passive_attack_proc"
+      ]
+    }
+  },
+  {
+    "request": {
+      "description": "阿米娅 5-9 普通首发",
+      "stage_id": "main_05-09",
+      "squad": [
+        {
+          "operator_id": "char_002_amiya",
+          "elite": 2,
+          "level": 80,
+          "potential": 6,
+          "skill": 1,
+          "module": null,
+          "module_level": null,
+          "skill_level": 10
+        }
+      ],
+      "clock": {
+        "fragment_start_frame": 90,
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave"
+      },
+      "actions": [
+        {
+          "when": "first_affordable",
+          "operator_id": "char_002_amiya",
+          "row": 5,
+          "col": 5,
+          "direction": "UP"
+        }
+      ],
+      "end_frame": 580,
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "track_attack_range": true,
+      "track_ordinary_attack": true,
+      "track_damage": false
+    },
+    "status": "conditional_projection",
+    "stage": "5-9",
+    "deployment": {
+      "operator_id": "char_002_amiya",
+      "row": 5,
+      "col": 5,
+      "direction": "UP",
+      "frame": 240,
+      "first_affordable_frame": 240,
+      "frames_after_first_affordable": 0,
+      "continuously_affordable_since_frame": 240,
+      "protection_end_exclusive": 270
+    },
+    "range": {
+      "frame": 372,
+      "instance_id": "w0-f0-a0-n0",
+      "earlier_tracks_complete": true
+    },
+    "first_attack": {
+      "status": "unresolved",
+      "reason": "unreviewed_ordinary_ability",
+      "ability": "MultiRangedAttack"
+    }
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "scope": "CN 78.0 static base path; no game or native instructions executed",
+  "bundles": {
+    "charpack/char_180_amgoat.ab": "d553bc74d94566370faf7f01134322a2c10606ab518c9fa27abadb713c7687dc",
+    "battle/enm_pfb_base_0.ab": "91ed145302bc579e3b8f04cd6878a3ca6fc0d5be2ae59fc9a1bbf5988cf5127f",
+    "battle/prefabs/[uc]projectiles.ab": "73bb1de46e23fd391460f644d776de8a366110950e607f0322284b147b61a45c"
+  },
+  "attacks": [
+    {
+      "owner": "char_180_amgoat",
+      "root_component": "-9088785073334467613",
+      "mode": "Default",
+      "attack_component": "8315418237007152099",
+      "projectile_key": "projectile_amgoat",
+      "attack": {
+        "_waitForAttackEvent": 1,
+        "_waitForProjectileInvalid": 0,
+        "_notClearProjectileWhenCastEnd": 0
+      },
+      "variants": {
+        "projectile_amgoat": {
+          "component": "-6157784580918345756",
+          "_managedBySource": 0,
+          "_stopWhenSourceInvalid": 0,
+          "_alwaysHitTraceTargetInTheEnd": 1,
+          "_alwaysHitTraceTargetWhenReached": 0,
+          "_alwaysReachInTheEnd": 0
+        },
+        "projectile_amgoat_logic": {
+          "component": "752421847690913729",
+          "_managedBySource": 0,
+          "_stopWhenSourceInvalid": 0,
+          "_alwaysHitTraceTargetInTheEnd": 1,
+          "_alwaysHitTraceTargetWhenReached": 0,
+          "_alwaysReachInTheEnd": 0
+        }
+      }
+    },
+    {
+      "owner": "char_180_amgoat",
+      "root_component": "-9088785073334467613",
+      "mode": "S3",
+      "attack_component": "-4554450963658849309",
+      "projectile_key": "projectile_amgoat_s3",
+      "attack": {
+        "_waitForAttackEvent": 1,
+        "_waitForProjectileInvalid": 0,
+        "_notClearProjectileWhenCastEnd": 0
+      },
+      "variants": {
+        "projectile_amgoat_s3": {
+          "component": "8183958927812605950",
+          "_managedBySource": 0,
+          "_stopWhenSourceInvalid": 0,
+          "_alwaysHitTraceTargetInTheEnd": 1,
+          "_alwaysHitTraceTargetWhenReached": 0,
+          "_alwaysReachInTheEnd": 0
+        },
+        "projectile_amgoat_s3_logic": {
+          "component": "4450274706545577792",
+          "_managedBySource": 0,
+          "_stopWhenSourceInvalid": 0,
+          "_alwaysHitTraceTargetInTheEnd": 1,
+          "_alwaysHitTraceTargetWhenReached": 0,
+          "_alwaysReachInTheEnd": 0
+        }
+      }
+    },
+    {
+      "owner": "enemy_1003_ncbow",
+      "root_component": "-5684249958478128563",
+      "mode": "Default",
+      "attack_component": "1607977390229740109",
+      "projectile_key": "projectile_crossbow",
+      "attack": {
+        "_waitForAttackEvent": 1,
+        "_waitForProjectileInvalid": 0,
+        "_notClearProjectileWhenCastEnd": 0
+      },
+      "variants": {
+        "projectile_crossbow": {
+          "component": "5238304719443313584",
+          "_managedBySource": 0,
+          "_stopWhenSourceInvalid": 0,
+          "_alwaysHitTraceTargetInTheEnd": 1,
+          "_alwaysHitTraceTargetWhenReached": 0,
+          "_alwaysReachInTheEnd": 0
+        },
+        "projectile_crossbow_logic": {
+          "component": "5817916136774037088",
+          "_managedBySource": 0,
+          "_stopWhenSourceInvalid": 0,
+          "_alwaysHitTraceTargetInTheEnd": 1,
+          "_alwaysHitTraceTargetWhenReached": 0,
+          "_alwaysReachInTheEnd": 0
+        }
+      }
+    }
+  ],
+  "slots": {
+    "Projectile.OnProjectileStop": 53,
+    "RangedAttack.ClearProjectile": 67,
+    "SimpleProjectile.get_stopWhenSourceInvalid": 42,
+    "Projectile.ExtraCheckToFinish": 46,
+    "SimpleProjectile.get_alwaysHitTraceTargetInTheEnd": 43,
+    "SimpleProjectile.get_alwaysReachInTheEnd": 45
+  },
+  "instructions": {
+    "0x2e5284c": "ldrb w8, [x19, #0x22c]",
+    "0x2e52850": "cbz w8, #0x2e52888",
+    "0x2e52854": "ldrb w8, [x19, #0x22d]",
+    "0x2e52858": "cbnz w8, #0x2e52888",
+    "0x2e5287c": "ldr x9, [x8, #0x570]",
+    "0x2e52884": "blr x9",
+    "0x2e57130": "bl #0x284a650",
+    "0x284a6b4": "b #0x2848210",
+    "0x284b540": "ldr x9, [x8, #0x3e0]",
+    "0x284b54c": "tbz w0, #0, #0x284b5a8",
+    "0x284b558": "ldp x0, x1, [x20, #0xf8]",
+    "0x284b564": "tbnz w0, #0, #0x284b5a8",
+    "0x284b580": "ldr x9, [x8, #0x420]",
+    "0x284b58c": "tbz w0, #0, #0x284b5a8",
+    "0x284b5a4": "b #0x2848210",
+    "0x284826c": "cbz w8, #0x284827c",
+    "0x2848280": "strb w8, [x19, #0xa4]",
+    "0x28482a4": "ldr x9, [x8, #0x490]",
+    "0x2847e48": "ldrb w8, [x19, #0xa5]",
+    "0x2847e50": "cbnz w8, #0x2847eb4",
+    "0x2847e6c": "ldr x9, [x8, #0x3f0]",
+    "0x2847e78": "tbz w0, #0, #0x2847e84",
+    "0x2847e80": "bl #0x2858ffc",
+    "0x2847e9c": "ldr x9, [x8, #0x410]",
+    "0x2847ea8": "tbz w0, #0, #0x2847eb4",
+    "0x2847eb0": "bl #0x28590b4",
+    "0x2859064": "cbnz w8, #0x28590a8",
+    "0x285907c": "tbz w0, #0, #0x28590a8",
+    "0x2859088": "strb w8, [x19, #0xa7]",
+    "0x285909c": "mov w2, #1",
+    "0x28590a4": "b #0x2848fc4",
+    "0x284bb0c": "bl #0x2849788",
+    "0x284bb54": "tbz w0, #0, #0x284bb74",
+    "0x284bb70": "bl #0x267ceb0",
+    "0x284bb88": "bl #0x284986c"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "request": "post-cap-request.json",
+  "request_sha256": "91bcf0ef98709f57dd81cb6f7986a19a95029b1df54b1fc6fc094cbda58573af",
+  "ordinary_drone_volleys": [
+    {
+      "launch": 4341,
+      "launch_mode": "Default",
+      "normal": 3,
+      "extra": 0,
+      "impacts": [
+        {
+          "frame": 4347,
+          "source_mode": "S3",
+          "upper_after_q32": 35785023511053
+        },
+        {
+          "frame": 4348,
+          "source_mode": "S3",
+          "upper_after_q32": 8022006484908
+        }
+      ]
+    },
+    {
+      "launch": 4467,
+      "launch_mode": "Default",
+      "normal": 3,
+      "extra": 0,
+      "impacts": [
+        {
+          "frame": 4473,
+          "source_mode": "Default",
+          "upper_after_q32": 0
+        }
+      ]
+    }
+  ],
+  "observed_lin_buttons": [
+    {
+      "frame": 5813,
+      "before": 50,
+      "observed_outcome": "begin_animation",
+      "before_without_hit_talent": 18,
+      "skill_timing_condition": "observed_begin_requires_reachable_full_sp",
+      "outcome": "begin_animation",
+      "cast_frame": 5820,
+      "mode_buff_frame": 5821,
+      "scheduled_end": 6722,
+      "after": 50
+    }
+  ],
+  "joint_sp_checks": {
+    "through_frame": 5730,
+    "pending": null,
+    "checked": []
+  },
+  "joint_activations": [
+    1964,
+    4575
+  ],
+  "joint_active_through": 5256,
+  "shared_enemy_life_through": 4888,
+  "scope": "技力状态数统计包含数值和计时余量，不是随机事件条数或概率。后续设备与敌人命中的条件投影须与共同生命轨迹合并核验。"
+}

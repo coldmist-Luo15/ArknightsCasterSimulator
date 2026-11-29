@@ -1,0 +1,294 @@
+{
+  "scene_model": "caster_combat",
+  "stage_id": "level_recalrune_01-03",
+  "squad": [
+    {
+      "operator_id": "char_1046_sbell2",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_4141_marcil",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "skill": 3,
+      "module": "D"
+    },
+    {
+      "operator_id": "char_4229_aphris",
+      "skill": 3,
+      "module": "uniequip_002_aphris",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "frame": 721,
+      "operator_id": "char_1046_sbell2",
+      "row": 5,
+      "col": 6,
+      "direction": "RIGHT"
+    },
+    {
+      "frame": 970,
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill"
+    },
+    {
+      "frame": 2030,
+      "operator_id": "char_1046_sbell2",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 2861,
+      "operator_id": "char_1038_whitw2",
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 3035,
+      "operator_id": "char_180_amgoat",
+      "row": 3,
+      "col": 8,
+      "direction": "UP"
+    },
+    {
+      "frame": 3261,
+      "operator_id": "char_180_amgoat",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 3280,
+      "operator_id": "char_1038_whitw2",
+      "kind": "skill"
+    },
+    {
+      "frame": 3400,
+      "operator_id": "char_213_mostma",
+      "row": 2,
+      "col": 5,
+      "direction": "UP"
+    },
+    {
+      "frame": 4060,
+      "operator_id": "char_213_mostma",
+      "kind": "skill"
+    },
+    {
+      "frame": 4465,
+      "operator_id": "char_4229_aphris",
+      "row": 3,
+      "col": 8,
+      "direction": "UP"
+    },
+    {
+      "frame": 4600,
+      "operator_id": "char_4141_marcil",
+      "row": 4,
+      "col": 8,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 4710,
+      "operator_id": "char_4229_aphris",
+      "kind": "skill"
+    },
+    {
+      "frame": 4720,
+      "operator_id": "char_4229_aphris",
+      "row": 5,
+      "col": 8,
+      "direction": "LEFT",
+      "kind": "relay_deploy",
+      "relay": "a"
+    },
+    {
+      "frame": 4730,
+      "operator_id": "char_4229_aphris",
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN",
+      "kind": "relay_deploy",
+      "relay": "b"
+    },
+    {
+      "frame": 4740,
+      "operator_id": "char_4229_aphris",
+      "row": 3,
+      "col": 6,
+      "direction": "LEFT",
+      "kind": "relay_deploy",
+      "relay": "c"
+    },
+    {
+      "frame": 4855,
+      "operator_id": "char_4141_marcil",
+      "kind": "skill"
+    },
+    {
+      "frame": 4943,
+      "operator_id": "char_213_mostma",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 5450,
+      "operator_id": "char_4141_marcil",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 5451,
+      "operator_id": "char_4133_logos",
+      "row": 4,
+      "col": 8,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 5910,
+      "operator_id": "char_4133_logos",
+      "kind": "skill"
+    },
+    {
+      "frame": 6320,
+      "operator_id": "char_1038_whitw2",
+      "kind": "skill"
+    },
+    {
+      "frame": 6872,
+      "operator_id": "trap_006_antidr",
+      "direction": "LEFT",
+      "row": 5,
+      "col": 6
+    },
+    {
+      "frame": 6931,
+      "operator_id": "char_1046_sbell2",
+      "direction": "LEFT",
+      "row": 4,
+      "col": 8
+    },
+    {
+      "frame": 6966,
+      "operator_id": "char_1038_whitw2",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 7011,
+      "operator_id": "char_180_amgoat",
+      "direction": "DOWN",
+      "row": 5,
+      "col": 10
+    },
+    {
+      "frame": 7312,
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill"
+    },
+    {
+      "frame": 7637,
+      "operator_id": "char_180_amgoat",
+      "kind": "skill"
+    },
+    {
+      "frame": 8409,
+      "operator_id": "char_213_mostma",
+      "direction": "RIGHT",
+      "row": 5,
+      "col": 10
+    },
+    {
+      "frame": 8811,
+      "operator_id": "char_4141_marcil",
+      "direction": "LEFT",
+      "row": 3,
+      "col": 8
+    },
+    {
+      "frame": 8848,
+      "operator_id": "char_4141_marcil",
+      "kind": "skill"
+    },
+    {
+      "frame": 9067,
+      "operator_id": "char_213_mostma",
+      "kind": "skill"
+    },
+    {
+      "frame": 10190,
+      "operator_id": "char_4229_aphris",
+      "direction": "UP",
+      "row": 3,
+      "col": 8
+    },
+    {
+      "frame": 10430,
+      "operator_id": "char_4133_logos",
+      "direction": "LEFT",
+      "row": 4,
+      "col": 8
+    },
+    {
+      "frame": 10470,
+      "operator_id": "char_4229_aphris",
+      "kind": "skill"
+    },
+    {
+      "frame": 10475,
+      "operator_id": "char_4229_aphris",
+      "direction": "LEFT",
+      "row": 5,
+      "col": 8,
+      "kind": "relay_deploy",
+      "relay": "a"
+    },
+    {
+      "frame": 10892,
+      "operator_id": "char_4133_logos",
+      "kind": "skill"
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave"
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "recal_rune_ids": [
+    "base",
+    "token_build_b",
+    "enemy_speed_b",
+    "enemy_silenceImmue_a",
+    "emppnt_level_up_2",
+    "airforce_frost_2",
+    "airforce_lazerd_2",
+    "char_respawntime_2",
+    "tyokai_immue_3",
+    "enemy_attri_atk_2",
+    "defdrn_up_2",
+    "emppnt_more_2",
+    "global_squadnum_2",
+    "char_exclude_tavasn_3"
+  ],
+  "battle_random_seed": 1073960580,
+  "map_random_seed": 928279141
+}

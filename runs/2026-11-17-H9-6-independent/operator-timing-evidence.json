@@ -1,0 +1,3217 @@
+{
+  "scope": "configuration and animation evidence, not a complete executable transition model",
+  "logic_fps": 30,
+  "game_runtime_validated": false,
+  "sources": [
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\input\\stone.json",
+      "sha256": "8c1988eea4b25dd088b5acecfc651d99c757974a32f10df2178c2d62b61e517e"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\request.json",
+      "sha256": "2cdf3bffb7a9249d358563774463919f03c3ab2c54e6e7592c4b224022ca5022"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\input\\relevant_buffs.json",
+      "sha256": "e874f32a6c55898a2b8bdf037226c55a7ed3b2022b3c6baddcead1cdafcde465"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\unity-tokens\\004-btl_pfb_tokens_4.ab.jsonl",
+      "sha256": "4ae798bea88c4b45de072b4ecc4f56b79e754884998f5dabd095b3a55b83efb3"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\unity-operators\\001-char_4217_makoto.ab.jsonl",
+      "sha256": "00ee463974083e744be5c540893f3e88b5e88c06e62a1c4e2d0594d8ed1150ea"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\unity-official-operators\\003-char_4217_makoto.ab.jsonl",
+      "sha256": "58a293b6e7a5b9a88574b66b12a038a78803469b9f5be29aab87ccb9809c74d5"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\spine-runtime\\token-stone-events.json",
+      "sha256": "e3e6dbe0b5edcc248c2a849f734ce59334d1e67e352caf2c9e37e5b1c4d62c8c"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\spine-runtime\\makoto-9132775026648258679.events.json",
+      "sha256": "5b1a9b177ca9dfb9f0899ba8747aec3ac3189bd12518ee46bd984005fcdb553a"
+    },
+    {
+      "path": "runs\\2026-11-17-H9-6-independent\\official-operator-assets\\manifest.json",
+      "sha256": "efd29b7e91bee8484727b7fca4186a4de30dbfc0b9de3aea9f2ba5a02fcb8677"
+    }
+  ],
+  "token_card": {
+    "token_id": "token_10064_wang_stone1",
+    "base_cooldown_seconds": 2,
+    "cooldown_frames": 60,
+    "base_cost": 3,
+    "module_cost_addition": -1.0,
+    "cost_after_selected_module": 2.0,
+    "card_policy": "DEFAULT",
+    "prefab": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5811277307054023192
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -795855429403065218
+      },
+      "m_Name": "",
+      "_animator": {
+        "m_FileID": 0,
+        "m_PathID": -8422643847109254632
+      },
+      "_modes": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -8038923822216486376
+        }
+      ],
+      "_commonAbilities": [],
+      "_uiMountPoint": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_effectTransform": {
+        "m_FileID": 0,
+        "m_PathID": -800588336871546344
+      },
+      "_shadow": {
+        "m_FileID": 0,
+        "m_PathID": 4023152236815606296
+      },
+      "_defaultBodyColor": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "_hideShadowOnRecycle": 0,
+      "_overrideGraphicBound": -1.0,
+      "_hudPluginReplacePairs": [],
+      "_showDebugName": 0,
+      "_skinHolder": {
+        "m_FileID": 0,
+        "m_PathID": 2925717288511234584
+      },
+      "_motionMode": 0,
+      "_blockMode": 0,
+      "_ignoreBlockMode": 0,
+      "_isFixedRotation": 0,
+      "_occupiedRemainingCharacterCnt": 0,
+      "_useRealBornTimeFromAnim": 1,
+      "_buildCondition": {
+        "buildableType": 3,
+        "isTryingOverlapCharacater": 0,
+        "needSpecifyDirection": 0,
+        "limitByHostAttackRange": 0,
+        "limitByHostAbilityRange": 0,
+        "canNotBuildInHostAttackRange": 0,
+        "abilityName": "",
+        "tileKey": "",
+        "extraBuildConditionArray": {
+          "SerializedState": "null",
+          "SerializedObjectReferences": []
+        },
+        "advancedBuildableMask": 1,
+        "overlapOptions": {
+          "_verifySourceId": 0,
+          "_verifySourceIds": [],
+          "_verifySourceProfession": 0,
+          "_verifySourceProfessions": 0,
+          "_isAllConditionOR": 1,
+          "_overlapPriority": 0,
+          "_changeTargetGraphicColor": 0,
+          "_excludeSourceId": 0,
+          "_excludeSourceIds": [],
+          "_verifySourceTargetTokenRelationship": 0
+        },
+        "excludeNoTargetTile": 0,
+        "extraLocateRange": "",
+        "checkManuallyBuildableType": 0,
+        "manuallyBuildableType": 0,
+        "_excludeOccupiedByWalkEnemy": 1,
+        "allowWalkEnemyInHostRange": 0,
+        "_checkUpdateBuildable": 0
+      },
+      "_traitAbility": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_withdrawCostRecoverRatio": 0.5,
+      "_maxWithdrawCostRatioOfRawCost": 1.0,
+      "_directionTransform": {
+        "m_FileID": 0,
+        "m_PathID": -6870190183096950248
+      },
+      "_directionIndicator": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_startEffect": "token_wang_birth_01_buff",
+      "_deadEffect": "",
+      "_playStartVocal": 1,
+      "_showDeadTweenColor": 1,
+      "_useSpecificDeadAnim": 0,
+      "_onlyPlayStartEffectOnce": 0,
+      "_dontMoveCameraWhenFocus": 0,
+      "_disableCharInfoPanel": 0,
+      "_disableRotateWhenDead": 0,
+      "_disableSetDirectionWhenDummy": 0,
+      "_clearProjectileWhenDead": 0,
+      "_useIdForAudioSignalMask": 3,
+      "_skipBornAudioOnMoveLikeRespawnSelf": 0,
+      "_preprocessData": 0,
+      "_disableClickCharacterInfo": 0,
+      "_skillUiFollowHeadPint": 0,
+      "m_overrideBornTime": -1.0,
+      "_sideType": 1,
+      "_category": 2,
+      "_cardPolicy": 0,
+      "_alwaysShowHp": 0,
+      "_alwaysHideHp": 0,
+      "_alwaysHideSp": 0,
+      "_forceUseAllyHud": 0,
+      "_rewriteTileOptions": 0,
+      "_rewriteTileHeightTypeOnMode": 0,
+      "_rewriteTileHeightTypeOnModeBySelf": 1,
+      "_ignoreBlockAnyRoutes": 0,
+      "_setTileGraphicDirtyWhenSwitchMode": 0,
+      "_hideTileOptions": 0,
+      "_isInfinity": 0,
+      "_ignoreExcludeFromBattle": 0,
+      "_notShowInDeck": 0,
+      "_asRewardCardInLegionMode": 0,
+      "_rechargeOnlyOnce": 0,
+      "_willBuildOverlapBuffSource": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_assignDirectionToBBWhenTryingOverlap": 0,
+      "_updateCardStateAfterOverlapLikeSpawn": 0,
+      "_newCardStateAfterOverlapLikeSpawn": 3,
+      "_tokenCanBeOverlapDontAddTileBuff": 0
+    },
+    "resolved_stock_and_deploy_limits": null,
+    "limits_gap": "Need talent/potential/card-attribute pipeline; component tests supply explicit limits."
+  },
+  "token_animation": {
+    "spineVersion": "3.8.99",
+    "skeletonSha256": "83cbb7cb0a3384623a43ab020cdc5163abca83fda2f349a351fd54f812075526",
+    "runtimeSha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+    "scope": "serialized animation durations and events; not native animation update semantics",
+    "animations": [
+      {
+        "name": "Attack",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0.1666666716337204,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Default",
+        "duration": 0,
+        "events": []
+      },
+      {
+        "name": "Idle",
+        "duration": 1.6666666269302368,
+        "events": []
+      },
+      {
+        "name": "Start",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0.10000000149011612,
+            "name": "OnStart",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      }
+    ]
+  },
+  "makoto_animations": {
+    "spineVersion": "3.8.99",
+    "skeletonSha256": "e15e15d5eca0f223d5327a808bc147de71dab88ec7c5e42c6666aaf9621f374e",
+    "runtimeSha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+    "scope": "serialized animation durations and events; not native animation update semantics",
+    "animations": [
+      {
+        "name": "Attack_A",
+        "duration": 1.2000000476837158,
+        "events": [
+          {
+            "time": 0.5333333611488342,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Attack_B",
+        "duration": 1.2000000476837158,
+        "events": [
+          {
+            "time": 0.5333333611488342,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Default",
+        "duration": 0,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_1_Attack",
+        "duration": 1.7999999523162842,
+        "events": [
+          {
+            "time": 0.800000011920929,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Doll_Skill_1_Die",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_1_Idle",
+        "duration": 2,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_1_Stun",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_1_SwitchIn",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_1_SwitchOut",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_2_Die",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_2_Loop",
+        "duration": 2,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_2_Stun",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_2_SwitchIn",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_2_SwitchOut",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P1_Attack_A",
+        "duration": 1.7999999523162842,
+        "events": [
+          {
+            "time": 0.800000011920929,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Doll_Skill_3_P1_Attack_B",
+        "duration": 1.7999999523162842,
+        "events": [
+          {
+            "time": 0.800000011920929,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Doll_Skill_3_P1_Idle",
+        "duration": 2,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P1_Stun",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P1_SwitchIn",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P1_SwitchOut",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P1toP2_ChangeBegin",
+        "duration": 0.5,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P1toP2_ChangeEnd",
+        "duration": 1,
+        "events": [
+          {
+            "time": 0.800000011920929,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Doll_Skill_3_P2_Die",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P2_Loop",
+        "duration": 2,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P2_Stun",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Doll_Skill_3_P2_SwitchOut",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "Idle",
+        "duration": 12,
+        "events": []
+      },
+      {
+        "name": "Skill_AllOutAttack_End",
+        "duration": 1.4333332777023315,
+        "events": [
+          {
+            "time": 0.13333334028720856,
+            "name": "OnAttack",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Skill_AllOutAttack_Loop",
+        "duration": 0.1666666716337204,
+        "events": []
+      },
+      {
+        "name": "Start",
+        "duration": 1,
+        "events": [
+          {
+            "time": 0.3333333432674408,
+            "name": "OnStart",
+            "intValue": 0,
+            "floatValue": 0,
+            "stringValue": ""
+          }
+        ]
+      },
+      {
+        "name": "Stun",
+        "duration": 1,
+        "events": []
+      },
+      {
+        "name": "SwitchOut",
+        "duration": 1,
+        "events": []
+      }
+    ]
+  },
+  "enum_bindings": {
+    "AbnormalFlag": {
+      "STUNNED": {
+        "value": 0,
+        "metadata_offset": 21124708,
+        "byte": 0
+      },
+      "SP_RECOVER_STOPPED": {
+        "value": 1,
+        "metadata_offset": 21124709,
+        "byte": 2
+      },
+      "TARGET_FREE": {
+        "value": 2,
+        "metadata_offset": 21124710,
+        "byte": 4
+      },
+      "BLOCK_FREE": {
+        "value": 3,
+        "metadata_offset": 21124711,
+        "byte": 6
+      },
+      "HIDDEN": {
+        "value": 4,
+        "metadata_offset": 21124712,
+        "byte": 8
+      },
+      "INVINCIBLE": {
+        "value": 5,
+        "metadata_offset": 21124713,
+        "byte": 10
+      },
+      "UNDEADABLE": {
+        "value": 6,
+        "metadata_offset": 21124714,
+        "byte": 12
+      },
+      "HEAL_FREE": {
+        "value": 7,
+        "metadata_offset": 21124715,
+        "byte": 14
+      },
+      "UNBALANCE_IMMUNE": {
+        "value": 8,
+        "metadata_offset": 21124716,
+        "byte": 16
+      },
+      "INVISIBLE": {
+        "value": 9,
+        "metadata_offset": 21124717,
+        "byte": 18
+      },
+      "UNUSED_PLACEHOLDER_2": {
+        "value": 14,
+        "metadata_offset": 21124718,
+        "byte": 28
+      },
+      "ALLY_TARGET_FREE": {
+        "value": 15,
+        "metadata_offset": 21124719,
+        "byte": 30
+      },
+      "UNUSED_PLACEHOLDER_1": {
+        "value": 10,
+        "metadata_offset": 21124720,
+        "byte": 20
+      },
+      "DISARMED": {
+        "value": 11,
+        "metadata_offset": 21124721,
+        "byte": 22
+      },
+      "SILENCED": {
+        "value": 12,
+        "metadata_offset": 21124722,
+        "byte": 24
+      },
+      "UNMOVABLE": {
+        "value": 13,
+        "metadata_offset": 21124723,
+        "byte": 26
+      },
+      "FROZEN": {
+        "value": 16,
+        "metadata_offset": 21124724,
+        "byte": 32
+      },
+      "CAMOUFLAGE": {
+        "value": 17,
+        "metadata_offset": 21124725,
+        "byte": 34
+      },
+      "FORCE_DISARMED": {
+        "value": 18,
+        "metadata_offset": 21124726,
+        "byte": 36
+      },
+      "STUNNED_NO_AMPLIFY_DAMAGE": {
+        "value": 19,
+        "metadata_offset": 21124727,
+        "byte": 38
+      },
+      "DISABLE_COMBAT": {
+        "value": 20,
+        "metadata_offset": 21124728,
+        "byte": 40
+      },
+      "ELEMENT_FREE_ALL": {
+        "value": 21,
+        "metadata_offset": 21124729,
+        "byte": 42
+      },
+      "UNMOVABLE_PRIVATE": {
+        "value": 22,
+        "metadata_offset": 21124730,
+        "byte": 44
+      },
+      "COLD": {
+        "value": 23,
+        "metadata_offset": 21124731,
+        "byte": 46
+      },
+      "SKILL_NOT_ACTIVATABLE": {
+        "value": 24,
+        "metadata_offset": 21124732,
+        "byte": 48
+      },
+      "LEVITATE": {
+        "value": 25,
+        "metadata_offset": 21124733,
+        "byte": 50
+      },
+      "DURANCE": {
+        "value": 26,
+        "metadata_offset": 21124734,
+        "byte": 52
+      },
+      "NOT_WITHDRAWABLE": {
+        "value": 27,
+        "metadata_offset": 21124735,
+        "byte": 54
+      },
+      "OUT_OF_GROUND": {
+        "value": 28,
+        "metadata_offset": 21124736,
+        "byte": 56
+      },
+      "SP_MODIFY_STOPPED": {
+        "value": 29,
+        "metadata_offset": 21124737,
+        "byte": 58
+      },
+      "ANTI_STATUS_RESISTABLE": {
+        "value": 30,
+        "metadata_offset": 21124738,
+        "byte": 60
+      },
+      "DISARMED_COMBAT": {
+        "value": 31,
+        "metadata_offset": 21124739,
+        "byte": 62
+      },
+      "TOWER_TARGET_FREE": {
+        "value": 32,
+        "metadata_offset": 21124740,
+        "byte": 64
+      },
+      "FEARED": {
+        "value": 33,
+        "metadata_offset": 21124741,
+        "byte": 66
+      },
+      "SKILL_ACTIVABLE_IN_ABNORMAL": {
+        "value": 34,
+        "metadata_offset": 21124742,
+        "byte": 68
+      },
+      "MOTION_TARGET_FREE": {
+        "value": 35,
+        "metadata_offset": 21124743,
+        "byte": 70
+      },
+      "FORCE_LEVITATE": {
+        "value": 36,
+        "metadata_offset": 21124744,
+        "byte": 72
+      },
+      "BUFF_ADD_CAN_BE_CANCELED_IF_DEFENSE": {
+        "value": 37,
+        "metadata_offset": 21124745,
+        "byte": 74
+      },
+      "DEFENSE_BUFF_ADD_IF_CANCELABLE_BUFF": {
+        "value": 38,
+        "metadata_offset": 21124746,
+        "byte": 76
+      },
+      "PALSY": {
+        "value": 39,
+        "metadata_offset": 21124747,
+        "byte": 78
+      },
+      "PALSYING": {
+        "value": 40,
+        "metadata_offset": 21124748,
+        "byte": 80
+      },
+      "ATTRACTED": {
+        "value": 41,
+        "metadata_offset": 21124749,
+        "byte": 82
+      },
+      "FEARED_PRIVATE": {
+        "value": 42,
+        "metadata_offset": 21124750,
+        "byte": 84
+      },
+      "DOZE": {
+        "value": 43,
+        "metadata_offset": 21124751,
+        "byte": 86
+      },
+      "TELEPORTED": {
+        "value": 44,
+        "metadata_offset": 21124752,
+        "byte": 88
+      },
+      "GROUND_BOUND": {
+        "value": 45,
+        "metadata_offset": 21124753,
+        "byte": 90
+      },
+      "E_NUM": {
+        "value": 46,
+        "metadata_offset": 21124754,
+        "byte": 92
+      }
+    },
+    "Ability.Event": {
+      "ON_ATTACHED": {
+        "value": 0,
+        "metadata_offset": 21022891,
+        "byte": 0
+      },
+      "ON_DETACHED": {
+        "value": 1,
+        "metadata_offset": 21022892,
+        "byte": 2
+      },
+      "ON_CAST_START": {
+        "value": 2,
+        "metadata_offset": 21022893,
+        "byte": 4
+      },
+      "ON_CAST_END": {
+        "value": 3,
+        "metadata_offset": 21022894,
+        "byte": 6
+      },
+      "ON_SPELL_ON": {
+        "value": 4,
+        "metadata_offset": 21022895,
+        "byte": 8
+      },
+      "ON_SPELL_END": {
+        "value": 5,
+        "metadata_offset": 21022896,
+        "byte": 10
+      },
+      "ON_ATTACK_FINISH": {
+        "value": 6,
+        "metadata_offset": 21022897,
+        "byte": 12
+      },
+      "ON_ATTACK_CHECK_POINT": {
+        "value": 7,
+        "metadata_offset": 21022898,
+        "byte": 14
+      },
+      "ON_OVERLOAD": {
+        "value": 8,
+        "metadata_offset": 21022899,
+        "byte": 16
+      }
+    }
+  },
+  "makoto_transitions": [
+    {
+      "name": "normal_to_s3_1",
+      "ability_order": [
+        5855105512771014181,
+        6906994981503159845,
+        -8683484900279857627
+      ],
+      "begin_flags": [
+        "INVINCIBLE",
+        "FORCE_DISARMED",
+        "SP_RECOVER_STOPPED",
+        "UNDEADABLE",
+        "HEAL_FREE",
+        "ALLY_TARGET_FREE",
+        "SKILL_NOT_ACTIVATABLE"
+      ],
+      "end_ability_animation": "Doll_Skill_3_P1_SwitchIn",
+      "delayed_buff_start_event": "ON_CAST_START",
+      "delayed_buff_seconds": 0.9900000095367432,
+      "delayed_buff_blackboard": [],
+      "on_delay_finish": "makoto_switchend -> ClearAllBuffs removes makoto_switchbegin",
+      "selected_prefab_nodes_equal_in_old_and_current_resource": true,
+      "nodes": {
+        "-5036944756814066139": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": -5036944756814066139,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 8029192276968132133
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -3703208971068511792
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_metadata": {
+              "namedAsAlias": "makoto[switch2stand_s3_1]",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_abilities": [
+              {
+                "m_FileID": 0,
+                "m_PathID": 5855105512771014181
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 6906994981503159845
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -8683484900279857627
+              }
+            ],
+            "_alwaysNext": 1,
+            "_forceNextIfCastFail": 0,
+            "_checkCanUseSubAbility": 0,
+            "_useLongestAbilityCooldown": 0,
+            "_fireCastStartEventWhenCast": 1,
+            "_stopMoveNextWhenNotCasting": 0,
+            "_alsoInterruptCurrentSubAbility": 0,
+            "_interruptableSubAbilityIndice": [],
+            "_alsoStopSubAbilityAffect": 1,
+            "_alsoResetSubAbilityCooldown": 1,
+            "_setDataExceptRedundance": 0,
+            "_interruptIfTargetDead": 0,
+            "_castToInputPosIfTargetInvalid": 0,
+            "_timeMode": 1,
+            "_updateCooldownAfterSubAbilitiesAttached": 1,
+            "_enableLoop": 0,
+            "_abilityLoopSettings": []
+          }
+        },
+        "5855105512771014181": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": 5855105512771014181,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -6730536548883313115
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -4234909118878081699
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_metadata": {
+              "namedAsAlias": "",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_waitForAttackEvent": 1,
+            "_interuptIfTargetDead": 0,
+            "_resetCdStrategy": 1,
+            "_buffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": [
+                    5,
+                    18,
+                    1,
+                    6,
+                    7,
+                    15,
+                    24
+                  ],
+                  "abnormalImmunes": [
+                    0,
+                    16,
+                    19
+                  ],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [
+                    0
+                  ],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_switchbegin",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_switchbegin",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 2,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              }
+            ],
+            "_waitForCasting": 0,
+            "_updateLifetimeWhenSpellStart": 0,
+            "_preDelay": 0.0,
+            "_escapeTime": 0.0,
+            "_checkBuffEarlyFinish": 0,
+            "_passiveBuffs": [],
+            "_ignoreInfiniteBuffCooldown": 0,
+            "_enableUpdateCooldown": 0
+          }
+        },
+        "6906994981503159845": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": 6906994981503159845,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -4906301653197664731
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": 2702927552840241462
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 2233465397890043429
+            },
+            "_metadata": {
+              "namedAsAlias": "",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_waitForAttackEvent": 0,
+            "_interuptIfTargetDead": 0,
+            "_resetCdStrategy": 1,
+            "_selectTargetSource": 1,
+            "_selectTargetTiming": 0,
+            "_timeMode": 1,
+            "_alwaysIncludeTarget": 1,
+            "_allowNoTarget": 0,
+            "_animKey": "SwitchOut",
+            "_endAnimKey": "",
+            "_downAnimKey": "",
+            "_downEndAnimKey": "",
+            "_upAnimKey": "",
+            "_upEndAnimKey": "",
+            "_cooldown": 0.0,
+            "_cooldownKey": "duration",
+            "_preDelay": 0.0,
+            "_escapeTime": 0.0,
+            "_faceToTarget": 0,
+            "_faceToDefault": 0,
+            "_faceToFront": 1,
+            "_faceToFirstCastTarget": 0,
+            "_checkFaceToFirstCastTargetDownAttack": 0,
+            "_forceFaceToDirection": 0,
+            "_activeBuffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_switch[heal]",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "HealViaMaxHpRatio",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 0,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [
+                  {
+                    "key": "hp_ratio",
+                    "value": 1.0,
+                    "valueStr": ""
+                  }
+                ],
+                "enableInitDirectionFromSource": 0
+              }
+            ],
+            "_maxAnimScale": 1.0,
+            "_onlyPlayEndAnimWhenIsLastAbility": 0,
+            "_ignorePalsyInterrupt": 0,
+            "_affectedBySlowDown": 1,
+            "_actions": {
+              "SerializedState": "null",
+              "SerializedObjectReferences": []
+            }
+          }
+        },
+        "-8683484900279857627": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": -8683484900279857627,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2797621942411447845
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": 2702927552840241462
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 2458496953478401573
+            },
+            "_metadata": {
+              "namedAsAlias": "",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_waitForAttackEvent": 1,
+            "_interuptIfTargetDead": 0,
+            "_resetCdStrategy": 1,
+            "_selectTargetSource": 1,
+            "_selectTargetTiming": 0,
+            "_timeMode": 1,
+            "_alwaysIncludeTarget": 1,
+            "_allowNoTarget": 0,
+            "_animKey": "Doll_Skill_3_P1_SwitchIn",
+            "_endAnimKey": "",
+            "_downAnimKey": "",
+            "_downEndAnimKey": "",
+            "_upAnimKey": "",
+            "_upEndAnimKey": "",
+            "_cooldown": 0.0,
+            "_cooldownKey": "duration",
+            "_preDelay": 0.0,
+            "_escapeTime": 0.0,
+            "_faceToTarget": 0,
+            "_faceToDefault": 0,
+            "_faceToFront": 1,
+            "_faceToFirstCastTarget": 0,
+            "_checkFaceToFirstCastTargetDownAttack": 0,
+            "_forceFaceToDirection": 0,
+            "_activeBuffs": [],
+            "_maxAnimScale": 1.0,
+            "_onlyPlayEndAnimWhenIsLastAbility": 0,
+            "_ignorePalsyInterrupt": 0,
+            "_affectedBySlowDown": 1,
+            "_actions": {
+              "SerializedState": "null",
+              "SerializedObjectReferences": []
+            }
+          }
+        },
+        "7342522337367739941": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": 7342522337367739941,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 2797621942411447845
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -8109327635834973011
+            },
+            "m_Name": "",
+            "_extraCondition": 0,
+            "_extraConditionTiming": 4,
+            "_maxTarget": 1,
+            "_loadMaxTargetFromBlackboard": 1,
+            "_runActionOnEvent": 2,
+            "_buffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_change_01",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_change_01_effect",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 1,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "",
+                "remainingTimeKey": "",
+                "lifeTime": 5.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              },
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_delayed_switchend",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_delayed_switchend",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 1,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "makoto_delayed_switchend_duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.9900000095367432,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              },
+              {
+                "attributes": {
+                  "abnormalFlags": [
+                    1
+                  ],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": [
+                    {
+                      "attributeType": 5,
+                      "formulaItem": 3,
+                      "value": 0.0,
+                      "loadFromBlackboard": 0,
+                      "fetchBaseValueFromSourceEntity": 0
+                    }
+                  ]
+                },
+                "buffKey": "makoto_stand[block_zero]",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "empty",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 2,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              },
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_s3_1_forbid_turn",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_s3_2_forbid_turn",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 1,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration_forbid_turn",
+                "remainingTimeKey": "",
+                "lifeTime": 1.2000000476837158,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              }
+            ],
+            "_onlyRunOnce": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "s3_1_to_s3_2",
+      "ability_order": [
+        -7833372326858338779,
+        179465160630914597,
+        -308551428170920411
+      ],
+      "begin_flags": [
+        "INVINCIBLE",
+        "FORCE_DISARMED",
+        "SP_RECOVER_STOPPED",
+        "UNDEADABLE",
+        "HEAL_FREE",
+        "ALLY_TARGET_FREE",
+        "SKILL_NOT_ACTIVATABLE"
+      ],
+      "end_ability_animation": "Doll_Skill_3_P1toP2_ChangeEnd",
+      "delayed_buff_start_event": "ON_CAST_START",
+      "delayed_buff_seconds": 0.9900000095367432,
+      "delayed_buff_blackboard": [
+        {
+          "key": "is_trans_to_s3_2",
+          "value": 1.0,
+          "valueStr": ""
+        }
+      ],
+      "on_delay_finish": "makoto_switchend -> ClearAllBuffs removes makoto_switchbegin",
+      "selected_prefab_nodes_equal_in_old_and_current_resource": true,
+      "nodes": {
+        "-7050887514664219099": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": -7050887514664219099,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -7055149265945702875
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -3703208971068511792
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_metadata": {
+              "namedAsAlias": "makoto[switch2stand_s3_2]",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_abilities": [
+              {
+                "m_FileID": 0,
+                "m_PathID": -7833372326858338779
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": 179465160630914597
+              },
+              {
+                "m_FileID": 0,
+                "m_PathID": -308551428170920411
+              }
+            ],
+            "_alwaysNext": 1,
+            "_forceNextIfCastFail": 0,
+            "_checkCanUseSubAbility": 0,
+            "_useLongestAbilityCooldown": 0,
+            "_fireCastStartEventWhenCast": 1,
+            "_stopMoveNextWhenNotCasting": 0,
+            "_alsoInterruptCurrentSubAbility": 0,
+            "_interruptableSubAbilityIndice": [],
+            "_alsoStopSubAbilityAffect": 1,
+            "_alsoResetSubAbilityCooldown": 1,
+            "_setDataExceptRedundance": 0,
+            "_interruptIfTargetDead": 0,
+            "_castToInputPosIfTargetInvalid": 0,
+            "_timeMode": 1,
+            "_updateCooldownAfterSubAbilitiesAttached": 1,
+            "_enableLoop": 0,
+            "_abilityLoopSettings": []
+          }
+        },
+        "-7833372326858338779": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": -7833372326858338779,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 5532198227210194469
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -4234909118878081699
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 0
+            },
+            "_metadata": {
+              "namedAsAlias": "",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_waitForAttackEvent": 1,
+            "_interuptIfTargetDead": 0,
+            "_resetCdStrategy": 1,
+            "_buffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": [
+                    5,
+                    18,
+                    1,
+                    6,
+                    7,
+                    15,
+                    24
+                  ],
+                  "abnormalImmunes": [
+                    0,
+                    16,
+                    19
+                  ],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [
+                    0
+                  ],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_switchbegin",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_switchbegin",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 2,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              },
+              {
+                "attributes": {
+                  "abnormalFlags": [
+                    1
+                  ],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_s3_2_mod_block_cnt",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_s3_2_mod_block_cnt",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 0,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              }
+            ],
+            "_waitForCasting": 0,
+            "_updateLifetimeWhenSpellStart": 0,
+            "_preDelay": 0.0,
+            "_escapeTime": 0.0,
+            "_checkBuffEarlyFinish": 0,
+            "_passiveBuffs": [],
+            "_ignoreInfiniteBuffCooldown": 0,
+            "_enableUpdateCooldown": 0
+          }
+        },
+        "179465160630914597": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": 179465160630914597,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": 7424539328466505253
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": 2702927552840241462
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": -9053050793722261979
+            },
+            "_metadata": {
+              "namedAsAlias": "",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_waitForAttackEvent": 0,
+            "_interuptIfTargetDead": 0,
+            "_resetCdStrategy": 1,
+            "_selectTargetSource": 1,
+            "_selectTargetTiming": 0,
+            "_timeMode": 1,
+            "_alwaysIncludeTarget": 1,
+            "_allowNoTarget": 0,
+            "_animKey": "Doll_Skill_3_P1toP2_ChangeBegin",
+            "_endAnimKey": "",
+            "_downAnimKey": "",
+            "_downEndAnimKey": "",
+            "_upAnimKey": "",
+            "_upEndAnimKey": "",
+            "_cooldown": 0.0,
+            "_cooldownKey": "duration",
+            "_preDelay": 0.0,
+            "_escapeTime": 0.0,
+            "_faceToTarget": 0,
+            "_faceToDefault": 0,
+            "_faceToFront": 1,
+            "_faceToFirstCastTarget": 0,
+            "_checkFaceToFirstCastTargetDownAttack": 0,
+            "_forceFaceToDirection": 0,
+            "_activeBuffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_switch[heal]",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "HealViaMaxHpRatio",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 0,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [
+                  {
+                    "key": "hp_ratio",
+                    "value": 1.0,
+                    "valueStr": ""
+                  }
+                ],
+                "enableInitDirectionFromSource": 0
+              }
+            ],
+            "_maxAnimScale": 1.0,
+            "_onlyPlayEndAnimWhenIsLastAbility": 0,
+            "_ignorePalsyInterrupt": 0,
+            "_affectedBySlowDown": 1,
+            "_actions": {
+              "SerializedState": "null",
+              "SerializedObjectReferences": []
+            }
+          }
+        },
+        "-308551428170920411": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": -308551428170920411,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -7091199804383965659
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": 2702927552840241462
+            },
+            "m_Name": "",
+            "_selector": {
+              "m_FileID": 0,
+              "m_PathID": 961705022550036005
+            },
+            "_metadata": {
+              "namedAsAlias": "",
+              "blackboardPrefix": ""
+            },
+            "_overrideSignalId": "",
+            "_interruptAbilityOnDetach": 1,
+            "_attachPassiveBuffsOnDummy": 1,
+            "_ignoreIfOwnerDead": 0,
+            "_forceAsDmgOrHealAbility": 0,
+            "_waitForAttackEvent": 1,
+            "_interuptIfTargetDead": 0,
+            "_resetCdStrategy": 1,
+            "_selectTargetSource": 1,
+            "_selectTargetTiming": 0,
+            "_timeMode": 1,
+            "_alwaysIncludeTarget": 1,
+            "_allowNoTarget": 0,
+            "_animKey": "Doll_Skill_3_P1toP2_ChangeEnd",
+            "_endAnimKey": "",
+            "_downAnimKey": "",
+            "_downEndAnimKey": "",
+            "_upAnimKey": "",
+            "_upEndAnimKey": "",
+            "_cooldown": 0.0,
+            "_cooldownKey": "duration",
+            "_preDelay": 0.0,
+            "_escapeTime": 0.0,
+            "_faceToTarget": 0,
+            "_faceToDefault": 0,
+            "_faceToFront": 1,
+            "_faceToFirstCastTarget": 0,
+            "_checkFaceToFirstCastTargetDownAttack": 0,
+            "_forceFaceToDirection": 0,
+            "_activeBuffs": [],
+            "_maxAnimScale": 1.0,
+            "_onlyPlayEndAnimWhenIsLastAbility": 0,
+            "_ignorePalsyInterrupt": 0,
+            "_affectedBySlowDown": 1,
+            "_actions": {
+              "SerializedState": "null",
+              "SerializedObjectReferences": []
+            }
+          }
+        },
+        "-5264945501409128923": {
+          "asset": "CAB-a7e6c54a789ffa24a0f4cbf5dbdef358",
+          "path_id": -5264945501409128923,
+          "type": "MonoBehaviour",
+          "tree": {
+            "m_GameObject": {
+              "m_FileID": 0,
+              "m_PathID": -7091199804383965659
+            },
+            "m_Enabled": 1,
+            "m_Script": {
+              "m_FileID": 1,
+              "m_PathID": -8109327635834973011
+            },
+            "m_Name": "",
+            "_extraCondition": 0,
+            "_extraConditionTiming": 4,
+            "_maxTarget": 1,
+            "_loadMaxTargetFromBlackboard": 1,
+            "_runActionOnEvent": 2,
+            "_buffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_change_01",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_change_01_effect",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 1,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "",
+                "remainingTimeKey": "",
+                "lifeTime": 5.0,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [],
+                "enableInitDirectionFromSource": 0
+              },
+              {
+                "attributes": {
+                  "abnormalFlags": [],
+                  "abnormalImmunes": [],
+                  "abnormalAntis": [],
+                  "abnormalCombos": [],
+                  "abnormalComboImmunes": [],
+                  "attributeModifiers": []
+                },
+                "buffKey": "makoto_delayed_switchend",
+                "loadFromDB": 0,
+                "isDurableBuff": 0,
+                "isDamageMissable": 0,
+                "isSilenceable": 0,
+                "isStunnable": 0,
+                "isFreezable": 0,
+                "isLevitatable": 0,
+                "isGroundBoundable": 0,
+                "statusResistable": 2,
+                "templateKey": "makoto_delayed_switchend",
+                "disableOverride": 0,
+                "overrideKey": "",
+                "overrideType": 0,
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": 0,
+                "clearAllStackCntWhenTimeUp": 0,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": 0,
+                "overrideEffectKey": "",
+                "overrideOnEventPriority": 0,
+                "onEventPriority": 0,
+                "audioSignal": "",
+                "lifeTimeType": 1,
+                "takeSnapshotWhenExtend": 0,
+                "durationKey": "makoto_delayed_switchend_duration",
+                "remainingTimeKey": "",
+                "lifeTime": 0.9900000095367432,
+                "triggerLifeType": 0,
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": 1,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": 0,
+                "blackboard": [
+                  {
+                    "key": "is_trans_to_s3_2",
+                    "value": 1.0,
+                    "valueStr": ""
+                  }
+                ],
+                "enableInitDirectionFromSource": 0
+              }
+            ],
+            "_onlyRunOnce": 0
+          }
+        }
+      }
+    }
+  ],
+  "related_action_templates": {
+    "makoto_assign_standing_time": {
+      "templateKey": "makoto_assign_standing_time",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_START": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckUnitCurrentMode, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER",
+              "_checkCurModeIndex": 3,
+              "_loadCurModeBbKey": ""
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+AssignBuffRemainingTimeIntoBlackboard, Assembly-CSharp",
+                "_blackboardKey": "standing_remaining_time",
+                "_buffKey": "makoto_standin",
+                "_targetType": "BUFF_OWNER"
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+AssignBuffBlackboardFromOthers, Assembly-CSharp",
+                "_targetType": "BUFF_OWNER",
+                "_blackboardKey": "makoto_standin_duration",
+                "_valueKey": "duration",
+                "_buffKey": "makoto_standin",
+                "_filterBuffSource": false,
+                "_sourceType": "TARGET"
+              }
+            ],
+            "_failNodes": null
+          }
+        ]
+      }
+    },
+    "makoto_delayed_switchend": {
+      "templateKey": "makoto_delayed_switchend",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_FINISH": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
+            "_buff": {
+              "attributes": {
+                "abnormalFlags": [],
+                "abnormalImmunes": [],
+                "abnormalAntis": [],
+                "abnormalCombos": [],
+                "abnormalComboImmunes": [],
+                "attributeModifiers": []
+              },
+              "buffKey": "makoto_switchend",
+              "loadFromDB": false,
+              "isDurableBuff": false,
+              "isDamageMissable": false,
+              "isSilenceable": false,
+              "isStunnable": false,
+              "isFreezable": false,
+              "isLevitatable": false,
+              "isGroundBoundable": false,
+              "statusResistable": "AUTOMATIC",
+              "templateKey": "makoto_switchend",
+              "disableOverride": false,
+              "overrideKey": null,
+              "overrideType": "DEFAULT",
+              "maxStackCnt": 1,
+              "refreshRemainingTimeWhenStackMax": false,
+              "clearAllStackCntWhenTimeUp": false,
+              "maxValidStackCnt": -1,
+              "independentCharacterSource": false,
+              "overrideEffectKey": null,
+              "overrideOnEventPriority": false,
+              "onEventPriority": "DEFAULT",
+              "audioSignal": null,
+              "lifeTimeType": "IMMEDIATELY",
+              "takeSnapshotWhenExtend": false,
+              "durationKey": null,
+              "remainingTimeKey": null,
+              "lifeTime": 0.0,
+              "triggerLifeType": "IMMEDIATELY",
+              "triggerCnt": 0,
+              "triggerInterval": -1.0,
+              "waitFirstTriggerInterval": true,
+              "firstTriggerInterval": -1.0,
+              "priority": -1,
+              "priorityBBKeys": [],
+              "stripBlackboardParamsWithBuffKey": false,
+              "blackboard": [],
+              "enableInitDirectionFromSource": false
+            },
+            "_buffOwner": "BUFF_OWNER",
+            "_useSpecialBuffSource": false,
+            "_specialBuffSource": "BUFF_SOURCE",
+            "_isDerivedBuff": false,
+            "_finishDerivedBuffIfParentFinish": false,
+            "_inherateSourceProjectileFromParentBuff": false,
+            "_hookEffectKeyFromSourceProjectile": false
+          }
+        ]
+      }
+    },
+    "makoto_s3_trigger": {
+      "templateKey": "makoto_s3_trigger",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_START": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER",
+              "_buffKeys": [
+                "makoto_tr_undead"
+              ],
+              "isAND": true,
+              "_loadFromBlackboard": false,
+              "_checkBuffSource": false,
+              "_buffSourceType": "BUFF_SOURCE",
+              "_checkSourceHost": false
+            },
+            "_succeedNodes": null,
+            "_failNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
+                "_buff": {
+                  "attributes": {
+                    "abnormalFlags": [
+                      "UNDEADABLE"
+                    ],
+                    "abnormalImmunes": [],
+                    "abnormalAntis": [],
+                    "abnormalCombos": [],
+                    "abnormalComboImmunes": [],
+                    "attributeModifiers": []
+                  },
+                  "buffKey": "makoto_tr_undead",
+                  "loadFromDB": false,
+                  "isDurableBuff": false,
+                  "isDamageMissable": false,
+                  "isSilenceable": false,
+                  "isStunnable": false,
+                  "isFreezable": false,
+                  "isLevitatable": false,
+                  "isGroundBoundable": false,
+                  "statusResistable": "AUTOMATIC",
+                  "templateKey": "empty",
+                  "disableOverride": false,
+                  "overrideKey": null,
+                  "overrideType": "DEFAULT",
+                  "maxStackCnt": 1,
+                  "refreshRemainingTimeWhenStackMax": false,
+                  "clearAllStackCntWhenTimeUp": false,
+                  "maxValidStackCnt": -1,
+                  "independentCharacterSource": false,
+                  "overrideEffectKey": null,
+                  "overrideOnEventPriority": false,
+                  "onEventPriority": "DEFAULT",
+                  "audioSignal": null,
+                  "lifeTimeType": "INFINITY",
+                  "takeSnapshotWhenExtend": false,
+                  "durationKey": "",
+                  "remainingTimeKey": null,
+                  "lifeTime": 0.0,
+                  "triggerLifeType": "IMMEDIATELY",
+                  "triggerCnt": 0,
+                  "triggerInterval": -1.0,
+                  "waitFirstTriggerInterval": true,
+                  "firstTriggerInterval": -1.0,
+                  "priority": -1,
+                  "priorityBBKeys": [],
+                  "stripBlackboardParamsWithBuffKey": false,
+                  "blackboard": [],
+                  "enableInitDirectionFromSource": false
+                },
+                "_buffOwner": "BUFF_OWNER",
+                "_useSpecialBuffSource": false,
+                "_specialBuffSource": "BUFF_SOURCE",
+                "_isDerivedBuff": false,
+                "_finishDerivedBuffIfParentFinish": false,
+                "_inherateSourceProjectileFromParentBuff": false,
+                "_hookEffectKeyFromSourceProjectile": false
+              }
+            ]
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckUnitCurrentMode, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER",
+              "_checkCurModeIndex": 0,
+              "_loadCurModeBbKey": ""
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                "_ownerType": "BUFF_OWNER",
+                "_targetType": "BUFF_OWNER",
+                "_abilityName": "makoto[switch2stand_s3_1]",
+                "_checkCanUseAblityFlag": false,
+                "_castDirectly": true,
+                "_useFirstActiveAbility": false,
+                "_useCastResult": false,
+                "_triggerHostAbility": false,
+                "_notInterruptAbilityIfCasting": true
+              }
+            ],
+            "_failNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+                "_targetType": "BUFF_OWNER",
+                "_buffKeys": [
+                  "makoto_standin"
+                ],
+                "isAND": true,
+                "_loadFromBlackboard": false,
+                "_checkBuffSource": false,
+                "_buffSourceType": "BUFF_SOURCE",
+                "_checkSourceHost": false
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+CheckBuffRemainingTime, Assembly-CSharp",
+                "_ownerType": "BUFF_OWNER",
+                "_useSnapshotBuff": false,
+                "_buffKey": "makoto_standin",
+                "_condType": "GT",
+                "_checkTimeKey": "",
+                "_checkTime": 0.009999999776482582
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                "_ownerType": "BUFF_OWNER",
+                "_targetType": "BUFF_OWNER",
+                "_abilityName": "makoto[switch2stand_s3_2]",
+                "_checkCanUseAblityFlag": false,
+                "_castDirectly": true,
+                "_useFirstActiveAbility": false,
+                "_useCastResult": false,
+                "_triggerHostAbility": false,
+                "_notInterruptAbilityIfCasting": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "makoto_standin": {
+      "templateKey": "makoto_standin",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_START": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AssignBuffBlackboardFromOthers, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_blackboardKey": "atk",
+            "_valueKey": "atk",
+            "_buffKey": "makoto_talent_1",
+            "_filterBuffSource": false,
+            "_sourceType": "TARGET"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AssignBuffBlackboardFromOthers, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_blackboardKey": "BASE_ATTACK_TIME",
+            "_valueKey": "BASE_ATTACK_TIME",
+            "_buffKey": "makoto_talent_1",
+            "_filterBuffSource": false,
+            "_sourceType": "TARGET"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AttributeModifierWithBB, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_attributeType": "ATK",
+            "_valueKey": "ATK",
+            "_formulaType": "MULTIPLIER"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AttributeModifierWithBB, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_attributeType": "BASE_ATTACK_TIME",
+            "_valueKey": "BASE_ATTACK_TIME",
+            "_formulaType": "ADDITION"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AssignBuffBlackboardFromOthers, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_blackboardKey": "MAX_HP",
+            "_valueKey": "MAX_HP",
+            "_buffKey": "makoto_tr",
+            "_filterBuffSource": false,
+            "_sourceType": "TARGET"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AlwaysNext, Assembly-CSharp"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AttributeModifierWithBB, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_attributeType": "MAX_HP",
+            "_valueKey": "MAX_HP",
+            "_formulaType": "MULTIPLIER"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+SpShowBuff, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_spShowBuffKey": null,
+            "_isSelf": true,
+            "_isSkillCountDown": false,
+            "_advancedShowType": "NONE"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfConditions, Assembly-CSharp",
+            "_conditionsNode": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
+                "_targetType": "BUFF_OWNER",
+                "_anotherBuff": false,
+                "_buffKey": null,
+                "_blackboardKey": "buff_remaining_time",
+                "_blackboardKeyFromBb": null,
+                "_valueToCompare": 0,
+                "_anotherKeyToCompare": null,
+                "_condType": "GT"
+              }
+            ],
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+ModifyBlackboard, Assembly-CSharp",
+                "_blackboardKeys": "duration",
+                "_fromBlackboardKeys": "buff_remaining_time",
+                "_value": 20.0,
+                "_addBasedOriginValue": false,
+                "_checkFromBlackboardValue": false
+              }
+            ],
+            "_failNodes": null,
+            "_isAnd": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
+            "_buff": {
+              "attributes": {
+                "abnormalFlags": [],
+                "abnormalImmunes": [],
+                "abnormalAntis": [],
+                "abnormalCombos": [],
+                "abnormalComboImmunes": [],
+                "attributeModifiers": []
+              },
+              "buffKey": "makoto_standin_t1_max_hp",
+              "loadFromDB": false,
+              "isDurableBuff": false,
+              "isDamageMissable": false,
+              "isSilenceable": false,
+              "isStunnable": false,
+              "isFreezable": false,
+              "isLevitatable": false,
+              "isGroundBoundable": false,
+              "statusResistable": "AUTOMATIC",
+              "templateKey": "makoto_standin_t1_max_hp",
+              "disableOverride": false,
+              "overrideKey": null,
+              "overrideType": "DEFAULT",
+              "maxStackCnt": 1,
+              "refreshRemainingTimeWhenStackMax": false,
+              "clearAllStackCntWhenTimeUp": false,
+              "maxValidStackCnt": -1,
+              "independentCharacterSource": false,
+              "overrideEffectKey": null,
+              "overrideOnEventPriority": false,
+              "onEventPriority": "DEFAULT",
+              "audioSignal": null,
+              "lifeTimeType": "LIMITED",
+              "takeSnapshotWhenExtend": false,
+              "durationKey": null,
+              "remainingTimeKey": null,
+              "lifeTime": 0.0,
+              "triggerLifeType": "IMMEDIATELY",
+              "triggerCnt": 0,
+              "triggerInterval": -1.0,
+              "waitFirstTriggerInterval": true,
+              "firstTriggerInterval": -1.0,
+              "priority": -1,
+              "priorityBBKeys": [],
+              "stripBlackboardParamsWithBuffKey": false,
+              "blackboard": [],
+              "enableInitDirectionFromSource": false
+            },
+            "_buffOwner": "BUFF_OWNER",
+            "_useSpecialBuffSource": false,
+            "_specialBuffSource": "BUFF_SOURCE",
+            "_isDerivedBuff": true,
+            "_finishDerivedBuffIfParentFinish": true,
+            "_inherateSourceProjectileFromParentBuff": false,
+            "_hookEffectKeyFromSourceProjectile": false
+          }
+        ],
+        "ON_BUFF_FINISH": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckBuffRemainingTime, Assembly-CSharp",
+              "_ownerType": "BUFF_OWNER",
+              "_useSnapshotBuff": true,
+              "_buffKey": "",
+              "_condType": "LE",
+              "_checkTimeKey": "",
+              "_checkTime": 0.0
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                "_conditionNode": {
+                  "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+                  "_targetType": "BUFF_OWNER",
+                  "_buffKeys": [
+                    "makoto_talent_2"
+                  ],
+                  "isAND": true,
+                  "_loadFromBlackboard": false,
+                  "_checkBuffSource": false,
+                  "_buffSourceType": "BUFF_SOURCE",
+                  "_checkSourceHost": false
+                },
+                "_succeedNodes": [
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+InterruptCharacterAbility, Assembly-CSharp",
+                    "_charFrom": "BUFF_OWNER",
+                    "_abilityName": "makoto[switch2stand_s3_2]",
+                    "_needStopAffect": false
+                  },
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                    "_ownerType": "BUFF_OWNER",
+                    "_targetType": "BUFF_OWNER",
+                    "_abilityName": "makoto[switch2normal_allout]",
+                    "_checkCanUseAblityFlag": false,
+                    "_castDirectly": true,
+                    "_useFirstActiveAbility": false,
+                    "_useCastResult": false,
+                    "_triggerHostAbility": false,
+                    "_notInterruptAbilityIfCasting": false
+                  }
+                ],
+                "_failNodes": [
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+InterruptCharacterAbility, Assembly-CSharp",
+                    "_charFrom": "BUFF_OWNER",
+                    "_abilityName": "makoto[switch2stand_s3_2]",
+                    "_needStopAffect": false
+                  },
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                    "_ownerType": "BUFF_OWNER",
+                    "_targetType": "BUFF_OWNER",
+                    "_abilityName": "makoto[switch2normal]",
+                    "_checkCanUseAblityFlag": false,
+                    "_castDirectly": true,
+                    "_useFirstActiveAbility": false,
+                    "_useCastResult": false,
+                    "_triggerHostAbility": false,
+                    "_notInterruptAbilityIfCasting": false
+                  }
+                ]
+              }
+            ],
+            "_failNodes": null
+          }
+        ]
+      }
+    },
+    "makoto_switchbegin": {
+      "templateKey": "makoto_switchbegin",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_START": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
+            "_buff": {
+              "attributes": {
+                "abnormalFlags": [],
+                "abnormalImmunes": [],
+                "abnormalAntis": [],
+                "abnormalCombos": [],
+                "abnormalComboImmunes": [],
+                "attributeModifiers": []
+              },
+              "buffKey": "makoto_assign_standing_time",
+              "loadFromDB": false,
+              "isDurableBuff": false,
+              "isDamageMissable": false,
+              "isSilenceable": false,
+              "isStunnable": false,
+              "isFreezable": false,
+              "isLevitatable": false,
+              "isGroundBoundable": false,
+              "statusResistable": "AUTOMATIC",
+              "templateKey": "makoto_assign_standing_time",
+              "disableOverride": false,
+              "overrideKey": null,
+              "overrideType": "DEFAULT",
+              "maxStackCnt": 1,
+              "refreshRemainingTimeWhenStackMax": false,
+              "clearAllStackCntWhenTimeUp": false,
+              "maxValidStackCnt": -1,
+              "independentCharacterSource": false,
+              "overrideEffectKey": null,
+              "overrideOnEventPriority": false,
+              "onEventPriority": "DEFAULT",
+              "audioSignal": null,
+              "lifeTimeType": "INFINITY",
+              "takeSnapshotWhenExtend": false,
+              "durationKey": null,
+              "remainingTimeKey": null,
+              "lifeTime": 0.0,
+              "triggerLifeType": "IMMEDIATELY",
+              "triggerCnt": 0,
+              "triggerInterval": -1.0,
+              "waitFirstTriggerInterval": true,
+              "firstTriggerInterval": -1.0,
+              "priority": -1,
+              "priorityBBKeys": [],
+              "stripBlackboardParamsWithBuffKey": false,
+              "blackboard": [],
+              "enableInitDirectionFromSource": false
+            },
+            "_buffOwner": "BUFF_OWNER",
+            "_useSpecialBuffSource": false,
+            "_specialBuffSource": "BUFF_SOURCE",
+            "_isDerivedBuff": false,
+            "_finishDerivedBuffIfParentFinish": false,
+            "_inherateSourceProjectileFromParentBuff": false,
+            "_hookEffectKeyFromSourceProjectile": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+ClearAllBuffs, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_retainedBuffsWhenClear": [
+              "makoto_switchbegin",
+              "makoto_tr",
+              "makoto_talent_1",
+              "makoto_talent_2",
+              "makoto_assign_standing_time",
+              "makoto_skill_2",
+              "makoto_allout_attack_allow_effect"
+            ],
+            "_alsoRemoveDurableBuff": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+OnRallyPointLikeReborn, Assembly-CSharp",
+            "_targetType": "TARGET"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+ClearCharacterSp, Assembly-CSharp",
+            "_forceFlag": false,
+            "_charFrom": "BUFF_OWNER"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AssignAllBlackboardFromAnotherBuff, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_buffKey": "makoto_talent_1",
+            "_filterBuffSource": false,
+            "_sourceType": "TARGET",
+            "_writeToSnapshotBuffBlackboard": true,
+            "_writeToExecuteBlackboard": true
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CheckUnitCurrentMode, Assembly-CSharp",
+            "_targetType": "BUFF_OWNER",
+            "_checkCurModeIndex": 0,
+            "_loadCurModeBbKey": ""
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfConditions, Assembly-CSharp",
+            "_conditionsNode": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
+                "_targetType": "BUFF_OWNER",
+                "_anotherBuff": false,
+                "_buffKey": null,
+                "_blackboardKey": "sluggish",
+                "_blackboardKeyFromBb": null,
+                "_valueToCompare": 0,
+                "_anotherKeyToCompare": null,
+                "_condType": "GT"
+              }
+            ],
+            "_succeedNodes": null,
+            "_failNodes": null,
+            "_isAnd": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+CreateBuffInRange, Assembly-CSharp",
+            "_sourceType": "BUFF_SOURCE",
+            "_targetType": "BUFF_OWNER",
+            "_targetOptions": {
+              "targetSide": "ENEMY",
+              "targetMotion": "ALL",
+              "targetCategory": "DEFAULT, TRAP_OR_ITEM, OBSTACLE",
+              "enableAdvancedOptions": true,
+              "ignoreTargetFree": false,
+              "ignoreAllyTargetFree": false,
+              "ignoreHealFree": false,
+              "ignoreMotionMode": false,
+              "ignoreTargetSide": false,
+              "excludeSomeAbnormalFlags": false,
+              "containSomeAbnormalFlags": false,
+              "excludeAbnormalFlag": "STUNNED",
+              "containAbnormalFlag": "STUNNED",
+              "purposeMask": "NONE",
+              "professionMask": "NONE",
+              "checkUnitType": false,
+              "unitTypeMask": "NONE",
+              "onlyIgnoreSomeOfTargetFreeCase": false,
+              "abnormalFlag": "STUNNED",
+              "abnormalCombo": "SLEEPING"
+            },
+            "_useCentainSide": false,
+            "_side": "NONE",
+            "_useHostAsSource": false,
+            "_excludeTarget": false,
+            "_excludeCurAtkTarget": false,
+            "_alwaysIncudeCurAtkTarget": false,
+            "_alwaysIncludeSourceBlocker": false,
+            "_randomTarget": false,
+            "_limitMaxTarget": false,
+            "_useAttackRange": false,
+            "_useCurrentModeRange": false,
+            "_useRangeToShow": false,
+            "_rangeTargetSideType": "ALLY",
+            "_rangeModeIndex": -1,
+            "_useTargetRangeInsteadOfSource": false,
+            "_rangeId": "",
+            "_useRadius": false,
+            "_useGlobalRange": false,
+            "_radius": 0.0,
+            "_filterByBuildableType": false,
+            "_allowedBuildableType": "NONE",
+            "_filterByTags": false,
+            "_allowFilterTags": [],
+            "_checkGiantTrapAllLocateTiles": false,
+            "_buffs": [
+              {
+                "attributes": {
+                  "abnormalFlags": null,
+                  "abnormalImmunes": null,
+                  "abnormalAntis": null,
+                  "abnormalCombos": null,
+                  "abnormalComboImmunes": null,
+                  "attributeModifiers": null
+                },
+                "buffKey": "sluggish",
+                "loadFromDB": true,
+                "isDurableBuff": false,
+                "isDamageMissable": false,
+                "isSilenceable": false,
+                "isStunnable": false,
+                "isFreezable": false,
+                "isLevitatable": false,
+                "isGroundBoundable": false,
+                "statusResistable": "AUTOMATIC",
+                "templateKey": "empty",
+                "disableOverride": false,
+                "overrideKey": null,
+                "overrideType": "DEFAULT",
+                "maxStackCnt": 1,
+                "refreshRemainingTimeWhenStackMax": false,
+                "clearAllStackCntWhenTimeUp": false,
+                "maxValidStackCnt": -1,
+                "independentCharacterSource": false,
+                "overrideEffectKey": null,
+                "overrideOnEventPriority": false,
+                "onEventPriority": "DEFAULT",
+                "audioSignal": null,
+                "lifeTimeType": "LIMITED",
+                "takeSnapshotWhenExtend": false,
+                "durationKey": null,
+                "remainingTimeKey": null,
+                "lifeTime": 0.0,
+                "triggerLifeType": "IMMEDIATELY",
+                "triggerCnt": 0,
+                "triggerInterval": -1.0,
+                "waitFirstTriggerInterval": true,
+                "firstTriggerInterval": -1.0,
+                "priority": -1,
+                "priorityBBKeys": [],
+                "stripBlackboardParamsWithBuffKey": false,
+                "blackboard": [],
+                "enableInitDirectionFromSource": false
+              }
+            ],
+            "_isDerivedBuff": false,
+            "_finishDerivedBuffIfParentFinish": false,
+            "_removeExcludeTargetBeforeShrink": false,
+            "_filterTargets": false,
+            "_filterType": "ALL",
+            "_maxTargetKey": "max_target"
+          }
+        ]
+      }
+    },
+    "makoto_switchend": {
+      "templateKey": "makoto_switchend",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_START": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+AlwaysNext, Assembly-CSharp"
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+AssignBuffBlackboardFromOthers, Assembly-CSharp",
+                "_targetType": "BUFF_OWNER",
+                "_blackboardKey": "buff_remaining_time",
+                "_valueKey": "standing_remaining_time",
+                "_buffKey": "makoto_assign_standing_time",
+                "_filterBuffSource": false,
+                "_sourceType": "TARGET"
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+AssignBuffBlackboardFromOthers, Assembly-CSharp",
+                "_targetType": "TARGET",
+                "_blackboardKey": "makoto_standin_duration",
+                "_valueKey": "makoto_standin_duration",
+                "_buffKey": "makoto_assign_standing_time",
+                "_filterBuffSource": false,
+                "_sourceType": "TARGET"
+              }
+            ],
+            "_failNodes": null
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+ClearAllBuffs, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_retainedBuffsWhenClear": [
+              "makoto_switchend",
+              "makoto_tr",
+              "makoto_stand[block_zero]",
+              "makoto_standin",
+              "makoto_talent_1",
+              "makoto_talent_2",
+              "makoto_skill_2",
+              "makoto_allout_attack_allow_effect",
+              "makoto_s3_1_forbid_turn"
+            ],
+            "_alsoRemoveDurableBuff": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+OnRallyPointLikeReborn, Assembly-CSharp",
+            "_targetType": "TARGET"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckSkillIndex, Assembly-CSharp",
+              "_ownerType": "BUFF_OWNER",
+              "_skillIndex": 0,
+              "_checkTargetHost": false
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+SwitchMode, Assembly-CSharp",
+                "_modeIndex": 1,
+                "_loadModeFromBlackboard": false,
+                "_restoreDefault": false,
+                "_restartFSM": false,
+                "_targetType": "TARGET"
+              }
+            ],
+            "_failNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                "_conditionNode": {
+                  "$type": "Torappu.Battle.Action.Nodes+CheckSkillIndex, Assembly-CSharp",
+                  "_ownerType": "BUFF_OWNER",
+                  "_skillIndex": 1,
+                  "_checkTargetHost": false
+                },
+                "_succeedNodes": [
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+SwitchMode, Assembly-CSharp",
+                    "_modeIndex": 2,
+                    "_loadModeFromBlackboard": false,
+                    "_restoreDefault": false,
+                    "_restartFSM": false,
+                    "_targetType": "TARGET"
+                  }
+                ],
+                "_failNodes": [
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                    "_conditionNode": {
+                      "$type": "Torappu.Battle.Action.Nodes+CheckSkillIndex, Assembly-CSharp",
+                      "_ownerType": "BUFF_OWNER",
+                      "_skillIndex": 2,
+                      "_checkTargetHost": false
+                    },
+                    "_succeedNodes": [
+                      {
+                        "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                        "_conditionNode": {
+                          "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
+                          "_targetType": "BUFF_OWNER",
+                          "_anotherBuff": false,
+                          "_buffKey": null,
+                          "_blackboardKey": "is_trans_to_s3_2",
+                          "_blackboardKeyFromBb": null,
+                          "_valueToCompare": 0,
+                          "_anotherKeyToCompare": null,
+                          "_condType": "GT"
+                        },
+                        "_succeedNodes": [
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+SwitchMode, Assembly-CSharp",
+                            "_modeIndex": 4,
+                            "_loadModeFromBlackboard": false,
+                            "_restoreDefault": false,
+                            "_restartFSM": false,
+                            "_targetType": "TARGET"
+                          },
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
+                            "_buff": {
+                              "attributes": {
+                                "abnormalFlags": [
+                                  "SP_RECOVER_STOPPED",
+                                  "SKILL_NOT_ACTIVATABLE"
+                                ],
+                                "abnormalImmunes": [],
+                                "abnormalAntis": [],
+                                "abnormalCombos": [],
+                                "abnormalComboImmunes": [],
+                                "attributeModifiers": []
+                              },
+                              "buffKey": "makoto_standin",
+                              "loadFromDB": false,
+                              "isDurableBuff": false,
+                              "isDamageMissable": false,
+                              "isSilenceable": false,
+                              "isStunnable": false,
+                              "isFreezable": false,
+                              "isLevitatable": false,
+                              "isGroundBoundable": false,
+                              "statusResistable": "AUTOMATIC",
+                              "templateKey": "makoto_standin",
+                              "disableOverride": false,
+                              "overrideKey": null,
+                              "overrideType": "DEFAULT",
+                              "maxStackCnt": 1,
+                              "refreshRemainingTimeWhenStackMax": false,
+                              "clearAllStackCntWhenTimeUp": false,
+                              "maxValidStackCnt": -1,
+                              "independentCharacterSource": false,
+                              "overrideEffectKey": null,
+                              "overrideOnEventPriority": false,
+                              "onEventPriority": "DEFAULT",
+                              "audioSignal": null,
+                              "lifeTimeType": "LIMITED",
+                              "takeSnapshotWhenExtend": false,
+                              "durationKey": "makoto_standin_duration",
+                              "remainingTimeKey": null,
+                              "lifeTime": 0.0,
+                              "triggerLifeType": "IMMEDIATELY",
+                              "triggerCnt": 0,
+                              "triggerInterval": -1.0,
+                              "waitFirstTriggerInterval": true,
+                              "firstTriggerInterval": -1.0,
+                              "priority": 5,
+                              "priorityBBKeys": [],
+                              "stripBlackboardParamsWithBuffKey": false,
+                              "blackboard": [],
+                              "enableInitDirectionFromSource": false
+                            },
+                            "_buffOwner": "BUFF_OWNER",
+                            "_useSpecialBuffSource": false,
+                            "_specialBuffSource": "BUFF_SOURCE",
+                            "_isDerivedBuff": false,
+                            "_finishDerivedBuffIfParentFinish": false,
+                            "_inherateSourceProjectileFromParentBuff": false,
+                            "_hookEffectKeyFromSourceProjectile": false
+                          },
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+SwitchSkillRangeIdModeIndex, Assembly-CSharp",
+                            "_targetType": "BUFF_OWNER",
+                            "_mode": 4
+                          }
+                        ],
+                        "_failNodes": [
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+SwitchMode, Assembly-CSharp",
+                            "_modeIndex": 3,
+                            "_loadModeFromBlackboard": false,
+                            "_restoreDefault": false,
+                            "_restartFSM": false,
+                            "_targetType": "TARGET"
+                          },
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+SwitchSkillRangeIdModeIndex, Assembly-CSharp",
+                            "_targetType": "BUFF_OWNER",
+                            "_mode": 3
+                          }
+                        ]
+                      }
+                    ],
+                    "_failNodes": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+AlwaysNext, Assembly-CSharp"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+PlayUnitAnimation, Assembly-CSharp",
+            "_target": "BUFF_OWNER",
+            "_animation": "Idle"
+          }
+        ]
+      }
+    },
+    "makoto_switchend2normal": {
+      "templateKey": "makoto_switchend2normal",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BUFF_START": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+ClearAllBuffs, Assembly-CSharp",
+            "_targetType": "TARGET",
+            "_retainedBuffsWhenClear": [
+              "makoto_switchend",
+              "makoto_tr",
+              "makoto_standin",
+              "makoto_talent_1",
+              "makoto_talent_2",
+              "makoto_allout_attack_damage",
+              "makoto_on_enter_normal",
+              "makoto_skill_2",
+              "makoto_allout_attack_allow_effect"
+            ],
+            "_alsoRemoveDurableBuff": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+OnRallyPointLikeReborn, Assembly-CSharp",
+            "_targetType": "TARGET"
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+SwitchMode, Assembly-CSharp",
+            "_modeIndex": 0,
+            "_loadModeFromBlackboard": true,
+            "_restoreDefault": false,
+            "_restartFSM": true,
+            "_targetType": "TARGET"
+          }
+        ]
+      }
+    },
+    "makoto_tr": {
+      "templateKey": "makoto_tr",
+      "effectKey": "",
+      "onEventPriority": "DEFAULT",
+      "eventToActions": {
+        "ON_BEFORE_TRY_SET_HP_ZERO": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+ModifyBlackboard, Assembly-CSharp",
+            "_blackboardKeys": "can_trans_to_stand",
+            "_fromBlackboardKeys": null,
+            "_value": 0.0,
+            "_addBasedOriginValue": false,
+            "_checkFromBlackboardValue": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+ModifyBlackboard, Assembly-CSharp",
+            "_blackboardKeys": "is_trans_to_s3_2",
+            "_fromBlackboardKeys": null,
+            "_value": 0.0,
+            "_addBasedOriginValue": false,
+            "_checkFromBlackboardValue": false
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckUnitCurrentMode, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER",
+              "_checkCurModeIndex": 0,
+              "_loadCurModeBbKey": ""
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+ModifyBlackboard, Assembly-CSharp",
+                "_blackboardKeys": "can_trans_to_stand",
+                "_fromBlackboardKeys": null,
+                "_value": 1.0,
+                "_addBasedOriginValue": false,
+                "_checkFromBlackboardValue": false
+              }
+            ],
+            "_failNodes": null
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+CheckUnitCurrentMode, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER",
+              "_checkCurModeIndex": 3,
+              "_loadCurModeBbKey": ""
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+ModifyBlackboard, Assembly-CSharp",
+                "_blackboardKeys": "can_trans_to_stand",
+                "_fromBlackboardKeys": null,
+                "_value": 1.0,
+                "_addBasedOriginValue": false,
+                "_checkFromBlackboardValue": false
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+ModifyBlackboard, Assembly-CSharp",
+                "_blackboardKeys": "is_trans_to_s3_2",
+                "_fromBlackboardKeys": null,
+                "_value": 1.0,
+                "_addBasedOriginValue": false,
+                "_checkFromBlackboardValue": false
+              }
+            ],
+            "_failNodes": null
+          },
+          {
+            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+            "_conditionNode": {
+              "$type": "Torappu.Battle.Action.Nodes+FilterByExecuteBlackboardValue, Assembly-CSharp",
+              "_blackboardKey": "can_trans_to_stand",
+              "_valueToCompare": 0,
+              "_anotherKeyToCompare": null,
+              "_condType": "GT"
+            },
+            "_succeedNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+LogExtraBattleInfo, Assembly-CSharp",
+                "_logType": "SIMPLE",
+                "_key": "MAKOTO_CAN_TRANS",
+                "_loadKeyFromBlackBoard": false,
+                "_countInHostIfToken": false,
+                "_additionValue": 1,
+                "_additionValueKey": "",
+                "_attributeType": "NONE",
+                "_target": "BUFF_OWNER"
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+ConsumeTrySetHpZeroModifier, Assembly-CSharp",
+                "_blockThisHpSet": false,
+                "_dontConsumeWhenUndeadable": false
+              },
+              {
+                "$type": "Torappu.Battle.Action.Nodes+IfConditions, Assembly-CSharp",
+                "_conditionsNode": [
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+                    "_targetType": "BUFF_OWNER",
+                    "_buffKeys": [
+                      "makoto_switchbegin"
+                    ],
+                    "isAND": true,
+                    "_loadFromBlackboard": false,
+                    "_checkBuffSource": false,
+                    "_buffSourceType": "BUFF_SOURCE",
+                    "_checkSourceHost": false
+                  }
+                ],
+                "_succeedNodes": null,
+                "_failNodes": [
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
+                    "_buff": {
+                      "attributes": {
+                        "abnormalFlags": [
+                          "UNDEADABLE",
+                          "SKILL_NOT_ACTIVATABLE"
+                        ],
+                        "abnormalImmunes": [],
+                        "abnormalAntis": [],
+                        "abnormalCombos": [],
+                        "abnormalComboImmunes": [],
+                        "attributeModifiers": []
+                      },
+                      "buffKey": "makoto_tr_undead",
+                      "loadFromDB": false,
+                      "isDurableBuff": false,
+                      "isDamageMissable": false,
+                      "isSilenceable": false,
+                      "isStunnable": false,
+                      "isFreezable": false,
+                      "isLevitatable": false,
+                      "isGroundBoundable": false,
+                      "statusResistable": "AUTOMATIC",
+                      "templateKey": "empty",
+                      "disableOverride": false,
+                      "overrideKey": null,
+                      "overrideType": "UNIQUE",
+                      "maxStackCnt": 1,
+                      "refreshRemainingTimeWhenStackMax": false,
+                      "clearAllStackCntWhenTimeUp": false,
+                      "maxValidStackCnt": -1,
+                      "independentCharacterSource": false,
+                      "overrideEffectKey": null,
+                      "overrideOnEventPriority": false,
+                      "onEventPriority": "DEFAULT",
+                      "audioSignal": null,
+                      "lifeTimeType": "INFINITY",
+                      "takeSnapshotWhenExtend": false,
+                      "durationKey": null,
+                      "remainingTimeKey": null,
+                      "lifeTime": 0.0,
+                      "triggerLifeType": "IMMEDIATELY",
+                      "triggerCnt": 0,
+                      "triggerInterval": -1.0,
+                      "waitFirstTriggerInterval": true,
+                      "firstTriggerInterval": -1.0,
+                      "priority": -1,
+                      "priorityBBKeys": [],
+                      "stripBlackboardParamsWithBuffKey": false,
+                      "blackboard": [],
+                      "enableInitDirectionFromSource": false
+                    },
+                    "_buffOwner": "BUFF_OWNER",
+                    "_useSpecialBuffSource": false,
+                    "_specialBuffSource": "BUFF_SOURCE",
+                    "_isDerivedBuff": true,
+                    "_finishDerivedBuffIfParentFinish": true,
+                    "_inherateSourceProjectileFromParentBuff": false,
+                    "_hookEffectKeyFromSourceProjectile": false
+                  },
+                  {
+                    "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                    "_conditionNode": {
+                      "$type": "Torappu.Battle.Action.Nodes+CheckSkillIndex, Assembly-CSharp",
+                      "_ownerType": "BUFF_OWNER",
+                      "_skillIndex": 0,
+                      "_checkTargetHost": false
+                    },
+                    "_succeedNodes": [
+                      {
+                        "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                        "_ownerType": "BUFF_OWNER",
+                        "_targetType": "BUFF_OWNER",
+                        "_abilityName": "makoto[switch2stand_s1]",
+                        "_checkCanUseAblityFlag": false,
+                        "_castDirectly": true,
+                        "_useFirstActiveAbility": false,
+                        "_useCastResult": false,
+                        "_triggerHostAbility": false,
+                        "_notInterruptAbilityIfCasting": true
+                      }
+                    ],
+                    "_failNodes": [
+                      {
+                        "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                        "_conditionNode": {
+                          "$type": "Torappu.Battle.Action.Nodes+CheckSkillIndex, Assembly-CSharp",
+                          "_ownerType": "BUFF_OWNER",
+                          "_skillIndex": 1,
+                          "_checkTargetHost": false
+                        },
+                        "_succeedNodes": [
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                            "_ownerType": "BUFF_OWNER",
+                            "_targetType": "BUFF_OWNER",
+                            "_abilityName": "makoto[switch2stand_s2]",
+                            "_checkCanUseAblityFlag": false,
+                            "_castDirectly": true,
+                            "_useFirstActiveAbility": false,
+                            "_useCastResult": false,
+                            "_triggerHostAbility": false,
+                            "_notInterruptAbilityIfCasting": true
+                          }
+                        ],
+                        "_failNodes": [
+                          {
+                            "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                            "_conditionNode": {
+                              "$type": "Torappu.Battle.Action.Nodes+CheckSkillIndex, Assembly-CSharp",
+                              "_ownerType": "BUFF_OWNER",
+                              "_skillIndex": 2,
+                              "_checkTargetHost": false
+                            },
+                            "_succeedNodes": [
+                              {
+                                "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
+                                "_conditionNode": {
+                                  "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
+                                  "_targetType": "BUFF_OWNER",
+                                  "_anotherBuff": false,
+                                  "_buffKey": null,
+                                  "_blackboardKey": "is_trans_to_s3_2",
+                                  "_blackboardKeyFromBb": null,
+                                  "_valueToCompare": 0,
+                                  "_anotherKeyToCompare": null,
+                                  "_condType": "GT"
+                                },
+                                "_succeedNodes": [
+                                  {
+                                    "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+                                    "_targetType": "BUFF_OWNER",
+                                    "_buffKeys": [
+                                      "makoto_standin"
+                                    ],
+                                    "isAND": true,
+                                    "_loadFromBlackboard": false,
+                                    "_checkBuffSource": false,
+                                    "_buffSourceType": "BUFF_SOURCE",
+                                    "_checkSourceHost": false
+                                  },
+                                  {
+                                    "$type": "Torappu.Battle.Action.Nodes+CheckBuffRemainingTime, Assembly-CSharp",
+                                    "_ownerType": "BUFF_OWNER",
+                                    "_useSnapshotBuff": false,
+                                    "_buffKey": "makoto_standin",
+                                    "_condType": "GT",
+                                    "_checkTimeKey": "",
+                                    "_checkTime": 0.009999999776482582
+                                  },
+                                  {
+                                    "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                                    "_ownerType": "BUFF_OWNER",
+                                    "_targetType": "BUFF_OWNER",
+                                    "_abilityName": "makoto[switch2stand_s3_2]",
+                                    "_checkCanUseAblityFlag": false,
+                                    "_castDirectly": true,
+                                    "_useFirstActiveAbility": false,
+                                    "_useCastResult": false,
+                                    "_triggerHostAbility": false,
+                                    "_notInterruptAbilityIfCasting": true
+                                  }
+                                ],
+                                "_failNodes": [
+                                  {
+                                    "$type": "Torappu.Battle.Action.Nodes+TriggerAbility, Assembly-CSharp",
+                                    "_ownerType": "BUFF_OWNER",
+                                    "_targetType": "BUFF_OWNER",
+                                    "_abilityName": "makoto[switch2stand_s3_1]",
+                                    "_checkCanUseAblityFlag": false,
+                                    "_castDirectly": true,
+                                    "_useFirstActiveAbility": false,
+                                    "_useCastResult": false,
+                                    "_triggerHostAbility": false,
+                                    "_notInterruptAbilityIfCasting": true
+                                  }
+                                ]
+                              }
+                            ],
+                            "_failNodes": null
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "_isAnd": false
+              }
+            ],
+            "_failNodes": [
+              {
+                "$type": "Torappu.Battle.Action.Nodes+FinishDerivedBuff, Assembly-CSharp",
+                "_updateOverrideMap": true
+              }
+            ]
+          }
+        ],
+        "ON_OWNER_FINISH": [
+          {
+            "$type": "Torappu.Battle.Action.Nodes+FinishBuffsOfEveryEnemyById, Assembly-CSharp",
+            "_buffKey": "makoto_allout_attack_damage",
+            "_loadFromBlackboard": false,
+            "_decCntIfStack": false,
+            "_updateOverrideMap": true,
+            "_checkBuffSource": true,
+            "_source": "BUFF_OWNER"
+          }
+        ]
+      }
+    }
+  },
+  "unresolved": [
+    "Native animation start/update/finish and coroutine resume frame boundaries are not integrated.",
+    "INVINCIBLE and UNDEADABLE must go through damage/HP/status logic; no finished damage engine exists.",
+    "Normal return and All-Out Attack return need their complete transition paths.",
+    "Stone Born, linked activation, enemy trigger and queued explosion remain distinct events.",
+    "Current resource client 2.7.91 and older APK native code are not globally version-bound."
+  ]
+}

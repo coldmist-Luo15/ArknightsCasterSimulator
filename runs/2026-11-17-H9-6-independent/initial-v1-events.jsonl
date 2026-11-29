@@ -1,0 +1,498 @@
+{"t": 0.0, "seq": 0, "event": "action", "action": "deploy", "operator": "wang", "position": [3, 4], "direction": 3, "dp": 0.0}
+{"t": 3.0, "seq": 1, "event": "spawn", "target": 0, "key": "enemy_1166_dusbr_2", "route": 0, "position": [0, 4]}
+{"t": 6.0, "seq": 2, "event": "spawn", "target": 1, "key": "enemy_1166_dusbr_2", "route": 0, "position": [0, 4]}
+{"t": 7.0, "seq": 3, "event": "spawn", "target": 2, "key": "enemy_1166_dusbr_2", "route": 1, "position": [0, 4]}
+{"t": 11.0, "seq": 4, "event": "spawn", "target": 3, "key": "enemy_1166_dusbr_2", "route": 2, "position": [0, 4]}
+{"t": 12.5, "seq": 5, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 3824}
+{"t": 13.4, "seq": 6, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 3248}
+{"t": 14.0, "seq": 7, "event": "spawn", "target": 4, "key": "enemy_1166_dusbr_2", "route": 3, "position": [0, 4]}
+{"t": 14.0, "seq": 8, "event": "action", "action": "deploy", "operator": "makoto", "position": [8, 6], "direction": 2, "dp": -0.0}
+{"t": 14.3, "seq": 9, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 2672}
+{"t": 15.2, "seq": 10, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 2096}
+{"t": 16.0, "seq": 11, "event": "spawn", "target": 5, "key": "enemy_1166_dusbr_2", "route": 4, "position": [0, 4]}
+{"t": 16.1, "seq": 12, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 1520}
+{"t": 16.1, "seq": 13, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2]], "stock": 6, "ammo": 0, "dp": 0.1}
+{"t": 16.4, "seq": 14, "event": "enemy_damage", "target": 1, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 16.4, "seq": 15, "event": "enemy_damage", "target": 2, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 16.4, "seq": 16, "event": "enemy_damage", "target": 3, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 16.4, "seq": 17, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [1, 2, 3]}
+{"t": 16.4, "seq": 18, "event": "enemy_damage", "target": 1, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 16.4, "seq": 19, "event": "enemy_damage", "target": 2, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 16.4, "seq": 20, "event": "enemy_damage", "target": 3, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 16.4, "seq": 21, "event": "enemy_damage", "target": 4, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 16.4, "seq": 22, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [1, 2, 3, 4]}
+{"t": 17.0, "seq": 23, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 944}
+{"t": 17.9, "seq": 24, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": 368}
+{"t": 18.1, "seq": 25, "event": "action", "action": "stone", "position": [1, 2], "follow": [[1, 3]], "stock": 5, "ammo": 0, "dp": 0.1}
+{"t": 18.4, "seq": 26, "event": "enemy_damage", "target": 3, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 18.4, "seq": 27, "event": "kill", "target": 3, "key": "enemy_1166_dusbr_2", "kills": 1}
+{"t": 18.4, "seq": 28, "event": "enemy_damage", "target": 4, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 18.4, "seq": 29, "event": "enemy_damage", "target": 5, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 18.4, "seq": 30, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [3, 4, 5]}
+{"t": 18.4, "seq": 31, "event": "enemy_damage", "target": 4, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 18.4, "seq": 32, "event": "kill", "target": 4, "key": "enemy_1166_dusbr_2", "kills": 2}
+{"t": 18.4, "seq": 33, "event": "enemy_damage", "target": 5, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 18.4, "seq": 34, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [3, 4, 5]}
+{"t": 18.8, "seq": 35, "event": "enemy_damage", "target": 0, "source": "wang", "type": "physical", "damage": 576, "hp": -208}
+{"t": 18.8, "seq": 36, "event": "kill", "target": 0, "key": "enemy_1166_dusbr_2", "kills": 3}
+{"t": 19.7, "seq": 37, "event": "enemy_damage", "target": 1, "source": "wang", "type": "physical", "damage": 576, "hp": -358.797}
+{"t": 19.7, "seq": 38, "event": "kill", "target": 1, "key": "enemy_1166_dusbr_2", "kills": 4}
+{"t": 20.6, "seq": 39, "event": "enemy_damage", "target": 2, "source": "wang", "type": "physical", "damage": 576, "hp": -358.797}
+{"t": 20.6, "seq": 40, "event": "kill", "target": 2, "key": "enemy_1166_dusbr_2", "kills": 5}
+{"t": 24.0, "seq": 41, "event": "spawn", "target": 6, "key": "enemy_1166_dusbr_2", "route": 2, "position": [0, 4]}
+{"t": 24.0, "seq": 42, "event": "action", "action": "stone", "position": [1, 3], "follow": [[1, 4]], "stock": 4, "ammo": 0, "dp": 4.0}
+{"t": 24.3, "seq": 43, "event": "enemy_damage", "target": 5, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 24.3, "seq": 44, "event": "kill", "target": 5, "key": "enemy_1166_dusbr_2", "kills": 6}
+{"t": 24.3, "seq": 45, "event": "enemy_damage", "target": 6, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 24.3, "seq": 46, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [5, 6]}
+{"t": 24.3, "seq": 47, "event": "enemy_damage", "target": 6, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 24.3, "seq": 48, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [6]}
+{"t": 26.0, "seq": 49, "event": "spawn", "target": 7, "key": "enemy_1166_dusbr_2", "route": 3, "position": [0, 4]}
+{"t": 26.0, "seq": 50, "event": "action", "action": "stone", "position": [1, 3], "follow": [[1, 4]], "stock": 3, "ammo": 0, "dp": 4.0}
+{"t": 26.3, "seq": 51, "event": "enemy_damage", "target": 6, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 26.3, "seq": 52, "event": "kill", "target": 6, "key": "enemy_1166_dusbr_2", "kills": 7}
+{"t": 26.3, "seq": 53, "event": "enemy_damage", "target": 7, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 26.3, "seq": 54, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [6, 7]}
+{"t": 26.3, "seq": 55, "event": "enemy_damage", "target": 7, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 26.3, "seq": 56, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [6, 7]}
+{"t": 28.0, "seq": 57, "event": "spawn", "target": 8, "key": "enemy_1166_dusbr_2", "route": 4, "position": [0, 4]}
+{"t": 28.0, "seq": 58, "event": "action", "action": "stone", "position": [1, 3], "follow": [[1, 4]], "stock": 2, "ammo": 0, "dp": 4.0}
+{"t": 28.3, "seq": 59, "event": "enemy_damage", "target": 7, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 28.3, "seq": 60, "event": "kill", "target": 7, "key": "enemy_1166_dusbr_2", "kills": 8}
+{"t": 28.3, "seq": 61, "event": "enemy_damage", "target": 8, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 28.3, "seq": 62, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [7, 8]}
+{"t": 28.3, "seq": 63, "event": "enemy_damage", "target": 8, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 28.3, "seq": 64, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [7, 8]}
+{"t": 30.0, "seq": 65, "event": "spawn", "target": 9, "key": "enemy_1165_duhond_2", "route": 6, "position": [0, 4]}
+{"t": 30.0, "seq": 66, "event": "action", "action": "stone", "position": [1, 3], "follow": [[1, 4]], "stock": 1, "ammo": 0, "dp": 4.0}
+{"t": 30.3, "seq": 67, "event": "enemy_damage", "target": 8, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 30.3, "seq": 68, "event": "kill", "target": 8, "key": "enemy_1166_dusbr_2", "kills": 9}
+{"t": 30.3, "seq": 69, "event": "enemy_damage", "target": 9, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 1908.602}
+{"t": 30.3, "seq": 70, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [8, 9]}
+{"t": 30.3, "seq": 71, "event": "enemy_damage", "target": 9, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": -182.797}
+{"t": 30.3, "seq": 72, "event": "kill", "target": 9, "key": "enemy_1165_duhond_2", "kills": 10}
+{"t": 30.3, "seq": 73, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [8, 9]}
+{"t": 31.0, "seq": 74, "event": "spawn", "target": 10, "key": "enemy_1165_duhond_2", "route": 5, "position": [0, 4]}
+{"t": 32.0, "seq": 75, "event": "spawn", "target": 11, "key": "enemy_1166_dusbr_2", "route": 7, "position": [11, 6]}
+{"t": 32.0, "seq": 76, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 0, "ammo": 0, "dp": 4.0}
+{"t": 32.1, "seq": 77, "event": "action", "action": "wang_s3"}
+{"t": 32.3, "seq": 78, "event": "enemy_damage", "target": 11, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 32.3, "seq": 79, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [11]}
+{"t": 32.3, "seq": 80, "event": "enemy_damage", "target": 11, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 32.3, "seq": 81, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [11]}
+{"t": 34.0, "seq": 82, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2], [1, 3], [1, 4]], "stock": 7, "ammo": 17, "dp": 4.0}
+{"t": 34.3, "seq": 83, "event": "enemy_damage", "target": 10, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 1908.602}
+{"t": 34.3, "seq": 84, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [10]}
+{"t": 34.3, "seq": 85, "event": "enemy_damage", "target": 10, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": -182.797}
+{"t": 34.3, "seq": 86, "event": "kill", "target": 10, "key": "enemy_1165_duhond_2", "kills": 11}
+{"t": 34.3, "seq": 87, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [10]}
+{"t": 35.0, "seq": 88, "event": "spawn", "target": 12, "key": "enemy_1169_duphlx_2", "route": 9, "position": [11, 7]}
+{"t": 35.0, "seq": 89, "event": "spawn", "target": 13, "key": "enemy_1167_dubow_2", "route": 12, "position": [11, 7]}
+{"t": 35.0, "seq": 90, "event": "action", "action": "makoto_s3"}
+{"t": 35.0, "seq": 91, "event": "transform", "mode": "thanatos", "hp": 5559.119999999999, "ends": 55.0}
+{"t": 36.0, "seq": 92, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 6, "ammo": 17, "dp": 4.0}
+{"t": 36.2, "seq": 93, "event": "unit_damage", "target": "makoto", "source": 13, "damage": 41.0, "hp": 5518.12}
+{"t": 36.3, "seq": 94, "event": "enemy_damage", "target": 11, "source": "makoto", "type": "weak", "damage": 3927.8, "hp": -3710.597}
+{"t": 36.3, "seq": 95, "event": "kill", "target": 11, "key": "enemy_1166_dusbr_2", "kills": 12}
+{"t": 36.3, "seq": 96, "event": "enemy_damage", "target": 12, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 36.3, "seq": 97, "event": "enemy_damage", "target": 13, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 2908.602}
+{"t": 36.3, "seq": 98, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [12, 13]}
+{"t": 36.3, "seq": 99, "event": "enemy_damage", "target": 12, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 36.3, "seq": 100, "event": "enemy_damage", "target": 13, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 817.203}
+{"t": 36.3, "seq": 101, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [12, 13]}
+{"t": 37.0, "seq": 102, "event": "spawn", "target": 14, "key": "enemy_1166_dusbr_2", "route": 2, "position": [0, 4]}
+{"t": 37.0, "seq": 103, "event": "enemy_damage", "target": 14, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 37.0, "seq": 104, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [14]}
+{"t": 37.0, "seq": 105, "event": "enemy_damage", "target": 14, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 37.0, "seq": 106, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [14]}
+{"t": 38.0, "seq": 107, "event": "spawn", "target": 15, "key": "enemy_1166_dusbr_2", "route": 3, "position": [0, 4]}
+{"t": 38.0, "seq": 108, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2], [1, 3], [1, 4]], "stock": 5, "ammo": 14, "dp": 4.0}
+{"t": 38.1, "seq": 109, "event": "enemy_damage", "target": 12, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": -1890.597}
+{"t": 38.1, "seq": 110, "event": "kill", "target": 12, "key": "enemy_1169_duphlx_2", "kills": 13}
+{"t": 38.3, "seq": 111, "event": "enemy_damage", "target": 14, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 38.3, "seq": 112, "event": "kill", "target": 14, "key": "enemy_1166_dusbr_2", "kills": 14}
+{"t": 38.3, "seq": 113, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [14]}
+{"t": 38.5, "seq": 114, "event": "unit_damage", "target": "makoto", "source": 13, "damage": 41.0, "hp": 5477.12}
+{"t": 38.8, "seq": 115, "event": "enemy_damage", "target": 15, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 38.8, "seq": 116, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [15]}
+{"t": 38.8, "seq": 117, "event": "enemy_damage", "target": 15, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 38.8, "seq": 118, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [15]}
+{"t": 39.0, "seq": 119, "event": "spawn", "target": 16, "key": "enemy_1169_duphlx_2", "route": 9, "position": [11, 7]}
+{"t": 40.0, "seq": 120, "event": "spawn", "target": 17, "key": "enemy_1166_dusbr_2", "route": 4, "position": [0, 4]}
+{"t": 40.0, "seq": 121, "event": "spawn", "target": 18, "key": "enemy_1165_duhond_2", "route": 6, "position": [0, 4]}
+{"t": 40.0, "seq": 122, "event": "spawn", "target": 19, "key": "enemy_1167_dubow_2", "route": 10, "position": [11, 6]}
+{"t": 40.0, "seq": 123, "event": "spawn", "target": 20, "key": "enemy_1167_dubow_2", "route": 12, "position": [11, 7]}
+{"t": 40.0, "seq": 124, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 4, "ammo": 14, "dp": 4.0}
+{"t": 40.3, "seq": 125, "event": "enemy_damage", "target": 13, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": -1274.195}
+{"t": 40.3, "seq": 126, "event": "kill", "target": 13, "key": "enemy_1167_dubow_2", "kills": 15}
+{"t": 40.3, "seq": 127, "event": "enemy_damage", "target": 16, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 40.3, "seq": 128, "event": "enemy_damage", "target": 19, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 2908.602}
+{"t": 40.3, "seq": 129, "event": "enemy_damage", "target": 20, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 2908.602}
+{"t": 40.3, "seq": 130, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [13, 16, 19, 20]}
+{"t": 40.3, "seq": 131, "event": "enemy_damage", "target": 16, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 40.3, "seq": 132, "event": "enemy_damage", "target": 19, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 817.203}
+{"t": 40.3, "seq": 133, "event": "enemy_damage", "target": 20, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 817.203}
+{"t": 40.3, "seq": 134, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [13, 16, 19, 20]}
+{"t": 40.8, "seq": 135, "event": "enemy_damage", "target": 15, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 40.8, "seq": 136, "event": "kill", "target": 15, "key": "enemy_1166_dusbr_2", "kills": 16}
+{"t": 40.8, "seq": 137, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [15]}
+{"t": 40.9, "seq": 138, "event": "unit_damage", "target": "makoto", "source": 19, "damage": 41.0, "hp": 5436.12}
+{"t": 41.0, "seq": 139, "event": "spawn", "target": 21, "key": "enemy_1166_dusbr_2", "route": 7, "position": [11, 6]}
+{"t": 41.0, "seq": 140, "event": "spawn", "target": 22, "key": "enemy_1169_duphlx_2", "route": 11, "position": [11, 6]}
+{"t": 41.1, "seq": 141, "event": "enemy_damage", "target": 19, "source": "makoto", "type": "weak", "damage": 3957.8, "hp": -3140.597}
+{"t": 41.1, "seq": 142, "event": "kill", "target": 19, "key": "enemy_1167_dubow_2", "kills": 17}
+{"t": 41.2, "seq": 143, "event": "unit_damage", "target": "makoto", "source": 20, "damage": 41.0, "hp": 5395.12}
+{"t": 42.0, "seq": 144, "event": "spawn", "target": 23, "key": "enemy_1165_duhond_2", "route": 5, "position": [0, 4]}
+{"t": 42.0, "seq": 145, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2], [1, 3], [1, 4]], "stock": 3, "ammo": 11, "dp": 4.0}
+{"t": 42.1, "seq": 146, "event": "enemy_damage", "target": 16, "source": "makoto", "type": "weak", "damage": 3507.8, "hp": -1690.597}
+{"t": 42.1, "seq": 147, "event": "kill", "target": 16, "key": "enemy_1169_duphlx_2", "kills": 18}
+{"t": 42.1, "seq": 148, "event": "enemy_damage", "target": 21, "source": "makoto", "type": "weak", "damage": 3927.8, "hp": 472.2}
+{"t": 42.1, "seq": 149, "event": "enemy_damage", "target": 22, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": 2292.2}
+{"t": 42.3, "seq": 150, "event": "enemy_damage", "target": 18, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 1908.602}
+{"t": 42.3, "seq": 151, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [18]}
+{"t": 42.3, "seq": 152, "event": "enemy_damage", "target": 17, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 42.3, "seq": 153, "event": "enemy_damage", "target": 18, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": -182.797}
+{"t": 42.3, "seq": 154, "event": "kill", "target": 18, "key": "enemy_1165_duhond_2", "kills": 19}
+{"t": 42.3, "seq": 155, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [17, 18]}
+{"t": 42.8, "seq": 156, "event": "spawn", "target": 24, "key": "enemy_1166_dusbr_2", "route": 8, "position": [11, 7]}
+{"t": 42.8, "seq": 157, "event": "enemy_damage", "target": 17, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 42.8, "seq": 158, "event": "enemy_damage", "target": 23, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 1908.602}
+{"t": 42.8, "seq": 159, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [17, 23]}
+{"t": 42.8, "seq": 160, "event": "enemy_damage", "target": 17, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 42.8, "seq": 161, "event": "kill", "target": 17, "key": "enemy_1166_dusbr_2", "kills": 20}
+{"t": 42.8, "seq": 162, "event": "enemy_damage", "target": 23, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": -182.797}
+{"t": 42.8, "seq": 163, "event": "kill", "target": 23, "key": "enemy_1165_duhond_2", "kills": 21}
+{"t": 42.8, "seq": 164, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [17, 23]}
+{"t": 43.1, "seq": 165, "event": "enemy_damage", "target": 21, "source": "makoto", "type": "weak", "damage": 3927.8, "hp": -3455.6}
+{"t": 43.1, "seq": 166, "event": "kill", "target": 21, "key": "enemy_1166_dusbr_2", "kills": 22}
+{"t": 43.1, "seq": 167, "event": "enemy_damage", "target": 22, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": -1415.6}
+{"t": 43.1, "seq": 168, "event": "kill", "target": 22, "key": "enemy_1169_duphlx_2", "kills": 23}
+{"t": 43.5, "seq": 169, "event": "unit_damage", "target": "makoto", "source": 20, "damage": 41.0, "hp": 5354.12}
+{"t": 44.0, "seq": 170, "event": "action", "action": "stone", "position": [9, 6], "follow": [[9, 7]], "stock": 2, "ammo": 11, "dp": 4.0}
+{"t": 44.3, "seq": 171, "event": "enemy_damage", "target": 20, "source": "stone:(9, 6)", "type": "magical", "damage": 2091.398, "hp": -1274.195}
+{"t": 44.3, "seq": 172, "event": "kill", "target": 20, "key": "enemy_1167_dubow_2", "kills": 24}
+{"t": 44.3, "seq": 173, "event": "enemy_damage", "target": 24, "source": "stone:(9, 6)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 44.3, "seq": 174, "event": "stone_trigger", "position": [9, 6], "stack": 2, "targets": [20, 24]}
+{"t": 44.3, "seq": 175, "event": "enemy_damage", "target": 24, "source": "stone:(9, 7)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 44.3, "seq": 176, "event": "stone_trigger", "position": [9, 7], "stack": 2, "targets": [20, 24]}
+{"t": 45.9, "seq": 177, "event": "enemy_damage", "target": 24, "source": "makoto", "type": "weak", "damage": 3927.8, "hp": -3710.597}
+{"t": 45.9, "seq": 178, "event": "kill", "target": 24, "key": "enemy_1166_dusbr_2", "kills": 25}
+{"t": 47.8, "seq": 179, "event": "spawn", "target": 25, "key": "enemy_1166_dusbr_2", "route": 8, "position": [11, 7]}
+{"t": 47.8, "seq": 180, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 1, "ammo": 11, "dp": 5.8}
+{"t": 48.1, "seq": 181, "event": "enemy_damage", "target": 25, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 48.1, "seq": 182, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [25]}
+{"t": 48.1, "seq": 183, "event": "enemy_damage", "target": 25, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 48.1, "seq": 184, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [25]}
+{"t": 50.0, "seq": 185, "event": "spawn", "target": 26, "key": "enemy_1165_duhond_2", "route": 6, "position": [0, 4]}
+{"t": 50.0, "seq": 186, "event": "spawn", "target": 27, "key": "enemy_1166_dusbr_2", "route": 7, "position": [11, 6]}
+{"t": 50.0, "seq": 187, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 0, "ammo": 11, "dp": 6.0}
+{"t": 50.0, "seq": 188, "event": "action", "action": "wang_stop", "stock": 8}
+{"t": 50.3, "seq": 189, "event": "enemy_damage", "target": 25, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": -1874.195}
+{"t": 50.3, "seq": 190, "event": "kill", "target": 25, "key": "enemy_1166_dusbr_2", "kills": 26}
+{"t": 50.3, "seq": 191, "event": "enemy_damage", "target": 27, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 50.3, "seq": 192, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [25, 27]}
+{"t": 50.3, "seq": 193, "event": "enemy_damage", "target": 27, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 50.3, "seq": 194, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [25, 27]}
+{"t": 51.1, "seq": 195, "event": "enemy_damage", "target": 27, "source": "makoto", "type": "weak", "damage": 3927.8, "hp": -3710.597}
+{"t": 51.1, "seq": 196, "event": "kill", "target": 27, "key": "enemy_1166_dusbr_2", "kills": 27}
+{"t": 52.0, "seq": 197, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2]], "stock": 7, "ammo": 0, "dp": 6.0}
+{"t": 52.3, "seq": 198, "event": "enemy_damage", "target": 26, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 1908.602}
+{"t": 52.3, "seq": 199, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [26]}
+{"t": 52.3, "seq": 200, "event": "enemy_damage", "target": 26, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": -182.797}
+{"t": 52.3, "seq": 201, "event": "kill", "target": 26, "key": "enemy_1165_duhond_2", "kills": 28}
+{"t": 52.3, "seq": 202, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [26]}
+{"t": 52.8, "seq": 203, "event": "spawn", "target": 28, "key": "enemy_1166_dusbr_2", "route": 8, "position": [11, 7]}
+{"t": 53.0, "seq": 204, "event": "spawn", "target": 29, "key": "enemy_1165_duhond_2", "route": 5, "position": [0, 4]}
+{"t": 54.0, "seq": 205, "event": "action", "action": "stone", "position": [9, 6], "follow": [[9, 7]], "stock": 6, "ammo": 0, "dp": 6.0}
+{"t": 54.3, "seq": 206, "event": "enemy_damage", "target": 28, "source": "stone:(9, 6)", "type": "magical", "damage": 2091.398, "hp": 2308.602}
+{"t": 54.3, "seq": 207, "event": "stone_trigger", "position": [9, 6], "stack": 2, "targets": [28]}
+{"t": 54.3, "seq": 208, "event": "enemy_damage", "target": 28, "source": "stone:(9, 7)", "type": "magical", "damage": 2091.398, "hp": 217.203}
+{"t": 54.3, "seq": 209, "event": "stone_trigger", "position": [9, 7], "stack": 2, "targets": [28]}
+{"t": 55.0, "seq": 210, "event": "return_normal"}
+{"t": 56.0, "seq": 211, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2]], "stock": 5, "ammo": 0, "dp": 6.0}
+{"t": 56.3, "seq": 212, "event": "enemy_damage", "target": 29, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 1908.602}
+{"t": 56.3, "seq": 213, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [29]}
+{"t": 56.3, "seq": 214, "event": "enemy_damage", "target": 29, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": -182.797}
+{"t": 56.3, "seq": 215, "event": "kill", "target": 29, "key": "enemy_1165_duhond_2", "kills": 29}
+{"t": 56.3, "seq": 216, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [29]}
+{"t": 58.5, "seq": 217, "event": "enemy_damage", "target": 28, "source": "makoto", "type": "physical", "damage": 713, "hp": -495.797}
+{"t": 58.5, "seq": 218, "event": "kill", "target": 28, "key": "enemy_1166_dusbr_2", "kills": 30}
+{"t": 69.0, "seq": 219, "event": "spawn", "target": 30, "key": "enemy_1169_duphlx_2", "route": 13, "position": [0, 4]}
+{"t": 69.0, "seq": 220, "event": "action", "action": "stone", "position": [1, 3], "follow": [[1, 4]], "stock": 4, "ammo": 0, "dp": 17.0}
+{"t": 69.3, "seq": 221, "event": "enemy_damage", "target": 30, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 69.3, "seq": 222, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [30]}
+{"t": 69.3, "seq": 223, "event": "enemy_damage", "target": 30, "source": "stone:(1, 4)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 69.3, "seq": 224, "event": "stone_trigger", "position": [1, 4], "stack": 2, "targets": [30]}
+{"t": 71.0, "seq": 225, "event": "spawn", "target": 31, "key": "enemy_1169_duphlx_2", "route": 16, "position": [4, 3]}
+{"t": 71.0, "seq": 226, "event": "action", "action": "stone", "position": [2, 3], "follow": [[1, 3]], "stock": 3, "ammo": 0, "dp": 17.0}
+{"t": 71.3, "seq": 227, "event": "enemy_damage", "target": 30, "source": "stone:(2, 3)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 71.3, "seq": 228, "event": "kill", "target": 30, "key": "enemy_1169_duphlx_2", "kills": 31}
+{"t": 71.3, "seq": 229, "event": "enemy_damage", "target": 31, "source": "stone:(2, 3)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 71.3, "seq": 230, "event": "stone_trigger", "position": [2, 3], "stack": 2, "targets": [30, 31]}
+{"t": 71.3, "seq": 231, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [30]}
+{"t": 71.5, "seq": 232, "event": "enemy_damage", "target": 31, "source": "wang", "type": "physical", "damage": 356, "hp": 3552.602}
+{"t": 72.4, "seq": 233, "event": "enemy_damage", "target": 31, "source": "wang", "type": "physical", "damage": 356, "hp": 3196.602}
+{"t": 73.0, "seq": 234, "event": "spawn", "target": 32, "key": "enemy_1169_duphlx_2", "route": 17, "position": [4, 3]}
+{"t": 73.0, "seq": 235, "event": "action", "action": "stone", "position": [5, 2], "follow": [[5, 3]], "stock": 2, "ammo": 0, "dp": 17.0}
+{"t": 73.3, "seq": 236, "event": "enemy_damage", "target": 31, "source": "stone:(5, 2)", "type": "magical", "damage": 2091.398, "hp": 1105.203}
+{"t": 73.3, "seq": 237, "event": "enemy_damage", "target": 32, "source": "stone:(5, 2)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 73.3, "seq": 238, "event": "stone_trigger", "position": [5, 2], "stack": 2, "targets": [31, 32]}
+{"t": 73.3, "seq": 239, "event": "enemy_damage", "target": 31, "source": "stone:(5, 3)", "type": "magical", "damage": 2091.398, "hp": -986.195}
+{"t": 73.3, "seq": 240, "event": "kill", "target": 31, "key": "enemy_1169_duphlx_2", "kills": 32}
+{"t": 73.3, "seq": 241, "event": "enemy_damage", "target": 32, "source": "stone:(5, 3)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 73.3, "seq": 242, "event": "stone_trigger", "position": [5, 3], "stack": 2, "targets": [31, 32]}
+{"t": 73.5, "seq": 243, "event": "enemy_damage", "target": 32, "source": "wang", "type": "physical", "damage": 356, "hp": 1461.203}
+{"t": 74.4, "seq": 244, "event": "enemy_damage", "target": 32, "source": "wang", "type": "physical", "damage": 356, "hp": 1105.203}
+{"t": 76.3, "seq": 245, "event": "spawn", "target": 33, "key": "enemy_1168_dumage_2", "route": 20, "position": [11, 6]}
+{"t": 76.3, "seq": 246, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 1, "ammo": 0, "dp": 18.3}
+{"t": 76.6, "seq": 247, "event": "enemy_damage", "target": 33, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 5155.53}
+{"t": 76.6, "seq": 248, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [33]}
+{"t": 76.6, "seq": 249, "event": "enemy_damage", "target": 33, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 3811.059}
+{"t": 76.6, "seq": 250, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [33]}
+{"t": 76.8, "seq": 251, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 2849}
+{"t": 78.3, "seq": 252, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 0, "ammo": 0, "dp": 18.3}
+{"t": 78.6, "seq": 253, "event": "enemy_damage", "target": 33, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 2466.589}
+{"t": 78.6, "seq": 254, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [33]}
+{"t": 78.6, "seq": 255, "event": "enemy_damage", "target": 33, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 1122.118}
+{"t": 78.6, "seq": 256, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [33]}
+{"t": 79.8, "seq": 257, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 2389}
+{"t": 81.0, "seq": 258, "event": "spawn", "target": 34, "key": "enemy_1170_dushld_2", "route": 15, "position": [11, 7]}
+{"t": 82.0, "seq": 259, "event": "spawn", "target": 35, "key": "enemy_1169_duphlx_2", "route": 14, "position": [0, 4]}
+{"t": 82.0, "seq": 260, "event": "spawn", "target": 36, "key": "enemy_1169_duphlx_2", "route": 19, "position": [11, 7]}
+{"t": 82.8, "seq": 261, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 1929}
+{"t": 84.0, "seq": 262, "event": "spawn", "target": 37, "key": "enemy_1169_duphlx_2", "route": 13, "position": [0, 4]}
+{"t": 84.0, "seq": 263, "event": "spawn", "target": 38, "key": "enemy_1169_duphlx_2", "route": 17, "position": [4, 3]}
+{"t": 84.0, "seq": 264, "event": "spawn", "target": 39, "key": "enemy_1170_dushld_2", "route": 21, "position": [11, 6]}
+{"t": 84.5, "seq": 265, "event": "enemy_damage", "target": 38, "source": "wang", "type": "physical", "damage": 356, "hp": 5644}
+{"t": 84.8, "seq": 266, "event": "action", "action": "makoto_s3"}
+{"t": 84.8, "seq": 267, "event": "transform", "mode": "thanatos", "hp": 5559.119999999999, "ends": 104.8}
+{"t": 85.0, "seq": 268, "event": "spawn", "target": 40, "key": "enemy_1169_duphlx_2", "route": 16, "position": [4, 3]}
+{"t": 85.4, "seq": 269, "event": "enemy_damage", "target": 38, "source": "wang", "type": "physical", "damage": 156, "hp": 5488}
+{"t": 85.8, "seq": 270, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 5099.12}
+{"t": 86.0, "seq": 271, "event": "spawn", "target": 41, "key": "enemy_1168_dumage_2", "route": 18, "position": [11, 7]}
+{"t": 86.1, "seq": 272, "event": "enemy_damage", "target": 34, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 5992.2}
+{"t": 86.1, "seq": 273, "event": "enemy_damage", "target": 36, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": 2292.2}
+{"t": 86.1, "seq": 274, "event": "enemy_damage", "target": 39, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 5992.2}
+{"t": 86.3, "seq": 275, "event": "enemy_damage", "target": 40, "source": "wang", "type": "physical", "damage": 156, "hp": 5844}
+{"t": 86.8, "seq": 276, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 4639.12}
+{"t": 87.1, "seq": 277, "event": "enemy_damage", "target": 34, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 2984.4}
+{"t": 87.1, "seq": 278, "event": "enemy_damage", "target": 36, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": -1415.6}
+{"t": 87.1, "seq": 279, "event": "kill", "target": 36, "key": "enemy_1169_duphlx_2", "kills": 33}
+{"t": 87.1, "seq": 280, "event": "enemy_damage", "target": 39, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 2984.4}
+{"t": 88.1, "seq": 281, "event": "enemy_damage", "target": 34, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": -23.4}
+{"t": 88.1, "seq": 282, "event": "kill", "target": 34, "key": "enemy_1170_dushld_2", "kills": 34}
+{"t": 88.1, "seq": 283, "event": "enemy_damage", "target": 39, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": -23.4}
+{"t": 88.1, "seq": 284, "event": "kill", "target": 39, "key": "enemy_1170_dushld_2", "kills": 35}
+{"t": 88.8, "seq": 285, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 4179.12}
+{"t": 89.8, "seq": 286, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 3719.12}
+{"t": 91.5, "seq": 287, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 5844}
+{"t": 91.8, "seq": 288, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 3259.12}
+{"t": 92.4, "seq": 289, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 5688}
+{"t": 92.8, "seq": 290, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 2799.12}
+{"t": 93.3, "seq": 291, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 5532}
+{"t": 94.2, "seq": 292, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 5376}
+{"t": 94.8, "seq": 293, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 2339.12}
+{"t": 95.0, "seq": 294, "event": "spawn", "target": 42, "key": "enemy_1169_duphlx_2", "route": 14, "position": [0, 4]}
+{"t": 95.0, "seq": 295, "event": "spawn", "target": 43, "key": "enemy_1169_duphlx_2", "route": 17, "position": [4, 3]}
+{"t": 95.0, "seq": 296, "event": "spawn", "target": 44, "key": "enemy_1169_duphlx_2", "route": 19, "position": [11, 7]}
+{"t": 95.1, "seq": 297, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 5220}
+{"t": 95.8, "seq": 298, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 1879.12}
+{"t": 96.0, "seq": 299, "event": "spawn", "target": 45, "key": "enemy_1170_dushld_2", "route": 15, "position": [11, 7]}
+{"t": 96.0, "seq": 300, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 5064}
+{"t": 96.3, "seq": 301, "event": "spawn", "target": 46, "key": "enemy_1168_dumage_2", "route": 20, "position": [11, 6]}
+{"t": 96.8, "seq": 302, "event": "unit_damage", "target": "makoto", "source": 46, "damage": 460, "hp": 1419.12}
+{"t": 96.9, "seq": 303, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 4908}
+{"t": 97.8, "seq": 304, "event": "enemy_damage", "target": 35, "source": "wang", "type": "physical", "damage": 156, "hp": 4752}
+{"t": 97.8, "seq": 305, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": 959.12}
+{"t": 98.1, "seq": 306, "event": "enemy_damage", "target": 32, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": -2602.597}
+{"t": 98.1, "seq": 307, "event": "kill", "target": 32, "key": "enemy_1169_duphlx_2", "kills": 36}
+{"t": 98.1, "seq": 308, "event": "enemy_damage", "target": 44, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": 2292.2}
+{"t": 98.7, "seq": 309, "event": "enemy_damage", "target": 37, "source": "wang", "type": "physical", "damage": 156, "hp": 5844}
+{"t": 98.8, "seq": 310, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 499.12}
+{"t": 99.0, "seq": 311, "event": "spawn", "target": 47, "key": "enemy_1169_duphlx_2", "route": 13, "position": [0, 4]}
+{"t": 99.0, "seq": 312, "event": "spawn", "target": 48, "key": "enemy_1169_duphlx_2", "route": 16, "position": [4, 3]}
+{"t": 99.0, "seq": 313, "event": "spawn", "target": 49, "key": "enemy_1170_dushld_2", "route": 21, "position": [11, 6]}
+{"t": 99.1, "seq": 314, "event": "enemy_damage", "target": 44, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": -1415.6}
+{"t": 99.1, "seq": 315, "event": "kill", "target": 44, "key": "enemy_1169_duphlx_2", "kills": 37}
+{"t": 99.6, "seq": 316, "event": "enemy_damage", "target": 37, "source": "wang", "type": "physical", "damage": 156, "hp": 5688}
+{"t": 99.8, "seq": 317, "event": "unit_damage", "target": "makoto", "source": 46, "damage": 460, "hp": 39.12}
+{"t": 100.0, "seq": 318, "event": "action", "action": "wang_s3"}
+{"t": 100.0, "seq": 319, "event": "action", "action": "stone", "position": [5, 1], "follow": [[6, 1], [7, 1], [8, 1]], "stock": 7, "ammo": 17, "dp": 38.0}
+{"t": 100.3, "seq": 320, "event": "enemy_damage", "target": 48, "source": "wang", "type": "physical", "damage": 356, "hp": 5644}
+{"t": 100.3, "seq": 321, "event": "enemy_damage", "target": 45, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 5992.2}
+{"t": 100.3, "seq": 322, "event": "enemy_damage", "target": 35, "source": "stone:(5, 1)", "type": "magical", "damage": 2091.398, "hp": 2660.602}
+{"t": 100.3, "seq": 323, "event": "enemy_damage", "target": 37, "source": "stone:(5, 1)", "type": "magical", "damage": 2091.398, "hp": 3596.602}
+{"t": 100.3, "seq": 324, "event": "enemy_damage", "target": 48, "source": "stone:(5, 1)", "type": "magical", "damage": 2091.398, "hp": 3552.602}
+{"t": 100.3, "seq": 325, "event": "stone_trigger", "position": [5, 1], "stack": 2, "targets": [35, 37, 48]}
+{"t": 100.3, "seq": 326, "event": "enemy_damage", "target": 35, "source": "stone:(6, 1)", "type": "magical", "damage": 2091.398, "hp": 569.203}
+{"t": 100.3, "seq": 327, "event": "enemy_damage", "target": 37, "source": "stone:(6, 1)", "type": "magical", "damage": 2091.398, "hp": 1505.203}
+{"t": 100.3, "seq": 328, "event": "stone_trigger", "position": [6, 1], "stack": 2, "targets": [35, 37]}
+{"t": 100.8, "seq": 329, "event": "enemy_damage", "target": 35, "source": "stone:(7, 1)", "type": "magical", "damage": 2091.398, "hp": -1522.195}
+{"t": 100.8, "seq": 330, "event": "kill", "target": 35, "key": "enemy_1169_duphlx_2", "kills": 38}
+{"t": 100.8, "seq": 331, "event": "enemy_damage", "target": 37, "source": "stone:(7, 1)", "type": "magical", "damage": 2091.398, "hp": -586.195}
+{"t": 100.8, "seq": 332, "event": "kill", "target": 37, "key": "enemy_1169_duphlx_2", "kills": 39}
+{"t": 100.8, "seq": 333, "event": "enemy_damage", "target": 43, "source": "stone:(7, 1)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 100.8, "seq": 334, "event": "stone_trigger", "position": [7, 1], "stack": 2, "targets": [35, 37, 43]}
+{"t": 100.8, "seq": 335, "event": "enemy_damage", "target": 38, "source": "stone:(8, 1)", "type": "magical", "damage": 2091.398, "hp": 3396.602}
+{"t": 100.8, "seq": 336, "event": "enemy_damage", "target": 40, "source": "stone:(8, 1)", "type": "magical", "damage": 2091.398, "hp": 3752.602}
+{"t": 100.8, "seq": 337, "event": "stone_trigger", "position": [8, 1], "stack": 2, "targets": [35, 37, 38, 40]}
+{"t": 100.8, "seq": 338, "event": "unit_damage", "target": "makoto", "source": 33, "damage": 460, "hp": -420.88}
+{"t": 100.8, "seq": 339, "event": "transform", "mode": "orpheus", "hp": 5559.119999999999, "ends": 104.8}
+{"t": 101.0, "seq": 340, "event": "spawn", "target": 50, "key": "enemy_1168_dumage_2", "route": 18, "position": [11, 7]}
+{"t": 101.8, "seq": 341, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 5099.12}
+{"t": 101.8, "seq": 342, "event": "unit_damage", "target": "makoto", "source": 50, "damage": 460, "hp": 4639.12}
+{"t": 102.0, "seq": 343, "event": "action", "action": "stone", "position": [10, 7], "follow": [[10, 6]], "stock": 6, "ammo": 17, "dp": 38.0}
+{"t": 102.3, "seq": 344, "event": "enemy_damage", "target": 33, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": -222.352}
+{"t": 102.3, "seq": 345, "event": "kill", "target": 33, "key": "enemy_1168_dumage_2", "kills": 40}
+{"t": 102.3, "seq": 346, "event": "enemy_damage", "target": 41, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 5155.53}
+{"t": 102.3, "seq": 347, "event": "enemy_damage", "target": 45, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 3900.802}
+{"t": 102.3, "seq": 348, "event": "enemy_damage", "target": 46, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 5155.53}
+{"t": 102.3, "seq": 349, "event": "enemy_damage", "target": 49, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 6908.602}
+{"t": 102.3, "seq": 350, "event": "enemy_damage", "target": 50, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 5155.53}
+{"t": 102.3, "seq": 351, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [33, 41, 45, 46, 49, 50]}
+{"t": 102.3, "seq": 352, "event": "enemy_damage", "target": 41, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 3811.059}
+{"t": 102.3, "seq": 353, "event": "enemy_damage", "target": 45, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 1809.403}
+{"t": 102.3, "seq": 354, "event": "enemy_damage", "target": 46, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 3811.059}
+{"t": 102.3, "seq": 355, "event": "enemy_damage", "target": 49, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 4817.203}
+{"t": 102.3, "seq": 356, "event": "enemy_damage", "target": 50, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 3811.059}
+{"t": 102.3, "seq": 357, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [33, 41, 45, 46, 49, 50]}
+{"t": 102.8, "seq": 358, "event": "unit_damage", "target": "makoto", "source": 46, "damage": 460, "hp": 4804.22}
+{"t": 104.0, "seq": 359, "event": "action", "action": "stone", "position": [10, 7], "follow": [[10, 6]], "stock": 5, "ammo": 17, "dp": 38.0}
+{"t": 104.3, "seq": 360, "event": "enemy_damage", "target": 41, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 2466.589}
+{"t": 104.3, "seq": 361, "event": "enemy_damage", "target": 45, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": -281.995}
+{"t": 104.3, "seq": 362, "event": "kill", "target": 45, "key": "enemy_1170_dushld_2", "kills": 41}
+{"t": 104.3, "seq": 363, "event": "enemy_damage", "target": 46, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 2466.589}
+{"t": 104.3, "seq": 364, "event": "enemy_damage", "target": 49, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 2725.805}
+{"t": 104.3, "seq": 365, "event": "enemy_damage", "target": 50, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 2466.589}
+{"t": 104.3, "seq": 366, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [41, 45, 46, 49, 50]}
+{"t": 104.3, "seq": 367, "event": "enemy_damage", "target": 41, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 1122.118}
+{"t": 104.3, "seq": 368, "event": "enemy_damage", "target": 46, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 1122.118}
+{"t": 104.3, "seq": 369, "event": "enemy_damage", "target": 49, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 634.406}
+{"t": 104.3, "seq": 370, "event": "enemy_damage", "target": 50, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 1122.118}
+{"t": 104.3, "seq": 371, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [41, 45, 46, 49, 50]}
+{"t": 104.8, "seq": 372, "event": "enemy_damage", "target": 49, "source": "allout", "type": "true", "damage": 4018.5, "hp": -3384.094}
+{"t": 104.8, "seq": 373, "event": "kill", "target": 49, "key": "enemy_1170_dushld_2", "kills": 42}
+{"t": 104.8, "seq": 374, "event": "return_normal"}
+{"t": 104.8, "seq": 375, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 2849}
+{"t": 104.8, "seq": 376, "event": "unit_damage", "target": "makoto", "source": 50, "damage": 460, "hp": 2389}
+{"t": 105.8, "seq": 377, "event": "unit_damage", "target": "makoto", "source": 46, "damage": 460, "hp": 1929}
+{"t": 106.0, "seq": 378, "event": "spawn", "target": 51, "key": "enemy_1169_duphlx_2", "route": 17, "position": [4, 3]}
+{"t": 106.0, "seq": 379, "event": "action", "action": "stone", "position": [3, 3], "follow": [[3, 2], [3, 1], [2, 1]], "stock": 4, "ammo": 14, "dp": 38.0}
+{"t": 106.3, "seq": 380, "event": "enemy_damage", "target": 42, "source": "stone:(3, 3)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 106.3, "seq": 381, "event": "enemy_damage", "target": 51, "source": "stone:(3, 3)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 106.3, "seq": 382, "event": "stone_trigger", "position": [3, 3], "stack": 2, "targets": [42, 51]}
+{"t": 106.3, "seq": 383, "event": "enemy_damage", "target": 42, "source": "stone:(3, 2)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 106.3, "seq": 384, "event": "enemy_damage", "target": 51, "source": "stone:(3, 2)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 106.3, "seq": 385, "event": "stone_trigger", "position": [3, 2], "stack": 2, "targets": [42, 51]}
+{"t": 106.8, "seq": 386, "event": "enemy_damage", "target": 42, "source": "stone:(3, 1)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 106.8, "seq": 387, "event": "kill", "target": 42, "key": "enemy_1169_duphlx_2", "kills": 43}
+{"t": 106.8, "seq": 388, "event": "enemy_damage", "target": 47, "source": "stone:(3, 1)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 106.8, "seq": 389, "event": "stone_trigger", "position": [3, 1], "stack": 2, "targets": [42, 47]}
+{"t": 106.8, "seq": 390, "event": "enemy_damage", "target": 47, "source": "stone:(2, 1)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 106.8, "seq": 391, "event": "stone_trigger", "position": [2, 1], "stack": 2, "targets": [42, 47]}
+{"t": 107.8, "seq": 392, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 1469}
+{"t": 107.8, "seq": 393, "event": "unit_damage", "target": "makoto", "source": 50, "damage": 460, "hp": 1009}
+{"t": 108.0, "seq": 394, "event": "spawn", "target": 52, "key": "enemy_1169_duphlx_2", "route": 14, "position": [0, 4]}
+{"t": 108.0, "seq": 395, "event": "action", "action": "stone", "position": [9, 2], "follow": [[9, 1]], "stock": 3, "ammo": 14, "dp": 38.0}
+{"t": 108.3, "seq": 396, "event": "enemy_damage", "target": 38, "source": "stone:(9, 2)", "type": "magical", "damage": 2091.398, "hp": 1305.203}
+{"t": 108.3, "seq": 397, "event": "enemy_damage", "target": 40, "source": "stone:(9, 2)", "type": "magical", "damage": 2091.398, "hp": 1661.203}
+{"t": 108.3, "seq": 398, "event": "enemy_damage", "target": 43, "source": "stone:(9, 2)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 108.3, "seq": 399, "event": "stone_trigger", "position": [9, 2], "stack": 2, "targets": [38, 40, 43]}
+{"t": 108.3, "seq": 400, "event": "enemy_damage", "target": 43, "source": "stone:(9, 1)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 108.3, "seq": 401, "event": "kill", "target": 43, "key": "enemy_1169_duphlx_2", "kills": 44}
+{"t": 108.3, "seq": 402, "event": "enemy_damage", "target": 48, "source": "stone:(9, 1)", "type": "magical", "damage": 2091.398, "hp": 1461.203}
+{"t": 108.3, "seq": 403, "event": "stone_trigger", "position": [9, 1], "stack": 2, "targets": [43, 48]}
+{"t": 108.8, "seq": 404, "event": "unit_damage", "target": "makoto", "source": 46, "damage": 460, "hp": 549}
+{"t": 110.0, "seq": 405, "event": "action", "action": "stone", "position": [1, 2], "follow": [[1, 3], [1, 4]], "stock": 2, "ammo": 12, "dp": 38.0}
+{"t": 110.3, "seq": 406, "event": "enemy_damage", "target": 52, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 110.3, "seq": 407, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [52]}
+{"t": 110.3, "seq": 408, "event": "enemy_damage", "target": 52, "source": "stone:(1, 3)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 110.3, "seq": 409, "event": "stone_trigger", "position": [1, 3], "stack": 2, "targets": [52]}
+{"t": 110.8, "seq": 410, "event": "unit_damage", "target": "makoto", "source": 41, "damage": 460, "hp": 89}
+{"t": 110.8, "seq": 411, "event": "unit_damage", "target": "makoto", "source": 50, "damage": 460, "hp": -371}
+{"t": 110.8, "seq": 412, "event": "transform", "mode": "thanatos", "hp": 5559.119999999999, "ends": 130.8}
+{"t": 111.0, "seq": 413, "event": "spawn", "target": 53, "key": "enemy_1170_dushld_2", "route": 15, "position": [11, 7]}
+{"t": 111.8, "seq": 414, "event": "unit_damage", "target": "makoto", "source": 46, "damage": 460, "hp": 5099.12}
+{"t": 112.0, "seq": 415, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 1, "ammo": 12, "dp": 38.0}
+{"t": 112.1, "seq": 416, "event": "enemy_damage", "target": 38, "source": "makoto", "type": "weak", "damage": 3507.8, "hp": -2202.597}
+{"t": 112.1, "seq": 417, "event": "kill", "target": 38, "key": "enemy_1169_duphlx_2", "kills": 45}
+{"t": 112.1, "seq": 418, "event": "enemy_damage", "target": 40, "source": "makoto", "type": "weak", "damage": 3707.8, "hp": -2046.597}
+{"t": 112.1, "seq": 419, "event": "kill", "target": 40, "key": "enemy_1169_duphlx_2", "kills": 46}
+{"t": 112.3, "seq": 420, "event": "enemy_damage", "target": 41, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": -222.352}
+{"t": 112.3, "seq": 421, "event": "kill", "target": 41, "key": "enemy_1168_dumage_2", "kills": 47}
+{"t": 112.3, "seq": 422, "event": "enemy_damage", "target": 46, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": -222.352}
+{"t": 112.3, "seq": 423, "event": "kill", "target": 46, "key": "enemy_1168_dumage_2", "kills": 48}
+{"t": 112.3, "seq": 424, "event": "enemy_damage", "target": 50, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": -222.352}
+{"t": 112.3, "seq": 425, "event": "kill", "target": 50, "key": "enemy_1168_dumage_2", "kills": 49}
+{"t": 112.3, "seq": 426, "event": "enemy_damage", "target": 53, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 6908.602}
+{"t": 112.3, "seq": 427, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [41, 46, 50, 53]}
+{"t": 112.3, "seq": 428, "event": "enemy_damage", "target": 53, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 4817.203}
+{"t": 112.3, "seq": 429, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [41, 46, 50, 53]}
+{"t": 113.0, "seq": 430, "event": "spawn", "target": 54, "key": "enemy_1169_duphlx_2", "route": 16, "position": [4, 3]}
+{"t": 114.0, "seq": 431, "event": "spawn", "target": 55, "key": "enemy_1169_duphlx_2", "route": 13, "position": [0, 4]}
+{"t": 114.0, "seq": 432, "event": "spawn", "target": 56, "key": "enemy_1170_dushld_2", "route": 21, "position": [11, 6]}
+{"t": 114.0, "seq": 433, "event": "action", "action": "stone", "position": [3, 2], "follow": [[3, 1], [4, 1], [5, 1]], "stock": 0, "ammo": 9, "dp": 38.0}
+{"t": 114.0, "seq": 434, "event": "action", "action": "wang_stop", "stock": 8}
+{"t": 114.3, "seq": 435, "event": "enemy_damage", "target": 52, "source": "stone:(3, 2)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 114.3, "seq": 436, "event": "kill", "target": 52, "key": "enemy_1169_duphlx_2", "kills": 50}
+{"t": 114.3, "seq": 437, "event": "stone_trigger", "position": [3, 2], "stack": 2, "targets": [52]}
+{"t": 114.3, "seq": 438, "event": "enemy_damage", "target": 47, "source": "stone:(3, 1)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 114.3, "seq": 439, "event": "kill", "target": 47, "key": "enemy_1169_duphlx_2", "kills": 51}
+{"t": 114.3, "seq": 440, "event": "stone_trigger", "position": [3, 1], "stack": 2, "targets": [47]}
+{"t": 114.8, "seq": 441, "event": "enemy_damage", "target": 51, "source": "stone:(5, 1)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 114.8, "seq": 442, "event": "kill", "target": 51, "key": "enemy_1169_duphlx_2", "kills": 52}
+{"t": 114.8, "seq": 443, "event": "enemy_damage", "target": 54, "source": "stone:(5, 1)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 114.8, "seq": 444, "event": "stone_trigger", "position": [5, 1], "stack": 2, "targets": [51, 54]}
+{"t": 115.3, "seq": 445, "event": "enemy_damage", "target": 53, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 1809.403}
+{"t": 116.0, "seq": 446, "event": "spawn", "target": 57, "key": "enemy_1168_dumage_2", "route": 18, "position": [11, 7]}
+{"t": 116.0, "seq": 447, "event": "action", "action": "stone", "position": [10, 7], "follow": [[10, 6]], "stock": 7, "ammo": 0, "dp": 38.0}
+{"t": 116.3, "seq": 448, "event": "spawn", "target": 58, "key": "enemy_1168_dumage_2", "route": 20, "position": [11, 6]}
+{"t": 116.3, "seq": 449, "event": "enemy_damage", "target": 53, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": -1198.397}
+{"t": 116.3, "seq": 450, "event": "kill", "target": 53, "key": "enemy_1170_dushld_2", "kills": 53}
+{"t": 116.3, "seq": 451, "event": "enemy_damage", "target": 56, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": 5992.2}
+{"t": 116.3, "seq": 452, "event": "enemy_damage", "target": 56, "source": "stone:(10, 7)", "type": "magical", "damage": 2091.398, "hp": 3900.802}
+{"t": 116.3, "seq": 453, "event": "enemy_damage", "target": 57, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 5155.53}
+{"t": 116.3, "seq": 454, "event": "enemy_damage", "target": 58, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 5155.53}
+{"t": 116.3, "seq": 455, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [56, 57, 58]}
+{"t": 116.3, "seq": 456, "event": "enemy_damage", "target": 56, "source": "stone:(10, 6)", "type": "magical", "damage": 2091.398, "hp": 1809.403}
+{"t": 116.3, "seq": 457, "event": "enemy_damage", "target": 57, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 3811.059}
+{"t": 116.3, "seq": 458, "event": "enemy_damage", "target": 58, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 3811.059}
+{"t": 116.3, "seq": 459, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [56, 57, 58]}
+{"t": 116.8, "seq": 460, "event": "unit_damage", "target": "makoto", "source": 57, "damage": 460, "hp": 4639.12}
+{"t": 116.8, "seq": 461, "event": "unit_damage", "target": "makoto", "source": 58, "damage": 460, "hp": 4179.12}
+{"t": 117.3, "seq": 462, "event": "enemy_damage", "target": 56, "source": "makoto", "type": "weak", "damage": 3007.8, "hp": -1198.397}
+{"t": 117.3, "seq": 463, "event": "kill", "target": 56, "key": "enemy_1170_dushld_2", "kills": 54}
+{"t": 118.0, "seq": 464, "event": "action", "action": "stone", "position": [10, 6], "follow": [[10, 7]], "stock": 6, "ammo": 0, "dp": 38.0}
+{"t": 118.3, "seq": 465, "event": "enemy_damage", "target": 57, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 2466.589}
+{"t": 118.3, "seq": 466, "event": "enemy_damage", "target": 58, "source": "stone:(10, 6)", "type": "magical", "damage": 1344.47, "hp": 2466.589}
+{"t": 118.3, "seq": 467, "event": "stone_trigger", "position": [10, 6], "stack": 2, "targets": [57, 58]}
+{"t": 118.3, "seq": 468, "event": "enemy_damage", "target": 57, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 1122.118}
+{"t": 118.3, "seq": 469, "event": "enemy_damage", "target": 58, "source": "stone:(10, 7)", "type": "magical", "damage": 1344.47, "hp": 1122.118}
+{"t": 118.3, "seq": 470, "event": "stone_trigger", "position": [10, 7], "stack": 2, "targets": [57, 58]}
+{"t": 119.8, "seq": 471, "event": "unit_damage", "target": "makoto", "source": 57, "damage": 460, "hp": 3719.12}
+{"t": 119.8, "seq": 472, "event": "unit_damage", "target": "makoto", "source": 58, "damage": 460, "hp": 3259.12}
+{"t": 120.0, "seq": 473, "event": "action", "action": "stone", "position": [1, 1], "follow": [[1, 2]], "stock": 5, "ammo": 0, "dp": 38.0}
+{"t": 120.3, "seq": 474, "event": "enemy_damage", "target": 55, "source": "stone:(1, 1)", "type": "magical", "damage": 2091.398, "hp": 3908.602}
+{"t": 120.3, "seq": 475, "event": "stone_trigger", "position": [1, 1], "stack": 2, "targets": [55]}
+{"t": 120.3, "seq": 476, "event": "enemy_damage", "target": 55, "source": "stone:(1, 2)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 120.3, "seq": 477, "event": "stone_trigger", "position": [1, 2], "stack": 2, "targets": [55]}
+{"t": 122.0, "seq": 478, "event": "action", "action": "stone", "position": [9, 6], "follow": [[9, 7]], "stock": 4, "ammo": 0, "dp": 38.0}
+{"t": 122.3, "seq": 479, "event": "enemy_damage", "target": 48, "source": "stone:(9, 6)", "type": "magical", "damage": 2091.398, "hp": -630.195}
+{"t": 122.3, "seq": 480, "event": "kill", "target": 48, "key": "enemy_1169_duphlx_2", "kills": 55}
+{"t": 122.3, "seq": 481, "event": "enemy_damage", "target": 57, "source": "stone:(9, 6)", "type": "magical", "damage": 1344.47, "hp": -222.352}
+{"t": 122.3, "seq": 482, "event": "kill", "target": 57, "key": "enemy_1168_dumage_2", "kills": 56}
+{"t": 122.3, "seq": 483, "event": "enemy_damage", "target": 58, "source": "stone:(9, 6)", "type": "magical", "damage": 1344.47, "hp": -222.352}
+{"t": 122.3, "seq": 484, "event": "kill", "target": 58, "key": "enemy_1168_dumage_2", "kills": 57}
+{"t": 122.3, "seq": 485, "event": "stone_trigger", "position": [9, 6], "stack": 2, "targets": [48, 57, 58]}
+{"t": 122.3, "seq": 486, "event": "stone_trigger", "position": [9, 7], "stack": 2, "targets": [57]}
+{"t": 122.8, "seq": 487, "event": "enemy_damage", "target": 55, "source": "stone:(4, 1)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 122.8, "seq": 488, "event": "kill", "target": 55, "key": "enemy_1169_duphlx_2", "kills": 58}
+{"t": 122.8, "seq": 489, "event": "stone_trigger", "position": [4, 1], "stack": 2, "targets": [55]}
+{"t": 124.0, "seq": 490, "event": "action", "action": "stone", "position": [5, 1], "follow": [[6, 1]], "stock": 3, "ammo": 0, "dp": 38.0}
+{"t": 124.3, "seq": 491, "event": "enemy_damage", "target": 54, "source": "stone:(6, 1)", "type": "magical", "damage": 2091.398, "hp": 1817.203}
+{"t": 124.3, "seq": 492, "event": "stone_trigger", "position": [6, 1], "stack": 2, "targets": [54]}
+{"t": 126.0, "seq": 493, "event": "action", "action": "stone", "position": [6, 1], "follow": [[7, 1]], "stock": 2, "ammo": 0, "dp": 38.0}
+{"t": 126.0, "seq": 494, "event": "enemy_damage", "target": 54, "source": "stone:(6, 1)", "type": "magical", "damage": 2091.398, "hp": -274.195}
+{"t": 126.0, "seq": 495, "event": "kill", "target": 54, "key": "enemy_1169_duphlx_2", "kills": 59}
+{"t": 126.0, "seq": 496, "event": "stone_trigger", "position": [6, 1], "stack": 2, "targets": [54]}
+{"t": 130.8, "seq": 497, "event": "return_normal"}

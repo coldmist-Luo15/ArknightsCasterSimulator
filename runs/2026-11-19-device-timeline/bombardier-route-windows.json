@@ -1,0 +1,101 @@
+{
+  "video": "../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "time_base": "1/16000",
+  "cost_clock": "../2026-11-19-mode-replay/later-buttons-video-result.json",
+  "frame_rule": "(当前整数费用 + 两人已支付47 - 开局费用12) × 30 + 自然费用条相位",
+  "observations": [
+    {
+      "pts": 1203872,
+      "dp": 56,
+      "phase": 25,
+      "frame": 2755,
+      "observation": "炮手血条接近停等格的最终高度"
+    },
+    {
+      "pts": 1327200,
+      "dp": 67,
+      "phase": 19,
+      "frame": 3079,
+      "observation": "炮手仍在首个等待格，林右上方可见飞向林的独立黑金弹体与黄色拖迹"
+    },
+    {
+      "pts": 1328800,
+      "dp": 67,
+      "phase": 26,
+      "frame": 3086,
+      "observation": "林的球盾被金色命中闪光覆盖"
+    },
+    {
+      "pts": 1348016,
+      "dp": 70,
+      "phase": 5,
+      "frame": 3155,
+      "observation": "炮手亮黄能量条的末端仍在 x840"
+    },
+    {
+      "pts": 1348544,
+      "dp": 70,
+      "phase": 8,
+      "frame": 3158,
+      "observation": "亮黄末端退至 x837"
+    },
+    {
+      "pts": 1394992,
+      "dp": 75,
+      "phase": 3,
+      "frame": 3303,
+      "observation": "亮黄末端仍在 x837"
+    },
+    {
+      "pts": 1396064,
+      "dp": 75,
+      "phase": 7,
+      "frame": 3307,
+      "observation": "亮黄末端退至 x835"
+    },
+    {
+      "pts": 1428096,
+      "dp": 76,
+      "phase": 26,
+      "frame": 3356,
+      "observation": "停等格内血条横向约 x800 至 x859"
+    },
+    {
+      "pts": 1431824,
+      "dp": 77,
+      "phase": 10,
+      "frame": 3370,
+      "observation": "炮手面向右侧，血条尚无明显水平位移"
+    },
+    {
+      "pts": 1474544,
+      "dp": 80,
+      "phase": 17,
+      "frame": 3467,
+      "observation": "向右行进至首个拐点，血条纵坐标约269"
+    },
+    {
+      "pts": 1475072,
+      "dp": 80,
+      "phase": 19,
+      "frame": 3469,
+      "observation": "血条纵坐标约271，已开始向下移动"
+    },
+    {
+      "pts": 1553024,
+      "dp": 90,
+      "phase": 12,
+      "frame": 3762,
+      "observation": "第二个拐点，炮手尚朝下"
+    },
+    {
+      "pts": 1553552,
+      "dp": 90,
+      "phase": 15,
+      "frame": 3765,
+      "observation": "炮手朝向翻转，进入向左移动段"
+    }
+  ],
+  "limits": "等待格内早炮的粗窗口用于确认存在一次射击。两个拐点均为首个可见方向变化。"
+}

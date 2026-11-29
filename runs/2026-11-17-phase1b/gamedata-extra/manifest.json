@@ -1,0 +1,64 @@
+{
+  "kind": "arknights_cn_gamedata",
+  "started_at": "2026-11-17T09:05:56.448725+00:00",
+  "status": "retrieved_not_simulated",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/char_patch_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/char_patch_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:05:57.130760+00:00",
+      "bytes": 49305,
+      "sha256": "f1c48737f63fa1ad1c189a3dd865920b54f062700280984aaf73f737791dc14a",
+      "file": "char_patch_table.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/crisis_v2_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/crisis_v2_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:05:59.089074+00:00",
+      "bytes": 599608,
+      "sha256": "bb4b88df2c4660b3fc82ee8b6c3b338253605ad83728b0b89aaa77fa6a57b4e1",
+      "file": "crisis_v2_table.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/uniequip_data.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/uniequip_data.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:05:59.659883+00:00",
+      "bytes": 9594,
+      "sha256": "4d689ed5f9a846374762f3f91fb0bba8e0ff8f5b9be5c0d283155c9ad4c80f52",
+      "file": "uniequip_data.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/char_meta_table.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/char_meta_table.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:06:00.226449+00:00",
+      "bytes": 67543,
+      "sha256": "0895129f25e053315eb9432d32810c9cf9d082f110818921de20ba86b9b92c11",
+      "file": "char_meta_table.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/gamedata_const.json",
+      "resolved_url": "https://raw.githubusercontent.com/Kengxxiao/ArknightsGameData/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata/excel/gamedata_const.json",
+      "method": "GET",
+      "retrieved_at": "2026-11-17T09:06:01.064214+00:00",
+      "bytes": 58311,
+      "sha256": "377e2a0ac98a0e73be8ffa49ef3d6230bbce62dbfce4248e28a719dd0e062e02",
+      "file": "gamedata_const.json"
+    }
+  ],
+  "repo": "Kengxxiao/ArknightsGameData",
+  "commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "server": "zh_CN",
+  "tables": [
+    "char_patch_table",
+    "crisis_v2_table",
+    "uniequip_data",
+    "char_meta_table",
+    "gamedata_const"
+  ],
+  "scope": "raw supplemental configuration; not execution semantics",
+  "finished_at": "2026-11-17T09:06:01.065284+00:00"
+}

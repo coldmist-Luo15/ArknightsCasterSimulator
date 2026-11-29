@@ -1,0 +1,6318 @@
+[
+  {
+    "path": "projectile_chr_wang_stone2/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8917010744925099787,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5831257854294103819
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 1.0,
+        "y": 7.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8911046742331025988,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 9078103846686758332
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8856738120776734991,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -1196472204053567759
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -119567124770380047
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8828410431661348619,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5831257854294103819
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 463377849548794101
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8498494024654311375,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 3,
+      "_actions": {
+        "SerializedState": "[{\"_buffKey\":\"wang_t_1_spawn[cnt]\",\"_loadFromBlackboard\":false,\"_decCntIfStack\":true,\"_updateOverrideMap\":true,\"_targetType\":\"SOURCE\",\"_checkBuffSource\":false,\"_sourceType\":\"BUFF_SOURCE\",\"_alsoClearNullSource\":false,\"_finishHostBuff\":false,\"_excludeThisBuff\":false,\"_decCntKey\":null,\"_decCnt\":1,\"$type\":\"Torappu.Battle.Action.Nodes+FinishBuffsById\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8429130562751108875,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -4207721414347069195
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 2,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 0,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8396637647531571916,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3441362792883976908
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 1.0,
+        "y": 7.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8224271981402116047,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 6,
+      "_actions": {
+        "SerializedState": "[{\"_rowKey\":\"row\",\"_colKey\":\"col\",\"_useSourceManagedProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+AssignProjectileGridPosToBB\"},{\"_envKey\":\"env_043_stone_trigger\",\"_target\":\"SOURCE\",\"_triggerWithEvent\":true,\"_eventName\":\"skill_2_explode\",\"_triggerWithBlackboard\":true,\"_readResultFromBlackboard\":false,\"_tryRuntimeLoad\":false,\"$type\":\"Torappu.Battle.Action.Nodes+TriggerEnvSystem\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"cnt\",\"_multiplyParamKey\":null,\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":\"max_trigger_cnt\",\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"magic_resist_penetrate_fixed\",\"_multiplyParamKey\":\"per_magic_resist_penetrate_fixed\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"per_atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"base_atk_scale\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"final_atk_scale\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_blackboardKeys\":[\"is_row\",\"is_col\",\"final_atk_scale\",\"magic_resist_penetrate_fixed\"],\"$type\":\"Torappu.Battle.Action.Nodes+AssignBBForProjectile\"},{\"_conditionNode\":{\"_targetType\":\"SOURCE\",\"_anotherBuff\":false,\"_buffKey\":null,\"_blackboardKey\":\"is_col\",\"_blackboardKeyFromBb\":null,\"_valueToCompare\":1,\"_anotherKeyToCompare\":null,\"_condType\":\"GE\",\"$type\":\"Torappu.Battle.Action.Nodes+FilterByBlackboardValue\"},\"_succeedNodes\":[{\"_effectKey\":\"token_wang_skill_02_hit\",\"_direction\":\"UP\",\"_useAsParent\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateEffectOnProjectile\"},{\"_targetType\":\"SOURCE\",\"_anotherBuff\":false,\"_buffKey\":null,\"_blackboardKey\":\"is_row\",\"_blackboardKeyFromBb\":null,\"_valueToCompare\":1,\"_anotherKeyToCompare\":null,\"_condType\":\"GE\",\"$type\":\"Torappu.Battle.Action.Nodes+FilterByBlackboardValue\"},{\"_effectKey\":\"token_wang_skill_02_hit\",\"_direction\":\"RIGHT\",\"_useAsParent\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateEffectOnProjectile\"}],\"_failNodes\":[{\"_effectKey\":\"token_wang_skill_02_hit\",\"_direction\":\"RIGHT\",\"_useAsParent\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateEffectOnProjectile\"}],\"$type\":\"Torappu.Battle.Action.Nodes+IfElse\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -8183968208374627020,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 598938842834371892
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -7631225491028699716,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8427580143571572156
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -7502761342343630799,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": 2309227978903334961
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 2,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 0,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -7496217940052135887,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5641291579386613711
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3237690517129777103
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -7237729034871339724,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5472513434200606004
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7570054523285701940
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6975497153873319691,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7330744016866109685
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6722758446914923076,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7919613245602665916
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 7725668835756479932
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -1540876653372631620
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -2127865718595578436
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6719669533447929582,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -2199910381446086382
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -4201012833275002606
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6629376636949218807,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -8939359080585086455
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6614830442914094217,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 68510851682165623
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 3777765406497727351
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 913924881653523319
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6231437703807029199,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 3012235020675199025
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 7.0,
+        "y": 1.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6033436384244944124,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3946963528203914492
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -821390065582230780
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -6000542369716555727,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5641291579386613711
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -5755517047411185419,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6367168019927209739
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -5365957194666076740,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 9078103846686758332
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -5363908162212149754,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7891551257946175994
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -1886616809316563450
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 0,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 1,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 1,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 1,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 1,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4786445570328086007,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 3087908918922879935
+      },
+      "m_Name": "",
+      "_selector": {
+        "m_FileID": 0,
+        "m_PathID": -6629376636949218807
+      },
+      "_resetRangeSelectorByBB": 0,
+      "_ignoreRangeScale": 0,
+      "_interval": 0.10000000149011612,
+      "_waitFirstPeriod": 0,
+      "_firstPeriod": -1.0,
+      "_onlyCheckHitWhenReachTarget": 0,
+      "_onlyCheckHitWhenStop": 0,
+      "_exceptTraceTarget": 0,
+      "_hitPasserby": 1,
+      "_ignoreSmallEps": 0,
+      "_effectsWhenSelectPredict": 0.0,
+      "_selectEffectOnGround": 0,
+      "_effectsWhenSelect": [],
+      "_playAudioWhenSelect": 1,
+      "_intervalBbKey": "interval",
+      "_limitedHitTimesBbKey": "",
+      "_limitedHitTimes": 1,
+      "_stopWhenLimitedHitTimesUsedUp": 1,
+      "_exceptSource": 0,
+      "_explodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_extraExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_combineExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_triggeredEffect": "wang_passive_01_buff_02",
+      "_checkTargetRootTile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4649655231463247100,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [
+        "token_wang_skill_03_hit_02"
+      ],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [
+        "wang_passive_01_buff"
+      ],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [
+        "token_wang_skill_03_hit"
+      ],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 1,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4598928742762921710,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [
+        "wang_passive_01_buff"
+      ],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [
+        "token_wang_skill_01_hit"
+      ],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 1,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4582604181599964412,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 3,
+      "_actions": {
+        "SerializedState": "[{\"_buffKey\":\"wang_t_1_spawn[cnt]\",\"_loadFromBlackboard\":false,\"_decCntIfStack\":true,\"_updateOverrideMap\":true,\"_targetType\":\"SOURCE\",\"_checkBuffSource\":false,\"_sourceType\":\"BUFF_SOURCE\",\"_alsoClearNullSource\":false,\"_finishHostBuff\":false,\"_excludeThisBuff\":false,\"_decCntKey\":null,\"_decCnt\":1,\"$type\":\"Torappu.Battle.Action.Nodes+FinishBuffsById\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4568407878866096079,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5641291579386613711
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_graphic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4533048129546652459,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6537942977389294805
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 2661859067186541781
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4363123005955297231,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5641291579386613711
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 7.0,
+        "y": 1.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4338603064012296143,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3176477953861275599
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4276515155455170831,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -1196472204053567759
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -119567124770380047
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "wang_attack_01_trail",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 0,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 1,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 1,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 1,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 1,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4207721414347069195,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2029642594547394805
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 463377849548794101
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -4201012833275002606,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 955040417824456978
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -6719669533447929582
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 402628021974286610
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3947453973242526202,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7891551257946175994
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -1886616809316563450
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3895370124896795340,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3441362792883976908
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3758280163740044540,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": 4892954609132417796
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 2,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 0,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3639031027535758839,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -8939359080585086455
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7042577442345073161
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3436311075346676428,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3441362792883976908
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3401111790174193143,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3295569958523512172,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6155363034314103444
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -1084131697708508524
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 6781047679405251220
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3287257413169500111,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5641291579386613711
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 1.0,
+        "y": 7.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3245274305824804815,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -285985704199573455
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3237690517129777103,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 2309227978903334961
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 4247852215795396657
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 2023296246443421745
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7990624316741005361
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -7496217940052135887
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3122065379899907209,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4138203915719056521
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3074158107567111918,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3061592265568582348,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6281490322367347404
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3053469344163662635,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5415756212970353877
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -1429203677512073985
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_moveType": 1,
+      "_moveTypeData": {
+        "data": []
+      },
+      "_speed": 8.0,
+      "_distance": 0.0,
+      "_comeBack": 0,
+      "_comeBackSpeedScale": 0.25,
+      "_delayToStart": 0.0,
+      "_delayAfterReached": 0.0,
+      "_delayToReachAfterHit": 0.0,
+      "_clearTraceTargetWhenReached": 1,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_skipSmoothLerpDirection": 0,
+      "_addInertia": 0,
+      "_turnSpeed": 0.0,
+      "_useDynamicSpeed": 0,
+      "_deltaSpeedPerSec": 0.0,
+      "_finalSpeed": 0.0,
+      "_randomOffset": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "_forceUseTargetMountPoint": 0,
+      "_rotateToTargetOnDelayToStart": 0,
+      "_drawFuncTurnAndWaveDebugLine": 0,
+      "_fixProjectileHasReached": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -3005819579578849035,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6367168019927209739
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2757450997917973196,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -602558695564081868
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7570054523285701940
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2400968655709117577,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 5,
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":null,\"abnormalImmunes\":null,\"abnormalAntis\":null,\"abnormalCombos\":null,\"abnormalComboImmunes\":null,\"attributeModifiers\":null},\"buffKey\":\"wang_t_1_spawn[cnt]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"STACK\",\"maxStackCnt\":99,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":null,\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":null,\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"SOURCE\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"BUFF_SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2388793783111350988,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3642228958984895180
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 1.0,
+        "y": 7.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2361025872921237259,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6367168019927209739
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 463377849548794101
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2290529591308864764,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 6,
+      "_actions": {
+        "SerializedState": "[{\"_rowKey\":\"row\",\"_colKey\":\"col\",\"_useSourceManagedProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+AssignProjectileGridPosToBB\"},{\"_envKey\":\"env_043_stone_trigger\",\"_target\":\"SOURCE\",\"_triggerWithEvent\":true,\"_eventName\":\"skill_3_explode\",\"_triggerWithBlackboard\":true,\"_readResultFromBlackboard\":false,\"_tryRuntimeLoad\":false,\"$type\":\"Torappu.Battle.Action.Nodes+TriggerEnvSystem\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"cnt\",\"_multiplyParamKey\":null,\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":\"max_trigger_cnt\",\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"magic_resist_penetrate_fixed\",\"_multiplyParamKey\":\"per_magic_resist_penetrate_fixed\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"per_atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"base_atk_scale\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"final_atk_scale\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_blackboardKeys\":[\"final_atk_scale\",\"magic_resist_penetrate_fixed\"],\"$type\":\"Torappu.Battle.Action.Nodes+AssignBBForProjectile\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 1,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2214733706926542799,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2127865718595578436,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8427580143571572156
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -6722758446914923076
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -2047326982888201353,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": 68510851682165623
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 0,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 1,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 1,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1892873480485324279,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -1285940790282995191
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 2,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 0,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_logic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1886616809316563450,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7177822499774973446
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3947453973242526202
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1739306588956075372,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6155363034314103444
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1540876653372631620,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 9078103846686758332
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -6722758446914923076
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1285940790282995191,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6882614450798934537
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7042577442345073161
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1204025969281865483,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7330744016866109685
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1198235149669289935,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 5,
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":null,\"abnormalImmunes\":null,\"abnormalAntis\":null,\"abnormalCombos\":null,\"abnormalComboImmunes\":null,\"attributeModifiers\":null},\"buffKey\":\"wang_t_1_spawn[cnt]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"STACK\",\"maxStackCnt\":99,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":null,\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":null,\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"SOURCE\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"BUFF_SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -1084131697708508524,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -9201210954720945516
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3295569958523512172
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -856179300706795246,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5210812647793836306
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -821390065582230780,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": 4892954609132417796
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -6033436384244944124
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -462175306598882441,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4138203915719056521
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 1,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -213041089510808713,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4536879012818164873
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": -119567124770380047,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 646403754292422385
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -8856738120776734991
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 10468446627814036,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8658837881947937428
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "x-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 61117566982565937,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [
+        "token_wang_skill_02_hit_02"
+      ],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [
+        "wang_passive_01_buff"
+      ],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 1,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 68510851682165623,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -8371364376563981449
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -6614830442914094217
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 80071159563348213,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5831257854294103819
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 84585070181237010,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 6,
+      "_actions": {
+        "SerializedState": "[{\"_rowKey\":\"row\",\"_colKey\":\"col\",\"_useSourceManagedProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+AssignProjectileGridPosToBB\"},{\"_envKey\":\"env_043_stone_trigger\",\"_target\":\"SOURCE\",\"_triggerWithEvent\":true,\"_eventName\":\"skill_1_explode\",\"_triggerWithBlackboard\":true,\"_readResultFromBlackboard\":false,\"_tryRuntimeLoad\":false,\"$type\":\"Torappu.Battle.Action.Nodes+TriggerEnvSystem\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"cnt\",\"_multiplyParamKey\":null,\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":\"max_trigger_cnt\",\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"magic_resist_penetrate_fixed\",\"_multiplyParamKey\":\"per_magic_resist_penetrate_fixed\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"per_atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"base_atk_scale\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"final_atk_scale\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_blackboardKeys\":[\"final_atk_scale\",\"magic_resist_penetrate_fixed\"],\"$type\":\"Torappu.Battle.Action.Nodes+AssignBBForProjectile\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 134910733223608594,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 3087908918922879935
+      },
+      "m_Name": "",
+      "_selector": {
+        "m_FileID": 0,
+        "m_PathID": 1037853753449857298
+      },
+      "_resetRangeSelectorByBB": 0,
+      "_ignoreRangeScale": 0,
+      "_interval": 0.10000000149011612,
+      "_waitFirstPeriod": 0,
+      "_firstPeriod": -1.0,
+      "_onlyCheckHitWhenReachTarget": 0,
+      "_onlyCheckHitWhenStop": 0,
+      "_exceptTraceTarget": 0,
+      "_hitPasserby": 1,
+      "_ignoreSmallEps": 0,
+      "_effectsWhenSelectPredict": 0.0,
+      "_selectEffectOnGround": 0,
+      "_effectsWhenSelect": [],
+      "_playAudioWhenSelect": 1,
+      "_intervalBbKey": "interval",
+      "_limitedHitTimesBbKey": "",
+      "_limitedHitTimes": 1,
+      "_stopWhenLimitedHitTimesUsedUp": 1,
+      "_exceptSource": 0,
+      "_explodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 8708659029196226834
+      },
+      "_extraExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_combineExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_triggeredEffect": "wang_passive_01_buff_02",
+      "_checkTargetRootTile": 1
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 180675035881750802,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": 955040417824456978
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 0,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 1,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 1,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 301184475823423762,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -2199910381446086382
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 402628021974286610,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5210812647793836306
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -4201012833275002606
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 463377849548794101,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -4207721414347069195
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7274701791990180085
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 8270746595426822389
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -2361025872921237259
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -8828410431661348619
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 513135821411444981,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 5,
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":null,\"abnormalImmunes\":null,\"abnormalAntis\":null,\"abnormalCombos\":null,\"abnormalComboImmunes\":null,\"attributeModifiers\":null},\"buffKey\":\"wang_t_1_spawn[cnt]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"STACK\",\"maxStackCnt\":99,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":null,\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":null,\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"SOURCE\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"BUFF_SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 625663614105434633,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 3,
+      "_actions": {
+        "SerializedState": "[{\"_buffKey\":\"wang_t_1_spawn[cnt]\",\"_loadFromBlackboard\":false,\"_decCntIfStack\":true,\"_updateOverrideMap\":true,\"_targetType\":\"SOURCE\",\"_checkBuffSource\":false,\"_sourceType\":\"BUFF_SOURCE\",\"_alsoClearNullSource\":false,\"_finishHostBuff\":false,\"_excludeThisBuff\":false,\"_decCntKey\":null,\"_decCnt\":1,\"$type\":\"Torappu.Battle.Action.Nodes+FinishBuffsById\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 641183707836302854,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7891551257946175994
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -1429203677512073985
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_moveType": 1,
+      "_moveTypeData": {
+        "data": []
+      },
+      "_speed": 8.0,
+      "_distance": 0.0,
+      "_comeBack": 0,
+      "_comeBackSpeedScale": 0.25,
+      "_delayToStart": 0.0,
+      "_delayAfterReached": 0.0,
+      "_delayToReachAfterHit": 0.0,
+      "_clearTraceTargetWhenReached": 1,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_skipSmoothLerpDirection": 0,
+      "_addInertia": 0,
+      "_turnSpeed": 0.0,
+      "_useDynamicSpeed": 0,
+      "_deltaSpeedPerSec": 0.0,
+      "_finalSpeed": 0.0,
+      "_randomOffset": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "_forceUseTargetMountPoint": 0,
+      "_rotateToTargetOnDelayToStart": 0,
+      "_drawFuncTurnAndWaveDebugLine": 0,
+      "_fixProjectileHasReached": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 901488013097796916,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -602558695564081868
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 7.0,
+        "y": 1.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 913924881653523319,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4138203915719056521
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -6614830442914094217
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 955040417824456978,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -1879912127247269614
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -4201012833275002606
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1006904498869048764,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8427580143571572156
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 1,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1037853753449857298,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -2199910381446086382
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1047911363761103735,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 3,
+      "_actions": {
+        "SerializedState": "[{\"_buffKey\":\"wang_t_1_spawn[cnt]\",\"_loadFromBlackboard\":false,\"_decCntIfStack\":true,\"_updateOverrideMap\":true,\"_targetType\":\"SOURCE\",\"_checkBuffSource\":false,\"_sourceType\":\"BUFF_SOURCE\",\"_alsoClearNullSource\":false,\"_finishHostBuff\":false,\"_excludeThisBuff\":false,\"_decCntKey\":null,\"_decCnt\":1,\"$type\":\"Torappu.Battle.Action.Nodes+FinishBuffsById\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1077781486523046548,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 6155363034314103444
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -1084131697708508524
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 2,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 0,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1174882978401020149,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4301499522353785077
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1176592491861651505,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3176477953861275599
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 1.0,
+        "y": 7.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1797596278552143601,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -1196472204053567759
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -1429203677512073985
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_moveType": 1,
+      "_moveTypeData": {
+        "data": []
+      },
+      "_speed": 8.0,
+      "_distance": 0.0,
+      "_comeBack": 0,
+      "_comeBackSpeedScale": 0.25,
+      "_delayToStart": 0.0,
+      "_delayAfterReached": 0.0,
+      "_delayToReachAfterHit": 0.0,
+      "_clearTraceTargetWhenReached": 1,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_skipSmoothLerpDirection": 0,
+      "_addInertia": 0,
+      "_turnSpeed": 0.0,
+      "_useDynamicSpeed": 0,
+      "_deltaSpeedPerSec": 0.0,
+      "_finalSpeed": 0.0,
+      "_randomOffset": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "_forceUseTargetMountPoint": 0,
+      "_rotateToTargetOnDelayToStart": 0,
+      "_drawFuncTurnAndWaveDebugLine": 0,
+      "_fixProjectileHasReached": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1960155893069855241,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 6,
+      "_actions": {
+        "SerializedState": "[{\"_rowKey\":\"row\",\"_colKey\":\"col\",\"_useSourceManagedProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+AssignProjectileGridPosToBB\"},{\"_envKey\":\"env_043_stone_trigger\",\"_target\":\"SOURCE\",\"_triggerWithEvent\":true,\"_eventName\":\"skill_3_explode\",\"_triggerWithBlackboard\":true,\"_readResultFromBlackboard\":false,\"_tryRuntimeLoad\":false,\"$type\":\"Torappu.Battle.Action.Nodes+TriggerEnvSystem\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"cnt\",\"_multiplyParamKey\":null,\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":\"max_trigger_cnt\",\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"magic_resist_penetrate_fixed\",\"_multiplyParamKey\":\"per_magic_resist_penetrate_fixed\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"per_atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"base_atk_scale\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"final_atk_scale\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_blackboardKeys\":[\"final_atk_scale\",\"magic_resist_penetrate_fixed\"],\"$type\":\"Torappu.Battle.Action.Nodes+AssignBBForProjectile\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 1,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 1970126816352166775,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 6,
+      "_actions": {
+        "SerializedState": "[{\"_rowKey\":\"row\",\"_colKey\":\"col\",\"_useSourceManagedProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+AssignProjectileGridPosToBB\"},{\"_envKey\":\"env_043_stone_trigger\",\"_target\":\"SOURCE\",\"_triggerWithEvent\":true,\"_eventName\":\"skill_1_explode\",\"_triggerWithBlackboard\":true,\"_readResultFromBlackboard\":false,\"_tryRuntimeLoad\":false,\"$type\":\"Torappu.Battle.Action.Nodes+TriggerEnvSystem\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"cnt\",\"_multiplyParamKey\":null,\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":\"max_trigger_cnt\",\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"magic_resist_penetrate_fixed\",\"_multiplyParamKey\":\"per_magic_resist_penetrate_fixed\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"per_atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"base_atk_scale\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"final_atk_scale\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_blackboardKeys\":[\"final_atk_scale\",\"magic_resist_penetrate_fixed\"],\"$type\":\"Torappu.Battle.Action.Nodes+AssignBBForProjectile\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 2023296246443421745,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 3012235020675199025
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3237690517129777103
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 2030509599664910385,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4270057927543238705
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 3087908918922879935
+      },
+      "m_Name": "",
+      "_selector": {
+        "m_FileID": 0,
+        "m_PathID": 6025656486121517105
+      },
+      "_resetRangeSelectorByBB": 0,
+      "_ignoreRangeScale": 0,
+      "_interval": 0.10000000149011612,
+      "_waitFirstPeriod": 0,
+      "_firstPeriod": -1.0,
+      "_onlyCheckHitWhenReachTarget": 0,
+      "_onlyCheckHitWhenStop": 0,
+      "_exceptTraceTarget": 0,
+      "_hitPasserby": 1,
+      "_ignoreSmallEps": 0,
+      "_effectsWhenSelectPredict": 0.0,
+      "_selectEffectOnGround": 0,
+      "_effectsWhenSelect": [],
+      "_playAudioWhenSelect": 1,
+      "_intervalBbKey": "interval",
+      "_limitedHitTimesBbKey": "",
+      "_limitedHitTimes": 1,
+      "_stopWhenLimitedHitTimesUsedUp": 1,
+      "_exceptSource": 0,
+      "_explodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 7003156347210706993
+      },
+      "_extraExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": -4338603064012296143
+      },
+      "_combineExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": -4568407878866096079
+      },
+      "_triggeredEffect": "wang_passive_01_buff_02",
+      "_checkTargetRootTile": 1
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 2202661710303376132,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 3087908918922879935
+      },
+      "m_Name": "",
+      "_selector": {
+        "m_FileID": 0,
+        "m_PathID": 3965480943945495300
+      },
+      "_resetRangeSelectorByBB": 0,
+      "_ignoreRangeScale": 0,
+      "_interval": 0.10000000149011612,
+      "_waitFirstPeriod": 0,
+      "_firstPeriod": -1.0,
+      "_onlyCheckHitWhenReachTarget": 0,
+      "_onlyCheckHitWhenStop": 0,
+      "_exceptTraceTarget": 0,
+      "_hitPasserby": 1,
+      "_ignoreSmallEps": 0,
+      "_effectsWhenSelectPredict": 0.0,
+      "_selectEffectOnGround": 0,
+      "_effectsWhenSelect": [],
+      "_playAudioWhenSelect": 1,
+      "_intervalBbKey": "interval",
+      "_limitedHitTimesBbKey": "",
+      "_limitedHitTimes": 1,
+      "_stopWhenLimitedHitTimesUsedUp": 1,
+      "_exceptSource": 0,
+      "_explodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_extraExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_combineExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_triggeredEffect": "wang_passive_01_buff_02",
+      "_checkTargetRootTile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 2309227978903334961,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2407793237174267953
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3237690517129777103
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 2609225959403696177,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 3012235020675199025
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 2661859067186541781,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5415756212970353877
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -4533048129546652459
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 3064107928848008500,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3642228958984895180
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7570054523285701940
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 3579828525634454836,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3441362792883976908
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7570054523285701940
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 3638401748859283701,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6367168019927209739
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 1.0,
+        "y": 7.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 3777765406497727351,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4536879012818164873
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -6614830442914094217
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 3965480943945495300,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3946963528203914492
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 3980816409751382261,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4006027207293830452,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3642228958984895180
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4247852215795396657,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -285985704199573455
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3237690517129777103
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4502652768098809045,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5415756212970353877
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -4533048129546652459
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "wang_attack_01_trail",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 0,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 1,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 1,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 1,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 1,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4617270969507133961,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -8939359080585086455
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "x-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4750693760815338940,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7919613245602665916
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4770256459019577589,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5831257854294103819
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4843482114906669330,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 3,
+      "_actions": {
+        "SerializedState": "[{\"_buffKey\":\"wang_t_1_spawn[cnt]\",\"_loadFromBlackboard\":false,\"_decCntIfStack\":true,\"_updateOverrideMap\":true,\"_targetType\":\"SOURCE\",\"_checkBuffSource\":false,\"_sourceType\":\"BUFF_SOURCE\",\"_alsoClearNullSource\":false,\"_finishHostBuff\":false,\"_excludeThisBuff\":false,\"_decCntKey\":null,\"_decCnt\":1,\"$type\":\"Torappu.Battle.Action.Nodes+FinishBuffsById\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4846473283693282612,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6281490322367347404
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 4892954609132417796,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4676026587067731196
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -821390065582230780
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5124534738261262610,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 2487675076798398738
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 5,
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":null,\"abnormalImmunes\":null,\"abnormalAntis\":null,\"abnormalCombos\":null,\"abnormalComboImmunes\":null,\"attributeModifiers\":null},\"buffKey\":\"wang_t_1_spawn[cnt]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"STACK\",\"maxStackCnt\":99,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":null,\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":null,\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"SOURCE\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"BUFF_SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5197846856913880372,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3642228958984895180
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5303679487459715317,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4301499522353785077
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "0-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5447019143865021188,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5640532238631461751,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 740622368551806873
+      },
+      "m_Name": "",
+      "_rotateToTarget": 1,
+      "_forceReachedWhenTimeup": 1,
+      "_useSourceDirection": 0,
+      "_useTargetDirection": 0,
+      "_useStartToTarget": 0,
+      "_awayFromSourceAsDirection": 0,
+      "_flyToTargetLocationOnly": 0,
+      "_useSourceDirectionRandomArcAngleStart": 0,
+      "_useSourceToTargetRandomArcAngleStart": 0,
+      "_useSourceDirectionArcAngleWithRatio": 0,
+      "_useSourceToTargetArcAngleWithRatio": 0,
+      "_sourceDirectionArcAngleRatio": 0.0,
+      "_sourceToTargetArcAngle": 0.0,
+      "_adjustSourceToTargetArcAngleBySourceFace": 0,
+      "_flyToPredefinedLocation": 0,
+      "_predefinedLocation": 0,
+      "_freezeRotationZ": 0,
+      "_freezeRotationXY": 0,
+      "_exactMatchCameraForward": 0,
+      "_resetToTargetPosWhenReached": 0,
+      "_resetToTracetargetMapPosV3": 0,
+      "_handleWithIBuildableTarget": 0,
+      "_forceResetToTargetPosWhenReached": 0,
+      "_fixProjectileZWhenReached": 0,
+      "_fixOnProjectileReached": 1,
+      "_onlyReachedInTime": 0.0,
+      "_keepUpdate": 0,
+      "_attachToMountPoint": 0,
+      "_ignoreMountPointHeight": 0,
+      "_mountPointType": 1,
+      "_checkReached": 0,
+      "_delayAfterReached": 0,
+      "_updateDelayTimeOnlyOnce": 0,
+      "_delayTime": 0.0,
+      "_extraDelayTime": 0.0,
+      "_delayToStart": 0.0,
+      "_immediatelyReach": 1,
+      "_stopIfTargetDead": 0,
+      "_stopIfTargetDisappeared": 0,
+      "_followTarget": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5676897784613759221,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -5831257854294103819
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 7.0,
+        "y": 1.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5798884210973337845,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7330744016866109685
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 7.0,
+        "y": 1.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 5882319120362432757,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 6,
+      "_actions": {
+        "SerializedState": "[{\"_rowKey\":\"row\",\"_colKey\":\"col\",\"_useSourceManagedProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+AssignProjectileGridPosToBB\"},{\"_envKey\":\"env_043_stone_trigger\",\"_target\":\"SOURCE\",\"_triggerWithEvent\":true,\"_eventName\":\"skill_2_explode\",\"_triggerWithBlackboard\":true,\"_readResultFromBlackboard\":false,\"_tryRuntimeLoad\":false,\"$type\":\"Torappu.Battle.Action.Nodes+TriggerEnvSystem\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"cnt\",\"_multiplyParamKey\":null,\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":\"max_trigger_cnt\",\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"magic_resist_penetrate_fixed\",\"_multiplyParamKey\":\"per_magic_resist_penetrate_fixed\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":null,\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"cnt\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"per_atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"base_atk_scale\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":true,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_inputKey\":\"final_atk_scale\",\"_outputKey\":\"final_atk_scale\",\"_multiplyParamKey\":\"atk_scale\",\"_dividedParamKey\":null,\"_useRemainder\":false,\"_addParamKey\":\"\",\"_minusParamKey\":null,\"_minValueKey\":null,\"_maxValueKey\":null,\"_finalAbs\":false,\"_finalCeil\":false,\"_finalFloor\":false,\"_finalRound\":false,\"_useAbilityBlackboard\":false,\"_abilityName\":\"\",\"$type\":\"Torappu.Battle.Action.Nodes+CalculateBlackboardValueViaParams\"},{\"_blackboardKeys\":[\"is_row\",\"is_col\",\"final_atk_scale\",\"magic_resist_penetrate_fixed\"],\"$type\":\"Torappu.Battle.Action.Nodes+AssignBBForProjectile\"},{\"_conditionNode\":{\"_targetType\":\"SOURCE\",\"_anotherBuff\":false,\"_buffKey\":null,\"_blackboardKey\":\"is_col\",\"_blackboardKeyFromBb\":null,\"_valueToCompare\":1,\"_anotherKeyToCompare\":null,\"_condType\":\"GE\",\"$type\":\"Torappu.Battle.Action.Nodes+FilterByBlackboardValue\"},\"_succeedNodes\":[{\"_effectKey\":\"token_wang_skill_02_hit\",\"_direction\":\"UP\",\"_useAsParent\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateEffectOnProjectile\"},{\"_targetType\":\"SOURCE\",\"_anotherBuff\":false,\"_buffKey\":null,\"_blackboardKey\":\"is_row\",\"_blackboardKeyFromBb\":null,\"_valueToCompare\":1,\"_anotherKeyToCompare\":null,\"_condType\":\"GE\",\"$type\":\"Torappu.Battle.Action.Nodes+FilterByBlackboardValue\"},{\"_effectKey\":\"token_wang_skill_02_hit\",\"_direction\":\"RIGHT\",\"_useAsParent\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateEffectOnProjectile\"}],\"_failNodes\":[{\"_effectKey\":\"token_wang_skill_02_hit\",\"_direction\":\"RIGHT\",\"_useAsParent\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateEffectOnProjectile\"}],\"$type\":\"Torappu.Battle.Action.Nodes+IfElse\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6025656486121517105,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -285985704199573455
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6084947064597022004,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 598938842834371892
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": -7237729034871339724
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 1,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 2,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 0,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6376074217372419380,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -602558695564081868
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/CombineExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6599358726778946868,
+    "type": "BoxCollider2D",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3642228958984895180
+      },
+      "m_Enabled": 1,
+      "m_Density": 1.0,
+      "m_Material": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "m_IsTrigger": true,
+      "m_UsedByEffector": false,
+      "m_UsedByComposite": false,
+      "m_Offset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "m_SpriteTilingProperty": {
+        "border": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "pivot": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "oldSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "newSize": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "adaptiveTilingThreshold": 0.0,
+        "drawMode": 0,
+        "adaptiveTiling": false
+      },
+      "m_AutoTiling": false,
+      "m_Size": {
+        "x": 7.0,
+        "y": 1.0
+      },
+      "m_EdgeRadius": 0.0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6696657286476720373,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 3,
+      "_actions": {
+        "SerializedState": "[{\"_buffKey\":\"wang_t_1_spawn[cnt]\",\"_loadFromBlackboard\":false,\"_decCntIfStack\":true,\"_updateOverrideMap\":true,\"_targetType\":\"SOURCE\",\"_checkBuffSource\":false,\"_sourceType\":\"BUFF_SOURCE\",\"_alsoClearNullSource\":false,\"_finishHostBuff\":false,\"_excludeThisBuff\":false,\"_decCntKey\":null,\"_decCnt\":1,\"$type\":\"Torappu.Battle.Action.Nodes+FinishBuffsById\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6781047679405251220,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8658837881947937428
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3295569958523512172
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6827813812050380294,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7891551257946175994
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [
+        "wang_attack_01_hit"
+      ],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 0,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6894643723775992695,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 3087908918922879935
+      },
+      "m_Name": "",
+      "_selector": {
+        "m_FileID": 0,
+        "m_PathID": 8864935576915698551
+      },
+      "_resetRangeSelectorByBB": 0,
+      "_ignoreRangeScale": 0,
+      "_interval": 0.10000000149011612,
+      "_waitFirstPeriod": 0,
+      "_firstPeriod": -1.0,
+      "_onlyCheckHitWhenReachTarget": 0,
+      "_onlyCheckHitWhenStop": 0,
+      "_exceptTraceTarget": 0,
+      "_hitPasserby": 1,
+      "_ignoreSmallEps": 0,
+      "_effectsWhenSelectPredict": 0.0,
+      "_selectEffectOnGround": 0,
+      "_effectsWhenSelect": [],
+      "_playAudioWhenSelect": 1,
+      "_intervalBbKey": "interval",
+      "_limitedHitTimesBbKey": "",
+      "_limitedHitTimes": 1,
+      "_stopWhenLimitedHitTimesUsedUp": 1,
+      "_exceptSource": 0,
+      "_explodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": -462175306598882441
+      },
+      "_extraExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_combineExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      },
+      "_triggeredEffect": "wang_passive_01_buff_02",
+      "_checkTargetRootTile": 1
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 6897531208165208836,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -7733886852583017724
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 5,
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":null,\"abnormalImmunes\":null,\"abnormalAntis\":null,\"abnormalCombos\":null,\"abnormalComboImmunes\":null,\"attributeModifiers\":null},\"buffKey\":\"wang_t_1_spawn[cnt]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"STACK\",\"maxStackCnt\":99,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":null,\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":null,\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"SOURCE\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"BUFF_SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7003156347210706993,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 3012235020675199025
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7042577442345073161,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -1285940790282995191
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -3639031027535758839
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7115290668134204724,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6281490322367347404
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 7570054523285701940
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7274701791990180085,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 4301499522353785077
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 463377849548794101
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7570054523285701940,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 598938842834371892
+      },
+      "m_LocalRotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [
+        {
+          "m_FileID": 0,
+          "m_PathID": -7237729034871339724
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 7115290668134204724
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": -2757450997917973196
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 3579828525634454836
+        },
+        {
+          "m_FileID": 0,
+          "m_PathID": 3064107928848008500
+        }
+      ],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 0
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_graphic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7605094799743507092,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 8658837881947937428
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 1,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7698852475812718321,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -1196472204053567759
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [
+        "wang_attack_01_hit"
+      ],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 0,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic/Body",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7725668835756479932,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -6269394271231404612
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -6722758446914923076
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7772861814054072369,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3176477953861275599
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_logic/ExtraExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 7990624316741005361,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3176477953861275599
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": -3237690517129777103
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8003024918008904201,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -6187353529015254799
+      },
+      "m_Name": "",
+      "_ev": 5,
+      "_actions": {
+        "SerializedState": "[{\"_buff\":{\"attributes\":{\"abnormalFlags\":null,\"abnormalImmunes\":null,\"abnormalAntis\":null,\"abnormalCombos\":null,\"abnormalComboImmunes\":null,\"attributeModifiers\":null},\"buffKey\":\"wang_t_1_spawn[cnt]\",\"loadFromDB\":false,\"isDurableBuff\":false,\"isDamageMissable\":false,\"isSilenceable\":false,\"isStunnable\":false,\"isFreezable\":false,\"isLevitatable\":false,\"isGroundBoundable\":false,\"statusResistable\":\"AUTOMATIC\",\"templateKey\":\"empty\",\"disableOverride\":false,\"overrideKey\":null,\"overrideType\":\"STACK\",\"maxStackCnt\":99,\"refreshRemainingTimeWhenStackMax\":false,\"clearAllStackCntWhenTimeUp\":false,\"maxValidStackCnt\":-1,\"independentCharacterSource\":false,\"overrideEffectKey\":null,\"overrideOnEventPriority\":false,\"onEventPriority\":\"DEFAULT\",\"audioSignal\":null,\"lifeTimeType\":\"INFINITY\",\"takeSnapshotWhenExtend\":false,\"durationKey\":null,\"remainingTimeKey\":null,\"lifeTime\":0.0,\"triggerLifeType\":\"IMMEDIATELY\",\"triggerCnt\":0,\"triggerInterval\":-1.0,\"waitFirstTriggerInterval\":true,\"firstTriggerInterval\":-1.0,\"priority\":-1,\"priorityBBKeys\":null,\"stripBlackboardParamsWithBuffKey\":false,\"blackboard\":null,\"enableInitDirectionFromSource\":false},\"_buffOwner\":\"SOURCE\",\"_useSpecialBuffSource\":false,\"_specialBuffSource\":\"BUFF_SOURCE\",\"_isDerivedBuff\":false,\"_finishDerivedBuffIfParentFinish\":false,\"_inherateSourceProjectileFromParentBuff\":false,\"_hookEffectKeyFromSourceProjectile\":false,\"$type\":\"Torappu.Battle.Action.Nodes+CreateBuffAllowAll\"}]",
+        "SerializedObjectReferences": []
+      },
+      "_overwriteActions": 0,
+      "_preprocessActionsForProjectile": 0,
+      "_applyOnApplyAtkScaleToDamageNode": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8032071630078097929,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4986358438827509239
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [
+        "token_wang_skill_03_hit_02"
+      ],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [
+        "wang_passive_01_buff"
+      ],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [
+        "token_wang_skill_03_hit"
+      ],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 1,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8146205850360505207,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 1189452370691318647
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [
+        "wang_passive_01_buff"
+      ],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [
+        "token_wang_skill_01_hit"
+      ],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 1,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8270746595426822389,
+    "type": "Transform",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7330744016866109685
+      },
+      "m_LocalRotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "m_LocalPosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "m_LocalScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "m_Children": [],
+      "m_Father": {
+        "m_FileID": 0,
+        "m_PathID": 463377849548794101
+      }
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2_graphic/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8426302609680336180,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -602558695564081868
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 4158870186494526771
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_graphic",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8552343008608523708,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7919613245602665916
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -8797129986015012478
+      },
+      "m_Name": "",
+      "_randomDelayToBorn": 0.0,
+      "_bodyTransform": {
+        "m_FileID": 0,
+        "m_PathID": 7725668835756479932
+      },
+      "_keepAlreadyHitTime": -1.0,
+      "_mainEffect": "",
+      "_clearMainEffectWhenReached": 0,
+      "_actionController": {
+        "_detachBuffsWhenTargetLeave": 0,
+        "_detachAllBuffsWhenStopped": 0,
+        "_onlyAddBuffsToTraceTarget": 0,
+        "_onlyAddBuffsToTargetOnce": 0,
+        "_dontAddBuffs": 0,
+        "_excludeAttachments": 0,
+        "_useSelfBlackboard": 1,
+        "_extraBuffsInTheEnd": [],
+        "_useExtraBuffsWhenStopHit": 0,
+        "_addExtraBuffsWhenReached": 0,
+        "_detachAllExtraBuffsWhenStopped": 0
+      },
+      "_fixDealHitTargetLeft": 1,
+      "_stopGraphicProjectileWhenClearMainEffect": 0,
+      "_overrideAudioSignal": "",
+      "_fireProjectileReachedEvent": 0,
+      "_eliminatableStatus": 0,
+      "_movementAdjustableStatus": 0,
+      "_managedBySource": 0,
+      "_projectileType": 0,
+      "_containsChildrenBehaviours": 0,
+      "_canHitSameTargetMultipleTimes": 0,
+      "_lifeTimeType": 2,
+      "_lifeTime": 10.0,
+      "_getLifeTimeFromBB": 0,
+      "_hitNumType": 1,
+      "_maxHitNum": 1,
+      "_getMaxHitNumFromBB": 0,
+      "_maxHitNumBBKey": "",
+      "_stopAfterMaxHit": 1,
+      "_stopAfterFirstHit": 0,
+      "_stopWhenSourceInvalid": 0,
+      "_alwaysHitTraceTargetInTheEnd": 0,
+      "_alwaysHitTraceTargetWhenReached": 0,
+      "_alwaysReachInTheEnd": 0,
+      "_limitedMaxHitNumToSourceBlockedCnt": 0,
+      "_allowZeroBlockCntLimit": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8636816142370203893,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 6834194400804168919
+      },
+      "m_Name": "",
+      "_effectsWhenStart": [],
+      "_effectsWhenReached": [],
+      "_effectsWhenHit": [
+        "token_wang_skill_02_hit_02"
+      ],
+      "_effectsToTargetWhenStart": [],
+      "_effectsToTileWhenStart": [
+        "wang_passive_01_buff"
+      ],
+      "_effectsWhenStop": [],
+      "_effectOnTrigger": [],
+      "_replaceHitEffectAfterFirstHit": 0,
+      "_repalceEffectsWhenHit": [],
+      "_onlyPlayHitEffectOnTraceTarget": 0,
+      "_onlyPlayHitEffectOnNotTraceTarget": 0,
+      "_onlyPlayHitEffectOnce": 0,
+      "_clearHitEffectOnStop": 0,
+      "_clearPlayEffectOnStop": 0,
+      "_clearEffectsOnTileOnStop": 1,
+      "_clearReachedEffectWhenStop": 0,
+      "_alwaysPlayStartEffects": 0,
+      "_playStartEffectOnlyOnProjectile": 0,
+      "_useSourceFaceVector": 0,
+      "_useSourceFaceVectorOnHit": 0,
+      "_useSourceFaceVectorOnStart": 0,
+      "_forceReachTargetGround": 0,
+      "_followTargetGround": 0,
+      "_replaceMainEffectWhenReach": 0,
+      "_mainEffectToReplace": "",
+      "_useTraceTargetWhenReach": 0,
+      "_setReachEffectOnProjectile": 0,
+      "_syncEffectScaleViaProjectile": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1/ExplodeSelector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8708659029196226834,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 5210812647793836306
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 1,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone3/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8756678307938480900,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -3946963528203914492
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": -4310568981281620583
+      },
+      "m_Name": "",
+      "_useBlackboardRangeId": 0,
+      "_extendable": 0,
+      "_rangeId": "x-1"
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone1_logic/Selector",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 8864935576915698551,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": -4536879012818164873
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 7080728813803358465
+      },
+      "m_Name": "",
+      "_targetSide": 2,
+      "_targetMotion": 3,
+      "_targetCategory": 1,
+      "_postFilter": 4,
+      "_ignoreTargetFree": 0,
+      "_onlyIgnoreSomeOfTargetFreeCase": 0,
+      "_abnormalFlag": 44,
+      "_abnormalCombo": 2,
+      "_ignoreAllyTargetFree": 0,
+      "_ignoreHealFree": 0,
+      "_ignoreMotionMode": 0,
+      "_forceIgnoreCamouflage": 0,
+      "_needProfessionMask": 0,
+      "_professionMask": 0,
+      "_excludeSomeAbnormalFlags": 0,
+      "_excludeAbnormalFlag": 46,
+      "_limitTargetNum": 0,
+      "_maxTargetKey": "max_target",
+      "_maxNum": 1,
+      "_excludeOwner": 0,
+      "_sortByTauntAtLast": 0,
+      "_ignoreHitRange": 0,
+      "_checkUnitType": 0,
+      "_unitTypeMask": 0,
+      "_abilityInputTargetAsSortSource": 0
+    }
+  },
+  {
+    "path": "projectile_chr_wang_stone2",
+    "asset": "CAB-34af01ecb5d2ad63aca01b6e0d71279d",
+    "path_id": 9141822925300951285,
+    "type": "MonoBehaviour",
+    "tree": {
+      "m_GameObject": {
+        "m_FileID": 0,
+        "m_PathID": 7800837635588286709
+      },
+      "m_Enabled": 1,
+      "m_Script": {
+        "m_FileID": 1,
+        "m_PathID": 3087908918922879935
+      },
+      "m_Name": "",
+      "_selector": {
+        "m_FileID": 0,
+        "m_PathID": 1174882978401020149
+      },
+      "_resetRangeSelectorByBB": 0,
+      "_ignoreRangeScale": 0,
+      "_interval": 0.10000000149011612,
+      "_waitFirstPeriod": 0,
+      "_firstPeriod": -1.0,
+      "_onlyCheckHitWhenReachTarget": 0,
+      "_onlyCheckHitWhenStop": 0,
+      "_exceptTraceTarget": 0,
+      "_hitPasserby": 1,
+      "_ignoreSmallEps": 0,
+      "_effectsWhenSelectPredict": 0.0,
+      "_selectEffectOnGround": 0,
+      "_effectsWhenSelect": [],
+      "_playAudioWhenSelect": 1,
+      "_intervalBbKey": "interval",
+      "_limitedHitTimesBbKey": "",
+      "_limitedHitTimes": 1,
+      "_stopWhenLimitedHitTimesUsedUp": 1,
+      "_exceptSource": 0,
+      "_explodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": -6975497153873319691
+      },
+      "_extraExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": -5755517047411185419
+      },
+      "_combineExplodeSelector": {
+        "m_FileID": 0,
+        "m_PathID": 4770256459019577589
+      },
+      "_triggeredEffect": "wang_passive_01_buff_02",
+      "_checkTargetRootTile": 1
+    }
+  }
+]

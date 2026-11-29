@@ -1,0 +1,515 @@
+{
+  "status": "horizon",
+  "through_frame": 1414,
+  "hp_q32": {
+    "w0-f0-a0-n0": 0,
+    "w0-f0-a0-n1": 0,
+    "w0-f0-a1-n0": 6657199308800,
+    "w0-f0-a1-n1": 6657199308800,
+    "w0-f0-a1-n2": 6657199308800,
+    "w0-f0-a2-n0": 6657199308800,
+    "w0-f0-a2-n1": 6657199308800,
+    "w0-f1-a0-n0": 6657199308800,
+    "w0-f1-a0-n1": 6657199308800,
+    "w0-f1-a0-n2": 6657199308800
+  },
+  "events": [
+    {
+      "frame": 303,
+      "kind": "deploy",
+      "sp": 15
+    },
+    {
+      "frame": 333,
+      "kind": "natural_sp",
+      "sp": 16
+    },
+    {
+      "frame": 363,
+      "kind": "natural_sp",
+      "sp": 17
+    },
+    {
+      "frame": 393,
+      "kind": "natural_sp",
+      "sp": 18
+    },
+    {
+      "frame": 423,
+      "kind": "natural_sp",
+      "sp": 19
+    },
+    {
+      "frame": 453,
+      "kind": "natural_sp",
+      "sp": 20
+    },
+    {
+      "frame": 483,
+      "kind": "natural_sp",
+      "sp": 21
+    },
+    {
+      "frame": 513,
+      "kind": "natural_sp",
+      "sp": 22
+    },
+    {
+      "frame": 543,
+      "kind": "natural_sp",
+      "sp": 23
+    },
+    {
+      "frame": 573,
+      "kind": "natural_sp",
+      "sp": 24
+    },
+    {
+      "frame": 582,
+      "kind": "spawn",
+      "target": "w0-f0-a0-n0"
+    },
+    {
+      "frame": 603,
+      "kind": "natural_sp",
+      "sp": 25
+    },
+    {
+      "frame": 634,
+      "kind": "natural_sp",
+      "sp": 26
+    },
+    {
+      "frame": 643,
+      "kind": "spawn",
+      "target": "w0-f0-a0-n1"
+    },
+    {
+      "frame": 664,
+      "kind": "natural_sp",
+      "sp": 27
+    },
+    {
+      "frame": 694,
+      "kind": "natural_sp",
+      "sp": 28
+    },
+    {
+      "frame": 724,
+      "kind": "natural_sp",
+      "sp": 29
+    },
+    {
+      "frame": 754,
+      "kind": "natural_sp",
+      "sp": 30
+    },
+    {
+      "frame": 794,
+      "kind": "spawn",
+      "target": "w0-f0-a1-n0"
+    },
+    {
+      "frame": 855,
+      "kind": "spawn",
+      "target": "w0-f0-a1-n1"
+    },
+    {
+      "frame": 916,
+      "kind": "spawn",
+      "target": "w0-f0-a1-n2"
+    },
+    {
+      "frame": 947,
+      "kind": "spawn",
+      "target": "w0-f0-a2-n0"
+    },
+    {
+      "frame": 978,
+      "kind": "spawn",
+      "target": "w0-f0-a2-n1"
+    },
+    {
+      "frame": 1190,
+      "kind": "manual_skill",
+      "buff_frame": 1191,
+      "end_frame": 2092,
+      "sp": 0
+    },
+    {
+      "frame": 1271,
+      "kind": "attack_start",
+      "target": "w0-f0-a0-n0",
+      "mode": "Default",
+      "release_frame": 1282
+    },
+    {
+      "frame": 1282,
+      "kind": "spawn",
+      "target": "w0-f1-a0-n0"
+    },
+    {
+      "frame": 1282,
+      "kind": "projectile_release",
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_qanik"
+    },
+    {
+      "frame": 1288,
+      "kind": "projectile_hit",
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_qanik",
+      "damage_q32": 3311419711200,
+      "hp_after_q32": 3345779597600,
+      "air_fragile": false,
+      "module_sp": 0
+    },
+    {
+      "frame": 1296,
+      "kind": "attack_start",
+      "target": "w0-f0-a0-n0",
+      "mode": "S1",
+      "release_frame": 1307
+    },
+    {
+      "frame": 1307,
+      "kind": "projectile_release",
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_qanik_s1"
+    },
+    {
+      "frame": 1313,
+      "kind": "projectile_hit",
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_qanik_s1",
+      "damage_q32": 3311419711200,
+      "hp_after_q32": 34359886400,
+      "air_fragile": false,
+      "module_sp": 0
+    },
+    {
+      "frame": 1321,
+      "kind": "attack_start",
+      "target": "w0-f0-a0-n0",
+      "mode": "S1",
+      "release_frame": 1332
+    },
+    {
+      "frame": 1332,
+      "kind": "projectile_release",
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_qanik_s1"
+    },
+    {
+      "frame": 1337,
+      "kind": "projectile_hit",
+      "target": "w0-f0-a0-n0",
+      "projectile": "projectile_chr_qanik_s1",
+      "damage_q32": 3311419711200,
+      "hp_after_q32": 0,
+      "air_fragile": false,
+      "module_sp": 0
+    },
+    {
+      "frame": 1343,
+      "kind": "spawn",
+      "target": "w0-f1-a0-n1"
+    },
+    {
+      "frame": 1346,
+      "kind": "attack_start",
+      "target": "w0-f0-a0-n1",
+      "mode": "S1",
+      "release_frame": 1357
+    },
+    {
+      "frame": 1357,
+      "kind": "projectile_release",
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_qanik_s1"
+    },
+    {
+      "frame": 1363,
+      "kind": "projectile_hit",
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_qanik_s1",
+      "damage_q32": 3311419711200,
+      "hp_after_q32": 3345779597600,
+      "air_fragile": false,
+      "module_sp": 0
+    },
+    {
+      "frame": 1371,
+      "kind": "attack_start",
+      "target": "w0-f0-a0-n1",
+      "mode": "S1",
+      "release_frame": 1382
+    },
+    {
+      "frame": 1382,
+      "kind": "projectile_release",
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_qanik_s1"
+    },
+    {
+      "frame": 1388,
+      "kind": "projectile_hit",
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_qanik_s1",
+      "damage_q32": 3311419711200,
+      "hp_after_q32": 34359886400,
+      "air_fragile": false,
+      "module_sp": 0
+    },
+    {
+      "frame": 1396,
+      "kind": "attack_start",
+      "target": "w0-f0-a0-n1",
+      "mode": "S1",
+      "release_frame": 1407
+    },
+    {
+      "frame": 1404,
+      "kind": "spawn",
+      "target": "w0-f1-a0-n2"
+    },
+    {
+      "frame": 1407,
+      "kind": "projectile_release",
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_qanik_s1"
+    },
+    {
+      "frame": 1413,
+      "kind": "projectile_hit",
+      "target": "w0-f0-a0-n1",
+      "projectile": "projectile_chr_qanik_s1",
+      "damage_q32": 3311419711200,
+      "hp_after_q32": 0,
+      "air_fragile": false,
+      "module_sp": 0
+    }
+  ],
+  "sp": 0,
+  "conditions": [
+    "普通地面敌人按原生路线移动",
+    "指定帧手动开启冻风",
+    "默认外观，输入给定前后视图；固定更新后开技能，普通速度、无动画混合"
+  ],
+  "stop": "horizon",
+  "remaining_life": 3,
+  "escapes": [],
+  "battle_outcome": {
+    "status": "unresolved",
+    "through_frame": 1414,
+    "final_life_bounds": null,
+    "projected_stars": null,
+    "finish_game_frame": null,
+    "reason": "ordinary_stage_rules_not_established"
+  },
+  "stage": "S3-6",
+  "deployment": {
+    "operator_id": "char_466_qanik",
+    "row": 2,
+    "col": 3,
+    "direction": "LEFT",
+    "cost_before": 20,
+    "cost_after": 2,
+    "paid": 18,
+    "cost_units_before": 603,
+    "cost_units_after": 63,
+    "slots_before": 8,
+    "slots_after": 7,
+    "frame": 303,
+    "phase": "INPUT",
+    "order": 10,
+    "kind": "deployed"
+  },
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_sub_03-3-1.json": {
+        "sha256": "09c63d4424e96ac02d5f2733e59c1c45c2bb1917358567b490960ba5a6fe3ae6",
+        "bytes": 76571
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_466_qanik_defaultskin.json": {
+        "sha256": "06b5a9f7612d1eca2bcbc8edc5d038271507bd9c0262580fbd03f7ec30660ade",
+        "bytes": 109057
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/battle/buff_template_data.json": {
+        "sha256": "32433ece981914cb108e9095b5cd8050342f7e87680d9e01404eba0edbf504dc",
+        "bytes": 30929934
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1007_slime_3.json": {
+        "sha256": "0502831e1b20fed5e25e3164fbedd3267956d1ad9cbd0711d1c08d1307501e47",
+        "bytes": 9094
+      }
+    },
+    "official_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -8324436878011476409
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -7314494374896478649
+      }
+    },
+    "stage_geometry": {
+      "archive": "scenes_obt_main_level_sub_03-3-1_level_sub_03-3-1.dat",
+      "member": "scenes/obt/main/level_sub_03-3-1/level_sub_03-3-1.ab",
+      "sha256": "acaca5bc14c89f9cdfa93022a4ec71d23048455cb99ad03981b6239f761cc83f",
+      "official_md5": "4dc72b11b1956528dc54e26547144fa5",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 1019,
+      "tile_count": 88
+    },
+    "character_birth_prefabs": {
+      "char_466_qanik": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_466_qanik.ab",
+        "sha256": "0dac10d6bf470fe581cc9670aee00a2ed3aa9cab48508c7dd15aeef0fe44b2a1",
+        "official_md5": "b2b670c157aee374d05625ea639ca6cd",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_466_qanik.prefab",
+        "root_path_id": 7887227102359408241,
+        "component_path_id": -1935728457207099791
+      }
+    },
+    "ordinary_projectiles": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "qanik_graphic": {
+      "char_466_qanik": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_466_qanik.ab",
+        "sha256": "0dac10d6bf470fe581cc9670aee00a2ed3aa9cab48508c7dd15aeef0fe44b2a1",
+        "official_md5": "b2b670c157aee374d05625ea639ca6cd",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_466_qanik.prefab",
+        "root_path_id": 7887227102359408241,
+        "component_path_id": 8258480778917727857
+      }
+    },
+    "character_graphic": {
+      "char_466_qanik": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_466_qanik.ab",
+        "sha256": "0dac10d6bf470fe581cc9670aee00a2ed3aa9cab48508c7dd15aeef0fe44b2a1",
+        "official_md5": "b2b670c157aee374d05625ea639ca6cd",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_466_qanik.prefab",
+        "root_path_id": 7887227102359408241,
+        "component_path_id": 8258480778917727857
+      }
+    },
+    "enemy_hit_mount": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": 6283147306918467143
+      }
+    },
+    "enemy_projectile_height": {
+      "enemy_1007_slime_3": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_base_0.ab",
+        "sha256": "4bb053011ad8543f1399c4990e9a2203b941c2997d890d3a76ec3ccf738dd37c",
+        "official_md5": "a7f33272ca8e41d37a018675aa767043",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1007_slime_3.prefab",
+        "root_path_id": -8120962904643938745,
+        "component_path_id": -1432702467979487673
+      }
+    },
+    "receiver_hit_pose": {
+      "enemy_1007_slime_3": {
+        "bake_file": "bakemuzzledata/enemy/enemy_1007_slime_3.json",
+        "clips_by_facing": {
+          "Default": [
+            "Attack",
+            "Default",
+            "Die",
+            "Idle",
+            "Move_Loop"
+          ]
+        },
+        "local_position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "transform_id": -4138740029460916665,
+        "initial_height": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,1002 @@
+{
+  "loadout": {
+    "operator_id": "char_4146_nymph",
+    "name": "妮芙",
+    "branch": "primcaster",
+    "elite": 2,
+    "level": 90,
+    "potential": 6,
+    "skill": 2,
+    "skill_id": "skchr_nymph_2",
+    "skill_level": 10,
+    "skill_row": {
+      "name": "怵然震爆",
+      "rangeId": null,
+      "description": "对敌人造成一次相当于攻击力<@ba.vup>{atk_scale:0%}</>的法术伤害、使其<$ba.fear>恐惧</><@ba.vup>{fear}</>秒，并对目标周围造成一次等额法术溅射伤害，均附带造成法术伤害<@ba.vup>{ep_damage_ratio:0%}</>的<$ba.dt.apoptosis2>凋亡损伤</>；若攻击到的单位处于凋亡损伤爆发期间，使第一天赋造成的伤害效果提高至攻击力的<@ba.vup>{element_atk_scale:0%}</>\\n<@ba.rem>可充能{ct}次</>",
+      "skillType": "MANUAL",
+      "durationType": "NONE",
+      "spData": {
+        "spType": "INCREASE_WITH_TIME",
+        "levelUpCost": null,
+        "maxChargeTime": 2,
+        "spCost": 12,
+        "initSp": 9,
+        "increment": 1.0
+      },
+      "prefabId": "skchr_nymph_2",
+      "duration": -1.0,
+      "blackboard": [
+        {
+          "key": "atk_scale",
+          "value": 4.0,
+          "valueStr": null
+        },
+        {
+          "key": "ep_damage_ratio",
+          "value": 0.25,
+          "valueStr": null
+        },
+        {
+          "key": "fear",
+          "value": 5.0,
+          "valueStr": null
+        },
+        {
+          "key": "element_atk_scale",
+          "value": 1.0,
+          "valueStr": null
+        },
+        {
+          "key": "projectile_range",
+          "value": 1.5,
+          "valueStr": null
+        },
+        {
+          "key": "ct",
+          "value": 2.0,
+          "valueStr": null
+        }
+      ]
+    },
+    "skill_binding": {
+      "skillId": "skchr_nymph_2",
+      "overridePrefabKey": null,
+      "overrideTokenKey": null,
+      "levelUpCostCond": [
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 28800,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 8,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30064",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30073",
+              "count": 1,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 57600,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 12,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31074",
+              "count": 4,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "31034",
+              "count": 7,
+              "type": "MATERIAL"
+            }
+          ]
+        },
+        {
+          "unlockCond": {
+            "phase": "PHASE_2",
+            "level": 1
+          },
+          "lvlUpTime": 86400,
+          "levelUpCost": [
+            {
+              "id": "3303",
+              "count": 15,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30155",
+              "count": 6,
+              "type": "MATERIAL"
+            },
+            {
+              "id": "30054",
+              "count": 2,
+              "type": "MATERIAL"
+            }
+          ]
+        }
+      ],
+      "unlockCond": {
+        "phase": "PHASE_1",
+        "level": 1
+      }
+    },
+    "base_range": {
+      "id": "3-1",
+      "direction": 1,
+      "grids": [
+        {
+          "row": 1,
+          "col": 0
+        },
+        {
+          "row": 1,
+          "col": 1
+        },
+        {
+          "row": 1,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 0
+        },
+        {
+          "row": 0,
+          "col": 1
+        },
+        {
+          "row": 0,
+          "col": 2
+        },
+        {
+          "row": 0,
+          "col": 3
+        },
+        {
+          "row": -1,
+          "col": 0
+        },
+        {
+          "row": -1,
+          "col": 1
+        },
+        {
+          "row": -1,
+          "col": 2
+        }
+      ]
+    },
+    "skill_range": null,
+    "base_talents": [
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 0,
+        "prefabKey": "1",
+        "name": "失魂",
+        "description": "攻击处于<$ba.dt.apoptosis2>凋亡损伤</>爆发期间的敌人时使其每秒受到相当于攻击力40%的元素伤害，持续至<$ba.dt.apoptosis2>凋亡损伤</>爆发结束",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "element_atk_scale",
+            "value": 0.4,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      },
+      {
+        "unlockCondition": {
+          "phase": "PHASE_2",
+          "level": 1
+        },
+        "requiredPotentialRank": 4,
+        "prefabKey": "2",
+        "name": "窥心钥",
+        "description": "每当自身攻击范围内敌人<$ba.dt.apoptosis2>凋亡损伤</>爆发，攻击力+2%，最多可叠加12<@ba.talpu>（+2）</>层",
+        "rangeId": null,
+        "blackboard": [
+          {
+            "key": "atk",
+            "value": 0.02,
+            "valueStr": null
+          },
+          {
+            "key": "max_stack_cnt",
+            "value": 12.0,
+            "valueStr": null
+          }
+        ],
+        "tokenKey": null,
+        "isHideTalent": false
+      }
+    ],
+    "base_traits": [],
+    "base_attributes": {
+      "atk": 772.0,
+      "def": 129,
+      "maxHp": 1650,
+      "magicResistance": 15.0,
+      "attackSpeed": 100.0,
+      "cost": 19.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 1.6,
+      "blockCnt": 1
+    },
+    "panel_attributes": {
+      "atk": 852.0,
+      "def": 129,
+      "maxHp": 1800.0,
+      "magicResistance": 15.0,
+      "attackSpeed": 100.0,
+      "cost": 19.0,
+      "respawnTime": 66.0,
+      "baseAttackTime": 1.6,
+      "blockCnt": 1
+    },
+    "module": "uniequip_002_nymph",
+    "module_level": 3,
+    "module_ids": [
+      "uniequip_002_nymph"
+    ],
+    "module_phase": {
+      "equipLevel": 3,
+      "parts": [
+        {
+          "resKey": "nymph_equip_1_3_p1",
+          "target": "TRAIT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": null
+          },
+          "overrideTraitDataBundle": {
+            "candidates": [
+              {
+                "additionalDescription": "对处于元素爆发期间的敌人造成的伤害提升至110%",
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "blackboard": [
+                  {
+                    "key": "damage_scale",
+                    "value": 1.1,
+                    "valueStr": null
+                  }
+                ],
+                "overrideDescripton": null,
+                "prefabKey": null,
+                "rangeId": null
+              }
+            ]
+          }
+        },
+        {
+          "resKey": "nymph_equip_1_3_p2",
+          "target": "TALENT",
+          "isToken": false,
+          "validInGameTag": null,
+          "validInMapTag": null,
+          "addOrOverrideTalentDataBundle": {
+            "candidates": [
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "全场有敌人<$ba.dt.apoptosis2>凋亡损伤</>爆发时，攻击力+3%，最多可叠加10层，叠至10层后，攻击速度+12",
+                "talentIndex": 1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 0,
+                "prefabKey": "2",
+                "name": "窥心钥",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk",
+                    "value": 0.03,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "max_stack_cnt",
+                    "value": 10.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "attack_speed",
+                    "value": 12.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "stack_cnt_check",
+                    "value": 10.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              },
+              {
+                "displayRangeId": false,
+                "upgradeDescription": "全场有敌人<$ba.dt.apoptosis2>凋亡损伤</>爆发时，攻击力+3%，最多可叠加12<@ba.talpu>（+2）</>层，叠至10层后，攻击速度+12",
+                "talentIndex": 1,
+                "validModeIndices": null,
+                "unlockCondition": {
+                  "phase": "PHASE_2",
+                  "level": 60
+                },
+                "requiredPotentialRank": 4,
+                "prefabKey": "2",
+                "name": "窥心钥",
+                "description": null,
+                "rangeId": null,
+                "blackboard": [
+                  {
+                    "key": "atk",
+                    "value": 0.03,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "max_stack_cnt",
+                    "value": 12.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "attack_speed",
+                    "value": 12.0,
+                    "valueStr": null
+                  },
+                  {
+                    "key": "stack_cnt_check",
+                    "value": 10.0,
+                    "valueStr": null
+                  }
+                ],
+                "tokenKey": null,
+                "isHideTalent": false
+              }
+            ]
+          },
+          "overrideTraitDataBundle": {
+            "candidates": null
+          }
+        }
+      ],
+      "attributeBlackboard": [
+        {
+          "key": "max_hp",
+          "value": 150.0,
+          "valueStr": null
+        },
+        {
+          "key": "atk",
+          "value": 80.0,
+          "valueStr": null
+        }
+      ],
+      "tokenAttributeBlackboard": {}
+    },
+    "module_info": {
+      "uniEquipId": "uniequip_002_nymph",
+      "uniEquipName": "心声",
+      "uniEquipIcon": "uniequip_002_nymph",
+      "uniEquipDesc": "毫无疑问，这个奇怪的唱片机是双亲的杰作，妮芙看着眼前的小盒子，重重地叹了一口气。\n自从姐姐把卡兹戴尔的近况和自己加入了罗德岛的消息递送给两位亲爱的家长后，他们就时不时地往家里寄送些稀奇古怪的东西，像是什么写不了字的笔、吹不出声的哨子、玻璃状的假花……还有这个……妮芙没仔细去看，顺手把随着盒子一起送来的唱片放上去，只见那张圆盘在盒子里一个劲地转，但就是固定不了，忙活了半天，都没听到一点声响。\n妮芙拿起唱片正反看了一下，又用手测了测唱片的厚度，虽然确实比一般的唱片要厚一点，背面也没有孔……嗯？妮芙又看了眼，唱片背面确实没有穿孔，而是平整的锁背……难道——妮芙取出一把钥匙，半信半疑地戳了戳钥匙孔。\n钥匙的前端完全没入了唱片，轻轻转动后，能听到锁件被打开的声音。这真是一个锁孔！但妮芙没有感受到任何情感，仿佛这个唱片并不是情感的载体，只是一个纯粹的装饰品。妮芙重新将它放在唱片机上，钥匙似乎起到了转轴的作用，将唱片固定于唱片机上。随着放上唱头，唱片缓缓转动了起来。\n妮芙房间中依旧没有声响，但她感受得很清楚，从那把钥匙中释出的情感——那是最纯粹、最真切的爱意，明明诞生于笞心魔那充满痛苦的仪式，却轻柔温暖，就像是……\n敲门声将妮芙从恍惚中唤醒，她打开房门，两个常在街道上游走的小萨卡兹出现在了她眼前。\n“在烤红薯吗妮芙？”\n“你是不是在温瘤奶？”\n两个小萨卡兹问出了截然不同的问题，但妮芙意识到，答案其实是相同的。\n那是他们心中对于暖意的定义，而勾起他们内心温暖的，就是她双亲送来的那件唱片机。\n他们真的做到了吗？将这种独属于笞心魔的情绪感受，分享给每一个萨卡兹，甚至是——\n“感觉像是奶奶正坐着摇椅给我织毛衣。”身为菲林的罗德岛外勤干员如是说道。\n每一个泰拉人？\n妮芙拔下钥匙，插入自己那块对应的心锁中。\n虽然有些差异，但两者释出的情绪是一致的。\n毫无疑问，这件礼物能与众人分享情感。\n当然，前提是它的主人得是一位乐于与他人分享的笞心魔。\n想到这里，妮芙打心底里感谢了一下自己古灵精怪的点子王父亲与巧手的工程师母亲，天底下最了解子女的，莫过于一对笞心魔父母了。\n思考半天后，她带着唱片机和一把带有火焰装饰的钥匙前往了埃芒加德的住处。\n她有了一个关于魂灵熔炉的、大胆的想法。",
+      "typeIcon": "pri-x",
+      "typeName1": "PRI",
+      "typeName2": "X",
+      "equipShiningColor": "red",
+      "showEvolvePhase": "PHASE_2",
+      "unlockEvolvePhase": "PHASE_2",
+      "charId": "char_4146_nymph",
+      "tmplId": null,
+      "showLevel": 1,
+      "unlockLevel": 60,
+      "missionList": [
+        "uniequip_002_nymph_1",
+        "uniequip_002_nymph_2"
+      ],
+      "unlockFavors": {
+        "1": 0,
+        "2": 2732,
+        "3": 10070
+      },
+      "itemCost": {
+        "1": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30145",
+            "count": 2,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 80000,
+            "type": "GOLD"
+          }
+        ],
+        "2": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_1",
+            "count": 60,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30165",
+            "count": 3,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 100000,
+            "type": "GOLD"
+          }
+        ],
+        "3": [
+          {
+            "id": "mod_unlock_token",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "mod_update_token_2",
+            "count": 20,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "30115",
+            "count": 4,
+            "type": "MATERIAL"
+          },
+          {
+            "id": "4001",
+            "count": 120000,
+            "type": "GOLD"
+          }
+        ]
+      },
+      "type": "ADVANCED",
+      "uniEquipGetTime": 1754107200,
+      "uniEquipShowEnd": 1756958400,
+      "charEquipOrder": 1,
+      "hasUnlockMission": true,
+      "isSpecialEquip": false,
+      "specialEquipDesc": null,
+      "specialEquipColor": null,
+      "charColor": "#f33568"
+    }
+  },
+  "prts": {
+    "name": "妮芙",
+    "source": {
+      "title": "妮芙",
+      "revision": 446578,
+      "page_id": 68952,
+      "url": "https://prts.wiki/api.php?action=parse&page=%E5%A6%AE%E8%8A%99&prop=text%7Crevid&format=json&formatversion=2",
+      "sha256": "cb23f67f029cec7eb87dea1c89d651911d1c3a4ef7506a218abd67cddc862a0b",
+      "snapshot": "runs/2026-11-18-phase1d/prts/char_4146_nymph/response.json",
+      "permalink": "https://prts.wiki/index.php?oldid=446578",
+      "retrieved_at": "2026-11-18T01:28:29.541243+00:00"
+    },
+    "branch": "本源术师",
+    "trait": "攻击造成法术伤害，可以造成元素伤害",
+    "branch_notes": [
+      "可对空。"
+    ],
+    "talent_notes": {
+      "第一天赋": [
+        "自身触发凋亡损伤爆发的当次攻击可触发此天赋；此天赋造成的伤害视为持续伤害；自身退场时，此天赋立刻失效",
+        "同名同源效果间取倍率最高（如自身二技能施加的倍率更高的效果）"
+      ],
+      "第二天赋": [
+        "未携带X模组时仅于自身攻击范围内触发损伤爆发时可触发此天赋，此天赋效果持续时间无限"
+      ]
+    },
+    "skill": {
+      "id": "skchr_nymph_2",
+      "name": "怵然震爆",
+      "description_m3": "对敌人造成一次相当于攻击力400%的法术伤害、使其恐惧5秒，并对目标周围造成一次等额法术溅射伤害，均附带造成法术伤害25%的凋亡损伤；若攻击到的单位处于凋亡损伤爆发期间，使第一天赋造成的伤害效果提高至攻击力的100% 可充能2次",
+      "notes": [
+        "技能先对主目标造成恐惧效果与伤害效果（不会对角色类单位施加恐惧），延迟0.33s后对溅射半径1.5范围内的所有目标（含主目标）再造成一次伤害效果。",
+        "恐惧效果的详细机制请参见页面：恐惧。br>",
+        "本技能的伤害效果的顺序为：造成法术伤害（未成功时伤害效果的后续内容不生效），再造成凋亡损伤，最后若目标处于凋亡损伤爆发状态且不处于重生状态机，尝试施加倍率更高的第一天赋效果（非文本所述的“伤害效果提高至……”）",
+        "计算凋亡损伤量时以目标受伤前后的生命值差的绝对值为准（可能会与实际伤害存在很大出入）",
+        "若当次攻击弹道命中前撤退了妮芙，弹道会一并清除"
+      ],
+      "footnotes": []
+    },
+    "module": {
+      "id": "uniequip_002_nymph",
+      "name": "心声",
+      "level": 3,
+      "stage_changes_before_potential": {
+        "1": "特性追加：对处于元素爆发期间的敌人造成的伤害提升至110%",
+        "2": "天赋【窥心钥】更新 全场有敌人凋亡损伤爆发时，攻击力+2%，最多可叠加10层，叠至10层后，攻击速度+7",
+        "3": "天赋【窥心钥】更新 全场有敌人凋亡损伤爆发时，攻击力+3%，最多可叠加10层，叠至10层后，攻击速度+12"
+      }
+    }
+  },
+  "events": [
+    {
+      "input": {
+        "kind": "nymph_s2_scene",
+        "frame": 0,
+        "rows": 7,
+        "cols": 14,
+        "view": "Front",
+        "round_position": true,
+        "placement": {
+          "row": 3,
+          "col": 1,
+          "tile_z": -0.2,
+          "direction": "RIGHT"
+        },
+        "fear_terrain": {
+          "walkable": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              13
+            ]
+          ],
+          "exit": [
+            3,
+            13
+          ]
+        },
+        "enemy": {
+          "prefab": "enemy_1002_nsabr",
+          "level": "NORMAL",
+          "row": 3,
+          "col": 3,
+          "tile_z": 0,
+          "hp_q32": 214748364800000,
+          "arts_resistance_q32": 0,
+          "fear_immune": false,
+          "move_speed": 1,
+          "pre_hit_motion": "move",
+          "velocity": [
+            0,
+            1
+          ],
+          "route_target": [
+            3,
+            12
+          ]
+        }
+      },
+      "result": {
+        "status": "nymph_s2_first_cast",
+        "through_frame": 117,
+        "flight": {
+          "status": "reached",
+          "scope": "active_movement_until_spatial_reach",
+          "projectile": "projectile_chr_nymph_s2",
+          "movement": "AdvancedMovement",
+          "speed": 10.0,
+          "first_move_frame": 100,
+          "reach_frame": 108,
+          "conditions": [
+            "valid_target_and_source",
+            "no_speed_modifier_timeout_stop_or_early_collision"
+          ]
+        },
+        "muzzle": [
+          0.6945220530033112,
+          3.477912664413452,
+          -0.5913931250572204
+        ],
+        "target_mount": [
+          3.599400043487549,
+          3.13255375623703,
+          -0.25199997425079346
+        ],
+        "approach_at_impact": {
+          "position": [
+            3.0,
+            3.599400043487549
+          ],
+          "velocity": [
+            0.0,
+            1.0
+          ]
+        },
+        "stop": "secondary_blast_settled",
+        "blast_center": [
+          3.0,
+          3.599400043487549
+        ],
+        "fear_motion": {
+          "status": "tracked",
+          "through_frame": 117,
+          "positions": {
+            "108": [
+              3.0,
+              3.599400043487549
+            ],
+            "109": [
+              2.9999001026153564,
+              3.632699966430664
+            ],
+            "110": [
+              2.9997000694274902,
+              3.6659998893737793
+            ],
+            "111": [
+              2.999500036239624,
+              3.6993000507354736
+            ],
+            "112": [
+              2.999300003051758,
+              3.732599973678589
+            ],
+            "113": [
+              2.999000072479248,
+              3.765899896621704
+            ],
+            "114": [
+              2.998699903488159,
+              3.7992000579833984
+            ],
+            "115": [
+              2.9983999729156494,
+              3.8324999809265137
+            ],
+            "116": [
+              2.9981000423431396,
+              3.865799903869629
+            ],
+            "117": [
+              2.99780011177063,
+              3.8991000652313232
+            ]
+          },
+          "events": [
+            {
+              "origin": [
+                3,
+                4
+              ],
+              "destination": [
+                3,
+                5
+              ],
+              "reach_offset": [
+                -0.21864265203475952,
+                -0.01141040027141571
+              ],
+              "used_fallback": false,
+              "remaining_candidates": [
+                [
+                  3,
+                  4
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  3,
+                  11
+                ],
+                [
+                  3,
+                  12
+                ]
+              ],
+              "trials": [
+                {
+                  "index": 6,
+                  "cell": [
+                    3,
+                    10
+                  ],
+                  "reachable": true,
+                  "dist_to_final": 6,
+                  "accepted": false
+                },
+                {
+                  "index": 1,
+                  "cell": [
+                    3,
+                    5
+                  ],
+                  "reachable": true,
+                  "dist_to_final": 1,
+                  "accepted": true
+                }
+              ],
+              "kind": "fear_checkpoint",
+              "frame": 108,
+              "buff_id": "fear",
+              "map_target": [
+                2.9885895252227783,
+                4.781357288360596
+              ]
+            }
+          ],
+          "last_velocity": [
+            -0.009631644003093243,
+            0.9999505877494812
+          ],
+          "original_route_target": [
+            3.0,
+            12.0
+          ],
+          "expiry_frame": 259
+        },
+        "deferred_stop_resumes": 10,
+        "events": [
+          {
+            "frame": 0,
+            "kind": "deploy",
+            "sp": 9
+          },
+          {
+            "frame": 90,
+            "kind": "first_ready",
+            "sp": 12
+          },
+          {
+            "frame": 90,
+            "kind": "target_enters_before_input"
+          },
+          {
+            "kind": "trigger_delivery",
+            "frame": 90,
+            "phase": "input"
+          },
+          {
+            "kind": "use_skill",
+            "frame": 90,
+            "route": "switch_to_skill_state"
+          },
+          {
+            "kind": "enter_skill_state",
+            "frame": 90,
+            "old_state": "idle",
+            "old_attack_exit_calls_interrupt_if_not": false
+          },
+          {
+            "kind": "cast_attempt",
+            "frame": 90
+          },
+          {
+            "kind": "cast_commit",
+            "frame": 90
+          },
+          {
+            "kind": "reduce_sp",
+            "frame": 90,
+            "cost": 12
+          },
+          {
+            "kind": "baked_OnAttack",
+            "frame": 98,
+            "key": "Skill_2",
+            "clip": "Skill_2",
+            "seconds": 0.266667
+          },
+          {
+            "kind": "projectile_release",
+            "frame": 99,
+            "projectile": "projectile_chr_nymph_s2"
+          },
+          {
+            "kind": "primary",
+            "frame": 108,
+            "hp_before_q32": 214748364800000,
+            "arts_damage_q32": 14637248217600,
+            "hp_after_q32": 200111116582400,
+            "fear_request_seconds": 5.0,
+            "fear_applied": true,
+            "immune": false
+          },
+          {
+            "kind": "splash",
+            "frame": 117,
+            "hp_before_q32": 200111116582400,
+            "arts_damage_q32": 14637248217600,
+            "hp_after_q32": 185473868364800,
+            "body_position": [
+              2.99780011177063,
+              3.8991000652313232
+            ],
+            "blast_center": [
+              3.0,
+              3.599400043487549
+            ],
+            "talent": {
+              "status": "resolved_local_event",
+              "frame": 117,
+              "skill_id": "skchr_nymph_2",
+              "source_module": "uniequip_002_nymph",
+              "prts": "https://prts.wiki/index.php?oldid=446578",
+              "packet_stage": "before_receiver_and_output_damage_modifiers",
+              "stacks_after": 1,
+              "atk_add_ratio": 0.03,
+              "attack_speed": 0
+            },
+            "attached_talent_tick_scale": 1.0
+          }
+        ],
+        "element_events": [
+          {
+            "frame": 108,
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 3659312054400,
+            "remaining_ep_q32": 635655241600
+          },
+          {
+            "frame": 117,
+            "kind": "buildup",
+            "element": "DARK",
+            "amount_q32": 3659312054400,
+            "remaining_ep_q32": 0
+          },
+          {
+            "frame": 117,
+            "kind": "burst_start",
+            "element": "DARK",
+            "duration_q32": 64424509440
+          }
+        ],
+        "receiver": {
+          "hp_q32": 185473868364800,
+          "max_ep_q32": 4294967296000,
+          "remaining_ep_q32": {
+            "SANITY": 0,
+            "WATER": 0,
+            "FIRE": 0,
+            "DARK": 0,
+            "ANGER": 0
+          },
+          "burst": "DARK",
+          "def_add_q32": 0,
+          "arts_resistance_add_q32": 0,
+          "atk_ratio_q32": -2147483648,
+          "attack_speed_add_q32": 0
+        },
+        "conditions": [
+          "stationary_or_single_straight_ground_route_before_impact",
+          "initially_empty_scene_then_target_enters_before_ready_input",
+          "default_skin_no_other_source_or_damage_modifiers",
+          "through_secondary_blast"
+        ]
+      },
+      "stream_draws": [
+        0,
+        2
+      ],
+      "map_stream_draws": [
+        0,
+        2
+      ]
+    }
+  ],
+  "scope": "configuration_and_independent_combat_callbacks",
+  "projectile_assets": [
+    "projectile_chr_nymph",
+    "projectile_chr_nymph_s1",
+    "projectile_chr_nymph_s2",
+    "projectile_chr_nymph_s3"
+  ],
+  "unresolved_assets": [],
+  "rng": {
+    "seed": 42,
+    "draws": 2,
+    "scope": "specified_events_in_order",
+    "type": "Torappu.LegacyRandom"
+  },
+  "map_rng": {
+    "seed": 16,
+    "draws": 2,
+    "scope": "specified_map_events_in_order",
+    "type": "Torappu.LegacyRandom"
+  }
+}

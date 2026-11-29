@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-11-18T08:12:02.567071+00:00",
+  "release": {
+    "resVersion": "26-11-13-06-37-23-89286612",
+    "clientVersion": "2.7.91"
+  },
+  "index_sha256": "df113f80cfff1ce84c81886775590459ccc65600f063a99ebca9479b6f23f9d2",
+  "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+  "archive_bytes": 19822137762,
+  "archive_sha256_pass": 1118,
+  "catalog_members_read": 15827,
+  "full_md5_matches": 15675,
+  "short_tag_zipcrc_size_local_digest_matches": 152,
+  "short_tag_algorithm_verified": false,
+  "extra_zip_members_excluded": 0,
+  "missing": [],
+  "failed_after_replacement": [],
+  "serial_pass_statistics": {
+    "checked": 1118,
+    "passed_initially": 1117,
+    "initial_failures": [
+      {
+        "file": "lpack_init1.dat",
+        "ok": false,
+        "error": "AssertionError((WindowsPath('runs/2026-11-18-core-cn2791/hot-update/lpack_init1.dat'), 'archive SHA', '7e4a425b2d683b2799e290561d12ebaa7a8ce68d32b98fa5354d61aeb9743eb3', '107a049c195dea603ebc1f0a35e393cac131a2ae0386c3d146d10b764361609f'))"
+      }
+    ],
+    "repaired_entries": [
+      {
+        "file": "lpack_init1.dat",
+        "bytes": 381436863,
+        "sha256": "107a049c195dea603ebc1f0a35e393cac131a2ae0386c3d146d10b764361609f",
+        "member_count": 333,
+        "short_count": 0,
+        "extras": 0,
+        "ok": true
+      }
+    ]
+  },
+  "vcen3": {
+    "file": "lpack_vcen3.dat",
+    "bytes": 265049364,
+    "sha256": "db6abffd08a6d8b7644a4e34ea98f700654e04421381260da2cccde9f7af2810",
+    "member_count": 105,
+    "short_count": 0,
+    "extras": 0,
+    "ok": true
+  },
+  "initial_concurrent_crc_error": {
+    "file": "lpack_lart2.dat",
+    "member": "scenes/obt/hard/level_hard_16-04/level_hard_16-04/lightingdata.ab",
+    "isolated_serial_rechecks": 3,
+    "serial_pass": "matched",
+    "member_crc32": "8062024f",
+    "member_sha256": "c1d751b51440a512baa33b747cbbef6620a537285fce7b2ce73cde55e747f120",
+    "root_cause": "undetermined"
+  },
+  "evidence": [
+    "reread_release.py",
+    "serial-recheck-1.jsonl",
+    "repaired-init1.jsonl"
+  ],
+  "method": "Every outer file hashed from disk. For all indexed ZIP members, recomputed SHA-256, MD5 and length, with decompressor CRC validation. Compared official 32-character MD5 for ordinary entries; for short tags compared labels and locally recorded actual digests."
+}

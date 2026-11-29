@@ -1,0 +1,1848 @@
+{
+  "stage_id": "main_05-09",
+  "code": "5-9",
+  "fps": 30,
+  "initial": {
+    "base_cost": 10,
+    "squad_bonus": 0,
+    "cost": 10,
+    "cost_cap": 99,
+    "cost_interval_seconds": 1.0,
+    "deployment_limit": 8,
+    "free_slots": 8,
+    "life": 3,
+    "map_rows": 8,
+    "map_cols": 11,
+    "route_count": 33,
+    "enemy_types": [
+      "enemy_1037_lunsbr",
+      "enemy_1044_zomstr",
+      "enemy_1030_wteeth",
+      "enemy_1038_lunmag"
+    ],
+    "predefines": [
+      {
+        "position": {
+          "row": 2,
+          "col": 7
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": null,
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_007_ballis",
+          "level": 6,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 1,
+        "skinId": null,
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 4,
+          "col": 8
+        },
+        "direction": "LEFT",
+        "hidden": false,
+        "alias": null,
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_007_ballis",
+          "level": 6,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 1,
+        "skinId": null,
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 5,
+          "col": 3
+        },
+        "direction": "RIGHT",
+        "hidden": false,
+        "alias": null,
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_007_ballis",
+          "level": 6,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 1,
+        "skinId": null,
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      },
+      {
+        "position": {
+          "row": 3,
+          "col": 2
+        },
+        "direction": "RIGHT",
+        "hidden": false,
+        "alias": null,
+        "uniEquipIds": null,
+        "showSpIllust": false,
+        "masterInfos": null,
+        "inst": {
+          "characterKey": "trap_007_ballis",
+          "level": 6,
+          "phase": "PHASE_0",
+          "favorPoint": 0,
+          "potentialRank": 0
+        },
+        "skillIndex": 0,
+        "mainSkillLvl": 1,
+        "skinId": null,
+        "tmplId": null,
+        "overrideSkillBlackboard": null,
+        "overrideTalents": null
+      }
+    ],
+    "cards": {
+      "char_4046_ebnhlz": {
+        "operator_id": "char_4046_ebnhlz",
+        "name": "黑键",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 3,
+        "skill_id": "skchr_ebnhlz_3",
+        "module": "MSC-Y",
+        "module_level": 3,
+        "module_ids": [
+          "uniequip_003_ebnhlz"
+        ],
+        "base_cost": 25,
+        "cost": 23,
+        "cost_options": [
+          23
+        ],
+        "initial_cost_bonus": 0,
+        "initial_cost_bonus_options": [
+          0
+        ],
+        "talent_cost_refs": [],
+        "position": "RANGED",
+        "slots": 1,
+        "needs_direction": true
+      },
+      "char_4080_lin": {
+        "operator_id": "char_4080_lin",
+        "name": "林",
+        "elite": 2,
+        "level": 90,
+        "potential": null,
+        "skill": 3,
+        "skill_id": "skchr_lin_3",
+        "module": "PLX-X",
+        "module_level": null,
+        "module_ids": [
+          "uniequip_002_lin"
+        ],
+        "base_cost": 24,
+        "cost": null,
+        "cost_options": [
+          22,
+          23,
+          24
+        ],
+        "initial_cost_bonus": 0,
+        "initial_cost_bonus_options": [
+          0
+        ],
+        "talent_cost_refs": [],
+        "position": "RANGED",
+        "slots": 1,
+        "needs_direction": true
+      }
+    },
+    "cost_units": 300
+  },
+  "relative_schedule": [
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 270,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 360,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 1,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    },
+    {
+      "kind": "spawn",
+      "action_type": "SPAWN",
+      "relative_frame": 540,
+      "frame": null,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a1-n1",
+      "route_start": {
+        "row": 1,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false
+    }
+  ],
+  "source": {
+    "server": "zh_CN",
+    "source": "Kengxxiao/ArknightsGameData community CN data export",
+    "commit": "7e560050b03c34661db1d322d008733072352b2a",
+    "version_label": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612",
+    "index_sha256": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+    "files": {
+      "zh_CN/gamedata/excel/stage_table.json": {
+        "sha256": "ed2d294569274aea4784ce00ee67e938226eb6bace63c44e2989421840c8e7a7",
+        "bytes": 20160966
+      },
+      "zh_CN/gamedata/levels/obt/main/level_main_05-09.json": {
+        "sha256": "763d6cd0946e72eda71b35a91d90df9f09cea8f612e55bde1c5cf0614914556b",
+        "bytes": 75119
+      },
+      "zh_CN/gamedata/levels/enemydata/enemy_database.json": {
+        "sha256": "7bc8db35c0e13105b10278017df07ae8be1cfba1ae8af8b44cf5d23fffe3577d",
+        "bytes": 15845352
+      },
+      "zh_CN/gamedata/excel/character_table.json": {
+        "sha256": "af28555d90a6d667304989d1677efa4ef46ffe89eff4145dccd8997329d8ed52",
+        "bytes": 15587745
+      },
+      "zh_CN/gamedata/excel/skill_table.json": {
+        "sha256": "edc7cda2bae05f623c03d42adbf053a7017a645a4a668063b9ee5a7e99cb6160",
+        "bytes": 11823193
+      },
+      "zh_CN/gamedata/excel/uniequip_table.json": {
+        "sha256": "ea9c66d111aa80662c7f89585f76fd2e4799bbe7c3a6ea8c0af78c0fd9311869",
+        "bytes": 3446627
+      },
+      "zh_CN/gamedata/excel/battle_equip_table.json": {
+        "sha256": "e6683819a9c277f20e7619a8431796a7e9ad0ad28e13958a169407acb230449c",
+        "bytes": 5875734
+      },
+      "zh_CN/gamedata/excel/range_table.json": {
+        "sha256": "26839875de296c42e066aa9d3f511dfee648c86442e5a0ba4537b58b737b96e1",
+        "bytes": 53865
+      },
+      "zh_CN/gamedata/bakemuzzledata/character/char_4046_ebnhlz_defaultskin.json": {
+        "sha256": "392c63d7fb480c48d324b33d6a49007e8af59d5a126fafdc17148a7a441963c9",
+        "bytes": 1105066
+      },
+      "zh_CN/gamedata/bakemuzzledata/enemy/enemy_1037_lunsbr.json": {
+        "sha256": "e74d67c6fdea5f915c83008ed03ebe23f2eacd2d07fc9398c0c74b2ba6a129d9",
+        "bytes": 9093
+      }
+    },
+    "official_prefabs": {
+      "trap_007_ballis": {
+        "archive": "pkgrps_btl_pfb_tokens_0.dat",
+        "member": "pkgrps/btl_pfb_tokens_0.ab",
+        "sha256": "257b95f9a7a3e17429b0df44e65a6f8d22b6126688f21b762053f170e6918745",
+        "official_md5": "817e171e4155e18ff4c50845b444e069",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/[uc]tokens/trap_007_ballis.prefab",
+        "root_path_id": 1536284352192515916,
+        "component_path_id": -2282686587269607604
+      },
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      },
+      "char_4080_lin": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4080_lin.ab",
+        "sha256": "4520bd51f8cf2371f09ab2d44edb43b27358faa4b7775803eb5a255f124f6e0c",
+        "official_md5": "6470db5fa911f57d51c1d631025225cf",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4080_lin.prefab",
+        "root_path_id": 6002893972811744381,
+        "component_path_id": -7094793000922053507
+      },
+      "enemy_1037_lunsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_4.ab",
+        "sha256": "830632ded7244d4c99fd24cbdf4bb1ee42f5df19f0141aa218af0b1ce120c92e",
+        "official_md5": "3ebb16f893b97146a77eb64ed29af866",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1037_lunsbr.prefab",
+        "root_path_id": 2578234240063850459,
+        "component_path_id": 8189645490576312283
+      }
+    },
+    "enemy_birth_prefabs": {
+      "enemy_1037_lunsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_4.ab",
+        "sha256": "830632ded7244d4c99fd24cbdf4bb1ee42f5df19f0141aa218af0b1ce120c92e",
+        "official_md5": "3ebb16f893b97146a77eb64ed29af866",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1037_lunsbr.prefab",
+        "root_path_id": 2578234240063850459,
+        "component_path_id": -4646225359434922021
+      }
+    },
+    "enemy_circle_prefabs": {
+      "enemy_1037_lunsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_4.ab",
+        "sha256": "830632ded7244d4c99fd24cbdf4bb1ee42f5df19f0141aa218af0b1ce120c92e",
+        "official_md5": "3ebb16f893b97146a77eb64ed29af866",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1037_lunsbr.prefab",
+        "root_path_id": 2578234240063850459,
+        "component_path_id": -8551545244636788773
+      }
+    },
+    "mystic_attack_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "character_birth_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -4516876467234459788
+      }
+    },
+    "mystic_storage_binding": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1072699159664382092
+      }
+    },
+    "mystic_storage_prefabs": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": 7662485925147127668
+      }
+    },
+    "ordinary_animation_skins": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_crart2.dat",
+        "member": "chararts/char_4046_ebnhlz.ab",
+        "sha256": "9b81ea4f20de8204602de9897f87bf234430d38cb8ec6d7fc2be0add8483fb72",
+        "official_md5": "f626b643bb14c8156fd23fbb3e541f15",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/skins/character/char_4046_ebnhlz/defaultskin.prefab",
+        "root_path_id": -4880298254725330713,
+        "component_path_id": 8287981292314314983,
+        "runtime_sha256": "f1e0a31b9906e4d4daf2733857d21381ddbbe75adec7f4d83e1cc9b2b070dfc1",
+        "skeletons": {
+          "front": "baf3a8a8493c632dd6024ee7fbfbfbbbedc647e8b363057bb74a6603fd314b21",
+          "back": "980f8831ecce28e904b6a28848f74282253fc3c7dec4ad8fe9ead70d2a89f542"
+        }
+      }
+    },
+    "time_manager": {
+      "member": "assets/bin/Data/globalgamemanagers",
+      "path_id": 8,
+      "sha256": "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
+    },
+    "character_graphic": {
+      "char_4046_ebnhlz": {
+        "archive": "lpack_char.dat",
+        "member": "charpack/char_4046_ebnhlz.ab",
+        "sha256": "724b6c9f58471a3c02f8642c0911859fa7671099e46844c9b7bfd2625326854b",
+        "official_md5": "cdc9a4cb52743a1a31b6ed24bfc8ada6",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/characters/char_4046_ebnhlz.prefab",
+        "root_path_id": -1472800317542879372,
+        "component_path_id": -1521960452546875532
+      }
+    },
+    "stage_geometry": {
+      "archive": "scenes_obt_main_level_main_05-09_level_main_05-09.dat",
+      "member": "scenes/obt/main/level_main_05-09/level_main_05-09.ab",
+      "sha256": "ef9495a4532a41159038b3a224c3af2f82f61579ab2c6838c0b2a89c6c7568de",
+      "official_md5": "fb930cf2751445ddb97f23b2e3d607fd",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+      "map_component": 1133,
+      "tile_count": 88
+    },
+    "ordinary_projectiles": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868"
+    },
+    "enemy_hit_mount": {
+      "enemy_1037_lunsbr": {
+        "archive": "lpack_init3.dat",
+        "member": "battle/enm_pfb_4.ab",
+        "sha256": "830632ded7244d4c99fd24cbdf4bb1ee42f5df19f0141aa218af0b1ce120c92e",
+        "official_md5": "3ebb16f893b97146a77eb64ed29af866",
+        "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+        "container": "dyn/battle/prefabs/enemies/enemy_1037_lunsbr.prefab",
+        "root_path_id": 2578234240063850459,
+        "component_path_id": 245615654812665819
+      }
+    }
+  },
+  "scope": "opening_economy_first_manual_deploy_and_first_fragment_births",
+  "volley_damage": {
+    "status": "unresolved",
+    "reason": "moving_or_unreviewed_receiver_mount"
+  },
+  "movement": {
+    "profiles": {
+      "enemy_1037_lunsbr/route/0": {
+        "route": {
+          "route_index": 0,
+          "enemy_id": "enemy_1037_lunsbr",
+          "source": "/routes/0",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.1,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 6,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "END",
+              "source": "/routes/0/endPosition",
+              "target": {
+                "row": 6,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1037_lunsbr",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/0/endPosition",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.55,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 543,
+          "arrival_ticks": 546,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 6,
+              "col": 0,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 6.0,
+              "col": 0.004888888888888889,
+              "speed": 0.14666666666666667
+            },
+            {
+              "active_ticks": 30,
+              "row": 6.0,
+              "col": 0.4995879212646922,
+              "speed": 0.5499499498397231
+            },
+            {
+              "active_ticks": 60,
+              "row": 6.0,
+              "col": 1.0495833337508362,
+              "speed": 0.5499999954454209
+            },
+            {
+              "active_ticks": 90,
+              "row": 6.0,
+              "col": 1.599583333333371,
+              "speed": 0.5499999999995856
+            },
+            {
+              "active_ticks": 120,
+              "row": 6.0,
+              "col": 2.149583333333335,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 150,
+              "row": 6.0,
+              "col": 2.699583333333341,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 180,
+              "row": 6.0,
+              "col": 3.249583333333347,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 210,
+              "row": 6.0,
+              "col": 3.799583333333353,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 240,
+              "row": 6.0,
+              "col": 4.349583333333359,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 270,
+              "row": 6.0,
+              "col": 4.899583333333365,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 300,
+              "row": 6.0,
+              "col": 5.449583333333371,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 330,
+              "row": 6.0,
+              "col": 5.999583333333377,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 360,
+              "row": 6.0,
+              "col": 6.549583333333383,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 390,
+              "row": 6.0,
+              "col": 7.099583333333389,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 420,
+              "row": 6.0,
+              "col": 7.6495833333333945,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 450,
+              "row": 6.0,
+              "col": 8.199583333333392,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 480,
+              "row": 6.0,
+              "col": 8.749583333333371,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 510,
+              "row": 6.0,
+              "col": 9.29958333333335,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 540,
+              "row": 6.0,
+              "col": 9.84958333333333,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 546,
+              "row": 6.0,
+              "col": 9.959583333333326,
+              "speed": 0.5499999999999999
+            }
+          ],
+          "next_command": null
+        },
+        "birth_fields": {
+          "_delayToBorn": 0.0,
+          "_onlyDelayToBornOnTileStart": 0,
+          "_idleWhenBorn": 0
+        },
+        "birth_timer": {
+          "status": "conditional_projection",
+          "timer_seconds": 0,
+          "first_default_request_update": 1,
+          "first_move_frame": null
+        },
+        "circle_radius": 0.10000000149011612
+      },
+      "enemy_1037_lunsbr/route/1": {
+        "route": {
+          "route_index": 1,
+          "enemy_id": "enemy_1037_lunsbr",
+          "source": "/routes/1",
+          "motion_mode": "WALK",
+          "enemy_motion": "WALK",
+          "base_move_speed": 1.1,
+          "level_move_multiplier": 0.5,
+          "start": {
+            "row": 1,
+            "col": 0
+          },
+          "spawn_offset": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "spawn_random_range": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "flags": {
+            "allowDiagonalMove": true,
+            "visitEveryTileCenter": false,
+            "visitEveryNodeCenter": false,
+            "visitEveryCheckPoint": false
+          },
+          "commands": [
+            {
+              "kind": "END",
+              "source": "/routes/1/endPosition",
+              "target": {
+                "row": 1,
+                "col": 10
+              }
+            }
+          ]
+        },
+        "prefab": "enemy_1037_lunsbr",
+        "steering": {
+          "_steeringFactor": 8.0,
+          "_maxSteeringForce": 10.0,
+          "_halfBodyWidth": 0.20000000298023224
+        },
+        "projection": {
+          "status": "conditional_projection",
+          "checkpoint": "/routes/1/endPosition",
+          "conditions": [
+            "continuous_MOVE_from_rest",
+            "no_speed_modifiers_or_blocking",
+            "no_avoidance_or_external_displacement",
+            "axis_aligned_clear_path"
+          ],
+          "speed_cap": 0.55,
+          "steering_factor": 8.0,
+          "max_steering_force": 10.0,
+          "reach_distance": 0.05000000074505806,
+          "speed_bound_min_ticks": 543,
+          "arrival_ticks": 546,
+          "arrival_rule": "reach_radius",
+          "samples": [
+            {
+              "active_ticks": 0,
+              "row": 1,
+              "col": 0,
+              "speed": 0.0
+            },
+            {
+              "active_ticks": 1,
+              "row": 1.0,
+              "col": 0.004888888888888889,
+              "speed": 0.14666666666666667
+            },
+            {
+              "active_ticks": 30,
+              "row": 1.0,
+              "col": 0.4995879212646922,
+              "speed": 0.5499499498397231
+            },
+            {
+              "active_ticks": 60,
+              "row": 1.0,
+              "col": 1.0495833337508362,
+              "speed": 0.5499999954454209
+            },
+            {
+              "active_ticks": 90,
+              "row": 1.0,
+              "col": 1.599583333333371,
+              "speed": 0.5499999999995856
+            },
+            {
+              "active_ticks": 120,
+              "row": 1.0,
+              "col": 2.149583333333335,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 150,
+              "row": 1.0,
+              "col": 2.699583333333341,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 180,
+              "row": 1.0,
+              "col": 3.249583333333347,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 210,
+              "row": 1.0,
+              "col": 3.799583333333353,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 240,
+              "row": 1.0,
+              "col": 4.349583333333359,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 270,
+              "row": 1.0,
+              "col": 4.899583333333365,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 300,
+              "row": 1.0,
+              "col": 5.449583333333371,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 330,
+              "row": 1.0,
+              "col": 5.999583333333377,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 360,
+              "row": 1.0,
+              "col": 6.549583333333383,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 390,
+              "row": 1.0,
+              "col": 7.099583333333389,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 420,
+              "row": 1.0,
+              "col": 7.6495833333333945,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 450,
+              "row": 1.0,
+              "col": 8.199583333333392,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 480,
+              "row": 1.0,
+              "col": 8.749583333333371,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 510,
+              "row": 1.0,
+              "col": 9.29958333333335,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 540,
+              "row": 1.0,
+              "col": 9.84958333333333,
+              "speed": 0.5499999999999999
+            },
+            {
+              "active_ticks": 546,
+              "row": 1.0,
+              "col": 9.959583333333326,
+              "speed": 0.5499999999999999
+            }
+          ],
+          "next_command": null
+        },
+        "birth_fields": {
+          "_delayToBorn": 0.0,
+          "_onlyDelayToBornOnTileStart": 0,
+          "_idleWhenBorn": 0
+        },
+        "birth_timer": {
+          "status": "conditional_projection",
+          "timer_seconds": 0,
+          "first_default_request_update": 1,
+          "first_move_frame": null
+        },
+        "circle_radius": 0.10000000149011612
+      }
+    },
+    "instance_profiles": {
+      "w0-f0-a0-n0": "enemy_1037_lunsbr/route/0",
+      "w0-f0-a0-n1": "enemy_1037_lunsbr/route/0",
+      "w0-f0-a1-n0": "enemy_1037_lunsbr/route/1",
+      "w0-f0-a1-n1": "enemy_1037_lunsbr/route/1"
+    },
+    "unresolved_profiles": [],
+    "pending_route_ends": {},
+    "timebase": "consecutive_active_MOVE_ticks",
+    "checkpoint_conditions": [
+      "ordinary_sequential_cursor_without_skips",
+      "one_eligible_cursor_update_per_frame_at_nominal_30Hz",
+      "no_external_displacement_or_visibility_effects",
+      "DisappearState_active_until_first_state_update_after_flag_clears",
+      "anchored_replay_checks_first_move_on_arrival_frame",
+      "direct_exit_leg_starts_from_rest_one_update_after_appear_reached"
+    ],
+    "first_move_delay_frames": null,
+    "first_born_tick_delay_frames": 1,
+    "birth_clock_conditions": [
+      "ordinary_BORN_updates_each_frame",
+      "DEFAULT_request_accepted_as_MOVE",
+      "free_walk_starts_on_next_update"
+    ]
+  },
+  "description": "主线 5-9 首轮普通攻击对照",
+  "first_affordable_frames": {
+    "char_4046_ebnhlz": 390,
+    "char_4080_lin": null
+  },
+  "attack_range": {
+    "scope": "first_fragment_ordinary_base_range_geometry",
+    "range_id": "3-14",
+    "cells": [
+      {
+        "row": 6,
+        "col": 4
+      },
+      {
+        "row": 7,
+        "col": 4
+      },
+      {
+        "row": 5,
+        "col": 5
+      },
+      {
+        "row": 6,
+        "col": 5
+      },
+      {
+        "row": 7,
+        "col": 5
+      },
+      {
+        "row": 6,
+        "col": 6
+      },
+      {
+        "row": 7,
+        "col": 6
+      }
+    ],
+    "first_contact": {
+      "frame": 390,
+      "instance_id": "w0-f0-a0-n0",
+      "earlier_tracks_complete": true
+    },
+    "unknown_instances": {},
+    "operator_id": "char_4046_ebnhlz"
+  },
+  "mystic_attack": {
+    "status": "conditional_ordinary_attack_timing",
+    "prefab": {
+      "_chargeAnimKey": "Attack_Charge",
+      "_timeMode": 0,
+      "_resetCdStrategy": 1,
+      "_waitForAttackEvent": 1,
+      "_projectileKey": "projectile_chr_ebnhlz",
+      "_mountPointType": 2,
+      "_useMountGroup": 0,
+      "_projectileDestination": 0
+    },
+    "cooldown_condition": "unchanged_period_at_cast_end_and_normal_attack_update",
+    "empty": {
+      "attack_speed": 100,
+      "nominal_frames": "90",
+      "fixed_wait_frames": 90,
+      "steady_cooldown_frames": 90
+    },
+    "stored": {
+      "attack_speed": 130,
+      "nominal_frames": "900/13",
+      "fixed_wait_frames": 69,
+      "steady_cooldown_frames": 69
+    },
+    "stored_speed_bonus": 30,
+    "on_speed_change": "reset_cooldown_preserving_progress",
+    "on_empty_cast_with_space": "store_energy_and_occupy_attack_cycle",
+    "first_targeted_cast_frame": null
+  },
+  "ordinary_attack": {
+    "profile": {
+      "status": "ordinary_profile",
+      "battle_skin": "defaultskin",
+      "bake_file": "bakemuzzledata/character/char_4046_ebnhlz_defaultskin.json",
+      "step_seconds": 0.03333330154418945,
+      "step_q32": 143165440,
+      "birth_seconds": 1,
+      "birth_updates": 31,
+      "charge_action": "Attack_Charge",
+      "actions": {
+        "Attack_Charge": {
+          "clip": "Attack_Charge",
+          "key_seconds": 0.666667,
+          "duration_seconds": 3
+        },
+        "Attack": {
+          "clip": "Attack",
+          "key_seconds": 0.4,
+          "duration_seconds": 3
+        }
+      },
+      "ordinary_capacity": 3,
+      "ordinary_projectile": "projectile_chr_ebnhlz",
+      "stored_projectile": "projectile_chr_ebnhlz_charge",
+      "ordinary_mount": 2,
+      "stored_mounts": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "mount_parents": {
+        "front": [
+          {
+            "path_id": -9020452740261918489,
+            "object": "Front",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          {
+            "path_id": -7431551161097631513,
+            "object": "FaceSwitcher",
+            "position": {
+              "x": 0.0,
+              "y": -0.1599999964237213,
+              "z": -0.10000000149011612
+            },
+            "rotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -3.102349310779573e-08,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 0.27000001072883606,
+              "y": 0.27000001072883606,
+              "z": 0.27000001072883606
+            }
+          },
+          {
+            "path_id": -8989856960465843993,
+            "object": "DefaultSkin",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        ],
+        "back": [
+          {
+            "path_id": -7381921491833567001,
+            "object": "Back",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          {
+            "path_id": -7431551161097631513,
+            "object": "FaceSwitcher",
+            "position": {
+              "x": 0.0,
+              "y": -0.1599999964237213,
+              "z": -0.10000000149011612
+            },
+            "rotation": {
+              "x": -0.0,
+              "y": -0.0,
+              "z": -3.102349310779573e-08,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 0.27000001072883606,
+              "y": 0.27000001072883606,
+              "z": 0.27000001072883606
+            }
+          },
+          {
+            "path_id": -8989856960465843993,
+            "object": "DefaultSkin",
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        ]
+      },
+      "graphic_parent": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": -0.2588190734386444,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.9659258723258972
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    "conditions": [
+      "actor_first_BORN_update_on_frame_after_input",
+      "ordinary_reset_step_and_one_animation_second_BORN_timer",
+      "first_idle_search_on_next_actor_update_and_immediate_attack_entry",
+      "valid_baked_track_starts_at_zero_and_uses_latched_cast_speed",
+      "all_in_range_instances_selectable_and_previous_motion_sample_available",
+      "no_skill_buff_interrupt_or_external_target_change",
+      "continued_cast_starts_when_post_delay_ends_and_cooldown_is_ready",
+      "animation_event_polled_in_same_frame_coroutine_pass"
+    ],
+    "born_timer_due_frame": 421,
+    "scenarios": [
+      {
+        "first_bake_tick_delay": 0,
+        "casts": [
+          {
+            "start_frame": 422,
+            "action": "Attack",
+            "target": "w0-f0-a0-n0",
+            "ordinary_stored_at_start": 0,
+            "attack_speed": 100,
+            "fixed_wait_frames": 90,
+            "first_bake_tick_delay": 0,
+            "ticks_to_key": 13,
+            "animation_seconds_at_key": 0.4333329200744629,
+            "on_attack_frame": 434,
+            "ordinary_stored_available_for_volley": 0
+          }
+        ],
+        "stop": "first_targeted_on_attack"
+      },
+      {
+        "first_bake_tick_delay": 1,
+        "casts": [
+          {
+            "start_frame": 422,
+            "action": "Attack",
+            "target": "w0-f0-a0-n0",
+            "ordinary_stored_at_start": 0,
+            "attack_speed": 100,
+            "fixed_wait_frames": 90,
+            "first_bake_tick_delay": 1,
+            "ticks_to_key": 13,
+            "animation_seconds_at_key": 0.4333329200744629,
+            "on_attack_frame": 435,
+            "ordinary_stored_available_for_volley": 0
+          }
+        ],
+        "stop": "first_targeted_on_attack"
+      }
+    ]
+  },
+  "ordinary_projectiles": {
+    "status": "unresolved",
+    "reason": "moving_or_unreviewed_receiver_mount",
+    "prefab": "enemy_1037_lunsbr"
+  },
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input",
+    "first_cost_frame": 30,
+    "cost_units_per_point": 30
+  },
+  "status": "conditional_projection",
+  "stop": null,
+  "last_frame": 455,
+  "events": [
+    {
+      "before": 10,
+      "after": 11,
+      "frame": 30,
+      "phase": "COST",
+      "order": 0,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 11,
+      "after": 12,
+      "frame": 60,
+      "phase": "COST",
+      "order": 1,
+      "kind": "natural_cost"
+    },
+    {
+      "before": 12,
+      "after": 13,
+      "frame": 90,
+      "phase": "COST",
+      "order": 2,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 90,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a0-n0",
+      "route_start": {
+        "row": 6,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 90,
+      "phase": "LEVEL_EVENTS",
+      "order": 3,
+      "kind": "spawn"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 0,
+      "row": 6,
+      "col": 0,
+      "speed": 0.0,
+      "frame": 90,
+      "phase": "LATE_OBJECTS",
+      "order": 4,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "state": "DEFAULT",
+      "frame": 91,
+      "phase": "LATE_OBJECTS",
+      "order": 5,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 1,
+      "row": 6.0,
+      "col": 0.004888888888888889,
+      "speed": 0.14666666666666667,
+      "frame": 92,
+      "phase": "LATE_OBJECTS",
+      "order": 6,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 13,
+      "after": 14,
+      "frame": 120,
+      "phase": "COST",
+      "order": 7,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 30,
+      "row": 6.0,
+      "col": 0.4995879212646922,
+      "speed": 0.5499499498397231,
+      "frame": 121,
+      "phase": "LATE_OBJECTS",
+      "order": 8,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 14,
+      "after": 15,
+      "frame": 150,
+      "phase": "COST",
+      "order": 9,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 60,
+      "row": 6.0,
+      "col": 1.0495833337508362,
+      "speed": 0.5499999954454209,
+      "frame": 151,
+      "phase": "LATE_OBJECTS",
+      "order": 10,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 15,
+      "after": 16,
+      "frame": 180,
+      "phase": "COST",
+      "order": 11,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 90,
+      "row": 6.0,
+      "col": 1.599583333333371,
+      "speed": 0.5499999999995856,
+      "frame": 181,
+      "phase": "LATE_OBJECTS",
+      "order": 12,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 16,
+      "after": 17,
+      "frame": 210,
+      "phase": "COST",
+      "order": 13,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 120,
+      "row": 6.0,
+      "col": 2.149583333333335,
+      "speed": 0.5499999999999999,
+      "frame": 211,
+      "phase": "LATE_OBJECTS",
+      "order": 14,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 17,
+      "after": 18,
+      "frame": 240,
+      "phase": "COST",
+      "order": 15,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 150,
+      "row": 6.0,
+      "col": 2.699583333333341,
+      "speed": 0.5499999999999999,
+      "frame": 241,
+      "phase": "LATE_OBJECTS",
+      "order": 16,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 18,
+      "after": 19,
+      "frame": 270,
+      "phase": "COST",
+      "order": 17,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 270,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 0,
+      "occurrence_index": 1,
+      "source": "/waves/0/fragments/0/actions/0",
+      "route_index": 0,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a0-n1",
+      "route_start": {
+        "row": 6,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 270,
+      "phase": "LEVEL_EVENTS",
+      "order": 18,
+      "kind": "spawn"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 0,
+      "row": 6,
+      "col": 0,
+      "speed": 0.0,
+      "frame": 270,
+      "phase": "LATE_OBJECTS",
+      "order": 19,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 180,
+      "row": 6.0,
+      "col": 3.249583333333347,
+      "speed": 0.5499999999999999,
+      "frame": 271,
+      "phase": "LATE_OBJECTS",
+      "order": 20,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "state": "DEFAULT",
+      "frame": 271,
+      "phase": "LATE_OBJECTS",
+      "order": 21,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 1,
+      "row": 6.0,
+      "col": 0.004888888888888889,
+      "speed": 0.14666666666666667,
+      "frame": 272,
+      "phase": "LATE_OBJECTS",
+      "order": 22,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 19,
+      "after": 20,
+      "frame": 300,
+      "phase": "COST",
+      "order": 23,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 210,
+      "row": 6.0,
+      "col": 3.799583333333353,
+      "speed": 0.5499999999999999,
+      "frame": 301,
+      "phase": "LATE_OBJECTS",
+      "order": 24,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 30,
+      "row": 6.0,
+      "col": 0.4995879212646922,
+      "speed": 0.5499499498397231,
+      "frame": 301,
+      "phase": "LATE_OBJECTS",
+      "order": 25,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "frame": 330,
+      "phase": "COST",
+      "order": 26,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 240,
+      "row": 6.0,
+      "col": 4.349583333333359,
+      "speed": 0.5499999999999999,
+      "frame": 331,
+      "phase": "LATE_OBJECTS",
+      "order": 27,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 60,
+      "row": 6.0,
+      "col": 1.0495833337508362,
+      "speed": 0.5499999954454209,
+      "frame": 331,
+      "phase": "LATE_OBJECTS",
+      "order": 28,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 21,
+      "after": 22,
+      "frame": 360,
+      "phase": "COST",
+      "order": 29,
+      "kind": "natural_cost"
+    },
+    {
+      "action_type": "SPAWN",
+      "relative_frame": 360,
+      "wave_index": 0,
+      "fragment_index": 0,
+      "action_index": 1,
+      "occurrence_index": 0,
+      "source": "/waves/0/fragments/0/actions/1",
+      "route_index": 1,
+      "enemy_key": "enemy_1037_lunsbr",
+      "instance_id": "w0-f0-a1-n0",
+      "route_start": {
+        "row": 1,
+        "col": 0
+      },
+      "auto_preview_route": true,
+      "block_fragment": false,
+      "dont_block_wave": false,
+      "frame": 360,
+      "phase": "LEVEL_EVENTS",
+      "order": 30,
+      "kind": "spawn"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 0,
+      "row": 1,
+      "col": 0,
+      "speed": 0.0,
+      "frame": 360,
+      "phase": "LATE_OBJECTS",
+      "order": 31,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 270,
+      "row": 6.0,
+      "col": 4.899583333333365,
+      "speed": 0.5499999999999999,
+      "frame": 361,
+      "phase": "LATE_OBJECTS",
+      "order": 32,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 90,
+      "row": 6.0,
+      "col": 1.599583333333371,
+      "speed": 0.5499999999995856,
+      "frame": 361,
+      "phase": "LATE_OBJECTS",
+      "order": 33,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "state": "DEFAULT",
+      "frame": 361,
+      "phase": "LATE_OBJECTS",
+      "order": 34,
+      "kind": "born_default_requested"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 1,
+      "row": 1.0,
+      "col": 0.004888888888888889,
+      "speed": 0.14666666666666667,
+      "frame": 362,
+      "phase": "LATE_OBJECTS",
+      "order": 35,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "frame": 390,
+      "phase": "COST",
+      "order": 36,
+      "kind": "natural_cost"
+    },
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 5,
+      "col": 5,
+      "direction": "UP",
+      "cost_before": 23,
+      "cost_after": 0,
+      "paid": 23,
+      "cost_units_before": 690,
+      "cost_units_after": 0,
+      "slots_before": 8,
+      "slots_after": 7,
+      "frame": 390,
+      "phase": "INPUT",
+      "order": 37,
+      "kind": "deployed"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "operator_id": "char_4046_ebnhlz",
+      "position": {
+        "row": 6.0,
+        "col": 5.431250000000038
+      },
+      "frame": 390,
+      "phase": "LATE_OBJECTS",
+      "order": 38,
+      "kind": "attack_range_enter"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 300,
+      "row": 6.0,
+      "col": 5.449583333333371,
+      "speed": 0.5499999999999999,
+      "frame": 391,
+      "phase": "LATE_OBJECTS",
+      "order": 39,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 120,
+      "row": 6.0,
+      "col": 2.149583333333335,
+      "speed": 0.5499999999999999,
+      "frame": 391,
+      "phase": "LATE_OBJECTS",
+      "order": 40,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 30,
+      "row": 1.0,
+      "col": 0.4995879212646922,
+      "speed": 0.5499499498397231,
+      "frame": 391,
+      "phase": "LATE_OBJECTS",
+      "order": 41,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 0,
+      "after": 1,
+      "frame": 420,
+      "phase": "COST",
+      "order": 42,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 330,
+      "row": 6.0,
+      "col": 5.999583333333377,
+      "speed": 0.5499999999999999,
+      "frame": 421,
+      "phase": "LATE_OBJECTS",
+      "order": 43,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 150,
+      "row": 6.0,
+      "col": 2.699583333333341,
+      "speed": 0.5499999999999999,
+      "frame": 421,
+      "phase": "LATE_OBJECTS",
+      "order": 44,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 60,
+      "row": 1.0,
+      "col": 1.0495833337508362,
+      "speed": 0.5499999954454209,
+      "frame": 421,
+      "phase": "LATE_OBJECTS",
+      "order": 45,
+      "kind": "free_motion_sample"
+    },
+    {
+      "before": 1,
+      "after": 2,
+      "frame": 450,
+      "phase": "COST",
+      "order": 46,
+      "kind": "natural_cost"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "active_ticks": 360,
+      "row": 6.0,
+      "col": 6.549583333333383,
+      "speed": 0.5499999999999999,
+      "frame": 451,
+      "phase": "LATE_OBJECTS",
+      "order": 47,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n1",
+      "active_ticks": 180,
+      "row": 6.0,
+      "col": 3.249583333333347,
+      "speed": 0.5499999999999999,
+      "frame": 451,
+      "phase": "LATE_OBJECTS",
+      "order": 48,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a1-n0",
+      "active_ticks": 90,
+      "row": 1.0,
+      "col": 1.599583333333371,
+      "speed": 0.5499999999995856,
+      "frame": 451,
+      "phase": "LATE_OBJECTS",
+      "order": 49,
+      "kind": "free_motion_sample"
+    },
+    {
+      "instance_id": "w0-f0-a0-n0",
+      "operator_id": "char_4046_ebnhlz",
+      "position": {
+        "row": 6.0,
+        "col": 6.604583333333383
+      },
+      "frame": 454,
+      "phase": "LATE_OBJECTS",
+      "order": 50,
+      "kind": "attack_range_exit"
+    }
+  ],
+  "final": {
+    "cost": 2,
+    "cost_units": 65,
+    "free_slots": 7,
+    "first_deployment": {
+      "operator_id": "char_4046_ebnhlz",
+      "row": 5,
+      "col": 5,
+      "direction": "UP",
+      "frame": 390,
+      "first_affordable_frame": 390,
+      "frames_after_first_affordable": 0,
+      "protection_end_exclusive": 420
+    },
+    "first_fragment_birth_records": {
+      "w0-f0-a0-n0": {
+        "enemy": "enemy_1037_lunsbr",
+        "route": 0,
+        "spawn_position": {
+          "row": 6,
+          "col": 0
+        }
+      },
+      "w0-f0-a0-n1": {
+        "enemy": "enemy_1037_lunsbr",
+        "route": 0,
+        "spawn_position": {
+          "row": 6,
+          "col": 0
+        }
+      },
+      "w0-f0-a1-n0": {
+        "enemy": "enemy_1037_lunsbr",
+        "route": 1,
+        "spawn_position": {
+          "row": 1,
+          "col": 0
+        }
+      }
+    }
+  }
+}

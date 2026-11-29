@@ -1,0 +1,274 @@
+{
+  "requested_map": "http://lutonada.online/?id=M8-8Mat",
+  "site_url": "http://lutonada.online/?id=M8-8Mat",
+  "stage": {
+    "id": "M8-8Mat",
+    "operation": "M8-8",
+    "levelId": "obt/recalrune/level_recalrune_02-01",
+    "name": "",
+    "description": "",
+    "hasChallenge": false
+  },
+  "groups": [
+    "全息作战矩阵"
+  ],
+  "level_id": "obt/recalrune/level_recalrune_02-01",
+  "source_version": "not_provided_by_site",
+  "raw_options": {
+    "characterLimit": 9,
+    "maxLifePoint": 3,
+    "initialCost": 3,
+    "maxCost": 99,
+    "costIncreaseTime": 1.0,
+    "moveMultiplier": 0.5,
+    "steeringEnabled": true,
+    "isTrainingLevel": false,
+    "isHardTrainingLevel": false,
+    "isPredefinedCardsSelectable": false,
+    "displayRestTime": false,
+    "maxPlayTime": -1.0,
+    "functionDisableMask": "NONE",
+    "configBlackBoard": null
+  },
+  "rows": 7,
+  "columns": 13,
+  "route_entries": 54,
+  "extra_route_entries": 7,
+  "wave_entries": 3,
+  "enemy_ref_entries": 8,
+  "enemy_response_entries": 8,
+  "matrix_selection": {
+    "selected_ids": [
+      "base"
+    ],
+    "selection_declared_complete": false,
+    "missing_required_groups": [
+      {
+        "group": "enemy_reinforce",
+        "options": [
+          "enemy_reinforce_faust",
+          "enemy_reinforce_smephi"
+        ]
+      },
+      {
+        "group": "enemy_smephi",
+        "options": [
+          "enemy_smephi_a",
+          "enemy_smephi_b"
+        ]
+      }
+    ],
+    "status": "needs_map_choices",
+    "choices": [
+      {
+        "runeId": "base",
+        "essential": true,
+        "exclusiveGroupId": null,
+        "points": 0,
+        "description": [
+          "<梅菲斯特，“歌者”>退场时，释放一次持续时间<span style=\"color:#ff2020\">无限</span>的毒性粉尘",
+          "<梅菲斯特，“歌者”>的毒性粉尘伤害<span style=\"color:#ff2020\">+100%</span>",
+          "我方防御点可承受的敌方数量变为<span style=\"color:#ff2020\">2</span>",
+          "战场上后续出现<浮士德>与弩炮台",
+          "所有敌人生命值<span style=\"color:#ff2020\">+100%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_reinforce_faust",
+        "essential": true,
+        "exclusiveGroupId": "enemy_reinforce",
+        "points": 0,
+        "description": [
+          "<浮士德>提前出现，特殊弩箭的伤害<span style=\"color:#ff2020\">+100%</span>，且冷却时间<span style=\"color:#ff2020\">-50%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_reinforce_smephi",
+        "essential": true,
+        "exclusiveGroupId": "enemy_reinforce",
+        "points": 0,
+        "description": [
+          "<梅菲斯特，“歌者”>的毒性粉尘伤害<span style=\"color:#ff2020\">+100%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_smephi_a",
+        "essential": true,
+        "exclusiveGroupId": "enemy_smephi",
+        "points": 0,
+        "description": [
+          "<梅菲斯特，“歌者”>的休眠状态持续时间<span style=\"color:#ff2020\">缩短</span>，期间自我治疗效果<span style=\"color:#ff2020\">提升</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_smephi_b",
+        "essential": true,
+        "exclusiveGroupId": "enemy_smephi",
+        "points": 0,
+        "description": [
+          "<梅菲斯特，“歌者”>对宿主单位的强化作用<span style=\"color:#ff2020\">提升</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_movespeed_3",
+        "essential": false,
+        "exclusiveGroupId": null,
+        "points": 3,
+        "description": [
+          "敌人移动速度<span style=\"color:#ff2020\">+50%</span>，<梅菲斯特，“歌者”>的等待时间<span style=\"color:#ff2020\">-30%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_sotidm_3",
+        "essential": false,
+        "exclusiveGroupId": null,
+        "points": 3,
+        "description": [
+          "场上初始出现额外的<萨卡兹宿主百夫长>，且<萨卡兹宿主百夫长>生命值<span style=\"color:#ff2020\">+100%</span>，攻击力<span style=\"color:#ff2020\">+100%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_smephi_healup_2",
+        "essential": false,
+        "exclusiveGroupId": null,
+        "points": 2,
+        "description": [
+          "<梅菲斯特，“歌者”>攻击力<span style=\"color:#ff2020\">+150%</span>，且会<span style=\"color:#ff2020\">更频繁</span>治疗友军"
+        ]
+      },
+      {
+        "runeId": "enemy_rager_2",
+        "essential": false,
+        "exclusiveGroupId": "enemy_rager",
+        "points": 2,
+        "description": [
+          "出现额外的<狂暴宿主士兵>，<狂暴宿主士兵>未被阻挡时受到的物理与法术伤害<span style=\"color:#ff2020\">-60%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_rager_3",
+        "essential": false,
+        "exclusiveGroupId": "enemy_rager",
+        "points": 3,
+        "description": [
+          "出现额外的<狂暴宿主组长>，<狂暴宿主士兵>与<狂暴宿主组长>未被阻挡时受到的物理与法术伤害<span style=\"color:#ff2020\">-90%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_maxhp_2",
+        "essential": false,
+        "exclusiveGroupId": "enemy_maxhp",
+        "points": 2,
+        "description": [
+          "所有敌人生命值提升至<span style=\"color:#ff2020\">160%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_maxhp_3",
+        "essential": false,
+        "exclusiveGroupId": "enemy_maxhp",
+        "points": 3,
+        "description": [
+          "所有敌人生命值提升至<span style=\"color:#ff2020\">200%</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_defup_2",
+        "essential": false,
+        "exclusiveGroupId": "enemy_elite",
+        "points": 2,
+        "description": [
+          "精英敌人的防御力<span style=\"color:#ff2020\">+2000</span>"
+        ]
+      },
+      {
+        "runeId": "enemy_mrup_2",
+        "essential": false,
+        "exclusiveGroupId": "enemy_elite",
+        "points": 2,
+        "description": [
+          "精英敌人的法术抗性<span style=\"color:#ff2020\">+30</span>"
+        ]
+      },
+      {
+        "runeId": "char_atkdown_2",
+        "essential": false,
+        "exclusiveGroupId": "char_atkdown",
+        "points": 2,
+        "description": [
+          "所有我方单位的攻击力<span style=\"color:#ff2020\">-20%</span>"
+        ]
+      },
+      {
+        "runeId": "char_atkdown_3",
+        "essential": false,
+        "exclusiveGroupId": "char_atkdown",
+        "points": 3,
+        "description": [
+          "所有我方单位的攻击力<span style=\"color:#ff2020\">-40%</span>"
+        ]
+      },
+      {
+        "runeId": "char_respawntime_2",
+        "essential": false,
+        "exclusiveGroupId": "char_respawntime",
+        "points": 2,
+        "description": [
+          "我方所有单位再部署时间延长<span style=\"color:#ff2020\">75%</span>"
+        ]
+      },
+      {
+        "runeId": "char_respawntime_3",
+        "essential": false,
+        "exclusiveGroupId": "char_respawntime",
+        "points": 3,
+        "description": [
+          "我方所有单位再部署时间延长<span style=\"color:#ff2020\">150%</span>"
+        ]
+      },
+      {
+        "runeId": "char_exclude_tasnsu_2",
+        "essential": false,
+        "exclusiveGroupId": "char_exclude",
+        "points": 2,
+        "description": [
+          "重装、狙击和辅助干员的部署费用提升至<span style=\"color:#ff2020\">2</span>倍"
+        ]
+      },
+      {
+        "runeId": "char_exclude_tasnsu_3",
+        "essential": false,
+        "exclusiveGroupId": "char_exclude",
+        "points": 3,
+        "description": [
+          "重装、狙击和辅助干员的部署费用提升至<span style=\"color:#ff2020\">3</span>倍"
+        ]
+      },
+      {
+        "runeId": "char_exclude_spwiwr_2",
+        "essential": false,
+        "exclusiveGroupId": "char_exclude",
+        "points": 2,
+        "description": [
+          "特种、术师和近卫干员的部署费用提升至<span style=\"color:#ff2020\">2</span>倍"
+        ]
+      },
+      {
+        "runeId": "char_exclude_spwiwr_3",
+        "essential": false,
+        "exclusiveGroupId": "char_exclude",
+        "points": 3,
+        "description": [
+          "特种、术师和近卫干员的部署费用提升至<span style=\"color:#ff2020\">3</span>倍"
+        ]
+      }
+    ]
+  },
+  "other_selection_data_present": false,
+  "input_url_parameters": {
+    "id": [
+      "M8-8Mat"
+    ]
+  },
+  "scope": "raw acquisition only; overrides, modifiers and combat are not evaluated"
+}

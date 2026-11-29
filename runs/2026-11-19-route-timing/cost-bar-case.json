@@ -1,0 +1,27 @@
+{
+  "video": "../2026-11-18-cv-ex7-opening/p146/video.mp4",
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "resolution": [1152, 720],
+  "time_base": "1/16000",
+  "window_pts": [150000, 374400],
+  "calibration_pts": [[193600, 256000], [321600, 374400]],
+  "pause_pts": [265872, 297904],
+  "roi": {"bar": [1044, 522, 1152, 526], "icon": [1048, 487, 1077, 514], "background": [1044, 519, 1088, 520]},
+  "frames_per_cost": 30,
+  "initial_dp": 12,
+  "observations": [
+    {"pts": 156960, "dp": 12, "spent": 0, "event": "开局空条"},
+    {"pts": 185248, "dp": 15, "spent": 0, "event": "红门尚空"},
+    {"pts": 185792, "dp": 15, "spent": 0, "event": "红门首见轮廓"},
+    {"pts": 187920, "dp": 15, "spent": 0, "event": "敌人状态条与初始行带分离"},
+    {"pts": 256256, "dp": 23, "spent": 0, "event": "黑键费用尚缺一点"},
+    {"pts": 256784, "dp": 24, "spent": 0, "event": "费用达到黑键卡面"},
+    {"pts": 265872, "dp": 25, "spent": 0, "event": "暂停画面"},
+    {"pts": 294160, "dp": 25, "spent": 0, "event": "黑键扣费前"},
+    {"pts": 294688, "dp": 1, "spent": 24, "event": "黑键扣费后"},
+    {"pts": 310176, "dp": 2, "spent": 24, "event": "入口正常着色"},
+    {"pts": 310704, "dp": 2, "spent": 24, "event": "入口开始变暗"},
+    {"pts": 318720, "dp": 3, "spent": 24, "event": "出口尚空"},
+    {"pts": 319248, "dp": 3, "spent": 24, "event": "出口初见淡影"}
+  ]
+}

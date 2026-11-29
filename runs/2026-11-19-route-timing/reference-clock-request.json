@@ -1,0 +1,50 @@
+{
+  "description": "按进图空费用条为第0帧复算大眼参考局。历史卡面24费取一组相容配置。暂停时已到账25费，黑键在费用时钟第390帧扣费；同帧输入队列阶段、首片段相对原点与出生更新顺序仍按条件投影。",
+  "stage_id": "act28side_ex07",
+  "squad": [
+    {
+      "operator_id": "char_4046_ebnhlz",
+      "elite": 2,
+      "level": 90,
+      "potential": 2,
+      "skill": 3,
+      "module": "MSC-Y",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_4080_lin",
+      "elite": 2,
+      "level": 90,
+      "potential": null,
+      "skill": 3,
+      "module": "PLX-X",
+      "module_level": null
+    },
+    {
+      "operator_id": "char_102_texas",
+      "elite": 2,
+      "level": 30,
+      "potential": null,
+      "skill": null,
+      "module": "unknown",
+      "module_level": null
+    }
+  ],
+  "clock": {
+    "fragment_start_frame": 0,
+    "cost_input_order": "cost_before_input"
+  },
+  "actions": [
+    {
+      "frame": 390,
+      "operator_id": "char_4046_ebnhlz",
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT"
+    }
+  ],
+  "end_frame": 459,
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  }
+}

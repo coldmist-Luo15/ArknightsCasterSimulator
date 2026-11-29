@@ -1,0 +1,456 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "triangle_roi": [
+    1077,
+    83,
+    1080,
+    86
+  ],
+  "bars_roi": [
+    1086,
+    75,
+    1089,
+    78
+  ],
+  "observations": [
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        392400,
+        392928
+      ],
+      "logic_frames": [
+        691,
+        691
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 254.7,
+          "bars_luma": 46.6
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 254.7,
+          "bars_luma": 47.2
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "STOP",
+      "pts": [
+        419616,
+        420160
+      ],
+      "logic_frames": [
+        711,
+        711
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 252.7,
+          "bars_luma": 47.2
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 252.7,
+          "bars_luma": 47.4
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        723392,
+        723920
+      ],
+      "logic_frames": [
+        1339,
+        1339
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 46.1
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 49.1
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "STOP",
+      "pts": [
+        748480,
+        749008
+      ],
+      "logic_frames": [
+        1341,
+        1341
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 47.2
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 47.6
+        }
+      ]
+    },
+    {
+      "operator": "林",
+      "button": "READY",
+      "pts": [
+        944416,
+        944944
+      ],
+      "logic_frames": [
+        1964,
+        1964
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 254.3,
+          "bars_luma": 39.7
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 254.3,
+          "bars_luma": 40.3
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        979648,
+        980176
+      ],
+      "logic_frames": [
+        2046,
+        2046
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 46.0
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 45.2
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "STOP",
+      "pts": [
+        1014352,
+        1014880
+      ],
+      "logic_frames": [
+        2120,
+        2121
+      ],
+      "samples": [
+        {
+          "playback_control": "pause",
+          "triangle_luma": 63.7,
+          "bars_luma": 253.9
+        },
+        {
+          "playback_control": "pause",
+          "triangle_luma": 63.7,
+          "bars_luma": 253.9
+        }
+      ]
+    },
+    {
+      "operator": "林",
+      "button": "STOP",
+      "pts": [
+        1237504,
+        1238032
+      ],
+      "logic_frames": [
+        2792,
+        2792
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 40.8
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 44.3
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        1416352,
+        1416880
+      ],
+      "logic_frames": [
+        3334,
+        3334
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 253.8,
+          "bars_luma": 46.1
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 253.8,
+          "bars_luma": 47.0
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "STOP",
+      "pts": [
+        1439840,
+        1440368
+      ],
+      "logic_frames": [
+        3373,
+        3373
+      ],
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 47.2
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 47.8
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        1747344,
+        1747872
+      ],
+      "logic_frames": null,
+      "action": "activate",
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 254.6,
+          "bars_luma": 46.9
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 254.6,
+          "bars_luma": 47.8
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "STOP",
+      "pts": [
+        1819424,
+        1819952
+      ],
+      "logic_frames": null,
+      "action": "stop",
+      "samples": [
+        {
+          "playback_control": "pause",
+          "triangle_luma": 60.0,
+          "bars_luma": 252.0
+        },
+        {
+          "playback_control": "pause",
+          "triangle_luma": 61.2,
+          "bars_luma": 251.1
+        }
+      ]
+    },
+    {
+      "operator": "林",
+      "button": "READY",
+      "pts": [
+        1886688,
+        1887216
+      ],
+      "logic_frames": null,
+      "action": "activate",
+      "samples": [
+        {
+          "playback_control": "pause",
+          "triangle_luma": 49.9,
+          "bars_luma": 255.0
+        },
+        {
+          "playback_control": "pause",
+          "triangle_luma": 49.9,
+          "bars_luma": 255.0
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        2134928,
+        2135472
+      ],
+      "logic_frames": null,
+      "action": "panel_only",
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 47.2
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 47.2
+        }
+      ]
+    },
+    {
+      "operator": "林",
+      "button": "STOP",
+      "pts": [
+        2347952,
+        2348480
+      ],
+      "logic_frames": null,
+      "action": "stop",
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 40.4
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 255.0,
+          "bars_luma": 41.4
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        2406144,
+        2406672
+      ],
+      "logic_frames": null,
+      "action": "activate",
+      "samples": [
+        {
+          "playback_control": "play",
+          "triangle_luma": 253.2,
+          "bars_luma": 47.4
+        },
+        {
+          "playback_control": "play",
+          "triangle_luma": 253.2,
+          "bars_luma": 47.1
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "STOP",
+      "pts": [
+        2434432,
+        2434960
+      ],
+      "logic_frames": null,
+      "action": "stop",
+      "samples": [
+        {
+          "playback_control": "pause",
+          "triangle_luma": 59.6,
+          "bars_luma": 252.3
+        },
+        {
+          "playback_control": "pause",
+          "triangle_luma": 59.1,
+          "bars_luma": 253.7
+        }
+      ]
+    },
+    {
+      "operator": "林",
+      "button": "READY",
+      "pts": [
+        2736608,
+        2737136
+      ],
+      "logic_frames": null,
+      "action": "activate",
+      "samples": [
+        {
+          "playback_control": "pause",
+          "triangle_luma": 46.0,
+          "bars_luma": 254.1
+        },
+        {
+          "playback_control": "pause",
+          "triangle_luma": 48.3,
+          "bars_luma": 254.0
+        }
+      ]
+    },
+    {
+      "operator": "黑键",
+      "button": "READY",
+      "pts": [
+        2874880,
+        2875408
+      ],
+      "logic_frames": null,
+      "action": "activate",
+      "samples": [
+        {
+          "playback_control": "pause",
+          "triangle_luma": 61.1,
+          "bars_luma": 254.2
+        },
+        {
+          "playback_control": "pause",
+          "triangle_luma": 65.2,
+          "bars_luma": 254.0
+        }
+      ]
+    }
+  ],
+  "interpretation": "play为可恢复播放的三角键，表示当前暂停；pause为可暂停的双杠键，表示当前播放。采样只判定对应原片的状态，两张画面之间的短暂宏操作仍可能未被拍到。"
+}

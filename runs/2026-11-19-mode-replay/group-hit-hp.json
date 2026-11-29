@@ -1,0 +1,51 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "target": "大眼第146P，从上方地道出口南行、位于林左上方的红帽匪帮混混头目",
+  "samples": [
+    {
+      "pts": 1204400,
+      "frame": 2757,
+      "solid_widths": [
+        58,
+        58,
+        62,
+        62,
+        60
+      ],
+      "median_pixels": 60
+    },
+    {
+      "pts": 1206000,
+      "frame": 2763,
+      "solid_widths": [
+        60,
+        60,
+        60,
+        60
+      ],
+      "median_pixels": 60.0
+    },
+    {
+      "pts": 1206544,
+      "frame": 2765,
+      "solid_widths": [
+        28,
+        28,
+        24
+      ],
+      "median_pixels": 28
+    },
+    {
+      "pts": 1208672,
+      "frame": 2771,
+      "solid_widths": [
+        24,
+        24,
+        26,
+        26
+      ],
+      "median_pixels": 25.0
+    }
+  ],
+  "interpretation": "橙色实血段的像素宽度。范围只含同一目标的血条，数值用于独立核对扣血幅度。"
+}

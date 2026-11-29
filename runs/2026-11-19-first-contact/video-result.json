@@ -1,0 +1,272 @@
+{
+  "video_sha256": "8c0d7bab47310ab030adb81cf25d637202df6b9aa6454ab21209f4811cc91c9c",
+  "origin": "initial_natural_DP_cycle_phase_zero",
+  "frames_per_cost": 30,
+  "calibration_samples": 161,
+  "measured_calibration_samples": 161,
+  "phase_width_bands": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      3.0,
+      3.0
+    ],
+    [
+      7.0,
+      7.0
+    ],
+    [
+      11.0,
+      11.0
+    ],
+    [
+      14.0,
+      14.0
+    ],
+    [
+      18.0,
+      18.0
+    ],
+    [
+      22.0,
+      22.0
+    ],
+    [
+      26.0,
+      26.0
+    ],
+    [
+      29.0,
+      29.0
+    ],
+    [
+      33.0,
+      33.0
+    ],
+    [
+      37.0,
+      37.0
+    ],
+    [
+      41.0,
+      41.0
+    ],
+    [
+      44.0,
+      44.0
+    ],
+    [
+      48.0,
+      48.0
+    ],
+    [
+      52.0,
+      52.0
+    ],
+    [
+      56.0,
+      56.0
+    ],
+    [
+      59.0,
+      59.5
+    ],
+    [
+      63.0,
+      63.0
+    ],
+    [
+      66.5,
+      67.0
+    ],
+    [
+      71.0,
+      71.0
+    ],
+    [
+      74.0,
+      74.0
+    ],
+    [
+      78.0,
+      78.0
+    ],
+    [
+      81.5,
+      82.0
+    ],
+    [
+      86.0,
+      86.0
+    ],
+    [
+      89.0,
+      89.0
+    ],
+    [
+      93.0,
+      93.0
+    ],
+    [
+      97.0,
+      97.0
+    ],
+    [
+      101.0,
+      101.0
+    ],
+    [
+      104.0,
+      104.5
+    ],
+    [
+      108.0,
+      108.0
+    ]
+  ],
+  "observations": [
+    {
+      "pts": 314448,
+      "dp": 2,
+      "spent": 24,
+      "event": "第一颗球固定的位置仍空",
+      "width_pixels": 82.0,
+      "phase": 22,
+      "cost_units": 82,
+      "cost_clock_frame": 442
+    },
+    {
+      "pts": 314976,
+      "dp": 2,
+      "spent": 24,
+      "event": "第一颗球在左上方出现",
+      "width_pixels": 89.0,
+      "phase": 24,
+      "cost_units": 84,
+      "cost_clock_frame": 444
+    },
+    {
+      "pts": 336864,
+      "dp": 5,
+      "spent": 24,
+      "event": "左侧中间位置仍空",
+      "width_pixels": 59.0,
+      "phase": 16,
+      "cost_units": 166,
+      "cost_clock_frame": 526
+    },
+    {
+      "pts": 337408,
+      "dp": 5,
+      "spent": 24,
+      "event": "第二颗球在左侧出现",
+      "width_pixels": 67.0,
+      "phase": 18,
+      "cost_units": 168,
+      "cost_clock_frame": 528
+    },
+    {
+      "pts": 355552,
+      "dp": 7,
+      "spent": 24,
+      "event": "左下方第三个位置仍空",
+      "width_pixels": 93.0,
+      "phase": 25,
+      "cost_units": 235,
+      "cost_clock_frame": 595
+    },
+    {
+      "pts": 356096,
+      "dp": 7,
+      "spent": 24,
+      "event": "第三颗球在左下方出现",
+      "width_pixels": 101.0,
+      "phase": 27,
+      "cost_units": 237,
+      "cost_clock_frame": 597
+    },
+    {
+      "pts": 370496,
+      "dp": 9,
+      "spent": 24,
+      "event": "数个红光仍分散在黑键周围",
+      "width_pixels": 78.0,
+      "phase": 21,
+      "cost_units": 291,
+      "cost_clock_frame": 651
+    },
+    {
+      "pts": 371040,
+      "dp": 9,
+      "spent": 24,
+      "event": "红光向身前聚拢",
+      "width_pixels": 86.0,
+      "phase": 23,
+      "cost_units": 293,
+      "cost_clock_frame": 653
+    },
+    {
+      "pts": 372112,
+      "dp": 9,
+      "spent": 24,
+      "event": "亮光仍集中在手边",
+      "width_pixels": 101.0,
+      "phase": 27,
+      "cost_units": 297,
+      "cost_clock_frame": 657
+    },
+    {
+      "pts": 372640,
+      "dp": 10,
+      "spent": 24,
+      "event": "手前首次可辨向右延伸的亮线",
+      "width_pixels": 0.0,
+      "phase": 0,
+      "cost_units": 300,
+      "cost_clock_frame": 660
+    },
+    {
+      "pts": 374240,
+      "dp": 10,
+      "spent": 24,
+      "event": "弹道前端尚在敌人左侧",
+      "width_pixels": 22.0,
+      "phase": 6,
+      "cost_units": 306,
+      "cost_clock_frame": 666
+    },
+    {
+      "pts": 374768,
+      "dp": 10,
+      "spent": 24,
+      "event": "敌人首次呈红色，血条变色",
+      "width_pixels": 29.0,
+      "phase": 8,
+      "cost_units": 308,
+      "cost_clock_frame": 668
+    },
+    {
+      "pts": 375312,
+      "dp": 10,
+      "spent": 24,
+      "event": "敌人身上出现环状特效",
+      "width_pixels": 37.0,
+      "phase": 10,
+      "cost_units": 310,
+      "cost_clock_frame": 670
+    }
+  ],
+  "pause": {
+    "pts": [
+      265872,
+      297904
+    ],
+    "presentation_frames": 61,
+    "unreadable": 0,
+    "phases": [
+      0
+    ]
+  }
+}
