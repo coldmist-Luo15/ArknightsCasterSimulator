@@ -9,6 +9,7 @@ from protected_bait import ProtectedBait
 from protected_central_guard import CentralGuard
 from protected_delayed_eligibility import DelayedEligibility
 from tools.run_caster_seeds import trial_seeds
+from wolf_middle import WolfMiddle
 
 
 POLICIES = {
@@ -16,6 +17,15 @@ POLICIES = {
     "mature-windup": lambda: DelayedEligibility("mature-windup"),
     "central-guard": lambda: CentralGuard("threat-guard"),
     "central-guard-aim": lambda: CentralGuard("threat-guard-aim"),
+    "wolf-control": lambda: WolfMiddle("control"),
+    "wolf-advance": lambda: WolfMiddle("advance"),
+    "wolf-cover": lambda: WolfMiddle("cover"),
+    "wolf-cover-fire": lambda: WolfMiddle("cover-fire"),
+    "wolf-hold-short": lambda: WolfMiddle("hold-short"),
+    "wolf-hold-long": lambda: WolfMiddle("hold-long"),
+    "wolf-book": lambda: WolfMiddle("book"),
+    "wolf-tail": lambda: WolfMiddle("tail"),
+    "wolf-south-logos": lambda: WolfMiddle("south-logos"),
 }
 
 

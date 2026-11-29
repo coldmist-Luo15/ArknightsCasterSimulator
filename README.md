@@ -17,6 +17,8 @@ py -3.14 -m venv .venv
 
 准备命令下载固定版本的国服配置，从对应官包提取时钟和脚本等运行文件，并安装 Spine 动作读取库。运行一条操作轴时，模拟器按需下载该关卡和编队用到的官方资源。默认缓存目录为仓库下的 `.arkdata`。一次整局跑通后，同一配置和操作可以离线复跑；更换种子时若遇到尚未缓存的敌人或效果，仍需联网获取对应资源。
 
+历史取证档案中的两个大文件使用 Git LFS。需要读取对应视频或符号索引时，可以在克隆后用 `git lfs pull` 取回。
+
 版本固定为国服 Android 2.7.91 / V079。如果已有这一版官包，准备命令可加 `--apk "D:\Games\arknights.apk"` 读取本地文件。要把缓存放到其他磁盘，在准备和运行时都设置 `$env:ARKNIGHTS_DATA_DIR = 'D:\ArknightsData'`。干员详情报告附上 PRTS 对应修订的链接，整局计算可以独立运行。[版本配置来源](https://github.com/Kengxxiao/ArknightsGameData/tree/7e560050b03c34661db1d322d008733072352b2a/zh_CN) · [官方资源目录](https://ak.hycdn.cn/assetbundle/official/Android/assets/26-11-13-06-37-23-89286612/hot_update_list.json)
 
 ## 运行一条操作轴
