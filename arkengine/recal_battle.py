@@ -168,7 +168,7 @@ class RecalBattle:
         for pick in request["squad"]:
             uid=pick.get("operator",pick.get("operator_id"))
             card=resolve_caster_loadout(self.tables,uid,**{k:v for k,v in pick.items()
-                if k in ("skill","module","level","skill_level","module_level")})
+                if k in ("skill","module","level","skill_level","module_level","potential")})
             if any(k in pick and pick[k]!=card[k] for k in ("potential","elite")):
                 raise ValueError("整局入口需要可解析的精英阶段和潜能")
             uid=card["operator_id"]

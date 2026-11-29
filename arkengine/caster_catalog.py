@@ -68,8 +68,8 @@ def _modules(tables, uid):
             yield mid, item, battle[mid]["phases"]
 
 
-def _base_stats(unit, level):
-    # The panel before traits, talents or equipment, with full trust and potential.
+def _base_stats(unit, level, potential):
+    # The panel before traits, talents or equipment, with full trust.
     phase = unit["phases"][-1]
     frames = phase["attributesKeyFrames"]
     base, = (r["data"] for r in frames if r["level"] == phase["maxLevel"])
@@ -77,7 +77,7 @@ def _base_stats(unit, level):
     stats = {field: base_integer_at_level(frames, level, field) + trust[field]
              for field in (*PANEL_FIELDS.values(), "blockCnt")}
     stats["baseAttackTime"] = base["baseAttackTime"] + trust["baseAttackTime"]
-    for rank in unit["potentialRanks"]:
+    for rank in unit["potentialRanks"][:potential - 1]:
         for item in (rank["buff"] or {}).get("attributes", {}).get("attributeModifiers", ()):
             field = PANEL_FIELDS.get(item["attributeType"].lower())
             if (field is None or item["formulaItem"] != "ADDITION" or item["loadFromBlackboard"]
@@ -103,7 +103,8 @@ def _selected_module(tables, uid, module, level):
     return mid, item, selected[0]
 
 
-def resolve_caster_loadout(tables, operator, skill=None, module=None, *, skill_level=None, module_level=None, level=None):
+def resolve_caster_loadout(tables, operator, skill=None, module=None, *, skill_level=None, module_level=None,
+                           level=None, potential=None):
     """Resolve the selected level and default unspecified upgrades to maximum ranks."""
     uid, unit = _matching(operator, [((k, u), (k, u["name"], u["appellation"])) for k, u in target_casters(tables).items()],
                           "目标术师")
@@ -128,7 +129,11 @@ def resolve_caster_loadout(tables, operator, skill=None, module=None, *, skill_l
         if item and level < item["unlockLevel"]:
             raise ValueError(f"{unit['name']} 的所选模组在 {item['unlockLevel']} 级解锁")
         progression["level"] = level
-    base = _base_stats(unit, progression["level"])
+    if potential is not None:
+        if type(potential) is not int or not 1 <= potential <= progression["potential"]:
+            raise ValueError(f"{unit['name']} 干员潜能无效 {potential!r}")
+        progression["potential"] = potential
+    base = _base_stats(unit, progression["level"], progression["potential"])
     stats = base.copy()
     if phase:
         for entry in phase["attributeBlackboard"]:
