@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "logic_frames_per_second": 30,
+  "operation_timestamp_unit": "integer_logic_frame",
+  "decision_source": "2026-11-17 用户明确采用每秒 30 帧，不需要进一步追究时间步长的小数精度",
+  "wall_clock_speed_is_separate": true,
+  "ordinary_natural_cost_origin": "2026-11-19 用户确认常规自然回费场景以进图初始空费用条为逻辑第 0 帧；费用整数从实际编队的初始费用起计。",
+  "video_calibration": "runs/2026-11-19-route-timing/cost-bar-result.json",
+  "same_frame_order_still_required": true,
+  "subframe_float_step_reconstruction_required": false,
+  "scope": "新排轴内核的时间基准；不把旧 0.1 秒探索模型自动视为逐帧模型",
+  "limits": [
+    "30 帧基准不替代攻击、弹道、状态切换、输入和死亡等事件顺序的实现",
+    "非整数帧时长的到期判定依照相应机制，不能一律擅自向上或向下取整",
+    "倍速、暂停和额外逻辑帧分别建模；不能把显示帧或录屏帧直接等同逻辑帧"
+  ]
+}
