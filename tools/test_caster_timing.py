@@ -15,8 +15,9 @@ from tools.run_caster_timing import (linked_offsets, node_window, pick_ready_act
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AXIS = ROOT / "guides/H5-1-22/02-f6718/02/request.json"
-WINNING_AXIS = AXIS.parents[1] / "05/request.json"
+FIXTURES = ROOT / "tools" / "fixtures" / "recal"
+AXIS = FIXTURES / "skill-timing.json"
+WINNING_AXIS = FIXTURES / "seed-replay.json"
 
 
 class LinkedTimingTests(unittest.TestCase):

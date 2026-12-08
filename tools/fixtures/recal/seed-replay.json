@@ -71,7 +71,7 @@
       "col": 4
     },
     {
-      "frame": 1670,
+      "frame": 1678,
       "operator_id": "char_1046_sbell2",
       "kind": "withdraw"
     },
@@ -103,16 +103,6 @@
       "kind": "skill"
     },
     {
-      "frame": 2485,
-      "operator_id": "char_4141_marcil",
-      "kind": "skill"
-    },
-    {
-      "frame": 2576,
-      "operator_id": "char_4141_marcil",
-      "kind": "skill"
-    },
-    {
       "frame": 2700,
       "operator_id": "char_4204_mantra",
       "kind": "withdraw"
@@ -123,19 +113,14 @@
       "kind": "skill"
     },
     {
-      "frame": 2856,
-      "operator_id": "char_4141_marcil",
-      "kind": "skill"
-    },
-    {
-      "frame": 2869,
+      "frame": 2989,
       "operator_id": "char_180_amgoat",
       "direction": "LEFT",
       "row": 3,
       "col": 8
     },
     {
-      "frame": 2953,
+      "frame": 3025,
       "operator_id": "char_180_amgoat",
       "kind": "withdraw"
     },
@@ -205,7 +190,7 @@
       "col": 6
     },
     {
-      "frame": 6642,
+      "frame": 6718,
       "operator_id": "char_1038_whitw2",
       "kind": "skill"
     },
@@ -237,11 +222,6 @@
       "kind": "skill"
     },
     {
-      "frame": 8260,
-      "operator_id": "char_213_mostma",
-      "kind": "skill"
-    },
-    {
       "frame": 8271,
       "operator_id": "char_4141_marcil",
       "kind": "skill"
@@ -259,22 +239,22 @@
       "kind": "skill"
     },
     {
+      "frame": 8663,
+      "operator_id": "char_213_mostma",
+      "kind": "skill"
+    },
+    {
       "frame": 8669,
       "operator_id": "char_4141_marcil",
       "kind": "skill"
     },
     {
-      "frame": 8698,
-      "operator_id": "char_4141_marcil",
-      "kind": "skill"
-    },
-    {
-      "frame": 8731,
+      "frame": 8708,
       "operator_id": "char_180_amgoat",
       "kind": "skill"
     },
     {
-      "frame": 9031,
+      "frame": 9077,
       "operator_id": "char_1038_whitw2",
       "kind": "skill"
     },
@@ -294,6 +274,16 @@
       "direction": "UP",
       "row": 4,
       "col": 8
+    },
+    {
+      "frame": 9883,
+      "operator_id": "char_4133_logos",
+      "kind": "skill"
+    },
+    {
+      "frame": 10670,
+      "operator_id": "char_4133_logos",
+      "kind": "withdraw"
     }
   ],
   "clock": {
@@ -320,6 +310,6 @@
     "global_squadnum_2",
     "char_exclude_tavasn_3"
   ],
-  "battle_random_seed": 1628992184,
-  "map_random_seed": 818739297
+  "battle_random_seed": 1177033504,
+  "map_random_seed": 485964336
 }
