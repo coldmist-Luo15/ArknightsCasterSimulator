@@ -1,4 +1,5 @@
 """Contact between an ordinary oriented grid range and a projected enemy's root circle."""
+from functools import lru_cache
 
 
 # V079 OverlapBox initializes the query polygon with this radius. The enemy
@@ -27,12 +28,25 @@ def circle_in_range(row, col, radius, cells, *, box_query=False):
     limit = radius + BOX_QUERY_RADIUS + OVERLAP_DISTANCE_TOLERANCE if box_query else radius
     limit_squared = limit * limit
     for r, c in cells:
-        dy = max(abs(row - r) - 0.5, 0)
-        dx = max(abs(col - c) - 0.5, 0)
-        distance_squared = dx * dx + dy * dy
+        dy = abs(row - r) - 0.5
+        if dy < 0:
+            dy = 0.
+        vertical = dy * dy
+        if vertical > limit_squared:
+            continue
+        dx = abs(col - c) - 0.5
+        if dx < 0:
+            dx = 0.
+        distance_squared = dx * dx + vertical
         if distance_squared < limit_squared or (not box_query and distance_squared == limit_squared):
             return True
     return False
+
+
+@lru_cache(maxsize=32768)
+def cached_box_contact(row, col, radius, cells):
+    """Exact OverlapArea result for an immutable set of board cells."""
+    return circle_in_range(row, col, radius, cells, box_query=True)
 
 
 class RangeContacts:

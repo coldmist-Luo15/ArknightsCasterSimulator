@@ -21,7 +21,7 @@ class StageRouteCursor:
         self.hidden=False
         self.ticks=0
 
-    def step(self,frame,key,cap,paused=False):
+    def step(self,frame,key,cap,paused=False,*,sample=True):
         cmd=self.route["commands"][self.index]
         kind=cmd["kind"]
         rows=[]
@@ -46,13 +46,14 @@ class StageRouteCursor:
                 if moved:
                     self.position,self.velocity=moved
             reached=not paused and hypot(self.position[0]-goal[0],self.position[1]-goal[1])<=radius
-            rows.append(("free_motion_sample",dict(row=self.position[0],col=self.position[1],velocity=self.velocity,
-                        speed=hypot(*self.velocity),leg_source=source,active_ticks=self.ticks,leg_end=reached)))
+            if sample:
+                rows.append(("free_motion_sample",dict(row=self.position[0],col=self.position[1],velocity=self.velocity,
+                            speed=hypot(*self.velocity),leg_source=source,active_ticks=self.ticks,leg_end=reached)))
             if reached:
                 finished=kind=="END"
-                if finished:
+                if finished and sample:
                     rows.append(("route_end_in_range",dict(target=target,source=source)))
-                else:
+                if not finished:
                     self.index+=1
                     self.ticks=0
         else:
@@ -71,12 +72,14 @@ class StageRouteCursor:
                 if kind in self.clocks:
                     duration=(self.clocks[kind]+int(wait*ONE)+step-1)//step-frame
                 self.wait_until=frame+max(1,duration)
-                rows.append(("checkpoint_begin",dict(command=kind,source=source,disappeared=self.hidden,
-                    position=dict(zip(("row","col"),self.position)))))
+                if sample:
+                    rows.append(("checkpoint_begin",dict(command=kind,source=source,disappeared=self.hidden,
+                        position=dict(zip(("row","col"),self.position)))))
             if kind in TIMED_WAITS and not self.hidden and not paused:
                 self.position,self.velocity=advance_wait_coast(self.position,self.velocity,cap,self.steering,self.dt)
-                rows.append(("free_motion_sample",dict(row=self.position[0],col=self.position[1],velocity=self.velocity,
-                            speed=hypot(*self.velocity),leg_source=source,active_ticks=self.ticks,leg_end=False)))
+                if sample:
+                    rows.append(("free_motion_sample",dict(row=self.position[0],col=self.position[1],velocity=self.velocity,
+                                speed=hypot(*self.velocity),leg_source=source,active_ticks=self.ticks,leg_end=False)))
             if frame+1>=self.wait_until:
                 self.index+=1
                 self.ticks=0

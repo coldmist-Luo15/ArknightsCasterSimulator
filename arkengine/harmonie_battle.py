@@ -10,6 +10,7 @@ from .caster_cast import run_committed_cast
 from .caster_prefabs import caster_prefab_evidence
 from .damage import HP_EPSILON, ordinary_arts_hit
 from .five_star_skills import HAMONI, _flag, _integer, _number, _targets, execute_five_star
+from .animated_attack_clock import attack_interval, attack_interval_raw, timing_from_release
 from .fixed import ONE, mul
 from .module_effects import active_board, talent_rows, trait_board
 from .mystic_cycle import baked_key_sample
@@ -90,7 +91,8 @@ def _assets(tables, card, facing):
     root = dict(position=graphic["m_LocalPosition"],rotation=graphic["m_LocalRotation"],scale=graphic["m_LocalScale"])
     result = dict(keys=keys,mounts=mounts,clip=clip,tracks=bake["bakedMPDatas"][clip["clip"]],
                   parents={n:[*view["mount_parents"][n],root] for n in mounts}, evidence=ev,
-                  bake=bake, actions=view["actions"], channel=channel["fields"]["_default"])
+                  bake=bake, actions=view["actions"], channel=channel["fields"]["_default"],
+                  pre_delay=atk["_preDelay"])
     tables._prefab_data[cache] = result
     return result
 
@@ -127,13 +129,15 @@ def _normal_opening(tables,card,scene,data,enemies,hp,log,blocks):
     if birth["_useRealBornTimeFromAnim"] or birth["m_overrideBornTime"]!=-1 or data["actions"]["Born"]["duration"]!=1:
         raise ValueError("出生时钟条件改变")
     stats = card["panel_attributes"]
-    period = single(stats["baseAttackTime"]*100/stats["attackSpeed"])
+    raw_period=attack_interval(stats["baseAttackTime"],stats["attackSpeed"])
+    period=single(raw_period/ONE)
     action = data["actions"]["Attack"]
     track = data["bake"]["bakedEvents"][action["clip"]]
     if action["loop"] or action["speed"]!=1 or track["events"]!=["OnAttack"]:
         raise ValueError("普攻烘焙关键帧不唯一")
     scale = min(ordinary["_maxAnimScale"],max(.1,single(period/action["duration"])))
     pre,sample = baked_key_sample(track["eventTime"][0],single(1/scale),dt)
+    repeat=timing_from_release(raw_period,step,pre,single(action["duration"]*scale)).repeat_frames(step)
     local = baked_position(data["bake"]["bakedMPDatas"][action["clip"]]["2"],sample,dt)
     delta = transform_point((sign*local[0],local[1],sign*local[2]),data["parents"][2])
     origin = (placement["col"]+delta[0],placement["row"]+delta[1],placement["z"]+delta[2])
@@ -184,7 +188,7 @@ def _normal_opening(tables,card,scene,data,enemies,hp,log,blocks):
                 return dict(status="requires_independent_facing",frame=frame)
             old_cast=dict(start=frame,target=target,release=frame+pre)
             log.append(dict(kind="normal_attack_start",frame=frame,target=target))
-            next_cast+=round(period/dt)
+            next_cast+=repeat
         if old_cast and frame==old_cast["release"]:
             key=old_cast["target"]
             if hp[key]<=HP_EPSILON:
@@ -200,9 +204,7 @@ def _normal_opening(tables,card,scene,data,enemies,hp,log,blocks):
                 return dict(status="requires_in_flight_or_empty_mode_switch",frame=frame)
             # The old active ATTACK state restarts immediately in the late Unity
             # fixed resume. The new no-clip attack starts a fixed wait for 0.4 s.
-            delay=next(c["fields"]["_preDelay"] for c in char if c["path"]=="Modes/S1/Body/Attack"
-                       and c["script"]=="MultiChargeRangedAttack")
-            pre_ticks=fixed_wait_frames(single(single(delay)/single(dt)))
+            pre_ticks=fixed_wait_frames(data["pre_delay"]/dt)
             log.append(dict(kind="switch_mode_restart_attack",frame=frame,interrupted_start=old_cast["start"],
                             old_release_occurred=old_cast["release"]<=frame,pre_delay_ticks=pre_ticks))
             return dict(status="active",frame=frame+pre_ticks,last_active=skill+clock["end"]-1)
@@ -263,10 +265,11 @@ def run_harmonie_active_battle(tables,card,scene):
         raise ValueError("储能数或可用挂点超过实包限额")
     stats = card["panel_attributes"]
     board = {item["key"]:item["value"] for item in card["skill_row"]["blackboard"]}
-    period = single(stats["baseAttackTime"]*board["base_attack_time"]*100/stats["attackSpeed"])
-    ratio = period / dt
-    if abs(abs(ratio-round(ratio))-.5) < .001 or period <= .4:
-        raise ValueError("未覆盖该前摇与技能攻击间隔边界")
+    base = mul(_raw_f32(stats["baseAttackTime"]),_raw_f32(board["base_attack_time"]))
+    raw_period = attack_interval_raw(base,_raw_f32(stats["attackSpeed"]))
+    step = int(dt*ONE)
+    pre_ticks = fixed_wait_frames(data["pre_delay"]/dt)
+    cycle = timing_from_release(raw_period,step,pre_ticks,raw_period/ONE).repeat_frames(step)
     shots, log = [],[]
     blocks=None
     if "blocker" in scene:
@@ -325,7 +328,7 @@ def run_harmonie_active_battle(tables,card,scene):
                     log.append(dict(kind="projectile_release",frame=frame,projectile=data["keys"][int(i>0)],
                                     target=target,mount=mount,origin=origin))
                 stored=0
-            next_spell+=round(ratio)
+            next_spell+=cycle
         if not shots and not any(health[key]>HP_EPSILON and e["eligible"] for key,e in enemies.items()):
             status="eligible_targets_defeated"
             break
@@ -334,7 +337,7 @@ def run_harmonie_active_battle(tables,card,scene):
             break
         elapsed = single(elapsed + single(dt)) % data["clip"]["duration"]
     return dict(status=status,through_frame=frame,hp_q32=health,events=log,stored=stored,
-                cycle_ticks=round(ratio),source_frame="deployment" if deployed else "active_S1_attack_spell_during_loop",
+                cycle_ticks=cycle,source_frame="deployment" if deployed else "active_S1_attack_spell_during_loop",
                 conditions=["静止、等嘲讽、路线优先级无并列",
                             "确定性战斗补间先于对象更新；阻挡者先于和弦和飞行中的弹体更新，受击点跟随站位" if blocks else "靶标阻挡状态固定",
                             ("部署后持续普攻有效靶，技力满时在固定更新后开启一技能，切换时无旧弹在途"

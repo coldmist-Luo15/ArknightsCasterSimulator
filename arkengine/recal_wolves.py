@@ -43,7 +43,7 @@ def apply_recal_fear(battle, target, source, duration, buff_id):
                 battle.wolf_air_navigation = air
             navigation = battle.wolf_air_navigation
         if not hasattr(battle, "wolf_map_random"):
-            battle.wolf_map_random = BattleRandom(battle.request.get("map_random_seed", 0))
+            battle.wolf_map_random = BattleRandom(battle.request.get("map_random_seed", 0), stream="map")
         end = cursor.route["commands"][-1]["target"]
         dest = next(c["target"] for c in cursor.route["commands"][cursor.index:] if c["kind"] in ("END", "MOVE"))
         motion = FearMotion(battle.tables, enemy=dict(row=target.row, col=target.col, velocity=cursor.velocity,
@@ -254,8 +254,9 @@ class WolfCombat(LapplandCombat):
         if len(self.units) < count:
             self.units.append(self._spawn(len(self.units),self.angle))
         live = [e for e in self.battle.live.values() if not e.cursor.hidden]
+        selectable=[e for e in live if self.battle.targetable(self.actor,e)]
         for w in self.units:
-            self._move_wolf(w,live)
+            self._move_wolf(w,selectable)
         attached = sorted((w for w in self.units if w["mode"]=="attached"),key=lambda w:(w["first_hit"],w["id"]))
         for w in attached:
             key = w["target"]

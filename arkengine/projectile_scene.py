@@ -1,6 +1,5 @@
 """Read ordinary projectile, receiver mount and tile geometry from the release assets."""
 from .baked_mount import baked_position, mount_parents
-from .opening_scene import bundle_environment
 from .skill_assets import _script_classes
 
 
@@ -11,37 +10,7 @@ def stage_tile_positions(tables, scene):
         positions, source = tables._prefab_data[cache]
         tables.source["stage_geometry"] = source
         return positions
-    basename = level.rsplit("/", 1)[-1]
-    member = f"scenes/{level}/{basename}.ab"
-    raw, source = tables.verified_bundle(member)
-    env = bundle_environment(raw)
-    maps = []
-    for obj in env.objects:
-        if obj.type.name != "MonoBehaviour":
-            continue
-        node = obj.read_typetree()
-        if "_anchorTransform" in node and "_tiles" in node:
-            maps.append((obj, node))
-    if len(maps) != 1:
-        raise ValueError("关卡场景未唯一定位地图与地块数组")
-    owner, node = maps[0]
-    objects = owner.assets_file.objects
-    positions = {}
-    for ref in node["_tiles"]["_tiles"]:
-        if ref["m_FileID"] or not ref["m_PathID"]:
-            raise ValueError("场景地块引用未解析")
-        tile = objects[ref["m_PathID"]].read_typetree()
-        go = objects[tile["m_GameObject"]["m_PathID"]].read_typetree()
-        components = [objects[r["component"]["m_PathID"]] for r in go["m_Component"]]
-        transform, = [o.read_typetree() for o in components if o.type.name == "Transform"]
-        pos = transform["m_LocalPosition"]
-        row, col = int(pos["y"]), int(pos["x"])
-        if (row != pos["y"] or col != pos["x"] or (row, col) in positions
-                or scene.tile(row, col)["tileKey"] != tile["_tileKey"]
-                or abs(pos["z"] + tile["_height"]) > 1e-5):
-            raise ValueError("场景地块物理坐标与关卡格网不一致")
-        positions[row, col] = dict(position=pos, locate_height_offset=tile["_locateHeightOffset"])
-    source.update(map_component=owner.path_id, tile_count=len(positions))
+    positions, source = tables.tile_geometry(scene, level)
     tables.source["stage_geometry"] = source
     tables._prefab_data[cache] = positions, source
     return positions
@@ -59,11 +28,10 @@ def enemy_hit_mount(tables, prefab):
     config = tables._component_fields("enemies", prefab, ("_hitTransform", "_spineScale"),
                                      "enemy_hit_mount", children=("Graphic",))
     source = tables.source["enemy_hit_mount"][prefab]
-    raw, _ = tables.verified_bundle(source["member"])
-    env = bundle_environment(raw)
+    env, _ = tables.battle_bundle(source["member"])
     root = env.container[source["container"]].deref()
     ref = config["_hitTransform"]
-    if ref["m_FileID"] or not ref["m_PathID"] or config["_spineScale"] != 1:
+    if ref["m_FileID"] or not ref["m_PathID"] or config.get("_spineScale") != 1:
         return None
     objects = root.assets_file.objects
     tree = objects[ref["m_PathID"]].read_typetree()
@@ -103,8 +71,7 @@ def projectile_profiles(tables, keys):
         profiles, source = tables._prefab_data[cache]
         tables.source["ordinary_projectiles"] = source
         return profiles
-    raw, source = tables.verified_bundle("battle/prefabs/[uc]projectiles.ab")
-    env = bundle_environment(raw)
+    env, source = tables.battle_bundle("battle/prefabs/[uc]projectiles.ab")
     classes = _script_classes(tables)
     profiles = {}
     for key in keys:

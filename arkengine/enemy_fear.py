@@ -200,7 +200,7 @@ def trace_fear_motion(tables,*,enemy,source,terrain,start_frame,end_frame,durati
     if type(end_frame) is not int or end_frame<start_frame:
         raise ValueError("恐惧时窗需要有效的结束逻辑帧")
     if map_stream is None and "map_seed" in terrain:
-        map_stream = BattleRandom(terrain["map_seed"])
+        map_stream = BattleRandom(terrain["map_seed"], stream="map")
     actor = FearMotion(tables,enemy=enemy,terrain=terrain,start_frame=start_frame,stream=stream,map_stream=map_stream)
     actor.apply(start_frame,source,duration_seconds,"fear")
     expiry = actor.buffs.get("fear",{}).get("expiry")

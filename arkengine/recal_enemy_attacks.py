@@ -2,7 +2,6 @@
 from dataclasses import dataclass, field
 from math import hypot
 
-from .animation_assets import read_spine_events
 from .baked_mount import transform_point
 from .bombardier_attack import _operator_hit_offset
 from .caster_prefabs import _prefab
@@ -11,7 +10,6 @@ from .lin_incoming import _ranged_attack
 from .mode_replay import _AttackCooldown
 from .mystic_cycle import baked_key_sample
 from .mystic_timing import fixed_wait_frames
-from .opening_scene import bundle_environment
 from .recal_scene import DEVICE
 from .skill_recovery import READY_EPSILON
 from .trace_motion import ordinary_trace_step
@@ -25,17 +23,22 @@ SPINE = {"enemy_1037_lunsbr": "3", "enemy_1029_shdsbr": "base_0", ARTILLERY: "6"
 PASSIVE = {"enemy_1017_defdrn", "enemy_1042_frostd", "enemy_1105_tyokai_2"}
 
 
-def _spine_duration(tables, asset, prefab, binding):
+def _spine_duration(tables, asset, prefab, binding, *, art=None):
+    key = ("recal_spine_duration", prefab, binding["animName"], binding["speed"])
+    if key in tables._prefab_data:
+        return tables._prefab_data[key]
     ref, = (c["fields"]["skeletonDataAsset"] for c in asset["components"] if c["script"] == "SkeletonAnimation")
-    raw, _ = tables.verified_bundle(asset["source"]["member"])
-    root = bundle_environment(raw).container[asset["source"]["container"]].deref()
+    assets, _ = tables.battle_bundle(asset["source"]["member"])
+    root = assets.container[asset["source"]["container"]].deref()
     cab = root.assets_file.externals[ref["m_FileID"] - 1].path.rsplit("/", 1)[-1]
-    raw, _ = tables.verified_bundle("refs/arts/enm_art_" + SPINE[prefab] + ".ab")
-    art, = (o for o in bundle_environment(raw).objects if o.path_id == ref["m_PathID"] and o.assets_file.name == cab)
+    assets, _ = tables.battle_bundle("refs/arts/enm_art_" + (art or SPINE[prefab]) + ".ab")
+    art, = (o for o in assets.objects if o.path_id == ref["m_PathID"] and o.assets_file.name == cab)
     skeleton = art.read_typetree()["skeletonJSON"]
     binary = art.assets_file.objects[skeleton["m_PathID"]].read_typetree()["m_Script"]
-    clip, = (c for c in read_spine_events(binary)["animations"] if c["name"] == binding["animName"])
-    return clip["duration"] / binding["speed"]
+    clip, = (c for c in tables.spine_events(binary)["animations"] if c["name"] == binding["animName"])
+    duration = clip["duration"] / binding["speed"]
+    tables._prefab_data[key] = duration
+    return duration
 
 
 def _profile(b, e):
@@ -101,6 +104,11 @@ def _control(e, frame):
 
 
 class EnemyAttacks:
+    passive = PASSIVE
+
+    def profile(self, enemy):
+        return _profile(self.b, enemy)
+
     def __init__(self, battle):
         self.b = battle
         self.states, self.profiles, self.body = {}, {}, {}
@@ -141,12 +149,14 @@ class EnemyAttacks:
     def objects(self):
         f = self.b.frame
         for e in tuple(self.b.live.values()):
-            if e.prefab in PASSIVE or f < e.attack_ready_from or e.cursor.hidden:
+            if e.prefab in self.passive or f < e.attack_ready_from or e.cursor.hidden:
                 continue
             if e.key not in self.profiles:
-                self.profiles[e.key] = _profile(self.b, e)
+                self.profiles[e.key] = self.profile(e)
             p = self.profiles[e.key]
-            c = self.states.setdefault(e.id, Clock(e.attack_ready_from))
+            c = self.states.get(e.id)
+            if c is None:
+                c = self.states[e.id] = Clock(e.attack_ready_from)
             controlled, speed = _control(e, f)
             if controlled or self.b.disarmed(e):
                 if c.release is not None:

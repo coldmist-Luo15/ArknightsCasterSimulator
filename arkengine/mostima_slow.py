@@ -3,8 +3,7 @@ from math import hypot
 
 from .area_caster_skills import execute_area_skill
 from .attack_range import circle_in_range
-from .baked_mount import single
-from .caster_first_spell import attack_key_clock
+from .animated_attack_clock import timed_attack
 from .damage import ordinary_arts_hit
 from .enemy_motion import ROUTE_REACH_DISTANCE, _limits, _straight_walk, advance_direct_move
 from .enemy_speed import move_attribute, movement_cap
@@ -12,7 +11,6 @@ from .fixed import ONE
 from .eyja_ignition import ignition_circle_overlap
 from .lin_output_aura import trigger_contact
 from .marcil_deploy import _birth
-from .mystic_timing import fixed_wait_frames
 from .route_timing import birth_timer
 from .routes import compile_route
 from .stage_channel import UnsupportedChannelScene,ordinary_melee_enemy
@@ -99,13 +97,14 @@ def run_slow_channel(battle,result,pulses,through,finish,global_delta,*,mode=Non
             ability["_activeBuffs"] or any(collider["m_Offset"].values())):
         raise ValueError("莫斯提马普攻的锁定主靶、范围判定或出伤配置改变")
     panel = card["panel_attributes"]
-    interval = single(single(panel["baseAttackTime"]) * 100 / single(panel["attackSpeed"]))
     facing = "Back" if battle.deploy["direction"] == "UP" else "Front"
-    delay, _ = attack_key_clock(t, battle.evidence, facing, ability["_animKey"], interval)
+    step = _raw_f32(dt)
+    timing = timed_attack(t, battle.evidence, facing, ability["_animKey"], panel["baseAttackTime"],
+                          panel["attackSpeed"], step)
     born_end = deploy + _birth(t,card,battle.evidence,facing)["born_exit_update"]
     button_frame = battle.button["frame"]
     resume = finish+1 if ordinary_resume is None else ordinary_resume
-    ordinary = dict(poll=born_end+1, delay=delay, period=fixed_wait_frames(single(interval/dt)),
+    ordinary = dict(poll=born_end+1, delay=timing.hit_delay, period=timing.repeat_frames(step),
                     radius=collider["m_Radius"], attack=_raw_f32(panel["atk"]), target=None, impact=None)
     result.update(scope="channel_window",first_contact=None,hits=[],global_move_speed_delta=global_delta,
                   local_move_speed_delta=local_delta,global_attachments=[],local_aura_contacts=[],pulse_targets=[],

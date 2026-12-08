@@ -87,7 +87,7 @@ def operator_skill_animations(tables, uid):
     result=dict(operator_id=uid,name=unit["name"],skin="defaultskin",skin_source=skin["source"],
                 skeletons={v:{k:data[k] for k in ("skeleton_path_id","spine_version","skeleton_sha256")}
                            for v,data in skin["views"].items()},
-                baked_source=dict(path=path,**tables.source["files"]["zh_CN/gamedata/"+path]),skills=rows,tracks=tracks)
+                baked_source=dict(path=path,**tables.file_source(path)),skills=rows,tracks=tracks)
     tables._prefab_data[cache]=result
     return result
 

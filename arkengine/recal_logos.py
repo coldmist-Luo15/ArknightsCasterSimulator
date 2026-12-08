@@ -1,6 +1,7 @@
 """Logos's lock, projectile field and shared necrosis receiver in H5-1."""
 from dataclasses import dataclass
 
+from .animated_attack_clock import RangedAttackClock
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .caster_cast import run_committed_cast
@@ -38,12 +39,12 @@ class LogosElements:
             self.receiver(target)
         state = self.receivers.get(target.id)
         if state is None:
-            return attack, 0
+            return attack
         state.hp = target.hp
         if actor.uid == LOGOS:
             state._source_calculate_damage(actor.card)
         curse = state.logos_curse
-        return (attack + curse.attack_add, curse.resistance_add) if curse else (attack, 0)
+        return attack + curse.attack_add if curse else attack
 
     def after_arts(self, actor, target, damage):
         state = self.receivers.get(target.id)
@@ -62,6 +63,11 @@ class LogosElements:
             self._settle(target, state)
 
     def _settle(self, target, state, *, finish=True):
+        if getattr(target,"hp_locked",False):
+            state.hp=target.hp
+            for event in state.events:
+                if "hp_after_q32" in event:
+                    event.update(hp_after_q32=state.hp,damage_q32=0)
         target.hp = state.hp
         for row in state.events:
             event = dict(row)
@@ -161,7 +167,8 @@ class LogosCombat:
         self.active = self.closed = self.field = False
         self.commit = self.mode = self.end = self.clear = self.restore = self.pending = None
         self.index = self.mount = 0
-        self.shots, self.clocks, self.noted = [], {}, set()
+        self.attack_clock = RangedAttackClock(battle.tables, self.ev, self.card["panel_attributes"]["baseAttackTime"])
+        self.shots, self.noted = [], set()
 
     def _log(self, kind, **fields):
         self.b.log(kind, operator_id=LOGOS, **fields)
@@ -210,20 +217,17 @@ class LogosCombat:
             return
         if not targets:
             self.poll = frame + 3
+            self.attack_clock.reset()
             return
         targets = targets[:int(self.board["attack@max_target"]) if self.active else 1]
         if targets[0].col != self.actor.col:
             self.sign = 1 if targets[0].col > self.actor.col else -1
         action = self.skill_anim if self.active else ("Attack", "Attack_2")[self.index % 2]
         self.index += not self.active
-        interval = single(self.card["panel_attributes"]["baseAttackTime"] * 100 / self.b.attack_speed(self.actor))
-        cache = (action, interval)
-        if cache not in self.clocks:
-            self.clocks[cache] = attack_key_clock(self.b.tables, self.ev, self.face, action, interval)
-        delay, clock = self.clocks[cache]
-        self.pending = frame + delay, targets, clock, self.skill if self.active else self.normal
-        self.poll = frame + fixed_wait_frames(single(interval / self.b.dt))
-        self._log("logos_attack_start", targets=[t.id for t in targets], release_frame=frame + delay, action=action)
+        release, clock = self.attack_clock.start_shot(frame, self.face, action, self.b.attack_speed(self.actor))
+        self.pending = release, targets, clock, self.skill if self.active else self.normal
+        self.poll = None
+        self._log("logos_attack_start", targets=[t.id for t in targets], release_frame=release, action=action)
 
     def _append(self, target, origin, dest, first, key, talent):
         curve, speed = self.movers[key]
@@ -319,6 +323,7 @@ class LogosCombat:
         if f == self.end:
             self.active = False
             self.pending = self.poll = None
+            self.attack_clock.reset()
             if self.lock:
                 self._clear_lock()
                 self.in_attack, self.lock_due, self.poll = False, None, f + 1
@@ -333,7 +338,7 @@ class LogosCombat:
             self.field = False
         if f == self.restore:
             self.poll = f + 1
-        if f == self.poll:
+        if f == self.poll or self.attack_clock.ready(f, self.b.attack_speed(self.actor)):
             self._search()
         if self.active and self.lock and f > self.mode and self.focus.advance(int(self.b.dt * ONE)) and not self.in_attack:
             self._clear_lock()
@@ -353,6 +358,8 @@ class LogosCombat:
                 self._talent()
         if self.pending and self.b.frame == self.pending[0]:
             self._release()
+        if self.attack_clock.finish_in_coroutines(self.b.frame):
+            self._search()
 
     def press(self):
         f = self.b.frame
@@ -360,7 +367,8 @@ class LogosCombat:
             self._log("skill_button_rejected", reason="inactive_or_busy")
             return False
         cast = resolve_cast_start(self.b.tables, self.ev, frame=f, phase="after_tick", facing=self.face,
-            direction=self.actor.direction, sp=self.gauge.state.points, owner_state="attack" if self.pending else "idle")
+            direction=self.actor.direction, sp=self.gauge.state.points,
+            owner_state="attack" if self.attack_clock.cast_end is not None else "idle")
         if cast["spell_frame"] is None:
             self._log("skill_button_rejected", reason=cast["status"])
             return False
@@ -372,11 +380,13 @@ class LogosCombat:
                     else self.commit + self.timing["end"] + 1)
         self.recover = self.commit + self.timing["first_recovery_tick"]
         self.poll = self.pending = None
+        self.attack_clock.reset()
         self._log("skill_pressed", skill=self.card["skill"], mode_frame=self.mode, end_frame=self.end)
         return True
 
     def close(self):
         self.closed = True
+        self.attack_clock.reset()
         self.active = self.field = False
         if self.lock:
             self._clear_lock()

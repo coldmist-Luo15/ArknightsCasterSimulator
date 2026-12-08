@@ -51,28 +51,16 @@ def enemy_push_profile(tables, enemy_prefab):
     key = ("enemy_push_profile", enemy_prefab)
     if key in tables._prefab_data:
         return tables._prefab_data[key]
-    import UnityPy
-    from hashlib import sha256
-    from .opening_scene import TIME_SETTINGS_SHA256
-
-    settings_key = ("unbalance_physics_settings",)
-    if settings_key not in tables._prefab_data:
-        path = tables.root.parent / "2026-11-18-cn2791-base-index/extracted/assets/bin/Data/globalgamemanagers"
-        raw = path.read_bytes()
-        if sha256(raw).hexdigest() != TIME_SETTINGS_SHA256:
-            raise ValueError("国服物理设置的包体哈希不符")
-        data, = (o.read_typetree() for o in UnityPy.load(raw).objects if o.type.name == "Physics2DSettings")
-        tables._prefab_data[settings_key] = (_length(tuple(data["m_Gravity"].values())), data["m_DefaultContactOffset"],
-                                             data["m_LayerCollisionMatrix"])
-    gravity, margin, collision_masks = tables._prefab_data[settings_key]
+    gravity, margin, collision_masks = tables.physics_settings()
     def fields(component, keys, children=()):
         return tables._component_fields("enemies", enemy_prefab, keys, "enemy_push_" + component,
                                         component_type=component, children=children)
     body = fields("Rigidbody2D", ("m_Mass","m_LinearDrag","m_GravityScale","m_UseAutoMass",
                                  "m_BodyType","m_Constraints","m_Simulated"))
-    capsule = fields("CapsuleCollider2D", ("m_Size","m_Offset","m_Enabled","m_IsTrigger"), ("ColliderHolder",))
-    transform = fields("Transform", ("m_LocalPosition","m_LocalRotation","m_LocalScale"), ("ColliderHolder",))
-    layer = fields("GameObject", ("m_Layer",), ("ColliderHolder",))["m_Layer"]
+    holder = ("Others","ColliderHolder") if enemy_prefab=="enemy_1250_lyengs_2" else ("ColliderHolder",)
+    capsule = fields("CapsuleCollider2D", ("m_Size","m_Offset","m_Enabled","m_IsTrigger"), holder)
+    transform = fields("Transform", ("m_LocalPosition","m_LocalRotation","m_LocalScale"), holder)
+    layer = fields("GameObject", ("m_Layer",), holder)["m_Layer"]
     if (body["m_Mass"] <= 0 or body["m_UseAutoMass"] or body["m_GravityScale"] or not body["m_Simulated"]
             or body["m_BodyType"] not in (0,1,2) or body["m_Constraints"] not in (4,7)
             or not capsule["m_Enabled"] or capsule["m_IsTrigger"] or any(transform["m_LocalPosition"].values())

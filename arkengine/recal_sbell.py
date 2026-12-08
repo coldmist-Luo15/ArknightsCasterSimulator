@@ -2,16 +2,14 @@
 from math import floor, hypot
 from types import SimpleNamespace
 
+from .animated_attack_clock import AnimatedAttackClock, timed_attack
 from .attack_range import circle_in_range
-from .baked_mount import single
-from .caster_first_spell import attack_key_clock
 from .caster_model import _assets
 from .caster_runtime import default_attack
 from .damage import HP_EPSILON
 from .enemy_motion import ROUTE_REACH_DISTANCE, advance_direct_move
 from .fixed import ONE
 from .mostima_aura import set_period
-from .mystic_timing import fixed_wait_frames
 from .phalanx_skills import SNOW, _aura_scale
 from .sbell_blessing import run_blessing
 from .sbell_snow import SnowTileContact
@@ -112,7 +110,7 @@ class SbellCombat(SnowCaster):
                             if m["attributeType"]=="ATTACK_SPEED"]
         self.attack_key = default_attack(self.tables,SNOW,self.timing["mode_index"])["fields"]["_animKey"]
         self.attack_clocks = {}
-        self.cooldown = None
+        self.attack_clock = AnimatedAttackClock(self.step)
         self.closed = False
 
     def log(self, frame, kind, **fields):
@@ -155,7 +153,8 @@ class SbellCombat(SnowCaster):
             key, seconds = app["target"], app["duration_seconds"]
             if key==SNOW:
                 self.frozen_until=frame+(_raw_f32(seconds)+self.step-1)//self.step
-                self.impact=self.cooldown=None
+                self.impact=None
+                self.attack_clock.reset()
                 if self.active:
                     self.next_search=self.frozen_until
                 else:
@@ -222,16 +221,23 @@ class SbellCombat(SnowCaster):
                 if not e.alive:
                     contacts.pop(e.id,None)
 
-    def _attack_clock(self):
-        speed=self.arena.attack_speed(self.actor)
+    def _timing(self):
+        stats = self.card["panel_attributes"]
+        # The stage's frost ratio applies to total ASPD, including the mode's +30.
+        speed = self.arena.attack_speed(self.actor,self.board["attack_speed"])
         if speed not in self.attack_clocks:
-            stats=self.card["panel_attributes"]
-            # The stage's frost ratio applies to total ASPD, including the mode's +30.
-            effective=(stats["attackSpeed"]+self.board["attack_speed"])*speed/stats["attackSpeed"]
-            interval=single(single(stats["baseAttackTime"]+self.board.get("base_attack_time",0))*100/single(effective))
-            delay,_=attack_key_clock(self.tables,self.battle.evidence,self.cast_args["facing"],self.attack_key,interval)
-            self.attack_clocks[speed]=delay,fixed_wait_frames(single(interval/self.arena.dt))
+            base = stats["baseAttackTime"] + self.board.get("base_attack_time", 0)
+            self.attack_clocks[speed] = timed_attack(self.tables, self.battle.evidence, self.cast_args["facing"],
+                                                     self.attack_key, base, speed, self.step)
         return self.attack_clocks[speed]
+
+    def _search_attack(self, frame):
+        if not self.arena.targets(self.actor, self.skill):
+            self.next_search = frame + 3
+            self.attack_clock.reset()
+            return
+        self.impact = self.attack_clock.start(frame, self._timing())
+        self.next_search = None
 
     def objects(self):
         if self.closed:
@@ -239,7 +245,7 @@ class SbellCombat(SnowCaster):
         frame=self.arena.frame
         if self.expiry==frame:
             self.end_mode(frame)
-            self.cooldown=None
+            self.attack_clock.reset()
         old=self.snow.copy()
         timer=self.rapid if self.rapid is not None else self.natural
         if timer.advance(self.step):
@@ -252,22 +258,9 @@ class SbellCombat(SnowCaster):
             self.gauge.state.advance(self.gauge.step)
         if not self.active or frame<self.frozen_until:
             return
-        if self.cooldown and self.next_search and self.next_search>=frame:
-            prior,release=self.cooldown
-            _,period=self._attack_clock()
-            if prior!=period:
-                remaining=self.next_search-(frame-1)
-                self.next_search=max(release+1,frame-1+(remaining*period+prior-1)//prior)
-                self.cooldown=period,release
-        if self.next_search==frame:
-            if self.arena.targets(self.actor,self.skill):
-                delay,period=self._attack_clock()
-                self.impact=frame+delay
-                self.next_search=frame+period
-                self.cooldown=period,self.impact
-            else:
-                self.next_search=frame+3
-                self.cooldown=None
+        if self.next_search == frame or (self.attack_clock.cooldown
+                and self.attack_clock.ready_in_objects(frame, self._timing().cooldown_period)):
+            self._search_attack(frame)
 
     def coroutines(self):
         if self.closed or self.arena.frame<self.frozen_until:
@@ -281,6 +274,8 @@ class SbellCombat(SnowCaster):
             rows=self.arena.targets(self.actor,self.skill)
             self._deal(rows,self.board["attack@atk_scale_s3"],"sbell_area_arts")
             self.impact=None
+        if self.attack_clock.finish_in_coroutines(frame):
+            self._search_attack(frame)
 
     def commit(self,frame):
         super().commit(frame)

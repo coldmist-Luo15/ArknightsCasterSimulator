@@ -68,7 +68,7 @@ class PhalanxTests(unittest.TestCase):
                    targets={"durable":durable,"fragile":dict(durable,hp_q32=1400*ONE)})
         result=run_beewax_cycle(self.tables,card,scene)
         attacks=[e for e in result["events"] if e["kind"]=="area_arts_damage"]
-        self.assertEqual([r["frame"] for r in attacks],list(range(325,866,60)))
+        self.assertEqual([r["frame"] for r in attacks],list(range(325,875,61)))
         self.assertEqual((result["natural_end_frame"],result["ready_again_frame"]),(921,1462))
         self.assertIn("fragile",attacks[1]["hits"])
         self.assertNotIn("fragile",attacks[2]["hits"])
@@ -80,7 +80,7 @@ class PhalanxTests(unittest.TestCase):
                       ground=False,airborne=True,immune_to_induction=True,prior_marks=0)
         e=dict(frame=100,end_frame=300,rows=5,cols=5,placement=dict(row=2,col=2,direction="RIGHT"),
                charged=True,aura_count=1,targets={"e":airborne})
-        for name,slot,interval,first in (("卡涅利安",1,60,111),("卡涅利安",2,27,110),("卡涅利安",3,60,111),
+        for name,slot,interval,first in (("卡涅利安",1,61,111),("卡涅利安",2,27,110),("卡涅利安",3,61,111),
                                         ("圣聆初雪",2,60,123),("圣聆初雪",3,46,117)):
             card=resolve_caster_loadout(self.tables,name,slot,"Y")
             result=run_phalanx_active_attacks(self.tables,card,e)

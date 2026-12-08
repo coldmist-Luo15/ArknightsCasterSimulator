@@ -10,7 +10,6 @@ from .caster_ranges import skill_range_cells
 from .damage import HP_EPSILON, ordinary_arts_hit
 from .fixed import ONE, mul
 from .module_effects import active_board, talent_rows, trait_board
-from .opening_scene import bundle_environment
 from .skill_assets import _script_classes
 from .skill_recovery import NaturalSkillPoints, RecoveryTimer, _divide
 from .volley_damage import _raw_f32
@@ -33,8 +32,8 @@ def _controller(tables, card):
     sid = card["skill_row"]["prefabId"]
     key = ("phalanx_controller", sid)
     if key not in tables._prefab_data:
-        raw, source = tables.verified_bundle("battle/prefabs/[uc]skills.ab")
-        node = bundle_environment(raw).container[f"dyn/battle/prefabs/[uc]skills/{sid}.prefab"].deref()
+        assets, source = tables.battle_bundle("battle/prefabs/[uc]skills.ab")
+        node = assets.container[f"dyn/battle/prefabs/[uc]skills/{sid}.prefab"].deref()
         scripts = _script_classes(tables)
         controllers = []
         for row in node.read_typetree()["m_Component"]:

@@ -90,7 +90,7 @@ class MarcilleChant(unittest.TestCase):
         def skill_frames(result):
             return [e["frame"] for e in result["hits"] if e["kind"] == "skill_hit" and e["target"] == target]
 
-        self.assertEqual(skill_frames(hold), [1433, 1514])
+        self.assertEqual(skill_frames(hold), [1433, 1516])
         self.assertEqual(skill_frames(fast), [1433, 1496])
         self.assertEqual([e["mana"] for e in fast["events"] if e["kind"] == "mana_spent"], [78, 76])
         self.assertEqual(len([e for e in fast["hits"] if e["frame"] == 1433]), 2)
@@ -177,8 +177,8 @@ class MarcilleChant(unittest.TestCase):
         self.assertEqual([(e["frame"],e["kind"]) for e in events if e.get("holder")==carnelian and e["kind"]=="incoming_hit"],
                          [(311,"incoming_hit"),(382,"incoming_hit"),(453,"incoming_hit")])
         healer,=(e for e in enabled["heals"] if e["target"]==carnelian)
-        self.assertEqual(healer["frame"],434)
-        spent,=(e for e in events if e["kind"]=="mana_spent" and e["frame"]==434)
+        self.assertEqual(healer["frame"],436)
+        spent,=(e for e in events if e["kind"]=="mana_spent" and e["frame"]==healer["frame"])
         self.assertEqual((spent["ability"],spent["mana"]),("Heal",0))
         self.assertFalse(disabled["heals"])
         self.assertEqual(enabled["ally_hp_q32"][carnelian]-disabled["ally_hp_q32"][carnelian],healer["heal_q32"])

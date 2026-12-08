@@ -13,7 +13,7 @@ from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM, arm64_const as R
 
 from arkengine.caster_stage import run_caster_stage
 from arkengine.mantra_stage import entry_tile_priority
-from arkengine.opening_scene import PinnedTables,bundle_environment
+from arkengine.opening_scene import PackageTables,bundle_environment
 from arkengine.ranged_stage import prepare_ranged_stage
 from tools.v079_instructions import check_sites
 from tools.verify_mystic_rounding import LIB,DIGEST
@@ -91,7 +91,7 @@ def verify():
             comparisons+=1
     path=Path(__file__).resolve().parents[1]/"examples"/"S3-6-mantra-s2-x.json"
     request=json.loads(path.read_bytes())
-    t=PinnedTables()
+    t=PackageTables()
     release=LIB.parents[4]/"2026-11-18-core-cn2791"/"hot-update"
     with zipfile.ZipFile(release/"anon_a42ae1e97aac2952c83832c971ba1e63.dat") as archive:
         raw=archive.read("anon/a42ae1e97aac2952c83832c971ba1e63.bin")

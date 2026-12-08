@@ -51,7 +51,7 @@ def talent_rows(phase, talent_index, prefab_key, fallback):
 def trait_board(unit, phase, card):
     args = card["elite"], card["level"], card["potential"]
     board = active_board(unit["trait"]["candidates"], *args)
-    for part in phase.get("parts", ()):
+    for part in (phase or {}).get("parts", ()):
         if not part["isToken"] and part["target"] in ("TRAIT", "TRAIT_DATA_ONLY"):
             board.update(active_board(part["overrideTraitDataBundle"]["candidates"] or (), *args))
     return board

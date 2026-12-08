@@ -13,7 +13,7 @@ from unicorn import arm64_const as reg
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
-from arkengine.opening_scene import PinnedTables, bundle_environment
+from arkengine.opening_scene import PackageTables, bundle_environment
 from arkengine.skill_assets import _script_classes
 from arkengine.mystic_storage import target_level_masks
 from tools.verify_mystic_rounding import DIGEST, LIB
@@ -21,7 +21,7 @@ from tools.verify_wang_queues import NativeCheck
 
 
 def mode_triggers():
-    tables = PinnedTables()
+    tables = PackageTables()
     key = "char_4046_ebnhlz"
     scripts = _script_classes(tables)
     result = {}
@@ -319,7 +319,7 @@ def verify():
         predicates.append(dict(received=receive, keep_waiting=waiting))
     # The first frame initializes and yields. The resumed native counter increments exactly once per update.
     # Feed positive residual budgets well away from a half-frame tie.
-    step = Fraction(PinnedTables().fixed_timestep())
+    step = Fraction(PackageTables().fixed_timestep())
     samples = []
     for duration, elapsed in ((Fraction(3), 21), (Fraction(3), 13), (Fraction(30, 13), 16), (Fraction(30, 13), 10)):
         budget = round((duration - elapsed * step) / step)

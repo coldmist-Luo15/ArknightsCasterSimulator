@@ -69,29 +69,30 @@ class CasterPrefabSkills(unittest.TestCase):
             request["actions"].append(dict(kind="withdraw",operator_id=IFRIT,frame=frame,phase=phase))
             return run_caster_stage(self.tables,request)
 
-        for frame,phase in ((1847,"after_tick"),(1848,"before_coroutines")):
+        for frame,phase in ((1845,"after_tick"),(1846,"before_coroutines")):
             cancelled=replay(frame,phase)
             self.assertFalse(any(e.get("target")==target and e["kind"]=="attack_hit" for e in cancelled["events"]))
 
-        for module in ("x","delta"):
+        for module,hit in (("x",1846),("delta",1847)):
             with self.subTest(module=module):
-                before=replay(1877,module=module)
+                before_burn=hit+29
+                before=replay(before_burn,module=module)
                 events=[e for e in before["events"] if e.get("target")==target]
                 self.assertEqual([(e["frame"],e["kind"]) for e in events],
-                    [(1848,"defense_delta"),(1848,"attack_hit"),(1878,"scorch_burn_skipped"),
-                     (1908,"scorch_burn_skipped"),(1938,"scorch_burn_skipped"),(1939,"burn_finished")])
+                    [(hit,"defense_delta"),(hit,"attack_hit"),(hit+30,"scorch_burn_skipped"),
+                     (hit+60,"scorch_burn_skipped"),(hit+90,"scorch_burn_skipped"),(hit+91,"burn_finished")])
                 self.assertEqual(before["remaining_hp_q32"][target],events[1]["hp_after_q32"])
                 effects=before["element_events"][target]
-                self.assertEqual([(e["frame"],e["kind"]) for e in effects if e["frame"]>1877],
-                                 [(1939,"scorch_defense_expired")])
+                self.assertEqual([(e["frame"],e["kind"]) for e in effects if e["frame"]>before_burn],
+                                 [(hit+91,"scorch_defense_expired")])
                 self.assertEqual((before["stop"],before["through_frame"],before["boundary"]),("horizon",1950,None))
-                self.assertFalse(any(e["frame"]>1877 and e["kind"] in ("attack_start","natural_sp","rhine_circuit")
+                self.assertFalse(any(e["frame"]>before_burn and e["kind"] in ("attack_start","natural_sp","rhine_circuit")
                                      for e in before["events"]))
 
         for phase in ("before_coroutines","after_tick"):
-            after=replay(1878,phase)
+            after=replay(1876,phase)
             lethal,=[e for e in after["events"] if e.get("target")==target and e["kind"]=="burn_tick"]
-            self.assertEqual((lethal["frame"],lethal["hp_after_q32"]),(1878,0))
+            self.assertEqual((lethal["frame"],lethal["hp_after_q32"]),(1876,0))
             withdraw,=[e for e in after["events"] if e["kind"]=="withdraw"]
             self.assertLess(after["events"].index(lethal),after["events"].index(withdraw))
 

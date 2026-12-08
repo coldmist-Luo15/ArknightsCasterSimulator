@@ -14,14 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from arkengine.fixed import ONE
 from arkengine.mystic_storage import charge_limits, redistribute_charges
-from arkengine.opening_scene import PinnedTables, bundle_environment
+from arkengine.opening_scene import PackageTables, bundle_environment
 from arkengine.skill_assets import _script_classes
 from verify_mystic_rounding import DIGEST, LIB
 from verify_wang_queues import NativeCheck
 
 
 def attack_components():
-    tables = PinnedTables()
+    tables = PackageTables()
     scripts = _script_classes(tables)
     key = "char_4046_ebnhlz"
     bindings = {}
@@ -184,7 +184,7 @@ def verify():
         vm.q(slot, klass)
         vm.q(klass+0xe0, 1)
         vm.q(klass+0xb8, klass+0x400)
-    tables = PinnedTables()
+    tables = PackageTables()
     limits = charge_limits(tables, dict(operator_id="char_4046_ebnhlz", skill_id="skchr_ebnhlz_3",
         elite=2, level=90, potential=6, module="MSC-Y", module_ids=["uniequip_003_ebnhlz"], module_level=3))
     source, target, group = 0x240000, 0x241000, 0x242000

@@ -1,6 +1,7 @@
 """GALLUS² ordinary attacks and its deployment talent on the V079 battle clock."""
 from math import hypot
 
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing
 from .animation_assets import read_skin_actions
 from .attack_range import circle_in_range, range_cells
 from .caster_catalog import GALLUS
@@ -11,23 +12,26 @@ from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .fixed import ONE
 from .marcil_deploy import _birth
-from .mystic_timing import fixed_wait_frames
 from .phalanx_wave import run_with_phalanx_waves
 from .stage_deployment import RangedReentries
 from .trace_motion import ordinary_trace_step
 from .volley_damage import _raw_f32
 
 
-class GallusAttacks:
-    def __init__(self, tables, card, scene, world, states, events):
-        self.tables, self.card, self.scene = tables, card, scene
-        self.world, self.states, self.events = world, states, events
+def card_buffs(evidence, in_hand):
+    deck = next(p["fields"] for p in evidence["character"]["components"] if p["script"] == "DeckBuffTalent")
+    field = "affectInHand" if in_hand else "affectOutOfHand"
+    return [effect["buff"]["buffKey"] for effect in deck["_deckBuffs"] if effect[field]]
+
+
+class GallusWeapon:
+    """Common attack clock and projectiles; each battlefield supplies its live targets and damage receiver."""
+    def __init__(self, tables, card, rows, cols):
+        self.tables, self.card = tables, card
+        self.rows, self.cols = rows, cols
         self.ev = caster_prefab_evidence(tables, GALLUS, None)
         components = self.ev["character"]["components"]
         self.attacks = {p["path"].split("/")[1]: p["fields"] for p in components if p["script"] == "RangedAttack"}
-        deck = next(p["fields"] for p in components if p["script"] == "DeckBuffTalent")
-        self.deck_effects = deck["_deckBuffs"]
-        self.set_hand_state(0, True)
         passive = next(p["fields"] for p in components if p["script"] == "PassiveAttachmentAbility")
         source_mark, = passive["_buffs"]
         attachment, = passive["_additiveActiveBuffs"]
@@ -44,8 +48,9 @@ class GallusAttacks:
         self.scale = ONE + _raw_f32(board[attr["attributeType"].lower()])
         panel = card["panel_attributes"]
         self.attack = _raw_f32(panel["atk"])
-        self.interval = panel["baseAttackTime"] * 100 / panel["attackSpeed"]
-        self.period = fixed_wait_frames(self.interval / self.dt)
+        self.interval = attack_interval(panel["baseAttackTime"], panel["attackSpeed"])
+        self.step = step
+        self.timer = AnimatedAttackClock(step)
         projectile = self.ev["projectiles"][self.attacks["Talent"]["_projectileKey"]]["logic"]["components"]
         self.speed = next(p["fields"]["_speed"] for p in projectile if p["script"] == "AdvancedMovement")
         seconds = next(p["fields"]["_lifeTime"] for p in projectile if p["script"] == "SimpleProjectile")
@@ -55,36 +60,31 @@ class GallusAttacks:
         self.flights = []
 
     def set_hand_state(self, frame, in_hand):
-        field = "affectInHand" if in_hand else "affectOutOfHand"
-        self.hand_buffs = [effect["buff"]["buffKey"] for effect in self.deck_effects if effect[field]]
-        self.events.append(dict(kind="gallus_card_buffs", frame=frame, buffs=self.hand_buffs))
+        self.hand_buffs = card_buffs(self.ev, in_hand)
+        self.record(frame, "gallus_card_buffs", buffs=self.hand_buffs)
 
     def enter(self, frame, place):
         self.place = place
+        self.timer.reset()
         self.set_hand_state(frame, False)
         self.view = "Back" if place["direction"] == "UP" else "Front"
         self.face = self.view
         self.sign = {"LEFT": -1, "RIGHT": 1}.get(place["direction"], self.skin["default_horizontal_face_sign"])
-        self.cells = range_cells(self.card["base_range"], place, self.scene["rows"], self.scene["cols"])
+        self.cells = range_cells(self.card["base_range"], place, self.rows, self.cols)
         self.poll = frame + _birth(self.tables, self.card, self.ev, self.view)["born_exit_update"] + 1
         self.until = frame + self.window
-        self.events.append(dict(kind="gallus_deploy", frame=frame, talent_end=self.until))
+        self.record(frame, "gallus_deploy", talent_end=self.until)
 
     def leave(self, frame):
         self.place = self.pending = None
         self.set_hand_state(frame, True)
 
     def search(self, frame, mode):
-        rows = [r for r in self.world.snapshot(frame) if self.states[r["id"]].hp > HP_EPSILON
-                and circle_in_range(r["row"], r["col"], self.world.wave.radii[r["id"]], self.cells, box_query=True)]
+        target = self.choose_target(frame, mode)
         self.poll = frame + 3
-        if not rows:
+        if not target:
+            self.timer.reset()
             return
-        source = self.place["frame"]
-        options = [r for r in rows if source not in self.states[r["id"]].gallus_marks] if mode == "Talent" else []
-        candidates = {row["id"]: row for row in options or rows}
-        first = self.world.wave.attack_order(list(candidates), frame, observer_born=source)[0]
-        target = candidates[first]
         dx, dy = target["col"] - self.place["col"], target["row"] - self.place["row"]
         distance = hypot(dx, dy)
         # CharacterAnimator keeps its horizontal facing inside a 0.2-tile dead zone.
@@ -93,23 +93,25 @@ class GallusAttacks:
         if distance > 0.2 and abs(dy) > abs(dx) + 0.25 * distance:
             self.face = "Back" if dy > 0 else "Front"
         clock = ranged_shot_release(self.tables, self.ev, self.attacks[mode], attack_frame=frame,
-                                    attack_interval=self.interval, facing=self.face, mode_path="Modes/"+mode)
+                                    attack_interval=self.interval/ONE, facing=self.face, mode_path="Modes/"+mode)
         self.pending = target["id"], clock
-        self.poll = frame + self.period
-        self.events.append(dict(kind="gallus_attack_start", frame=frame, target=target["id"], mode=mode))
+        timing = projectile_timing(clock, self.interval, self.step)
+        self.timer.start(frame, timing)
+        self.poll = frame + timing.repeat_frames(self.step)
+        self.record(frame, "gallus_attack_start", target=target["id"], mode=mode)
 
-    def advance(self, frame):
+    def tick(self, frame):
         if self.place:
             if frame == self.until:
                 self.pending = None
-                self.events.append(dict(kind="gallus_talent_end", frame=frame))
+                self.record(frame, "gallus_talent_end")
+            self.poll = self.timer.reschedule(frame, self.poll, self.interval)
             if frame >= self.poll:
                 self.search(frame, "Talent" if frame < self.until else "Default")
         for shot in tuple(self.flights):
             key = shot["target"]
-            row = self.world.by_id(key, frame, projectile_born=shot["born"])
-            state = self.states[key]
-            if row is None or state.hp <= HP_EPSILON:
+            row = self.flight_target(key, frame, shot["born"])
+            if row is None:
                 self.flights.remove(shot)
                 continue
             x, y, z = shot["offset"]
@@ -119,28 +121,73 @@ class GallusAttacks:
             if not move.reached and frame < shot["born"] + self.lifetime:
                 continue
             self.flights.remove(shot)
-            flags = self.world.wave.flags
-            if flags and "INVINCIBLE" in flags.at(key, frame):
-                continue
-            # V079 ActionController.OnHitTarget applies AbilityAttachment before _RunActions.
-            if self.place and self.place["frame"] == shot["source"] and frame < self.until:
-                refresh = shot["source"] in state.gallus_marks
-                state.apply_gallus_mark(frame, shot["source"], self.scale, self.duration)
-                self.events.append(dict(kind="gallus_mark", frame=frame, target=key, refresh=refresh))
-            result = state.receive_ordinary(frame, source=GALLUS, damage_type="arts", attack_q32=self.attack,
-                                           mitigation_q32=_raw_f32(self.world.stats[key]["res"]) + state.res_add)
-            self.events.append(dict(kind="gallus_hit", frame=frame, target=key, born=shot["born"],
-                                    damage_q32=result["damage_q32"], hp_after_q32=state.hp))
+            self.impact(frame, shot)
+
+    def apply_mark(self, frame, shot, state):
+        # V079 ActionController.OnHitTarget applies AbilityAttachment before _RunActions.
+        if self.place and self.place["frame"] == shot["source"] and frame < self.until:
+            source = shot["source"]
+            refresh = source in state.resistance_marks
+            state.apply_resistance_mark(frame, source, self.scale, self.duration, "gallus_mark_expired")
+            self.record(frame, "gallus_mark", target=shot["target"], refresh=refresh)
+
+    def release(self, frame):
         if self.pending and frame == self.pending[1]["release_frame"]:
             key, clock = self.pending
             self.pending = None
-            row = self.world.receiver_at(key, frame)
-            if row and self.states[key].hp > HP_EPSILON:
+            row = self.release_target(key, frame)
+            if row:
                 origin, goal = stationary_cast_mounts(self.tables, GALLUS, clock["clock"], self.place, row,
                                                       self.face, caster_face_sign=self.sign)
                 offset = goal[0]-row["col"], goal[1]-row["row"], goal[2]-row["tile_z"]
-                self.flights.append(dict(born=frame, source=self.place["frame"], target=key, position=origin, offset=offset))
-                self.events.append(dict(kind="gallus_release", frame=frame, target=key))
+                self.flights.append(dict(born=frame, source=self.place["frame"], target=key,
+                                         position=origin, offset=offset, attack=self.attack))
+                self.record(frame, "gallus_release", target=key)
+
+
+class GallusAttacks(GallusWeapon):
+    def __init__(self, tables, card, scene, world, states, events):
+        self.world, self.states, self.events = world, states, events
+        super().__init__(tables, card, scene["rows"], scene["cols"])
+        self.set_hand_state(0, True)
+
+    def record(self, frame, kind, **fields):
+        self.events.append(dict(kind=kind, frame=frame, **fields))
+
+    def choose_target(self, frame, mode):
+        rows = [r for r in self.world.snapshot(frame) if self.states[r["id"]].hp > HP_EPSILON
+                and circle_in_range(r["row"], r["col"], self.world.wave.radii[r["id"]], self.cells, box_query=True)]
+        if not rows:
+            return None
+        source = self.place["frame"]
+        options = [r for r in rows if source not in self.states[r["id"]].resistance_marks] if mode == "Talent" else []
+        candidates = {r["id"]: r for r in options or rows}
+        first = self.world.wave.attack_order(list(candidates), frame, observer_born=source)[0]
+        return candidates[first]
+
+    def flight_target(self, key, frame, born):
+        if self.states[key].hp > HP_EPSILON:
+            return self.world.by_id(key, frame, projectile_born=born)
+
+    def release_target(self, key, frame):
+        if self.states[key].hp > HP_EPSILON:
+            return self.world.receiver_at(key, frame)
+
+    def impact(self, frame, shot):
+        key = shot["target"]
+        flags = self.world.wave.flags
+        if flags and "INVINCIBLE" in flags.at(key, frame):
+            return
+        state = self.states[key]
+        self.apply_mark(frame, shot, state)
+        result = state.receive_ordinary(frame, source=GALLUS, damage_type="arts", attack_q32=self.attack,
+                                       mitigation_q32=_raw_f32(self.world.stats[key]["res"]) + state.res_add)
+        self.record(frame, "gallus_hit", target=key, born=shot["born"], damage_q32=result["damage_q32"],
+                    hp_after_q32=state.hp)
+
+    def advance(self, frame):
+        self.tick(frame)
+        self.release(frame)
 
 
 def run_gallus_stage(tables, request):

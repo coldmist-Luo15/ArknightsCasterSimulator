@@ -18,7 +18,7 @@ class EyjaIgnitionTest(unittest.TestCase):
 
     def test_three_charges_and_neighbour(self):
         req=self.case()
-        for module,attacks in (("X",[32,80,128]),("Y",[32,75,118])):
+        for module,attacks in (("X",[32,81,130]),("Y",[32,76,120])):
             req["loadout"]["module"]=module
             report=run_caster(self.tables,req)["events"][0]["result"]
             rows=report["events"]
@@ -45,8 +45,8 @@ class EyjaIgnitionTest(unittest.TestCase):
         events=run_caster(self.tables,req)["events"][0]["result"]["events"]
         self.assertEqual([(e["kind"],e["frame"]) for e in events if e["kind"] in
                           ("replacement","projectile_release","stop_hit")][:5],
-                         [("replacement",32),("projectile_release",53),("replacement",80),
-                          ("projectile_release",101),("stop_hit",103)])
+                         [("replacement",32),("projectile_release",53),("replacement",81),
+                          ("projectile_release",102),("stop_hit",103)])
 
     def test_previous_projectile_kills_the_next_ignitions_target_in_flight(self):
         req=self.case()
@@ -58,8 +58,8 @@ class EyjaIgnitionTest(unittest.TestCase):
         lost,=[e for e in result["events"] if e["kind"]=="ignition_trace_lost"]
         self.assertEqual((lost["frame"],lost["target"]),(103,"前靶"))
         self.assertEqual([(e["frame"],e["kind"],e["receiver"]) for e in result["events"]
-                         if e["frame"]<=151 and e["kind"] in ("explosion","stop_hit")],
-                         [(103,"explosion","前靶"),(103,"explosion","近靶"),(151,"explosion","近靶")])
+                         if e["frame"]<=152 and e["kind"] in ("explosion","stop_hit")],
+                         [(103,"explosion","前靶"),(103,"explosion","近靶"),(152,"explosion","近靶")])
 
     def test_ignition_hits_an_airborne_secondary_receiver(self):
         request=self.case()
@@ -71,14 +71,16 @@ class EyjaIgnitionTest(unittest.TestCase):
         request = self.case()
         request["events"][0]["enemies"][0]["hp"] = 700
         for enemy in request["events"][0]["enemies"]:
-            enemy["tile_z"] = 15.333
+            enemy["tile_z"] = 15.667
         result = run_caster(self.tables, request)["events"][0]["result"]
         self.assertEqual(result["through_frame"], 300)
         failed, = [e for e in result["events"] if e["kind"] == "cast_target_dead"]
-        self.assertEqual((failed["frame"], failed["target"], failed["refunded_sp"]), (101, "前靶", 5))
-        retry, = [e for e in result["events"] if e["kind"] == "replacement" and e["frame"] == 101]
+        self.assertEqual((failed["frame"], failed["target"], failed["refunded_sp"]), (102, "前靶", 5))
+        killing_hit, = [e for e in result["events"] if e["kind"] == "explosion" and e["receiver"] == "前靶"]
+        self.assertEqual((killing_hit["frame"], killing_hit["hp_q32"]), (failed["frame"], 0))
+        retry, = [e for e in result["events"] if e["kind"] == "replacement" and e["frame"] == failed["frame"]]
         self.assertEqual(retry["target"], "近靶")
-        self.assertEqual([e["frame"] for e in result["events"] if e["kind"] == "projectile_release"][:2], [53, 122])
+        self.assertEqual([e["frame"] for e in result["events"] if e["kind"] == "projectile_release"][:2], [53, 123])
 
     def test_stage_elite_gate_recomputes_when_placement_changes(self):
         base=dict(stage_id="main_02-02",clock=dict(first_cost_frame=30,fragment_start_frame=0,
@@ -110,7 +112,7 @@ class EyjaIgnitionTest(unittest.TestCase):
         request["end_frame"]=1040
         result=run_eyja_stage(self.tables,request)
         rows=result["events"]
-        self.assertEqual([r["frame"] for r in rows if r["kind"]=="replacement"],[792,1005])
+        self.assertEqual([r["frame"] for r in rows if r["kind"]=="replacement"],[792,1003])
         self.assertEqual(len({r["receiver"] for r in rows if r["frame"]==822 and r["kind"]=="explosion"}),2)
 
     def test_stage_same_column_ignition_keeps_the_last_horizontal_side(self):

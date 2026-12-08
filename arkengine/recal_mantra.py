@@ -11,6 +11,7 @@ from .caster_start import resolve_cast_start
 from .chain_targets import nearest_chain_target
 from .elemental_casters import _board
 from .elemental_projectiles import ranged_shot_release, stable_enemy_mount, stationary_cast_mounts
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing
 from .fixed import ONE, mul
 from .mantra_battle import burst_output_scale
 from .mantra_stage import entry_talent, palsy_delay
@@ -62,6 +63,7 @@ class MantraCombat:
         self.face = "Back" if actor.direction == "UP" else "Front"
         self.sign = -1 if actor.direction == "LEFT" else 1
         self.step = _raw_f32(battle.dt)
+        self.attack_timer = AnimatedAttackClock(self.step)
         self.clock = run_committed_cast(t, self.ev, horizon=0, facing=self.face, direction=actor.direction)["natural_end"]
         self.gauge, _ = deploy_skill(t, self.card, battle.frame)
         self.born = battle.frame + _birth(t, self.card, self.ev, self.face)["born_exit_update"]
@@ -219,6 +221,7 @@ class MantraCombat:
             self.gauge.state.points -= self.gauge.state.cost
             self.commit = None
         if f == self.mode:
+            self.attack_timer.reset()
             self.active = True
             self.grants = 0
             self.grant_timer = RecoveryTimer(_raw_f32(self.first_delay))
@@ -228,6 +231,7 @@ class MantraCombat:
             self.active = False
             self.aura.remaining = 0
             self.mode = self.end = self.pending = self.grant_timer = None
+            self.attack_timer.reset()
             self.poll = f + 1
         if f >= self.recover:
             set_period(self.gauge.state, _divide(ONE, _raw_f32(self.b.sp_rate(self.a))), stopped=False)
@@ -237,20 +241,27 @@ class MantraCombat:
         if self.active or self.members:
             self._field()
         self._flights()
+        if self.attack_timer.cooldown and self.poll is not None and f<=self.poll:
+            period=attack_interval(self.card["panel_attributes"]["baseAttackTime"],self.b.attack_speed(self.a))
+            if self.attack_timer.cooldown.period!=period:
+                self.poll=self.attack_timer.next_ready_frame(f,period)
         if f == self.poll:
             rows = self.b.targets(self.a, self.wide if self.active else self.base)
             if not rows:
+                self.attack_timer.reset()
                 self.poll += 3
                 return
             e = rows[0]
             if e.col != self.a.col:
                 self.sign = 1 if e.col > self.a.col else -1
             action = self.skill if self.active else self.normal
-            period = single(self.card["panel_attributes"]["baseAttackTime"] * 100 / self.b.attack_speed(self.a))
-            shot = ranged_shot_release(self.b.tables, self.ev, action, attack_frame=f, attack_interval=period,
+            period = attack_interval(self.card["panel_attributes"]["baseAttackTime"], self.b.attack_speed(self.a))
+            shot = ranged_shot_release(self.b.tables, self.ev, action, attack_frame=f, attack_interval=period/ONE,
                                        facing=self.face, mode_path="Modes/S3" if self.active else None)
             self.pending = shot, action, e, self.sign
-            self.poll = f + fixed_wait_frames(single(period / self.b.dt))
+            timing=projectile_timing(shot,period,self.step)
+            self.attack_timer.start(f,timing)
+            self.poll = f + timing.repeat_frames(self.step)
 
     def coroutines(self):
         if not self.pending or self.pending[0]["release_frame"] != self.b.frame:
@@ -280,6 +291,7 @@ class MantraCombat:
         self.mode = cast["spell_frame"]
         self.end, self.recover = at + self.clock["end"], at + self.clock["first_recovery_tick"]
         self.poll = self.pending = None
+        self.attack_timer.reset()
         self.b.log("skill_pressed", operator_id=self.a.uid, skill=3, mode_frame=self.mode, end_frame=self.end)
 
     def close(self):

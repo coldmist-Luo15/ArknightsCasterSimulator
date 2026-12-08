@@ -10,6 +10,7 @@ from .damage import HP_EPSILON, ordinary_arts_hit
 from .elemental_casters import _board
 from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
 from .eyja_ignition import ignition_circle_overlap
+from .animated_attack_clock import attack_interval, projectile_timing, timing_from_release
 from .fixed import ONE, mul
 from .marcil_deploy import _birth
 from .module_effects import trait_board
@@ -17,7 +18,7 @@ from .mystic_timing import fixed_wait_frames
 from .continuous_ranged import prepare_continuous_ranged
 from .phalanx_wave import run_with_phalanx_waves
 from .stage_deployment import RangedReentries
-from .skill_recovery import _divide, deploy_skill
+from .skill_recovery import deploy_skill
 from .stage_channel import UnsupportedChannelScene
 from .trace_motion import ordinary_trace_step
 from .volley_damage import _raw_f32
@@ -72,14 +73,13 @@ def _simulate(tables,request,releases):
     sp = deploy_skill(tables,card,start)[0].state
     base_atk = _raw_f32(stats["atk"])
     skill_atk = mul(base_atk,ONE+_raw_f32(board["atk"]))
-    base_period = single(single(stats["baseAttackTime"])*100 / single(stats["attackSpeed"]))
+    base_period = attack_interval(stats["baseAttackTime"], stats["attackSpeed"])
     speed = stats["attackSpeed"] + board.get("attack_speed",0)
-    skill_interval = _divide(_raw_f32(stats["baseAttackTime"]),_divide(_raw_f32(speed),100*ONE))
+    skill_interval = attack_interval(stats["baseAttackTime"],speed)
     unit_period = skill_interval-step
-    cycle = {False:fixed_wait_frames(single(base_period / dt)),True:fixed_wait_frames(single(skill_interval / ONE / dt))}
     normal_area = range_cells(card["base_range"],placement,scene["rows"],scene["cols"])
     skill_area = range_cells(card["skill_range"] or card["base_range"],placement,scene["rows"],scene["cols"])
-    end_clock = run_committed_cast(tables,ev,horizon=0,facing=view,direction=placed["direction"])["natural_end"]
+    end_clock = None if slot==2 else run_committed_cast(tables,ev,horizon=0,facing=view,direction=placed["direction"])["natural_end"]
     hp = {k:_raw_f32(t["hp"]) for k,t in world.stats.items()}
     radii = {k:tables.enemy_circle(t["prefab"]) for k,t in world.stats.items()}
     units, travelling, blasts, walks, slowed_until = [], [], [], {}, {}
@@ -218,11 +218,14 @@ def _simulate(tables,request,releases):
                     face_sign = 1 if chosen["col"]>placement["col"] else -1
                 ability = mode if active else default
                 trace = (ranged_shot_release(tables,ev,ability,attack_frame=frame,
-                          attack_interval=skill_interval/ONE if active else base_period,
+                          attack_interval=(skill_interval if active else base_period)/ONE,
                           facing=view,mode_path=f"Modes/S{slot}" if active else "Modes/Default")
                          if not (active and slot==3) else dict(release_frame=frame))
                 pending = trace,chosen,active
-                next_attack = frame+cycle[active]
+                raw_period=skill_interval if active else base_period
+                timing=(timing_from_release(raw_period,step,0,single(raw_period/ONE)) if active and slot==3
+                        else projectile_timing(trace,raw_period,step))
+                next_attack = frame+timing.repeat_frames(step)
                 events.append(dict(kind="attack_start",frame=frame,target=chosen["id"],skill=active,
                                    release_frame=trace["release_frame"]))
             else:
@@ -273,7 +276,7 @@ def _simulate(tables,request,releases):
                 normal_funnel = min(maximum,init+normal_chain*delta)
                 release(frame,row,support,trace,"ordinary_funnel",normal_funnel,mount=6,field="specialPoint1")
             elif row is not None:
-                if slot==1:
+                if slot in (1,2):
                     release(frame,row,mode,trace,"skill",ONE)
                 for unit in units:
                     if unit["target"] is None and frame>=unit["rearm"]:
@@ -281,12 +284,13 @@ def _simulate(tables,request,releases):
                                     previous_target=None,prior_same_target_hits=0)
                         events.append(dict(kind="drone_release",frame=frame,target=key,unit=unit["projectile"]))
             pending = None
-        if world.present and frame in presses:
+        auto_ready = slot==2 and spell<0 and sp.points>=sp.cost
+        if world.present and (frame in presses or auto_ready):
             if frame<unblock or sp.points<sp.cost:
                 events.append(dict(kind="skill_rejected",frame=frame,sp=sp.points))
             else:
-                cast = resolve_cast_start(tables,ev,frame=frame,phase="after_tick",facing=view,direction=placed["direction"],
-                                          trigger="MANUAL",sp=sp.points)
+                cast = resolve_cast_start(tables,ev,frame=frame,phase="before_coroutines" if auto_ready else "after_tick",
+                                          facing=view,direction=placed["direction"],trigger="AUTO" if auto_ready else "MANUAL",sp=sp.points)
                 if cast["cast_frame"] is None or cast["spell_frame"] is None:
                     events.append(dict(kind="skill_rejected",frame=frame,reason=cast["status"]))
                 else:
@@ -294,8 +298,8 @@ def _simulate(tables,request,releases):
                     if cast["cast_frame"] == frame:
                         sp.points = cast["sp_after"]
                     spell = cast["spell_frame"]
-                    restore = cast["cast_frame"]+end_clock["end"]+int(end_clock["end_phase"]=="after_fixed")
-                    unblock = cast["cast_frame"]+end_clock["first_recovery_tick"]
+                    restore = end+1 if slot==2 else cast["cast_frame"]+end_clock["end"]+int(end_clock["end_phase"]=="after_fixed")
+                    unblock = restore if slot==2 else cast["cast_frame"]+end_clock["first_recovery_tick"]
                     pending = None
                     events.extend(cast["events"])
         if stream and frame in births:

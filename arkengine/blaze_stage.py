@@ -1,7 +1,9 @@
 """Blaze's ring, burning ground and ammunition modes on ordinary moving waves."""
 from functools import partial
+from fractions import Fraction
 from collections import defaultdict
 
+from .animated_attack_clock import attack_interval, attack_interval_raw, projectile_timing
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .blaze_field import fire_tile
@@ -58,8 +60,7 @@ def _simulate(tables, request, releases):
     normal_lifetime = (_raw_f32(ordinary_parts["SimpleProjectile"]["_lifeTime"])+step-1)//step
     sp = cast = counter = None
     last_placement = None
-    normal_period = single(panel["baseAttackTime"] * 100 / panel["attackSpeed"])
-    normal_wait = fixed_wait_frames(single(normal_period / dt))
+    normal_period = attack_interval(panel["baseAttackTime"], panel["attackSpeed"])
     first = next_attack = attack_end = -1
     ring_expiry = -1
     ring_timer = hp_loss = None
@@ -117,9 +118,9 @@ def _simulate(tables, request, releases):
                       for b in r["fields"]["_buffs"] if b["templateKey"] == "blaze2_s_3[lose_hp]")
         loss_interval, = (b["value"] for b in loss_buff["blackboard"] if b["key"] == "interval")
     if slot in (2, 3):
-        skill_period = single(single(single(panel["baseAttackTime"]) + single(bb["base_attack_time"]))
-                              * 100 / panel["attackSpeed"])
-        skill_wait = fixed_wait_frames(single(skill_period / dt))
+        skill_period = attack_interval_raw(_raw_f32(panel["baseAttackTime"])+_raw_f32(bb["base_attack_time"]),
+                                         _raw_f32(panel["attackSpeed"]))
+        skill_wait = fixed_wait_frames(Fraction(skill_period,step))
 
     def alive(key):
         return receivers[key].hp > HP_EPSILON and key not in world.departed
@@ -190,7 +191,7 @@ def _simulate(tables, request, releases):
             face_sign = 1 if first_target["col"] > place["col"] else -1
         attack_period = skill_period if field else normal_period
         shot = ranged_shot_release(tables, evidence, attack if field else ordinary, attack_frame=frame,
-                                    attack_interval=attack_period, facing=view, mode_path="Modes/S2" if field else "Modes/Default")
+                                    attack_interval=attack_period/ONE, facing=view, mode_path="Modes/S2" if field else "Modes/Default")
         for row in targets:
             origin, mount = stationary_cast_mounts(tables, BLAZE, shot["clock"], place, row, view,
                                                    caster_face_sign=face_sign)
@@ -199,7 +200,8 @@ def _simulate(tables, request, releases):
                         field=field,generation=start))
         events.append(dict(kind="field_attack_start" if field else "ordinary_attack_start", frame=frame,
                            target=first_target["id"], targets=[r["id"] for r in targets], release_frame=shot["release_frame"]))
-        next_attack = attack_end = frame + (skill_wait if field else normal_wait)
+        timing=projectile_timing(shot,attack_period,step)
+        next_attack,attack_end=frame+timing.repeat_frames(step),frame+timing.end_delay
 
     def cast_now(frame, automatic):
         nonlocal cast, restore, unblock

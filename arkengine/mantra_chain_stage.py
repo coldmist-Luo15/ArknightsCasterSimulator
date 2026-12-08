@@ -10,6 +10,7 @@ from .damage import HP_EPSILON
 from .elemental_casters import MANTRA
 from .elemental_projectiles import stationary_cast_mounts
 from .enemy_elements import EnemyElements
+from .animated_attack_clock import attack_interval, projectile_timing
 from .fixed import ONE
 from .mantra_battle import apply_mantra_hit,burst_output_scale,mantra_bounce_profile
 from .mantra_interrupt import MantraCrossbowWave
@@ -48,7 +49,7 @@ def _simulate(tables,request,releases):
     place,face=event["placement"],event["view"]
     dt=tables.fixed_timestep()
     profile=mantra_bounce_profile(tables,card,ev)
-    period=fixed_wait_frames(single(profile["period"]/dt))
+    period=profile["period_frames"]
     through=event["end_frame"]
     def schedule(deployment,place,face):
         by_press,activations,expirations,rejections={},{},{},{}
@@ -90,8 +91,8 @@ def _simulate(tables,request,releases):
     module=burst_output_scale(card)
     base=default_attack(tables,MANTRA)
     normal=base["fields"]
-    interval=single(single(card["panel_attributes"]["baseAttackTime"])*100/single(card["panel_attributes"]["attackSpeed"]))
-    ordinary_period=fixed_wait_frames(single(interval/dt))
+    panel=card["panel_attributes"]
+    raw_period=attack_interval(panel["baseAttackTime"],panel["attackSpeed"])
     states={k:EnemyElements.from_scene_enemy(tables,dict(e,hp_q32=_raw_f32(e["hp"]))) for k,e in world.stats.items()}
     radii={k:tables.enemy_circle(e["prefab"]) for k,e in world.stats.items()}
     logs=[dict(kind="deploy",frame=deployment["frame"])]
@@ -136,7 +137,7 @@ def _simulate(tables,request,releases):
         if primary["col"]!=place["col"]:
             face_sign=1 if primary["col"]>place["col"] else -1
         if not active:
-            shot,sign=incoming.schedule(frame,normal,interval,primary)
+            shot,sign=incoming.schedule(frame,normal,raw_period/ONE,primary)
             release,key=shot["release_frame"],primary["id"]
             clock=_after_spell_clock(release-frame,shot["clock"]["cached_duration_seconds"],int(dt*ONE),same_frame_resume=True)
             ordinary_end=frame+clock["end"]
@@ -147,7 +148,7 @@ def _simulate(tables,request,releases):
                 ordinary_live_shots[release]=shot,sign
             else:
                 logs.append(dict(kind="normal_attack_interrupted",frame=next_button,target=key))
-            return frame+ordinary_period
+            return frame+projectile_timing(shot,raw_period,int(dt*ONE)).repeat_frames(int(dt*ONE))
         release=frame+profile["delay"]-int(not after_objects)
         pending[release]=dict(born=release,target=primary["id"],pos=geometry(primary)[0],visited=[])
         logs.append(dict(kind="attack_start",frame=frame,target=primary["id"],phase="COROUTINES" if after_objects else "OBJECTS",

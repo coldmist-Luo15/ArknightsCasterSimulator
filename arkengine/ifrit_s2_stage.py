@@ -7,7 +7,6 @@ from .caster_catalog import resolve_caster_loadout
 from .eyja_aura import EYJA,FlameBreath
 from .eyja_live import EyjaAttacks
 from .attack_range import circle_in_range,range_cells
-from .baked_mount import single
 from .caster_cast import run_committed_cast
 from .caster_equipment_traits import _trait_values
 from .caster_prefabs import caster_prefab_evidence
@@ -49,8 +48,7 @@ def _run_ifrit_line(tables,request,releases):
     board={r["key"]:r["value"] for r in card["skill_row"]["blackboard"]}
     atk=_raw_f32(card["panel_attributes"]["atk"])
     panel=card["panel_attributes"]
-    interval=single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]))
-    ordinary_delay,period,_=ifrit_line_attack_clock(tables,evidence,interval)
+    ordinary_delay,period,_=ifrit_line_attack_clock(tables,evidence,panel)
     start,end,face=event["frame"],event["end_frame"],event["view"]
     if slot==2:
         buff,board=scorch_definition(evidence)

@@ -307,6 +307,7 @@ def run_qanik_stage(tables,request):
         raise ValueError("需要雪绒部署和二技能按键")
     open_request=dict(request,actions=[deploy],track_attack_range=True)
     open_request.pop("scene_model",None)
+    open_request.pop("battle_random_seed",None)
     out_of_ground=open_request.pop("target_out_of_ground_at",{})
     opening=run_opening(open_request,tables=tables)
     placed,event,world=load_ranged_wave(tables,request,opening,enemy_key=None,track_exits=True,allow_flying=True)

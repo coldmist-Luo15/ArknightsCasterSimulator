@@ -4,7 +4,7 @@ from .baked_mount import single
 from .bombardier_attack import _operator_hit_offset
 from .caster_cast import run_committed_cast
 from .caster_equipment_traits import _trait_values
-from .caster_first_spell import attack_key_clock
+from .animated_attack_clock import timed_attack
 from .caster_start import resolve_cast_start
 from .damage import HP_EPSILON
 from .elemental_casters import _board
@@ -43,12 +43,15 @@ class NightmareBattle(RangedOperatorBattle):
         self.cast=None
         self.offsets={}
 
+    def sp_locked(self, frame):
+        return self.cast is not None or self.unblock is not None and frame < self.unblock
+
     def deploy(self,frame,place):
         super().deploy(frame,place)
         self.action=self.cast=None
         self.unblock=self.restore=None
-        self.period=single(self.panel["baseAttackTime"]*100/self.panel["attackSpeed"])
-        self.key,_=attack_key_clock(self.tables,self.ev,self.view,"Attack",self.period)
+        timing=timed_attack(self.tables,self.ev,self.view,"Attack",self.panel["baseAttackTime"],self.panel["attackSpeed"],self.step)
+        self.key,self.repeat=timing.hit_delay,timing.repeat_frames(self.step)
         self.clock=run_committed_cast(self.tables,self.ev,horizon=0,facing=self.view,direction=place["direction"])["natural_end"]
 
     def clear_owner(self):
@@ -162,7 +165,7 @@ class NightmareBattle(RangedOperatorBattle):
             if rows:
                 key=self.world.select(rows,frame)["id"]
                 self.action=frame+self.key,key,bool(active)
-                self.next_attack=frame+self.ticks(self.period)
+                self.next_attack=frame+self.repeat
                 self.log("attack_start",frame,target=key,healing=bool(active),hit_frame=self.action[0])
             else:
                 self.next_attack=frame+3

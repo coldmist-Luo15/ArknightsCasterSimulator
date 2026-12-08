@@ -1,26 +1,14 @@
-"""Load a normal stage and its opening dependencies from the indexed CN snapshot."""
+"""Stage state and component bindings shared by the simulator and offline importer."""
 
 from dataclasses import dataclass
 from copy import copy
-from functools import lru_cache
-import hashlib
-import json
-from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING
-import sys
-import zipfile
-from .runtime_data import DATA_ROOT
+from .model_data import ModelData
 
 if TYPE_CHECKING:
     from .recal_scene import RecalRules
 
 
-if sys.platform=="win32" and sys.version_info[:2]==(3,14):
-    # Select both Python fallbacks before UnityPy imports its native type-tree node class.
-    sys.modules.setdefault("UnityPy.UnityPyBoost",None)
-
-
-DEFAULT_SNAPSHOT = DATA_ROOT / "runs/2026-11-18-cn2791-gamedata"
 INDEX_SHA256 = "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74"
 COMMIT = "7e560050b03c34661db1d322d008733072352b2a"
 VERSION = "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612"
@@ -29,10 +17,12 @@ CATALOG_SHA256 = "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e1638
 TIME_SETTINGS_SHA256 = "bd2717e42be5e9c7e0a83c8337ee551778c58737a0ca03a24f10bffdbf8bc3f9"
 
 
-class PinnedTables:
-    """Verify the index and every consumed file; cache parsed tables within a run."""
+class SceneTables:
+    """Battle state and component queries shared by replay and source import."""
 
     battle_seed = 0
+    data_version = "V079"
+    script_asset_sha256 = "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91"
     _group_level = None
     _after_spawn_groups = None
 
@@ -63,49 +53,15 @@ class PinnedTables:
         stream.values = stream.values.copy()
         return stream
 
-    def __init__(self, snapshot=DEFAULT_SNAPSHOT):
-        self.root = Path(snapshot)
-        try:
-            manifest = json.loads((self.root / "manifest.json").read_bytes())
-        except FileNotFoundError as exc:
-            raise FileNotFoundError("请先运行 python -m tools.prepare_data 准备 V079 数据") from exc
-        self.public_assets = manifest.get("asset_delivery") == "official_single"
-        index = (self.root / "files.jsonl").read_bytes()
-        if (manifest["commit"] != COMMIT or manifest["version_label_in_commit"] != VERSION
-                or manifest["index"]["sha256"] != INDEX_SHA256
-                or hashlib.sha256(index).hexdigest() != INDEX_SHA256):
-            raise ValueError("配置提交、资源版本或逐文件哈希索引与锁定版本不符")
-        self._entries = {entry["path"]: entry for entry in map(json.loads, index.splitlines())}
-        self._cache = {}
-        self._prefab_data = {}
-        self._prefab_roots = {}
-        self._source_name = manifest["source"]
-        self.begin_scene()
-
-    def begin_scene(self):
-        """Start a fresh read ledger while reusing verified immutable input bytes."""
-        self.source = dict(server="zh_CN", source=self._source_name, commit=COMMIT,
-                           version_label=VERSION, index_sha256=INDEX_SHA256, files={}, official_prefabs={})
-
-    def read(self, relative):
-        path = "zh_CN/gamedata/" + relative
-        entry = self._entries.get(path)
-        if entry is None:
-            raise ValueError(f"锁定版本未收录文件 {path}")
-        if relative not in self._cache:
-            data = (self.root / path).read_bytes()
-            if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
-                raise ValueError(f"文件大小或 SHA-256 不匹配 {path}")
-            self._cache[relative] = json.loads(data)
-        self.source["files"][path] = dict(sha256=entry["sha256"], bytes=entry["bytes"])
-        return self._cache[relative]
-
     def placement(self, key):
         """Read slot count and placement conditions on the official hot-update prefab."""
         category = "characters" if key.startswith("char_") else "[uc]tokens"
         fields = ("_occupiedRemainingCharacterCnt", "_buildCondition", "_rewriteTileOptions",
                   "_rewriteTileHeightTypeOnMode", "_rewriteTileHeightTypeOnModeBySelf", "_hideTileOptions")
         return self._component_fields(category, key, fields)
+
+    def device_table(self, name):
+        return self.read(name)
 
     def enemy_steering(self, prefab_key):
         """Read the enemy's own steering component from the matching release bundle."""
@@ -148,71 +104,6 @@ class PinnedTables:
             raise ValueError("默认普攻未绑定当前储能组件")
         return storage
 
-    def fixed_timestep(self):
-        member = "assets/bin/Data/globalgamemanagers"
-        if member not in self._cache:
-            path = self.root.parent / "2026-11-18-cn2791-base-index/extracted" / member
-            raw = path.read_bytes()
-            if hashlib.sha256(raw).hexdigest() != TIME_SETTINGS_SHA256:
-                raise ValueError("基础包时间设置 SHA-256 不符")
-            manager, = [obj for obj in load_unity_data(raw).objects if obj.type.name == "TimeManager"]
-            self._cache[member] = manager.path_id, manager.read_typetree()["Fixed Timestep"]
-        path_id, seconds = self._cache[member]
-        self.source["time_manager"] = dict(member=member, path_id=path_id, sha256=TIME_SETTINGS_SHA256)
-        return seconds
-
-    def verified_bundle(self, member):
-        release = self.root.parent / "2026-11-18-core-cn2791"
-        if not hasattr(self, "_catalog"):
-            catalog = (release / "hot_update_list.json").read_bytes()
-            if hashlib.sha256(catalog).hexdigest() != CATALOG_SHA256:
-                raise ValueError("官方热更目录 SHA-256 不符")
-            self._catalog = {row["name"]: row for row in json.loads(catalog)["abInfos"]}
-        entry = self._catalog[member]
-        single = str(PurePosixPath(member).with_suffix("")).replace("/", "_").replace("#", "__")
-        archive_name = (entry.get("pid") or single) + ".dat"
-        if self.public_assets:
-            from .public_assets import fetch_bundle
-            archive_name = single + ".dat"
-            dest = release / "hot-update" / archive_name
-            if not dest.is_file():
-                fetch_bundle(member, entry, dest)
-        with zipfile.ZipFile(release / "hot-update" / archive_name) as archive:
-            raw = archive.read(member)
-        if len(raw) != entry["abSize"] or hashlib.md5(raw).hexdigest() != entry["md5"]:
-            raise ValueError(f"官方模板包长度或 MD5 不符 {member}")
-        return raw, dict(archive=archive_name, member=member, sha256=hashlib.sha256(raw).hexdigest(),
-                         official_md5=entry["md5"], catalog_sha256=CATALOG_SHA256)
-
-    def prefab_root(self, asset):
-        if self.public_assets:
-            if not self._prefab_roots:
-                raw = (self.root / "zh_CN/resource_manifest_idx.json").read_bytes()
-                if hashlib.sha256(raw).hexdigest() != self._entries["zh_CN/resource_manifest_idx.json"]["sha256"]:
-                    raise ValueError("资源定位表与 V079 索引不符")
-                resource = json.loads(raw)
-                bundles = resource["bundles"]
-                self._prefab_roots.update((r["assetName"], (bundles[r["bundleIndex"]]["name"], r["path"]))
-                                          for r in resource["assetToBundleList"]
-                                          if r["assetName"].startswith("battle/prefabs/"))
-            if asset not in self._prefab_roots:
-                return None
-            key = ("public_prefab_root", asset)
-            if key not in self._prefab_data:
-                member, path = self._prefab_roots[asset]
-                raw, source = self.verified_bundle(member)
-                obj = bundle_environment(raw).container[path].deref()
-                self._prefab_data[key] = dict(bundle=member, container_path=path, root_path_id=obj.path_id,
-                                              source_archive=source["archive"])
-            return self._prefab_data[key]
-        if not self._prefab_roots:
-            data = (self.root / "official-prefab-roots.jsonl").read_bytes()
-            if hashlib.sha256(data).hexdigest() != PREFAB_ROOTS_SHA256:
-                raise ValueError("官方资源定位索引 SHA-256 不符")
-            entries = map(json.loads, data.splitlines())
-            self._prefab_roots.update((e["asset"], e) for e in entries)
-        return self._prefab_roots.get(asset)
-
     def _component_fields(self, category, key, fields, ledger="official_prefabs", component_type="MonoBehaviour",
                           children=()):
         cache_key = (category, key, fields, component_type, children)
@@ -223,10 +114,12 @@ class PinnedTables:
         entry = self.prefab_root(f"battle/prefabs/{category}/{key}")
         if entry is None:
             raise ValueError(f"官方对象索引未收录 {category}/{key}")
-        raw, evidence = self.verified_bundle(entry["bundle"])
+        assets, evidence = self.battle_bundle(entry["bundle"])
+        if hasattr(assets, "sources"):
+            evidence = assets.sources[entry["container_path"]].copy()
         if entry["source_archive"] != evidence["archive"]:
             raise ValueError("对象索引与官方目录指向不同资源包")
-        data, component = _read_fields(raw, entry, fields, component_type, children)
+        data, component = _read_fields(assets, entry, fields, component_type, children)
         evidence.update(container=entry["container_path"], root_path_id=entry["root_path_id"],
                         component_path_id=component)
         self._prefab_data[cache_key] = (data, evidence)
@@ -234,32 +127,20 @@ class PinnedTables:
         return data
 
 
-def load_unity_data(raw, **options):
-    import UnityPy
-    from UnityPy.helpers import TypeTreeHelper
+class PinnedTables(ModelData, SceneTables):
+    """Standalone V079 rules. An explicit source snapshot requests the legacy reader."""
 
-    # The native type-tree reader can corrupt references during GC on CPython 3.14 for Windows.
-    if sys.platform=="win32" and sys.version_info[:2]==(3,14):
-        TypeTreeHelper.read_typetree_boost=None
-    return UnityPy.load(raw, **options)
+    def __new__(cls, snapshot=None):
+        if snapshot is not None:
+            from tools.package_inputs import PackageTables
+            return PackageTables(snapshot)
+        return super().__new__(cls)
 
-
-@lru_cache(maxsize=6)
-def bundle_environment(raw):
-    """Share read-only parsed Unity bundles across lookups of identical verified bytes."""
-    from fsspec.implementations.memory import MemoryFileSystem
-    from UnityPy.enums import CompressionFlags
-    from UnityPy.helpers import CompressionHelper
-    from tools.vendor.lz4ak import decompress_lz4ak
-
-    CompressionHelper.DECOMPRESSION_MAP[CompressionFlags.LZHAM] = decompress_lz4ak
-    # Every external dependency is loaded explicitly by its verified catalog entry.
-    # UnityPy's local-file fallback would search the entire workspace for each preload.
-    return load_unity_data(raw, fs=MemoryFileSystem(), path="")
+    def __init__(self, snapshot=None):
+        super().__init__()
 
 
-def _read_fields(raw, entry, keys, component_type="MonoBehaviour", children=()):
-    env = bundle_environment(raw)
+def _read_fields(env, entry, keys, component_type="MonoBehaviour", children=()):
     roots = [ref for path, ref in env.container.items()
              if path.casefold() == entry["container_path"].casefold()]
     if len(roots) != 1:
@@ -301,6 +182,18 @@ def _read_fields(raw, entry, keys, component_type="MonoBehaviour", children=()):
     if len(found) != 1:
         raise ValueError(f"对象 {entry['container_path']} 的 {keys[0]} 组件缺失或不唯一")
     return found[0]
+
+
+def ordinary_fragment_anchor(tables, stage_id):
+    from .opening_spawns import first_fragment_action_frame
+
+    stage = tables.read("excel/stage_table.json")["stages"].get(stage_id)
+    if stage is None:
+        return None
+    if hasattr(tables, "select_stage"):
+        tables.select_stage(stage_id)
+    level = tables.read("levels/" + stage["levelId"].lower() + ".json")
+    return first_fragment_action_frame(level, tables.fixed_timestep())
 
 
 @dataclass
@@ -379,25 +272,27 @@ def _opening_predefines(scene, tables):
             if identity in scene.predefine_slot_costs:
                 raise ValueError(f"预置单位标识冲突 {identity}")
             scene.predefine_slot_costs[identity] = tables.placement(key)["_occupiedRemainingCharacterCnt"]
-            skills = tables.read("excel/character_table.json")[key]["skills"]
+            skills = tables.device_table("excel/character_table.json")[key]["skills"]
             if not skills:
                 continue
             index, rank = unit["skillIndex"], unit["mainSkillLvl"]
             if not 0 <= index < len(skills):
                 raise ValueError(f"预置单位技能序号未支持 {key} {index}")
             skill_id = skills[index]["skillId"]
-            levels = tables.read("excel/skill_table.json")[skill_id]["levels"]
+            levels = tables.device_table("excel/skill_table.json")[skill_id]["levels"]
             if not 1 <= rank <= len(levels):
                 raise ValueError(f"预置单位技能等级无效 {key} {rank}")
             scene.device_skills[identity] = levels[rank - 1]
 
 
-def load_opening_scene(snapshot=DEFAULT_SNAPSHOT, *, stage_id, tables=None, recal_rune_ids=None):
+def load_opening_scene(snapshot=None, *, stage_id, tables=None, recal_rune_ids=None):
     tables = tables if tables is not None else PinnedTables(snapshot)
     if recal_rune_ids is not None:
         from .recal_scene import load_recal_scene
         return load_recal_scene(tables, stage_id, recal_rune_ids)
     tables.begin_scene()
+    if hasattr(tables, "select_stage"):
+        tables.select_stage(stage_id)
     stage = tables.read("excel/stage_table.json")["stages"].get(stage_id)
     if stage is None or stage["difficulty"] != "NORMAL":
         raise ValueError(f"需要已收录的普通难度关卡 ID，收到 {stage_id}")
@@ -421,3 +316,11 @@ def load_opening_scene(snapshot=DEFAULT_SNAPSHOT, *, stage_id, tables=None, reca
                     if action["key"] not in scene.enemies:
                         raise ValueError(f"出兵行引用未知敌人 {action['key']}")
     return scene
+
+
+def __getattr__(name):
+    # Historical package-audit scripts import these names from opening_scene.
+    if name in ("DEFAULT_SNAPSHOT", "load_unity_data", "bundle_environment", "PackageTables"):
+        from tools import package_inputs
+        return getattr(package_inputs, name)
+    raise AttributeError(name)

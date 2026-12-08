@@ -116,7 +116,7 @@ class AphrisRelays:
         elif dp < self.cost:
             reason = "insufficient_cost"
         if reason:
-            self.record(frame, "relay_deploy_rejected", relay=key, reason=reason, cost_after=dp)
+            self.record(frame, "relay_deploy_rejected", relay=key, reason=reason, cost=self.cost, cost_after=dp)
             return dp
         self.stock -= 1
         self.active[key] = dict(relay=key, row=row, col=col, direction=direction,

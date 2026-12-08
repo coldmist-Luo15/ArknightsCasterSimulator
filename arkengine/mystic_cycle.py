@@ -1,13 +1,11 @@
 """Conditional ordinary Mystic Caster cycles on the V079 actor and coroutine clocks."""
 from collections import defaultdict
-from fractions import Fraction
 
 from .module_effects import equipped_phase, selected_branch, trait_board
 
 from .animation_assets import read_skin_actions
 from .baked_mount import single
 from .fixed import ONE
-from .frames import FPS
 
 
 def baked_key_sample(key_time, playback_speed, timestep):
@@ -91,6 +89,7 @@ def ordinary_profile(tables, card, timing):
 
 def first_volley(profile, timing, placement, events, unknown_instances, last_frame, *, priority=None):
     """Project through the first target event, using prior completed motion samples."""
+    from .animated_attack_clock import baked_attack_timing
     if profile["status"] != "ordinary_profile":
         return profile
     contacts = defaultdict(list)
@@ -144,14 +143,15 @@ def first_volley(profile, timing, placement, events, unknown_instances, last_fra
         action = "Attack" if target else profile["charge_action"]
         track = profile["actions"][action]
         mode = timing["stored"] if stored else timing["empty"]
-        duration = Fraction(mode["nominal_frames"]) / FPS
-        speed = float(Fraction(str(track["duration_seconds"])) / duration)
+        step = int(profile["step_seconds"]*ONE)
+        clock, speed = baked_attack_timing(mode["period_q32"],step,track["duration_seconds"],
+                                            track["key_seconds"],timing["prefab"]["_maxAnimScale"])
         key_ticks, anim_time = baked_key_sample(track["key_seconds"], speed, profile["step_seconds"])
         # Late actor update samples even on the admission frame. The next coroutine pass consumes the flag.
         bake_frame = cast + key_ticks - 1
         key_frame = bake_frame + 1
         item = dict(start_frame=cast, action=action, target=target, ordinary_stored_at_start=stored,
-                    attack_speed=mode["attack_speed"], fixed_wait_frames=mode["fixed_wait_frames"],
+                    attack_speed=mode["attack_speed"], fixed_wait_frames=clock.end_delay,
                     first_bake_tick_delay=0, apply_delay_after_bake=1, ticks_to_key=key_ticks,
                     baked_event_frame=bake_frame if bake_frame <= last_frame else None, animation_seconds_at_key=anim_time,
                     on_attack_frame=key_frame if key_frame <= last_frame else None)
@@ -167,6 +167,6 @@ def first_volley(profile, timing, placement, events, unknown_instances, last_fra
         stored += 1
         item["ordinary_stored_after_charge"] = stored
         # get_postDelay uses the duration captured at cast start, including the first speed transition.
-        cast += mode["fixed_wait_frames"]
+        cast += clock.repeat_frames(step)
     result["scenarios"].append(dict(first_bake_tick_delay=0, casts=log, stop=stop))
     return result

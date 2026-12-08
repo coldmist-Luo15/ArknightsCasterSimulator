@@ -10,6 +10,7 @@ from .chain_targets import nearest_chain_target,projectile_hatred_tie
 from .damage import HP_EPSILON
 from .elemental_projectiles import ranged_shot_release, stable_enemy_mount, stationary_cast_mounts
 from .fixed import ONE,mul
+from .animated_attack_clock import attack_interval_raw, projectile_timing
 from .marcil_deploy import _birth
 from .module_effects import active_board,talent_rows
 from .mostima_aura import set_period
@@ -77,7 +78,7 @@ def resolve_chain_impact(card,active,trait,talents,hp,marks,radii,frame,shot,liv
                    skill_attack=shot["enhanced"],bounce=bounce,position=[live[key]["row"],live[key]["col"]],**hit)
 
 
-def _attack_intervals(panel,board,evidence):
+def _attack_periods(panel,board,evidence):
     base = _raw_f32(panel["baseAttackTime"])
     mode = base
     if "base_attack_time" in board:
@@ -87,7 +88,11 @@ def _attack_intervals(panel,board,evidence):
         if len(modifiers) != 1 or modifiers[0]["formulaItem"] != 1 or not modifiers[0]["loadFromBlackboard"]:
             raise ValueError("聚焦指令的基础攻击间隔乘区已变更")
         mode = mul(base,ONE + _raw_f32(board["base_attack_time"]))
-    return tuple(single(single(value/ONE)*100/single(panel["attackSpeed"])) for value in (base,mode))
+    return tuple(attack_interval_raw(value, _raw_f32(panel["attackSpeed"])) for value in (base,mode))
+
+
+def _attack_intervals(panel,board,evidence):
+    return tuple(single(period / ONE) for period in _attack_periods(panel,board,evidence))
 
 
 def run_passenger_chain_stage(tables,request):
@@ -140,7 +145,7 @@ def run_passenger_chain_stage(tables,request):
     base_range=range_cells(card["base_range"],place,event["rows"],event["cols"])
     mode_range=skill_range_cells(tables,card,event)["cells"]
     aura=range_cells(tables.read("excel/range_table.json")[passive["blackboard"][0]["valueStr"]],place,event["rows"],event["cols"])
-    interval=_attack_intervals(card["panel_attributes"],board,ev)
+    interval=_attack_periods(card["panel_attributes"],board,ev)
     hp={k:_raw_f32(r["hp"]) for k,r in world.stats.items()}
     radii={k:tables.enemy_circle(r["prefab"]) for k,r in world.stats.items()}
     marks={}
@@ -211,7 +216,7 @@ def run_passenger_chain_stage(tables,request):
                     stopped=True
                 ability,radius=special if enhanced else normal
                 duration=interval[int(in_mode)]
-                shot=ranged_shot_release(tables,ev,ability,attack_frame=frame,attack_interval=duration,facing=face)
+                shot=ranged_shot_release(tables,ev,ability,attack_frame=frame,attack_interval=duration/ONE,facing=face)
                 if primary["col"]!=place["col"]:
                     sign=1 if primary["col"]>place["col"] else -1
                 shot.update(target=primary["id"],enhanced=enhanced,radius=radius,projectile=ability["_projectileKey"],
@@ -219,7 +224,7 @@ def run_passenger_chain_stage(tables,request):
                 shots.append(shot)
                 current = shot
                 log.append(dict(kind="attack_start",frame=frame,target=primary["id"],skill_attack=enhanced,sp=g.points))
-                poll=frame+fixed_wait_frames(single(duration/dt))
+                poll=frame+projectile_timing(shot,duration,step).repeat_frames(step)
         for shot in shots[:]:
             release,key=shot["release_frame"],shot["target"]
             if frame<release:

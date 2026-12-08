@@ -9,18 +9,18 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from arkengine.animation_assets import READER, RUNTIME
+from tools.package_animation import READER, RUNTIME
 from arkengine.blacksteel_threats import BOMBER, _bomber_rules, _energy_rules
 from arkengine.bombardier_attack import _gun
 from arkengine.lin_interactions import AXE
-from arkengine.opening_scene import PinnedTables, bundle_environment, load_opening_scene
+from arkengine.opening_scene import PackageTables, bundle_environment, load_opening_scene
 from arkengine.skill_assets import _script_classes
 from tools.verify_mystic_rounding import DIGEST, LIB
 from tools.v079_instructions import check_sites
 
 
 def verify():
-    tables = PinnedTables()
+    tables = PackageTables()
     scene = load_opening_scene(tables=tables, stage_id="act28side_ex07")
     radius, board = _bomber_rules(tables,scene)
     assert _energy_rules(tables,AXE)

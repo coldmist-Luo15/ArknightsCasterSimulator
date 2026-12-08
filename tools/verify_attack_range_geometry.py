@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 from arkengine.attack_range import circle_in_range, range_cells
 from arkengine.enemy_motion import _continued_move
-from arkengine.opening_scene import PinnedTables, TIME_SETTINGS_SHA256, bundle_environment, load_opening_scene
+from arkengine.opening_scene import PackageTables, TIME_SETTINGS_SHA256, bundle_environment, load_opening_scene
 from arkengine.routes import compile_route
 from arkengine.skill_assets import _script_classes
 from tools.verify_mystic_rounding import DIGEST, LIB
@@ -25,7 +25,7 @@ def verify():
     image = LIB.read_bytes()
     if hashlib.sha256(image).hexdigest() != DIGEST:
         raise ValueError("原生库版本不符")
-    tables = PinnedTables()
+    tables = PackageTables()
     tables.fixed_timestep()
     settings = (LIB.parents[2] / "assets/bin/Data/globalgamemanagers").read_bytes()
     if hashlib.sha256(settings).hexdigest() != TIME_SETTINGS_SHA256:

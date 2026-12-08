@@ -1,0 +1,17 @@
+{
+  "stage_id": "main_00-04",
+  "scene_model": "caster_combat",
+  "battle_random_seed": 17,
+  "squad": [
+    {"operator": "爱丽丝", "skill": 2, "module": "MSC-X", "module_level": 3},
+    {"operator": "夜烟", "skill": 2, "module": "CCR-X", "module_level": 3}
+  ],
+  "actions": [
+    {"frame": 510, "operator_id": "char_338_iris", "row": 3, "col": 5, "direction": "RIGHT"},
+    {"frame": 1030, "operator_id": "char_141_nights", "row": 2, "col": 5, "direction": "RIGHT"},
+    {"frame": 1340, "kind": "skill", "operator_id": "char_338_iris"},
+    {"frame": 1950, "kind": "skill", "operator_id": "char_141_nights"},
+    {"frame": 3650, "kind": "skill", "operator_id": "char_141_nights"},
+    {"frame": 3930, "kind": "skill", "operator_id": "char_338_iris"}
+  ]
+}

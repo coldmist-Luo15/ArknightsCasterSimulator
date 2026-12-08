@@ -3,8 +3,8 @@ from fractions import Fraction
 from collections import defaultdict
 
 from .animation_assets import read_skin_actions
+from .animated_attack_clock import attack_interval_raw, baked_attack_timing
 from .battle_outcome import ordinary_battle_outcome
-from .baked_mount import single
 from .caster_runtime import default_attack
 from .caster_catalog import resolve_caster_loadout,shared_barrier_panel
 from .caster_cast import run_committed_cast
@@ -21,7 +21,6 @@ from .lin_interactions import LIN,EBENHOLZ
 from .lin_output_aura import LinStageAura,verify_aura
 from .lin_shared_barrier import SharedLinBarriers
 from .module_effects import active_board,talent_rows,trait_board
-from .mystic_cycle import baked_key_sample
 from .mystic_timing import fixed_wait_frames
 from .phalanx_wave import PhalanxWave,ResumedGroundWalk,run_with_phalanx_waves
 from .phalanx_skills import CARN
@@ -48,8 +47,9 @@ def _mode_timing(tables,card,evidence):
         raise ValueError("林的技能群攻索敌或等待分支已变化")
     board={v["key"]:v["value"] for v in card["skill_row"]["blackboard"]}
     panel=card["panel_attributes"]
-    interval=single(single(panel["baseAttackTime"]+board.get("base_attack_time",0))*100 /(panel["attackSpeed"]+board.get("attack_speed",0)))
-    ticks=fixed_wait_frames(Fraction(interval)*30)
+    period=attack_interval_raw(_raw_f32(panel["baseAttackTime"])+_raw_f32(board.get("base_attack_time",0)),
+                               _raw_f32(panel["attackSpeed"])+_raw_f32(board.get("attack_speed",0)))
+    step=_raw_f32(tables.fixed_timestep())
     if not profile["base_range"] or profile["selector"]["_postFilter"]!=4 or profile["selector"]["_limitTargetNum"]:
         raise ValueError("林的群攻筛选次序或范围发生变化")
     if slot==1:
@@ -62,9 +62,9 @@ def _mode_timing(tables,card,evidence):
             row=bake[facing]["bakedEvents"][clip["clip"]]
             if clip["loop"] or clip["speed"]!=1 or row["events"]!=["OnAttack"] or attack["_maxAnimScale"]!=1:
                 raise ValueError("玲珑的攻击关键帧或播放倍率规则已变化")
-            scale=min(1,max(single(.1),single(interval/clip["duration"])))
-            clocks.add(baked_key_sample(row["eventTime"][0],single(1/scale),tables.fixed_timestep())[0])
-        wait,=clocks
+            timing,_=baked_attack_timing(period,step,clip["duration"],row["eventTime"][0],attack["_maxAnimScale"])
+            clocks.add((timing.hit_delay,timing.repeat_frames(step)))
+        (wait,ticks),=clocks
     else:
         if attack["_animKey"] or set(clip_map)!={"Idle"} or attack["_maxAnimScale"]!=-1:
             raise ValueError("荫庇的空攻击动作或待机映射已变化")
@@ -72,7 +72,7 @@ def _mode_timing(tables,card,evidence):
         if any(not v["actions"][clip_map["Idle"]]["loop"] or v["actions"][clip_map["Idle"]]["events"] for v in keys["views"].values()):
             raise ValueError("荫庇的待机动作可发出攻击事件")
         # With an empty attack animation the attack-event wait times out after the full cooldown.
-        wait=ticks
+        wait=ticks=fixed_wait_frames(Fraction(period,step))
     return board,ticks,wait
 
 

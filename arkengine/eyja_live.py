@@ -1,6 +1,7 @@
 """Eyjafjalla's attacks, deployments and projectiles on the ordinary battle clock."""
 from collections import Counter,defaultdict
 
+from .animated_attack_clock import RangedAttackClock, attack_interval
 from .animation_assets import read_skin_actions
 from .attack_range import circle_in_range,range_cells
 from .baked_mount import single
@@ -12,7 +13,7 @@ from .caster_start import resolve_cast_start
 from .continuous_ranged import prepare_continuous_ranged
 from .core_caster_skills import eyja_deployment,volcano_selection
 from .damage import HP_EPSILON
-from .elemental_projectiles import ranged_shot_release,stationary_cast_mounts
+from .elemental_projectiles import stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .eyja_aura import EYJA,FlameBreath
 from .eyja_ignition import _ability,ignition_circle_overlap
@@ -20,7 +21,10 @@ from .fixed import ONE,mul
 from .marcil_deploy import _birth
 from .mystic_timing import fixed_wait_frames
 from .phalanx_wave import run_with_phalanx_waves
+from .caster_catalog import PURGATORY
+from .purgatory_sp import PurgatoryAura, credit_sp
 from .skill_recovery import deploy_skill
+from .deployment import redeploy_frames
 from .stage_deployment import DeploymentField
 from .target_priority import native_box_candidates
 from .trace_motion import ordinary_trace_step,paracurve_horizontal_step
@@ -39,6 +43,7 @@ class EyjaAttacks:
         self.slot=card["skill"]
         self.bb={r["key"]:r["value"] for r in self.ev["skill_blackboard"]}
         self.normal=default_attack(tables,EYJA)["fields"]
+        self.attack_clock = RangedAttackClock(tables, self.ev, card["panel_attributes"]["baseAttackTime"])
         self.dt=tables.fixed_timestep()
         self.step=int(self.dt*ONE)
         self.rows,self.cols=event["rows"],event["cols"]
@@ -87,22 +92,25 @@ class EyjaAttacks:
         self.gauge=g=skill.state
         g.points=min(g.maximum,g.points+talent["sp"])
         self.panel=self.card["panel_attributes"]
-        self.interval=single(single(self.panel["baseAttackTime"])*100/single(self.panel["attackSpeed"]+talent["attack_speed"]))
-        self.period=fixed_wait_frames(single(self.interval/self.dt))
-        self.lava_period=fixed_wait_frames(single((self.panel["baseAttackTime"]+self.bb.get("base_attack_time",0))*100/
-                                                  (self.panel["attackSpeed"]+talent["attack_speed"])/self.dt))
+        self.attack_clock.reset()
+        self.attack_speed = self.panel["attackSpeed"] + talent["attack_speed"]
+        if self.slot == 3:
+            base = self.panel["baseAttackTime"] + self.bb["base_attack_time"]
+            interval = single(attack_interval(base, self.attack_speed) / ONE)
+            self.lava_period = fixed_wait_frames(single(interval / self.dt))
         self.base_atk=_raw_f32(self.panel["atk"])
         self.bonus=_raw_f32(talent["caster_attack_bonus"])
         self.born=frame+_birth(self.t,self.card,self.ev,self.view)["born_exit_update"]
         self.poll=self.born+1
         self.recovery=frame+1
         if self.slot==2:
-            self.cast=run_committed_cast(self.t,self.ev,horizon=self.period+2,facing=self.view,direction=p["direction"],
-                                         effective_attack_interval=self.interval)
+            self.cast=run_committed_cast(self.t,self.ev,horizon=0,facing=self.view,direction=p["direction"],
+                                         effective_attack_interval=single(self.attack_clock.period(self.attack_speed)/ONE))
         self.log.append(dict(kind="deployment",frame=frame,sp=g.points,talent=talent,generation=self.generation))
 
     def leave(self):
         self.place=self.poll=self.windup=self.spell=self.expiry=self.release=None
+        self.attack_clock.reset()
         self.pending_more=False
         self.locked=[]
 
@@ -119,8 +127,9 @@ class EyjaAttacks:
         if self.slot!=3 or self.place is None:
             return
         active=self.expiry is not None and frame<=self.expiry
+        owner_state = "attack" if self.attack_clock.cast_end is not None else "idle"
         cast=resolve_cast_start(self.t,self.ev,frame=frame,phase=action.get("phase","after_tick"),
-            sp=self.gauge.points,owner_state="skill" if active else "born" if frame<self.born else "idle")
+            sp=self.gauge.points,owner_state="skill" if active else "born" if frame<self.born else owner_state)
         if cast["spell_frame"] is None:
             self.log.append(dict(kind="skill_input_rejected",frame=frame,reason=cast["status"],sp=self.gauge.points))
             return
@@ -134,6 +143,7 @@ class EyjaAttacks:
             self.log.append(dict(kind="ordinary_windup_cancelled",frame=frame,target=self.windup["target"]["id"],
                                  scheduled_release=self.windup["release"]))
         self.windup=None
+        self.attack_clock.reset()
         self.pending_more=False
 
     def select_volcano(self,frame,completed):
@@ -156,6 +166,7 @@ class EyjaAttacks:
         rows=self.candidates(frame,self.cells,completed)
         if not rows:
             self.poll=frame+3
+            self.attack_clock.reset()
             return
         enemy=self.world.select(rows,frame,frame_by_target={r["id"]:frame for r in rows} if completed else None)
         dx,dy=enemy["col"]-self.place["col"],enemy["row"]-self.place["row"]
@@ -166,18 +177,12 @@ class EyjaAttacks:
         elif abs(dy)>.2:
             self.face="Back" if dy>0 else "Front"
         enhanced=self.slot==2 and self.gauge.points>=self.gauge.cost
-        if self.slot==2:
-            sample=self.cast["replacement"]
-            clock=dict(action=self.ignition["action"],first_key_seconds=sample["attack_key_seconds"],playback_speed=sample["playback_speed"])
-            release=frame+sample["release"]
-        else:
-            sample=ranged_shot_release(self.t,self.ev,self.normal,attack_frame=frame,attack_interval=self.interval,facing=self.face)
-            clock,release=sample["clock"],sample["release_frame"]
+        release, clock = self.attack_clock.start_shot(frame, self.face, self.normal["_animKey"], self.attack_speed)
         if enhanced:
             self.gauge.points-=self.gauge.cost
             self.recovery=frame+self.cast["first_unblocked_recovery_tick"]
         self.windup=dict(release=release,clock=clock,target=enemy,enhanced=enhanced,face=self.face,sign=self.side)
-        self.poll=frame+self.period
+        self.poll=None
         self.log.append(dict(kind="replacement" if enhanced else "ordinary" if self.slot==2 else "ordinary_attack",
                             frame=frame,target=enemy["id"],sp=self.gauge.points,release_frame=release,
                             first_unblocked_recovery=self.recovery if enhanced else None))
@@ -298,14 +303,16 @@ class EyjaAttacks:
                 self.spell=self.expiry=self.release=None
                 self.pending_more=False
                 self.poll=frame
-            if frame==self.poll:
-                if self.spell is None:
+            if self.spell is None:
+                if frame == self.poll or self.attack_clock.ready(frame, self.attack_speed):
                     self.start_normal(frame)
-                elif frame<self.expiry and not self.pending_more:
-                    self.select_volcano(frame,False)
+            elif frame==self.poll and frame<self.expiry and not self.pending_more:
+                self.select_volcano(frame,False)
         self.advance_shots(frame)
         if self.windup and self.windup["release"]==frame:
             self.normal_release(frame)
+        if self.attack_clock.finish_in_coroutines(frame):
+            self.start_normal(frame,True)
         if self.expiry is not None and frame<self.expiry:
             if frame==self.poll and self.pending_more:
                 self.select_volcano(frame,True)
@@ -326,6 +333,12 @@ def _simulate(tables,request,releases):
         actions[action["frame"]].append(action)
     log=[]
     actor=EyjaAttacks(tables,card,event,world,stream,states,log)
+    purgatory = PurgatoryAura.from_squad(tables, request["squad"])
+    def grant_sp(uid, amount, reason):
+        if uid == EYJA and actor.place is not None:
+            blocked = frame != actor.place["frame"] and frame < actor.recovery
+            log.append(dict(kind="purgatory_sp",frame=frame,source=PURGATORY,target=uid,reason=reason,
+                            requested=amount,**credit_sp(actor.gauge,amount,blocked)))
     units=world.unit_templates
     present={}
     world.present=False
@@ -338,7 +351,7 @@ def _simulate(tables,request,releases):
         field.occupied.discard((place["row"],place["col"]))
         field.free_slots+=field.initial["cards"][uid]["slots"]
         cd=_raw_f32(world.cards[uid]["panel_attributes"]["respawnTime"])
-        field.available_after[uid]=frame+(cd+actor.step-1)//actor.step
+        field.available_after[uid] = frame + redeploy_frames(cd, actor.step)
         if uid==EYJA:
             actor.leave()
 
@@ -375,6 +388,8 @@ def _simulate(tables,request,releases):
                 actor.enter(frame,row)
             else:
                 log.append(dict(kind="ally_deployed",frame=frame,operator_id=uid))
+        if purgatory:
+            purgatory.update({uid:p for uid,(p,_) in present.items()}, grant_sp)
         if actor.place or world.incoming:
             world.receive(frame,states,log)
         if world.incoming:

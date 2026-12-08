@@ -40,12 +40,18 @@ def ordinary_arts_hit(*, attack_raw: int, resistance_raw: int, hp_raw: int, outp
     return _apply_hp(damage,hp_raw)
 
 
-def ordinary_physical_hit(*, attack_raw: int, defense_raw: int, hp_raw: int) -> ArtsHit:
+def ordinary_physical_hit(*, attack_raw: int, defense_raw: int, hp_raw: int, received_scale_raw: int = ONE) -> ArtsHit:
     """Apply an ordinary physical packet, with the same HP and minimum-damage rules."""
     if (any(type(v) is not int or not 0 <= v < SIGN64 for v in (attack_raw, defense_raw, hp_raw))
             or hp_raw <= HP_EPSILON):
         raise ValueError("普通物伤需要非负的攻击和有效防御，以及存活目标的 Q32.32 生命")
-    return _apply_hp(max(mul(attack_raw, MINIMUM_RATIO), attack_raw-defense_raw), hp_raw)
+    return _apply_hp(mul(max(mul(attack_raw, MINIMUM_RATIO), attack_raw-defense_raw), received_scale_raw), hp_raw)
+
+
+def ordinary_true_hit(*, attack_raw, hp_raw, output_scale_raw=ONE, received_scale_raw=ONE):
+    if min(attack_raw, output_scale_raw, received_scale_raw) < 0 or hp_raw <= HP_EPSILON:
+        raise ValueError("真实伤害需要非负攻击力和存活目标")
+    return _apply_hp(mul(mul(attack_raw, output_scale_raw), received_scale_raw), hp_raw)
 
 
 def _apply_hp(damage, hp_raw):

@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
 from arkengine.opening_scene import PinnedTables
 from arkengine.caster_catalog import GALLUS, target_casters
+from arkengine.caster_prts import PAGE_REVISIONS
 from prts_skill_rows import SkillTables, rank_evidence, read_page
 
 OUTPUT = ROOT / "mechanics/caster-prts.json"
@@ -153,11 +154,14 @@ def page_record(uid, unit, tables):
 
 def build():
     tables = PinnedTables()
-    operators = {uid: page_record(uid, unit, tables) for uid, unit in target_casters(tables).items()}
+    operators = {uid: page_record(uid, unit, tables) for uid, unit in target_casters(tables).items()
+                 if uid in PAGE_REVISIONS}
+    if {uid: row["source"]["revision"] for uid, row in operators.items()} != PAGE_REVISIONS:
+        raise ValueError("本地术师页面与已固定的修订版本不符")
     return dict(commit=tables.source["commit"], operators=operators)
 
 
 if __name__ == "__main__":
     document = build()
-    OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     print(len(document["operators"]), "名干员的 PRTS 技能与模组备注已导入")

@@ -1,7 +1,6 @@
 """Lin's branch-specific trait effects from the selected phase and V079 buff graphs."""
 from .fixed import ONE,mul
 from .module_effects import active_board, selected_branch, talent_rows, trait_board
-from .opening_scene import bundle_environment
 from .skill_recovery import RecoveryTimer
 from .volley_damage import _raw_f32
 
@@ -24,8 +23,8 @@ def lin_defense_profile(tables, unit, phase, card):
     part, = (r for r in phase["parts"] if not r["isToken"] and r["target"]=="TRAIT")
     cache = ("lin_physical_trait",part["resKey"])
     if cache not in tables._prefab_data:
-        raw, source = tables.verified_bundle("battle/prefabs/[uc]equips.ab")
-        node = bundle_environment(raw).container[
+        assets, source = tables.battle_bundle("battle/prefabs/[uc]equips.ab")
+        node = assets.container[
             f"dyn/battle/prefabs/[uc]equips/{part['resKey']}.prefab"].deref()
         components = [node.assets_file.objects[r["component"]["m_PathID"]].read_typetree()
                       for r in node.read_typetree()["m_Component"]]

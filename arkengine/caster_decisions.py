@@ -1,4 +1,5 @@
 """Read-only skill choices at a battle dispatch point. The caller owns the battle state."""
+from .caster_catalog import IRIS
 from .caster_special_start import SPECIAL_CONTROLLERS, resolve_special_start
 from .caster_start import resolve_cast_start
 
@@ -78,7 +79,9 @@ def skill_actions(tables,card,evidence,state):
         is_chant = any(c["script"]=="ChantBeforeSkill" and c["active"] and c["enabled"] for c in evidence["skill"]["components"])
         if not is_chant and type(state["sp"]) is int and 0<=state["sp"]<card["skill_row"]["spData"]["spCost"]:
             return stop("sp_not_ready")
-        if f["_trigger"]["m_PathID"] and (not manual or f["_useTriggerInManualMode"]):
+        needs_trigger_target = f["_trigger"]["m_PathID"] and (not manual or f["_useTriggerInManualMode"])
+        # Iris S2 requires an awake, sleep-susceptible target on its attack ability.
+        if needs_trigger_target or (card["operator_id"] == IRIS and card["skill"] == 2):
             if missing("trigger_search_passed"):
                 return stop("needs_selector_result")
             if type(state["trigger_search_passed"]) is not bool:

@@ -1,10 +1,14 @@
 """Successful V079 regular CastSkill start paths, from operation delivery to ability callbacks."""
+from contextvars import ContextVar
+from fractions import Fraction
+
 from .animation_assets import read_skin_actions
 from .baked_mount import single
 from .mystic_timing import fixed_wait_frames
 
 
 CAST_CONTROLLERS = ("CastSkill", "CastSkillWithSuspendable", "CastSkillWithLimitTimes")
+trace_manual_inputs = ContextVar("trace_manual_inputs", default=False)
 
 
 def player_operation_delivery(frame, *, deterministic, submit_phase):
@@ -61,7 +65,11 @@ def resolve_cast_start(tables, evidence, *, frame=0, phase="after_tick", facing=
                   assumptions=["living_owner","no_external_timing_changes","conditions_hold_through_commit",
                                "one_scheduler_resume_per_advancing_tick"])
     def end(status):
-        return dict(report,status=status)
+        if trigger == "MANUAL" and trace_manual_inputs.get():
+            # Keep the receipt on the input frame even when the cast has a windup.
+            report["events"][0].update(operator_id=evidence["operator_id"], trigger=trigger,
+                                       outcome=status, cast_frame=report["cast_frame"])
+        return dict(report, status=status)
 
     if not triggerable:
         return end("rejected_at_trigger_gate")
@@ -109,7 +117,8 @@ def resolve_cast_start(tables, evidence, *, frame=0, phase="after_tick", facing=
                 chant["spell_frame"]=blast["spell_frame"]
                 chant["events"].extend(blast["events"])
                 chant["blast_clock"]=blast
-            return {**report, **chant, "sp_after": None if chant["cast_frame"] is not None else sp}
+            report.update(chant, sp_after=None if chant["cast_frame"] is not None else sp)
+            return end(chant["status"])
         if f["_playSkillBeginAnim"] and begin_eligible:
             if f["_beginAnimValidator"]["m_PathID"]:
                 return end("begin_animation_validator_required")
@@ -138,6 +147,12 @@ def resolve_cast_start(tables, evidence, *, frame=0, phase="after_tick", facing=
     report["abilities"] = [c["script"] for c in roots if c["type"]=="MonoBehaviour" and c is not controller]
     if len(abilities)==1 and abilities[0]["script"]=="ActiveBuffAbility":
         a = abilities[0]["fields"]
+        if evidence["skill_id"] == "skchr_amiya_3":
+            delay = fixed_wait_frames(Fraction(a["_preDelay"])/Fraction(tables.fixed_timestep()))
+            spell = cast + delay - int(phase != "after_tick")
+            report["spell_frame"] = spell
+            events.append(dict(kind="active_buff_spell",frame=spell,buffs=[b["buffKey"] for b in a["_buffs"]]))
+            return end("cast_and_active_buff_spell")
         if not a["_waitForCasting"] or (not a["_waitForAttackEvent"] and not a["_interuptIfTargetDead"] and not a["_preDelay"]):
             spell = cast + int(has_begin or phase=="after_tick")
             report["spell_frame"] = spell

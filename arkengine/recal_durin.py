@@ -1,12 +1,13 @@
 """Durin's ordinary homing arts attack and hit-time magical evasion."""
 from math import hypot
 
+from .animated_attack_clock import RangedAttackClock, projectile_timing
+from .fixed import ONE
 from .attack_range import range_cells
 from .caster_model import _assets
 from .caster_runtime import default_attack
 from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
 from .marcil_deploy import _birth
-from .mystic_timing import fixed_wait_frames
 from .trace_motion import ordinary_trace_step
 
 
@@ -15,6 +16,7 @@ class DurinCombat:
         self.b,self.a=battle,actor
         self.ev=_assets(battle.tables,actor.card)
         self.normal=default_attack(battle.tables,actor.uid)["fields"]
+        self.timer=RangedAttackClock(battle.tables,self.ev,actor.card["panel_attributes"]["baseAttackTime"])
         p=self.ev["projectiles"][self.normal["_projectileKey"]]
         self.speed,={c["fields"]["_speed"] for variant in p.values() for c in variant["components"] if c["script"]=="AdvancedMovement"}
         template=self.ev["templates"]["evade_magic"]["eventToActions"]["ON_TAKE_DAMAGE"][0]
@@ -35,20 +37,25 @@ class DurinCombat:
 
     def objects(self):
         f=self.b.frame
+        if not self.closed:
+            period=self.timer.period(self.b.attack_speed(self.a))
+            self.poll=self.timer.reschedule(f,self.poll,period)
         if not self.closed and f==self.poll:
             targets=self.b.targets(self.a,self.cells)
             if targets:
                 e=targets[0]
-                iv=self.a.card["panel_attributes"]["baseAttackTime"]*100/self.b.attack_speed(self.a)
                 dx,dy=e.col-self.a.col,e.row-self.a.row
                 if abs(dx)>.2:
                     self.sign=1 if dx>0 else -1
                 if abs(dy)>abs(dx)+.25*hypot(dx,dy):
                     self.face="Back" if dy>0 else "Front"
-                clock=ranged_shot_release(self.b.tables,self.ev,self.normal,attack_frame=f,attack_interval=iv,facing=self.face)
+                clock=ranged_shot_release(self.b.tables,self.ev,self.normal,attack_frame=f,attack_interval=period/ONE,facing=self.face)
                 self.pending=e,clock
-                self.poll+=fixed_wait_frames(iv/self.b.dt)
+                timing=projectile_timing(clock,period,self.timer.step)
+                self.timer.start(f,timing)
+                self.poll+=timing.repeat_frames(self.timer.step)
             else:
+                self.timer.reset()
                 self.poll+=3
         remaining=[]
         for e,pos,offset in self.shots:

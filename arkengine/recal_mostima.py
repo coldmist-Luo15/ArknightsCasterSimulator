@@ -1,18 +1,16 @@
 """Mostima S3's attacks, knockback and two auras on the shared Recal battle clock."""
 from math import hypot
 
+from .animated_attack_clock import AnimatedAttackClock, timed_attack
 from .area_caster_skills import MOSTIMA, execute_area_skill
-from .attack_range import circle_in_range, range_cells
-from .baked_mount import single
+from .attack_range import cached_box_contact, range_cells
 from .caster_cast import run_committed_cast
-from .caster_first_spell import attack_key_clock
 from .caster_model import _assets
 from .caster_modules import splash_range_module
 from .caster_start import resolve_cast_start
 from .fixed import ONE
 from .marcil_deploy import _birth
 from .mostima_aura import aura_profile, set_period
-from .mystic_timing import fixed_wait_frames
 from .skill_recovery import _divide, deploy_skill
 from .volley_damage import _raw_f32
 
@@ -34,6 +32,8 @@ class MostimaCombat:
         components = evidence["character"]["components"]
         attacks = [next(c["fields"] for c in components if c["path"] == f"Modes/{mode}/Body/Attack"
                         and c["script"] == "MeleeAttack") for mode in ("Default", "S2")]
+        if any((a["_timeMode"], a["_maxAnimScale"], a["_resetCdStrategy"]) != (0, 1, 1) for a in attacks):
+            raise ValueError("莫斯提马攻击动画或冷却策略已改变")
         self.animations = [a["_animKey"] for a in attacks]
         selector = next(c for c in components if c["id"] == attacks[0]["_selector"]["m_PathID"])
         self.splash = next(c["fields"]["m_Radius"] for c in components
@@ -41,7 +41,7 @@ class MostimaCombat:
         base_range = self.card["base_range"]
         if self.card["module_info"] and self.card["module_info"]["typeIcon"] == "spc-x":
             base_range = tables.read("excel/range_table.json")[splash_range_module(tables, self.card)["range_id"]]
-        self.ranges = [range_cells(shape, actor.place, battle.rows, battle.cols)
+        self.ranges = [frozenset(range_cells(shape, actor.place, battle.rows, battle.cols))
                        for shape in (base_range, self.card["skill_range"] or base_range)]
         self.map_cells = [(r,c) for r in range(battle.rows) for c in range(battle.cols)]
         self.sp_profile = aura_profile(tables, self.card)
@@ -58,7 +58,8 @@ class MostimaCombat:
         self.poll = self.born_end + 1
         self.recover_from = actor.deployed_frame + 1
         self.attack_clocks = {}
-        self.pending = self.cooldown = None
+        self.attack_clock = AnimatedAttackClock(_raw_f32(battle.dt))
+        self.pending = None
         self.mode = self.finish = None
         self.active = self.closed = False
 
@@ -68,7 +69,7 @@ class MostimaCombat:
     def move_multiplier(self, enemy):
         if self.closed or not self.actor.alive:
             return 1.
-        inside = circle_in_range(enemy.row, enemy.col, enemy.radius, self.ranges[self.active], box_query=True)
+        inside = cached_box_contact(enemy.row, enemy.col, enemy.radius, self.ranges[self.active])
         return self.multipliers[inside, self.active]
 
     def sp_bonus(self, ally):
@@ -81,9 +82,10 @@ class MostimaCombat:
         key = (self.active, speed)
         if key not in self.attack_clocks:
             base = self.card["panel_attributes"]["baseAttackTime"]
-            interval = single(single(base + (self.board["base_attack_time"] if self.active else 0))*100/single(speed))
-            delay, _ = attack_key_clock(self.battle.tables, self.evidence, self.face, self.animations[self.active], interval)
-            self.attack_clocks[key] = delay, fixed_wait_frames(single(interval / self.battle.dt))
+            if self.active:
+                base += self.board["base_attack_time"]
+            self.attack_clocks[key] = timed_attack(self.battle.tables, self.evidence, self.face,
+                                                   self.animations[self.active], base, speed, self.attack_clock.step)
         return self.attack_clocks[key]
 
     def _search(self):
@@ -91,13 +93,12 @@ class MostimaCombat:
         rows = self.battle.targets(self.actor, self.ranges[self.active])
         if not rows:
             self.poll = frame + 3
-            self.cooldown = None
+            self.attack_clock.reset()
             return
-        delay, period = self._timing()
-        self.pending = (frame + delay, rows[0], self.active)
-        self.poll = frame + period
-        self.cooldown = (period, frame + delay)
-        self._log("mostima_attack", target=rows[0].id, release_frame=frame+delay, skill_active=self.active)
+        release = self.attack_clock.start(frame, self._timing())
+        self.pending = (release, rows[0], self.active)
+        self.poll = None
+        self._log("mostima_attack", target=rows[0].id, release_frame=release, skill_active=self.active)
 
     def objects(self):
         if self.closed:
@@ -107,14 +108,10 @@ class MostimaCombat:
         set_period(self.gauge.state, _divide(ONE,_raw_f32(rate)) if rate>0 else None, stopped=frame<self.recover_from)
         if frame >= self.recover_from:
             self.gauge.state.advance(self.gauge.step)
-        if self.cooldown and self.poll >= frame:
-            old, release = self.cooldown
-            _, period = self._timing()
-            if old != period:
-                remaining = self.poll - (frame-1)
-                self.poll = max(release+1, frame-1 + (remaining*period+old-1)//old)
-                self.cooldown = period, release
-        if frame == self.poll and frame not in (self.mode, self.finish):
+        if frame in (self.mode, self.finish):
+            return
+        if frame == self.poll or (self.attack_clock.cooldown
+                and self.attack_clock.ready_in_objects(frame, self._timing().cooldown_period)):
             self._search()
 
     def _impact(self, primary, boosted):
@@ -148,11 +145,14 @@ class MostimaCombat:
             if not self.active:
                 self.mode = self.finish = None
             self.poll = frame + 1
-            self.pending = self.cooldown = None
+            self.pending = None
+            self.attack_clock.reset()
         if self.pending and self.pending[0] == frame:
             _, primary, boosted = self.pending
             self.pending = None
             self._impact(primary, boosted)
+        if self.attack_clock.finish_in_coroutines(frame):
+            self._search()
 
     def press(self):
         frame = self.battle.frame
@@ -171,11 +171,13 @@ class MostimaCombat:
         self.finish = cast["cast_frame"] + self.clock["end_frame"]
         self.recover_from = cast["cast_frame"] + self.clock["first_unblocked_recovery_tick"]
         self.poll = self.mode+1
-        self.pending = self.cooldown = None
+        self.pending = None
+        self.attack_clock.reset()
         self._log("skill_pressed", skill=3, mode_frame=self.mode, expire_frame=self.finish)
         return True
 
     def close(self):
         self.active = False
         self.closed = True
-        self.pending = self.cooldown = None
+        self.pending = None
+        self.attack_clock.reset()

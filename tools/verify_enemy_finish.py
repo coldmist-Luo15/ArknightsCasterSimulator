@@ -9,14 +9,14 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from arkengine.opening_scene import PinnedTables, bundle_environment, load_opening_scene
+from arkengine.opening_scene import PackageTables, bundle_environment, load_opening_scene
 from arkengine.skill_assets import _script_classes
 from tools.verify_mystic_rounding import LIB, DIGEST
 from tools.v079_instructions import check_sites
 
 
 def stage_prefabs():
-    tables = PinnedTables()
+    tables = PackageTables()
     scene = load_opening_scene(stage_id="act28side_ex07", tables=tables)
     scripts = _script_classes(tables)
     reviewed = {}

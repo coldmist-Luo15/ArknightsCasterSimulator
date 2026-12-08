@@ -2,6 +2,7 @@
 from itertools import product
 from math import ceil
 from copy import copy
+from .animated_attack_clock import attack_interval, projectile_timing, timing_from_release
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .caster_cast import _after_spell_clock, run_committed_cast
@@ -268,10 +269,10 @@ def _first_skill(tables,card,event,world,evidence,bb,states,cells,radii,pen):
             special["_selectTargetTiming"]!=0 or not special["_alwaysIncludeTarget"]):
         raise ValueError("但为求索的双目标选择或单弹标记配置发生变化")
     panel=card["panel_attributes"]
-    interval=single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]))
-    period=fixed_wait_frames(single(interval/tables.fixed_timestep()))
+    raw_period=attack_interval(panel["baseAttackTime"],panel["attackSpeed"])
+    interval=raw_period/ONE
     gauge,_=deploy_skill(tables,card,start)
-    shot_clock=run_committed_cast(tables,evidence,horizon=period+3,facing=face,
+    shot_clock=run_committed_cast(tables,evidence,horizon=raw_period//gauge.step+4,facing=face,
                                   effective_attack_interval=interval)["replacement"]
     if shot_clock["wait_for_projectile_invalid"]:
         raise ValueError("求索改为等待弹体失效才结算技力阻回")
@@ -318,6 +319,7 @@ def _first_skill(tables,card,event,world,evidence,bb,states,cells,radii,pen):
                 for enemy in chosen:
                     shot=moving_ranged_shot(tables,evidence,attack,event,wave,enemy,frame=frame,interval=interval,
                                             mode_path=None,through=end)
+                    period=projectile_timing(shot,raw_period,gauge.step).repeat_frames(gauge.step)
                     if shot["reach_frame"] is not None and shot["reach_frame"]>=search+period:
                         return dict(stop="concurrent_shots_may_change_receiver_motion",through_frame=frame,events=log)
                     release=shot["release_frame"]
@@ -402,10 +404,13 @@ def _barrage(tables,card,event,world,evidence,bb,states,cells,radii,pen,stream,m
         raise ValueError("九连发的逐发索敌、蓄力及浮空弹配置发生变化")
     dt=tables.fixed_timestep()
     step=int(dt*ONE)
-    period=fixed_wait_frames(single(single(card["panel_attributes"]["baseAttackTime"])/dt))
+    panel=card["panel_attributes"]
+    raw_period=attack_interval(panel["baseAttackTime"],panel["attackSpeed"])
     pre=fixed_wait_frames(single(atk["_preDelay"]/dt))
     gap=fixed_wait_frames(single(atk["_triggerDelta"]/dt))
     count=1+atk["_additionalTimes"]
+    last_release=pre-1+(count-1)*gap
+    period=timing_from_release(raw_period,step,last_release,single(raw_period/ONE)).repeat_frames(step)
     parts=evidence["projectiles"][atk["_projectileKey"]]["logic"]["components"]
     movement,=(p["fields"] for p in parts if p["script"]=="AdvancedMovement")
     if movement["_delayAfterReached"] or any(p["script"]=="HitBehaviour" for p in parts):

@@ -11,6 +11,7 @@ from .caster_ranges import skill_range_cells
 from .caster_start import resolve_cast_start
 from .damage import HP_EPSILON,ordinary_arts_hit
 from .fixed import ONE,mul
+from .animated_attack_clock import attack_interval_raw, timing_from_release
 from .mystic_timing import fixed_wait_frames
 from .marcil_deploy import _birth
 from .skill_recovery import deploy_skill
@@ -66,7 +67,7 @@ def charge_schedule(tables,evidence,event,board,start,ready,step):
                 first_search_frame=first_idle,target_entry_frame=entry,accepted_attack_frame=attack)
 
 
-def aphris_magazine_profile(tables,card,evidence,place,*,ordinary=False):
+def beam_attack_profile(tables,card,evidence,place,*,ordinary=False):
     down=place["direction"]=="DOWN"
     view="Back" if place["direction"]=="UP" else "Front"
     mode="Default" if ordinary else ("Sk3_Down" if down else "Sk3")
@@ -79,7 +80,9 @@ def aphris_magazine_profile(tables,card,evidence,place,*,ordinary=False):
     scale=1 if ordinary else board["attack@"+a["_atkScaleKey"]]
     panel=card["panel_attributes"]
     attack=mul(_raw_f32(panel["atk"]),ONE+(0 if ordinary else _raw_f32(board["atk"])))
-    interval=single(single(single(panel["baseAttackTime"])+(0 if ordinary else single(board["base_attack_time"])))*100/single(panel["attackSpeed"]))
+    base=_raw_f32(panel["baseAttackTime"])+(0 if ordinary else _raw_f32(board["base_attack_time"]))
+    raw_period=attack_interval_raw(base,_raw_f32(panel["attackSpeed"]))
+    interval=single(raw_period/ONE)
     dt=tables.fixed_timestep()
     key=a["_downAnimKey"] if down and a["_downAnimKey"] else a["_animKey"]
     skin=read_skin_actions(tables,"chararts/"+card["operator_id"]+".ab","defaultskin",(key,),front_only=[key] if down else ())
@@ -89,13 +92,17 @@ def aphris_magazine_profile(tables,card,evidence,place,*,ordinary=False):
     anim_scale=min(a["_maxAnimScale"],max(single(.1),single(interval/anim["duration"])))
     baked=sample_clip_events(evidence["animations"],view,anim["clip"],playback_speed=single(1/anim_scale),timestep=dt)
     sample,=(k["clip_tick"] for k in baked if k["event"]=="OnAttack")
-    period=fixed_wait_frames(single(interval/dt))
-    # OBJECTS starts the main attack before the fixed coroutine update. The attack
-    # has no additional bent segments. Its post-delay is the remaining clip budget.
-    tail=_after_spell_clock(sample,single(anim["duration"]*anim_scale),int(dt*ONE),same_frame_resume=True)["end"]
-    if tail>=period:
-        raise ValueError("下一轮攻击的就绪与上一轮后摇发生重叠，需重新核对索敌时相")
-    return board,view,attack,scale,sample,period,tail
+    step=int(dt*ONE)
+    cast_seconds=single(anim["duration"]*anim_scale)
+    timing=timing_from_release(raw_period,step,sample,cast_seconds)
+    # Aphris consumes its ammunition at the beam coroutine's own cast-end callback.
+    tail=_after_spell_clock(sample,cast_seconds,step,same_frame_resume=True)["end"]
+    return board,view,attack,scale,timing,tail
+
+
+def aphris_magazine_profile(tables,card,evidence,place,*,ordinary=False):
+    board,view,attack,scale,timing,tail=beam_attack_profile(tables,card,evidence,place,ordinary=ordinary)
+    return board,view,attack,scale,timing.hit_delay,timing.repeat_frames(int(tables.fixed_timestep()*ONE)),tail
 
 
 def relay_beam_hit(board, attack, hp, resistance, extensions, *, ordinary=False):

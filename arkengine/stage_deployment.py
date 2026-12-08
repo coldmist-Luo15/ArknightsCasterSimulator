@@ -1,7 +1,9 @@
 """Player card stock, deployment slots and the natural cost clock on a live stage."""
 from collections import defaultdict
 
+from .deployment import redeploy_frames
 from .fixed import ONE
+from .input_readiness import stage_readiness
 from .volley_damage import _raw_f32
 from .natural_cost import NaturalCostClock
 from .opening_cards import tile_permits_card
@@ -34,14 +36,14 @@ class DeploymentField:
         count=self.deploy_counts.get(uid,0)
         return self.initial["cards"][uid]["cost"]*(2+min(2,count))//2
 
-    def place_operator(self,placement,extra_occupied=()):
+    def placement_rejection(self,placement,frame,extra_occupied=(),*,allow_overlap=False):
         uid=placement["operator_id"]
         card=self.initial["cards"][uid]
         cell=placement["row"],placement["col"]
         cost=self.deployment_cost(uid)
-        if placement["frame"]<self.available_after.get(uid,0):
+        if frame<self.available_after.get(uid,0):
             return "redeploy_cooldown"
-        if cell in self.occupied or cell in extra_occupied:
+        if (cell in self.occupied and not allow_overlap) or cell in extra_occupied:
             return "tile_occupied"
         if cost>self.dp:
             return "insufficient_cost"
@@ -54,10 +56,18 @@ class DeploymentField:
                 {"row":cell[0],"col":cell[1]} in (self.scene.level["tilesDisallowToLocate"] or ()) or
                 not tile_permits_card(card,self.scene.tile(*cell))):
             return "illegal_tile"
+        return None
+
+    def place_operator(self,placement,extra_occupied=(),*,allow_overlap=False):
+        reason = self.placement_rejection(placement, placement["frame"], extra_occupied, allow_overlap=allow_overlap)
+        if reason:
+            return reason
+        uid = placement["operator_id"]
+        cell = placement["row"], placement["col"]
         self.occupied.add(cell)
+        self.free_slots-=self.initial["cards"][uid]["slots"]
+        self.dp-=self.deployment_cost(uid)
         self.deploy_counts[uid]=self.deploy_counts.get(uid,0)+1
-        self.free_slots-=card["slots"]
-        self.dp-=cost
         return None
 
 
@@ -72,36 +82,59 @@ class RangedReentries:
     def __init__(self,tables,stage,world,request,first):
         self.world=world
         self.uid=world.operator
+        self.manual_operators={self.uid}
         self.first=first
         self.orders=defaultdict(list)
         self.paid={}
         self.placed={}
         self.field=DeploymentField(tables,stage,world.scene)
         self.step=int(tables.fixed_timestep()*ONE)
-        self.cooldowns={uid:(_raw_f32(c["panel_attributes"]["respawnTime"])+self.step-1)//self.step for uid,c in world.cards.items()}
+        self.cooldowns = {uid: redeploy_frames(_raw_f32(card["panel_attributes"]["respawnTime"]), self.step)
+                          for uid, card in world.cards.items()}
         for a in request["actions"]:
             self.orders[a["frame"]].append(a)
         self.last=-1
 
-    def advance(self,frame,log):
+    def observe_deployments(self, frame, trace, overlap_at):
+        for key, action in trace.deployments.items():
+            uid = key[0]
+            if uid in self.field.initial["cards"]:
+                overlap = overlap_at(action) if overlap_at else None
+                available = uid not in self.placed and self.field.placement_rejection(
+                    action, frame, allow_overlap=overlap is not None) is None
+                trace.observe(key, frame, available)
+
+    def advance(self,frame,log,*,overlap_at=None,replace=None):
         deployed=None
         field=self.field
+        trace = stage_readiness.get()
         while self.last<frame:
             self.last+=1
             f=self.last
             field.before_objects(f)
-            for a in self.orders.get(f,()):
+            if trace is not None:
+                self.observe_deployments(f, trace, overlap_at)
+            for order, a in enumerate(self.orders.get(f,())):
+                if trace is not None:
+                    trace.cost_bars[f, a["operator_id"], a.get("kind", "deploy")] = field.timer.bar(field.dp, field.cap)
+                if order and trace is not None:
+                    self.observe_deployments(f, trace, overlap_at)
                 uid=a["operator_id"]
-                if a.get("kind","deploy")=="withdraw" and uid!=self.uid and uid in self.placed:
+                if a.get("kind","deploy")=="withdraw" and uid not in self.manual_operators and uid in self.placed:
                     self.leave(f,uid,manual=True)
                 if a.get("kind","deploy")!="deploy":
                     continue
+                if trace is not None:
+                    trace.record(f, uid, "deploy", (uid, a["row"], a["col"]), "deployable_since")
                 price=field.deployment_cost(uid)
-                reason="already_deployed" if uid in self.placed else field.place_operator(a)
+                overlap = overlap_at(a) if overlap_at else None
+                reason="already_deployed" if uid in self.placed else field.place_operator(a,allow_overlap=overlap is not None)
                 if reason:
                     if f>self.first and uid==self.uid:
                         log.append(dict(kind="deploy_rejected",frame=f,reason=reason,operator_id=uid))
                     continue
+                if overlap is not None:
+                    replace(f, overlap, uid)
                 self.placed[uid],self.paid[uid]=a,price
                 if uid==self.uid and f>self.first:
                     w=self.world

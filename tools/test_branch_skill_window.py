@@ -172,7 +172,7 @@ class BranchWindowTest(unittest.TestCase):
     def test_goldenglow_stage_dispatches_and_reuses_funnels(self):
         from unittest.mock import patch
         from arkengine.caster_stage import run_caster_stage
-        from arkengine.ranged_stage import load_ranged_wave
+        from arkengine.continuous_ranged import ranged_enemy_stats
 
         scene = json.loads((ROOT / "examples/S3-6-hoolheyak-s2-x.json").read_bytes())
         uid = "char_377_gdglow"
@@ -189,16 +189,14 @@ class BranchWindowTest(unittest.TestCase):
         self.assertEqual(next(e["frame"] for e in s1 if e["kind"]=="ordinary_funnel_hit"),1532)
 
         def durable(*args, **kwargs):
-            result = load_ranged_wave(*args, **kwargs)
-            for row in result[-1].stats.values():
-                row["hp"] = 50000
-            return result
+            return dict(ranged_enemy_stats(*args, **kwargs), hp=50000)
 
-        with patch("arkengine.ranged_stage.load_ranged_wave",side_effect=durable):
+        with patch("arkengine.continuous_ranged.ranged_enemy_stats",side_effect=durable):
             s3 = run(3,1150,1550)
         released = [e for e in s3 if e["kind"]=="drone_release"]
         self.assertEqual([e["frame"] for e in released[:3]],[1152]*3)
-        self.assertEqual([e["scale"] for e in s3 if e["kind"]=="drone_hit"][:6],[.35]*3+[.5]*3)
+        self.assertEqual([(e["frame"],e["scale"]) for e in s3 if e["kind"]=="drone_hit"][:6],
+                         [(1153,.35)]*3+[(1192,.5)]*3)
         boom = next(e for e in s3 if e["kind"]=="drone_explosion_emitted")
         self.assertEqual((boom["frame"],boom["stop"],boom["rearm"]),(1387,1397,1424))
         rejoined = next(e for e in released[3:] if e["unit"]==boom["unit"])

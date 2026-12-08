@@ -37,16 +37,34 @@ def first_leg_priority(tables, scene, card, spawned, history):
     return remaining_route_priority(scene, spawned, history)
 
 
+class _RoutePriority:
+    """Rebuild the derived route caches against the restored scene and history."""
+    def __init__(self, scene, spawned, history, additional_base_taunt, hold_cache=None):
+        self.args = (scene, spawned, history, tuple(additional_base_taunt), [] if hold_cache is None else hold_cache)
+        self.select = _route_selector(*self.args)
+
+    def __call__(self, *args, **kwargs):
+        return self.select(*args, **kwargs)
+
+    def __reduce__(self):
+        return type(self), self.args
+
+
 def remaining_route_priority(scene, spawned, history, *, additional_base_taunt=()):
+    return _RoutePriority(scene, spawned, history, additional_base_taunt)
+
+
+def _route_selector(scene, spawned, history, additional_base_taunt, hold_cache):
     """The caller has verified a HATRED_DES selector without a higher-priority filter."""
     @lru_cache(maxsize=None)
     def route_legs(enemy, route_index):
         route = compile_route(scene, route_index, enemy)
         return _distance_legs(scene, route)
 
-    @lru_cache(maxsize=1)
     def holds():
-        return _stationary_intervals(history)
+        if not hold_cache:
+            hold_cache.append(_stationary_intervals(history))
+        return hold_cache[0]
 
     def select(targets, frame, *, frame_by_target=None, nearest_tie=False, distance_samples=False):
         if frame_by_target is None and not nearest_tie and not distance_samples:

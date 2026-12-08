@@ -2,15 +2,13 @@
 from collections import defaultdict
 
 from .attack_range import circle_in_range,range_cells
-from .baked_mount import single
-from .caster_first_spell import _selected_clip
-from .caster_prefabs import caster_prefab_evidence,sample_clip_events
+from .animated_attack_clock import timed_attack
+from .caster_prefabs import caster_prefab_evidence
 from .damage import HP_EPSILON
 from .fixed import ONE
 from .marcil_blast import run_marcil_blast
 from .marcil_deploy import ordinary_splash,run_marcil_deploy
 from .marcil_mana import _blast_payments
-from .mystic_timing import fixed_wait_frames
 from .ranged_stage import prepare_ranged_stage
 from .stage_channel import object_position_frame
 from .volley_damage import _raw_f32
@@ -131,10 +129,7 @@ def run_marcil_stage(tables,request):
     hp={x["id"]:x["hp_q32"] for x in args["targets"]}
     params={x["id"]:x for x in args["targets"]}
     ordinary=[]
-    dt=tables.fixed_timestep()
     stats=card["panel_attributes"]
-    interval=single(single(stats["baseAttackTime"])*100/single(stats["attackSpeed"]))
-    duration=fixed_wait_frames(single(interval/dt))
     cells=range_cells(card["base_range"],dep,args["rows"],args["cols"])
 
     def ordinary_attacks(first,through,mana):
@@ -146,12 +141,8 @@ def run_marcil_stage(tables,request):
         if len(branches)!=2 or any((a["_animKey"],a["_timeMode"],a["_maxAnimScale"],a["_waitForAttackEvent"],
                                    a["_preDelay"],a["_interuptIfTargetDead"])!=("Attack",0,1,1,0,0) for a in branches):
             raise ValueError("玛露西尔的普攻动作或时钟发生变化")
-        clip,_=_selected_clip(tables,spec,"Attack",event["view"])
-        scale=max(single(.1),min(1,single(interval/single(clip["duration"]))))
-        sample,=sample_clip_events(spec["animations"],event["view"],clip["clip"],playback_speed=single(1/scale),timestep=dt)
-        if clip["loop"] or sample["event"]!="OnAttack":
-            raise ValueError("玛露西尔普攻需要一条已核对的 OnAttack 动作")
-        cast_ticks=max(duration,fixed_wait_frames(single(single(clip["duration"])*scale/dt)))
+        timing=timed_attack(tables,spec,event["view"],"Attack",stats["baseAttackTime"],stats["attackSpeed"],step)
+        cast_ticks=timing.repeat_frames(step)
         search=first
         while search<=through:
             if world.settle_exits(search,lambda key:hp[key]>HP_EPSILON) is not None:
@@ -176,7 +167,7 @@ def run_marcil_stage(tables,request):
                 target=ranked["target"]
             center=world.positions[options[target]][target]
             ordinary.append(dict(kind="ordinary_attack_start",frame=search,id=target,mana=mana))
-            impact=search+sample["clip_tick"]
+            impact=search+timing.hit_delay
             if impact>through or world.settle_exits(impact,lambda key:hp[key]>HP_EPSILON) is not None:
                 return
             present={}

@@ -3,7 +3,6 @@
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .caster_equipment_traits import _trait_values
-from .caster_cast import _after_spell_clock
 from .caster_prefabs import caster_prefab_evidence
 from .caster_opening import deploy_to_first_cast
 from .damage import HP_EPSILON, ordinary_arts_hit
@@ -11,11 +10,10 @@ from .elemental_casters import NYMPH, _board
 from .elemental_projectiles import stationary_ranged_shot
 from .enemy_elements import EnemyElements
 from .fixed import ONE, mul
-from .mode_replay import _AttackCooldown
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing
 from .mystic_timing import fixed_wait_frames
 from .nymph_impact import apply_s3_hit, s3_damage_scales
 from .nymph_soul import SoulOnTarget, SoulRules
-from .skill_recovery import READY_EPSILON, _divide
 from .volley_damage import _raw_f32
 
 
@@ -45,8 +43,6 @@ def run_nymph_mode(tables,card,event):
     s3_scales = s3_damage_scales(f,bb) if slot == 3 else None
     panel = card["panel_attributes"]
     base_speed = panel["attackSpeed"]+bb.get("attack_speed",0)
-    interval = single(single(panel["baseAttackTime"])*100/single(base_speed))
-    period = fixed_wait_frames(single(interval/dt))
     state = EnemyElements.from_scene_enemy(tables,enemy)
     # S1 retains the idle FSM. Its first idle search is one tick after leaving BORN,
     # then every third tick. This scene places its manual input one tick before a search.
@@ -111,24 +107,25 @@ def run_nymph_mode(tables,card,event):
         raise ValueError("队友元素积累需在技能有效帧内")
     shot_cache={}
     next_hit=next_release=None
-    cooldown=None
+    cooldown=AnimatedAttackClock(step)
     cast_end=None
 
     def current_speed():
         return base_speed+(talent["attack_speed"] if threshold is not None and talent_stacks>=threshold else 0)
 
     def attack_time(speed):
-        return _divide(_raw_f32(panel["baseAttackTime"])*100,_raw_f32(speed))
+        return attack_interval(panel["baseAttackTime"],speed)
 
     def shot_for(speed):
         if speed not in shot_cache:
-            seconds=single(single(panel["baseAttackTime"])*100/single(speed))
-            cycle=fixed_wait_frames(single(seconds/dt))
-            sample=stationary_ranged_shot(tables,ev,f,attack_frame=0,attack_interval=seconds,placement=place,
-                enemy=enemy,facing=face,round_position=event["round_position"],mode_path=f"Modes/S{slot}",max_flight_ticks=cycle)
+            raw=attack_time(speed)
+            sample=stationary_ranged_shot(tables,ev,f,attack_frame=0,attack_interval=raw/ONE,placement=place,
+                enemy=enemy,facing=face,round_position=event["round_position"],mode_path=f"Modes/S{slot}",max_flight_ticks=raw//step+3)
+            timing=projectile_timing(sample,raw,step)
+            cycle=timing.repeat_frames(step)
             if sample["reach_frame"]>=cycle:
                 raise ValueError("该目标的飞行期超出已核对的单次攻击窗口")
-            shot_cache[speed]=cycle,sample
+            shot_cache[speed]=timing,sample
         return shot_cache[speed]
 
     def gain_stack(frame):
@@ -139,17 +136,16 @@ def run_nymph_mode(tables,card,event):
         if speed==old_speed:
             return
         log=dict(kind="talent_attack_speed",frame=frame,stacks=talent_stacks,attack_speed=speed)
-        if cooldown is not None:
-            before=cooldown.remaining_at(frame,step)
-            cooldown.change_period(frame,step,attack_time(speed))
-            after=cooldown.remaining
-            ready=frame+max(0,(after-READY_EPSILON+step)//step)
-            attack_frame=max(attack_frame if frame>=cast_end else frame+1,cast_end,ready)
+        if cooldown.cooldown is not None:
+            before=cooldown.cooldown.remaining_at(frame,step)
+            attack_frame=cooldown.next_ready_frame(frame+1,attack_time(speed))
+            after=cooldown.cooldown.remaining
             log.update(cooldown_before_q32=before,cooldown_after_q32=after,active_cast_end=cast_end)
         logs.append(log)
 
     stop = "horizon"
-    _,shot=shot_for(current_speed())
+    first_timing,shot=shot_for(current_speed())
+    period=first_timing.repeat_frames(step)
     for frame in range(mode,min(end,close)+1):
         if frame==close:
             stop = "skill_end_boundary"
@@ -168,12 +164,12 @@ def run_nymph_mode(tables,card,event):
                 gain_stack(frame)
         if frame==attack_frame:
             speed=current_speed()
-            cycle,shot=shot_for(speed)
+            timing,shot=shot_for(speed)
             next_release,next_hit=frame+shot["release_frame"],frame+shot["reach_frame"]
-            cast_end=frame+_after_spell_clock(shot["release_frame"],shot["clock"]["cached_duration_seconds"],step)["end"]
-            cooldown=_AttackCooldown(frame,attack_time(speed))
+            cast_end=frame+timing.end_delay
+            cooldown.start(frame,timing)
             logs.append(dict(kind="attack_start",frame=frame,attack_speed=speed,latched_end=cast_end))
-            attack_frame=frame+cycle
+            attack_frame=frame+timing.repeat_frames(step)
         if frame==next_release:
             logs.append(dict(kind="projectile_release",frame=frame,baked_event_frame=frame-1,projectile=projectile))
         if frame==next_hit:

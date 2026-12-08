@@ -163,7 +163,8 @@ def _dusk(slot, board, evidence, event):
         if _flag(event,"has_freeling"):
             return dict(refresh_lifetime_seconds=25, heal_ratio_of_max_hp=1, ignore_healing_block=True,
                         reset_shield=False)
-        return dict(summon="token_10015_dusk_drgn" if _flag(event,"can_deploy_ground") else None)
+        token, = evidence["tokens"]
+        return dict(summon=token if _flag(event,"can_deploy_ground") else None)
     if kind == "select" and slot == 3:
         # Candidates arrive in ordinary taunt/hatred order within each priority tier.
         rows = sorted(_targets(event),key=lambda row:_flag(row,"blocked"))
@@ -350,6 +351,14 @@ def execute_area_skill(tables, loadout, event):
             evidence["selected_trait"] = trait_board({"trait":unit["trait"] or {"candidates":[]}},phase,loadout)
     board = {b["key"]:b["value"] for b in evidence["skill_blackboard"]}
     result = HANDLERS[uid](slot,board,evidence,event)
+    if uid == DUSK and result.get("summon"):
+        from .animated_attack_clock import single_spine_melee_timing
+        token = result["summon"]
+        unit = tables.read("excel/character_table.json")[token]
+        stats = unit["phases"][loadout["elite"]]["attributesKeyFrames"][-1]["data"]
+        clock,_ = single_spine_melee_timing(tables,token,evidence["tokens"][token],stats)
+        result["attack_timing"] = dict(hit_delay_frames=clock.hit_delay,
+                                       repeat_frames=clock.repeat_frames(int(tables.fixed_timestep()*ONE)))
     return dict(frame=frame,kind=event["kind"],operator_id=uid,skill_id=evidence["skill_id"],
                 module_id=loadout["module"],module_level=loadout["module_level"],result=result,
                 prts_revision=PRTS_REVISIONS[uid], scope="single_accepted_effect_callback")

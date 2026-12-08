@@ -88,7 +88,7 @@ class BlockingTests(unittest.TestCase):
                 blocker=dict(position=[2,3],capacity=1,mode="WALK",first_search_frame=100,withdraw_frame=withdraw)
                 result=execute_caster_event(self.tables,card,dict(event,blocker=blocker))
                 events=result["events"]
-                self.assertEqual((result["status"],result["cycle_ticks"]),("horizon",54))
+                self.assertEqual((result["status"],result["cycle_ticks"]),("horizon",55))
                 volley=[e for e in events if e["kind"]=="projectile_release" and e["frame"]==122]
                 self.assertEqual([e["mount"] for e in volley],[2,5,6,8,9])
                 self.assertTrue(all(e["blocked"] and e["target"]=="blocked" for e in volley))
@@ -147,10 +147,10 @@ class BlockingTests(unittest.TestCase):
                 blocker=dict(position=[1,3],capacity=3,mode="WALK",first_search_frame=search)
                 result=run_caster_stage(self.tables,dict(request,end_frame=1890,blocker=blocker))
                 priority=next(e for e in result["events"] if e["kind"]=="route_priority")
-                self.assertEqual((priority["frame"],priority["target"]),(1862,winner))
+                self.assertEqual((priority["frame"],priority["target"]),(1864,winner))
                 contenders=priority["rank_by_target"]
                 self.assertEqual(len(contenders),2)
-                release=next(e for e in result["events"] if e["kind"]=="projectile_release" and e["frame"]>1862)
+                release=next(e for e in result["events"] if e["kind"]=="projectile_release" and e["frame"]>priority["frame"])
                 self.assertEqual(release["target"],winner)
 
     def test_water_mode_shares_partial_storage_recovers_and_restores_normal_shots(self):

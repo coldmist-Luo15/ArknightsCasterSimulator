@@ -11,7 +11,7 @@ from tools.verify_caster_special_start import META,META_SHA
 from tools.v079_instructions import check_sites
 from arkengine.caster_prefabs import caster_prefab_evidence
 from arkengine.forced_motion import _plain_tile_without_box,enemy_push_profile
-from arkengine.opening_scene import PinnedTables,bundle_environment
+from arkengine.opening_scene import PackageTables,bundle_environment
 
 
 def verify():
@@ -98,7 +98,7 @@ def verify():
     assert struct.unpack_from("<Q",image,0xccd2db8+8*((token&0xffffff)-1))[0]==0x2b04154
     assert struct.unpack_from("<II",image,0xa7b5338)==(226864,207358)
     assert ptr(0xc6f03b0+8*207358)==0x6617b04
-    tables=PinnedTables()
+    tables=PackageTables()
     evidence=caster_prefab_evidence(tables,"char_4046_ebnhlz",2)
     token_id,=evidence["tokens"]
     token=tables.read("excel/character_table.json")[token_id]

@@ -11,12 +11,12 @@ from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from arkengine.opening_scene import PinnedTables, bundle_environment
+from arkengine.opening_scene import PackageTables, bundle_environment
 from tools.verify_mystic_rounding import DIGEST, LIB
 
 
 def configuration():
-    tables = PinnedTables()
+    tables = PackageTables()
     unit = "char_4046_ebnhlz"
     skill = tables.read("excel/character_table.json")[unit]["skills"][2]["skillId"]
     level = tables.read("excel/skill_table.json")[skill]["levels"][-1]

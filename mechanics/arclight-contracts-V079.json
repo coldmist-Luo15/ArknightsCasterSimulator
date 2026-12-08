@@ -1,0 +1,1966 @@
+{
+  "stage": "crisis_v2_04-01",
+  "dimensions": [
+    "战略",
+    "技巧",
+    "调遣",
+    "应变",
+    "洞察",
+    "筹划"
+  ],
+  "packs": [
+    {
+      "id": "pack_1",
+      "name": "恶敌",
+      "bonus": 10,
+      "dimension": "战略",
+      "daily": false
+    },
+    {
+      "id": "pack_2",
+      "name": "衰退",
+      "bonus": 10,
+      "dimension": "应变",
+      "daily": false
+    },
+    {
+      "id": "pack_3",
+      "name": "缺失",
+      "bonus": 10,
+      "dimension": "调遣",
+      "daily": false
+    },
+    {
+      "id": "pack_4",
+      "name": "光刃",
+      "bonus": 5,
+      "dimension": "技巧",
+      "daily": false
+    },
+    {
+      "id": "pack_5",
+      "name": "合金",
+      "bonus": 5,
+      "dimension": "技巧",
+      "daily": false
+    },
+    {
+      "id": "pack_6",
+      "name": "钢甲",
+      "bonus": 5,
+      "dimension": "技巧",
+      "daily": false
+    },
+    {
+      "id": "pack_7",
+      "name": "过热激光",
+      "bonus": 5,
+      "dimension": "技巧",
+      "daily": false
+    },
+    {
+      "id": "pack_8",
+      "name": "约束",
+      "bonus": 10,
+      "dimension": "洞察",
+      "daily": false
+    },
+    {
+      "id": "pack_9",
+      "name": "应变",
+      "bonus": 0,
+      "dimension": null,
+      "daily": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node_0",
+      "type": "START",
+      "position": [
+        60,
+        -300
+      ]
+    },
+    {
+      "id": "node_1",
+      "type": "NORMAL",
+      "position": [
+        255,
+        -300
+      ],
+      "pack": "pack_1",
+      "rune": "enemy_atk_2",
+      "name": "源石环境：刺激II",
+      "dimension": "战略",
+      "score": 30,
+      "description": "所有敌人的攻击力+60%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "atk": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_4",
+      "type": "NORMAL",
+      "position": [
+        345,
+        -225
+      ],
+      "pack": "pack_1",
+      "rune": "enemy_physical_reduction_2",
+      "name": "源石环境：硬化II",
+      "dimension": "战略",
+      "score": 15,
+      "description": "所有敌人受到的物理伤害-35%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "enemy_damage_scale[phy][additive]",
+            "damage_scale": -0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_6",
+      "type": "NORMAL",
+      "position": [
+        345,
+        -375
+      ],
+      "pack": "pack_1",
+      "rune": "enemy_magical_reduction_2",
+      "name": "源石环境：干扰II",
+      "dimension": "战略",
+      "score": 15,
+      "description": "所有敌人受到的法术伤害-35%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "enemy_damage_scale[mag][additive]",
+            "damage_scale": -0.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_5",
+      "type": "NORMAL",
+      "position": [
+        255,
+        -375
+      ],
+      "pack": "pack_1",
+      "rune": "enemy_magical_reduction_1",
+      "name": "源石环境：干扰I",
+      "dimension": "战略",
+      "score": 10,
+      "description": "所有敌人受到的法术伤害-25%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "enemy_damage_scale[mag][additive]",
+            "damage_scale": -0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_3",
+      "type": "NORMAL",
+      "position": [
+        255,
+        -225
+      ],
+      "pack": "pack_1",
+      "rune": "enemy_physical_reduction_1",
+      "name": "源石环境：硬化I",
+      "dimension": "战略",
+      "score": 10,
+      "description": "所有敌人受到的物理伤害-25%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "enemy_damage_scale[phy][additive]",
+            "damage_scale": -0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_2",
+      "type": "NORMAL",
+      "position": [
+        165,
+        -300
+      ],
+      "pack": "pack_1",
+      "rune": "enemy_atk_1",
+      "name": "源石环境：刺激I",
+      "dimension": "战略",
+      "score": 20,
+      "description": "所有敌人的攻击力+40%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "atk": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "keypoint_1",
+      "type": "KEYPOINT",
+      "position": [
+        345,
+        -300
+      ],
+      "pack": "pack_1",
+      "name": "阵眼任务：进阶作战",
+      "unlock_at": 300
+    },
+    {
+      "id": "node_7",
+      "type": "START",
+      "position": [
+        60,
+        -615
+      ]
+    },
+    {
+      "id": "reward_1",
+      "type": "TREASURE",
+      "position": [
+        795,
+        -315
+      ],
+      "name": "晶块陈列室：不对等作战",
+      "reward_requires": [
+        "恶敌",
+        "衰退"
+      ]
+    },
+    {
+      "id": "node_8",
+      "type": "NORMAL",
+      "position": [
+        165,
+        -615
+      ],
+      "pack": "pack_2",
+      "rune": "gx_char_attackspeed_1",
+      "name": "环境：阻力I",
+      "dimension": "应变",
+      "score": 15,
+      "description": "所有我方单位的攻击速度-20",
+      "effects": [
+        {
+          "key": "char_attribute_add",
+          "board": {
+            "attack_speed": -20
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_9",
+      "type": "NORMAL",
+      "position": [
+        255,
+        -615
+      ],
+      "pack": "pack_2",
+      "rune": "gx_char_attackspeed_2",
+      "name": "环境：阻力II",
+      "dimension": "应变",
+      "score": 25,
+      "description": "所有我方单位的攻击速度-30",
+      "effects": [
+        {
+          "key": "char_attribute_add",
+          "board": {
+            "attack_speed": -30
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_10",
+      "type": "NORMAL",
+      "position": [
+        255,
+        -540
+      ],
+      "pack": "pack_2",
+      "rune": "char_lowland_attribute_mul_1",
+      "name": "环境：萎缩I",
+      "dimension": "应变",
+      "score": 10,
+      "description": "所有我方单位部署在地面后最大生命值-20%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "max_hp": -0.2,
+            "key": "attr_common_global_buff[all_ally]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_11",
+      "type": "NORMAL",
+      "position": [
+        345,
+        -540
+      ],
+      "pack": "pack_2",
+      "rune": "char_lowland_attribute_mul_2",
+      "name": "环境：萎缩II",
+      "dimension": "应变",
+      "score": 20,
+      "description": "所有我方单位部署在地面后最大生命值-30%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "max_hp": -0.3,
+            "key": "attr_common_global_buff[all_ally]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_12",
+      "type": "NORMAL",
+      "position": [
+        255,
+        -690
+      ],
+      "pack": "pack_2",
+      "rune": "char_highland_attribute_mul_1",
+      "name": "环境：偏向力I",
+      "dimension": "应变",
+      "score": 10,
+      "description": "所有我方单位部署在高台后攻击力-20%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "atk": -0.2,
+            "key": "attr_common_global_buff[all_ally]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_13",
+      "type": "NORMAL",
+      "position": [
+        345,
+        -690
+      ],
+      "pack": "pack_2",
+      "rune": "char_highland_attribute_mul_2",
+      "name": "环境：偏向力II",
+      "dimension": "应变",
+      "score": 20,
+      "description": "所有我方单位部署在高台后攻击力-30%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "atk": -0.3,
+            "key": "attr_common_global_buff[all_ally]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_14",
+      "type": "START",
+      "position": [
+        60,
+        -1065
+      ]
+    },
+    {
+      "id": "keypoint_2",
+      "type": "KEYPOINT",
+      "position": [
+        345,
+        -615
+      ],
+      "pack": "pack_2",
+      "name": "阵眼任务：巅峰作战",
+      "unlock_at": 400
+    },
+    {
+      "id": "node_15",
+      "type": "NORMAL",
+      "position": [
+        300,
+        -930
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_1",
+      "rune": "global_costrecovery_1",
+      "name": "目标：深度渗透I",
+      "dimension": "调遣",
+      "score": 20,
+      "description": "部署费用的自然回复速度降低25%",
+      "effects": [
+        {
+          "key": "global_cost_recovery_mul",
+          "board": {
+            "scale": 1.333
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_16",
+      "type": "NORMAL",
+      "position": [
+        300,
+        -1004.99994
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_1",
+      "rune": "global_costrecovery_2",
+      "name": "目标：深度渗透II",
+      "dimension": "调遣",
+      "score": 30,
+      "description": "部署费用的自然回复速度降低50%",
+      "effects": [
+        {
+          "key": "global_cost_recovery_mul",
+          "board": {
+            "scale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_17",
+      "type": "NORMAL",
+      "position": [
+        300,
+        -1140
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_2",
+      "rune": "extra_cost_1",
+      "name": "目标：泄压准备I",
+      "dimension": "调遣",
+      "score": 20,
+      "description": "我方单位在部署时将额外扣除5点部署费用，不足时扣除所有剩余费用",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "character_extra_cost",
+            "cost": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_18",
+      "type": "NORMAL",
+      "position": [
+        300,
+        -1215
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_2",
+      "rune": "extra_cost_2",
+      "name": "目标：泄压准备II",
+      "dimension": "调遣",
+      "score": 30,
+      "description": "我方单位在部署时将额外扣除10点部署费用，不足时扣除所有剩余费用",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "character_extra_cost",
+            "cost": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_19",
+      "type": "NORMAL",
+      "position": [
+        165,
+        -1065
+      ],
+      "pack": "pack_3",
+      "rune": "char_respawntime_p2",
+      "name": "目标：效率低下I",
+      "dimension": "调遣",
+      "score": 30,
+      "description": "我方所有单位再部署时间延长75%",
+      "effects": [
+        {
+          "key": "char_respawntime_mul",
+          "board": {
+            "scale": 1.75
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_20",
+      "type": "NORMAL",
+      "position": [
+        600,
+        -930
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_3",
+      "rune": "global_squadnum_1",
+      "name": "目标：隐秘行动I",
+      "dimension": "调遣",
+      "score": 10,
+      "description": "最多可编入10名干员进入作战",
+      "effects": [
+        {
+          "key": "global_squad_num_limit",
+          "board": {
+            "value": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_21",
+      "type": "NORMAL",
+      "position": [
+        600,
+        -1005
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_3",
+      "rune": "global_squadnum_2",
+      "name": "目标：隐秘行动II",
+      "dimension": "调遣",
+      "score": 30,
+      "description": "最多可编入7名干员进入作战",
+      "effects": [
+        {
+          "key": "global_squad_num_limit",
+          "board": {
+            "value": 7
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_22",
+      "type": "NORMAL",
+      "position": [
+        600,
+        -1140
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_3",
+      "rune": "global_pcharnum_1",
+      "name": "环境：交战区I",
+      "dimension": "调遣",
+      "score": 10,
+      "description": "可同时部署的单位数量减少至7",
+      "effects": [
+        {
+          "key": "global_placable_char_num_add",
+          "board": {
+            "value": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_23",
+      "type": "NORMAL",
+      "position": [
+        600,
+        -1215
+      ],
+      "pack": "pack_3",
+      "mutex": "exclude_3",
+      "rune": "global_pcharnum_2",
+      "name": "环境：交战区II",
+      "dimension": "调遣",
+      "score": 30,
+      "description": "可同时部署的单位数量减少至5",
+      "effects": [
+        {
+          "key": "global_placable_char_num_add",
+          "board": {
+            "value": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_24",
+      "type": "NORMAL",
+      "position": [
+        450,
+        -1065
+      ],
+      "pack": "pack_3",
+      "rune": "global_lifepoint_1",
+      "name": "目标：最后防线",
+      "dimension": "洞察",
+      "score": 30,
+      "description": "我方防御点可承受的敌方数量变为1",
+      "effects": [
+        {
+          "key": "global_lifepoint",
+          "board": {
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_25",
+      "type": "START",
+      "position": [
+        60,
+        -1470
+      ]
+    },
+    {
+      "id": "reward_2",
+      "type": "TREASURE",
+      "position": [
+        795,
+        -1080
+      ],
+      "name": "晶块陈列室：远距困境作战",
+      "reward_requires": [
+        "缺失",
+        "光刃",
+        "合金"
+      ]
+    },
+    {
+      "id": "node_26",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -1470
+      ],
+      "pack": "pack_4",
+      "rune": "gx_cbjedi_2",
+      "name": "弧光锋卫：晋升",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光锋卫长>将替换<弧光锋卫>出战",
+      "effects": [
+        {
+          "key": "level_enemy_replace",
+          "board": {
+            "key": "enemy_1328_cbjedi",
+            "value": "enemy_1328_cbjedi_2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_27",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -1395
+      ],
+      "pack": "pack_4",
+      "rune": "gx_cbjedi_1",
+      "name": "弧光锋卫：配重",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光锋卫>和<弧光锋卫长>的重量+1（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_weight_add",
+          "board": {
+            "enemy": "enemy_1328_cbjedi|enemy_1328_cbjedi_2",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_28",
+      "type": "NORMAL",
+      "position": [
+        315,
+        -1470
+      ],
+      "pack": "pack_4",
+      "rune": "gx_cbjedi_3",
+      "name": "弧光锋卫：激进",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光锋卫>和<弧光锋卫长>的攻击力+100%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1328_cbjedi|enemy_1328_cbjedi_2",
+            "atk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_29",
+      "type": "NORMAL",
+      "position": [
+        315,
+        -1395
+      ],
+      "pack": "pack_4",
+      "rune": "gx_cbjedi_4",
+      "name": "弧光锋卫：稳固",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光锋卫>和<弧光锋卫长>的防御力+100%，生命值+50%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1328_cbjedi|enemy_1328_cbjedi_2",
+            "def": 1,
+            "max_hp": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_30",
+      "type": "NORMAL",
+      "position": [
+        525,
+        -1470
+      ],
+      "pack": "pack_5",
+      "rune": "gx_cbshld_1",
+      "name": "弧光镜卫：内稳态",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光镜卫>受到攻击后降低的防御力和法术抗性-50%",
+      "effects": [
+        {
+          "key": "enemy_talent_blackb_mul",
+          "board": {
+            "enemy": "enemy_1329_cbshld",
+            "def_reduce.def": 0.5,
+            "def_reduce.magic_resistance": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_31",
+      "type": "NORMAL",
+      "position": [
+        525,
+        -1395
+      ],
+      "pack": "pack_5",
+      "rune": "gx_cbshld_2",
+      "name": "弧光镜卫：神经活跃",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光镜卫>获得晕眩、冰冻和沉睡抗性，且重量+2（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_weight_add",
+          "board": {
+            "value": 2,
+            "enemy": "enemy_1329_cbshld"
+          }
+        },
+        {
+          "key": "enemy_dynamic_ability_new",
+          "board": {
+            "enemy": "enemy_1329_cbshld",
+            "key": "stunimmue"
+          }
+        },
+        {
+          "key": "enemy_abnormal_immune",
+          "board": {
+            "sleeping": 1,
+            "enemy": "enemy_1329_cbshld"
+          }
+        },
+        {
+          "key": "enemy_dynamic_ability_new",
+          "board": {
+            "enemy": "enemy_1329_cbshld",
+            "key": "frozenimmue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_32",
+      "type": "NORMAL",
+      "position": [
+        615,
+        -1470
+      ],
+      "pack": "pack_5",
+      "rune": "gx_cbshld_3",
+      "name": "弧光镜卫：激进",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光镜卫>的攻击力+150%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1329_cbshld",
+            "atk": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_33",
+      "type": "NORMAL",
+      "position": [
+        615,
+        -1395
+      ],
+      "pack": "pack_5",
+      "rune": "gx_cbshld_4",
+      "name": "弧光镜卫：稳固",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<弧光镜卫>的生命值+150%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1329_cbshld",
+            "max_hp": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_34",
+      "type": "START",
+      "position": [
+        60,
+        -1740
+      ]
+    },
+    {
+      "id": "node_35",
+      "type": "NORMAL",
+      "position": [
+        135,
+        -1740
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_1",
+      "name": "“交通亭”量产型：交通管制",
+      "dimension": "洞察",
+      "score": 10,
+      "description": "地图上初始存在2个<“交通亭”量产型>",
+      "effects": [
+        {
+          "key": "level_hidden_group_enable",
+          "board": {
+            "key": "gx_cbterm_1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_36",
+      "type": "NORMAL",
+      "position": [
+        240,
+        -1665
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_2",
+      "name": "“交通亭”量产型：出厂标准",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“交通亭”量产型>的防御力和法术抗性最多降低70次",
+      "effects": [
+        {
+          "key": "enemy_talent_blackb_add",
+          "board": {
+            "enemy": "enemy_1332_cbterm|enemy_1332_cbterm_b",
+            "passive.max_stack_cnt": -40,
+            "passive.magic_resistance": 40,
+            "passive.def": 2000
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_37",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -1665
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_3",
+      "name": "“交通亭”量产型：计划报废",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“交通亭”量产型>的自爆伤害+50%",
+      "effects": [
+        {
+          "key": "enemy_talent_blackb_add",
+          "board": {
+            "enemy": "enemy_1332_cbterm|enemy_1332_cbterm_b",
+            "Boom.atk_scale": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_38",
+      "type": "NORMAL",
+      "position": [
+        240,
+        -1740
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_4",
+      "name": "“交通亭”量产型：火控升级",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“交通亭”量产型>的攻击力+50%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1332_cbterm|enemy_1332_cbterm_b",
+            "atk": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_39",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -1740
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_5",
+      "name": "“交通亭”量产型：稳固装甲",
+      "dimension": "技巧",
+      "score": 20,
+      "description": "<“交通亭”量产型>的生命值+200%，防御力+50%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1332_cbterm|enemy_1332_cbterm_b",
+            "max_hp": 2,
+            "def": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_40",
+      "type": "NORMAL",
+      "position": [
+        239.999985,
+        -1815
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_6",
+      "name": "“交通亭”量产型：分频警笛",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“交通亭”量产型>获得沉默抗性",
+      "effects": [
+        {
+          "key": "enemy_dynamic_ability_new",
+          "board": {
+            "enemy": "enemy_1332_cbterm|enemy_1332_cbterm_b",
+            "key": "silenceimmue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_41",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -1815
+      ],
+      "pack": "pack_6",
+      "rune": "gx_cbterm_7",
+      "name": "“交通亭”量产型：固件更新",
+      "dimension": "技巧",
+      "score": 20,
+      "description": "<“交通亭”量产型>首次被击倒后弹射出<“交通亭”量产型>",
+      "effects": [
+        {
+          "key": "level_enemy_replace",
+          "board": {
+            "key": "enemy_1332_cbterm",
+            "value": "enemy_1332_cbterm_b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_42",
+      "type": "NORMAL",
+      "position": [
+        465,
+        -1740
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_1",
+      "name": "“十字路口”量产型：磁性底座",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“十字路口”量产型>的重量+2（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_weight_add",
+          "board": {
+            "enemy": "enemy_1331_cbsisy",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_43",
+      "type": "NORMAL",
+      "position": [
+        555,
+        -1740
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_6",
+      "name": "“十字路口”量产型：北方管制",
+      "dimension": "洞察",
+      "score": 10,
+      "description": "地图上方初始存在<“十字路口”量产型>",
+      "effects": [
+        {
+          "key": "level_hidden_group_enable",
+          "board": {
+            "key": "gx_cbsisy_7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_44",
+      "type": "NORMAL",
+      "position": [
+        645,
+        -1740
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_7",
+      "name": "“十字路口”量产型：南方管制",
+      "dimension": "洞察",
+      "score": 10,
+      "description": "地图下方初始存在<“十字路口”量产型>",
+      "effects": [
+        {
+          "key": "level_hidden_group_enable",
+          "board": {
+            "key": "gx_cbsisy_6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_45",
+      "type": "NORMAL",
+      "position": [
+        555,
+        -1665
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_2",
+      "name": "“十字路口”量产型：稳固内核",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“十字路口”量产型>的生命值+200%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1331_cbsisy",
+            "max_hp": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_46",
+      "type": "NORMAL",
+      "position": [
+        645,
+        -1665
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_3",
+      "name": "“十字路口”量产型：稳固外壳",
+      "dimension": "技巧",
+      "score": 20,
+      "description": "<“十字路口”量产型>的防御力+100%，法术抗性+70（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1331_cbsisy",
+            "def": 1
+          }
+        },
+        {
+          "key": "enemy_attribute_add",
+          "board": {
+            "enemy": "enemy_1331_cbsisy",
+            "magic_resistance": 70
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_47",
+      "type": "NORMAL",
+      "position": [
+        555,
+        -1815
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_5",
+      "name": "“十字路口”量产型：阻力优化",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“十字路口”量产型>的移动速度+50%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "move_speed": 0.5,
+            "enemy": "enemy_1331_cbsisy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_48",
+      "type": "NORMAL",
+      "position": [
+        645,
+        -1815
+      ],
+      "pack": "pack_7",
+      "rune": "gx_cbsisy_4",
+      "name": "“十字路口”量产型：充能激光",
+      "dimension": "技巧",
+      "score": 20,
+      "description": "<“十字路口”量产型>的攻击力+300%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1331_cbsisy",
+            "atk": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_49",
+      "type": "START",
+      "position": [
+        60,
+        -2055
+      ]
+    },
+    {
+      "id": "node_50",
+      "type": "NORMAL",
+      "position": [
+        135,
+        -2055
+      ],
+      "pack": "pack_8",
+      "rune": "gx_ristar_1",
+      "name": "环境：陷坑",
+      "dimension": "筹划",
+      "score": 10,
+      "description": "<“行星碎屑”>移动所需的攻击次数+10",
+      "effects": [
+        {
+          "key": "enemy_talent_blackb_add",
+          "board": {
+            "enemy": "enemy_1334_ristar",
+            "HitCounter.max_hit_count": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_51",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -2055
+      ],
+      "pack": "pack_8",
+      "rune": "gx_ristar_2",
+      "name": "环境：漂浮",
+      "dimension": "筹划",
+      "score": 20,
+      "description": "<重力感应机关>只能被阻挡数大于等于3的干员踩住",
+      "effects": [
+        {
+          "key": "map_tile_blackb_assign",
+          "board": {
+            "location": "(4,1)|(2,8)",
+            "activate_block_cnt": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_52",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -2235
+      ],
+      "pack": "pack_8",
+      "mutex": "exclude_5",
+      "rune": "melee_forbid_5",
+      "name": "环境：气密检修",
+      "dimension": "洞察",
+      "score": 10,
+      "description": "地图中的4个地面位置无法部署",
+      "effects": [
+        {
+          "key": "global_forbid_location",
+          "board": {
+            "location": "(3,8)|(4,8)|(5,8)|(6,8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_53",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -2310
+      ],
+      "pack": "pack_8",
+      "mutex": "exclude_5",
+      "rune": "range_forbid_5",
+      "name": "环境：磁性约束",
+      "dimension": "洞察",
+      "score": 10,
+      "description": "地图中的5个高台位置无法部署",
+      "effects": [
+        {
+          "key": "global_forbid_location",
+          "board": {
+            "location": "(3,10)|(4,10)|(2,6)|(3,6)|(5,6)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_54",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -2100
+      ],
+      "pack": "pack_8",
+      "mutex": "exclude_4",
+      "rune": "skill_cost_slow_8",
+      "name": "目标：应急合约",
+      "dimension": "调遣",
+      "score": 20,
+      "description": "特种和辅助干员的部署费用提升至2倍",
+      "effects": [
+        {
+          "key": "char_cost_mul",
+          "board": {
+            "scale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_55",
+      "type": "NORMAL",
+      "position": [
+        330,
+        -2025
+      ],
+      "pack": "pack_8",
+      "mutex": "exclude_4",
+      "rune": "skill_cost_slow_7",
+      "name": "目标：应急合约",
+      "dimension": "调遣",
+      "score": 20,
+      "description": "术师和狙击干员的部署费用提升至2倍",
+      "effects": [
+        {
+          "key": "char_cost_mul",
+          "board": {
+            "scale": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_56",
+      "type": "NORMAL",
+      "position": [
+        465,
+        -1980
+      ],
+      "pack": "pack_8",
+      "rune": "char_deploy_losthp",
+      "name": "环境：骨质流失",
+      "dimension": "调遣",
+      "score": 10,
+      "description": "我方近卫干员部署后每秒流失150生命值，持续10秒",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "character_deploy_bleed",
+            "value": 150,
+            "duration": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_57",
+      "type": "NORMAL",
+      "position": [
+        465,
+        -2130
+      ],
+      "pack": "pack_8",
+      "rune": "char_deploy_stun",
+      "name": "环境：负荷超限",
+      "dimension": "调遣",
+      "score": 10,
+      "description": "我方重装干员部署后晕眩10秒",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "character_deploy_stun",
+            "stun": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_58",
+      "type": "NORMAL",
+      "position": [
+        645,
+        -1980
+      ],
+      "pack": "pack_8",
+      "rune": "char_deploy_attribute_add_1",
+      "name": "环境：免疫减退",
+      "dimension": "调遣",
+      "score": 10,
+      "description": "我方医疗干员部署后攻击速度-30，持续10秒（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "attr_common_global_buff[all_ally][duration]",
+            "attack_speed": -30,
+            "duration": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_59",
+      "type": "NORMAL",
+      "position": [
+        645,
+        -2130
+      ],
+      "pack": "pack_8",
+      "rune": "char_deploy_attribute_add_2",
+      "name": "环境：血运阻塞",
+      "dimension": "调遣",
+      "score": 10,
+      "description": "我方先锋干员部署后攻击力-75%，持续10秒（同类效果叠加）",
+      "effects": [
+        {
+          "key": "env_gbuff_new_with_verify",
+          "board": {
+            "key": "attr_common_global_buff[all_ally][duration]",
+            "atk": -0.75,
+            "duration": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "keypoint_3",
+      "type": "KEYPOINT",
+      "position": [
+        555,
+        -2055
+      ],
+      "pack": "pack_8",
+      "name": "阵眼任务：极限作战",
+      "unlock_at": 540
+    },
+    {
+      "id": "node_60",
+      "type": "START",
+      "position": [
+        60,
+        -2520
+      ]
+    },
+    {
+      "id": "reward_3",
+      "type": "TREASURE",
+      "position": [
+        795,
+        -1770
+      ],
+      "name": "晶块陈列室：超重失控作战",
+      "reward_requires": [
+        "钢甲",
+        "约束"
+      ]
+    },
+    {
+      "id": "node_61",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -2565
+      ],
+      "pack": "pack_9",
+      "rune": "gx_lyengs_1",
+      "name": "莱茵生命高级工程科成员：值守口令",
+      "dimension": "洞察",
+      "score": 10,
+      "description": "地图初始存在2个<莱茵生命高级工程科成员>",
+      "effects": [
+        {
+          "key": "level_hidden_group_enable",
+          "board": {
+            "key": "gx_lyengs_1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_62",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -2640
+      ],
+      "pack": "pack_9",
+      "rune": "gx_lyengs_2",
+      "name": "莱茵生命高级工程科成员：开火口令",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<莱茵生命高级工程科成员>的攻击范围变为2倍，攻击力+100%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attackradius_mul",
+          "board": {
+            "enemy": "enemy_1250_lyengs_2",
+            "scale": 2
+          }
+        },
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "enemy": "enemy_1250_lyengs_2",
+            "atk": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_63",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -2715
+      ],
+      "pack": "pack_9",
+      "rune": "enemy_hp_1",
+      "name": "源石环境：活性I",
+      "dimension": "战略",
+      "score": 20,
+      "description": "所有敌人的生命值+60%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "max_hp": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_64",
+      "type": "NORMAL",
+      "position": [
+        225,
+        -2790
+      ],
+      "pack": "pack_9",
+      "rune": "enemy_def_1",
+      "name": "反装甲I",
+      "dimension": "战略",
+      "score": 20,
+      "description": "所有敌人的防御力+500",
+      "effects": [
+        {
+          "key": "enemy_attribute_add",
+          "board": {
+            "def": 500
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_65",
+      "type": "NORMAL",
+      "position": [
+        435,
+        -2565
+      ],
+      "pack": "pack_9",
+      "rune": "gx_cbrush_2",
+      "name": "“肇事者”量产型：伪装防护",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“肇事者”量产型>获得隐匿",
+      "effects": [
+        {
+          "key": "enemy_dynamic_ability_new",
+          "board": {
+            "enemy": "enemy_1330_cbrush",
+            "key": "invisible"
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_66",
+      "type": "NORMAL",
+      "position": [
+        435,
+        -2640
+      ],
+      "pack": "pack_9",
+      "rune": "gx_cbrush_1",
+      "name": "“肇事者”量产型：术能隔离",
+      "dimension": "技巧",
+      "score": 10,
+      "description": "<“肇事者”量产型>的法术抗性+50（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_add",
+          "board": {
+            "enemy": "enemy_1330_cbrush",
+            "magic_resistance": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_67",
+      "type": "NORMAL",
+      "position": [
+        435,
+        -2715
+      ],
+      "pack": "pack_9",
+      "rune": "enemy_atk_3",
+      "name": "源石环境：刺激I",
+      "dimension": "战略",
+      "score": 20,
+      "description": "所有敌人的攻击力+40%（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_attribute_additive_mul",
+          "board": {
+            "atk": 0.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "node_68",
+      "type": "NORMAL",
+      "position": [
+        435,
+        -2790
+      ],
+      "pack": "pack_9",
+      "rune": "gx_enemy_mess_add",
+      "name": "源石环境：超重",
+      "dimension": "战略",
+      "score": 10,
+      "description": "所有敌人的重量+1（同类效果叠加）",
+      "effects": [
+        {
+          "key": "enemy_weight_add",
+          "board": {
+            "value": 1
+          }
+        }
+      ]
+    }
+  ],
+  "roads": [
+    [
+      "node_0",
+      "node_3"
+    ],
+    [
+      "node_0",
+      "node_5"
+    ],
+    [
+      "node_3",
+      "node_4"
+    ],
+    [
+      "node_1",
+      "keypoint_1"
+    ],
+    [
+      "node_5",
+      "node_6"
+    ],
+    [
+      "node_4",
+      "keypoint_1"
+    ],
+    [
+      "node_6",
+      "keypoint_1"
+    ],
+    [
+      "node_0",
+      "node_2"
+    ],
+    [
+      "node_7",
+      "node_8"
+    ],
+    [
+      "node_8",
+      "node_9"
+    ],
+    [
+      "node_9",
+      "keypoint_2"
+    ],
+    [
+      "node_7",
+      "node_10"
+    ],
+    [
+      "node_7",
+      "node_12"
+    ],
+    [
+      "node_10",
+      "node_11"
+    ],
+    [
+      "node_12",
+      "node_13"
+    ],
+    [
+      "node_11",
+      "keypoint_2"
+    ],
+    [
+      "node_13",
+      "keypoint_2"
+    ],
+    [
+      "node_15",
+      "node_24"
+    ],
+    [
+      "node_24",
+      "node_21"
+    ],
+    [
+      "node_24",
+      "node_23"
+    ],
+    [
+      "node_19",
+      "node_18"
+    ],
+    [
+      "node_18",
+      "node_24"
+    ],
+    [
+      "node_19",
+      "node_16"
+    ],
+    [
+      "node_14",
+      "node_19"
+    ],
+    [
+      "node_25",
+      "node_26"
+    ],
+    [
+      "node_26",
+      "node_28"
+    ],
+    [
+      "node_26",
+      "node_27"
+    ],
+    [
+      "node_28",
+      "node_29"
+    ],
+    [
+      "node_28",
+      "node_30"
+    ],
+    [
+      "node_30",
+      "node_32"
+    ],
+    [
+      "node_30",
+      "node_31"
+    ],
+    [
+      "node_32",
+      "node_33"
+    ],
+    [
+      "node_34",
+      "node_35"
+    ],
+    [
+      "node_35",
+      "node_38"
+    ],
+    [
+      "node_36",
+      "node_37"
+    ],
+    [
+      "node_35",
+      "node_36"
+    ],
+    [
+      "node_38",
+      "node_39"
+    ],
+    [
+      "node_35",
+      "node_40"
+    ],
+    [
+      "node_40",
+      "node_41"
+    ],
+    [
+      "node_39",
+      "node_42"
+    ],
+    [
+      "node_42",
+      "node_43"
+    ],
+    [
+      "node_42",
+      "node_45"
+    ],
+    [
+      "node_42",
+      "node_47"
+    ],
+    [
+      "node_45",
+      "node_46"
+    ],
+    [
+      "node_43",
+      "node_44"
+    ],
+    [
+      "node_47",
+      "node_48"
+    ],
+    [
+      "node_49",
+      "node_50"
+    ],
+    [
+      "node_50",
+      "node_51"
+    ],
+    [
+      "node_51",
+      "node_55"
+    ],
+    [
+      "node_51",
+      "node_52"
+    ],
+    [
+      "node_55",
+      "node_56"
+    ],
+    [
+      "node_55",
+      "node_57"
+    ],
+    [
+      "node_56",
+      "keypoint_3"
+    ],
+    [
+      "node_57",
+      "keypoint_3"
+    ],
+    [
+      "keypoint_3",
+      "node_58"
+    ],
+    [
+      "keypoint_3",
+      "node_59"
+    ],
+    [
+      "node_60",
+      "node_65"
+    ],
+    [
+      "node_60",
+      "node_66"
+    ],
+    [
+      "node_60",
+      "node_67"
+    ],
+    [
+      "node_60",
+      "node_68"
+    ],
+    [
+      "node_60",
+      "node_61"
+    ],
+    [
+      "node_60",
+      "node_62"
+    ],
+    [
+      "node_60",
+      "node_63"
+    ],
+    [
+      "node_60",
+      "node_64"
+    ],
+    [
+      "node_24",
+      "node_22"
+    ],
+    [
+      "node_24",
+      "node_20"
+    ],
+    [
+      "node_16",
+      "node_24"
+    ],
+    [
+      "node_17",
+      "node_24"
+    ],
+    [
+      "node_19",
+      "node_17"
+    ],
+    [
+      "node_19",
+      "node_15"
+    ],
+    [
+      "node_51",
+      "node_53"
+    ],
+    [
+      "node_51",
+      "node_54"
+    ],
+    [
+      "node_54",
+      "node_56"
+    ],
+    [
+      "node_54",
+      "node_57"
+    ],
+    [
+      "node_2",
+      "node_1"
+    ]
+  ]
+}

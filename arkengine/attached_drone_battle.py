@@ -9,9 +9,9 @@ from .caster_ranges import skill_range_cells
 from .damage import HP_EPSILON
 from .five_star_skills import _integer, _number, _targets
 from .fixed import ONE
+from .animated_attack_clock import attack_interval
 from .module_effects import active_board, talent_rows, trait_board
 from .mystic_timing import fixed_wait_frames
-from .skill_recovery import _divide
 from .volley_damage import _raw_f32
 
 
@@ -110,7 +110,7 @@ def run_attached_drones(tables,card,scene,*,stream=None):
     speed=stats["attackSpeed"]+board.get("attack_speed",0)
     if uid==LAPPLAND:
         speed+=talents[1].get("attack_speed",0)
-    interval_raw=_divide(_raw_f32(stats["baseAttackTime"]),_divide(_raw_f32(speed),100*ONE))
+    interval_raw=attack_interval(stats["baseAttackTime"],speed)
     period=max(0,interval_raw-step)
     if "drones" in scene:
         bound=_targets(scene,"drones")

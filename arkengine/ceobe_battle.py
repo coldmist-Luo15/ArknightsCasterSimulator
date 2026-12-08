@@ -2,7 +2,6 @@
 from math import isfinite
 
 from .attack_range import circle_in_range, range_cells
-from .baked_mount import single
 from .caster_cast import _after_spell_clock, run_committed_cast
 from .caster_equipment_traits import _trait_values, module_branch_trait
 from .caster_opening import deploy_to_first_cast
@@ -12,13 +11,12 @@ from .caster_start import resolve_cast_start
 from .ceobe_lone import ceobe_alone
 from .core_caster_skills import _ceobe, _talent, ceobe_peel_ratio
 from .damage import HP_EPSILON
-from .elemental_projectiles import moving_ranged_shot, stationary_ranged_shot
+from .elemental_projectiles import moving_ranged_shot, ranged_shot_release, stationary_ranged_shot
 from .enemy_elements import EnemyElements
 from .fixed import ONE, mul
 from .marcil_deploy import _birth
-from .mode_replay import _AttackCooldown
-from .mystic_timing import fixed_wait_frames
-from .skill_recovery import READY_EPSILON,deploy_skill
+from .animated_attack_clock import AnimatedAttackClock, attack_interval_raw, projectile_timing
+from .skill_recovery import deploy_skill
 from .stage_channel import object_position_frame
 from .volley_damage import _raw_f32
 
@@ -176,12 +174,17 @@ def run_ceobe_battle(tables,card,event,board,*,world=None):
     lone_talent = _talent(tables,card,1)
     lone = lone_talent if lone_active else {}
     panel = card["panel_attributes"]
-    interval = single(single(single(panel["baseAttackTime"])*single(board.get("base_attack_time",1)))
-                      *100/single(panel["attackSpeed"]+lone.get("attack_speed",0)))
     dt = tables.fixed_timestep()
-    period = fixed_wait_frames(single(interval/dt))
-    base_interval=single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]+lone.get("attack_speed",0)))
-    base_period=fixed_wait_frames(single(base_interval/dt))
+    def periods(lone):
+        base = _raw_f32(panel["baseAttackTime"])
+        speed = _raw_f32(panel["attackSpeed"]+lone.get("attack_speed",0))
+        return attack_interval_raw(base,speed), attack_interval_raw(mul(base,_raw_f32(board.get("base_attack_time",1))),speed)
+    normal_period,skill_period=periods(lone)
+    def skill_repeat(period):
+        preview=ranged_shot_release(tables,evidence,attack,attack_frame=0,attack_interval=period/ONE,
+                                    facing=face,mode_path=f"Modes/S{slot}" if slot!=1 else None)
+        return projectile_timing(preview,period,gauge.step).repeat_frames(gauge.step)
+    period=skill_repeat(skill_period)
     base_strength=mul(_raw_f32(panel["atk"]),ONE+_raw_f32(lone.get("atk",0)))
     strength = mul(_raw_f32(panel["atk"]),ONE+_raw_f32(lone.get("atk",0))+_raw_f32(board.get("atk",0)))
     skill_scale = _raw_f32(board.get("atk_scale",1))
@@ -319,17 +322,12 @@ def run_ceobe_battle(tables,card,event,board,*,world=None):
                 lone_active=new_lone
                 active=slot!=1 and mode<frame<mode_end
                 lone=lone_talent if lone_active else {}
-                base_interval=single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]+lone.get("attack_speed",0)))
-                interval=single(single(single(panel["baseAttackTime"])*single(board.get("base_attack_time",1)))
-                                *100/single(panel["attackSpeed"]+lone.get("attack_speed",0)))
-                base_period,period=(fixed_wait_frames(single(seconds/dt)) for seconds in (base_interval,interval))
+                normal_period,skill_period=periods(lone)
+                period=skill_repeat(skill_period)
                 base_strength=mul(_raw_f32(panel["atk"]),ONE+_raw_f32(lone.get("atk",0)))
                 strength=mul(_raw_f32(panel["atk"]),ONE+_raw_f32(lone.get("atk",0))+_raw_f32(board.get("atk",0)))
                 if attack_cooldown is not None and frame<=next_attack:
-                    phase=frame-1
-                    attack_cooldown.change_period(phase,gauge.step,_raw_f32(interval if active else base_interval))
-                    steps=max(1,(attack_cooldown.remaining-READY_EPSILON+gauge.step-1)//gauge.step)
-                    next_attack=phase+steps
+                    next_attack=attack_cooldown.next_ready_frame(frame,skill_period if active else normal_period)
                 logs.append(dict(kind="lone_talent_changed",frame=frame,active=lone_active,next_attack_frame=next_attack))
         cleanse(frame,"before_objects")
         for key in sorted(root_clears.get(frame, ())):
@@ -403,7 +401,8 @@ def run_ceobe_battle(tables,card,event,board,*,world=None):
                 registered=False
             ability=attack if skill_attack else normal
             mode_path=f"Modes/S{slot}" if slot!=1 and skill_attack else None
-            attack_interval=interval if skill_attack else base_interval
+            raw_period=skill_period if skill_attack else normal_period
+            attack_interval=raw_period/ONE
             if world is None:
                 shot=stationary_ranged_shot(tables,evidence,ability,attack_frame=frame,attack_interval=attack_interval,
                     placement=place,enemy=primary,facing=face,round_position=event["round_position"],
@@ -433,8 +432,10 @@ def run_ceobe_battle(tables,card,event,board,*,world=None):
                 invalid.setdefault(shot["target_invalid_frame"],[]).append((target,shot["release_frame"]))
             logs.append(dict(kind="attack_start",frame=frame,target=target,skill_attack=skill_attack,
                              selection_position=[primary["row"],primary["col"]]))
-            next_attack=frame+(period if skill_attack else base_period)
-            attack_cooldown=_AttackCooldown(frame,_raw_f32(attack_interval))
+            timing=projectile_timing(shot,raw_period,gauge.step)
+            next_attack=frame+timing.repeat_frames(gauge.step)
+            attack_cooldown=AnimatedAttackClock(gauge.step)
+            attack_cooldown.start(frame,timing)
             if interrupted:
                 logs.append(dict(kind="normal_attack_interrupted",frame=manual,target=target))
         apply_external_buildup(frame,"after_attack_search")

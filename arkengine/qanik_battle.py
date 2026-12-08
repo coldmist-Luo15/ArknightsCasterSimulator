@@ -13,6 +13,7 @@ from .caster_prefabs import caster_prefab_evidence
 from .damage import HP_EPSILON, ordinary_arts_hit
 from .elemental_projectiles import ranged_shot_release,stationary_cast_mounts
 from .five_star_skills import QANIK, _flag, _integer, _number, _targets, qanik_priority_group
+from .animated_attack_clock import attack_interval, projectile_timing, timing_from_release
 from .fixed import ONE
 from .levitate import changeable_airborne
 from .lin_output_aura import trigger_contact
@@ -288,16 +289,16 @@ def run_qanik_battle(tables, loadout, scene, *, world=None,ordinary_only=False,c
             if choice:
                 target,enemy=choice
                 speed = stats["attackSpeed"] + (board["attack_speed"] if active else 0)
-                interval = single(stats["baseAttackTime"]*100/speed)
-                ratio = interval/dt
-                if abs(abs(ratio-round(ratio))-.5)<.001:
-                    stop = "unresolved_half_frame_boundary"
-                    break
+                period = attack_interval(stats["baseAttackTime"],speed)
+                raw_step = _raw_f32(dt)
+                interval = single(period/ONE)
                 if enemy["col"]!=placement["col"]:
                     sign=1 if enemy["col"]>placement["col"] else -1
                 shot=dict(target=target,key=assets["modes"][mode])
                 if world is None:
-                    ticks,sample=baked_key_sample(assets["key"],single(1/single(interval/assets["duration"])),dt)
+                    scale=max(single(.1),single(interval/assets["duration"]))
+                    ticks,sample=baked_key_sample(assets["key"],single(1/scale),dt)
+                    timing=timing_from_release(period,raw_step,ticks,single(scale*assets["duration"]))
                     local=baked_position(assets["mount"],sample,dt)
                     offset=transform_point((sign*local[0],local[1],sign*local[2]),assets["parents"])
                     shot["position"]=(placement["col"]+offset[0],placement["row"]+offset[1],_number(placement,"z",minimum=-1000)+offset[2])
@@ -306,10 +307,11 @@ def run_qanik_battle(tables, loadout, scene, *, world=None,ordinary_only=False,c
                     trace=ranged_shot_release(tables,assets["evidence"],assets["abilities"][mode],attack_frame=frame,
                                               attack_interval=interval,facing=facing,mode_path=f"Modes/{mode}")
                     release=trace["release_frame"]
+                    timing=projectile_timing(trace,period,raw_step)
                     origin,mount=stationary_cast_mounts(tables,QANIK,trace["clock"],placement,enemy,facing,caster_face_sign=sign)
                     shot.update(born=release,position=origin,
                                 hit_offset=(mount[0]-enemy["col"],mount[1]-enemy["row"],mount[2]))
-                next_attack = busy_until = frame+round(ratio)
+                next_attack,busy_until = frame+timing.repeat_frames(raw_step),frame+timing.end_delay
                 preparing = dict(release=release,target=target,shot=shot)
                 emit("attack_start",target=target,mode=mode,release_frame=release)
             else:

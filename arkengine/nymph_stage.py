@@ -26,9 +26,7 @@ from .nymph_impact import apply_s3_hit, s3_damage_scales
 from .nymph_soul import NymphRecovery, SoulOnTarget, SoulRules, y_recovery_period
 from .continuous_ranged import prepare_continuous_ranged
 from .phalanx_wave import run_with_phalanx_waves
-from .mode_replay import _AttackCooldown
-from .caster_cast import _after_spell_clock
-from .skill_recovery import READY_EPSILON,_divide
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing
 from .skill_recovery import deploy_skill
 from .stage_channel import object_position_frame
 from .trace_motion import ordinary_trace_step
@@ -56,7 +54,7 @@ def _simulate(tables,request,releases):
             raise ValueError("妮芙二技能的无效来源停止条件变化")
         delays={c["fields"]["_delayAfterReached"] for p in variants for c in p["components"] if c["script"]=="AdvancedMovement"}
         delay,=delays
-    else:
+    elif slot==3:
         skill,=(c["fields"] for c in ev["character"]["components"] if c["path"]==mode_path+"/Body/Attack" and c["script"]=="RangedAttackWithExtraActions")
         s3_scales=s3_damage_scales(skill,board)
         selector,=(c["fields"] for c in ev["character"]["components"] if c["path"]==mode_path+"/Body/Attack/Selector" and c["script"]=="AdvancedSelector")
@@ -65,6 +63,8 @@ def _simulate(tables,request,releases):
         restore,=ev["templates"]["switch_mode_restart_fsm"]["eventToActions"]["ON_BUFF_FINISH"]
         if not restore["_restartFSM"] or not restore["_restoreDefault"]:
             raise ValueError("妮芙三技能的退态动作配置变化")
+    else:
+        skill,=(c["fields"] for c in ev["character"]["components"] if c["path"]==mode_path+"/Body/Attack" and c["script"]=="RangedAttack")
     base=default_attack(tables,NYMPH)["fields"]
     default_aim,=(p["fields"] for p in ev["character"]["components"]
                   if p["path"]=="Modes/Default/Body/Attack" and p["script"]=="RangedAttack")
@@ -92,12 +92,12 @@ def _simulate(tables,request,releases):
     if face_sign is None:
         skin=read_skin_actions(tables,"chararts/"+NYMPH+".ab","defaultskin",["Attack"])
         face_sign=skin["default_horizontal_face_sign"]
-    interval=single(single(stats["baseAttackTime"])*100/single(stats["attackSpeed"]))
-    skill_interval=single(single(stats["baseAttackTime"])*100/single(stats["attackSpeed"]+board.get("attack_speed",0)))
+    interval=attack_interval(stats["baseAttackTime"],stats["attackSpeed"])
+    skill_interval=attack_interval(stats["baseAttackTime"],stats["attackSpeed"]+board.get("attack_speed",0))
     gauge,_=deploy_skill(tables,card,start)
     navigation=None
     stream=tables.combat_random(request.get("battle_random_seed",0)) if slot==2 else None
-    map_stream=BattleRandom(request.get("map_random_seed",0)) if slot==2 else None
+    map_stream=BattleRandom(request.get("map_random_seed",0), stream="map") if slot==2 else None
     spawn_draws=defaultdict(int)
     if stream is not None and map_stream is not None:
         for birth in world.births.values():
@@ -130,7 +130,6 @@ def _simulate(tables,request,releases):
     sp_commit=None
     splashes=[]
     cooldown=None
-    cast_ends=start
     step=gauge.step
     fear_routes={}
     on_field=world.present
@@ -200,20 +199,19 @@ def _simulate(tables,request,releases):
             events.append(dict(kind="dark_talent_stack",frame=frame,target=key,stacks=stacks))
         if before<talent.get("stack_cnt_check",float("inf"))<=stacks:
             speed=stats["attackSpeed"]+talent["attack_speed"]
-            interval=single(single(stats["baseAttackTime"])*100/single(speed))
-            skill_interval=single(single(stats["baseAttackTime"])*100/single(speed+board.get("attack_speed",0)))
-            in_mode=slot==3 and mode is not None and mode<frame<restore_frame
+            interval=attack_interval(stats["baseAttackTime"],speed)
+            skill_interval=attack_interval(stats["baseAttackTime"],speed+board.get("attack_speed",0))
+            in_mode=slot!=2 and mode is not None and mode<frame<restore_frame
             speed+=board.get("attack_speed",0) if in_mode else 0
             if cooldown and next_scan is not None and next_scan>frame:
-                cooldown.change_period(frame,step,_divide(_raw_f32(stats["baseAttackTime"])*100,_raw_f32(speed)))
-                next_scan=awake_until=max(cast_ends,frame+max(1,(cooldown.remaining-READY_EPSILON+step)//step))
+                next_scan=cooldown.next_ready_frame(frame+1,skill_interval if in_mode else interval)
             events.append(dict(kind="talent_attack_speed",frame=frame,stacks=stacks,attack_speed=speed))
     def hit(frame,key,kind,cached_attack=None):
         state=hp[key]
         prior=state.hp
         # The ordinary projectile keeps its own damage action. Its living source
         # supplies current ATK, including a mode buff attached in a prior COROUTINES.
-        mode_bonus=_raw_f32(board["atk"]) if slot==3 and mode is not None and mode<frame<restore_frame else 0
+        mode_bonus=_raw_f32(board["atk"]) if slot!=2 and mode is not None and mode<frame<restore_frame else 0
         base_scale=ONE+stacks*stack_bonus+mode_bonus
         attack=mul(base_attack,base_scale) if on_field else cached_attack
         if kind in ("primary","splash"):
@@ -225,18 +223,24 @@ def _simulate(tables,request,releases):
         if kind=="s3":
             packet,element=apply_s3_hit(state,frame,attack,resistance,factor,s3_scales)
         else:
+            if kind=="s1" and state.burst=="DARK":
+                element=state.apply_elemental_hp(frame,mul(attack,_raw_f32(board["attack@extra_ep_damage_scale"])),
+                                                 source="nymph_s1",output_scale_q32=factor)
             packet=state.receive_ordinary(frame,source=NYMPH,damage_type="arts",attack_q32=attack,
                 mitigation_q32=resistance,output_scale_q32=factor)
         damage=packet["damage_q32"]+(element.get("damage_q32",0) if element else 0)
         events.append(dict(kind=kind+"_hit",frame=frame,target=key,attack_q32=attack,damage_q32=damage,
                            arts_damage_q32=packet["damage_q32"],elemental_damage=element,hp_q32=state.hp))
-        if kind in ("primary","splash"):
+        if kind in ("primary","splash","s1"):
             was_dark=state.burst=="DARK"
-            applied=state.apply_buildup(frame,"DARK",mul(prior-state.hp,_raw_f32(board["ep_damage_ratio"])))
+            ratio=board["attack@ep_damage_ratio"] if kind=="s1" else board["ep_damage_ratio"]
+            arts_loss=packet["damage_q32"] if kind=="s1" else prior-state.hp
+            applied=state.apply_buildup(frame,"DARK",mul(arts_loss,_raw_f32(ratio)))
             events[-1]["dark_buildup"]=applied
             if state.burst=="DARK" and not was_dark:
                 gain_stack(frame,key)
-            souls[key].after_s2_buildup(state)
+            if kind!="s1":
+                souls[key].after_s2_buildup(state)
     def detach(frame,lost):
         nonlocal on_field,flights,next_scan,restore_frame,mode,sp_commit
         on_field=False
@@ -293,10 +297,11 @@ def _simulate(tables,request,releases):
             gauge.state.points-=gauge.state.cost
             sp_commit=None
         if on_field and not lost and frame==restore_frame:
-            if slot==3:
-                pending.clear()
+            if slot!=2:
                 events.append(dict(kind="restore_default_mode",frame=frame))
-                next_scan=frame+1
+                if slot==3:
+                    pending.clear()
+                    next_scan=frame+1
             else:
                 events.append(dict(kind="s2_cast_finished",frame=frame))
                 next_scan=frame
@@ -304,7 +309,7 @@ def _simulate(tables,request,releases):
             awake_until=0
         # Before the first burst, ticking empty receivers has no effect. All admitted
         # shots have an existing ordinary receiver when its ability locks it.
-        active=slot==3 and mode is not None and mode<frame
+        active=slot!=2 and mode is not None and mode<frame
         active_atk=ONE+stacks*stack_bonus+(_raw_f32(board["atk"]) if active else 0)
         for key,state in hp.items():
             if state.burst or state.last_tick is not None:
@@ -320,22 +325,23 @@ def _simulate(tables,request,releases):
                     events.append(dict(kind="soul_tick",frame=frame,target=key,hp_q32=state.hp,damage_q32=before-state.hp))
         world.allied_impacts(frame,hp,events,on_dark=gain_stack)
         if on_field and not lost and frame==next_scan:
-            chosen=targets(frame,skill_cells if active else base_cells,int(board["attack@max_target"]) if active else 1)
+            chosen=targets(frame,skill_cells if active else base_cells,int(board["attack@max_target"]) if active and slot==3 else 1)
             if not chosen:
                 next_scan+=3
             else:
-                kind="s3" if active else "ordinary"
-                secs=skill_interval if active else interval
+                kind=f"s{slot}" if active else "ordinary"
+                period=skill_interval if active else interval
                 duty=skill if active else base
                 view,face_sign=aim(chosen[0])
                 facing=(view,face_sign)
-                shot=ranged_shot_release(tables,ev,duty,attack_frame=frame,attack_interval=secs,facing=view,
+                shot=ranged_shot_release(tables,ev,duty,attack_frame=frame,attack_interval=period/ONE,facing=view,
                                          mode_path=mode_path if active else None)
                 events.append(dict(kind=kind+"_attack_start",frame=frame,targets=[r["id"] for r in chosen]))
                 pending[shot["release_frame"]].extend((kind,r,shot,facing) for r in chosen)
-                cooldown=_AttackCooldown(frame,_raw_f32(secs))
-                cast_ends=frame+_after_spell_clock(shot["release_frame"]-frame,shot["clock"]["cached_duration_seconds"],step)["end"]
-                next_scan=awake_until=frame+fixed_wait_frames(single(secs/dt))
+                timing=projectile_timing(shot,period,step)
+                cooldown=AnimatedAttackClock(step)
+                cooldown.start(frame,timing)
+                next_scan,awake_until=frame+timing.repeat_frames(step),frame+timing.end_delay
         retained=[]
         for flight in flights:
             kind,key,born=flight["kind"],flight["target"],flight["born"]
@@ -391,7 +397,7 @@ def _simulate(tables,request,releases):
         for kind,r,shot,facing in pending.pop(frame,[]):
             key=r["id"]
             if hp[key].hp<=HP_EPSILON or key not in world.active[frame]:
-                if kind in ("ordinary","s3"):
+                if kind in ("ordinary","s1","s3"):
                     events.append(dict(kind=kind+"_release_cancelled",frame=frame,target=key))
                     continue
                 if not skill["_emitToInputPosWhenTargetIsInvalid"]:
@@ -446,9 +452,10 @@ def _simulate(tables,request,releases):
                 gauge.state.points=cast["sp_after"]
             else:
                 sp_commit=cast["cast_frame"]
-            pending.clear()
+            if slot!=1:
+                pending.clear()
             clock=run_committed_cast(tables,ev,horizon=0,facing=view,direction=place["direction"],
-                                     effective_attack_interval=interval,watched_buff_survives=True)
+                                     effective_attack_interval=interval/ONE,watched_buff_survives=True)
             finish=cast["cast_frame"]+clock["natural_end"]["end"]
             unblock=cast["cast_frame"]+clock["natural_end"]["first_recovery_tick"]
             mode=cast["spell_frame"]
@@ -458,6 +465,6 @@ def _simulate(tables,request,releases):
                 events.append(dict(kind="s2_lock",frame=frame,target=key["id"]))
                 pending[mode].append(("primary",key,dict(release_frame=mode,clock=cast["ability_clock"]),aim_for_skill))
                 next_scan=restore_frame
-            else:
+            elif slot==3:
                 next_scan=mode+1
     return result(end,"horizon")

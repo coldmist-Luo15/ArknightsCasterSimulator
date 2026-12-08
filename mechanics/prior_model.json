@@ -1,0 +1,1138 @@
+{
+  "format": 2,
+  "task": "caster_placement_prior",
+  "roles": [
+    "主核输出",
+    "真伤或法穿",
+    "群体减速或控场",
+    "沉睡打断",
+    "减抗破防",
+    "落地补技力",
+    "高台抗伤",
+    "召唤物阻挡",
+    "全图或长手"
+  ],
+  "demand": [
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "constant",
+      "bias": 1.9459101490553132
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "python",
+      "weights": [
+        0.1528030641856037,
+        -0.47484313065437456,
+        -0.6717358172888859,
+        0.0,
+        -0.4208023662141166,
+        -0.9473446313949643,
+        -1.9579828107114308,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        568.4666666666667,
+        15.401041666666666,
+        28.333333333333332,
+        0.0,
+        12.666666666666666,
+        0.27842261904761906,
+        22.666666666666668,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        177.36730877538346,
+        16.450962550465114,
+        27.18251071716682,
+        1.0,
+        9.568466729604882,
+        0.23649770979341078,
+        5.312459150169742,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bias": -1.358004681037521
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "python",
+      "weights": [
+        1.0290025751885439,
+        0.889076382168709,
+        0.8226479718574594,
+        0.0,
+        0.9053206021138469,
+        0.7085854826293608,
+        -0.3532380276708181,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        568.4666666666667,
+        15.401041666666666,
+        28.333333333333332,
+        0.0,
+        12.666666666666666,
+        0.27842261904761906,
+        22.666666666666668,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        177.36730877538346,
+        16.450962550465114,
+        27.18251071716682,
+        1.0,
+        9.568466729604882,
+        0.23649770979341078,
+        5.312459150169742,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bias": -1.1958904942471378
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "python",
+      "weights": [
+        0.1528030641856037,
+        -0.47484313065437456,
+        -0.6717358172888859,
+        0.0,
+        -0.4208023662141166,
+        -0.9473446313949643,
+        -1.9579828107114308,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        568.4666666666667,
+        15.401041666666666,
+        28.333333333333332,
+        0.0,
+        12.666666666666666,
+        0.27842261904761906,
+        22.666666666666668,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        177.36730877538346,
+        16.450962550465114,
+        27.18251071716682,
+        1.0,
+        9.568466729604882,
+        0.23649770979341078,
+        5.312459150169742,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bias": -1.358004681037521
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "python",
+      "weights": [
+        0.1528030641856037,
+        -0.47484313065437456,
+        -0.6717358172888859,
+        0.0,
+        -0.4208023662141166,
+        -0.9473446313949643,
+        -1.9579828107114308,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        568.4666666666667,
+        15.401041666666666,
+        28.333333333333332,
+        0.0,
+        12.666666666666666,
+        0.27842261904761906,
+        22.666666666666668,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        177.36730877538346,
+        16.450962550465114,
+        27.18251071716682,
+        1.0,
+        9.568466729604882,
+        0.23649770979341078,
+        5.312459150169742,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bias": -1.358004681037521
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "python",
+      "weights": [
+        0.1528030641856037,
+        -0.47484313065437456,
+        -0.6717358172888859,
+        0.0,
+        -0.4208023662141166,
+        -0.9473446313949643,
+        -1.9579828107114308,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        568.4666666666667,
+        15.401041666666666,
+        28.333333333333332,
+        0.0,
+        12.666666666666666,
+        0.27842261904761906,
+        22.666666666666668,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        177.36730877538346,
+        16.450962550465114,
+        27.18251071716682,
+        1.0,
+        9.568466729604882,
+        0.23649770979341078,
+        5.312459150169742,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bias": -1.358004681037521
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "constant",
+      "bias": -1.9459101490553135
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "constant",
+      "bias": -1.9459101490553135
+    },
+    {
+      "format": 1,
+      "features": [
+        "first_exit_frame_est",
+        "mean_res",
+        "max_res",
+        "boss_total_hp",
+        "concurrent_routes_peak",
+        "ranged_enemy_fraction",
+        "kalton_tiles",
+        "cost_interval",
+        "attack_speed_penalty",
+        "banned_tile_fraction"
+      ],
+      "backend": "python",
+      "weights": [
+        -1.179689466595758,
+        -0.37593058886791836,
+        -0.10150523837891343,
+        0.0,
+        -0.4492851709151567,
+        0.30347825819388347,
+        2.4250213686809063,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "center": [
+        568.4666666666667,
+        15.401041666666666,
+        28.333333333333332,
+        0.0,
+        12.666666666666666,
+        0.27842261904761906,
+        22.666666666666668,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        177.36730877538346,
+        16.450962550465114,
+        27.18251071716682,
+        1.0,
+        9.568466729604882,
+        0.23649770979341078,
+        5.312459150169742,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bias": -1.2190137074721312
+    }
+  ],
+  "placement": {
+    "format": 2,
+    "kind": "purpose_geometry_residual",
+    "features": [
+      "normal_paths",
+      "normal_contact",
+      "skill_paths",
+      "elite_contact",
+      "peak",
+      "blue_coverage",
+      "ground",
+      "straight_run",
+      "near_red",
+      "near_blue",
+      "pressure",
+      "safety",
+      "pressure_measured",
+      "output_choke",
+      "highground_tank",
+      "summon_block",
+      "global_safe",
+      "output_choke_normal_paths",
+      "output_choke_normal_contact",
+      "output_choke_skill_paths",
+      "output_choke_elite_contact",
+      "output_choke_peak",
+      "output_choke_blue_coverage",
+      "output_choke_ground",
+      "output_choke_straight_run",
+      "output_choke_near_red",
+      "output_choke_near_blue",
+      "output_choke_pressure",
+      "output_choke_safety",
+      "output_choke_pressure_measured",
+      "highground_tank_normal_paths",
+      "highground_tank_normal_contact",
+      "highground_tank_skill_paths",
+      "highground_tank_elite_contact",
+      "highground_tank_peak",
+      "highground_tank_blue_coverage",
+      "highground_tank_ground",
+      "highground_tank_straight_run",
+      "highground_tank_near_red",
+      "highground_tank_near_blue",
+      "highground_tank_pressure",
+      "highground_tank_safety",
+      "highground_tank_pressure_measured",
+      "summon_block_normal_paths",
+      "summon_block_normal_contact",
+      "summon_block_skill_paths",
+      "summon_block_elite_contact",
+      "summon_block_peak",
+      "summon_block_blue_coverage",
+      "summon_block_ground",
+      "summon_block_straight_run",
+      "summon_block_near_red",
+      "summon_block_near_blue",
+      "summon_block_pressure",
+      "summon_block_safety",
+      "summon_block_pressure_measured",
+      "global_safe_normal_paths",
+      "global_safe_normal_contact",
+      "global_safe_skill_paths",
+      "global_safe_elite_contact",
+      "global_safe_peak",
+      "global_safe_blue_coverage",
+      "global_safe_ground",
+      "global_safe_straight_run",
+      "global_safe_near_red",
+      "global_safe_near_blue",
+      "global_safe_pressure",
+      "global_safe_safety",
+      "global_safe_pressure_measured"
+    ],
+    "purposes": [
+      "output_choke",
+      "highground_tank",
+      "summon_block",
+      "global_safe"
+    ],
+    "residual": {
+      "format": 2,
+      "objective": "regression",
+      "features": [
+        "normal_paths",
+        "normal_contact",
+        "skill_paths",
+        "elite_contact",
+        "peak",
+        "blue_coverage",
+        "ground",
+        "straight_run",
+        "near_red",
+        "near_blue",
+        "pressure",
+        "safety",
+        "pressure_measured",
+        "output_choke",
+        "highground_tank",
+        "summon_block",
+        "global_safe",
+        "output_choke_normal_paths",
+        "output_choke_normal_contact",
+        "output_choke_skill_paths",
+        "output_choke_elite_contact",
+        "output_choke_peak",
+        "output_choke_blue_coverage",
+        "output_choke_ground",
+        "output_choke_straight_run",
+        "output_choke_near_red",
+        "output_choke_near_blue",
+        "output_choke_pressure",
+        "output_choke_safety",
+        "output_choke_pressure_measured",
+        "highground_tank_normal_paths",
+        "highground_tank_normal_contact",
+        "highground_tank_skill_paths",
+        "highground_tank_elite_contact",
+        "highground_tank_peak",
+        "highground_tank_blue_coverage",
+        "highground_tank_ground",
+        "highground_tank_straight_run",
+        "highground_tank_near_red",
+        "highground_tank_near_blue",
+        "highground_tank_pressure",
+        "highground_tank_safety",
+        "highground_tank_pressure_measured",
+        "summon_block_normal_paths",
+        "summon_block_normal_contact",
+        "summon_block_skill_paths",
+        "summon_block_elite_contact",
+        "summon_block_peak",
+        "summon_block_blue_coverage",
+        "summon_block_ground",
+        "summon_block_straight_run",
+        "summon_block_near_red",
+        "summon_block_near_blue",
+        "summon_block_pressure",
+        "summon_block_safety",
+        "summon_block_pressure_measured",
+        "global_safe_normal_paths",
+        "global_safe_normal_contact",
+        "global_safe_skill_paths",
+        "global_safe_elite_contact",
+        "global_safe_peak",
+        "global_safe_blue_coverage",
+        "global_safe_ground",
+        "global_safe_straight_run",
+        "global_safe_near_red",
+        "global_safe_near_blue",
+        "global_safe_pressure",
+        "global_safe_safety",
+        "global_safe_pressure_measured"
+      ],
+      "backend": "python",
+      "bias": -0.5446246946618901,
+      "weights": [
+        -0.012301755266791692,
+        -0.011756005934659091,
+        -0.015195273879004982,
+        -0.016785001124444532,
+        -0.009011636601586251,
+        0.00840549780268479,
+        -0.0013397624280630492,
+        -0.007729001303077632,
+        -0.011268464768349246,
+        -0.0181604591283115,
+        -0.016037825628328985,
+        0.016037825628329002,
+        -0.010142078193921295,
+        0.0005579985004844119,
+        -0.0034544351050498946,
+        0.0,
+        0.005438332775751619,
+        -0.005098772656306627,
+        -0.004167693136447092,
+        -0.00672383318889349,
+        -0.013344238013335279,
+        -0.007245928951035514,
+        0.0010737557727037873,
+        -0.0016377758510049156,
+        -0.0036737518930144426,
+        -0.00744871065665136,
+        -0.009628723913826557,
+        -0.009513597599772982,
+        0.011293056732742363,
+        0.0005579985004844118,
+        -0.003354072140951375,
+        -0.010504464585225495,
+        -0.003352553623155101,
+        -0.006184046673135696,
+        -0.0017078715109540739,
+        0.006794266300782001,
+        -0.0031638043195876364,
+        -0.004599911090421757,
+        -0.0033382154187853565,
+        -0.009763521429397442,
+        -0.008698177164621713,
+        0.012276041164414457,
+        -0.009524913502446542,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00543821201688225,
+        0.00575183630183628,
+        0.0054383327757516085,
+        0.0054383327757516085,
+        0.005438332775751608,
+        0.005438332775751618,
+        0.00543833277575161,
+        0.0054383327757516085,
+        0.0023257046647649866,
+        0.008007226585475787,
+        0.005370384551984429,
+        0.008483431637379161,
+        0.005438332775751617
+      ],
+      "center": [
+        0.861760451935099,
+        0.7405314312870889,
+        0.8608720191618446,
+        0.6484859404561527,
+        0.6825638892207001,
+        0.5384615384615384,
+        0.5548350072734185,
+        0.49276155942822614,
+        0.516959073689843,
+        0.3964760310914157,
+        0.6905421178732596,
+        0.30945788212674047,
+        0.9401709401709402,
+        0.6581196581196581,
+        0.28205128205128205,
+        0.0,
+        0.05982905982905983,
+        0.5453255790464215,
+        0.5336624231502568,
+        0.5438700952540184,
+        0.34465943771525076,
+        0.40606130232788235,
+        0.3333333333333333,
+        0.33088668216873346,
+        0.3099505432838766,
+        0.31049701722778644,
+        0.23956442417980878,
+        0.39449284957996494,
+        0.2636268085396931,
+        0.6581196581196581,
+        0.2601928293783532,
+        0.14936939356968076,
+        0.26026747062164884,
+        0.2444548968742041,
+        0.22246343607947341,
+        0.1452991452991453,
+        0.17298282969474524,
+        0.14007597340930675,
+        0.16928256928256927,
+        0.12706830206830208,
+        0.2374901800235126,
+        0.04456110202776946,
+        0.2222222222222222,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.05624204351032426,
+        0.057499614567151344,
+        0.056734453286177426,
+        0.05937160586669797,
+        0.05403915081334436,
+        0.05982905982905983,
+        0.05096549540993985,
+        0.042735042735042736,
+        0.03717948717948718,
+        0.029843304843304844,
+        0.058559088269782,
+        0.0012699715592778304,
+        0.05982905982905983
+      ],
+      "scale": [
+        0.19541379142981116,
+        0.33964583048161945,
+        0.2056257466238841,
+        0.43946937863064955,
+        0.22300705234822307,
+        0.4985185152621431,
+        0.21614307352303352,
+        0.1352550101787958,
+        0.27310281655953544,
+        0.18673363644404448,
+        0.4201908078114479,
+        0.42019080781144796,
+        0.2371698619745574,
+        0.4743397239491148,
+        0.4499981737124165,
+        1.0,
+        0.2371698619745574,
+        0.4355111669160117,
+        0.4375238990502999,
+        0.4390357341090731,
+        0.46145162049494437,
+        0.3541180557477138,
+        0.47140452079103173,
+        0.3043497794512145,
+        0.2532664323507748,
+        0.3303268333463809,
+        0.23478594998277286,
+        0.4687957344337344,
+        0.41836457040706665,
+        0.4743397239491148,
+        0.41616596913397014,
+        0.331445712051714,
+        0.41628890911404465,
+        0.4040591261797877,
+        0.3564276836116202,
+        0.35240219022373165,
+        0.2812593426443591,
+        0.22527391846227593,
+        0.28937998043031143,
+        0.2172584550007153,
+        0.40533504840447093,
+        0.16057184455247062,
+        0.41573970964154905,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.2229575586208102,
+        0.22814395744060317,
+        0.224902455320701,
+        0.23535645736109598,
+        0.21421793984798734,
+        0.2371698619745574,
+        0.20203358612647482,
+        0.16940704426754102,
+        0.1500931115785357,
+        0.12372924498238813,
+        0.23213665940883882,
+        0.005085855111759398,
+        0.2371698619745574
+      ],
+      "ridge": 2.0
+    },
+    "residual_weight": 0.1,
+    "geometry_version": 1
+  },
+  "maps": 4,
+  "training_sites": 117,
+  "source_wins": 5,
+  "historical_placements": 1,
+  "demand_labeled_maps": 3,
+  "cv": {
+    "method": "leave-one-stage-out",
+    "folds": [
+      {
+        "map_key": "9dcb4ccc3ff912feeae3",
+        "stages": [
+          "main_01-09"
+        ],
+        "heldout_groups": 1,
+        "placement": {
+          "hit_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "hit_at_5": 1.0,
+          "recall_at_5": 1.0
+        },
+        "previous": {
+          "hit_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_5": 0.0
+        },
+        "historical_cases": [],
+        "demand": {
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.5,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.5
+        }
+      },
+      {
+        "map_key": "c5f3b4c56461fcc77e62",
+        "stages": [
+          "crisis_v2_05-01"
+        ],
+        "heldout_groups": 1,
+        "placement": {
+          "hit_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_5": 0.0
+        },
+        "previous": {
+          "hit_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "hit_at_5": 0.0,
+          "recall_at_5": 0.0
+        },
+        "historical_cases": [
+          {
+            "stage": "crisis_v2_05-01",
+            "pick": {
+              "elite": 2,
+              "level": 90,
+              "module": "uniequip_002_logos",
+              "module_level": 3,
+              "operator_id": "char_4133_logos",
+              "potential": 6,
+              "skill": 2,
+              "skill_level": 10
+            },
+            "purpose": "highground_tank",
+            "row": 5,
+            "col": 3,
+            "direction": "RIGHT",
+            "directions": [
+              "RIGHT"
+            ],
+            "rank": 36,
+            "previous_rank": 29,
+            "candidates": 56,
+            "score": 0.385694055801622,
+            "baseline": 0.465
+          }
+        ],
+        "demand": {}
+      },
+      {
+        "map_key": "f80ddd656d8a89a7b44b",
+        "stages": [
+          "main_00-04"
+        ],
+        "heldout_groups": 4,
+        "placement": {
+          "hit_at_3": 0.5,
+          "recall_at_3": 0.5,
+          "hit_at_5": 0.75,
+          "recall_at_5": 0.75
+        },
+        "previous": {
+          "hit_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "hit_at_5": 0.25,
+          "recall_at_5": 0.25
+        },
+        "historical_cases": [],
+        "demand": {
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.4,
+          "hit_at_5": 1.0,
+          "recall_at_5": 0.8
+        }
+      },
+      {
+        "map_key": "fe085992c1f29597ac78",
+        "stages": [
+          "level_recalrune_01-03"
+        ],
+        "heldout_groups": 9,
+        "placement": {
+          "hit_at_3": 0.3333333333333333,
+          "recall_at_3": 0.3333333333333333,
+          "hit_at_5": 0.6666666666666666,
+          "recall_at_5": 0.6111111111111112
+        },
+        "previous": {
+          "hit_at_3": 0.2222222222222222,
+          "recall_at_3": 0.2222222222222222,
+          "hit_at_5": 0.3333333333333333,
+          "recall_at_5": 0.3333333333333333
+        },
+        "historical_cases": [],
+        "demand": {
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "recall_at_5": 1.0
+        }
+      }
+    ],
+    "placement": {
+      "hit_at_3": 0.20833333333333331,
+      "recall_at_3": 0.20833333333333331,
+      "hit_at_5": 0.6041666666666666,
+      "recall_at_5": 0.5902777777777778
+    },
+    "previous_placement": {
+      "hit_at_3": 0.05555555555555555,
+      "recall_at_3": 0.05555555555555555,
+      "hit_at_5": 0.14583333333333331,
+      "recall_at_5": 0.14583333333333331
+    },
+    "demand": {
+      "hit_at_3": 1.0,
+      "recall_at_3": 0.6333333333333333,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.7666666666666666
+    },
+    "evaluated_candidates": "all_legal_dual_range_directions"
+  },
+  "important": {
+    "placement": [
+      {
+        "feature": "skill_paths",
+        "mean_abs_score_contribution": 0.14579320978285817
+      },
+      {
+        "feature": "normal_contact",
+        "mean_abs_score_contribution": 0.1147091567693307
+      },
+      {
+        "feature": "normal_paths",
+        "mean_abs_score_contribution": 0.09598996708495801
+      },
+      {
+        "feature": "elite_contact",
+        "mean_abs_score_contribution": 0.09158291014939986
+      },
+      {
+        "feature": "pressure",
+        "mean_abs_score_contribution": 0.09113557576324234
+      }
+    ],
+    "demand": {
+      "主核输出": [
+        {
+          "feature": "first_exit_frame_est",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "boss_total_hp",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.0
+        }
+      ],
+      "真伤或法穿": [
+        {
+          "feature": "kalton_tiles",
+          "mean_abs_logit_contribution": 1.6380635745888206
+        },
+        {
+          "feature": "ranged_enemy_fraction",
+          "mean_abs_logit_contribution": 0.800350080513231
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.6040725611373216
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.4387752429775329
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.39091586804454215
+        }
+      ],
+      "群体减速或控场": [
+        {
+          "feature": "first_exit_frame_est",
+          "mean_abs_logit_contribution": 0.9627968942674338
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.8410223360147772
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.8215443805074392
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.7397834900035498
+        },
+        {
+          "feature": "ranged_enemy_fraction",
+          "mean_abs_logit_contribution": 0.5986379499906352
+        }
+      ],
+      "沉睡打断": [
+        {
+          "feature": "kalton_tiles",
+          "mean_abs_logit_contribution": 1.6380635745888206
+        },
+        {
+          "feature": "ranged_enemy_fraction",
+          "mean_abs_logit_contribution": 0.800350080513231
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.6040725611373216
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.4387752429775329
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.39091586804454215
+        }
+      ],
+      "减抗破防": [
+        {
+          "feature": "kalton_tiles",
+          "mean_abs_logit_contribution": 1.6380635745888206
+        },
+        {
+          "feature": "ranged_enemy_fraction",
+          "mean_abs_logit_contribution": 0.800350080513231
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.6040725611373216
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.4387752429775329
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.39091586804454215
+        }
+      ],
+      "落地补技力": [
+        {
+          "feature": "kalton_tiles",
+          "mean_abs_logit_contribution": 1.6380635745888206
+        },
+        {
+          "feature": "ranged_enemy_fraction",
+          "mean_abs_logit_contribution": 0.800350080513231
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.6040725611373216
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.4387752429775329
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.39091586804454215
+        }
+      ],
+      "高台抗伤": [
+        {
+          "feature": "first_exit_frame_est",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "boss_total_hp",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.0
+        }
+      ],
+      "召唤物阻挡": [
+        {
+          "feature": "first_exit_frame_est",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "max_res",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "boss_total_hp",
+          "mean_abs_logit_contribution": 0.0
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.0
+        }
+      ],
+      "全图或长手": [
+        {
+          "feature": "kalton_tiles",
+          "mean_abs_logit_contribution": 2.0287916471505563
+        },
+        {
+          "feature": "first_exit_frame_est",
+          "mean_abs_logit_contribution": 1.1037886415690348
+        },
+        {
+          "feature": "concurrent_routes_peak",
+          "mean_abs_logit_contribution": 0.41737574854432236
+        },
+        {
+          "feature": "mean_res",
+          "mean_abs_logit_contribution": 0.34737584862161525
+        },
+        {
+          "feature": "ranged_enemy_fraction",
+          "mean_abs_logit_contribution": 0.25638911155472116
+        }
+      ]
+    }
+  }
+}

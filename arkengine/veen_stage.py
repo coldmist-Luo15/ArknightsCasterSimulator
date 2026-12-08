@@ -7,7 +7,6 @@ from .caster_ammo import CasterAmmoCounter
 from .caster_cast import _after_spell_clock, run_committed_cast
 from .caster_drone_chain_mystic import VEEN, _veen
 from .caster_equipment_traits import _trait_values
-from .caster_first_spell import _selected_clip,attack_key_clock
 from .caster_opening import deploy_to_first_cast
 from .caster_prefabs import caster_prefab_evidence
 from .caster_start import resolve_cast_start
@@ -18,9 +17,9 @@ from .fixed import ONE, mul
 from .marcil_deploy import _birth
 from .module_effects import active_board, talent_rows, trait_board
 from .mystic_timing import fixed_wait_frames
-from .mode_replay import _AttackCooldown
+from .animated_attack_clock import AnimatedAttackClock, attack_animation, attack_interval
 from .ranged_stage import prepare_ranged_stage
-from .skill_recovery import READY_EPSILON,RecoveryTimer,deploy_skill
+from .skill_recovery import RecoveryTimer,deploy_skill
 from .trace_motion import ordinary_trace_step
 from .veen_bounce_battle import _bounce_pool
 from .veen_storage import StorageToggle,storage_modifiers
@@ -39,7 +38,7 @@ def _abilities(ev,slot):
     root=f"Modes/{mode}/Body/Attack"
     ordinary=at(root if slot==3 else root+"/AttackBase","MultiChargeRangedAttack")
     merged=ordinary if slot==3 else at(root+"/AttackWithMergeBall","MultiChargeRangedAttack")
-    charge=at(f"Trait/ChargeableGroup/ChargeAttack{mode}","MergeableChargeRangeAttack")
+    charge=at("Trait/ChargeableGroup/ChargeAttack"+("Default" if slot==1 else mode),"MergeableChargeRangeAttack")
     if (any(not a["_waitForAttackEvent"] or a["_animKey"]!="Attack" or a["_timeMode"]!=0 or a["_preDelay"]
             or a["_maxAnimScale"]!=1 or not a["_useChargeableGroup"] or a["_useMountGroup"] for a in (ordinary,merged))
             or bool(charge["_onlyAssignChargeCntToBaseAbility"])!=(slot==3)):
@@ -48,8 +47,12 @@ def _abilities(ev,slot):
 
 
 def run_veen_stage(tables,request):
-    deploy,button,*additional=request["actions"]
-    prior=button["frame"]
+    automatic=request["squad"][0]["skill"]==1
+    deploy,*buttons=request["actions"]
+    if automatic and buttons or not automatic and not buttons:
+        raise ValueError("维伊一技能自动触发，二、三技能需要手动按键")
+    additional=buttons[1:]
+    prior=(buttons[0] if buttons else deploy)["frame"]
     for entry in additional:
         frame=entry["frame"]
         if (type(frame) is not int or entry!=dict(kind="skill",operator_id=VEEN,frame=frame,phase="after_tick")
@@ -57,13 +60,11 @@ def run_veen_stage(tables,request):
             raise ValueError("维伊后续操作需要按帧顺序输入")
         prior=frame
     other_presses={e["frame"] for e in additional}
-    request=dict(request,actions=[deploy,button])
-    card,stage,place,scene,world=prepare_ranged_stage(tables,request,operator=VEEN,manual=True,portable=True,
+    request=dict(request,actions=[deploy,*buttons[:1]])
+    card,stage,place,scene,world=prepare_ranged_stage(tables,request,operator=VEEN,manual=not automatic,portable=True,
                                               track_exits=True,simulate_before_button=True)
     slot=card["skill"]
-    if slot not in (2,3):
-        raise ValueError("此入口支持维伊二、三技能")
-    start,press,end=place["frame"],scene["press_frame"],scene["end_frame"]
+    start,press,end=place["frame"],scene.get("press_frame"),scene["end_frame"]
     view=scene["view"]
     ev=caster_prefab_evidence(tables,VEEN,slot,skill_level=card["skill_level"],module_id=card["module"],module_level=card["module_level"])
     ordinary,merged,storage=_abilities(ev,slot)
@@ -94,7 +95,7 @@ def run_veen_stage(tables,request):
         if active:
             period+=board.get("base_attack_time",0)
             speed+=board.get("attack_speed",0)+stacks*board.get("attack@veen_s_2_buff[stack].attack_speed",0)
-        return single(single(period)*100/single(speed))
+        return attack_interval(period,speed)
     log=[dict(kind="deployed",frame=start)]
     hp={k:_raw_f32(e["hp"]) for k,e in world.stats.items()}
     radii={k:tables.enemy_circle(e["prefab"]) for k,e in world.stats.items()}
@@ -114,28 +115,31 @@ def run_veen_stage(tables,request):
             module=card["module"],through_frame=frame,status=status,stop=status,events=events,remaining_hp_q32=hp,
             energy=energy,sp=sp.points,s2_stacks=stacks if slot==2 else None,ammo=ammo,source=tables.source,**skill_clock,**extra)
         return world.stage_result(replay,fixed_timestep=dt,target_field="target",hp_field="hp_q32")
-    opening=deploy_to_first_cast(tables,card,ev,deploy_frame=start,direction=place["direction"],facing=view,end_frame=end,
-        manual_phase=scene["press_phase"],next_manual_input=lambda earliest,born:press)
+    opening=deploy_to_first_cast(tables,card,ev,deploy_frame=start,direction=place["direction"],facing=view,
+        end_frame=None if automatic else end,manual_phase=scene.get("press_phase","input"),
+        next_manual_input=None if automatic else lambda earliest,born:press)
     if not opening.cast or opening.cast["status"]!="cast_and_active_buff_spell":
         raise ValueError("按键未让维伊进入技能姿态")
     pending_cast=opening.cast
+    if automatic:
+        press=opening.first_ready_frame
     mode=pending_cast["spell_frame"]
     log.extend(e for e in pending_cast["events"] if e["frame"]<=end)
     restore=None
     mode_finish,=ev["templates"]["switch_mode_restart_fsm"]["eventToActions"]["ON_BUFF_FINISH"]
     if not mode_finish["_restoreDefault"] or not mode_finish["_restartFSM"]:
         raise ValueError("维伊退态后不再重启常态动作")
-    if slot==2:
+    if slot!=3:
         duration=card["skill_row"]["duration"]
-        clock=run_committed_cast(tables,ev,horizon=fixed_wait_frames(single(duration/dt))+8,facing=view,
-            direction=place["direction"],effective_attack_interval=interval(stacks,True),watched_buff_survives=True)
+        cast_clock=run_committed_cast(tables,ev,horizon=fixed_wait_frames(single(duration/dt))+8,facing=view,
+            direction=place["direction"],effective_attack_interval=interval(stacks,True)/ONE,watched_buff_survives=True)
         commit=opening.cast["cast_frame"]
-        skill_clock=dict(skill_end_frame=commit+clock["end_frame"],
-                         first_unblocked_recovery_tick=commit+clock["first_unblocked_recovery_tick"])
+        skill_clock=dict(skill_end_frame=commit+cast_clock["end_frame"],
+                         first_unblocked_recovery_tick=commit+cast_clock["first_unblocked_recovery_tick"])
         restore=skill_clock["skill_end_frame"]
     settings={}
     keys={ordinary["_projectileKey"],merged["_projectileKey"],*(a["_projectileKey"] for a in default),default[2]["_mergeProjectileKey"]}
-    if slot==2:
+    if slot!=3:
         keys.update((storage["_projectileKey"],storage["_mergeProjectileKey"]))
     for key in keys:
         parts={p["script"]:p["fields"] for p in ev["projectiles"][key]["logic"]["components"]}
@@ -159,9 +163,7 @@ def run_veen_stage(tables,request):
     attack_end=None
     counter=None
     attack_cooldown=None
-    animation_restart_after=start
     face_sign=1 if place["direction"]!="LEFT" else -1
-    animation_lengths={}
     if slot==3:
         controller,=(c["fields"] for c in ev["skill"]["components"] if c["script"]=="CastSkillWithLimitTimes" and not c["path"])
         if ordinary["_waitForProjectileInvalid"] or not controller["_canDiscardRemainingCount"]:
@@ -175,7 +177,8 @@ def run_veen_stage(tables,request):
 
     def press_after_update(frame):
         nonlocal ammo,ammo_end,press,mode,restore,counter,attack_end,recovery,pending_cast
-        if frame not in other_presses:
+        auto_ready=automatic and frame>press and pending_cast is None and recovery is not None and frame>=recovery and sp.points==sp.cost
+        if frame not in other_presses and not auto_ready:
             return
         if pending_cast is not None and frame<mode or recovery is None or frame<recovery-1:
             if slot==3 and counter is not None and counter.stop_frame is None and not counter.discarded and counter.remaining:
@@ -186,16 +189,16 @@ def run_veen_stage(tables,request):
             else:
                 log.append(dict(kind="skill_button_rejected",frame=frame,reason="skill_active",sp=sp.points))
             return
-        attempt=resolve_cast_start(tables,ev,frame=frame,phase="after_tick",sp=sp.points,facing=view,direction=place["direction"])
+        attempt=resolve_cast_start(tables,ev,frame=frame,phase="before_coroutines" if automatic else "after_tick",sp=sp.points,facing=view,direction=place["direction"])
         if attempt["status"]!="cast_and_active_buff_spell":
             log.append(dict(kind="skill_button_rejected",frame=frame,reason=attempt["status"],sp=sp.points))
             return
         press,mode=frame,attempt["spell_frame"]
         pending_cast=attempt
-        restore=None if slot==3 else attempt["cast_frame"]+clock["end_frame"]
-        if slot==2:
+        restore=None if slot==3 else attempt["cast_frame"]+cast_clock["end_frame"]
+        if slot!=3:
             skill_clock.update(skill_end_frame=restore,
-                               first_unblocked_recovery_tick=attempt["cast_frame"]+clock["first_unblocked_recovery_tick"])
+                               first_unblocked_recovery_tick=attempt["cast_frame"]+cast_clock["first_unblocked_recovery_tick"])
         ammo_end,counter,attack_end=None,None,None
         log.extend(attempt["events"])
 
@@ -264,11 +267,9 @@ def run_veen_stage(tables,request):
             attack_cooldown=None
         active=mode<frame and (restore is None or frame<restore)
         if attack_cooldown is not None and frame<=next_cast:
-            current_period=_raw_f32(interval(stacks,active))
-            if current_period!=attack_cooldown.period:
-                attack_cooldown.change_period(frame-1,step,current_period)
-                ticks=max(1,(attack_cooldown.remaining-READY_EPSILON+step-1)//step)
-                next_cast=max(animation_restart_after,frame-1+ticks)
+            current_period=interval(stacks,active)
+            if current_period!=attack_cooldown.cooldown.period:
+                next_cast=attack_cooldown.next_ready_frame(frame,current_period)
         if next_cast==frame and (frame<=press or frame>mode) and (not active or ammo_end is None):
             area=cells if active else base_cells
             rows=[e for e in world.snapshot(frame) if hp[e["id"]]>HP_EPSILON and e["id"] not in marks
@@ -277,20 +278,19 @@ def run_veen_stage(tables,request):
             if target is None and energy>=cap:
                 next_cast+=3
             else:
-                period=interval(stacks,active)
+                raw_period=interval(stacks,active)
+                period=raw_period/ONE
                 action=(f"Skill_{slot}_" if active else "")+("Attack" if target else "Charge")
-                offset,clock=attack_key_clock(tables,ev,view,action,period)
+                timing,clock=attack_animation(tables,ev,view,action,raw_period,step)
+                offset=timing.hit_delay
                 if target is not None and target["col"]!=place["col"]:
                     face_sign=1 if target["col"]>place["col"] else -1
                 launches[frame+offset]=(target,clock,frame,period,face_sign)
-                attack_cooldown=_AttackCooldown(frame,_raw_f32(period))
-                if action not in animation_lengths:
-                    clip,_=_selected_clip(tables,ev,action,view)
-                    animation_lengths[action]=clip["duration"]
-                animation_restart_after=frame+fixed_wait_frames(single(min(period,animation_lengths[action])/dt))
+                attack_cooldown=AnimatedAttackClock(step)
+                attack_cooldown.start(frame,timing)
                 log.append(dict(kind=("attack_start" if active else "ordinary_attack_start") if target else "charge_start",frame=frame,
                     **(dict(target=target["id"]) if target else {}),energy=energy,period_seconds=period,action=action))
-                next_cast+=fixed_wait_frames(single(period/dt))
+                next_cast+=timing.repeat_frames(step)
         for shot in projectiles[:]:
             key=shot["target"]
             tick_marks_before(shot["release"])

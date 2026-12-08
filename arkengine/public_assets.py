@@ -46,15 +46,15 @@ def download_pinned(url, destination, digest):
         return
     content, _ = read_url(url)
     if sha256(content).hexdigest() != digest:
-        raise ValueError(f"下载的文件与 V079 摘要不符：{url}")
+        raise ValueError(f"下载的文件与固定版本摘要不符：{url}")
     install_file(destination, content)
 
 
-def fetch_bundle(member, entry, destination):
+def fetch_bundle(member, entry, destination, *, cdn=CDN):
     from hashlib import md5
     from io import BytesIO
     from zipfile import ZipFile
-    data, _ = read_url(CDN + quote(destination.name))
+    data, _ = read_url(cdn + quote(destination.name))
     with ZipFile(BytesIO(data)) as archive:
         raw = archive.read(member)
     if len(raw) != entry["abSize"] or md5(raw).hexdigest() != entry["md5"]:

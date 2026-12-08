@@ -1,4 +1,5 @@
 """Conditional unblocked cardinal ground and aerial movement between checkpoints."""
+from functools import lru_cache
 from math import ceil, hypot, isfinite, sqrt
 
 from .baked_mount import single
@@ -218,13 +219,19 @@ def _clamp_vector(r, c, limit):
 
 def advance_direct_move(position,velocity,target,cap,steering,dt,round_position):
     """One unobstructed CalculateMoveDelta tick after the cursor returns a nonzero direction."""
+    return _direct_tick(tuple(position), tuple(velocity), tuple(target), cap,
+                        steering["_steeringFactor"], steering["_maxSteeringForce"], dt, round_position)
+
+
+@lru_cache(maxsize=32768)
+def _direct_tick(position, velocity, target, cap, factor, force, dt, round_position):
+    # Identical physical inputs recur across enemies and seeds. Keep every binary32 rounding step.
     r,c=position
     vr,vc=velocity
     dr,dc=single(target[0]-r),single(target[1]-c)
     dist=single(sqrt(single(single(dr*dr)+single(dc*dc))))
     if not dist:
         return None
-    factor,force=steering["_steeringFactor"],steering["_maxSteeringForce"]
     ar=single(single(single(single(dr/dist)*cap)-vr)*factor)
     ac=single(single(single(single(dc/dist)*cap)-vc)*factor)
     ar,ac=_clamp_vector(ar,ac,force)
@@ -262,10 +269,15 @@ def coast_during_wait(position, velocity, ticks, steering, timestep, *, round_po
 
 def advance_wait_coast(position, velocity, cap, steering, dt):
     """One visible wait update with the live move-speed cap and zero wanted velocity."""
+    return _coast_tick(tuple(position), tuple(velocity), cap,
+                       steering["_steeringFactor"], steering["_maxSteeringForce"], dt)
+
+
+@lru_cache(maxsize=8192)
+def _coast_tick(position, velocity, cap, factor, force, dt):
     r, c = position
     vr, vc = velocity
-    factor = steering["_steeringFactor"]
-    ar, ac = _clamp_vector(single(-vr*factor),single(-vc*factor),steering["_maxSteeringForce"])
+    ar, ac = _clamp_vector(single(-vr*factor),single(-vc*factor),force)
     vr, vc = _clamp_vector(single(vr+single(ar*dt)),single(vc+single(ac*dt)),cap)
     r,c = (single(round(single(p+single(v*dt))*10000)/10000) for p,v in ((r,vr),(c,vc)))
     return (r,c),(vr,vc)

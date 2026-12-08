@@ -2,6 +2,7 @@
 from math import hypot
 from types import SimpleNamespace
 
+from .animated_attack_clock import projectile_timing
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .caster_cast import run_committed_cast
@@ -15,7 +16,7 @@ from .marcil_deploy import _birth
 from .module_effects import active_board, talent_rows
 from .mostima_aura import set_period
 from .mystic_timing import fixed_wait_frames
-from .passenger_chain_stage import _attack_intervals,_projectiles,chain_flight_profile,resolve_chain_impact
+from .passenger_chain_stage import _attack_periods,_projectiles,chain_flight_profile,resolve_chain_impact
 from .passenger_storm import passenger_boards, settle_storm, storm_profile, storm_pulse
 from .passenger_isolation import isolated_in,isolation_clock
 from .projectile_scene import stage_tile_positions
@@ -55,8 +56,8 @@ def _run_live_storms(tables, battle, presses, withdrawal, stream, position, snap
     normal_key = ability["_projectileKey"]
     speed, lifespan = chain_flight_profile(ev, normal_key)
     dt = tables.fixed_timestep()
-    interval, _ = _attack_intervals(card["panel_attributes"], {}, ev)
-    period = fixed_wait_frames(single(interval/dt))
+    interval, _ = _attack_periods(card["panel_attributes"], {}, ev)
+    step = int(dt * ONE)
     life_frames = fixed_wait_frames(single(lifespan/dt))+1
     tile = wave.tiles[owner["row"],owner["col"]]
     placement = dict(owner,tile_z=tile["position"]["z"])
@@ -80,9 +81,9 @@ def _run_live_storms(tables, battle, presses, withdrawal, stream, position, snap
         target = options[0] if len(options) == 1 else wave.select(options, frame)
         if target["col"] != owner["col"]:
             sign = 1 if target["col"] > owner["col"] else -1
-        winding = ranged_shot_release(tables,ev,ability,attack_frame=frame,attack_interval=interval,facing=face)
+        winding = ranged_shot_release(tables,ev,ability,attack_frame=frame,attack_interval=interval/ONE,facing=face)
         winding.update(target=target["id"],sign=sign,enhanced=False,radius=radius)
-        poll = frame + period
+        poll = frame + projectile_timing(winding, interval, step).repeat_frames(step)
         log.append(dict(kind="ordinary_attack_start",frame=frame,target=target["id"]))
 
     def advance_flight(frame,shot):
@@ -196,11 +197,11 @@ def _run_live_storms(tables, battle, presses, withdrawal, stream, position, snap
                 break
             if profile is None:
                 profile = storm_profile(tables, card, ev, shot["projectile"])
-            _, _, interval, count = profile
+            _, _, storm_interval, count = profile
             center = dict(row=row, col=col)
             cells = skill_range_cells(tables, card, dict(placement=owner, rows=height, cols=width,
                                       area="storm", target_tile=center))["cells"]
-            zone = dict(id=len(zones)+1, frame=frame, target=target, center=[row,col], interval=interval,
+            zone = dict(id=len(zones)+1, frame=frame, target=target, center=[row,col], interval=storm_interval,
                         count=count, cells=cells, isolated=isolated)
             zones.append(zone)
             log.append(dict(shot, zone=zone["id"], target=target, center=[row,col]))

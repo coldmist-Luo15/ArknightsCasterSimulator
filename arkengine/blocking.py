@@ -151,6 +151,7 @@ class StationaryBlockSearch:
     """One live blocker at a supplied first search, updated before caster/projectile objects."""
     def __init__(self,tables,setup,targets):
         self.manager=CharacterBlocking(setup["position"],setup["capacity"],mode=setup["mode"])
+        self.holder = setup.get("holder")
         self.step=int(tables.fixed_timestep()*ONE)
         self.tweens={}
         self.stable={}
@@ -224,3 +225,5 @@ class StationaryBlockSearch:
                     enemies[eid]["blocked"]=True
                     log.append(dict(kind="register_block",frame=frame,target=eid,used=result["used"],
                                     origin=origin,destination=destination))
+                    if self.holder is not None:
+                        log[-1]["holder"] = self.holder

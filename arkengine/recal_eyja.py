@@ -2,13 +2,14 @@
 from dataclasses import dataclass
 from math import hypot
 
+from .animated_attack_clock import RangedAttackClock, attack_interval
 from .baked_mount import single
 from .caster_equipment_traits import _trait_values
 from .caster_model import _assets
 from .caster_runtime import default_attack
 from .caster_start import resolve_cast_start
 from .core_caster_skills import eyja_deployment, volcano_selection
-from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
+from .elemental_projectiles import stationary_cast_mounts
 from .eyja_volcano import _origins
 from .marcil_deploy import _birth
 from .mostima_aura import set_period
@@ -69,7 +70,7 @@ class EyjaCombat:
         self.locked=[]
         self.flights=[]
         self.shot_clock=None
-        self.attack_cooldown=None
+        self.attack_clock = RangedAttackClock(battle.tables, self.ev, self.card['panel_attributes']['baseAttackTime'])
         self.noted=set()
         self.movers={}
         for volcano,index,script in ((False,0,'AdvancedMovement'),(True,1,'ParacurveMovement')):
@@ -85,11 +86,6 @@ class EyjaCombat:
     def _active(self):
         return not self.closed and self.mode is not None and self.mode<=self.b.frame<=self.expiry
 
-    def _interval(self,volcano):
-        panel=self.card['panel_attributes']
-        return single(single(panel['baseAttackTime']+(self.bb['base_attack_time'] if volcano else 0))*100/
-                      (self.b.attack_speed(self.actor)+self.speed_bonus))
-
     def _enemy(self,t):
         def note(rule):
             if (rule,t.id) not in self.noted:
@@ -104,13 +100,15 @@ class EyjaCombat:
         if not rows:
             self.poll=f+3
             self.coroutines_search=False
-            self.attack_cooldown=None
+            self.attack_clock.reset()
             if not volcano:
                 self.last_face=self.face
             return
-        interval=self._interval(volcano)
-        period=fixed_wait_frames(single(interval/self.b.dt))
+        speed = self.b.attack_speed(self.actor, self.speed_bonus)
         if volcano:
+            base = self.card['panel_attributes']['baseAttackTime'] + self.bb['base_attack_time']
+            interval = single(attack_interval(base, speed) / ONE)
+            period = fixed_wait_frames(single(interval / self.b.dt))
             ordered=sorted(rows,key=lambda e:(e.birth,e.order))
             selection=volcano_selection([e.id for e in ordered],int(self.bb['attack@max_target']),self.b.rng)
             entities={e.id:e for e in ordered}
@@ -127,14 +125,11 @@ class EyjaCombat:
                 self.sign=1 if dx>0 else -1
             if abs(dy)>abs(dx)+.25*hypot(dx,dy):
                 self.last_face='Back' if dy>0 else 'Front'
-            attack=ranged_shot_release(self.b.tables,self.ev,self.normal['fields'],attack_frame=f,
-                                       attack_interval=interval,facing=self.last_face)
-            self.release=attack['release_frame']
-            self.shot_clock=attack['clock']
+            self.release, self.shot_clock = self.attack_clock.start_shot(
+                f, self.last_face, self.normal['fields']['_animKey'], speed)
             self.locked=[target]
-            self.poll=f+period
+            self.poll=None
             self.coroutines_search=False
-            self.attack_cooldown=(period,self.release)
             self._log('eyja_ordinary_attack',target=target.id,release_frame=self.release)
 
     def _launch(self,volcano):
@@ -208,15 +203,10 @@ class EyjaCombat:
                 self._log('volcano_mode_ended')
             if f>=self.recover_from:
                 self.gauge.state.advance(self.gauge.step)
-            if self.mode is None and self.attack_cooldown and self.poll>=f:
-                old,release=self.attack_cooldown
-                period=fixed_wait_frames(single(self._interval(False)/self.b.dt))
-                if old!=period:
-                    remaining=self.poll-(f-1)
-                    self.poll=max(release+1,f-1+(remaining*period+old-1)//old)
-                    self.attack_cooldown=(period,release)
             if self.poll==f and not self.coroutines_search and (self.expiry is None or f<self.expiry):
                 self._search(self._active())
+            elif self.mode is None and self.attack_clock.ready(f, self.b.attack_speed(self.actor, self.speed_bonus)):
+                self._search(False)
         self.flights=[shot for shot in self.flights if shot.born>=f or self._advance(shot)]
 
     def coroutines(self):
@@ -229,6 +219,8 @@ class EyjaCombat:
             self._search(True)
         if self.release==f:
             self._launch(self._active())
+        if self.attack_clock.finish_in_coroutines(f):
+            self._search(False)
 
     def press(self):
         f=self.b.frame
@@ -236,7 +228,7 @@ class EyjaCombat:
             self._log('skill_button_rejected',reason='inactive_or_busy')
             return False
         cast=resolve_cast_start(self.b.tables,self.ev,frame=f,phase='after_tick',direction=self.actor.direction,
-            facing=self.face,owner_state='attack' if self.release is not None else 'idle',sp=self.gauge.state.points)
+            facing=self.face,owner_state='attack' if self.attack_clock.cast_end is not None else 'idle',sp=self.gauge.state.points)
         if cast['cast_frame'] is None or cast['spell_frame'] is None:
             self._log('skill_button_rejected',reason=cast['status'],sp=self.gauge.state.points)
             return False
@@ -247,7 +239,7 @@ class EyjaCombat:
         self.expiry=f+fixed_wait_frames(self.card['skill_row']['duration']/self.b.dt)
         self.recover_from=self.expiry+2
         self.release=None
-        self.attack_cooldown=None
+        self.attack_clock.reset()
         self.locked=[]
         self.poll=self.mode+1
         self.coroutines_search=False
@@ -256,5 +248,6 @@ class EyjaCombat:
 
     def close(self):
         self.closed=True
+        self.attack_clock.reset()
         self.release=self.poll=self.mode=self.expiry=None
         self.locked=[]

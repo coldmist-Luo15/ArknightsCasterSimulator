@@ -1,5 +1,6 @@
 """Replay the first activated skill of a deployed caster against a stationary target schedule."""
 from .attack_range import circle_in_range, range_cells
+from .animated_attack_clock import attack_interval
 from .caster_cast import run_committed_cast
 from .caster_prefabs import caster_prefab_evidence
 from .caster_ranges import skill_range_cells
@@ -159,7 +160,7 @@ def first_branch_skill(tables, card, event):
         if cls=="ReplacementSkill":
             stats = card["panel_attributes"]
             shot = run_committed_cast(tables,ev,horizon=end-cast,facing=facing,
-                                      effective_attack_interval=stats["baseAttackTime"]*100/stats["attackSpeed"])
+                                      effective_attack_interval=attack_interval(stats["baseAttackTime"],stats["attackSpeed"])/ONE)
             log.extend(dict(e,frame=cast+e["frame"],target=target) for e in shot["events"] if e["kind"] in ("baked_OnAttack","projectile_release"))
         if cast<=end:
             g.points=delivery["sp_after"]

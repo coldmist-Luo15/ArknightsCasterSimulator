@@ -1,12 +1,10 @@
 """Relate a successful skill input to the last modeled ordinary attack."""
-from fractions import Fraction
-
 from .animation_assets import read_skin_actions
+from .animated_attack_clock import attack_interval, baked_attack_timing
 from .fixed import ONE
-from .frames import FPS
 from .mystic_cycle import baked_key_sample
 from .mystic_storage import charge_limits, redistribute_charges, target_level_masks
-from .mystic_timing import fixed_wait_frames, storage_speed_trigger
+from .mystic_timing import storage_speed_trigger
 from .projectiles import clear_on_ranged_cast_end
 from .skill_recovery import READY_EPSILON
 
@@ -54,15 +52,14 @@ def _action_samples(tables, card, cycle, timing, modes):
                 continue
             normal = timing[state]
             speed = normal["attack_speed"] + (skill_speed if mode == "S3" else 0)
-            period = Fraction(normal["nominal_frames"]) / FPS * normal["attack_speed"] / Fraction(str(speed))
-            interval = float(period)
-            ticks, anim_time = baked_key_sample(event["eventTime"][0], track["duration"] / interval,
-                                        profile["step_seconds"])
+            period = attack_interval(timing["base_attack_time"],speed)
+            cast, playback = baked_attack_timing(period,int(profile["step_seconds"]*ONE),track["duration"],
+                                                  event["eventTime"][0],modes[mode]["_maxAnimScale"])
+            _, anim_time = baked_key_sample(event["eventTime"][0],playback,profile["step_seconds"])
             rows.append(dict(module_speed_bonus_active=state == "stored", attack_speed=speed, clip_seconds=track["duration"],
-                             key_seconds=event["eventTime"][0], samples_to_key=ticks,
-                             animation_seconds_at_key=anim_time, action=action, period_q32=round(period * ONE),
-                             action_frames=fixed_wait_frames(Fraction(normal["nominal_frames"])
-                                 * normal["attack_speed"] / Fraction(str(speed)))))
+                             key_seconds=event["eventTime"][0], samples_to_key=cast.hit_delay,
+                             animation_seconds_at_key=anim_time, action=action, period_q32=period,
+                             cast_duration_q32=cast.cast_duration, action_frames=cast.end_delay))
         return rows
     for mode, fields in modes.items():
         samples[mode] = {kind: rows_for(mode, fields[key]) for kind, key
@@ -147,7 +144,7 @@ def _locked_stored_attacks(tables, card, modes):
 
 
 def ordinary_attack_setup(tables, card, cycle, timing):
-    fields = tables._component_fields("characters", card["operator_id"], ("_animKey","_chargeAnimKey","_escapeTime",
+    fields = tables._component_fields("characters", card["operator_id"], ("_animKey","_chargeAnimKey","_escapeTime","_maxAnimScale",
                                       "_selectTargetSource","_selectTargetTiming","_alwaysIncludeTarget",
                                       "_allowNoTarget","_interuptIfTargetDead","_emitToInputPosWhenTargetIsInvalid",
                                       "_emitToInputRootTileWhenTargetIsInvalid"),
@@ -182,7 +179,7 @@ def attack_switches(tables, card, cycle, timing, sp, *, include_ordinary=False):
     modes = {}
     for name in ("Default", "S3"):
         modes[name] = tables._component_fields("characters", card["operator_id"],
-            ("_projectileKey", "_animKey", "_chargeAnimKey", "_escapeTime", "_waitForAttackEvent", "_waitForProjectileInvalid",
+            ("_projectileKey", "_animKey", "_chargeAnimKey", "_escapeTime", "_maxAnimScale", "_waitForAttackEvent", "_waitForProjectileInvalid",
              "_notClearProjectileWhenCastEnd", "_interruptAbilityOnDetach", "_selectTargetSource",
              "_selectTargetTiming", "_alwaysIncludeTarget", "_allowNoTarget", "_interuptIfTargetDead",
              "_emitToInputPosWhenTargetIsInvalid", "_emitToInputRootTileWhenTargetIsInvalid"), "switch_attack_" + name,

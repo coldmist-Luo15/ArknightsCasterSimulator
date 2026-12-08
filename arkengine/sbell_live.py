@@ -290,15 +290,14 @@ class FrozenSnowGoals:
         world=self.world
         if world and world.incoming:
             from .baked_mount import mount_parents,transform_point
-            from .opening_scene import bundle_environment
             incoming=world.incoming
             holder=f"frozen_goal_{tile[0]}_{tile[1]}"
             self.holders[holder]=tile
             self.taunt[holder]=-1
             self.tokens[tile]["holder"]=holder
             shape=next(c["fields"] for c in prefab["components"] if c["type"]=="CircleCollider2D" and c["enabled"])
-            raw,_=self.tables.verified_bundle(prefab["source"]["member"])
-            root=bundle_environment(raw).container[prefab["source"]["container"]].deref()
+            assets,_= self.tables.battle_bundle(prefab["source"]["member"])
+            root=assets.container[prefab["source"]["container"]].deref()
             hit=next(c for c in prefab["components"] if c["path"].endswith("/HitPoint") and c["type"]=="Transform")
             transform=root.assets_file.objects[hit["id"]].read_typetree()
             offset=transform_point(tuple(transform["m_LocalPosition"][axis] for axis in "xyz"),

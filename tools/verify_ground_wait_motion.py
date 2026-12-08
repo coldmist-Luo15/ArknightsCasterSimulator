@@ -12,7 +12,7 @@ from arkengine.blacksteel_threats import BOMBER, _bomber_rules
 from arkengine.baked_mount import mount_parents, transform_point
 from arkengine.enemy_motion import _continued_move, _last_velocity, coast_during_wait, project_first_leg
 from arkengine.lin_interactions import LIN
-from arkengine.opening_scene import PinnedTables, bundle_environment, load_opening_scene
+from arkengine.opening_scene import PackageTables, bundle_environment, load_opening_scene
 from arkengine.route_timing import checkpoint_sequence
 from arkengine.routes import compile_route
 from tools.v079_instructions import check_sites
@@ -86,7 +86,7 @@ def verify():
                      0x28ef1a8: "bl #0x28eef68", 0x2915450: "cmp w0, #0x3e7",
                      0x29153b0: "mov w8, #0x3e8", 0x29153b4: "csinc w0, w8, wzr, ne"},
     }, {0x28f8000:0x30000, 0x2b08000:0x10000})
-    t = PinnedTables()
+    t = PackageTables()
     scene = load_opening_scene(tables=t, stage_id="act28side_ex07")
     route, steering, step = compile_route(scene, 10, BOMBER), t.enemy_steering(BOMBER), t.fixed_timestep()
     foot = foot_offset(t)

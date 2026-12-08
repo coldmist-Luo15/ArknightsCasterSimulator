@@ -8,7 +8,9 @@ from .necras_stage import NecrasBattle
 from .hoolheyak_live import HoolheyakBattle
 from .blaze_stage import run_blaze_stage
 from .elemental_casters import BLAZE
-from .caster_catalog import GALLUS,resolve_caster_loadout,stage_loadout,shared_barrier_loadout
+from .caster_catalog import AMIYA, GALLUS, HAZE, IRIS, MORPHEUS_NAMES, PURGATORY, resolve_caster_loadout, stage_loadout, shared_barrier_loadout
+from .caster_squad_stage import OrdinaryCasterSquad
+from .morphs_stage import MorpheusBattle
 from .carnelian_live import CarnelianBattle
 from .carnelian_stage import run_carnelian_stage
 from .ceobe_stage import run_ceobe_stage
@@ -39,6 +41,7 @@ from .opening_replay import run_opening
 from .passenger_live import PassengerBattle
 from .passenger_stage import run_passenger_stage
 from .passenger_chain_stage import run_passenger_chain_stage
+from .recal_scene import STAGE_ID as RECAL_H5_1
 from .qanik_link import run_qanik_stage
 from .sbell_stage import run_sbell_stage
 from .stage_channel import UnsupportedChannelScene
@@ -63,10 +66,10 @@ ORDINARY_STAGE_SKILLS = {
     ("char_4046_ebnhlz",3):run_ebenholz_stage,
     **{("char_1040_blaze2",s):run_blaze_stage for s in (1,2,3)},
     **{("char_164_nightm",s):run_nightmare_stage for s in (1,2)},
-    **{("char_377_gdglow",s):run_goldenglow_stage for s in (1,3)},
+    **{("char_377_gdglow",s):run_goldenglow_stage for s in (1,2,3)},
     **{("char_1038_whitw2",s):run_lappland_stage for s in (1,2,3)},
     ("char_213_mostma",3):run_mostima_stage,
-    **{("char_4146_nymph",s):run_nymph_stage for s in (2,3)},
+    **{("char_4146_nymph",s):run_nymph_stage for s in (1,2,3)},
     ("char_4141_marcil",1):run_marcil_toggle,
     ("char_4141_marcil",3):run_marcil_toggle,
     ("char_180_amgoat",3):run_eyja_stage,
@@ -79,7 +82,7 @@ ORDINARY_STAGE_SKILLS = {
     ("char_472_pasngr",3):run_passenger_stage,
     ("char_134_ifrit",2):run_ifrit_stage,
     ("char_134_ifrit",3):run_ifrit_stage,
-    **{("char_4226_veen",s):run_veen_stage for s in (2,3)},
+    **{("char_4226_veen",s):run_veen_stage for s in (1,2,3)},
     ("char_4204_mantra",2):run_mantra_chain_stage,
     ("char_4204_mantra",3):run_mantra_field,
     **{("char_4080_lin",s):run_lin_stage for s in (1,2)},
@@ -95,12 +98,70 @@ ORDINARY_STAGE_SKILLS = {
 }
 
 
+def _run_with_recipients(handler, tables, request, squad, active_ids):
+    recipients = [card["operator_id"] for card in squad if card["operator_id"] not in active_ids]
+    from .battle_random import battle_observer
+    observer = battle_observer.get()
+    if observer is not None and hasattr(observer, "recipients"):
+        observer.recipients.update(recipients)
+    report = handler(tables, dict(request, squad=squad))
+    if recipients:
+        report["support_only_allies"] = recipients
+    return report
+
+
+def _ordinary_request(tables, request):
+    from .opening_scene import ordinary_fragment_anchor
+    clock = {"cost_input_order":"cost_before_input", "spawn_schedule":"native_wave", **request.get("clock", {})}
+    if "fragment_start_frame" not in clock:
+        anchor = ordinary_fragment_anchor(tables, request["stage_id"])
+        if anchor is None:
+            raise ValueError(f"关卡 {request['stage_id']} 缺少普通波次的首片段")
+        clock["fragment_start_frame"] = anchor
+    movement = {"first_born_tick_delay_frames":1, **request.get("movement", {})}
+    return dict(request, clock=clock, movement=movement)
+
+
 def run_caster_stage(tables,request):
-    if request.get("stage_id") == "level_recalrune_01-03":
+    stage_id = request.get("stage_id")
+    morpheus = next((p for p in request.get("squad", ()) if
+                     str(p.get("operator", p.get("operator_id"))).strip().casefold() in MORPHEUS_NAMES), None)
+    if morpheus and tables.data_version != "V080":
+        from .v080_tables import V080Tables
+        tables = V080Tables()
+    if stage_id == RECAL_H5_1:
         from .recal_battle import run_recal_stage
         return run_recal_stage(tables, request)
+    if stage_id == "crisis_v2_04-01":
+        from .arclight_battle import ArclightBattle
+        from .battle_snapshot import run_frame_battle
+        return run_frame_battle(ArclightBattle,tables,request)
+    if isinstance(stage_id, str) and stage_id.lower().rsplit("/", 1)[-1].removeprefix("level_").startswith("crisis_v2_"):
+        raise ValueError(f"危机合约主图 {stage_id} 可读原图，所选指标与满编同场战斗尚未接入正式整局入口")
+    if isinstance(stage_id, str) and stage_id.startswith("level_recalrune_"):
+        raise ValueError(f"全息关卡 {stage_id} 尚未接入整局执行。请按该图的赛季词条、地图机制和敌方行动补接正式入口")
+    if "recal_rune_ids" in request:
+        raise ValueError(f"关卡 {stage_id} 与全息词条不匹配，请核对所选模式的 stage_id")
     mode=request.get("scene_model")
     actions=request.get("actions",[])
+    names = {IRIS:IRIS, "爱丽丝":IRIS, "iris":IRIS, HAZE:HAZE, "夜烟":HAZE, "haze":HAZE,
+             PURGATORY:PURGATORY, "sp炎熔":PURGATORY, "sp 炎熔":PURGATORY, "炎狱炎熔":PURGATORY, "lava the purgatory":PURGATORY,
+             AMIYA:AMIYA, "amiya":AMIYA, "阿米娅":AMIYA, "术师阿米娅":AMIYA, "术士阿米娅":AMIYA}
+    casters = {names[key]: p for p in request["squad"]
+                 if (key := str(p.get("operator", p.get("operator_id"))).strip().casefold()) in names}
+    buttons = {a["operator_id"] for a in actions if a.get("kind") == "skill"}
+    deployed = {a["operator_id"] for a in actions if a.get("kind", "deploy") == "deploy"}
+    ordinary = None
+    paired_deployment = bool(deployed & casters.keys()) and MorpheusBattle.uid not in deployed
+    if casters and buttons <= casters.keys() and (buttons or paired_deployment or not deployed):
+        ordinary, active = OrdinaryCasterSquad, casters
+    elif morpheus and (len(request["squad"]) == 1 or MorpheusBattle.uid in deployed):
+        ordinary, active = MorpheusBattle, {MorpheusBattle.uid: morpheus}
+    if ordinary and mode in (None, "caster_combat"):
+        squad = [stage_loadout(tables, p) if p in active.values() else shared_barrier_loadout(
+                 tables, p, position_only=True) for p in request["squad"]]
+        return _run_with_recipients(ordinary.stage_run, tables.for_combat(request.get("battle_random_seed", 0)),
+                                    _ordinary_request(tables, request), squad, set(active))
     tracked=any(k.startswith(("track_","sp_sample","cost_sample")) for k in request)
     operators={a.get("operator_id") for a in actions}
     blaze=len(request["squad"])==1 and str(request["squad"][0].get("operator",request["squad"][0].get("operator_id"))).casefold() in (
@@ -114,6 +175,7 @@ def run_caster_stage(tables,request):
     logos=any(str(p.get("operator",p.get("operator_id"))).casefold() in ("逻各斯","logos","char_4133_logos") for p in request["squad"]) and len(request["squad"])==1
     eyja_in_squad=any(str(p.get("operator",p.get("operator_id"))).casefold() in ("艾雅法拉","eyjafjalla","char_180_amgoat") for p in request["squad"])
     eyja=eyja_in_squad and (len(request["squad"])==1 and "char_180_amgoat" in operators or
+        PURGATORY in casters and buttons == {"char_180_amgoat"} or
         bool(request.get("ally_arts_hits")) and not operators.intersection(("char_4229_aphris","char_134_ifrit")))
     nymph=len(request["squad"])==1 and "char_4146_nymph" in operators and str(request["squad"][0].get("skill")).lower() in ("2","3","s2","s3","怵然震爆","心防溃决")
     marcil="char_4141_marcil" in operators and all(a.get("kind")!="skill" or a["operator_id"]=="char_4141_marcil" for a in actions)
@@ -124,7 +186,7 @@ def run_caster_stage(tables,request):
                   NecrasBattle.uid:(NecrasBattle,(1,2,3)),PassengerBattle.uid:(PassengerBattle,(2,3)),
                   CarnelianBattle.uid:(CarnelianBattle,(1,2,3)),HarmonieBattle.uid:(HarmonieBattle,(2,))}
     actors=[p for p in request["squad"] if p.get("operator_id",p.get("operator")) in live_classes or
-            str(p.get("operator","")).casefold() in ("刻俄柏","ceobe","霍尔海雅","ho'olheyak","夜魔","nightmare","死芒","necrass","异客","passenger","卡涅利安","carnelian","和弦","harmonie")]
+            str(p.get("operator","")).strip().casefold() in ("刻俄柏","ceobe","霍尔海雅","ho'olheyak","夜魔","nightmare","死芒","necrass","异客","passenger","卡涅利安","carnelian","和弦","harmonie")]
     live_handler=None
     skill_users={a["operator_id"] for a in actions if a.get("kind")=="skill"}
     if len(actors)>1 and len(skill_users)==1:
@@ -135,6 +197,8 @@ def run_caster_stage(tables,request):
         if (entry and selected["skill"] in entry[1] and not (entry[0] is CarnelianBattle and (shared or marcil))
                 and all(a.get("kind")!="skill" or a["operator_id"]==selected["operator_id"] for a in actions)):
             live_handler=entry[0].stage_run
+    if PURGATORY in casters and (live_handler or eyja) and mode in (None, "caster_combat"):
+        request = _ordinary_request(tables, request)
     if mode is None:
         if (not tracked and (live_handler or blaze or operators and (operators<=pair or continuous_solo or marcil or ifrit_support or shared or aphris or snow or logos or nymph or eyja)) and all("frame" in a for a in actions)
                 and request.get("movement") and request.get("clock",{}).get("spawn_schedule")=="native_wave"):
@@ -149,7 +213,7 @@ def run_caster_stage(tables,request):
     load=shared_barrier_loadout if shared and len(request["squad"])>1 else stage_loadout
     if mode=="caster_combat" and live_handler:
         squad=[selected if p is actors[0] else shared_barrier_loadout(tables,p,position_only=True) for p in request["squad"]]
-        return live_handler(tables,dict(request,squad=squad))
+        return _run_with_recipients(live_handler, tables, request, squad, {selected["operator_id"]})
     if eyja and len(request["squad"])>1:
         squad=[stage_loadout(tables,p) if str(p.get("operator",p.get("operator_id"))).casefold() in ("艾雅法拉","eyjafjalla","char_180_amgoat")
                else shared_barrier_loadout(tables,p,position_only=True) for p in request["squad"]]
@@ -167,7 +231,8 @@ def run_caster_stage(tables,request):
         if len(squad)==1 and squad[0]["operator_id"]==GALLUS:
             return run_gallus_stage(tables,dict(request,squad=squad))
         if marcil:
-            return run_marcil_toggle(tables,dict(request,squad=squad))
+            return _run_with_recipients(run_marcil_toggle, tables, request, squad,
+                                        {"char_4141_marcil", "char_426_billro", "char_213_mostma"})
         if len(squad)==1 and squad[0]["operator_id"]=="char_213_mostma":
             return run_mostima_stage(tables,dict(request,squad=squad))
         if len(squad)==1 and squad[0]["operator_id"] in ("char_4204_mantra","char_134_ifrit"):
@@ -179,13 +244,13 @@ def run_caster_stage(tables,request):
             handler=run_logos_s2_stage if squad[0]["skill"]==2 else run_logos_mode_stage
             return handler(tables,dict(request,squad=squad))
         if eyja:
-            return run_eyja_stage(tables,dict(request,squad=squad))
+            return _run_with_recipients(run_eyja_stage, tables, request, squad, {"char_180_amgoat"})
         if nymph:
             return run_nymph_stage(tables,dict(request,squad=squad))
         if snow:
             return run_sbell_stage(tables,dict(request,squad=squad))
         if aphris:
-            return run_aphris_channel(tables,dict(request,squad=squad))
+            return _run_with_recipients(run_aphris_channel, tables, request, squad, {"char_4229_aphris"})
         reason=None
         buttons=[a for a in request["actions"] if a.get("kind")=="skill"]
         if len(squad)==1:

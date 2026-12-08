@@ -8,8 +8,19 @@ from .caster_runtime import current_talents
 
 
 GALLUS = "char_4227_gallus"
-EXTRA_CASTERS = frozenset(("夜魔", "蜜蜡", "和弦", "雪绒", "GALLUS²", "杜林"))
+MORPHEUS = "char_4152_morphs"
+IRIS = "char_338_iris"
+HAZE = "char_141_nights"
+PURGATORY = "char_1011_lava2"
+AMIYA = "char_002_amiya"
+MORPHEUS_NAMES = (MORPHEUS, "莫菲丝", "莫菲斯", "morpheus")
+_DEFAULT_MODULE = object()
+EXTRA_CASTERS = frozenset(("夜魔", "蜜蜡", "和弦", "雪绒", "GALLUS²", "杜林", "爱丽丝", "夜烟", "炎狱炎熔", "阿米娅"))
 REMOVED_SKILL_SLOTS = {
+    IRIS: (1,),
+    HAZE: (1,),
+    PURGATORY: (2,),
+    AMIYA: (1, 2),
     "char_4046_ebnhlz": (1, 2),
     "char_134_ifrit": (1,),
     "char_180_amgoat": (1,),
@@ -68,9 +79,9 @@ def _modules(tables, uid):
             yield mid, item, battle[mid]["phases"]
 
 
-def _base_stats(unit, level, potential):
+def _base_stats(unit, level, potential, elite=-1):
     # The panel before traits, talents or equipment, with full trust.
-    phase = unit["phases"][-1]
+    phase = unit["phases"][elite]
     frames = phase["attributesKeyFrames"]
     base, = (r["data"] for r in frames if r["level"] == phase["maxLevel"])
     trust = max(unit["favorKeyFrames"], key=lambda row: row["level"])["data"]
@@ -103,15 +114,39 @@ def _selected_module(tables, uid, module, level):
     return mid, item, selected[0]
 
 
-def resolve_caster_loadout(tables, operator, skill=None, module=None, *, skill_level=None, module_level=None,
-                           level=None, potential=None):
+def resolve_caster_loadout(tables, operator, skill=None, module=_DEFAULT_MODULE, *, skill_level=None, module_level=None,
+                           elite=None, level=None, potential=None):
     """Resolve the selected level and default unspecified upgrades to maximum ranks."""
+    if str(operator).strip().casefold() in MORPHEUS_NAMES:
+        operator = MORPHEUS
+    if str(operator).strip().casefold() in ("sp炎熔", "sp 炎熔"):
+        operator = PURGATORY
+    if str(operator).strip() in ("术师阿米娅", "术士阿米娅"):
+        operator = AMIYA
     uid, unit = _matching(operator, [((k, u), (k, u["name"], u["appellation"])) for k, u in target_casters(tables).items()],
                           "目标术师")
+    progression = _max_progression(unit)
+    if elite is not None:
+        if type(elite) is not int or not 0 <= elite <= progression["elite"]:
+            raise ValueError(f"{unit['name']} 精英阶段无效 {elite!r}")
+        progression.update(elite=elite, level=unit["phases"][elite]["maxLevel"])
+    if level is not None:
+        if type(level) is not int or not 1 <= level <= progression["level"]:
+            raise ValueError(f"{unit['name']} 干员等级无效 {level!r}")
+        progression["level"] = level
+    rank = progression["elite"], progression["level"]
+
+    def unlocked(condition):
+        return rank >= (int(condition["phase"][-1]), condition["level"])
+
     if unit["skills"]:
         choices = [((slot, binding, levels), (slot, f"S{slot}", binding["skillId"], levels[0]["name"]))
                    for slot, binding, levels in _skills(tables, uid, unit)]
         slot, binding, levels = _matching(skill, choices, "所选干员的技能")
+        if not unlocked(binding["unlockCond"]):
+            raise ValueError(f"{unit['name']} 的所选精英阶段尚未解锁 S{slot}")
+        upgrades = [*unit["allSkillLvlup"], *(binding["levelUpCostCond"] or ())]
+        levels = levels[:1 + sum(unlocked(step["unlockCond"]) for step in upgrades)]
         if skill_level is None:
             skill_level = len(levels)
         if type(skill_level) is not int or not 1 <= skill_level <= len(levels):
@@ -121,19 +156,20 @@ def resolve_caster_loadout(tables, operator, skill=None, module=None, *, skill_l
         slot = binding = skill_row = None
     else:
         raise ValueError(f"{unit['name']} 没有可携带的技能")
+    default_morpheus_module = module is _DEFAULT_MODULE and uid == MORPHEUS
+    if module is _DEFAULT_MODULE:
+        module = "SOC-X" if default_morpheus_module else None
     mid, item, phase = _selected_module(tables, uid, module, module_level)
-    progression = _max_progression(unit)
-    if level is not None:
-        if type(level) is not int or not 1 <= level <= progression["level"]:
-            raise ValueError(f"{unit['name']} 干员等级无效 {level!r}")
-        if item and level < item["unlockLevel"]:
-            raise ValueError(f"{unit['name']} 的所选模组在 {item['unlockLevel']} 级解锁")
-        progression["level"] = level
+    if item and not unlocked({"phase": item["unlockEvolvePhase"], "level": item["unlockLevel"]}):
+        if default_morpheus_module and module_level is None:
+            mid = item = phase = None
+        else:
+            raise ValueError(f"{unit['name']} 的所选模组在精英{item['unlockEvolvePhase'][-1]} {item['unlockLevel']}级解锁")
     if potential is not None:
         if type(potential) is not int or not 1 <= potential <= progression["potential"]:
             raise ValueError(f"{unit['name']} 干员潜能无效 {potential!r}")
         progression["potential"] = potential
-    base = _base_stats(unit, progression["level"], progression["potential"])
+    base = _base_stats(unit, progression["level"], progression["potential"], progression["elite"])
     stats = base.copy()
     if phase:
         for entry in phase["attributeBlackboard"]:
@@ -142,7 +178,7 @@ def resolve_caster_loadout(tables, operator, skill=None, module=None, *, skill_l
     traits = dict(talents=[unit["trait"]]) if unit["trait"] else dict(talents=[])
     return dict(operator_id=uid, name=unit["name"], branch=unit["subProfessionId"], **progression,
                 skill=slot, skill_id=binding["skillId"] if binding else None, skill_level=skill_level, skill_row=skill_row, skill_binding=binding,
-                base_range=ranges[unit["phases"][-1]["rangeId"]], skill_range=ranges[skill_row["rangeId"]] if skill_row and skill_row["rangeId"] else None,
+                base_range=ranges[unit["phases"][progression["elite"]]["rangeId"]], skill_range=ranges[skill_row["rangeId"]] if skill_row and skill_row["rangeId"] else None,
                 base_talents=current_talents(unit, progression), base_traits=current_talents(traits, progression),
                 base_attributes=base, panel_attributes=stats,
                 module=mid, module_level=phase["equipLevel"] if phase else None, module_ids=[mid] if mid else [],
@@ -153,7 +189,7 @@ def supports_combat_loadout(card):
     unmodded_slots={"char_180_amgoat":(2,3),"char_4204_mantra":(2,),"char_4133_logos":(1,2,3), "char_4146_nymph":(2,3),
                     "char_1046_sbell2":(1,2,3),"char_4229_aphris":(2,3),"char_4226_veen":(2,3),"char_466_qanik":(2,),
                     "char_4080_lin":(1,2,3),"char_4046_ebnhlz":(3,)}
-    return card["operator_id"]==GALLUS or bool(card["module"]) or card["skill"] in unmodded_slots.get(card["operator_id"],())
+    return card["operator_id"] in (GALLUS, MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA) or bool(card["module"]) or card["skill"] in unmodded_slots.get(card["operator_id"],())
 
 
 def require_available_skill(operator_id, slot):
@@ -163,6 +199,13 @@ def require_available_skill(operator_id, slot):
 
 def shared_barrier_loadout(tables,pick,*,position_only=False):
     """Resolve a deployed ally for shared barriers or for Aphris beam geometry."""
+    name = str(pick.get("operator", pick.get("operator_id"))).strip().casefold()
+    if position_only and name in (PURGATORY, "炎狱炎熔", "sp炎熔", "sp 炎熔", "lava the purgatory"):
+        return stage_loadout(tables, dict(pick, skill=pick.get("skill") or 1))
+    if position_only and "operator_id" in pick and not all(k in pick for k in
+            ("elite","level","potential","module","module_level","skill","skill_level")):
+        pick = dict(pick)
+        pick["operator"] = pick.pop("operator_id")
     if "operator" not in pick:
         return pick
     units=tables.read("excel/character_table.json")
@@ -175,7 +218,12 @@ def shared_barrier_loadout(tables,pick,*,position_only=False):
     slot=pick.get("skill")
     if position_only and slot in REMOVED_SKILL_SLOTS.get(uid,()):
         slot=None
-    return dict(operator_id=uid,**_max_progression(unit),skill=slot,skill_level=pick.get("skill_level") if slot else None,
+    progress = _max_progression(unit)
+    if position_only:
+        progress["elite"] = pick.get("elite", progress["elite"])
+        progress["level"] = pick.get("level", unit["phases"][progress["elite"]]["maxLevel"])
+        progress["potential"] = pick.get("potential", progress["potential"])
+    return dict(operator_id=uid,**progress,skill=slot,skill_level=pick.get("skill_level") if slot else None,
                 module=mid,module_level=phase["equipLevel"] if phase else None,
                 **({"skin_id":pick["skin_id"]} if "skin_id" in pick else {}))
 
@@ -211,6 +259,9 @@ def shared_barrier_panel(tables,config):
 
 def stage_loadout(tables,pick):
     """Expand a caster shortcut into the same squad record used by the opening and stage replays."""
+    if pick.get("operator_id") in (MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA) and "operator" not in pick:
+        pick = dict(pick)
+        pick["operator"] = pick.pop("operator_id")
     if "operator" not in pick:
         require_available_skill(pick.get("operator_id"), pick.get("skill"))
         return pick
@@ -271,4 +322,6 @@ def pick_caster(options, operator_id, skill, *, branch=_SOLE_MODULE):
             raise ValueError(f"{row['name']} 的候选模组为 {', '.join(row['modules']) or '无'}")
         module = row["modules"][branch]
         pick.update(module=module["id"], module_level=max(module["levels"]))
+    elif operator_id == MORPHEUS:
+        pick["module"] = None
     return pick

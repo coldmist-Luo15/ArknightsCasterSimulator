@@ -30,6 +30,7 @@ def _aura(tables, key, node):
             or buff["independentCharacterSource"]
             or not _component(prefab, "SilenceableTalent", path)["_isSilenceable"]):
         raise ValueError(f"{key} 的单层可沉默光环配置已改变")
+    return buff
 
 
 def _board(scene, key):
@@ -91,8 +92,12 @@ class RecalFields:
                 or _component(skill, "FilterTagTargetValidator")["_tags"] != ["drone"]):
             raise ValueError("干扰装置的异常、目标标签或叠加上限已改变")
         self.move_scale = next(b["value"] for b in card["skill"]["blackboard"] if b["key"] == "move_speed")
-        _aura(battle.tables, FROST, "atkSpeedDown")
+        frost = _aura(battle.tables, FROST, "atkSpeedDown")
         _aura(battle.tables, DEFENDER, "DefUp")
+        speed, = frost["attributes"]["attributeModifiers"]
+        if (speed["attributeType"], speed["formulaItem"], speed["loadFromBlackboard"],
+                speed["fetchBaseValueFromSourceEntity"]) != (7, 1, 1, 0):
+            raise ValueError("寒霜的攻速乘区配置已改变")
         self.frost_speed = 1 + _board(battle.scene, FROST)["atkSpeedDown.attack_speed"]
         self.frost_radius = battle.scene.enemies[FROST]["rangeRadius"]["m_value"]
         defense = _board(battle.scene, DEFENDER)
@@ -139,7 +144,8 @@ class RecalFields:
                         armor.setdefault(other.id, []).append(e)
 
     def _jammed(self, enemy):
-        return any(a.alive for a in self.active[0].get(enemy.id, ()))
+        sources = self.active[0].get(enemy.id)
+        return bool(sources and any(a.alive for a in sources))
 
     def movement_multiplier(self, enemy):
         return self.move_scale if self._jammed(enemy) else 1

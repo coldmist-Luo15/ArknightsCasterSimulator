@@ -2,7 +2,7 @@
 from collections import defaultdict
 from dataclasses import replace
 
-from .aphris_magazine import aphris_magazine_profile, charge_schedule, relay_beam_hit
+from .aphris_magazine import beam_attack_profile, charge_schedule, relay_beam_hit
 from .aphris_relays import AphrisRelays, RELAY_INPUTS, RelayField
 from .aphris_wave import AphrisWave
 from .area_caster_skills import APHRIS, sampling_penetration
@@ -20,6 +20,7 @@ from .mystic_timing import fixed_wait_frames
 from .phalanx_wave import run_with_phalanx_waves
 from .skill_recovery import deploy_skill
 from .stage_channel import prepare_channel
+from .deployment import redeploy_frames
 from .volley_damage import _raw_f32
 
 
@@ -65,11 +66,11 @@ class AphrisCombat:
         self.end=request["end_frame"]
         self.slot=self.card["skill"]
         self.deploy=battle.deploy
-        ordinary=aphris_magazine_profile(self.tables,self.card,self.evidence,self.deploy,ordinary=True)
+        ordinary=beam_attack_profile(self.tables,self.card,self.evidence,self.deploy,ordinary=True)
         self.board,self.view=ordinary[:2]
         self.profile={"ordinary":ordinary[4:]}
         if self.slot==3:
-            self.profile["magazine"]=aphris_magazine_profile(self.tables,self.card,self.evidence,self.deploy)[4:]
+            self.profile["magazine"]=beam_attack_profile(self.tables,self.card,self.evidence,self.deploy)[4:]
         self.cast_args=dict(direction=self.deploy["direction"],facing=self.view)
         self.poll=self.deploy["frame"]+_birth(self.tables,self.card,self.evidence,self.view)["born_exit_update"]+1
         self.born_until=self.poll-1
@@ -176,7 +177,8 @@ class AphrisCombat:
             self.poll=frame+3
             return
         ordinary=self.mode!="magazine"
-        delay,period,tail=self.profile["ordinary" if ordinary else "magazine"]
+        timing,tail=self.profile["ordinary" if ordinary else "magazine"]
+        delay,period=timing.hit_delay,timing.repeat_frames(self.gauge.step)
         self.shot=dict(start=frame,spell=frame+delay,finish=frame+tail,targets=targets,ordinary=ordinary,segments={})
         self.poll=frame+period
         if not ordinary and self.charge["accepted_attack_frame"] is None:
@@ -349,7 +351,7 @@ def _simulate(tables,request,releases):
         if uid in field.initial["cards"]:
             field.free_slots+=field.initial["cards"][uid]["slots"]
             cooldown=_raw_f32(cards[uid]["panel_attributes"]["respawnTime"])
-            field.available_after[uid]=frame+(cooldown+combat.step-1)//combat.step
+            field.available_after[uid] = frame + redeploy_frames(cooldown, combat.step)
         if world.incoming:
             world.incoming.withdraw(uid)
         if uid==APHRIS:

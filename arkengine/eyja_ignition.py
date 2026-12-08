@@ -1,6 +1,7 @@
 """Eyjafjalla's deployment and S2 attack replacements against stationary, targetable ground units."""
 from math import isfinite, sqrt
 
+from .animated_attack_clock import RangedAttackClock
 from .attack_range import OVERLAP_DISTANCE_TOLERANCE, circle_in_range, range_cells
 from .baked_mount import single
 from .caster_cast import run_committed_cast
@@ -11,7 +12,6 @@ from .damage import HP_EPSILON, ordinary_arts_hit
 from .elemental_projectiles import stationary_cast_mounts
 from .fixed import ONE, mul
 from .marcil_deploy import _birth
-from .mystic_timing import fixed_wait_frames
 from .skill_recovery import deploy_skill
 from .trace_motion import ordinary_trace_step
 from .volley_damage import _raw_f32
@@ -160,14 +160,13 @@ def run_ignition(tables,card,evidence,event,stream=None,world=None):
     base = card["panel_attributes"]
     attack = mul(_raw_f32(base["atk"]),ONE+_raw_f32(deployment["caster_attack_bonus"]))
     dt = tables.fixed_timestep()
-    interval = single(single(base["baseAttackTime"])*100/single(base["attackSpeed"]+deployment["attack_speed"]))
-    attack_period = fixed_wait_frames(single(interval/dt))
+    attack_speed = base["attackSpeed"] + deployment["attack_speed"]
+    attack_clock = RangedAttackClock(tables, evidence, base["baseAttackTime"])
+    timing, _ = attack_clock.animation(face, profile["action"], attack_speed)
+    attack_period = timing.repeat_frames(attack_clock.step)
     projectile_life=(_raw_f32(profile["lifetime"])+sp.step-1)//sp.step
-    committed = run_committed_cast(tables,evidence,horizon=attack_period+2,facing=face,
-                                   direction=place["direction"],effective_attack_interval=interval)
-    cast = committed["replacement"]
-    clock = dict(action=profile["action"],first_key_seconds=cast["attack_key_seconds"],
-                 playback_speed=cast["playback_speed"])
+    committed = run_committed_cast(tables,evidence,horizon=0,facing=face,direction=place["direction"],
+                                   effective_attack_interval=single(timing.cooldown_period/ONE))
     next_attack = start+_birth(tables,card,evidence,face)["born_exit_update"]+1
     log = [dict(kind="deployment",frame=start,sp=gauge.points,talent=deployment)]
     shots = []
@@ -182,6 +181,7 @@ def run_ignition(tables,card,evidence,event,stream=None,world=None):
         primary = select(frame, after_objects)
         if primary is None:
             next_attack = frame + 3
+            attack_clock.reset()
             return
         enhanced = gauge.points >= gauge.cost
         if enhanced:
@@ -193,7 +193,7 @@ def run_ignition(tables,card,evidence,event,stream=None,world=None):
             if side is None:
                 from .animation_assets import read_skin_actions
                 uid=card["operator_id"]
-                skin=read_skin_actions(tables,"chararts/"+uid+".ab","defaultskin",[clock["action"]])
+                skin=read_skin_actions(tables,"chararts/"+uid+".ab","defaultskin",[profile["action"]])
                 side=skin["default_horizontal_face_sign"]
             if abs(vertical)>single(.2):
                 current_view="Back" if vertical>0 else "Front"
@@ -202,12 +202,13 @@ def run_ignition(tables,card,evidence,event,stream=None,world=None):
             view,sign=face,1 if horizontal>0 else -1
             if abs(horizontal)>single(.20001) or abs(horizontal)>abs(vertical):
                 side=sign
-        origin,target=stationary_cast_mounts(tables,card["operator_id"],clock,place,primary,view,caster_face_sign=sign)
-        shots.append(dict(primary=primary, position=origin, target=target, release=frame+cast["release"],
+        release, animation = attack_clock.start_shot(frame, view, profile["action"], attack_speed)
+        origin,target=stationary_cast_mounts(tables,card["operator_id"],animation,place,primary,view,caster_face_sign=sign)
+        shots.append(dict(primary=primary, position=origin, target=target, release=release,
                           enhanced=enhanced))
         log.append(dict(kind="replacement" if enhanced else "ordinary", frame=frame, sp=gauge.points,
                         target=primary["id"], first_unblocked_recovery=recovery_tick if enhanced else None))
-        next_attack = frame + attack_period
+        next_attack = None
 
     for frame in range(start+1,end+1):
         if world is not None:
@@ -218,7 +219,7 @@ def run_ignition(tables,card,evidence,event,stream=None,world=None):
                 break
         if gauge.advance(sp.step,stopped=frame<recovery_tick):
             log.append(dict(kind="natural_sp",frame=frame,sp=gauge.points))
-        if frame==next_attack:
+        if frame==next_attack or attack_clock.ready(frame, attack_speed):
             begin_attack(frame)
         for shot in shots[:]:
             if frame<shot["release"]:
@@ -295,6 +296,8 @@ def run_ignition(tables,card,evidence,event,stream=None,world=None):
                     gauge.points = min(gauge.maximum,gauge.points+int(trait.get("sp",0)))
                 log.append(dict(kind=kind,frame=frame,receiver=key,damage_q32=hit.damage_raw,hp_q32=hp[key],sp=gauge.points))
             shots.remove(shot)
+        if attack_clock.finish_in_coroutines(frame):
+            begin_attack(frame, after_objects=True)
         if stop:
             end=frame
             log.append(dict(kind="unresolved",frame=frame,reason=stop,target=key))

@@ -1,4 +1,4 @@
 interface:
-  display_name: "明日方舟模拟打图"
-  short_description: "使用项目逐帧模拟器试部署、开技与撤退，并用整局回放验证操作轴"
-  default_prompt: "使用 $arknights-timeline，按我选定的关卡、阵容、技能和模组，用项目模拟器试出并验证操作轴。"
+  display_name: "明日方舟术队高难攻略"
+  short_description: "用逐帧回放开新图、处理高价值敌人、优化低概率分支并导出操作轴"
+  default_prompt: "使用 $arknights-timeline，从指定地图最难的一波倒推谁先清、谁能留、谁来接手，据此排术队操作轴并从开局推到结算。"

@@ -2,7 +2,7 @@
 from collections import defaultdict
 from math import floor
 
-from .animation_assets import read_spine_events
+from .animated_attack_clock import attack_interval_raw, baked_attack_timing
 from .attack_range import range_cells
 from .attributes import base_integer_at_level
 from .baked_mount import baked_position, mount_parents, transform_point
@@ -12,12 +12,27 @@ from .elemental_casters import _board
 from .fixed import ONE, mul
 from .skill_recovery import READY_EPSILON
 from .mystic_cycle import baked_key_sample
-from .opening_scene import bundle_environment
 from .volley_damage import _raw_f32
 
 
 def tile_of(position):
     return tuple(floor(x + .5) for x in position)
+
+
+def permits_summon(tile, options, disallowed):
+    if options["checkHeightType"] and ("LOWLAND", "HIGHLAND")[options["heightType"]] != tile["heightType"]:
+        return False
+    buildable = ("NONE", "MELEE", "RANGED", "ALL").index(tile["buildableType"])
+    if not buildable & options["buildableType"]:
+        return False
+    if not options["allowAllAdvancedBuildableMask"] and not tile.get("advancedBuildableMask", 1) & options["advancedBuildableMask"]:
+        return False
+    return not (options["checkExtraBuildableCheckers"] and (disallowed or not tile.get("extraBuildable", True)))
+
+
+def summon_tiles(battle, cells, options, disallowed, changes):
+    return [pos for pos in sorted(cells) if pos not in battle.orders.field.occupied and
+            permits_summon(changes.get(pos) or battle.world.scene.tile(*pos), options, pos in disallowed)]
 
 
 class Servants:
@@ -43,6 +58,8 @@ class Servants:
         self.radius = next(c["fields"]["m_Radius"] for c in prefab["components"] if c["script"] == "CircleCollider2D" and not c["path"])
         self.bake = tables.read(f"bakemuzzledata/character/{self.token_id}_default.json")["bakedAnimDatas"]
         self.clips, self.parents = self.skin(tables, prefab)
+        self.attacks = {c["path"].split("/")[1]: c["fields"] for c in prefab["components"]
+                        if c["script"] == "MeleeAttack"}
         self.live = {}
         self.serial = 0
         self.selectors = {c["path"].split("/")[1]: c["fields"] for c in battle.ev["character"]["components"]
@@ -65,8 +82,8 @@ class Servants:
         cache = ("servant_skin", self.token_id)
         if cache not in tables._prefab_data:
             source = prefab["source"]
-            raw, _ = tables.verified_bundle(source["member"])
-            root = bundle_environment(raw).container[source["container"]].deref()
+            assets, _ = tables.battle_bundle(source["member"])
+            root = assets.container[source["container"]].deref()
             objects = root.assets_file.objects
             def read(ref):
                 return objects[ref["m_PathID"]].read_typetree()
@@ -75,7 +92,7 @@ class Servants:
             for view in ("Front", "Back"):
                 skin = animator["_" + view.lower()]
                 skeleton = read(read(skin["skeleton"])["skeletonDataAsset"])
-                decoded = read_spine_events(read(skeleton["skeletonJSON"])["m_Script"])
+                decoded = tables.spine_events(read(skeleton["skeletonJSON"])["m_Script"])
                 clips[view] = {a["name"]: a["duration"] for a in decoded["animations"]}
                 parents[view] = mount_parents(objects, read(skin["hitTransform"]), root.path_id)
             tables._prefab_data[cache] = clips, parents
@@ -104,20 +121,7 @@ class Servants:
         opts = selector["_options"]
         candidates = []
         if len(self.live) < self.upgrade["max_token_cnt"]:
-            # PhysicsRange.FindTiles scans Map.get_Item(row, col) with both indices increasing.
-            for pos in sorted(b.owner_cells()):
-                tile = self.tile_state.get(pos) or b.world.scene.tile(*pos)
-                if opts["checkHeightType"] and ("LOWLAND", "HIGHLAND")[opts["heightType"]] != tile["heightType"]:
-                    continue
-                buildable = ("NONE", "MELEE", "RANGED", "ALL").index(tile["buildableType"])
-                if not buildable & opts["buildableType"] or pos in b.orders.field.occupied:
-                    continue
-                mask = tile.get("advancedBuildableMask", 1)
-                if not opts["allowAllAdvancedBuildableMask"] and not (mask & opts["advancedBuildableMask"]):
-                    continue
-                if opts["checkExtraBuildableCheckers"] and (pos in self.disallowed or not tile.get("extraBuildable", True)):
-                    continue
-                candidates.append(pos)
+            candidates = summon_tiles(b, b.owner_cells(), opts, self.disallowed, self.tile_state)
         if candidates:
             # NecromancerQueueTileSelector._DoFilter shuffles, moves tiles with
             # eligible enemies forward, then moves the valid queued tile to front.
@@ -159,7 +163,7 @@ class Servants:
                  sp=0, channel=None)
         self.live[uid] = b.units[uid] = t
         b.orders.field.occupied.add(pos)
-        b.blockers[uid] = StationaryBlockSearch(b.tables, dict(position=pos, capacity=1, mode="WALK",
+        b.blockers[uid] = StationaryBlockSearch(b.tables, dict(position=pos, holder=uid, capacity=1, mode="WALK",
                                                 first_search_frame=frame+1), self.candidates)
         for key, volume in self.block_volumes.items():
             if volume >= 0:
@@ -190,7 +194,14 @@ class Servants:
         t["defense"] = _raw_f32(base["def"]*(1+bonus("def")))
         b.world.receiver.defenses[uid] = t["defense"]
         b.world.receiver.resistances[uid] = _raw_f32(base["magicResistance"]+bonus("magic_resistance"))
-        t["interval"] = base["baseAttackTime"] + (self.dragon["base_attack_time"] if t["dragon"] else 0)
+        ability = self.attacks["Dragon" if t["dragon"] else "Default"]
+        clip = ability["_animKey"]
+        view = "Back" if t["placement"]["direction"] == "UP" else "Front"
+        key_time, = self.bake[view]["bakedEvents"][clip]["eventTime"]
+        base_time = _raw_f32(base["baseAttackTime"]) + _raw_f32(bonus("base_attack_time"))
+        period = attack_interval_raw(base_time, _raw_f32(base["attackSpeed"] + bonus("attack_speed")))
+        timing, _ = baked_attack_timing(period, b.step, self.clips[view][clip], key_time, ability["_maxAnimScale"])
+        t["hit_delay"], t["repeat_frames"] = timing.hit_delay, timing.repeat_frames(b.step)
         capacity = self.dragon["block_cnt"] + lv//3 if t["dragon"] else lv*self.upgrade["block_cnt"]
         b.blockers[uid].manager.capacity = int(base["blockCnt"] + capacity)
 
@@ -254,11 +265,8 @@ class Servants:
             if frame >= t["next_attack"]:
                 keys = self.targets(t, frame, False)
                 if keys:
-                    clip = "Attack" if t["dragon"] else "Attack_2"
-                    key_time, = self.bake[b.view]["bakedEvents"][clip]["eventTime"]
-                    speed = 1/min(1, t["interval"]/self.clips[b.view][clip])
-                    t["pending"] = frame+baked_key_sample(key_time, speed, b.dt)[0], keys[0]
-                    t["next_attack"] = frame+b.ticks(t["interval"])
+                    t["pending"] = frame+t["hit_delay"], keys[0]
+                    t["next_attack"] = frame+t["repeat_frames"]
                 else:
                     t["next_attack"] = frame+3
             if t["pending"] and frame == t["pending"][0]:

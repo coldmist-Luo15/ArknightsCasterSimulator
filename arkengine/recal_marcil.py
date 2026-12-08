@@ -3,7 +3,7 @@ from collections import defaultdict
 from math import ceil, hypot
 
 from .attack_range import range_cells
-from .caster_first_spell import attack_key_clock
+from .animated_attack_clock import RangedAttackClock
 from .caster_model import _assets
 from .caster_start import resolve_cast_start
 from .fixed import ONE
@@ -16,6 +16,14 @@ from .mostima_aura import set_period
 from .mystic_timing import fixed_wait_frames
 from .skill_recovery import NaturalSkillPoints, RecoveryTimer, _divide
 from .volley_damage import _raw_f32
+
+
+def is_chant_button(action):
+    return action.get("operator_id") == "char_4141_marcil" and action.get("kind") in ("skill", "chant_stop")
+
+
+def next_chant_button(actions, frame):
+    return next((f for f in sorted(actions) if f > frame and any(map(is_chant_button, actions[f]))), None)
 
 
 class MarcilleCombat:
@@ -46,7 +54,7 @@ class MarcilleCombat:
         self.pending=self.chant=self.resume=None
         self.events=defaultdict(list)
         self.closed=False
-        self.timing={}
+        self.timer=RangedAttackClock(t,self.ev,self.card["panel_attributes"]["baseAttackTime"])
         battle.log("marcil_entry",operator_id=actor.uid,mana=self.mana)
 
     def defenses(self):
@@ -72,19 +80,19 @@ class MarcilleCombat:
         if f==self.resume:
             self.chant=None
             self.poll=f
+        if not self.chant:
+            speed=self.b.attack_speed(self.a,self.bonus.get("attack_speed_add_q32",0)/ONE)
+            self.poll=self.timer.reschedule(f,self.poll,self.timer.period(speed))
         if not self.chant and f==self.poll:
             targets=self.b.targets(self.a,self.cells)
             if not targets:
+                self.timer.reset()
                 self.poll+=3
                 return
-            speed=self.b.attack_speed(self.a)+self.bonus.get("attack_speed_add_q32",0)/ONE
-            if speed not in self.timing:
-                iv=self.card["panel_attributes"]["baseAttackTime"]*100/speed
-                lag,_=attack_key_clock(self.b.tables,self.ev,self.face,"Attack",iv)
-                self.timing[speed]=lag,fixed_wait_frames(iv/self.b.dt)
-            lag,period=self.timing[speed]
-            self.pending=f+lag,targets[0],(targets[0].row,targets[0].col),self.groups["Power" if self.checked>=self.talent["sp"] else "Normal"]
-            self.poll=f+period
+            timing,_=self.timer.animation(self.face,"Attack",speed)
+            release=self.timer.start(f,timing)
+            self.pending=release,targets[0],(targets[0].row,targets[0].col),self.groups["Power" if self.checked>=self.talent["sp"] else "Normal"]
+            self.poll=f+timing.repeat_frames(self.timer.step)
 
     def coroutines(self):
         if self.closed:
@@ -117,8 +125,7 @@ class MarcilleCombat:
         if self.chant or self.closed:
             return
         f=self.b.frame
-        next_press=next((n for n in sorted(self.b.actions) if n>f and any(a["operator_id"]==self.a.uid and
-            a.get("kind") in ("skill","chant_stop") for a in self.b.actions[n])),None)
+        next_press=next_chant_button(self.b.actions, f)
         options={"repress_frame":next_press} if next_press is not None else {}
         attempt=resolve_cast_start(self.b.tables,self.ev,frame=f,phase="after_tick",sp=self.mana,facing=self.face,
             direction=self.a.direction,owner_state="born" if f<self.born else "idle",chant_options=options)
@@ -126,6 +133,7 @@ class MarcilleCombat:
             self.b.log("skill_rejected",operator_id=self.a.uid,reason=attempt["status"])
             return
         self.chant=attempt
+        self.timer.reset()
         self.b.skill_started(self.a,attempt["cast_frame"])
         self.resume=attempt["blast_clock"]["first_unblocked_recovery_tick"]
         self.pending=None

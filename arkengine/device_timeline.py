@@ -63,7 +63,7 @@ def vent_timeline(tables, scene, horizon, *, first_object_frame=1, received_hits
     _templates(tables)
     profile = tables._prefab_data["lin_ordinary_shield_and_spout"]
     step = int(tables.fixed_timestep() * ONE)
-    ranges = tables.read("excel/range_table.json")
+    ranges = tables.device_table("excel/range_table.json")
     grid = scene.level["mapData"]["map"]
     devices = {}
     hits = {}

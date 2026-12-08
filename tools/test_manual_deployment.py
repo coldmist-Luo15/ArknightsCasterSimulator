@@ -3,11 +3,21 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from arkengine.deployment import ManualDeploymentProtection
+from arkengine.deployment import ManualDeploymentProtection, redeploy_frames
+from arkengine.fixed import ONE
 from arkengine.frames import FrameLoop, Phase
+from arkengine.v080_tables import V080Tables
 
 
 class ManualDeploymentTests(unittest.TestCase):
+    def test_native_v080_redeployment_clock(self):
+        step = int(V080Tables().fixed_timestep() * ONE)
+        self.assertEqual(step, 143165440)
+        self.assertEqual(70 * ONE - 2100 * step, 286720)
+        for duration, ticks in ((70 * ONE, 2101), (245 * ONE // 2, 3676), (0, 1),
+                                (step, 1), (2 * step, 2), (2 * step + 1, 3)):
+            self.assertEqual(redeploy_frames(duration, step), ticks)
+
     def test_selection_and_damage_are_independent_at_both_boundaries(self):
         window = ManualDeploymentProtection(17)
         for frame in range(17, 47):

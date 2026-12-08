@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from arkengine.caster_stage import run_caster_stage
+from arkengine.mostima_key_stage import run_mostima_key_stage
 from arkengine.opening_scene import PinnedTables
 
 
@@ -12,7 +12,7 @@ class MostimaPushTest(unittest.TestCase):
         request = json.loads(path.read_bytes())
         request["clock"]["fragment_start_frame"] = 1950
         request["end_frame"] = 2260
-        result = run_caster_stage(PinnedTables(), request)
+        result = run_mostima_key_stage(PinnedTables(), request)
         self.assertEqual((result["status"], result["through_frame"]), ("skill_finished",2260))
         target="w0-f0-a0-n0"
         contacts=[(e["frame"],e["active"]) for e in result["local_aura_contacts"]
@@ -25,7 +25,7 @@ class MostimaPushTest(unittest.TestCase):
         request = json.loads(path.read_bytes())
         request["clock"]["fragment_start_frame"] = 2000
         request["end_frame"] = 2300
-        result = run_caster_stage(PinnedTables(), request)
+        result = run_mostima_key_stage(PinnedTables(), request)
         self.assertEqual((result["status"], result["skill_end_frame"], result["through_frame"]),
                          ("skill_finished", 2164, 2300))
         skill, = result["hits"]
@@ -39,18 +39,18 @@ class MostimaPushTest(unittest.TestCase):
         request = json.loads(path.read_bytes())
         request["clock"]["fragment_start_frame"] = 2100
         request["end_frame"] = 2480
-        result = run_caster_stage(PinnedTables(), request)
+        result = run_mostima_key_stage(PinnedTables(), request)
         self.assertEqual((result["status"], result["through_frame"]), ("skill_finished", 2480))
         self.assertEqual(result["ordinary_attacks"][-1],
-                         dict(frame=2453,target="w0-f0-a0-n0",hit_frame=2475))
+                         dict(frame=2457,target="w0-f0-a0-n0",hit_frame=2479))
         self.assertEqual(result["ordinary_hits"][-1]["hp_after_q32"], 150324159200)
 
     def test_target_free_keeps_global_and_range_slow_while_delaying_first_attack(self):
         request=json.loads((Path(__file__).resolve().parents[1]/"examples/S5-2-mostima-s3-y.json").read_bytes())
         key="w0-f0-a0-n0"
         request["enemy_target_free"]=[dict(id=key,start_frame=1512,end_frame=1567)]
-        replay=run_caster_stage(PinnedTables(),request)
-        self.assertEqual([r["frame"] for r in replay["hits"] if r["id"]==key],[1591,1672])
+        replay=run_mostima_key_stage(PinnedTables(),request)
+        self.assertEqual([r["frame"] for r in replay["hits"] if r["id"]==key],[1591,1674])
         self.assertTrue(any(r["instance_id"]==key and r["frame"]==1512 for r in replay["global_attachments"]))
         self.assertTrue(any(r["instance_id"]==key and r["frame"]==1546 and r["active"]
                             for r in replay["local_aura_contacts"]))
@@ -58,9 +58,10 @@ class MostimaPushTest(unittest.TestCase):
     def test_s5_2_survivor_returns_to_its_route_then_is_hit_again(self):
         path=Path(__file__).resolve().parents[1]/"examples/S5-2-mostima-s3-y.json"
         request=json.loads(path.read_bytes())
-        result=run_caster_stage(PinnedTables(),request)
+        result=run_mostima_key_stage(PinnedTables(),request)
         self.assertEqual((result["status"],result["through_frame"]),("through_horizon",request["end_frame"]))
-        self.assertEqual([hit["frame"] for hit in result["hits"]],[1567,1648,1729,1810])
+        self.assertEqual(result["attack_period"],83)
+        self.assertEqual([hit["frame"] for hit in result["hits"]],[1567,1650,1733,1816])
         first,second=[hit for hit in result["hits"] if hit["id"]=="w0-f0-a0-n0"]
         self.assertEqual((first["frame"],first["id"],second["id"]),(1567,"w0-f0-a0-n0",first["id"]))
         self.assertGreater(first["hp_after_q32"],0)

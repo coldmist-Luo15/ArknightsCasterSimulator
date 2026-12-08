@@ -1,7 +1,8 @@
 """Run Aphris's existing cast, channel, magazine and relay clocks on the live Recal board."""
 from types import SimpleNamespace
 
-from .aphris_magazine import aphris_magazine_profile
+from .animated_attack_clock import AnimatedAttackClock
+from .aphris_magazine import beam_attack_profile
 from .aphris_relays import AphrisRelays
 from .aphris_stage import AphrisCombat as StageAphrisCombat, Beam
 from .caster_prefabs import caster_prefab_evidence
@@ -68,6 +69,7 @@ class AphrisCombat(StageAphrisCombat):
         self.speed_profiles = {speed: dict(self.profile)}
         self.last_speed = speed
         self.last_attack = None
+        self.attack_timer = AnimatedAttackClock(self.gauge.step)
         self.slow_ratio = abs(battle.tables.read("buff_table.json")["sluggish"]["attributes"]
                               ["attributeModifiers"][0]["value"])
 
@@ -89,7 +91,7 @@ class AphrisCombat(StageAphrisCombat):
         if self.closed or not self.actor.alive or not ally.alive:
             return 0
         self._refresh_allies()
-        return self.beam.penetration_for(ally.uid)
+        return self.beam.penetration_for(ally.key)
 
     def relay(self, action):
         frame = self.arena.frame
@@ -114,19 +116,16 @@ class AphrisCombat(StageAphrisCombat):
             panel = dict(self.card["panel_attributes"], attackSpeed=speed)
             card = dict(self.card, panel_attributes=panel)
             self.speed_profiles[speed] = {
-                mode: aphris_magazine_profile(self.tables, card, self.evidence, self.deploy,
+                mode: beam_attack_profile(self.tables, card, self.evidence, self.deploy,
                                               ordinary=mode == "ordinary")[4:]
                 for mode in self.profile
             }
         self.profile = self.speed_profiles[speed]
-        if self.last_attack is not None and self.poll is not None and self.poll > frame:
+        if self.last_attack is not None and self.poll is not None and self.poll >= frame:
             mode, old_deadline = self.last_attack
             if self.poll == old_deadline:
-                # A cold aura changes the running attack cooldown's remaining proportion.
-                old_period = self.speed_profiles[self.last_speed][mode][1]
-                new_period = self.profile[mode][1]
-                remaining = self.poll - (frame - 1)
-                self.poll = frame - 1 + (remaining * new_period + old_period - 1) // old_period
+                timing,_=self.profile[mode]
+                self.poll=self.attack_timer.reschedule(frame,self.poll,timing.cooldown_period)
                 self.last_attack = (mode, self.poll)
         self.last_speed = speed
 
@@ -144,6 +143,7 @@ class AphrisCombat(StageAphrisCombat):
         super().objects(frame)
         if self.shot and self.shot["start"] == frame:
             mode = "ordinary" if self.shot["ordinary"] else "magazine"
+            self.attack_timer.start(frame,self.profile[mode][0])
             self.last_attack = (mode, self.poll)
         self._relay_events()
 

@@ -2,6 +2,10 @@
 from .baked_mount import single
 from .fixed import ONE, mul
 from math import isfinite
+from contextvars import ContextVar
+
+
+battle_observer = ContextVar("battle_observer", default=None)
 
 
 def _int32(value):
@@ -12,9 +16,10 @@ class BattleRandom:
     """One shared stream per scene. Sampling extra effects advances subsequent rolls."""
     maximum=0x7fffffff
 
-    def __init__(self,seed):
+    def __init__(self,seed, *, stream="battle"):
         if type(seed) is not int or not -(1<<31)<=seed<1<<31:
             raise ValueError("原版普通战斗种子需要 32 位有符号整数")
+        self.stream = stream
         self.values=[0]*56
         previous=_int32(161803398-_int32(abs(seed)))
         self.values[55]=previous
@@ -27,6 +32,7 @@ class BattleRandom:
                 self.values[i]=self._subtract(self.values[i],self.values[1+(i+30)%55])
         self.first,self.second=0,31
         self.draws=0
+        self.dependent_draws=0
 
     @classmethod
     def _subtract(cls,left,right):
@@ -34,20 +40,36 @@ class BattleRandom:
         return _int32(difference+cls.maximum) if difference<0 else difference
 
     def next_double(self):
+        observer = battle_observer.get()
+        if observer is not None and self.stream == "battle":
+            observer.draw()
+        self.dependent_draws+=1
+        return self._advance()*(1./self.maximum)
+
+    def _advance(self):
         self.first=self.first%55+1
         self.second=self.second%55+1
         sample=self._subtract(self.values[self.first],self.values[self.second])
         self.values[self.first]=sample
         self.draws+=1
-        return sample*(1./self.maximum)
+        return sample
 
     def value(self):
         return single(self.next_double())
 
     def advance_spawn_offsets(self,count):
-        # Enemy.Init samples both route axes even when their configured spans are zero.
+        # These call sites discard both values. Preserve the native stream position for the next roll.
         for _ in range(2*count):
-            self.next_double()
+            self._advance()
+
+    def rebranch(self, seed):
+        """Retain the offset consumed by discarded samples in a new battle stream."""
+        if self.dependent_draws:
+            raise ValueError("此战斗状态已使用随机值，只能继续原种子")
+        fresh = BattleRandom(seed, stream=self.stream)
+        for _ in range(self.draws):
+            fresh._advance()
+        self.__dict__.update(vars(fresh))
 
     def next_index(self,count):
         if type(count) is not int or not 0<count<=self.maximum:

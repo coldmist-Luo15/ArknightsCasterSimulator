@@ -1,5 +1,4 @@
 """Ceobe's charged axe and rapid knife on the live stage receiver list."""
-from .baked_mount import single
 from .caster_cast import _after_spell_clock, run_committed_cast
 from .caster_equipment_traits import _trait_values
 from .caster_special_start import resolve_special_start
@@ -8,7 +7,7 @@ from .ceobe_lone import ceobe_alone
 from .core_caster_skills import _talent, ceobe_peel_ratio
 from .damage import HP_EPSILON
 from .fixed import ONE, mul
-from .mode_replay import _AttackCooldown
+from .animated_attack_clock import AnimatedAttackClock, attack_interval_raw
 from .ranged_operator_battle import RangedOperatorBattle
 from .volley_damage import _raw_f32
 
@@ -63,7 +62,7 @@ class CeobeBattle(RangedOperatorBattle):
         self.peel=_talent(tables,self.card,0)
         self.lone=_talent(tables,self.card,1)
         self.trait=_trait_values(self.card)
-        self.snapshot="cerber_e_003[t_2]" in self.ev["templates"]
+        self.talent_at_deploy="cerber_e_003[t_2]" in self.ev["templates"]
         self.normal=next(c["fields"] for c in self.ev["character"]["components"] if c["path"]=="Modes/Default/Body/Attack" and c["script"]=="RangedAttack")
         path="" if self.slot==1 else "Modes/S2/Body/Attack"
         parts=self.ev["skill" if self.slot==1 else "character"]["components"]
@@ -87,6 +86,9 @@ class CeobeBattle(RangedOperatorBattle):
             units.setdefault((key,p["row"],p["col"]),dict(id=key,alive=True,row=p["row"],col=p["col"],grid_row=p["row"],grid_col=p["col"],radius=.1))
         return ceobe_alone(self.tables,self.card,dict(self.scene,placement=self.placement),units.values())
 
+    def sp_locked(self, frame):
+        return self.sp_block if self.slot == 1 else self.mode is not None
+
     def deploy(self,frame,place):
         super().deploy(frame,place)
         self.mode=self.mode_end=None
@@ -95,13 +97,13 @@ class CeobeBattle(RangedOperatorBattle):
         self.casting_until=-1
         self.skill_poll=frame+1
         self.default_poll=self.next_attack
-        self.cooldown=None
-        self.alone=self.alone_now(at_deploy=self.snapshot)
+        self.attack_timer=AnimatedAttackClock(self.step)
+        self.alone=self.alone_now(at_deploy=self.talent_at_deploy)
         self.update_power()
         if self.slot==2:
             clock=run_committed_cast(self.tables,self.ev,horizon=0,facing=self.view,direction=place["direction"])["natural_end"]
             self.duration=clock["end"]-clock["spell_frame"]
-        self.log("lone_talent",frame,active=self.alone,sampled_at_deployment=self.snapshot)
+        self.log("lone_talent",frame,active=self.alone,sampled_at_deployment=self.talent_at_deploy)
 
     def update_power(self):
         self.power=mul(_raw_f32(self.panel["atk"]),ONE+_raw_f32(self.lone.get("atk",0) if self.alone else 0))
@@ -109,7 +111,7 @@ class CeobeBattle(RangedOperatorBattle):
 
     def interval(self,skill):
         factor=self.bb.get("base_attack_time",1) if skill else 1
-        return single(single(single(self.panel["baseAttackTime"])*single(factor))*100/single(self.speed))
+        return attack_interval_raw(mul(_raw_f32(self.panel["baseAttackTime"]), _raw_f32(factor)), _raw_f32(self.speed))
 
     def control(self,key,frame,ratio=0):
         if key in self.walks:
@@ -176,20 +178,20 @@ class CeobeBattle(RangedOperatorBattle):
         if not self.world.present or frame==self.generation:
             return
         active=self.mode is not None and self.mode<frame<self.mode_end
-        if not self.snapshot and self.alone_now()!=self.alone:
+        if not self.talent_at_deploy and self.alone_now()!=self.alone:
             self.alone=not self.alone
             self.update_power()
-            if self.cooldown and frame<=self.next_attack:
-                self.cooldown.change_period(frame-1,self.step,_raw_f32(self.interval(active)))
-                remaining=self.cooldown.remaining_at(frame-1,self.step)
-                self.next_attack=frame-1+(remaining+self.step-1)//self.step
+            if self.attack_timer.cooldown and frame<=self.next_attack:
+                self.next_attack=self.attack_timer.next_ready_frame(frame,self.interval(active))
             self.log("lone_talent_changed",frame,active=self.alone,next_attack_frame=self.next_attack)
         if frame==self.mode_end:
+            self.attack_timer.reset()
             self.pending.clear()
             self.log("skill_mode_ended",frame)
             self.default_poll=self.next_attack=frame+1
             self.mode=self.mode_end=None
         if self.mode is not None and frame==self.mode+1:
+            self.attack_timer.reset()
             self.next_attack=self.default_poll=frame
         slot1=self.slot==1
         skill=self.registered if slot1 else active
@@ -210,7 +212,7 @@ class CeobeBattle(RangedOperatorBattle):
             interval=self.interval(skill)
             shot=self.release_attack(frame,row,self.special if skill else self.normal,interval,"Modes/S2" if active else None,
                                      skill=skill,power=self.power)
-            self.cooldown=_AttackCooldown(frame,_raw_f32(interval))
+            self.attack_timer.start(frame,self.last_attack_timing)
             if skill and slot1:
                 self.registered=False
                 clock=_after_spell_clock(shot["release_frame"]-frame,shot["clock"]["cached_duration_seconds"],self.step,same_frame_resume=True)
@@ -248,7 +250,7 @@ class CeobeBattle(RangedOperatorBattle):
         result=super().run()
         mode=self.first_mode if self.first_mode is not None and self.first_mode<=result["through_frame"] else None
         result.update(mode_start=mode,lone_talent_active=getattr(self,"alone",False),
-                      lone_talent_clock="deployment" if self.snapshot else "current")
+                      lone_talent_clock="deployment" if self.talent_at_deploy else "current")
         if result["stop"]=="horizon":
             result["status"]="ceobe_replacement_battle" if self.slot==1 else "ceobe_mode_battle" if mode is not None else "ceobe_ordinary_battle"
         return result

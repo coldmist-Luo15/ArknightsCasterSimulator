@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from arkengine.opening_scene import PinnedTables, bundle_environment
+from arkengine.opening_scene import PackageTables, bundle_environment
 from tools.v079_instructions import check_sites
 from tools.verify_mystic_rounding import DIGEST, LIB
 
@@ -17,7 +17,7 @@ from tools.verify_mystic_rounding import DIGEST, LIB
 def verify():
     image = LIB.read_bytes()
     assert hashlib.sha256(image).hexdigest() == DIGEST
-    tables = PinnedTables()
+    tables = PackageTables()
     stages = tables.read("excel/stage_table.json")
     stage = "act28side_ex07"
     assert stages["stages"][stage]["code"] == "CV-EX-7" and stage not in stages["actCustomStageDatas"]

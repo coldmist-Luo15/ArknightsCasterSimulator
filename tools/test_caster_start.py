@@ -191,7 +191,6 @@ class CastStart(unittest.TestCase):
 
     def test_ifrit_s3_reads_flame_breath_in_pulse_phase(self):
         request=json.loads((ROOT/"examples/S3-6-ifrit-s3-delta.json").read_bytes())
-        request["scene_model"]="caster_combat"
         request["squad"].append(dict(operator="艾雅法拉",skill=2,module="Y"))
         ally="char_180_amgoat"
         request["actions"].insert(1,dict(operator_id=ally,frame=1370,row=2,col=6,direction="RIGHT"))
@@ -209,7 +208,7 @@ class CastStart(unittest.TestCase):
         base = ROOT / "examples"
         request = json.loads((base / "S3-6-ifrit-s3-delta.json").read_bytes())
         armor = json.loads((base / "SK-3-ifrit-s2-x.json").read_bytes())
-        request.update(stage_id=armor["stage_id"], end_frame=2300, scene_model="caster_combat")
+        request.update(stage_id=armor["stage_id"], end_frame=2300)
         request["actions"][0].update(row=2, col=4, direction="UP")
         request["clock"]["fragment_start_frame"] = 1200
         result = run_caster_stage(self.tables, request)
@@ -224,11 +223,14 @@ class CastStart(unittest.TestCase):
     def test_ifrit_s3_keeps_the_live_ordinary_line(self):
         base=ROOT/"examples"
         s3=json.loads((base/"S3-6-ifrit-s3-delta.json").read_bytes())
-        s3.update(end_frame=1610,scene_model="caster_combat")
+        s3["end_frame"]=1610
         s3["actions"][1]["frame"]=1520
         result=run_caster_stage(self.tables,s3)
         self.assertEqual([1441],[e["frame"] for e in result["ordinary_hits"]])
-        self.assertEqual([dict(frame=1520,scheduled_release=1528)],result["interrupted_attacks"])
+        self.assertEqual([dict(frame=1520,scheduled_release=1529)],result["interrupted_attacks"])
+        continuous = run_caster_stage(self.tables, dict(s3, scene_model="caster_combat"))
+        starts = [(e["frame"], e["release_frame"]) for e in continuous["events"] if e["kind"] == "attack_start"]
+        self.assertIn((1519,1529), starts)
         self.assertEqual([1530,1560,1560,1590],[e["frame"] for e in result["hits"]])
 
     def test_marcil_chant_to_explosion_and_shards_on_moving_wave(self):

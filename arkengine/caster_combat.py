@@ -1,5 +1,6 @@
 """Ordinary single-target caster spells with impact-time HP and a second attack."""
 from .attack_range import range_cells
+from .animated_attack_clock import timing_from_release
 from .attributes import base_attack_at_level
 from .caster_modules import core_penetration_module, splash_range_module
 from .caster_runtime import _first_searches, current_talents, default_attack
@@ -10,7 +11,6 @@ from .eyja_aura import EYJA, FlameBreath
 from .fixed import ONE, mul
 from .health_bounds import HealthBounds
 from .mystic_projectiles import trace_projectile_releases
-from .opening_scene import bundle_environment
 from .skill_assets import _script_classes
 from .volley_damage import _raw_f32
 
@@ -19,8 +19,7 @@ def _standard_projectile(tables, key):
     cache = ("single_caster_projectile",key)
     if cache in tables._prefab_data:
         return tables._prefab_data[cache]
-    raw, _ = tables.verified_bundle("battle/prefabs/[uc]projectiles.ab")
-    env = bundle_environment(raw)
+    env, _ = tables.battle_bundle("battle/prefabs/[uc]projectiles.ab")
     scripts = _script_classes(tables)
     for suffix in ("","_logic"):
         path = f"dyn/battle/prefabs/[uc]projectiles/{key}{suffix}.prefab"
@@ -230,15 +229,9 @@ def caster_combat(tables, scene, card, placement, attack, spawned, history, even
         sp = skill["spData"]
         if skill["skillType"] != "MANUAL" and sp["spType"] == "INCREASE_WHEN_ATTACK" and sp["initSp"] + sp["increment"] >= sp["spCost"]:
             return stop("second_attack_skill_replacement_possible")
-    dt = flight["step_seconds"]
-    interval = flight["base_interval_seconds"]
-    frame_ratio = interval / dt
-    period = round(frame_ratio)
-    # Reviewed _resetCdStrategy=1 runs the half-frame cooldown correction at cast end.
-    # No period change is admitted on this path. Keep the FP epsilon band open.
-    if abs(abs(frame_ratio-period)-.5)<1e-3 or flight["nominal_cast_seconds"]>interval+1e-5:
-        return stop("half_frame_boundary_or_extended_attack_period")
-    first_ready = starts.pop()+period
+    step = _raw_f32(flight["step_seconds"])
+    timing = timing_from_release(flight["attack_period_q32"],step,attack["ticks_to_key"],flight["nominal_cast_seconds"])
+    first_ready = starts.pop()+timing.repeat_frames(step)
     if ledger.last_projected_impact >= first_ready:
         return stop("first_impact_not_settled_before_next_search")
     casts = _first_searches(card["operator_id"],events,unknown,end,first_ready,attack["ticks_to_key"],projectile,

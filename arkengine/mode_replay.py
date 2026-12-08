@@ -1,6 +1,7 @@
 """Replay the Mystic Caster's two charge counters across successful mode changes."""
 from collections import defaultdict
 
+from .animated_attack_clock import _AttackCooldown
 from .damage import HP_EPSILON
 from .blacksteel_threats import BOMBER
 from .enemy_resistance import overload_resistance_bounds
@@ -34,22 +35,6 @@ def _life_cases(damage):
             key = (branch["target"], branch["launch_frame"], case["not_alive_by_frame"])
             groups[key].add(case["resistance"])
     return [(key, sorted(res)) for key, res in groups.items()] or [((None, None, None), [])]
-
-
-class _AttackCooldown:
-    """V079 PeriodicTimer on the active attack ability. Times are raw Q32.32 seconds."""
-    def __init__(self, frame, period):
-        self.frame = frame
-        self.period = self.remaining = period
-
-    def remaining_at(self, frame, step):
-        return max(0, self.remaining - (frame - self.frame) * step)
-
-    def change_period(self, frame, step, period):
-        progress = ONE - _divide(self.remaining_at(frame, step), self.period)
-        self.remaining = period - mul(max(0, min(ONE, progress)), period)
-        self.frame = frame
-        self.period = period
 
 
 def _attack_frames(switch, changes, range_events, unknown, levels, bounds, on_release,
@@ -146,7 +131,7 @@ def _attack_frames(switch, changes, range_events, unknown, levels, bounds, on_re
             current = next(sample for sample in switch["action_samples"][mode][kind]
                            if sample["module_speed_bonus_active"] == speed_buff)
             cooldown.change_period(frame, step, current["period_q32"])
-        cast = dict(start=frame, end=frame + track["action_frames"], period=track["period_q32"],
+        cast = dict(start=frame, end=frame + track["action_frames"], duration=track["cast_duration_q32"],
                     key=animation_key + 1, target=target, animation_time=track["animation_seconds_at_key"])
         emit("cast_started", action=track["action"], target=target, attack_speed=track["attack_speed"],
              first_animation_sample=first_sample,
@@ -254,7 +239,7 @@ def _attack_frames(switch, changes, range_events, unknown, levels, bounds, on_re
         if cast is not None and frame >= cast["end"]:
             # HALF_FRAME clears small residuals only when the period still
             # matches the one captured at cast start (_CheckNeedResetCooldown).
-            if cooldown.period == cast["period"] and cooldown.remaining_at(frame, step) < step//2 - READY_EPSILON:
+            if abs(cooldown.period - cast["duration"]) < READY_EPSILON and cooldown.remaining_at(frame, step) < step//2 - READY_EPSILON:
                 cooldown = None
             cast = None
         search_cutoff = completed + 1

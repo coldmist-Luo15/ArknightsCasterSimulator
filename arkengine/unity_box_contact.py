@@ -1,10 +1,7 @@
 """Exact V079 Box2D sensor narrow phase for borderline ordinary range contacts."""
-import hashlib
-from functools import lru_cache
-from math import hypot
-from struct import pack
-from threading import Lock
-from zipfile import ZipFile
+from math import hypot, sqrt
+
+from .baked_mount import single
 
 from .attack_range import BOX_QUERY_RADIUS,OVERLAP_DISTANCE_TOLERANCE
 
@@ -38,79 +35,33 @@ def centered_range_boxes(data,placement):
     return tuple((placement["row"],placement["col"],height,width) for _,_,height,width in boxes)
 
 
-class V079BoxOverlap:
-    def __init__(self,image):
-        from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE,arm64_const as reg
-
-        self.cpu=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
-        self.reg=reg
-        self.lock=Lock()
-        self.shapes={}
-        self.cpu.mem_map(0x200000,0x100000)
-        self.cpu.mem_map(0x100000,0x1000)
-        self.cpu.mem_map(0x139e000,0x1000)
-        for start,size,offset,mask in (
-            (0x568000,0x1000,0x30000,0x18),(0x56b000,0x1000,0x30000,0x18),
-            (0x588000,0x4000,-0x30000,0x18),(0x58c000,0x2000,0,0),
-            (0xfd7000,0x1000,0x30000,0x18),(0xf24000,0x1000,0,0),(0xf6c000,0x1000,0,0),
-            (0x1300000,0x2000,-0x1000,0),(0x1309000,0x1000,-0x1000,0),(0x12d4000,0x1000,-0x1000,0),
-        ):
-            source=image[start+offset:start+offset+size]
-            self.cpu.mem_map(start,size)
-            self.cpu.mem_write(start,bytes(n^mask for n in source) if mask else source)
-        self.cpu.mem_map(0xb6000,0x1000)
-        self.cpu.hook_add(UC_HOOK_CODE,self._axis_sincos,begin=0xb6770,end=0xb6770)
-
-    def _axis_sincos(self,cpu,_pc,_size,_context):
-        reg=self.reg
-        if cpu.reg_read(reg.UC_ARM64_REG_S0):
-            raise ValueError("范围盒构造器要求标准轴向")
-        cpu.mem_write(cpu.reg_read(reg.UC_ARM64_REG_X0),pack("<f",0))
-        cpu.mem_write(cpu.reg_read(reg.UC_ARM64_REG_X1),pack("<f",1))
-        cpu.reg_write(reg.UC_ARM64_REG_PC,cpu.reg_read(reg.UC_ARM64_REG_LR))
-
-    def _call(self,address,*args):
-        cpu,reg=self.cpu,self.reg
-        cpu.reg_write(reg.UC_ARM64_REG_SP,0x2ff000)
-        cpu.reg_write(reg.UC_ARM64_REG_LR,0x100000)
-        for index,value in enumerate(args):
-            cpu.reg_write(getattr(reg,f"UC_ARM64_REG_X{index}"),value)
-        cpu.emu_start(address,0x100000,count=30000)
-        if cpu.reg_read(reg.UC_ARM64_REG_PC)!=0x100000:
-            raise ValueError("V079 碰撞例程未正常返回")
-        return cpu.reg_read(reg.UC_ARM64_REG_X0)
-
-    def touches(self,pos,radius,rect):
-        row,col,height,width=rect
-        with self.lock:
-            shape=self.shapes.get((height,width))
-            if shape is None:
-                shape=0x210000+len(self.shapes)*0x200
-                self.cpu.mem_write(0x221000,pack("<2f",0,0))
-                self.cpu.mem_write(0x222000,pack("<2f",width,height))
-                self.cpu.reg_write(self.reg.UC_ARM64_REG_S0,0)
-                self._call(0x568074,shape,0,0x221000,0x222000)
-                self._call(0x56bad8,shape,0x225000)
-                self.shapes[height,width]=shape
-            self.cpu.mem_write(0x223000,pack("<4f",col,row,0,1))
-            self.cpu.mem_write(0x224000,pack("<4f",pos[1],pos[0],0,1))
-            self.cpu.mem_write(0x220008,pack("<If2f",0,radius,0,0))
-            return bool(self._call(0x588c88,shape+0x70,0,0x220000,0,0x223000,0x224000))
-
-
-@lru_cache(maxsize=1)
-def exact_overlap(package):
-    try:
-        import unicorn
-    except ImportError:
-        return None
-    if not package.exists():
-        return None
-    with ZipFile(package) as archive:
-        image=archive.read("lib/arm64-v8a/libunity.so")
-    if hashlib.sha256(image).hexdigest()!=UNITY_SHA256:
-        raise ValueError("接触计算需使用锁定 V079 Unity 玩家库")
-    return V079BoxOverlap(image)
+def box_touches_circle(pos, radius, rect):
+    """Axis-aligned Box2D distance witnesses. Round each operation to binary32."""
+    point = tuple(map(single, pos))
+    row, col, height, width = rect
+    lo = (single(row-height*.5), single(col-width*.5))
+    hi = (single(row+height*.5), single(col+width*.5))
+    nearest = [min(max(p, a), b) for p, a, b in zip(point, lo, hi)]
+    inside = [lo[i] < point[i] < hi[i] for i in range(2)]
+    if all(inside):
+        return True
+    circle = point
+    if any(inside):
+        # b2Simplex.Solve2 forms two barycentric weights. Even the two
+        # identical circle witnesses are multiplied and summed separately.
+        axis = inside.index(True)
+        w1, w2 = single(point[axis]-lo[axis]), single(point[axis]-hi[axis])
+        edge = single(w2-w1)
+        d1, d2 = single(w2*edge), single(-w1*edge)
+        inv = single(1 / single(d1+d2))
+        a, b = single(d1*inv), single(d2*inv)
+        def blend(x, y):
+            return single(single(a*x) + single(b*y))
+        nearest = [blend(lo[i], hi[i]) if i == axis else blend(v, v) for i,v in enumerate(nearest)]
+        circle = [blend(v, v) for v in point]
+    dy, dx = (single(a-b) for a,b in zip(circle, nearest))
+    distance = single(sqrt(single(single(dx*dx) + single(dy*dy))))
+    return single(distance - single(single(radius) + BOX_QUERY_RADIUS)) < OVERLAP_DISTANCE_TOLERANCE
 
 
 def range_sensor_contact(tables,pos,radius,boxes):
@@ -125,11 +76,5 @@ def range_sensor_contact(tables,pos,radius,boxes):
             near.append(box)
     if not near:
         return False
-    package=tables.root.parent/"2026-11-18-core-cn2791/client.apk"
-    if not package.is_file():
-        package=package.with_name("runtime-members.zip")
-    exact=exact_overlap(package)
-    if exact is None:
-        return None
     tables.source["unity_box_sensor"]=dict(member="lib/arm64-v8a/libunity.so",sha256=UNITY_SHA256)
-    return any(exact.touches(pos,radius,box) for box in near)
+    return any(box_touches_circle(pos, radius, box) for box in near)

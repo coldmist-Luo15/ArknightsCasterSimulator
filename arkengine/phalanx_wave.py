@@ -89,7 +89,7 @@ class PhalanxWave:
                                             allow_flying=allow_flying,allow_thrower=allow_thrower)
                   for enemy in {birth["enemy_key"] for birth in self.births.values()}}
         self._rank=None
-        self._ordinary_types=ordinary.keys()
+        self._ordinary_types=tuple(ordinary)
         for key,birth in self.births.items():
             unit=ordinary[birth["enemy_key"]]
             attr=unit["attributes"]

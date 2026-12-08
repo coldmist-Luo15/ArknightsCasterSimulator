@@ -1,13 +1,11 @@
 """Repeated direct attacks starting at a verified active-mode entry (stationary receivers)."""
-from fractions import Fraction
+from .animated_attack_clock import attack_interval_raw, baked_attack_timing
 from .animation_assets import read_skin_actions
 from .attack_range import circle_in_range
-from .baked_mount import single
 from .caster_ranges import skill_range_cells
 from .caster_runtime import default_attack
 from .damage import HP_EPSILON
-from .mystic_cycle import baked_key_sample
-from .mystic_timing import fixed_wait_frames
+from .fixed import ONE
 from .phalanx_skills import CARN, SNOW, _controller, execute_phalanx_event
 from .skill_recovery import READY_EPSILON
 from .volley_damage import _raw_f32
@@ -30,7 +28,11 @@ def _active_mode(tables, card, charged):
 
 def _timing(tables,card,index):
     key=card["operator_id"]
-    cache=("phalanx_mode_action", key, index,card["skill_level"],card["module"],card["module_level"])
+    board={r["key"]:r["value"] for r in card["skill_row"]["blackboard"]}
+    panel=card["panel_attributes"]
+    period=attack_interval_raw(_raw_f32(panel["baseAttackTime"])+_raw_f32(board.get("base_attack_time",0)),
+                               _raw_f32(panel["attackSpeed"])+_raw_f32(board.get("attack_speed",0)))
+    cache=("phalanx_mode_action",key,index,period)
     if cache in tables._prefab_data:
         return tables._prefab_data[cache]
     default=default_attack(tables,key,index)
@@ -51,15 +53,11 @@ def _timing(tables,card,index):
         times.append((anim["duration"],event["eventTime"][0]))
     if times[0]!=times[1]:
         raise ValueError("不同朝向攻击时序有差异")
-    board={r["key"]:r["value"] for r in card["skill_row"]["blackboard"]}
-    panel=card["panel_attributes"]
-    interval=single(single(panel["baseAttackTime"]+board.get("base_attack_time",0))*100 /
-                    single(panel["attackSpeed"]+board.get("attack_speed",0)))
     duration,key_time=times[0]
-    scale=min(1,max(single(.1),single(interval/duration)))
-    step=tables.fixed_timestep()
-    result=dict(interval_ticks=fixed_wait_frames(Fraction(interval)*30),
-                ticks_to_key=baked_key_sample(key_time,single(1/scale),step)[0],key_seconds=key_time, mode_index=index,
+    step=int(tables.fixed_timestep()*ONE)
+    timing,_=baked_attack_timing(period,step,duration,key_time,fields["_maxAnimScale"])
+    result=dict(interval_ticks=timing.repeat_frames(step),
+                ticks_to_key=timing.hit_delay,key_seconds=key_time, mode_index=index,
                 prefab_sha256=tables.source["caster_prefabs"][key]["sha256"],skin_sha256=binding["source"]["sha256"])
     tables._prefab_data[cache]=result
     return result

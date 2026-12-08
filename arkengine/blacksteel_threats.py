@@ -8,7 +8,6 @@ from .attack_range import RangeContacts, circle_in_range
 from .bombardier_attack import first_shot
 from .enemy_motion import _continued_move
 from .fixed import ONE
-from .opening_scene import bundle_environment
 from .skill_recovery import RecoveryTimer
 from .vent_walk import _walk_tick, slowed_walk_from_sample
 
@@ -42,8 +41,8 @@ def _energy_rules(tables, axe_key):
         if (b["lifeTimeType"], b["triggerLifeType"], b["triggerInterval"], b["waitFirstTriggerInterval"],
                 b["firstTriggerInterval"], b["isStunnable"], b["isSilenceable"]) != (2,2,-1,1,-1,0,0):
             return False
-    raw, source = tables.verified_bundle("config/buff_template_holder.ab")
-    holder, = (o for o in bundle_environment(raw).objects if o.type.name == "MonoBehaviour")
+    assets, source = tables.battle_bundle("config/buff_template_holder.ab")
+    holder, = (o for o in assets.objects if o.type.name == "MonoBehaviour")
     names = {"enemy_erob_steal_energy_ability", "enemy_erob_steal_energy", "enemy_esheld_dec_energy[trigger]",
              "enemy_esabr_clear_energy", "empty"}
     templates = {r["templateKey"]:r for r in holder.read_typetree()["_templates"] if r["templateKey"] in names}
@@ -93,8 +92,8 @@ def _bomber_rules(tables, scene):
                                         "_postFilter","_limitTargetNum","_maxNum","_sortByTauntAtLast"),
                                         "bombardier_selector", children=(*attack_path, "Selector"))
     device = tables._component_fields("[uc]tokens", "trap_124_eradio", ("_sideType", "_category"), "bombardier_vent")
-    raw, src = tables.verified_bundle("battle/prefabs/[uc]projectiles.ab")
-    root = bundle_environment(raw).container["dyn/battle/prefabs/[uc]projectiles/projectile_enemy_ekulsr.prefab"].deref()
+    assets, src = tables.battle_bundle("battle/prefabs/[uc]projectiles.ab")
+    root = assets.container["dyn/battle/prefabs/[uc]projectiles/projectile_enemy_ekulsr.prefab"].deref()
     comps = [root.assets_file.objects[k["component"]["m_PathID"]].read_typetree() for k in root.read_typetree()["m_Component"]]
     checker, = [c for c in comps if "_onlyCheckHitWhenReachTarget" in c]
     opts = checker["_targetOptions"]

@@ -1,5 +1,4 @@
 """Default-range override supplied by the V079 SPC-X module talent."""
-from .opening_scene import bundle_environment
 from .skill_assets import _script_classes
 
 
@@ -16,8 +15,7 @@ def splash_range_module(tables, card):
         profile,source = tables._prefab_data[cache]
         tables.source["splash_module_prefabs"] = source
         return profile
-    raw,source = tables.verified_bundle("battle/prefabs/[uc]equips.ab")
-    assets = bundle_environment(raw)
+    assets,source = tables.battle_bundle("battle/prefabs/[uc]equips.ab")
     scripts = _script_classes(tables)
     choices = set()
     attack = set()
@@ -72,8 +70,8 @@ def core_penetration_module(tables,card):
     trait, = (p for p in phase["parts"] if p["target"]=="TRAIT" and not p["isToken"])
     candidate, = trait["overrideTraitDataBundle"]["candidates"]
     modifier, = candidate["blackboard"]
-    raw,source = tables.verified_bundle("battle/prefabs/[uc]equips.ab")
-    root = bundle_environment(raw).container[f"dyn/battle/prefabs/[uc]equips/{trait['resKey']}.prefab"].deref()
+    assets,source = tables.battle_bundle("battle/prefabs/[uc]equips.ab")
+    root = assets.container[f"dyn/battle/prefabs/[uc]equips/{trait['resKey']}.prefab"].deref()
     scripts = _script_classes(tables)
     behaviours = [o for row in root.read_typetree()["m_Component"]
                   if (o:=root.assets_file.objects[row["component"]["m_PathID"]]).type.name=="MonoBehaviour"]

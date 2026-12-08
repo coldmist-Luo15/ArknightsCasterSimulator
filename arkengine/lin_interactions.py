@@ -10,7 +10,6 @@ from .fixed import ONE, SIGN64, mul
 from .lin_equipment import lin_defense_trait
 from .module_effects import equipped_phase, module_stat, selected_branch, talent_rows
 from .opening_cards import _unlocked
-from .opening_scene import bundle_environment
 from .skill_assets import lin_attack_modes
 from .volley_damage import _raw_f32
 
@@ -88,8 +87,8 @@ def lin_with_block_buffs(tables, damage, threshold, *, active, ignore_block, att
 def _templates(tables):
     cache = "lin_ordinary_shield_and_spout"
     if cache not in tables._prefab_data:
-        raw, source = tables.verified_bundle("config/buff_template_holder.ab")
-        holder, = (o for o in bundle_environment(raw).objects if o.type.name == "MonoBehaviour")
+        assets, source = tables.battle_bundle("config/buff_template_holder.ab")
+        holder, = (o for o in assets.objects if o.type.name == "MonoBehaviour")
         templates = {r["templateKey"]: {e["key"]: json.loads(e["value"]["SerializedState"])
                       for e in r["eventToActions"]["_items"]} for r in holder.read_typetree()["_templates"]
                      if r["templateKey"] in ("lin_t_1", "trap_eradio_damage_with_energy", "trap_eradio_modify_sp_damaged")}
@@ -110,8 +109,8 @@ def _templates(tables):
                                            "_devideDamageFromAbilityCnt", "_triggerOnCalculateDamage"))
                 or credit["$type"].split("+")[-1] != "ModifySp" or credit["_spString"] != "sp"):
             raise ValueError("普通屏障或喷口模板的伤害、技力、破裂条件不符")
-        raw, skill_source = tables.verified_bundle("battle/prefabs/[uc]skills.ab")
-        root = bundle_environment(raw).container["dyn/battle/prefabs/[uc]skills/sktok_eradio.prefab"].deref()
+        assets, skill_source = tables.battle_bundle("battle/prefabs/[uc]skills.ab")
+        root = assets.container["dyn/battle/prefabs/[uc]skills/sktok_eradio.prefab"].deref()
         components = [root.assets_file.objects[x["component"]["m_PathID"]].read_typetree()
                       for x in root.read_typetree()["m_Component"]]
         pulse, = (r for r in components if "_triggerDelta" in r)
