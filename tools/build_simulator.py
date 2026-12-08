@@ -53,7 +53,8 @@ def build(output, *, handoff=False):
                 data = source.read_bytes()
                 archive.writestr(ZipInfo(name), data, ZIP_DEFLATED)
                 hashes.append(f"{sha256(data).hexdigest()}  {name}")
-            readme = "解压后在本目录运行。安装、命令和功能范围见 README.md。跨机说明见 docs/跨机接续.md。\n".encode("utf-8")
+            title = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+            readme = f"{title}\n解压后在本目录运行。安装与功能见 README.md，跨机说明见 docs/跨机接续.md。\n".encode("utf-8")
             archive.writestr(ZipInfo("README.txt"), readme, ZIP_DEFLATED)
             hashes.append(f"{sha256(readme).hexdigest()}  README.txt")
             manifest = "\n".join(hashes) + "\n"

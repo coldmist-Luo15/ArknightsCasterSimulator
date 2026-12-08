@@ -1,3 +1,15 @@
 runs/2026-11-17-H9-6-independent/native-analysis/symbols-provisional.json filter=lfs diff=lfs merge=lfs -text
 runs/2026-11-17-phase1b/video-BV12SKp6fEph-720p/video.mp4 filter=lfs diff=lfs merge=lfs -text
 runs/2026-11-18-cn2791-gamedata/files.jsonl -text
+
+# Source archives contain the simulator and general project documentation.
+/runs export-ignore
+/guides export-ignore
+/workbench export-ignore
+/handoff export-ignore
+/skills/*.zip export-ignore
+/examples/h5-1-22-two-frame-handoff.json export-ignore
+/docs/*.md export-ignore
+/docs/机制与版本.md -export-ignore
+/docs/复盘来源.md -export-ignore
+/docs/跨机接续.md -export-ignore
