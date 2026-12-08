@@ -8,6 +8,7 @@ from arkengine.battle_random import battle_observer
 from arkengine.caster_catalog import MORPHEUS_NAMES, resolve_caster_loadout
 from arkengine.caster_stage import run_caster_stage
 from arkengine.opening_replay import _run_with_vent_removals
+from arkengine.natural_cost import NaturalCostClock
 from arkengine.opening_scene import PinnedTables, load_opening_scene, ordinary_fragment_anchor
 from arkengine.recal_battle import RecalBattle
 from arkengine.recal_scene import STAGE_ID, load_recal_scene
@@ -114,8 +115,8 @@ class NativeMap:
         self.title = " ".join(s for s in (self.scene.stage.get("code"),self.scene.stage.get("name")) if s)
         self.grid = field_grid(self.scene)
         self.names = {k:u["name"] for k,u in self.t.read("excel/character_table.json").items()}
-        self.roster = {p if p in self.names else resolve_caster_loadout(self.t, p, pick.get("skill"))["operator_id"]
-                       for p, pick in zip(picks, data["squad"])}
+        self.squad_ids = [p if p in self.names else resolve_caster_loadout(self.t, p, pick.get("skill"))["operator_id"]
+                          for p, pick in zip(picks, data["squad"])]
         self.limit = data.get("end_frame")
         self._last = None
         self._observed = None
@@ -130,7 +131,7 @@ class NativeMap:
         if isinstance(b, RecalBattle):
             for key, actor in b.operators.items():
                 pieces.append(Piece(key,self.names.get(actor.uid,actor.uid),(actor.row,actor.col),
-                                    "operator" if actor.uid in b.cards else "device", direction=actor.direction))
+                                    "operator" if actor.uid in b.cards else "device", direction=actor.direction, unit=actor.uid))
                 groups = getattr(actor.handler,"kaltons",None)
                 if groups:
                     pieces.extend(Piece(k,SUMMONS[MORPH],tuple(v["position"]),"summon",MORPH)
@@ -222,7 +223,7 @@ class NativeMap:
                 key = f"relay-{r}-{c}"
                 if self._trial(b,dict(kind="relay_deploy",operator_id=actor.uid,relay=key,row=r,col=c,direction="RIGHT"))=="已执行":
                     choices.append(Choice(actor.uid,"中继器","relay_deploy",{"relay":key}))
-        choices.extend(conditional_choices(self.roster, pieces, cell))
+        choices.extend(conditional_choices(pieces, cell))
         return choices, locks
 
     def _receipts(self, actions, events, through):
@@ -334,13 +335,22 @@ class NativeMap:
                     status=result_label(events)
                     if status=="已执行": choices.append(Choice(uid,p.name,"skill"))
                     else: locks[p.name]=skill_lock(None,status)
-            choices.extend(conditional_choices(self.roster,pieces,cell))
+            choices.extend(conditional_choices(pieces,cell))
         return View(f,self.grid,pieces,field.timer.bar(field.dp,field.cap),choices,self._receipts(indexed,combat.get("events",[]),f),
                     "部署与费用回放 · 专项执行入口",locks=locks)
 
     def view(self, frame, cell=None, before=None):
         f = number(frame,"逻辑帧")
         if self.limit is not None: f=min(f,self.limit)
+        if not self.data["squad"]:
+            opts=self.scene.level["options"]
+            config=self.data.get("clock",{})
+            clock=NaturalCostClock(opts["costIncreaseTime"],self.t.fixed_timestep(),
+                                   config.get("cost_model","native_q32"),config.get("first_cost_frame"))
+            dp,cap=opts["initialCost"],opts["maxCost"]
+            if dp < cap:
+                dp=min(cap,dp+clock.advance_ticks(min(f,clock.credit_frame(cap-dp))))
+            return View(f,self.grid,self._pieces(None),clock.bar(dp,cap),[],{},"空编队预览 · 可添加干员")
         indexed = prefix(self.data["actions"],f,before)
         # Keep later inputs for look-ahead mechanics such as the second chant button.
         acts = [a for i,a in enumerate(self.data["actions"]) if i!=before and (a["frame"]!=f or before is None or i<before)]

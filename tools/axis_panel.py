@@ -11,8 +11,10 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from arkengine import __version__
 from tools.axis_document import (
-    DIRECTIONS, KINDS, SUMMONS, action_at, coord, frame_time, load_document, next_dp_time, write_json,
+    DIRECTIONS, FORMAT, KINDS, SUMMONS, action_at, coord, editable_document, frame_time, load_document, next_dp_time, write_json,
 )
+from tools.axis_library import import_stage, library_files, library_location
+from tools.axis_roster_ui import RosterDialog
 
 ASSETS = (Path(sys._MEIPASS) / "tools" if getattr(sys, "frozen", False)
           else Path(__file__).resolve().parent) / "panel_assets"
@@ -28,7 +30,7 @@ def file_data(path):
 
 
 class Panel:
-    def __init__(self, root, path=None):
+    def __init__(self, root, path=None, *, library=None):
         self.root = root
         root.title(f"arkskill {__version__} · 逐帧调轴")
         root.geometry("1060x720")
@@ -57,13 +59,25 @@ class Panel:
         self.selection = tk.StringVar(value="点选地图格")
         self.notice = tk.StringVar()
         self.mode = tk.StringVar(value="新增操作")
+        self.library = Path(library) if library is not None else library_location()
+        self.stage_label = tk.StringVar()
+        self.roster_label = tk.StringVar()
+        self.positions = {}
+        self.stage_paths = {}
+        self.library_error = ""
+        try:
+            self.library.mkdir(parents=True, exist_ok=True)
+        except OSError as e:
+            self.library_error = f"无法创建关卡存放器 {self.library}（{e}）"
         self._style()
         self._layout()
-        self.path = Path(path) if path else None
-        self.install(file_data(self.path or ASSETS/"example.json"), self.path, False)
-        if not path:
-            self.cell = (1,2)
-            self.seek(65)
+        self.install(file_data(ASSETS/"example.json"), None, False)
+        self.cell = (1,2)
+        self.seek(65)
+        if path:
+            self.load_path(Path(path))
+        if self.library_error:
+            messagebox.showwarning("关卡存放器不可用", self.library_error, parent=root)
         root.bind("<Control-o>",lambda e:self.open())
         root.bind("<Control-s>",lambda e:self.save())
         root.bind("<Control-Shift-S>",lambda e:self.save(True))
@@ -90,9 +104,15 @@ class Panel:
         top=ttk.Frame(root,style="App.TFrame",padding=(18,9)); top.pack(fill="x")
         ttk.Label(top,text="逐帧调轴",style="Title.TLabel").pack(side="left")
         ttk.Label(top,text=f"  arkskill  {__version__}",style="AppDim.TLabel").pack(side="left",padx=7)
-        for name,fn in (("另存为",lambda:self.save(True)),("保存",self.save),("编辑 JSON",self.json_editor),
-                        ("打开 JSON",self.open),("示例",self.example)):
-            ttk.Button(top,text=name,command=fn).pack(side="right",padx=3)
+        ttk.Label(top,text="关卡库",style="AppDim.TLabel").pack(side="left",padx=(8,3))
+        self.stage_picker=ttk.Combobox(top,state="readonly",textvariable=self.stage_label,width=23,
+                                       postcommand=self.refresh_library)
+        self.stage_picker.pack(side="left",fill="x",expand=True,padx=(0,3))
+        self.stage_picker.bind("<<ComboboxSelected>>", self.switch_stage)
+        ttk.Button(top,text="导入 JSON",width=9,command=self.open).pack(side="left",padx=2)
+        ttk.Button(top,textvariable=self.roster_label,width=10,command=self.edit_roster).pack(side="left",padx=2)
+        for name,fn in (("编辑 JSON",self.json_editor),("保存",self.save),("另存为",lambda:self.save(True))):
+            ttk.Button(top,text=name,width=8,command=fn).pack(side="left",padx=2)
         mid=ttk.Frame(root,style="App.TFrame",padding=(14,0,14,7)); mid.pack(fill="both",expand=True)
         mid.columnconfigure(0,weight=1); mid.rowconfigure(0,weight=1)
         left=ttk.Frame(mid,style="Card.TFrame",padding=8); left.grid(row=0,column=0,sticky="nsew",padx=(0,8))
@@ -156,29 +176,96 @@ class Panel:
         result=messagebox.askyesnocancel("未保存的修改","保存当前操作轴？",parent=self.root)
         return self.save() if result else result is not None
 
+    def refresh_library(self):
+        try:
+            files=library_files(self.library)
+        except OSError:
+            files=[]
+        self.stage_paths={"内置练习场":None, **{p.name:p for p in files}}
+        label="内置练习场"
+        if self.path:
+            label=self.path.name
+            if self.path.parent.resolve()!=self.library.resolve():
+                label=f"外部 · {label}"
+                self.stage_paths[label]=self.path
+        self.stage_picker.configure(values=list(self.stage_paths))
+        self.stage_label.set(label)
+
+    def remember_position(self):
+        try: self.positions[self.path]=(max(0,int(self.frame.get())),self.cell)
+        except ValueError: pass
+
+    def load_path(self, path, data=None, board=None):
+        try:
+            self.remember_position()
+            self.install(file_data(path or ASSETS/"example.json") if data is None else data, path, False, board)
+            f,cell=self.positions.get(path,(65,(1,2)) if path is None else (0,None))
+            self.cell=cell if cell in self.source.grid else None
+            self.seek(f)
+            return True
+        except (ValueError,OSError,KeyError,TypeError,IndexError,AttributeError) as err:
+            self.refresh_library()
+            messagebox.showerror("打开关卡失败",str(err),parent=self.root)
+            return False
+
+    def switch_stage(self, event=None):
+        dest=self.stage_paths.get(self.stage_label.get())
+        if dest==self.path:return
+        if self.confirm():
+            self.load_path(dest)
+        else:
+            self.refresh_library()
+
     def open(self):
-        path=filedialog.askopenfilename(filetypes=[("JSON 文件","*.json"),("所有文件","*.*")],parent=self.root)
-        if path and self.confirm():
-            try: self.install(file_data(path),Path(path),False)
-            except (ValueError,OSError,KeyError,TypeError) as err: messagebox.showerror("打开失败",str(err),parent=self.root)
+        files=filedialog.askopenfilenames(title="导入关卡 JSON",filetypes=[("JSON 文件","*.json")],parent=self.root)
+        if not files or not self.confirm():return
+        first=None
+        errors=[]
+        for path in files:
+            try:
+                item=import_stage(path,self.library)
+                if first is None:first=item
+            except (ValueError,OSError,KeyError,TypeError,IndexError,AttributeError) as err:
+                errors.append(f"{Path(path).name} · {err}")
+        if first:self.load_path(*first)
+        else:self.refresh_library()
+        if errors:messagebox.showerror("部分关卡未导入","\n".join(errors),parent=self.root)
 
     def example(self):
         if self.confirm():
-            self.install(file_data(ASSETS/"example.json"),None,False)
-            self.cell=(1,2)
-            self.seek(65)
+            self.load_path(None)
 
     def save(self, choose=False):
         path=self.path
         if choose or not path:
             name=filedialog.asksaveasfilename(defaultextension=".json",initialfile=path.name if path else "我的操作轴.json",
+                                                initialdir=path.parent if path else self.library,
                                                 filetypes=[("JSON 文件","*.json")],parent=self.root)
             if not name: return False
             path=Path(name)
         try: write_json(path,self.data)
         except (ValueError,OSError) as e:
             messagebox.showerror("保存失败",str(e),parent=self.root);return False
-        self.path=path;self.dirty=False;self.title();self.status.set(f"已保存  {path}");return True
+        self.path=path;self.dirty=False;self.title();self.refresh_library();self.status.set(f"已保存  {path}");return True
+
+    def edit_roster(self):
+        RosterDialog(self.root,self.data,self.source,self.save_roster)
+
+    def save_roster(self, data, parent):
+        board=load_document(deepcopy(data))
+        path=self.path
+        if path is None:
+            name=filedialog.asksaveasfilename(parent=parent,initialdir=self.library,initialfile="我的操作轴.json",
+                                              defaultextension=".json",filetypes=[("JSON 文件","*.json")])
+            if not name:return False
+            path=Path(name)
+        f=int(self.frame.get()) if self.frame.get().isdigit() else 0
+        cell=self.cell
+        write_json(path,data)
+        self.install(data,path,False,board)
+        self.cell=cell if cell in board.grid else None
+        self.seek(f)
+        return True
 
     def title(self):
         name=self.path.name if self.path else "未命名操作轴"
@@ -196,13 +283,17 @@ class Panel:
         ttk.Button(win,text="应用 JSON",command=use).pack(side="right",padx=8,pady=5)
         ttk.Button(win,text="取消",command=win.destroy).pack(side="right");win.transient(self.root);win.grab_set()
 
-    def install(self, data, path, dirty):
-        source=load_document(deepcopy(data))
+    def install(self, data, path, dirty, source=None):
+        data=editable_document(data)
+        if source is None:source=load_document(deepcopy(data))
         self.cancel()
         self.source,self.data,self.path,self.dirty=source,data,path,dirty
         self.row=self.cell=self.view=None
         self.preferred_kind=None
         self.subtitle.set(source.title)
+        size=sum(u["kind"]=="operator" for u in data["units"].values()) if data.get("format")==FORMAT else len(data["squad"])
+        self.roster_label.set(f"编队 {size} 人")
+        self.refresh_library()
         self.slider.configure(to=source.limit if source.limit is not None else max(18000,max((a["frame"] for a in data["actions"]),default=0)))
         self.title();self.fill_tree();self.seek(0);self.draw()
 
@@ -215,6 +306,8 @@ class Panel:
     def refresh(self):
         self.cancel()
         self.apply_btn.state(["disabled"])
+        self.actor.configure(state="disabled",values=())
+        self.kind.configure(state="disabled",values=())
         self.next_dp.set("—")
         try: f=int(self.frame.get())
         except ValueError: f=-1
@@ -324,17 +417,22 @@ class Panel:
         for i,a in enumerate(self.data["actions"]):
             self.tree.set(str(i),"status",v.receipts.get(i,"待执行" if a["frame"]>v.frame else "编辑中" if i==self.row else "—"))
         names=list(dict.fromkeys([*(c.name for c in v.choices),*v.locks]))
-        if self.row is not None and self.who.get() and self.who.get() not in names:
+        if self.row is not None and not self.who.get():
+            action=self.data["actions"][self.row]
+            original=SUMMONS.get(action.get("operator_id")) if action.get("kind")=="servant_withdraw" else None
+            if original in names:self.who.set(original)
+        missing_summon = self.who.get() in SUMMONS.values() and self.who.get() not in names
+        if self.row is not None and self.who.get() and self.who.get() not in names and not missing_summon:
             names.append(self.who.get())
-        self.actor.configure(values=names)
-        if self.who.get() not in names:self.who.set(names[0] if names else "")
+        self.actor.configure(state="readonly",values=names)
+        if self.who.get() not in names:self.who.set(names[0] if names and self.row is None else "")
         self.kinds();self.draw()
 
     def kinds(self):
         if not self.view:return
         choices=[c for c in self.view.choices if c.name==self.who.get()]
         labels=list(dict.fromkeys(KINDS[c.kind] for c in choices))
-        self.kind.configure(values=labels)
+        self.kind.configure(state="readonly",values=labels)
         if self.preferred_kind:
             self.what.set(self.preferred_kind if self.preferred_kind in labels else "")
         elif self.what.get() not in labels:

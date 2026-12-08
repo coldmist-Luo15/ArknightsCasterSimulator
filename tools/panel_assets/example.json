@@ -28,8 +28,8 @@
     {"frame":0,"spawn":[{"unit":"beacon","row":3,"col":3}]},
     {"frame":48,"spawn":[{"unit":"kalton","id":"kalton-1","row":1,"col":2}]},
     {"frame":55,"ready":["char_4152_morphs"]},
-    {"frame":75,"spawn":[{"unit":"freeling","id":"freeling-1","row":1,"col":4}]},
-    {"frame":85,"spawn":[{"unit":"servant","id":"servant-1","row":3,"col":6}]}
+    {"frame":75,"spawn":[{"unit":"char_2015_dusk","row":4,"col":2},{"unit":"freeling","id":"freeling-1","row":1,"col":4}]},
+    {"frame":85,"spawn":[{"unit":"char_450_necras","row":4,"col":5},{"unit":"servant","id":"servant-1","row":3,"col":6}]}
   ],
   "actions": [
     {"frame":8,"kind":"deploy","operator_id":"char_4152_morphs","row":2,"col":3,"direction":"LEFT"},

@@ -1,12 +1,15 @@
 """调轴文件和外部逐帧地图。外部事件以输入 JSON 为准。"""
 from collections import defaultdict
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 import json
 import os
 from tempfile import NamedTemporaryFile
 
 from arkengine.frames import FPS
+from arkengine.natural_cost import NaturalCostClock
+from arkengine.opening_scene import PinnedTables
 
 MORPH = "char_4152_morphs"
 DUSK = "char_2015_dusk"
@@ -94,9 +97,18 @@ def write_json(path, data):
         temp.unlink(missing_ok=True)
 
 
-def load_document(data):
+def editable_document(data):
     if not isinstance(data, dict):
         raise ValueError("根节点需要 JSON 对象")
+    if data.get("format") == FORMAT:
+        return {"units": {}, "actions": [], **data}
+    if isinstance(data.get("stage_id"), str) and not ("combat_scope" in data or "battle_outcome" in data):
+        return {"squad": [], "actions": [], **data}
+    return data
+
+
+def load_document(data):
+    data = editable_document(data)
     if not isinstance(data.get("actions"), list):
         raise ValueError("缺少 actions 操作列表")
     for a in data["actions"]:
@@ -156,7 +168,8 @@ def cooldown_text(frame, ready):
     return f"部署不可用 · 再部署还需 {ready-frame} 帧，最早 F{ready}"
 
 
-def conditional_choices(owners, pieces, cell):
+def conditional_choices(pieces, cell):
+    owners = {p.unit or p.key for p in pieces if p.kind == "operator"}
     choices = [Choice(uid, name, "servant_withdraw", conditional=not any(
         p.kind == "summon" and p.owner == uid and p.cell == cell for p in pieces))
         for uid, name in SUMMONS.items() if uid in owners]
@@ -166,6 +179,22 @@ def conditional_choices(owners, pieces, cell):
 def prefix(actions, frame, before):
     return [(i, a) for i, a in enumerate(actions) if i != before and
             (a["frame"] < frame or a["frame"] == frame and (before is None or i < before))]
+
+
+def external_cost_period(data, tables):
+    stage = data.get("stage_id")
+    if stage == "crisis_v2_04-01" and any(k in data for k in ("crisis_rune_ids", "contract_ids", "rune_ids")):
+        from arkengine.arclight_scene import load_scene
+        return load_scene(tables, data).level["options"]["costIncreaseTime"]
+    if stage == "level_recalrune_01-03" and "recal_rune_ids" in data:
+        from arkengine.recal_scene import load_recal_scene
+        return load_recal_scene(tables, stage, data["recal_rune_ids"]).level["options"]["costIncreaseTime"]
+    if "dp_interval_seconds" in data:
+        seconds = data["dp_interval_seconds"]
+        if type(seconds) not in (float, int) or not 0 < seconds < float("inf"):
+            raise ValueError("dp_interval_seconds 须为有限正数")
+        return Fraction(str(seconds))
+    return Fraction(number(data.get("dp_interval_frames", FPS), "回费周期", 1), FPS)
 
 
 class ExternalMap:
@@ -197,7 +226,12 @@ class ExternalMap:
             for key in ("cost", "refund", "redeploy_frames", "skill_cooldown_frames"):
                 if key in u:
                     number(u[key], key)
-        self.period = number(data.get("dp_interval_frames", 30), "回费周期", 1)
+        tables = PinnedTables()
+        tables.begin_scene()
+        self.clock_model = data.get("clock", {}).get("cost_model", "native_q32")
+        self.seconds = external_cost_period(data, tables)
+        self.timestep = tables.fixed_timestep()
+        NaturalCostClock(self.seconds, self.timestep, self.clock_model)
         self.cap = number(data.get("dp_cap", 99), "费用上限")
         self.initial = number(data.get("initial_dp", 0), "初始费用")
         if self.initial > self.cap:
@@ -223,7 +257,8 @@ class ExternalMap:
         actions = defaultdict(list)
         for i, a in prefix(self.data["actions"], frame, before):
             actions[a["frame"]].append((i, a))
-        dp, phase, last = self.initial, 0, 0
+        dp, last = self.initial, 0
+        clock = NaturalCostClock(self.seconds, self.timestep, self.clock_model)
 
         def add(key, uid, pos, direction=""):
             u = self.units[uid]
@@ -261,7 +296,7 @@ class ExternalMap:
                         locks[u["name"]]=f"部署不可用 · 现有 {dp} 费，还差 {u['cost']-dp} 费"
                     else:
                         locks[u["name"]]="部署不可用 · 格子被占用、禁部署或地形不符"
-            choices.extend(conditional_choices(self.units, live.values(), pos))
+            choices.extend(conditional_choices(live.values(), pos))
             return choices
 
         def remove(key, f):
@@ -275,9 +310,8 @@ class ExternalMap:
         # Empty stretches only advance the clock until the cap. External events precede player inputs.
         for f in sorted({frame, *(x for x in self.events if x <= frame), *actions}):
             if dp < self.cap:
-                advance = min(f-last, (self.cap-dp)*self.period - phase)
-                gains, phase = divmod(phase+advance, self.period)
-                dp += gains
+                ticks = min(f-last, clock.credit_frame(self.cap-dp))
+                dp = min(self.cap, dp + clock.advance_ticks(ticks))
             last = f
             for e in self.events.get(f, ()):
                 for key in e.get("remove", ()):
@@ -294,15 +328,14 @@ class ExternalMap:
                     dp = number(e["dp"], "记录费用")
                     if dp > self.cap: raise ValueError("记录费用超过上限")
                 if "dp_phase" in e:
-                    phase = number(e["dp_phase"], "回费进度")
-                    if phase >= self.period: raise ValueError("回费进度超出周期")
+                    clock.observe_phase(number(e["dp_phase"], "回费进度"))
             for i, a in actions.get(f, ()):
                 uid, kind = a.get("operator_id"), a.get("kind", "deploy")
                 placed=next((p for p in live.values() if p.unit==uid),None)
                 pos = (a.get("row"), a.get("col")) if "row" in a else (placed.cell if placed else None)
                 if kind == "servant_withdraw":
                     target = next((p for p in live.values() if p.kind == "summon" and p.owner == uid
-                                   and p.cell == pos), None)
+                                   and p.cell == pos), None) if placed else None
                     if target:
                         remove(target.key,f)
                     receipts[i] = "已执行" if target else "跳过 · 该格无目标"
@@ -323,7 +356,7 @@ class ExternalMap:
                     if "skill_cooldown_frames" in u:
                         ready[uid] = f + u["skill_cooldown_frames"]
                 receipts[i] = "已执行"
-        bar = dict(dp=dp, frame_in_cycle=phase, cycle_length=self.period, stopped_at_cap=dp==self.cap)
+        bar = clock.bar(dp, self.cap)
         locks={}
         choices=menu(cell,frame,locks)
         return View(frame, self.grid, list(live.values()), bar, choices, receipts, "外部地图记录",locks=locks)

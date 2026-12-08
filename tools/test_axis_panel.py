@@ -7,6 +7,8 @@ from tools.axis_document import (
     Choice, DUSK, MORPH, NECRAS, SUMMONS, action_at, coord, frame_time, load_document,
     next_dp_time, write_json,
 )
+from tools.axis_library import import_stage, library_files
+from tools.axis_roster import Roster, external_defaults, roster_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,14 +55,18 @@ class ExternalFrameTests(unittest.TestCase):
         self.assertIn("skill",[c.kind for c in board.view(60,(2,3)).choices if c.uid==MORPH])
 
     def test_summon_owner_and_tile_even_with_collocated_or_missing_units(self):
-        self.data["frames"] += [{"frame":50,"spawn":[{"id":"d","unit":"freeling","row":1,"col":2}]}]
+        self.data["frames"] += [{"frame":50,"spawn":[{"unit":DUSK,"row":4,"col":2},
+                                                       {"id":"d","unit":"freeling","row":1,"col":2}]}]
         self.data["actions"] += [
             dict(frame=60,operator_id=DUSK,kind="servant_withdraw",row=1,col=2,if_present=True),
             dict(frame=61,operator_id=DUSK,kind="servant_withdraw",row=1,col=2,if_present=True),
             dict(frame=95,operator_id=NECRAS,kind="servant_withdraw",row=3,col=6,if_present=True)]
         board=load_document(self.data)
         v=board.view(59,(1,2))
-        self.assertEqual({c.name for c in v.choices if c.kind=="servant_withdraw"},set(SUMMONS.values()))
+        self.assertEqual({c.name for c in v.choices if c.kind=="servant_withdraw"},{"卡尔顿","小自在"})
+        self.assertFalse(any(c.kind=="servant_withdraw" for c in board.view(0,(1,2)).choices))
+        self.assertEqual({c.name for c in board.view(85,(1,2)).choices if c.kind=="servant_withdraw"},
+                         set(SUMMONS.values()))
         self.assertTrue(all(c.kind=="servant_withdraw" for c in v.choices if c.name in SUMMONS.values()))
         self.assertEqual([p.name for p in board.view(61).pieces if p.cell==(1,2)],["卡尔顿"])
         v=board.view(95)
@@ -83,6 +89,62 @@ class ExternalFrameTests(unittest.TestCase):
         self.assertEqual((v.bar["dp"],v.bar["frame_in_cycle"]),(81,5))
         self.data["map"]["banned"].append([8,3])
         with self.assertRaises(ValueError):load_document(self.data)
+
+    def test_native_clock_in_training_map_and_recorded_phase(self):
+        d=dict(self.data, actions=[], frames=[])
+        board=load_document(d)
+        self.assertEqual([(board.view(f).bar["dp"],board.view(f).bar["ruler_display"]) for f in (300,329,330,331)],
+                         [(30,"0/30"),(30,"29/30"),(30,"30/30"),(31,"0/29")])
+        self.assertEqual(next_dp_time(board.view(330).bar),"距下费 0.033 秒")
+        observed=load_document(dict(d,frames=[{"frame":330,"dp_phase":30}]))
+        self.assertEqual(observed.view(331).bar,board.view(331).bar)
+        fixed=load_document(dict(d,clock={"cost_model":"uniform_frames"}))
+        self.assertEqual(fixed.view(330).bar["dp"],31)
+
+    def test_native_contract_cost_clocks_match_external_at_every_credit(self):
+        for rune,eleventh in ((None,331),("global_costrecovery_1",440),("global_costrecovery_2",661)):
+            with self.subTest(rune=rune):
+                tags=["char_respawntime_p2",rune] if rune else []
+                rules=dict(stage_id="crisis_v2_04-01",crisis_rune_ids=tags,actions=[])
+                formal=load_document(dict(rules,squad=[dict(operator="莫菲丝",skill=3)]))
+                training=load_document(dict(self.data,**rules,initial_dp=10,frames=[],end_frame=1200))
+                formal.view(0)
+                credits=[formal._last.clock.credit_frame(i) for i in range(1,17)]
+                self.assertEqual(credits[10],eleventh)
+                for f in sorted({t-delta for t in credits for delta in (0,1)}):
+                    self.assertEqual(training.view(f).bar,formal.view(f).bar)
+
+    def test_conditional_menu_tracks_operator_instances_and_departures(self):
+        self.data.update(actions=[],frames=[
+            {"frame":2,"spawn":[{"unit":MORPH,"id":"first","row":2,"col":3}]},
+            {"frame":7,"remove":["first"]}])
+        board=load_document(self.data)
+        for frame,expected in ((1,[]),(2,["卡尔顿"]),(6,["卡尔顿"]),(7,[])):
+            choices=board.view(frame,(1,2)).choices
+            self.assertEqual([c.name for c in choices if c.kind=="servant_withdraw"],expected)
+
+    def test_other_recovery_contracts_follow_their_native_board(self):
+        q=read("tools/fixtures/recal/seed-replay.json")
+        for tag,eleventh in (("global_costrecovery_2",661),("global_costrecovery_3",1321)):
+            with self.subTest(tag=tag):
+                tags=[*q["recal_rune_ids"],tag]
+                formal=load_document(dict(q,actions=[],recal_rune_ids=tags,end_frame=eleventh))
+                initial=formal.view(0).bar["dp"]
+                training=load_document(dict(self.data,stage_id=q["stage_id"],recal_rune_ids=tags,initial_dp=initial,
+                                            frames=[],actions=[],end_frame=eleventh))
+                credits=[formal._last.clock.credit_frame(i) for i in range(1,12)]
+                self.assertEqual(credits[-1],eleventh)
+                for f in sorted({t-delta for t in credits for delta in (0,1)}):
+                    self.assertEqual(training.view(f).bar,formal.view(f).bar)
+
+    def test_native_clock_keeps_fractional_remainder_when_full(self):
+        action=dict(frame=500,kind="deploy",operator_id=MORPH,row=2,col=3,direction="LEFT")
+        d=dict(self.data,initial_dp=89,end_frame=550,frames=[],actions=[action])
+        board=load_document(d)
+        self.assertTrue(board.view(499).bar["stopped_at_cap"])
+        self.assertEqual(board.view(500).bar["ruler_display"],"0/30")
+        self.assertEqual(board.view(530).bar["ruler_display"],"30/30")
+        self.assertEqual(board.view(531).bar["dp"],82)
 
     def test_json_roundtrip_preserves_options_and_uses_portable_native_actions(self):
         d=read("examples/1-9-morphs-s3.json")
@@ -113,6 +175,8 @@ class NativeFrameTests(unittest.TestCase):
         self.assertEqual(check(990),({"withdraw","skill"},""))
         self.assertEqual(check(3120),(set(),"部署不可用 · 再部署还需 1 帧，最早 F3121"))
         self.assertEqual(check(3121),({"deploy"},""))
+        for f,present in ((364,False),(365,True),(1019,True),(1020,False)):
+            self.assertEqual(any(c.name=="卡尔顿" for c in s.view(f,(4,6)).choices),present)
 
     def test_two_native_seeds_skip_only_the_empty_tile_and_continue(self):
         q=read("examples/1-9-morphs-s3.json")
@@ -156,3 +220,65 @@ class NativeFrameTests(unittest.TestCase):
         before=s.view(331,(3,5),before=0);after=s.view(331,(3,5))
         self.assertEqual((before.bar["dp"],after.bar["dp"],after.bar["frame_in_cycle"]),(21,2,0))
         self.assertTrue(any(p.name=="艾雅法拉" and p.cell==(3,5) for p in after.pieces))
+
+
+class LibraryAndRosterTests(unittest.TestCase):
+    def test_multi_import_names_collisions_and_reopen(self):
+        with TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            library=base/"关卡存放器"
+            path=base/"基础.json"
+            write_json(path,{"stage_id":"crisis_v2_04-01"})
+            a,data,board=import_stage(path,library)
+            self.assertEqual(a.read_bytes(),path.read_bytes())
+            self.assertEqual(data["squad"],[])
+            self.assertEqual(board.view(331).bar["dp"],21)
+            self.assertEqual(import_stage(path,library)[0],a)
+            write_json(path,{"format":"arkskill.panel.v1","map":{"tiles":[["high"]]}})
+            b,data,board=import_stage(path,library)
+            self.assertNotEqual(a,b)
+            self.assertEqual(set(library_files(library)),{a,b})
+            self.assertEqual(import_stage(b,library)[0],b)
+            self.assertEqual(data["units"],{})
+            path.write_text("{}",encoding="utf8")
+            with self.assertRaises(ValueError):import_stage(path,library)
+            self.assertEqual(len(library_files(library)),2)
+
+    def test_native_roster_round_trip_and_reference_cleanup(self):
+        data=read("examples/1-9-morphs-s3.json")
+        data["battle_random_seed"]=34
+        data["actions"].append(dict(frame=1018,kind="servant_withdraw",operator_id=MORPH,row=4,col=6,if_present=True))
+        draft=Roster(data,load_document(data))
+        draft.put(MORPH,dict(skill=2,module="SOC-X",module_level=2))
+        uid="char_4133_logos"
+        module=next(iter(roster_catalog()[uid]["modules"].values()))["id"]
+        draft.put(uid,dict(skill=2,module=module),new=True)
+        with self.assertRaises(ValueError):draft.put(uid,dict(skill=2,module=module),new=True)
+        with self.assertRaises(ValueError):draft.put(uid,dict(skill=9))
+        self.assertEqual(draft.record(MORPH)["module_level"],2)
+        self.assertEqual(draft.record(uid)["operator_id"],uid)
+        self.assertEqual(draft.data["actions"],data["actions"])
+        draft.remove(MORPH)
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"编队.json";write_json(p,draft.data)
+            result=load_document(json.loads(p.read_bytes()))
+        self.assertEqual(result.squad_ids,[uid])
+        self.assertEqual(result.data["actions"],[])
+        self.assertEqual(result.data["battle_random_seed"],34)
+        self.assertEqual(data["squad"][0]["skill"],3)
+
+    def test_external_remove_keeps_other_units_and_events(self):
+        data=read("tools/panel_assets/example.json")
+        data["frames"] += [dict(frame=65,dp=17,remove=["kalton-1","beacon"],ready=[MORPH,DUSK],
+                                redeploy_ready_at={MORPH:80,DUSK:99})]
+        draft=Roster(data,load_document(data))
+        draft.remove(MORPH)
+        e=draft.data["frames"][-1]
+        self.assertEqual((e["dp"],e["ready"],e["remove"],e["redeploy_ready_at"]),(17,[DUSK],["beacon"],{DUSK:99}))
+        self.assertNotIn("kalton",draft.data["units"])
+        self.assertIn("servant",draft.data["units"])
+        draft.put("sample",dict(name="干员甲",terrain=["high"],cost=5,redeploy_frames=60),new=True)
+        draft.put("sample",dict(name="干员乙",terrain=["ground"],cost=4,redeploy_frames=50))
+        self.assertIn("干员乙",[c.name for c in load_document(draft.data).view(0,(1,2)).choices])
+        self.assertGreater(external_defaults(MORPH)["redeploy_frames"],0)
+        self.assertEqual(draft.data["actions"],[])

@@ -61,6 +61,29 @@ class NaturalCostClock:
         return dict(dp=dp, natural_gains=self.cycle_index, frame_in_cycle=self.cycle_frame,
                     cycle_length=length, ruler_display=f"{self.cycle_frame}/{length - 1}")
 
+    def advance_ticks(self, ticks):
+        """Advance an uninterrupted span of active ticks, retaining the native fractional remainder."""
+        if not ticks:
+            return 0
+        after = self.remaining - ticks * self.step
+        count = max(0, (self.epsilon - 1 - after) // self.period + 1)
+        if count:
+            self.cycle_frame = ticks - self.credit_frame(count)
+            self.cycle_index += count
+            self.phase_known = True
+        else:
+            self.cycle_frame += ticks
+        self.remaining = after + count * self.period
+        return count
+
+    def observe_phase(self, phase):
+        """Apply an explicit HUD observation relative to the current recovery cycle."""
+        if not 0 <= phase < self.cycle_frame + self.credit_frame(1):
+            raise ValueError("记录的回费进度超出当前周期")
+        self.remaining -= (phase - self.cycle_frame) * self.step
+        self.cycle_frame = phase
+        self.phase_known = True
+
     def display_units(self, dp, cap):
         if dp == cap:
             return cap * self.units

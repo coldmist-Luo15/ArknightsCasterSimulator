@@ -13,6 +13,7 @@ RUNTIME_TOOLS = (
     "optimize_timeline", "seed_simulation", "verify_seed_snapshots", "light_model",
     "placement_prior", "placement_geometry", "extract_prior_dataset", "diagnose_replay",
     "rolling_checkpoints", "train_prior", "predict_prior", "axis_panel", "axis_document", "axis_native",
+    "axis_library", "axis_roster", "axis_roster_ui",
 )
 PROJECT_DOCUMENTS = (
     "README.md", "AGENTS.md", "协议.md", "进一步开发指示.md", "轻量模仿模型.md", "术师指点.md",
