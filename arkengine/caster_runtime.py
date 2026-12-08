@@ -6,8 +6,7 @@ from .baked_mount import single
 from .caster_modules import core_penetration_module, splash_range_module
 from .fixed import ONE
 from .mystic_cycle import baked_key_sample
-from .opening_scene import bundle_environment
-from .skill_assets import SCRIPT_ASSET_SHA256, _script_classes
+from .skill_assets import _script_classes
 from .skill_recovery import READY_EPSILON
 
 
@@ -39,13 +38,13 @@ def caster_options(tables, key, unit):
 
 def default_attack(tables, key, mode_index=0):
     root = tables._component_fields("characters", key, ("_modes","_commonAbilities","_traitAbility"), "caster_prefabs")
-    tables.source["caster_player_scripts_sha256"] = SCRIPT_ASSET_SHA256
+    tables.source["caster_player_scripts_sha256"] = tables.script_asset_sha256
     cache = ("caster_default_attack", key, mode_index)
     if cache in tables._prefab_data:
         return tables._prefab_data[cache]
     source = tables.source["caster_prefabs"][key]
-    raw, _ = tables.verified_bundle(source["member"])
-    objects = bundle_environment(raw).container[source["container"]].deref().assets_file.objects
+    assets, _ = tables.battle_bundle(source["member"])
+    objects = assets.container[source["container"]].deref().assets_file.objects
     classes = _script_classes(tables)
 
     def resolve(ref):
@@ -103,8 +102,8 @@ def direct_area_shape(tables, key, profile, *, line):
     if profile.get("ability") != "MeleeAttack":
         return None
     source = tables.source["caster_prefabs"][key]
-    raw, _ = tables.verified_bundle(source["member"])
-    objects = bundle_environment(raw).container[source["container"]].deref().assets_file.objects
+    assets, _ = tables.battle_bundle(source["member"])
+    objects = assets.container[source["container"]].deref().assets_file.objects
     ability = objects[profile["attack_component"]].read_typetree()
     if (bool(ability["_alwaysIncludeTarget"]) == line or ability["_selector"]["m_FileID"]
             or ability["_interuptIfTargetDead"] or (line and ability["_faceToTarget"])):
@@ -142,8 +141,8 @@ def direct_area_shape(tables, key, profile, *, line):
 def phalanx_default(tables, card, profile, placement, horizon, buttons, *, auto_opening=None):
     key = card["operator_id"]
     source = tables.source["caster_prefabs"][key]
-    raw, _ = tables.verified_bundle(source["member"])
-    objects = bundle_environment(raw).container[source["container"]].deref().assets_file.objects
+    assets, _ = tables.battle_bundle(source["member"])
+    objects = assets.container[source["container"]].deref().assets_file.objects
     classes = _script_classes(tables)
     disarm = []
     for ref in profile["general_abilities"]:
@@ -319,8 +318,11 @@ def first_caster_attack(tables, card, placement, events, unknown, horizon, skill
     if len({row[1:] if line else row for row in actions}) != 1:
         return pending("caster_attack_timing_depends_on_facing")
     clip, duration, key_time = actions[0]
+    from .animated_attack_clock import attack_interval
+    raw_period = attack_interval(interval, speed)
+    interval_seconds = single(raw_period/ONE)
     # UpdatePlaybackSpeed clamps duration/clip to [0.1, maxAnimScale] before taking the reciprocal.
-    scale = max(single(0.1), single(single(single(interval) * 100 / speed) / single(duration)))
+    scale = max(single(0.1), single(interval_seconds/single(duration)))
     if fields["_maxAnimScale"] >= 0:
         scale = min(scale,fields["_maxAnimScale"])
     dt = tables.fixed_timestep()
@@ -339,7 +341,7 @@ def first_caster_attack(tables, card, placement, events, unknown, horizon, skill
     if direct:
         area = {"shape":"ordinary_range"} if line else {"radius":shape}
         result["area_profile" if line else "splash_profile"] = dict(**area,hatred_priority=resolve_priority,mode_index=profile["mode_index"],horizon=horizon,step_seconds=dt,
-            base_interval_seconds=single(single(interval)*100/speed),nominal_cast_seconds=single(single(duration)*scale))
+            base_interval_seconds=interval_seconds,attack_period_q32=raw_period,nominal_cast_seconds=single(single(duration)*scale))
     if line:
         result["conditions"][1] = "one_selectable_enemy_suffices_to_start_cast"
     if first_charge is not None:
@@ -352,7 +354,7 @@ def first_caster_attack(tables, card, placement, events, unknown, horizon, skill
             mount_parents={face:view["mount_parents"][2] for face,view in decoded["views"].items()},
             graphic_parent=dict(position=graphic["m_LocalPosition"],rotation=graphic["m_LocalRotation"],
                                 scale=graphic["m_LocalScale"]), clip=clip, mount=2,
-            mode_index=profile["mode_index"], base_interval_seconds=single(single(interval)*100/speed),
+            mode_index=profile["mode_index"], base_interval_seconds=interval_seconds,attack_period_q32=raw_period,
             nominal_cast_seconds=single(single(duration)*scale), horizon=horizon)
     return result
 

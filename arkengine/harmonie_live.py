@@ -32,6 +32,9 @@ class HarmonieBattle(RangedOperatorBattle):
                              instance_uid=self.world.births[key]["order"]) for key,row in self.world.stats.items()]
             self.blockers["blocker"]=StationaryBlockSearch(tables,request["blocker"],candidates)
 
+    def sp_locked(self, frame):
+        return frame != self.generation and frame < self.recovery
+
     def deploy(self,frame,place):
         super().deploy(frame,place)
         self.first_attack=self.next_attack

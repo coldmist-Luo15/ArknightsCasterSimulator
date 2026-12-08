@@ -2,7 +2,6 @@
 from math import floor
 
 from .attack_range import circle_in_range, range_cells
-from .baked_mount import single
 from .caster_equipment_traits import _trait_values
 from .caster_prefabs import caster_prefab_evidence
 from .caster_opening import deploy_to_first_cast
@@ -11,7 +10,7 @@ from .elemental_casters import BLAZE, _board
 from .elemental_projectiles import stationary_ranged_shot
 from .enemy_elements import EnemyElements
 from .fixed import ONE, mul
-from .mystic_timing import fixed_wait_frames
+from .animated_attack_clock import attack_interval_raw, projectile_timing
 from .skill_recovery import READY_EPSILON
 from .volley_damage import _raw_f32
 
@@ -54,14 +53,16 @@ def run_blaze_field(tables,card,event):
         raise ValueError("火场生成或真实法伤回读变化")
     panel = card["panel_attributes"]
     dt = tables.fixed_timestep()
-    period = single((single(panel["baseAttackTime"])+single(bb["base_attack_time"]))*100/single(panel["attackSpeed"]))
+    raw_period=attack_interval_raw(_raw_f32(panel["baseAttackTime"])+_raw_f32(bb["base_attack_time"]),_raw_f32(panel["attackSpeed"]))
+    period=raw_period/ONE
     opening = deploy_to_first_cast(tables,card,ev,deploy_frame=event["frame"],direction=place["direction"],facing=face)
     cast = opening.cast
     first = cast["spell_frame"]+1
     shot = stationary_ranged_shot(tables,ev,attack,attack_frame=first,attack_interval=period,placement=place,enemy=enemy,
                                   facing=face,round_position=event["round_position"],mode_path="Modes/S2",max_flight_ticks=32)
     release,hit,flight = shot["release_frame"],shot["reach_frame"],shot["flight"]
-    end = first+fixed_wait_frames(single(period/dt))-1
+    step=_raw_f32(dt)
+    end = first+projectile_timing(shot,raw_period,step).repeat_frames(step)-1
     state = EnemyElements.from_scene_enemy(tables,enemy)
     hp_max = _raw_f32(panel["maxHp"])
     source_hp = hp_max-mul(hp_max,_raw_f32(bb["attack@hp_ratio"]))

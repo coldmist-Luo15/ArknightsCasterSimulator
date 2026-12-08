@@ -535,7 +535,7 @@ class PhalanxDeployment(unittest.TestCase):
         r=run_caster_stage(self.tables,request)
         first,second=[e for e in r["events"] if e["kind"]=="area_arts_damage"]
         a,b="w0-f1-a0-n0","w0-f1-a0-n1"
-        self.assertEqual((r["through_frame"],r["remaining_life"],first["frame"],second["frame"]),(1553,1,1488,1548))
+        self.assertEqual((r["through_frame"],r["remaining_life"],first["frame"],second["frame"]),(1553,1,1488,1549))
         self.assertEqual([first["hits"][a]["marks_after"],second["hits"][a]["marks_after"],second["hits"][b]["marks_after"]],[1,2,1])
         self.assertEqual((first["ramp"],second["ramp"]),({"last_update_ticks":1,"bonus_q32":0},{"last_update_ticks":60,"bonus_q32":1182546514}))
         self.assertEqual(second["hits"][a]["damage_q32"],8575705005190)
@@ -581,7 +581,7 @@ class PhalanxDeployment(unittest.TestCase):
         self.assertEqual((result["stop"],result["through_frame"]),("horizon",2116))
         last=[e for e in result["events"] if e["kind"]=="area_arts_damage"][-1]
         self.assertEqual((last["frame"],last["ramp"],last["hits"][target]["marks_after"]),
-                         (2100,{"last_update_ticks":601,"bonus_q32":12025896755},1))
+                         (2101,{"last_update_ticks":601,"bonus_q32":12025896755},1))
         cleanup,=(e for e in result["events"] if e["kind"]=="mode_end")
         self.assertEqual((cleanup["frame"],cleanup["cleared_marks"]),(2108,{target:1}))
 

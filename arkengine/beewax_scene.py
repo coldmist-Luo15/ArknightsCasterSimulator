@@ -7,27 +7,28 @@ from .caster_ranges import skill_range_cells
 from .caster_runtime import default_attack
 from .damage import HP_EPSILON
 from .fixed import ONE
-from .mystic_cycle import baked_key_sample
+from .animated_attack_clock import attack_interval, baked_attack_timing
 from .mystic_timing import fixed_wait_frames
-from .opening_scene import bundle_environment
 from .phalanx_skills import BEE, _controller, execute_phalanx_event
 from .skill_recovery import NaturalSkillPoints, RecoveryTimer, READY_EPSILON
 from .volley_damage import _raw_f32
 
 
 def _timing(tables, card):
-    cache = ("beewax_s1_scene_timing",)
+    panel = card["panel_attributes"]
+    period=attack_interval(panel["baseAttackTime"],panel["attackSpeed"])
+    cache = ("beewax_s1_scene_timing",period)
     if cache in tables._prefab_data:
         return tables._prefab_data[cache]
     ability = _controller(tables, card)
     mode = default_attack(tables,BEE,1)
     root = tables.source["caster_prefabs"][BEE]
-    actor = bundle_environment(tables.verified_bundle(root["member"])[0]).container[root["container"]].deref()
+    actor = tables.battle_bundle(root["member"])[0].container[root["container"]].deref()
     objs = actor.assets_file.objects
     attack = objs[mode["attack_component"]].read_typetree()
     selector = objs[attack["_selector"]["m_PathID"]].read_typetree()
-    raw, src = tables.verified_bundle("battle/prefabs/[uc]skills.ab")
-    go = bundle_environment(raw).container["dyn/battle/prefabs/[uc]skills/skchr_beewax_1.prefab"].deref()
+    assets, src = tables.battle_bundle("battle/prefabs/[uc]skills.ab")
+    go = assets.container["dyn/battle/prefabs/[uc]skills/skchr_beewax_1.prefab"].deref()
     components = [go.assets_file.objects[r["component"]["m_PathID"]].read_typetree() for r in go.read_typetree()["m_Component"]]
     buff_ability, = (f for f in components if "_buffs" in f)
     buff, = buff_ability["_buffs"]
@@ -57,13 +58,12 @@ def _timing(tables, card):
         raise ValueError("蜜蜡不同朝向或播放速度需要单独核对")
     born, begin, cycle, key = durations[0]
     dt = tables.fixed_timestep()
-    interval = card["panel_attributes"]["baseAttackTime"] * 100 / card["panel_attributes"]["attackSpeed"]
-    if interval < cycle:
-        raise ValueError("攻击间隔发生变化，需要重新计算动作变速")
+    raw_step = int(dt*ONE)
+    timing,_ = baked_attack_timing(period,raw_step,cycle,key,attack["_maxAnimScale"])
     result=dict(birth_ticks=fixed_wait_frames(Fraction(born)/Fraction(dt)),
                 begin_ticks=fixed_wait_frames(Fraction(begin)/Fraction(dt)),
-                interval_ticks=fixed_wait_frames(Fraction(interval)/Fraction(dt)),
-                ticks_to_key=baked_key_sample(key,1,dt)[0], attack_event_seconds=key,
+                interval_ticks=timing.repeat_frames(raw_step),
+                ticks_to_key=timing.hit_delay, attack_event_seconds=key,
                 actor_sha256=root["sha256"], skill_sha256=src["sha256"],skin_sha256=skin["source"]["sha256"])
     tables._prefab_data[cache]=result
     return result

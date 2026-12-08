@@ -19,6 +19,7 @@ from .sbell_snow import run_s2_snow_outward
 from .skill_recovery import RecoveryTimer, deploy_skill
 from .stage_channel import prepare_channel
 from .stage_receivers import StageReceivers
+from .deployment import redeploy_frames
 from .stage_deployment import DeploymentField
 from .volley_damage import _raw_f32
 
@@ -376,7 +377,8 @@ def _stage(tables,request,releases):
                         if not owner.alive:
                             field.occupied.discard((owner.place["row"],owner.place["col"]))
                             field.free_slots+=field.initial["cards"][SNOW]["slots"]
-                            field.available_after[SNOW]=f+(_raw_f32(card["panel_attributes"]["respawnTime"])+owner.step-1)//owner.step
+                            cd = _raw_f32(card["panel_attributes"]["respawnTime"])
+                            field.available_after[SNOW] = f + redeploy_frames(cd, owner.step)
             if owner.alive:
                 owner.tick(f)
         for a in actions.get(f,()):
@@ -402,7 +404,8 @@ def _stage(tables,request,releases):
             elif kind=="withdraw" and owner and owner.alive:
                 field.occupied.discard((owner.place["row"],owner.place["col"]))
                 field.free_slots+=field.initial["cards"][SNOW]["slots"]
-                field.available_after[SNOW]=f+(_raw_f32(card["panel_attributes"]["respawnTime"])+owner.step-1)//owner.step
+                cd = _raw_f32(card["panel_attributes"]["respawnTime"])
+                field.available_after[SNOW] = f + redeploy_frames(cd, owner.step)
                 field.dp=min(field.cap,field.dp+min(field.initial["cards"][SNOW]["cost"],paid//2))
                 owner.remove(f,"withdraw")
         if field.order=="input_before_cost":

@@ -1,0 +1,216 @@
+"""同一普通关卡中分别调度术师的技力、攻击、弹道和玩家输入。"""
+from collections import defaultdict
+from math import dist
+from .baked_mount import single
+
+from .caster_catalog import AMIYA, HAZE, IRIS, PURGATORY, resolve_caster_loadout
+from .input_readiness import stage_readiness
+from .iris_haze_stage import Haze, Iris
+from .purgatory_amiya_stage import Amiya, Purgatory
+from .ranged_operator_battle import RangedOperatorBattle
+from .volley_damage import _raw_f32
+
+
+ACTORS = {IRIS: Iris, HAZE: Haze, PURGATORY: Purgatory, AMIYA: Amiya}
+
+
+class OrdinaryCasterSquad(RangedOperatorBattle):
+    def __init__(self, tables, request, releases):
+        picks = {p["operator_id"]: p for p in request["squad"] if p["operator_id"] in ACTORS}
+        self.uid = next((a["operator_id"] for a in request["actions"] if a["operator_id"] in picks
+                         and a.get("kind", "deploy") == "deploy"), next(iter(picks)))
+        super().__init__(tables, request, releases)
+        self.actors = {}
+        for uid, pick in picks.items():
+            params = {k: pick[k] for k in ("skill", "module", "module_level", "skill_level", "elite", "level", "potential")}
+            card = self.card if uid == self.uid else resolve_caster_loadout(tables, uid, **params)
+            self.actors[uid] = ACTORS[uid](self, card)
+        self.action_operators.update(picks)
+        self.world.sleeping = set()
+        self.external_sleep = defaultdict(list)
+        self.external_until = {}
+        for span in request.get("enemy_target_flags", ()):
+            if span["flag"] == "SLEEPING":
+                key = span["target"]
+                first = max(self.world.births[key]["frame"], span["start_frame"])
+                if first <= span["end_frame"]:
+                    self.external_sleep[first].append((key, span["end_frame"]+1))
+
+    def cancel_pending(self, uid):
+        self.pending[:] = [s for s in self.pending if s["source"] != uid]
+
+    def external_sp_gauge(self, frame, uid):
+        actor = self.actors.get(uid)
+        if actor and actor.generation is not None:
+            return actor.sp, frame < actor.recover
+        return super().external_sp_gauge(frame, uid)
+
+    def owns_sp_gauge(self, uid):
+        return uid in self.actors
+
+    def leave_actor(self, uid):
+        self.cancel_pending(uid)
+        self.actors[uid].generation = None
+
+    def clear_owner(self):
+        self.leave_actor(self.uid)
+        self.generation = None
+
+    def sync_cards(self, frame):
+        super().sync_cards(frame)
+        for uid, actor in self.actors.items():
+            place = self.orders.placed.get(uid)
+            if place and actor.generation is None:
+                actor.deploy(frame, place)
+                if uid == self.uid:
+                    self.sp = actor.sp
+                else:
+                    self.log("deployed", frame, operator_id=uid)
+            elif not place and actor.generation is not None:
+                self.leave_actor(uid)
+        self.advance_sleep(frame)
+
+    def actions_for_frame(self, frame):
+        remaining = []
+        self.before_coroutines = []
+        for action in super().actions_for_frame(frame):
+            phase = action.get("phase")
+            if action.get("kind") != "skill" or phase not in ("input", "before_coroutines"):
+                remaining.append(action)
+            elif phase == "input":
+                self.player_action(frame, action)
+            else:
+                self.before_coroutines.append(action)
+        return remaining
+
+    def player_action(self, frame, action):
+        uid = action["operator_id"]
+        actor = self.actors[uid]
+        if actor.generation is None:
+            return
+        if action.get("kind") == "skill":
+            trace = stage_readiness.get()
+            early = action.get("phase") in ("input", "before_coroutines")
+            observing = trace and (uid != self.uid or early) and uid in trace.skills
+            if observing:
+                trace.record(frame, uid, "skill", uid, "sp_ready_since")
+            actor.button(frame, action)
+            if observing:
+                trace.observe(uid, frame, actor.sp.points >= actor.sp.cost)
+        elif action.get("kind") == "withdraw":
+            if uid == self.uid:
+                self.withdraw(frame)
+            else:
+                self.orders.leave(frame, uid, manual=True)
+                self.leave_actor(uid)
+                if self.world.incoming:
+                    self.world.incoming.withdraw(uid)
+                self.log("withdraw", frame, operator_id=uid)
+
+    def sleep(self, frame, key, end):
+        self.world.sleeping.add(key)
+        if key in self.world.positions[frame]:
+            self.control(key, frame)
+        if self.world.incoming and key in self.world.incoming.enemies:
+            receiver = self.world.incoming.enemies[key]
+            receiver.update(shot=None, sleep_until=max(receiver.get("sleep_until",-1), end-1))
+
+    def advance_sleep(self, frame):
+        iris = self.actors.get(IRIS)
+        for key, end in self.external_sleep.get(frame, ()):
+            self.external_until[key] = max(end, self.external_until.get(key, 0))
+            self.sleep(frame, key, self.external_until[key])
+        self.waking = []
+        for key in sorted(self.world.sleeping, key=lambda k: self.world.births[k]["order"]):
+            if iris and key in iris.dreams:
+                end, generation = iris.dreams[key]
+                if frame >= end or not self.alive(key):
+                    del iris.dreams[key]
+                    if self.alive(key):
+                        self.waking.append((key, generation))
+            if (not iris or key not in iris.dreams) and frame >= self.external_until.get(key, 0):
+                self.world.sleeping.remove(key)
+                if self.alive(key):
+                    self.log("sleep_end", frame, target=key)
+
+    def movement(self, key, frame):
+        return key in self.world.sleeping, False, 0
+
+    def unblockable(self, key, frame):
+        return key in self.world.sleeping
+
+    def release_pending(self, frame, shot):
+        if shot["source"] == PURGATORY:
+            self.actors[PURGATORY].release(frame, shot)
+        else:
+            super().release_pending(frame, shot)
+
+    def launch_projectile(self, frame, shot, row):
+        actor = self.actors[shot["source"]]
+        shot["power"] = actor.power
+        if shot["packet"] == "amiya_basic":
+            return actor.launch_normal(frame, shot, row)
+        if shot["packet"] == "chimera":
+            return super().launch_projectile(frame, shot, row, mount=6, field="specialPoint1")
+        super().launch_projectile(frame, shot, row)
+        if shot["packet"] == "primary":
+            iris = self.actors[IRIS]
+            fields = {5:"specialPoint0", 6:"specialPoint1", 8:"specialPoint2", 9:"specialPoint3"}
+            for mount in iris.charge["_mountPointForProjectiles"][:iris.stored]:
+                bolt = dict(shot, packet="stored", projectile=iris.charge["_projectileKey"], power=iris.stored_power)
+                super().launch_projectile(frame, bolt, row, mount=mount, field=fields[mount])
+            iris.stored = 0
+
+    def advance_projectile(self, frame, shot, dest):
+        if shot["motion"] != "AmiyaDefaultMovement":
+            return super().advance_projectile(frame, shot, dest)
+        pos = shot["position"]
+        if frame <= shot["trace_frame"]:
+            return pos, False
+        remaining = shot["remaining"]
+        if remaining <= self.dt or dist(pos, dest) <= .1:
+            return dest, True
+        ratio = single(self.dt/remaining)
+        shot["remaining"] = single(remaining-self.dt)
+        return tuple(single(a+single((d-a)*ratio)) for a,d in zip(pos,dest)), False
+
+    def magic(self, frame, uid, key, attack, kind, *, penetration=0, damage_type="arts", **data):
+        if not self.alive(key) or key in self.world.sleeping or self.invincible(key, frame):
+            return
+        state = self.states[key]
+        resistance = _raw_f32(self.world.stats[key]["res"])+state.res_add
+        hit = state.receive_ordinary(frame, source=uid, damage_type=damage_type, attack_q32=attack,
+                                     mitigation_q32=resistance, fixed_res_penetration_q32=penetration)
+        effective = max(0, state.effective_resistance(resistance)-penetration)
+        self.log(kind, frame, source=uid, target=key, attack_q32=attack, damage_type=damage_type,
+                 damage_q32=hit["damage_q32"], hp_after_q32=state.hp,
+                 **({"effective_res_q32":effective} if damage_type=="arts" else {}), **data)
+        return hit
+
+    def impact(self, frame, row, shot):
+        if row["id"] not in self.world.sleeping:
+            self.actors[shot["source"]].hit(frame, row["id"], shot)
+
+    def tick(self, frame):
+        # All expiring buffs have detached. Sample each collision after controlled routes have advanced.
+        if self.waking and IRIS in self.orders.placed:
+            iris = self.actors[IRIS]
+            centers = {key:self.world.positions[frame][key] for key, gen in self.waking
+                       if iris.generation == gen and key in self.world.active[frame] and self.alive(key)}
+            for key in sorted(centers, key=lambda k:self.world.births[k]["order"]):
+                if len(centers) > 1:
+                    self.world.note_mount(key, frame, "simultaneous_sleep_expiry_before_iris_burst_contacts")
+                iris.wake(frame, key, centers[key])
+        for uid, actor in self.actors.items():
+            if actor.generation is not None and uid not in self.orders.placed:
+                self.leave_actor(uid)
+            if actor.generation is None or frame <= actor.generation:
+                continue
+            actor.sp.advance(self.step, stopped=frame < actor.recover)
+            actor.tick(frame)
+            trace = stage_readiness.get()
+            if trace and uid != self.uid and uid in trace.skills:
+                trace.observe(uid, frame, actor.sp.points >= actor.sp.cost)
+        for action in self.before_coroutines:
+            self.player_action(frame, action)
+        self.bolts(frame)

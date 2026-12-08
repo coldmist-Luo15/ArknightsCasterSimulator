@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from arkengine.enemy_motion import apply_walking_stun
 from arkengine.opening_replay import _motion_profiles, _instance_motion_events
-from arkengine.opening_scene import PinnedTables, bundle_environment, load_opening_scene
+from arkengine.opening_scene import PackageTables, bundle_environment, load_opening_scene
 from arkengine.opening_spawns import first_wave_schedule
 from arkengine.skill_assets import _script_classes
 from arkengine.target_priority import remaining_route_priority
@@ -79,7 +79,7 @@ def verify():
                                 ((tag&0x1fffffff)>>1,))
     if tag>>29 != 3 or target != "FilterUtil._Filter_HatredDes":
         raise ValueError("过滤器委托不符")
-    tables = PinnedTables()
+    tables = PackageTables()
     route_cases = verify_route_cases(tables)
     key = "char_4046_ebnhlz"
     configs = {mode: tables._component_fields("characters",key,

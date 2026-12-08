@@ -2,6 +2,8 @@
 from collections import defaultdict
 from copy import deepcopy
 from .natural_cost import NaturalCostClock
+from .caster_catalog import PURGATORY
+from .purgatory_sp import PurgatoryAura, credit_sp
 
 from .deployment import ManualDeploymentProtection
 from .attack_range import RangeContacts
@@ -401,7 +403,11 @@ def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_re
     from .caster_catalog import stage_loadout
     has_aphris=combat_clock and any(p.get("operator_id")=="char_4229_aphris" for p in request["squad"])
     for pick in request["squad"]:
-        pick = stage_loadout(tables,pick)
+        # A position-only ally already has a resolved card and no active skill to load.
+        position_only = (combat_clock and pick.get("skill") is None and
+                         {"operator_id", "elite", "level", "potential", "skill", "module", "module_level"} <= pick.keys())
+        if not position_only:
+            pick = stage_loadout(tables,pick)
         key = pick["operator_id"]
         if key in cards:
             raise ValueError(f"编队中重复的干员 {key}")
@@ -628,6 +634,20 @@ def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_re
     deployed = None
     placements = {}
     recoveries = {}
+    purgatory = PurgatoryAura.from_squad(tables, cards.values()) if track_sp else None
+    def grant_deployment_sp(uid, amount, reason):
+        recovery = recoveries.get(uid)
+        if recovery is None or recovery.finished:
+            return
+        row = credit_sp(recovery.state, amount, recovery.recovery_stopped)
+        fields = dict(source=PURGATORY, target=uid, requested=amount, reason=reason, **row)
+        recovery.report.setdefault("deployment_credits", []).append(dict(frame=loop.frame, **fields))
+        loop.emit("purgatory_sp", **fields)
+        if row["sp_before"] < recovery.state.cost <= row["sp_after"]:
+            recovery.report["ready_frames"].append(loop.frame)
+            if recovery.report["first_ready_frame"] is None:
+                recovery.report["first_ready_frame"] = loop.frame
+            loop.emit("skill_sp_ready", operator_id=uid, skill_id=recovery.report["skill_id"])
     ranges = {}
     if track_sp:
         report["skill_points"] = dict(status="not_deployed")
@@ -766,6 +786,8 @@ def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_re
                         row_sp["rng_scope"]="isolated_Lin_eligible_hits_in_dispatch_order"
                 recoveries[key] = recovery
                 report["skill_points_by_operator"][key] = row_sp
+                if purgatory:
+                    purgatory.update(placements, grant_deployment_sp)
                 if "char_213_mostma" in placements:
                     from .mostima_aura import MOSTIMA, apply_to_live_team
                     apply_to_live_team(tables,cards[MOSTIMA],recoveries,loop.frame,active=True)

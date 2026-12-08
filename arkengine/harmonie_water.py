@@ -1,12 +1,11 @@
 """Harmonie's storage, ordinary attacks and S2 water on ground waves."""
 from math import hypot
 
-from .animation_assets import read_spine_events
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .blocking import StationaryBlockSearch
 from .caster_cast import run_committed_cast
-from .caster_first_spell import attack_key_clock
+from .animated_attack_clock import attack_interval, projectile_timing, timed_attack
 from .caster_prefabs import _prefab, caster_prefab_evidence
 from .caster_start import resolve_cast_start
 from .damage import HP_EPSILON, ordinary_arts_hit
@@ -20,7 +19,6 @@ from .lin_output_aura import trigger_contact
 from .marcil_deploy import _birth
 from .mystic_projectiles import _ordinary_mover
 from .mystic_timing import fixed_wait_frames
-from .opening_scene import bundle_environment
 from .phalanx_wave import resume_move_leg
 from .projectile_scene import projectile_profiles
 from .ranged_stage import prepare_ranged_stage
@@ -85,18 +83,18 @@ def _read_combat_clip(tables,key):
     skeleton=next((c["fields"].get("skeletonDataAsset") for c in parts if c["id"]==view["_skeleton"]["m_PathID"]),None)
     if not skeleton or not skeleton["m_FileID"]:
         return None
-    raw,_=tables.verified_bundle(enemy["source"]["member"])
-    root=bundle_environment(raw).container[enemy["source"]["container"]].deref()
+    assets,_= tables.battle_bundle(enemy["source"]["member"])
+    root=assets.container[enemy["source"]["container"]].deref()
     cab=root.assets_file.externals[skeleton["m_FileID"]-1].path.rsplit("/",1)[-1]
-    raw,source=tables.verified_bundle("refs/arts/enm_art_base_0.ab")
-    art=next((obj for obj in bundle_environment(raw).objects if obj.assets_file.name==cab and obj.path_id==skeleton["m_PathID"]),None)
+    assets,source= tables.battle_bundle("refs/arts/enm_art_base_0.ab")
+    art=next((obj for obj in assets.objects if obj.assets_file.name==cab and obj.path_id==skeleton["m_PathID"]),None)
     if art is None:
         return None
     ref=art.read_typetree()["skeletonJSON"]
     if ref["m_FileID"]:
         return None
     binary=art.assets_file.objects[ref["m_PathID"]].read_typetree()["m_Script"]
-    clip=next((c for c in read_spine_events(binary)["animations"] if c["name"]==binding["animName"]),None)
+    clip=next((c for c in tables.spine_events(binary)["animations"] if c["name"]==binding["animName"]),None)
     if clip:
         tables.source["water_combat_clip"]=source
         return single(clip["duration"]/binding["speed"])
@@ -124,10 +122,15 @@ class WaterAttacks:
         capacity=profile["storage_capacity"]
         if not stored<=capacity<=len(mounts):
             raise ValueError("储能超过技能的可用发射挂点")
-        interval=single((profile["base_attack_seconds"] if active else card["panel_attributes"]["baseAttackTime"])*100/profile["attack_speed"])
-        cycle=fixed_wait_frames(single(interval/dt))
-        shot=ranged_shot_release(tables,evidence,attack,attack_frame=0,attack_interval=interval,facing=facing)
-        charge_wait,_=attack_key_clock(tables,evidence,facing,charge_key,interval)
+        base=profile["base_attack_seconds"] if active else card["panel_attributes"]["baseAttackTime"]
+        speed=profile["attack_speed"]
+        period=attack_interval(base,speed)
+        step=int(dt*ONE)
+        shot=ranged_shot_release(tables,evidence,attack,attack_frame=0,attack_interval=period/ONE,facing=facing)
+        cycle=projectile_timing(shot,period,step).repeat_frames(step)
+        charge_timing=timed_attack(tables,evidence,facing,charge_key,base,speed,step)
+        self.charge_cycle=charge_timing.repeat_frames(step)
+        charge_wait=charge_timing.hit_delay
         self.tables,self.place,self.facing=tables,place,facing
         self.cells,self.dt,self.events=cells,dt,events
         self.keys,self.mount_fields=keys,mount_fields
@@ -172,7 +175,7 @@ class WaterAttacks:
                                         mode="skill" if self.active else "default"))
                 if target is not None and enemies[target]["position"][1]!=self.place["col"]:
                     self.face_sign=1 if enemies[target]["position"][1]>self.place["col"] else -1
-                self.search+=self.cycle
+                self.search+=self.cycle if target is not None else self.charge_cycle
                 self.awake_until=self.search
             else:
                 self.search+=3

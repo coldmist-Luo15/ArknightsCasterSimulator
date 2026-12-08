@@ -1,6 +1,7 @@
 """Logos S1 execution aura and S3 projectile mode on the native stage clock."""
 from collections import Counter
 
+from .animated_attack_clock import RangedAttackClock
 from .attack_range import circle_in_range,range_cells
 from .baked_mount import single
 from .caster_cast import run_committed_cast
@@ -57,9 +58,7 @@ def _simulate(tables,request,releases):
     stats=card["panel_attributes"]
     attack=_raw_f32(stats["atk"])
     boosted=mul(attack,ONE+_raw_f32(board["atk"]))
-    interval=single(single(stats["baseAttackTime"])*100/single(stats["attackSpeed"]))
-    period=fixed_wait_frames(single(interval/dt))
-    clocks={action:attack_key_clock(tables,ev,face,action,interval) for action in ("Attack","Attack_2",skill_anim)}
+    attack_clock = RangedAttackClock(tables, ev, stats["baseAttackTime"])
     spells={r["fields"]["_projectileKey"] for r in parts if r["path"] in ("Modes/Default/Body/Attack",f"Modes/S{slot}/Body/Attack")
             and r["script"]=="RangedAttack"}
     spell_profiles={}
@@ -308,10 +307,11 @@ def _simulate(tables,request,releases):
                         sign=1 if target["col"]>deploy["col"] else -1
                 action=skill_anim if active else ("Attack","Attack_2")[attack_index%2]
                 attack_index+=not active
-                delay,clock=clocks[action]
-                pending=frame+delay,chosen,clock,skill if active else normal,sign
-                search=frame+period
-                logs.append(dict(kind="attack_start",frame=frame,targets=chosen,release_frame=frame+delay,action=action))
+                attack_timing, clock = attack_clock.animation(face, action, stats["attackSpeed"])
+                release = frame + attack_timing.hit_delay
+                pending=release,chosen,clock,skill if active else normal,sign
+                search=frame+attack_timing.repeat_frames(attack_clock.step)
+                logs.append(dict(kind="attack_start",frame=frame,targets=chosen,release_frame=release,action=action))
         if pending and pending[0]==frame:
             _,chosen,clock,ability,face_sign=pending
             pending=None

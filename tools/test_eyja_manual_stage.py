@@ -15,6 +15,17 @@ class EyjaManualStage(unittest.TestCase):
         path=Path(__file__).resolve().parents[1]/"examples"/name
         return run_caster_stage(self.tables,json.loads(path.read_bytes()))
 
+    def test_ordinary_attack_waits_for_cooldown_after_its_animation(self):
+        path = Path(__file__).resolve().parents[1] / "examples/1-9-eyja-s3.json"
+        request = json.loads(path.read_bytes())
+        request["actions"] = request["actions"][:1]
+        request["end_frame"] = 625
+        events = run_caster_stage(self.tables, request)["events"]
+        attacks = [e for e in events if e["kind"] == "ordinary_attack"]
+        self.assertEqual([(e["frame"], e["target"]) for e in attacks],
+                         [(555, "w0-f0-a0-n0"), (604, "w0-f0-a0-n0")])
+        self.assertEqual([e["frame"] for e in events if e["kind"] == "projectile_release"], [576, 625])
+
     def test_volcano_researches_after_the_previous_projectile_kills_its_lock(self):
         result=self.sample("1-9-eyja-s3.json")
         self.assertEqual([(e["kind"],e["frame"]) for e in result["events"][2:]],[
@@ -86,7 +97,7 @@ class EyjaManualStage(unittest.TestCase):
         self.assertEqual([e["frame"] for e in result["events"] if e["kind"] == "volcano_mode_ended"], [942])
         self.assertEqual([(e["frame"], e["damage_q32"], e["hp_q32"]) for e in result["events"]
                           if e["kind"] == "ordinary_hit"],
-                         [(1204, 4404402945201, 2682293093199), (1252, 4404402945201, 0)])
+                         [(1204, 4404402945201, 2682293093199), (1253, 4404402945201, 0)])
 
     def test_redeployment_rerolls_and_preserves_the_stage_clock(self):
         request=json.loads((Path(__file__).resolve().parents[1]/"examples/1-9-eyja-s3.json").read_bytes())

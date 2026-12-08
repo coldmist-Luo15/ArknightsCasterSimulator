@@ -1,0 +1,12 @@
+{
+  "stage_id": "main_01-09",
+  "squad": [{"operator": "莫菲丝", "skill": 3, "module": "SOC-X", "module_level": 3}],
+  "clock": {"fragment_start_frame": 950, "cost_input_order": "cost_before_input", "spawn_schedule": "native_wave"},
+  "movement": {"first_born_tick_delay_frames": 1},
+  "battle_random_seed": 0,
+  "actions": [
+    {"frame": 365, "operator_id": "char_4152_morphs", "row": 2, "col": 6, "direction": "LEFT"},
+    {"frame": 990, "operator_id": "char_4152_morphs", "kind": "skill"},
+    {"frame": 3500, "operator_id": "char_4152_morphs", "kind": "skill"}
+  ]
+}

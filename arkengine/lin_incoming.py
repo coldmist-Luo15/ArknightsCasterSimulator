@@ -2,7 +2,6 @@
 from collections import defaultdict
 from math import floor,hypot
 
-from .animation_assets import read_spine_events
 from .baked_mount import baked_position,mount_parents,transform_point
 from .bombardier_attack import _operator_hit_offset
 from .caster_prefabs import _prefab
@@ -10,7 +9,6 @@ from .damage import HP_EPSILON,ordinary_physical_hit,ordinary_arts_hit
 from .fixed import ONE,mul
 from .mystic_cycle import baked_key_sample
 from .mystic_timing import fixed_wait_frames
-from .opening_scene import bundle_environment
 from .projectile_scene import projectile_profiles,stage_tile_positions
 from .skill_recovery import READY_EPSILON
 from .stage_channel import COCKTAIL_THROWER,UnsupportedChannelScene
@@ -26,10 +24,11 @@ def ordinary_ranged(scene,key):
     return prefab in CROSSBOWS|{COCKTAIL_THROWER,"enemy_1011_wizard","enemy_1011_wizard_2","enemy_1019_jshoot","enemy_1023_jmage"}
 
 
-def _ranged_attack(tables,unit,enemy):
+def _ranged_attack(tables,unit,enemy, *, attack_path=None):
     prefab=unit["prefabKey"]["m_value"] or enemy
     asset=_prefab(tables,"enemies",prefab)
-    attack,=(c["fields"] for c in asset["components"] if c["script"]=="RangedAttack")
+    attack,=(c["fields"] for c in asset["components"] if c["script"]=="RangedAttack"
+             and (attack_path is None or c["path"]==attack_path))
     animator,=(c["fields"] for c in asset["components"] if c["script"]=="SingleSpineAnimator")
     clip=next(a for a in animator["_animations"] if a["animKey"]==attack["_animKey"])
     bake=tables.read(f"bakemuzzledata/enemy/{prefab}.json")["bakedAnimDatas"]["Default"]
@@ -40,8 +39,8 @@ def _ranged_attack(tables,unit,enemy):
     attrs=unit["attributes"]
     interval=_raw_f32(attrs["baseAttackTime"]["m_value"]*100/attrs["attackSpeed"]["m_value"])
     source=asset["source"]
-    raw,_=tables.verified_bundle(source["member"])
-    root=bundle_environment(raw).container[source["container"]].deref()
+    assets,_= tables.battle_bundle(source["member"])
+    root=assets.container[source["container"]].deref()
     objects=root.assets_file.objects
     mount=objects[animator["_muzzleTransform"]["m_PathID"]].read_typetree()
     parents=mount_parents(objects,mount,root.path_id)[:-1]
@@ -72,11 +71,11 @@ def _cocktail_assets(tables,asset,objects,prefab,clip,event,shot):
     pointer=skeleton["fields"]["skeletonDataAsset"]
     owner=objects[skeleton["id"]]
     external=owner.assets_file.externals[pointer["m_FileID"]-1].path.rsplit("/",1)[-1]
-    raw,source=tables.verified_bundle("refs/arts/enm_art_base_0.ab")
-    data,=(o for o in bundle_environment(raw).objects if o.path_id==pointer["m_PathID"] and o.assets_file.name==external)
+    assets,source= tables.battle_bundle("refs/arts/enm_art_base_0.ab")
+    data,=(o for o in assets.objects if o.path_id==pointer["m_PathID"] and o.assets_file.name==external)
     ref=data.read_typetree()["skeletonJSON"]
     text=data.assets_file.objects[ref["m_PathID"]].read_typetree()
-    decoded=read_spine_events(text["m_Script"])
+    decoded=tables.spine_events(text["m_Script"])
     native_clip,=(a for a in decoded["animations"] if a["name"]==clip["animName"])
     if (not pointer["m_FileID"] or ref["m_FileID"] or text["m_Name"]!=prefab+".skel"
             or [e["name"] for e in native_clip["events"]]!=event["events"]

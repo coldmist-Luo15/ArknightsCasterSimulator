@@ -1,4 +1,5 @@
 """Ho'olheyak's independent directional tornadoes, aura receivers and levitation."""
+from .animated_attack_clock import attack_interval
 from .attack_range import circle_in_range
 from .baked_mount import single
 from .caster_equipment_traits import _trait_values
@@ -39,12 +40,15 @@ class HoolheyakBattle(RangedOperatorBattle):
         for event in request.get("silence_checks_after_objects",()):
             self.probes.setdefault(event["frame"],[]).append(event)
 
+    def sp_locked(self, frame):
+        return self.mode is not None
+
     def deploy(self,frame,place):
         super().deploy(frame,place)
         self.base_cells=self.cells
         self.mode=self.expiry=None
         self.heading=dict(UP=(1,0),DOWN=(-1,0),LEFT=(0,-1),RIGHT=(0,1))[place["direction"]]
-        _,self.mounts,self.pre,self.interval,self.life,self.mover,self.curve=_profile(self.tables,self.card,self.ev,self.view)
+        _,self.mounts,self.pre,self.repeat,self.life,self.mover,self.curve=_profile(self.tables,self.card,self.ev,self.view)
         self.auras(frame,False)
 
     def auras(self,frame,active):
@@ -133,11 +137,11 @@ class HoolheyakBattle(RangedOperatorBattle):
             self.volley+=1
             emission=frame+self.ticks(self.pre)
             self.emissions[emission]=self.volley
-            self.next_attack=frame+self.ticks(self.interval)
+            self.next_attack=frame+self.repeat
             self.log("tornado_attack",frame,volley=self.volley,parallel_ability_frame=emission-1)
         else:
             target=self.world.select(rows,frame)
-            self.release_attack(frame,target,self.ordinary,single(self.panel["baseAttackTime"]*100/self.panel["attackSpeed"]))
+            self.release_attack(frame,target,self.ordinary,attack_interval(self.panel["baseAttackTime"],self.panel["attackSpeed"]))
             self.log("ordinary_attack_start",frame,target=target["id"])
 
     def strike(self,frame,row,shot,scale,effect):

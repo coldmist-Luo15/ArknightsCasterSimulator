@@ -1,39 +1,17 @@
 """Bind ordinary manual skill components to scripts in the matching Android player."""
-from collections import defaultdict
-import hashlib
 import json
-import zipfile
 
 from .animation_assets import read_skin_actions
 from .module_effects import equipped_phase, talent_rows
 from .opening_cards import _unlocked
-from .opening_scene import bundle_environment,load_unity_data
+from .opening_scene import PinnedTables
 
 
-SCRIPT_ASSET_SHA256 = "3a9143ed23de6c0101d81c34540076bec1001b79fb944d8186f4122a18f68f91"
+SCRIPT_ASSET_SHA256 = PinnedTables.script_asset_sha256
 
 
 def _script_classes(tables):
-    key = "player_script_classes"
-    if key in tables._cache:
-        return tables._cache[key]
-    path = tables.root.parent / "2026-11-18-core-cn2791/client.apk"
-    if not path.is_file():
-        path = path.with_name("runtime-members.zip")
-    prefix = "assets/bin/Data/globalgamemanagers.assets.split"
-    with zipfile.ZipFile(path) as apk:
-        raw = b"".join(apk.read(prefix + str(i)) for i in range(9))
-    if hashlib.sha256(raw).hexdigest() != SCRIPT_ASSET_SHA256:
-        raise ValueError("V079 MonoScript 资源哈希不符")
-    classes = defaultdict(list)
-    for obj in load_unity_data(raw).objects:
-        if obj.type.name == "MonoScript":
-            row = obj.read_typetree()
-            digest = bytes(row["m_PropertiesHash"][f"bytes[{i}]"] for i in range(16)).hex()
-            classes[digest].append(dict(assembly=row["m_AssemblyName"], namespace=row["m_Namespace"],
-                                        name=row["m_ClassName"], path_id=obj.path_id))
-    tables._cache[key] = classes
-    return classes
+    return tables.script_classes()
 
 
 def suspendable_buff(tables, prefab):
@@ -43,8 +21,7 @@ def suspendable_buff(tables, prefab):
     if key in tables._prefab_data:
         result, source = tables._prefab_data[key]
     else:
-        raw, source = tables.verified_bundle(release)
-        env = bundle_environment(raw)
+        env, source = tables.battle_bundle(release)
         path = f"dyn/battle/prefabs/[uc]skills/{prefab}.prefab"
         root = env.container[path].deref()
         scripts = _script_classes(tables)
@@ -171,8 +148,8 @@ def lin_hit_talent(tables, card):
     (buff,) = binding["_buffs"]
     cache = "lin_hit_talent_template"
     if cache not in tables._prefab_data:
-        raw, source = tables.verified_bundle("config/buff_template_holder.ab")
-        holder, = [o for o in bundle_environment(raw).objects if o.type.name == "MonoBehaviour"]
+        assets, source = tables.battle_bundle("config/buff_template_holder.ab")
+        holder, = [o for o in assets.objects if o.type.name == "MonoBehaviour"]
         templates = {t["templateKey"]: t for t in holder.read_typetree()["_templates"]}
         event, = templates[buff["templateKey"]]["eventToActions"]["_items"]
         nodes = json.loads(event["value"]["SerializedState"])

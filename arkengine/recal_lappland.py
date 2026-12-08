@@ -1,4 +1,5 @@
 """Lappland the Decadenza S1. Run existing ordinary funnels and remote units on the shared board."""
+from .animated_attack_clock import attack_interval
 from .caster_cast import run_committed_cast
 from .caster_drone_chain_mystic import LAPPLAND, _drone, _lappland_weighted_target
 from .caster_model import _assets
@@ -56,9 +57,8 @@ class LapplandCombat(LapplandAttacks):
         return k in self.battle.live
 
     def interval(self):
-        base=self.stats["attackSpeed"]
-        speed=base+self.talents[1].get("attack_speed",0)+(self.module_speed if self.module_started else 0)
-        return _raw_f32(self.stats["baseAttackTime"]*100/max(10,speed*self.battle.attack_speed(self.actor)/base))
+        bonus=self.talents[1].get("attack_speed",0)+(self.module_speed if self.module_started else 0)
+        return attack_interval(self.stats["baseAttackTime"],self.battle.attack_speed(self.actor,bonus))
 
     def damage(self,frame,key,scale,kind,active):
         target=self.battle.live.get(key)

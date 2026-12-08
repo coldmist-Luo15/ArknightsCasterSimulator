@@ -21,10 +21,10 @@ class MostimaControlTests(unittest.TestCase):
         cls.sample = json.loads((Path(__file__).resolve().parents[1]/"examples/S3-6-mostima-s2-y.json").read_bytes())
 
     def replay(self,*controls):
-        return run_caster_stage(self.tables,dict(self.sample,scene_model="caster_combat",owner_channel_events=list(controls)))
+        return run_caster_stage(self.tables,dict(self.sample,owner_channel_events=list(controls)))
 
     def test_completed_channel_returns_to_primary_centered_splash(self):
-        request = dict(self.sample, end_frame=1910, scene_model="caster_combat",
+        request = dict(self.sample, end_frame=1910,
                        clock=dict(self.sample["clock"], fragment_start_frame=1000))
         result = run_caster_stage(self.tables, request)
         self.assertEqual((result["status"], result["through_frame"]), ("channel_finished", 1910))
@@ -37,7 +37,7 @@ class MostimaControlTests(unittest.TestCase):
         from arkengine.opening_scene import load_opening_scene
 
         tables=PinnedTables()
-        request=dict(self.sample,scene_model="caster_combat",clock=dict(self.sample["clock"],fragment_start_frame=1279))
+        request=dict(self.sample,clock=dict(self.sample["clock"],fragment_start_frame=1279))
         level=load_opening_scene(tables=tables,stage_id=request["stage_id"]).level
         actions=level["waves"][0]["fragments"][0]["actions"]
         actions[1:]=[]
@@ -57,7 +57,7 @@ class MostimaControlTests(unittest.TestCase):
 
     def test_stage_channel_cancels_an_unreleased_attack_and_resumes_after_control(self):
         deploy, press = self.sample["actions"]
-        base = dict(self.sample, scene_model="caster_combat", end_frame=1460)
+        base = dict(self.sample, end_frame=1460)
         early = run_caster_stage(self.tables, dict(base, actions=[deploy, dict(press, frame=1390)]))
         late = run_caster_stage(self.tables, dict(base, actions=[deploy, dict(press, frame=1396)]))
         stunned = run_caster_stage(self.tables, dict(base, owner_channel_events=[

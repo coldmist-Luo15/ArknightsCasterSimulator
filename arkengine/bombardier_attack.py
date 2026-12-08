@@ -6,7 +6,6 @@ from .baked_mount import baked_position, mount_parents, single, transform_point
 from .fixed import ONE, mul
 from .mystic_cycle import baked_key_sample
 from .mystic_timing import fixed_wait_frames
-from .opening_scene import bundle_environment
 from .projectile_scene import stage_tile_positions
 from .skill_recovery import READY_EPSILON
 from .trace_motion import paracurve_reach_ticks
@@ -39,8 +38,8 @@ def _gun(tables, scene, enemy):
         return None
     ref = graphic["_muzzleTransform"]
     src = tables.source["bombardier_muzzle"][enemy]
-    raw,_ = tables.verified_bundle(src["member"])
-    root = bundle_environment(raw).container[src["container"]].deref()
+    assets,_ = tables.battle_bundle(src["member"])
+    root = assets.container[src["container"]].deref()
     objects = root.assets_file.objects
     if ref["m_FileID"] or not ref["m_PathID"]:
         return None
@@ -58,8 +57,8 @@ def _gun(tables, scene, enemy):
     step = int(dt * ONE)
     cooldown_ticks = (int(interval * ONE) - READY_EPSILON + step) // step
     steps, seconds = baked_key_sample(event["eventTime"][0],1.,dt)
-    raw,_ = tables.verified_bundle("battle/prefabs/[uc]projectiles.ab")
-    projectile = bundle_environment(raw).container[f"dyn/battle/prefabs/[uc]projectiles/{cfg['_projectileKey']}.prefab"].deref()
+    assets,_ = tables.battle_bundle("battle/prefabs/[uc]projectiles.ab")
+    projectile = assets.container[f"dyn/battle/prefabs/[uc]projectiles/{cfg['_projectileKey']}.prefab"].deref()
     parts = [projectile.assets_file.objects[x["component"]["m_PathID"]].read_typetree()
              for x in projectile.read_typetree()["m_Component"]]
     mover, = [c for c in parts if "_raiseHeight" in c]

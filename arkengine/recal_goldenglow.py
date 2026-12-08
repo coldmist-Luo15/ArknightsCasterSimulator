@@ -8,6 +8,7 @@ from .caster_start import resolve_cast_start
 from .elemental_casters import _board
 from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
 from .eyja_ignition import ignition_circle_overlap
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing, timing_from_release
 from .fixed import ONE, mul
 from .goldenglow_stage import remote_funnel_profiles
 from .marcil_deploy import _birth
@@ -56,7 +57,8 @@ class GoldenglowCombat:
         self.born_end = battle.frame + _birth(battle.tables, self.card, self.ev, self.view)["born_exit_update"]
         self.poll = self.born_end + 1
         self.unblock = battle.frame+1
-        self.mode = self.restore = self.commit = self.pending = self.cooldown = None
+        self.mode = self.restore = self.commit = self.pending = None
+        self.attack_timer = AnimatedAttackClock(self.step)
         self.explosion_stacks = dict.fromkeys(self.drone_keys, 1)
         self.units, self.shots, self.blasts = [], [], []
         self.previous = None
@@ -76,30 +78,30 @@ class GoldenglowCombat:
                     tile_z=0, hp=enemy.hp/ONE, res=enemy.res, receiver_mount_rule=note)
 
     def interval(self):
-        return _divide(_raw_f32(self.stats["baseAttackTime"]),
-                       _divide(_raw_f32(self.battle.attack_speed(self.actor)),100*ONE))
+        return attack_interval(self.stats["baseAttackTime"], self.battle.attack_speed(self.actor))
 
     def search(self):
         b = self.battle
         if self.active:
-            candidates = [e for e in b.live.values() if not e.cursor.hidden]
+            candidates = [e for e in b.live.values() if b.targetable(self.actor,e)]
             target = min(candidates, key=lambda e:e.priority(), default=None)
         else:
             target = next(iter(b.targets(self.actor,self.cells)),None)
         if target is None:
             self.poll = b.frame+3
-            self.cooldown = None
+            self.attack_timer.reset()
             return
-        interval = self.interval()/ONE
+        interval = self.interval()
         if target.col != self.actor.col:
             self.sign = 1 if target.col>self.actor.col else -1
         trace = (dict(release_frame=b.frame) if self.active else
-                 ranged_shot_release(b.tables,self.ev,self.normal,attack_frame=b.frame,attack_interval=interval,
+                 ranged_shot_release(b.tables,self.ev,self.normal,attack_frame=b.frame,attack_interval=interval/ONE,
                                      facing=self.view,mode_path="Modes/Default"))
         self.pending = target, self.active, trace
-        period = fixed_wait_frames(single(interval/b.dt))
-        self.cooldown = period, trace["release_frame"]
-        self.poll = b.frame+period
+        timing = (timing_from_release(interval,self.step,0,single(interval/ONE)) if self.active
+                  else projectile_timing(trace,interval,self.step))
+        self.attack_timer.start(b.frame,timing)
+        self.poll = b.frame+timing.repeat_frames(self.step)
 
     def launch(self):
         target, boosted, trace = self.pending
@@ -161,18 +163,17 @@ class GoldenglowCombat:
         if f==self.restore:
             self.active = False
             self.units.clear()
-            self.mode = self.restore = self.pending = self.cooldown = None
+            self.mode = self.restore = self.pending = None
+            self.attack_timer.reset()
             self.poll = f+1
         rate = self.battle.sp_rate(self.actor)
         set_period(self.gauge.state,_divide(ONE,_raw_f32(rate)) if rate>0 else None,stopped=f<self.unblock)
         if f>=self.unblock:
             self.gauge.state.advance(self.step)
-        if self.cooldown and self.poll>=f:
-            old, release = self.cooldown
-            period = fixed_wait_frames(single(self.interval()/ONE/self.battle.dt))
-            if old!=period:
-                self.poll = max(release+1,f-1+((self.poll-f+1)*period+old-1)//old)
-                self.cooldown = period,release
+        if self.attack_timer.cooldown and self.poll>=f:
+            period = self.interval()
+            if self.attack_timer.cooldown.period != period:
+                self.poll = self.attack_timer.next_ready_frame(f,period)
         if f==self.poll:
             self.search()
 
@@ -230,7 +231,8 @@ class GoldenglowCombat:
         self.mode=cast["spell_frame"]
         self.restore=f+self.clock["end"]+int(self.clock["end_phase"]=="after_fixed")
         self.unblock=f+self.clock["first_recovery_tick"]
-        self.pending=self.cooldown=None
+        self.pending=None
+        self.attack_timer.reset()
         self.poll=self.mode+1
         b.skill_started(self.actor,f)
         self.log("skill_pressed",skill=3,mode_frame=self.mode,end_frame=self.restore)

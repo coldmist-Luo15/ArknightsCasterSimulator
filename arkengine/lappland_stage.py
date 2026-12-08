@@ -13,6 +13,7 @@ from .elemental_casters import _board
 from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
 from .enemy_silence import ReceiverSilence
 from .fear_navigation import StageFearRoutes
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing
 from .fixed import ONE, mul
 from .marcil_deploy import _birth
 from .module_effects import trait_board
@@ -37,6 +38,7 @@ class LapplandAttacks:
         self.start=self.place["frame"]
         self.dt=tables.fixed_timestep()
         self.step=_raw_f32(self.dt)
+        self.attack_timer=AnimatedAttackClock(self.step)
         self.stats=card["panel_attributes"]
         self.talents=[_board(card,i,str(i+1)) for i in (0,1)]
         self.trait=trait_board(tables.read("excel/character_table.json")[LAPPLAND],card["module_phase"],card)
@@ -80,10 +82,11 @@ class LapplandAttacks:
         speed=self.stats["attackSpeed"]+self.talents[1].get("attack_speed",0)
         if self.module_started:
             speed+=self.module_speed
-        return _divide(_raw_f32(self.stats["baseAttackTime"]),_divide(_raw_f32(speed),100*ONE))
+        return attack_interval(self.stats["baseAttackTime"],speed)
 
     def reset_attack(self,f):
         self.attack=None
+        self.attack_timer.reset()
         self.start_attack=f+1
 
     def alive(self,k):
@@ -119,21 +122,29 @@ class LapplandAttacks:
         if not self.world.present:
             self.attack=None
             self.start_attack=None
+            self.attack_timer.reset()
 
         world=self.world
+        if self.attack_timer.cooldown and self.start_attack is not None and frame<=self.start_attack:
+            current_period=self.interval()
+            if self.attack_timer.cooldown.period!=current_period:
+                self.start_attack=self.attack_timer.next_ready_frame(frame,current_period)
         if frame==self.start_attack:
             choice=self.routes.select(self.pool(frame,self.skill_cells if active else self.cells),frame)
             if choice is None:
+                self.attack_timer.reset()
                 self.start_attack+=3
             else:
                 if choice["col"]!=self.place["col"]:
                     self.sign=1 if choice["col"]>self.place["col"] else -1
                 ability=self.remote if active else self.normal
-                interval=self.interval()/ONE
-                shot=ranged_shot_release(self.tables,self.ev,ability,attack_frame=frame,attack_interval=interval,
+                interval=self.interval()
+                shot=ranged_shot_release(self.tables,self.ev,ability,attack_frame=frame,attack_interval=interval/ONE,
                                          facing=self.view,mode_path=f"Modes/S{self.slot}" if active else "Modes/Default")
                 self.attack=shot,choice,active
-                self.start_attack+=fixed_wait_frames(single(interval/self.dt))
+                timing=projectile_timing(shot,interval,self.step)
+                self.attack_timer.start(frame,timing)
+                self.start_attack+=timing.repeat_frames(self.step)
                 self.events.append(dict(kind="owner_attack_start",frame=frame,target=choice["id"],skill=active,
                                         release_frame=shot["release_frame"]))
         for shot in self.flights[:]:
@@ -203,7 +214,7 @@ def _simulate(tables,request,releases):
     ev=caster_prefab_evidence(tables,LAPPLAND,slot,skill_level=card["skill_level"],
                               module_id=card["module"],module_level=card["module_level"])
     rng=tables.combat_random(request.get("battle_random_seed",0))
-    map_rng=BattleRandom(request.get("map_random_seed",0))
+    map_rng=BattleRandom(request.get("map_random_seed",0), stream="map")
     routes=StageFearRoutes(tables,world,rng,map_rng)
     start=placed["frame"]
     events=[dict(kind="deployed",frame=start)]

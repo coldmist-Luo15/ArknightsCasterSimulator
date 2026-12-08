@@ -2,7 +2,6 @@
 import json
 
 from .module_effects import selected_branch
-from .opening_scene import bundle_environment
 from .skill_assets import _script_classes
 
 
@@ -60,8 +59,8 @@ def y_hit_talent(tables, prefab, projectiles):
         rule, source = tables._prefab_data[key]
         tables.source["mystic_hit_attachment"] = source
         return rule
-    raw, equip_source = tables.verified_bundle("battle/prefabs/[uc]equips.ab")
-    root = bundle_environment(raw).container[f"dyn/battle/prefabs/[uc]equips/{prefab}.prefab"].deref()
+    assets, equip_source = tables.battle_bundle("battle/prefabs/[uc]equips.ab")
+    root = assets.container[f"dyn/battle/prefabs/[uc]equips/{prefab}.prefab"].deref()
     scripts = _script_classes(tables)
     components = {}
     for ref in root.read_typetree()["m_Component"]:
@@ -101,8 +100,7 @@ def y_hit_talent(tables, prefab, projectiles):
             or not selection["enableAdvancedOptions"] or any(selection[k] for k in
                ("checkUnitType", "ignoreTargetFree", "excludeSomeAbnormalFlags", "containSomeAbnormalFlags"))):
         raise ValueError("倚音半径、施加者或接收者分支不符")
-    raw, projectile_source = tables.verified_bundle("battle/prefabs/[uc]projectiles.ab")
-    env = bundle_environment(raw)
+    env, projectile_source = tables.battle_bundle("battle/prefabs/[uc]projectiles.ab")
     controls = {}
     for projectile in projectiles:
         for suffix in ("", "_logic"):
@@ -135,8 +133,7 @@ def storage_speed_trigger(tables, card):
                     part["addOrOverrideTalentDataBundle"]["candidates"] or []))
     cache_key = ("storage_speed_trigger", prefabs)
     if cache_key not in tables._prefab_data:
-        raw, equip_src = tables.verified_bundle("battle/prefabs/[uc]equips.ab")
-        env = bundle_environment(raw)
+        env, equip_src = tables.battle_bundle("battle/prefabs/[uc]equips.ab")
         timers = set()
         for key in prefabs:
             obj = env.container[f"dyn/battle/prefabs/[uc]equips/{key}.prefab"].deref()
@@ -150,8 +147,8 @@ def storage_speed_trigger(tables, card):
         template, lifetime, interval, wait_first, first_interval = timers.pop()
         if template != "ebnhlz_e_003_trait" or lifetime != 2 or interval <= 0:
             return dict(status="unresolved", reason="unreviewed_storage_speed_timer")
-        raw, template_src = tables.verified_bundle("config/buff_template_holder.ab")
-        obj, = (o for o in bundle_environment(raw).objects if o.type.name == "MonoBehaviour")
+        assets, template_src = tables.battle_bundle("config/buff_template_holder.ab")
+        obj, = (o for o in assets.objects if o.type.name == "MonoBehaviour")
         row, = (r for r in obj.read_typetree()["_templates"] if r["templateKey"] == template)
         event, = row["eventToActions"]["_items"]
         ordinary, = json.loads(event["value"]["SerializedState"])

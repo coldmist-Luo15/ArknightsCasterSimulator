@@ -1,4 +1,4 @@
-"""从公开的 V079 数据源准备术师模拟器运行所需的本地缓存。"""
+"""检查随模拟器分发的参数，或按明确指定的版本准备取证资料。"""
 import argparse
 from hashlib import file_digest, sha1, sha256
 from io import BufferedReader, BytesIO, RawIOBase
@@ -119,13 +119,76 @@ def prepare_player(release, extracted, apk):
     install_file(manager_path, manager)
 
 
+def prepare_v080(root, apk):
+    from arkengine.v080_tables import CATALOG, CDN, COMMIT, PLAYER, SNAPSHOT, TABLE_INDEX, TIME_MANAGER, V080Tables
+
+    release, snapshot = root / PLAYER, root / SNAPSHOT
+    player = apk or release / "client.apk"
+    runtime = release / "runtime-members.zip"
+    if not player.is_file() and not runtime.is_file():
+        raise FileNotFoundError("需要国服 Android 2.8.01 官包，请用 --apk 指定已有文件")
+    if player.is_file():
+        with ZipFile(player) as package:
+            manager = package.read(MANAGER)
+            scripts = {name: package.read(name) for name in SCRIPTS}
+        if (sha256(manager).hexdigest() != TIME_MANAGER or
+                sha256(b"".join(scripts.values())).hexdigest() != V080Tables.script_asset_sha256):
+            raise ValueError("APK 时间设置或脚本与国服 Android 2.8.01 不符")
+        if player.resolve() != (release / "client.apk").resolve():
+            small = BytesIO()
+            with ZipFile(small, "w", compression=ZIP_DEFLATED) as z:
+                for key, value in {MANAGER: manager, **scripts}.items():
+                    z.writestr(key, value)
+            install_file(runtime, small.getvalue())
+    index = snapshot / "extracted/files.json"
+    if not pinned_file(index, TABLE_INDEX) or not all(
+            pinned_file(index.parent / row["path"], row["sha256"]) for row in json.loads(index.read_bytes())):
+        archive = snapshot / "source.tar.gz"
+        download_pinned(f"https://codeload.github.com/Kengxxiao/ArknightsGameData/tar.gz/{COMMIT}", archive,
+                        "ea9133ff34c7505ab64753496433d2fb8b37383c3b2037eb60b9f91dc8e4a362")
+        prefix = f"ArknightsGameData-{COMMIT}/zh_CN/"
+        rows = []
+        with tarfile.open(archive, "r|gz") as tar:
+            for obj in tar:
+                if not obj.isfile() or not obj.name.startswith(prefix):
+                    continue
+                relative = obj.name[len(prefix):]
+                if not (relative.startswith("gamedata/") or relative == "resource_manifest_idx.json"):
+                    continue
+                raw = tar.extractfile(obj).read()
+                key = "zh_CN/" + relative
+                digest = sha256(raw).hexdigest()
+                rows.append(dict(path=key, bytes=len(raw), sha256=digest))
+                if not pinned_file(index.parent / key, digest):
+                    install_file(index.parent / key, raw)
+        content = json.dumps(sorted(rows, key=lambda r: r["path"]), separators=(",", ":"), ensure_ascii=False).encode()
+        if sha256(content).hexdigest() != TABLE_INDEX:
+            raise ValueError("V080 配置文件与固定索引不符")
+        install_file(index, content)
+    download_pinned(CDN + "hot_update_list.json", release / "hot_update_list.json", CATALOG)
+    download_pinned(SPINE_URL, root / "runs/2026-11-17-H9-6-independent/spine-runtime/spine-core.js", SPINE_SHA)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--apk", type=Path, help="可选，使用已有的国服 Android 2.7.91 官包")
+    parser.add_argument("--apk", type=Path, help="使用与所选版本匹配的国服 Android 官包")
+    parser.add_argument("--version", choices=("V079", "V080"), default="V079")
+    parser.add_argument("--source-cache", action="store_true", help="为包体取证准备所选历史版本的完整源资料")
     args = parser.parse_args()
     if args.apk and not args.apk.is_file():
         parser.error(f"找不到 APK：{args.apk}")
+    if not args.apk and not args.source_cache:
+        from arkengine.opening_scene import PinnedTables
+        from arkengine.v080_tables import V080Tables
+        tables = V080Tables() if args.version == "V080" else PinnedTables()
+        from arkengine.caster_catalog import target_casters
+        print(f"{tables.data_version} 仿真参数已就绪，目录有 {len(target_casters(tables))} 名术师。")
+        return
     root = DATA_ROOT
+    if args.version == "V080":
+        prepare_v080(root, args.apk)
+        print(f"V080 数据已就绪：{root}")
+        return
     release = root / "runs/2026-11-18-core-cn2791"
     print(f"准备 V079 数据：{root}", flush=True)
     print("1/3 获取固定版本的国服配置并生成索引", flush=True)
@@ -140,7 +203,7 @@ def main():
         install_file(manifest, json.dumps(dict(source="Kengxxiao/ArknightsGameData community CN data export",
                      commit=COMMIT, version_label_in_commit=VERSION, index=dict(sha256=INDEX_SHA256),
                      asset_delivery="official_single")).encode())
-    print("准备完成。首次运行一条操作轴时会从官方服务器获取所需的资源包。")
+    print("取证数据已准备。可用 tools.export_battle_data 从已缓存的资料中导出仿真参数。")
 
 
 if __name__ == "__main__":

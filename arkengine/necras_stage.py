@@ -1,6 +1,7 @@
 """Necrass's death listeners, owned tokens and three cast paths on the stage clock."""
 from collections import defaultdict, deque
 
+from .animated_attack_clock import attack_interval, projectile_timing
 from .attack_range import circle_in_range
 from .caster_cast import _after_spell_clock, run_committed_cast
 from .caster_equipment_traits import _trait_values
@@ -27,7 +28,7 @@ class NecrasBattle(RangedOperatorBattle):
         self.module = _trait_values(self.card)
         self.low_hp = _board(self.card, 1, "2")
         self.base_atk = _raw_f32(self.panel["atk"])
-        self.interval = self.panel["baseAttackTime"]*100/self.panel["attackSpeed"]
+        self.interval = attack_interval(self.panel["baseAttackTime"], self.panel["attackSpeed"])
         self.attacks = {c["path"].split("/")[1]: c["fields"] for c in self.ev["character"]["components"]
                         if c["script"] == "RangedAttack"}
         self.dead = set()
@@ -64,6 +65,9 @@ class NecrasBattle(RangedOperatorBattle):
         self.spawn_delay = self.ticks(next(v["value"] for v in
             self.ev["templates"]["necras_t_1"]["eventToActions"]["ON_OWNER_KILLED"][1]["_succeedNodes"][1]
             ["_buff"]["blackboard"] if v["key"] == "interval"))
+
+    def sp_locked(self, frame):
+        return self.cast is not None or frame != self.generation and frame < self.resume
 
     def deploy(self, frame, place):
         super().deploy(frame, place)
@@ -407,12 +411,12 @@ class NecrasBattle(RangedOperatorBattle):
             cast.update(s3_mode=True, attack=frame+1)
         if frame == cast.get("attack"):
             shot = ranged_shot_release(self.tables, self.ev, self.attacks["S3"], attack_frame=frame,
-                                       attack_interval=self.interval, facing=self.view, mode_path="Modes/S3")
+                                       attack_interval=self.interval/ONE, facing=self.view, mode_path="Modes/S3")
             cast["release"] = shot["release_frame"]
             tail = _after_spell_clock(cast["release"]-frame, shot["clock"]["cached_duration_seconds"],
                                       self.step, same_frame_resume=True)
             cast["after_attack"] = frame+tail["end"]
-            cast["attack"] = frame+self.ticks(self.interval)
+            cast["attack"] = frame+projectile_timing(shot,self.interval,self.step).repeat_frames(self.step)
             cast["count"] += 1
         if frame == cast.get("release"):
             keys = [r["id"] for r in self.targets(frame, self.skill_cells)]

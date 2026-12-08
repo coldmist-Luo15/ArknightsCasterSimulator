@@ -4,7 +4,6 @@ from math import floor, sqrt
 from .animation_assets import read_skin_actions
 from .attack_range import RangeContacts
 from .baked_mount import baked_position, single, transform_point
-from .opening_scene import bundle_environment
 from .projectile_scene import enemy_hit_mount, projectile_profiles, stage_tile_positions
 from .trace_motion import ordinary_trace_step
 
@@ -121,16 +120,7 @@ def _release_layout(tables, profile, mode):
             return None
         clip = front["clip"]
         if tuple(attack[k] for k in facing_fields)==(1,0,0,0,0,0):
-            source=data["source"]
-            raw,_=tables.verified_bundle(source["member"])
-            root=bundle_environment(raw).container[source["container"]].deref()
-            animator=root.assets_file.objects[source["component_path_id"]]
-            if animator.serialized_type.old_type_hash.hex()=="3f542986ad873354e56cde5b742ce778":
-                switch=animator.read_typetree()["_faceSwitcher"]
-                if switch["m_FileID"]==0 and switch["m_PathID"]:
-                    controller=root.assets_file.objects[switch["m_PathID"]]
-                    if controller.serialized_type.old_type_hash.hex()=="12ef59bd4b354194ed3ce30e151da633":
-                        facing_seconds=controller.read_typetree()["_switchTime"]
+            facing_seconds=tables._prefab_data["decoded_skin", member, skin].get("switch_seconds")
     layout = dict(clip=clip, main=(attack["_projectileKey"], [attack["_mountPointType"]]),
                   stored=(storage["_projectileKey"], storage["_mountPointForProjectiles"]),
                   extra=(storage["_exProjectileKey"], storage["_exMounts"]),facing_seconds=facing_seconds)

@@ -1,11 +1,11 @@
 """Mostima's channel, time field and relative pushes on the continuous stage clock."""
 from math import floor, hypot
 
+from .animated_attack_clock import timed_attack
 from .area_caster_skills import MOSTIMA, execute_area_skill
 from .attack_range import circle_in_range, range_cells
 from .caster_modules import splash_range_module
 from .caster_cast import run_committed_cast
-from .caster_first_spell import attack_key_clock
 from .caster_prefabs import caster_prefab_evidence
 from .caster_start import resolve_cast_start
 from .continuous_ranged import prepare_continuous_ranged
@@ -33,12 +33,20 @@ def _simulate(tables,request,releases):
     card,stage,place,event,world=prepare_continuous_ranged(tables,request,MOSTIMA,releases)
     slot=card["skill"]
     dt=tables.fixed_timestep()
+    step=_raw_f32(dt)
     start,end,face=event["frame"],event["end_frame"],event["view"]
     panel=card["panel_attributes"]
     ev=caster_prefab_evidence(tables,MOSTIMA,slot,skill_level=card["skill_level"],module_id=card["module"],module_level=card["module_level"])
     board={p["key"]:p["value"] for p in ev["skill_blackboard"]}
     comps=ev["character"]["components"]
     normal=next(p["fields"] for p in comps if p["script"]=="MeleeAttack" and p["path"]=="Modes/Default/Body/Attack")
+    attacks=[normal]
+    intervals=[panel["baseAttackTime"]]
+    if slot==3:
+        attacks.append(next(p["fields"] for p in comps if p["script"]=="MeleeAttack" and p["path"]=="Modes/S2/Body/Attack"))
+        intervals.append(panel["baseAttackTime"]+board["base_attack_time"])
+    if any((a["_timeMode"], a["_maxAnimScale"], a["_resetCdStrategy"]) != (0, 1, 1) for a in attacks):
+        raise ValueError("莫斯提马攻击动画或冷却策略已改变")
     selector=next(p for p in comps if p["id"]==normal["_selector"]["m_PathID"])
     splash=next(p["fields"]["m_Radius"] for p in comps if p["path"]==selector["path"] and p["script"]=="CircleCollider2D")
     normal_grid=card["base_range"]
@@ -47,15 +55,11 @@ def _simulate(tables,request,releases):
     def layout(place,face):
         normal_area=range_cells(normal_grid,place,event["rows"],event["cols"])
         wide=range_cells(card["skill_range"] or normal_grid,place,event["rows"],event["cols"])
-        interval=panel["baseAttackTime"]*100/panel["attackSpeed"]
-        delays=[attack_key_clock(tables,ev,face,normal["_animKey"],interval)[0]]
-        periods=[fixed_wait_frames(interval/dt)]
+        timings=[timed_attack(tables,ev,face,ability["_animKey"],interval,panel["attackSpeed"],step)
+                 for ability,interval in zip(attacks,intervals)]
+        delays=[timing.hit_delay for timing in timings]
+        periods=[timing.repeat_frames(step) for timing in timings]
         clock=run_committed_cast(tables,ev,horizon=round(card["skill_row"]["duration"]/dt)+120,facing=face,direction=place["direction"])
-        if slot==3:
-            ability=next(p["fields"] for p in comps if p["script"]=="MeleeAttack" and p["path"]=="Modes/S2/Body/Attack")
-            interval=(panel["baseAttackTime"]+board["base_attack_time"])*100/panel["attackSpeed"]
-            delays.append(attack_key_clock(tables,ev,face,ability["_animKey"],interval)[0])
-            periods.append(fixed_wait_frames(interval/dt))
         return normal_area,wide,delays,periods,clock
 
     normal_area,wide,delays,periods,clock=layout(place,face)
@@ -63,7 +67,7 @@ def _simulate(tables,request,releases):
     if slot==3:
         phase=tables.read("excel/character_table.json")[MOSTIMA]["phases"][card["elite"]]
         force=phase["attributesKeyFrames"][-1]["data"]["baseForceLevel"]+int(board["attack@force"])
-    else:
+    elif slot==2:
         channel=next(p["fields"] for p in ev["skill"]["components"] if p["script"]=="ChannelingMeleeAttack")
         stun_seconds=channel["_activeBuffs"][0]["lifeTime"]
         pulse_scale=_raw_f32(board[channel["_atkScaleKey"]])
@@ -188,8 +192,9 @@ def _simulate(tables,request,releases):
                     recovery=poll
                     logs.append(dict(kind="channel_interrupted",frame=frame,cause=c["kind"]))
         if mode==frame or finish==frame:
-            poll=frame+1
-            pending=None
+            if slot!=1:
+                poll=frame+1
+                pending=None
             logs.append(dict(kind="skill_mode" if mode==frame else "skill_mode_end",frame=frame))
         channeling=slot==2 and mode is not None and mode<=frame<finish
         if world.present and frame>=recovery:
@@ -210,8 +215,9 @@ def _simulate(tables,request,releases):
             else:
                 _,target,boosted=pending
                 pending=None
-                kind="skill_hit" if boosted else "ordinary_hit"
-                atk=mul(base_atk,ONE+_raw_f32(board["atk"])) if boosted else base_atk
+                attack_buff=boosted or (slot==1 and mode is not None and mode<=frame<finish)
+                kind="skill_hit" if attack_buff else "ordinary_hit"
+                atk=mul(base_atk,ONE+_raw_f32(board["atk"])) if attack_buff else base_atk
             centre=None if pulse else world.positions[frame].get(target)
             for k,pos in tuple(world.positions[frame].items()):
                 if k not in world.active[frame] or not valid(k,frame):
@@ -243,12 +249,13 @@ def _simulate(tables,request,releases):
             commit=cast["cast_frame"]
             if commit is not None:
                 gauge.state.points=cast["sp_after"]
-                mode=cast["spell_frame"] if slot==3 else commit
+                mode=commit if slot==2 else cast["spell_frame"]
                 finish=commit+clock["end_frame"]
                 recovery=commit+clock["first_unblocked_recovery_tick"]
                 pulses={commit+t for t in clock.get("channel_pulse_frames",())}
-                pending=None
-                poll=mode+1
+                if slot!=1:
+                    pending=None
+                    poll=mode+1
                 logs.append(dict(kind="skill_commit",frame=commit))
         if world.settled(frame,states,logs):
             stop="stage_victory_projected"

@@ -147,12 +147,12 @@ class CasterModelTest(unittest.TestCase):
         self.assertEqual(next(e["frame"] for e in result["events"] if e["kind"]=="beam_impact"),1299)
 
     def test_mostima_attack_mode_uses_equipped_global_and_local_aura(self):
-        from arkengine.caster_stage import run_caster_stage
+        from arkengine.mostima_key_stage import run_mostima_key_stage
         request=read_json(Path(__file__).resolve().parents[1]/"examples/S3-6-mostima-s3-y.json")
         for module,global_delta,local,first,hit in (("uniequip_002_mostma",-.18,-.99,1567,1591),
                                                    ("uniequip_003_mostma",0,-.54,1509,1534)):
             request["squad"][0]["module"]=module
-            run=run_caster_stage(self.tables,request)
+            run=run_mostima_key_stage(self.tables,request)
             self.assertEqual((run["global_move_speed_delta"],run["skill_local_move_speed_delta"],
                               run["first_contact"]["frame"],run["hits"][0]["frame"]),(global_delta,local,first,hit))
             self.assertEqual((run["status"],run["through_frame"]),("through_horizon",2010))

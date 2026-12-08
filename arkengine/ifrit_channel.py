@@ -132,8 +132,7 @@ def run_ifrit_channel(tables,request):
     life = scene.level["options"]["maxLifePoint"]
     pending = None
     panel = card["panel_attributes"]
-    interval = single(single(panel["baseAttackTime"]) * 100 / single(panel["attackSpeed"]))
-    delay, period, _ = ifrit_line_attack_clock(tables, spec, interval)
+    delay, period, _ = ifrit_line_attack_clock(tables, spec, panel)
     face = "Back" if battle.deploy["direction"] == "UP" else "Front"
     search,release=deployed+_birth(tables,card,spec,face)["born_exit_update"]+1,None
     interrupted=[]

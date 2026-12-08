@@ -45,6 +45,9 @@ class CarnelianBattle(RangedOperatorBattle):
         if self.world.incoming:
             self.world.incoming.units[self.uid]["hp"]=hp
 
+    def sp_locked(self, frame):
+        return frame != self.generation and frame < self.resume
+
     def deploy(self,frame,place):
         super().deploy(frame,place)
         self.charge=CarnelianCharge(self.tables,self.card,self.ev,self.sp,frame,carnelian_talent_first_tick(self.ev,frame),self.events)

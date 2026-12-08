@@ -1,0 +1,15 @@
+{
+  "stage_id": "main_00-04",
+  "scene_model": "caster_combat",
+  "battle_random_seed": 17,
+  "squad": [
+    {"operator": "术师阿米娅", "skill": 3, "module": "CCR-Y", "module_level": 3},
+    {"operator": "炎狱炎熔", "skill": 1, "module": "SPC-X", "module_level": 3}
+  ],
+  "actions": [
+    {"frame": 510, "operator_id": "char_002_amiya", "row": 3, "col": 5, "direction": "RIGHT"},
+    {"frame": 1450, "operator_id": "char_1011_lava2", "row": 2, "col": 5, "direction": "RIGHT"},
+    {"frame": 1550, "kind": "skill", "operator_id": "char_1011_lava2"},
+    {"frame": 1552, "kind": "skill", "operator_id": "char_002_amiya"}
+  ]
+}

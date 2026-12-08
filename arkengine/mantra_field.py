@@ -13,6 +13,7 @@ from .elemental_casters import MANTRA,_board
 from .elemental_projectiles import ranged_shot_release,stable_enemy_mount,stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .fixed import ONE,mul
+from .animated_attack_clock import attack_interval, projectile_timing
 from .mantra_battle import burst_output_scale
 from .mantra_chain_stage import _next_receiver
 from .mantra_stage import PalsyAura,palsy_delay,entry_recipient_tick,entry_talent
@@ -93,8 +94,8 @@ def _simulate(tables,request,releases):
         key=attack["_projectileKey"]
         speed[key]=next(r["fields"]["_speed"] for r in ev["projectiles"][key]["logic"]["components"] if r["script"]=="AdvancedMovement")
     stats=card["panel_attributes"]
-    period_sec=single(single(stats["baseAttackTime"])*100/single(stats["attackSpeed"]))
-    period=fixed_wait_frames(single(period_sec/dt))
+    raw_period=attack_interval(stats["baseAttackTime"],stats["attackSpeed"])
+    raw_step=int(dt*ONE)
     gauge,_=deploy_skill(tables,card,start)
     log=[dict(kind="deploy",frame=start)]
     mode_at=cast_at=ends_at=None
@@ -314,10 +315,10 @@ def _simulate(tables,request,releases):
                 if primary["col"]!=place["col"]:
                     sign=1 if primary["col"]>place["col"] else -1
                 ability=enhanced if active else ordinary
-                shot=ranged_shot_release(tables,ev,ability,attack_frame=frame,attack_interval=period_sec,
+                shot=ranged_shot_release(tables,ev,ability,attack_frame=frame,attack_interval=raw_period/ONE,
                                         facing=face,mode_path="Modes/S3" if active else None)
                 pending=shot["release_frame"],shot,ability,primary,sign
-                poll=frame+period
+                poll=frame+projectile_timing(shot,raw_period,raw_step).repeat_frames(raw_step)
                 log.append(dict(kind="attack_start",frame=frame,target=primary["id"],skill=active))
             else:
                 poll+=3

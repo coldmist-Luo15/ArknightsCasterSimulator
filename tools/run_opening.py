@@ -6,14 +6,14 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from arkengine.opening_replay import run_opening
-from arkengine.opening_scene import DEFAULT_SNAPSHOT, PinnedTables
+from arkengine.opening_scene import PinnedTables
 from arkengine.report_time import annotate_stage_times
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("request", type=Path, help="关卡、编队及可选的时钟和部署操作")
-    parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
+    parser.add_argument("--snapshot", type=Path, help="显式从历史配置快照取证")
     parser.add_argument("--cost-model", choices=("native_q32", "uniform_frames"),
                         help="仅覆盖已有 clock 的关卡输入的费用时钟，原始请求文件保留")
     parser.add_argument("--output", type=Path, help="保存完整报告，省略时写入标准输出")

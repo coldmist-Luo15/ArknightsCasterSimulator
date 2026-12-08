@@ -1,6 +1,5 @@
 """Eyjafjalla in an ordinary native ground wave, with her selected skill and equipment."""
 from .attack_range import circle_in_range,range_cells
-from .baked_mount import single
 from .caster_catalog import stage_loadout
 from .caster_equipment_traits import _trait_values
 from .caster_model import _assets
@@ -12,10 +11,9 @@ from .elemental_projectiles import moving_ranged_shot
 from .eyja_ignition import run_ignition
 from .fixed import ONE,mul
 from .marcil_deploy import _birth
-from .mode_replay import _AttackCooldown
-from .mystic_timing import fixed_wait_frames
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing
 from .ranged_stage import prepare_ranged_stage
-from .skill_recovery import READY_EPSILON, deploy_skill
+from .skill_recovery import deploy_skill
 from .volley_damage import _raw_f32
 
 
@@ -66,14 +64,12 @@ def _manual_skill(tables,card,evidence,event,world,buttons,stream):
 
     def interval():
         speed = panel["attackSpeed"] + talent["attack_speed"] + (buff["attack_speed"] if buff else 0)
-        return single(single(panel["baseAttackTime"]) * 100 / single(speed))
+        return attack_interval(panel["baseAttackTime"],speed)
 
     def adjust_cooldown(frame):
         nonlocal search
-        if cooldown and search > frame and cooldown.remaining_at(frame, gauge.step):
-            cooldown.change_period(frame, gauge.step, _raw_f32(interval()))
-            ticks = (cooldown.remaining - READY_EPSILON + gauge.step) // gauge.step
-            search = frame + max(1, ticks)
+        if cooldown and search > frame:
+            search = cooldown.next_ready_frame(frame+1,interval())
 
     for f in range(start+1, finish+1):
         defeat = world.settle_exits(f-1, lambda k: hp[k] > HP_EPSILON)
@@ -89,14 +85,17 @@ def _manual_skill(tables,card,evidence,event,world,buttons,stream):
                 enemy = world.select(rows, f) if len(rows) > 1 else rows[0]
                 if enemy["col"] == place["col"]:
                     return stop("requires_duetto_muzzle_facing", f-1)
-                seconds = interval()
+                raw_period = interval()
+                seconds = raw_period/ONE
                 shot = moving_ranged_shot(tables, evidence, attack, event, world, enemy, frame=f,
                                           interval=seconds, mode_path=None, through=finish, allow_target_exit=True)
                 releases[shot["release_frame"]] = (enemy, shot)
                 log.append(dict(kind="duetto_attack" if buff else "ordinary_attack", frame=f,
                                 target=enemy["id"], interval_seconds=seconds))
-                search = f + fixed_wait_frames(single(seconds/tables.fixed_timestep()))
-                cooldown = _AttackCooldown(f, _raw_f32(seconds))
+                timing=projectile_timing(shot,raw_period,gauge.step)
+                search = f + timing.repeat_frames(gauge.step)
+                cooldown = AnimatedAttackClock(gauge.step)
+                cooldown.start(f,timing)
         if f == detach:
             buff = detach = None
             adjust_cooldown(f)

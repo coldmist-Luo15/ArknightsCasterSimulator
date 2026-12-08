@@ -1,11 +1,13 @@
 """Shared support, deployment checks and ordinary attack timing for Ifrit stages."""
 
 from .animation_assets import read_skin_actions
+from .animated_attack_clock import attack_interval, timing_from_release
 from .area_caster_skills import IFRIT
 from .baked_mount import single
 from .caster_catalog import resolve_caster_loadout
 from .caster_prefabs import caster_prefab_evidence, sample_clip_events
 from .eyja_aura import EYJA,FlameBreath
+from .fixed import ONE
 from .marcil_deploy import _birth
 from .module_effects import active_board,talent_rows
 from .stage_channel import UnsupportedChannelScene
@@ -72,8 +74,11 @@ def rhine_circuit_definition(card,evidence):
     return active_board(rows,card["elite"],card["level"],card["potential"])
 
 
-def ifrit_line_attack_clock(tables,spec,seconds):
+def ifrit_line_attack_clock(tables,spec,panel):
     step=tables.fixed_timestep()
+    period=attack_interval(panel["baseAttackTime"], panel["attackSpeed"])
+    seconds=single(period/ONE)
+    raw_step=int(step*ONE)
     raw_ability, = [c["fields"] for c in spec["character"]["components"] if
                     c["path"]=="Modes/Default/Body/Attack" and c["script"]=="MeleeAttack"]
     if (raw_ability["_timeMode"], raw_ability["_resetCdStrategy"], raw_ability["_waitForAttackEvent"],
@@ -86,11 +91,9 @@ def ifrit_line_attack_clock(tables,spec,seconds):
             scale = min(raw_ability["_maxAnimScale"],max(single(.1),single(seconds/action["duration"])))
             if (action["loop"] or action["speed"]!=1 or scale*action["duration"]>seconds+1e-5):
                 raise ValueError("直线攻击动画延长或速率改变")
-            keys.update(r["clip_tick"] for r in sample_clip_events(spec["animations"],view.capitalize(),action["clip"],
-                        playback_speed=single(1/scale),timestep=step) if r["event"]=="OnAttack")
-    delay, = keys
-    ratio = seconds/step
-    interval = round(ratio)
-    if abs(abs(ratio-interval)-.5)<1e-3 or interval<=delay:
-        raise ValueError("攻击 CD 在半帧边界或上次释放之前")
-    return delay,interval,anim["source"]
+            delay, = (r["clip_tick"] for r in sample_clip_events(spec["animations"],view.capitalize(),action["clip"],
+                      playback_speed=single(1/scale),timestep=step) if r["event"]=="OnAttack")
+            timing=timing_from_release(period,raw_step,delay,single(action["duration"]*scale))
+            keys.add((delay,timing.repeat_frames(raw_step)))
+    (delay, repeat), = keys
+    return delay,repeat,anim["source"]

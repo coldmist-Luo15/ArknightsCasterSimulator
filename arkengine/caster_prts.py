@@ -5,24 +5,28 @@ from hashlib import sha256
 import json
 
 from .opening_scene import COMMIT
-from .runtime_data import DATA_ROOT
+from .model_data import MODEL_DIR
 
-DATA = DATA_ROOT / "mechanics/caster-prts.json"
-DATA_SHA256 = "614567cd43c04f60e7f3a7e8912aad56e89dba8cfab1b6d192bdfd38b24d8223"
+DATA = MODEL_DIR / "caster-prts.json"
+DATA_SHA256 = "70b8ba01b3cf9fc1c1dfc5f4c568ef14cda705bd37c8ce23d31ceb0c9d7555ce"
 
 
 # Permanent revision links also work without a local copy of the wiki notes.
 PAGE_REVISIONS = {
+    "char_002_amiya": 446400,
+    "char_1011_lava2": 446718,
     "char_1038_whitw2": 446481,
     "char_1040_blaze2": 446744,
     "char_1046_sbell2": 446621,
     "char_134_ifrit": 446705,
+    "char_141_nights": 442336,
     "char_164_nightm": 446711,
     "char_180_amgoat": 446390,
     "char_2013_cerber": 446496,
     "char_2015_dusk": 446667,
     "char_213_mostma": 442621,
     "char_297_hamoni": 446455,
+    "char_338_iris": 446381,
     "char_344_beewax": 446562,
     "char_377_gdglow": 446428,
     "char_4027_heyak": 446487,
@@ -55,6 +59,10 @@ def _records():
 
 def caster_prts_evidence(character_id, skill_slot, module_id=None, module_level=None):
     """M3 text and applicable stage records. Empty notes mean the table has no remark row."""
+    if character_id == "char_4152_morphs":
+        return dict(source=dict(revision=456526, permalink="https://prts.wiki/index.php?oldid=456526"),
+                    token_source=dict(revision=456435, permalink="https://prts.wiki/index.php?oldid=456435"),
+                    notes_available=False)
     if not DATA.is_file():
         revision = PAGE_REVISIONS[character_id]
         return dict(source=dict(revision=revision, permalink=f"https://prts.wiki/index.php?oldid={revision}"),

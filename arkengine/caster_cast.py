@@ -166,6 +166,10 @@ def run_committed_cast(tables, evidence, *, horizon, facing="Front", effective_a
     if not clock and len(abilities)==1:
         ability, = abilities
         clock = _ordinary_buff_clock(evidence,controller,ability,skill["duration"],step,watched_buff_survives=watched_buff_survives)
+        if evidence["skill_id"] == "skchr_amiya_3":
+            delay = fixed_wait_frames(Fraction(int(ability["fields"]["_preDelay"]*ONE), step))
+            # EasyToStartAbility subtracts elapsed pre-delay from its cached cast duration.
+            clock = _after_spell_clock(delay, skill["duration"], step)
         if watched_buff_survives and ability["fields"].get("_checkBuffEarlyFinish"):
             report["conditions"].append("watched_buff_remains_valid_until_natural_expiry")
         if controller["script"] in ("ReplacementSkill","ReplacementSkillFixed"):
@@ -217,8 +221,8 @@ def run_committed_cast(tables, evidence, *, horizon, facing="Front", effective_a
     buff_spell = None
     if len(abilities)==1 and abilities[0]["script"]=="ActiveBuffAbility":
         a = abilities[0]["fields"]
-        if not a["_waitForCasting"] or not any(a[k] for k in ("_waitForAttackEvent","_interuptIfTargetDead","_preDelay")):
-            buff_spell = 1
+        if evidence["skill_id"] == "skchr_amiya_3" or not a["_waitForCasting"] or not any(a[k] for k in ("_waitForAttackEvent","_interuptIfTargetDead","_preDelay")):
+            buff_spell = clock["spell_frame"] if evidence["skill_id"] == "skchr_amiya_3" else 1
             if buff_spell<=cutoff:
                 events.append(dict(frame=buff_spell,kind="active_buff_spell",buffs=[b["buffKey"] for b in a["_buffs"]]))
     if not clock and not first_ability and (not shot or "release" not in shot) and buff_spell is None:

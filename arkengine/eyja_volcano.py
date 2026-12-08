@@ -2,6 +2,7 @@
 from collections import Counter
 from math import hypot
 
+from .animated_attack_clock import RangedAttackClock, attack_interval
 from .animation_assets import read_skin_actions
 from .attack_range import range_cells
 from .baked_mount import baked_position,single,transform_point
@@ -151,7 +152,8 @@ def run_volcano(tables,card,ev,event,world,button,sp,talent,events,targets,born_
     bb={r["key"]:r["value"] for r in ev["skill_blackboard"]}
     shape=range_cells(card["skill_range"],place,event["rows"],event["cols"])
     base=card["panel_attributes"]
-    interval=single(single(base["baseAttackTime"]+bb["base_attack_time"])*100/(base["attackSpeed"]+talent["attack_speed"]))
+    attack_speed = base["attackSpeed"] + talent["attack_speed"]
+    interval = single(attack_interval(base["baseAttackTime"] + bb["base_attack_time"], attack_speed) / ONE)
     period=fixed_wait_frames(single(interval/tables.fixed_timestep()))
     # The default skin has no OnAttack in its three channel tracks. Native animation
     # behaviour emits entity events 20 and 21, while the empty ranged attack waits for 19.
@@ -161,8 +163,8 @@ def run_volcano(tables,card,ev,event,world,button,sp,talent,events,targets,born_
     pen = _raw_f32(trait.get("magic_resist_penetrate_fixed",0))
     ordinary_power = mul(_raw_f32(base["atk"]), ONE + _raw_f32(talent["caster_attack_bonus"]))
     ordinary_shape = range_cells(card["base_range"], place, event["rows"], event["cols"])
-    ordinary_interval = single(single(base["baseAttackTime"])*100/(base["attackSpeed"]+talent["attack_speed"]))
-    ordinary_period = fixed_wait_frames(single(ordinary_interval/tables.fixed_timestep()))
+    attack_clock = RangedAttackClock(tables, ev, base["baseAttackTime"])
+    ordinary_interval = single(attack_clock.period(attack_speed) / ONE)
     ordinary = default_attack(tables, card["operator_id"])["fields"]
     if ordinary["_useCachedAtkOnly"]:
         raise ValueError("火山以外的普攻改为只读缓存攻击力")
@@ -233,7 +235,8 @@ def run_volcano(tables,card,ev,event,world,button,sp,talent,events,targets,born_
                     enemy, frame=f, interval=ordinary_interval, mode_path=None, through=end, allow_target_exit=True)
                 ordinary_releases[shot["release_frame"]] = (key, shot.get("reach_frame"))
                 events.append(dict(kind="ordinary_attack", frame=f, target=key, release_frame=shot["release_frame"]))
-                ordinary_poll = f+ordinary_period
+                timing, _ = attack_clock.animation(previous_face.capitalize(), ordinary["_animKey"], attack_speed)
+                ordinary_poll = f + timing.repeat_frames(attack_clock.step)
         for key in unresolved.get(f,()):
             if hp[key]>HP_EPSILON:
                 return stop("requires_channel_mount_phase",f-1)

@@ -204,7 +204,7 @@ class CasterReceiverRules(unittest.TestCase):
         x,y=(execute_caster_event(self.tables,resolve_caster_loadout(self.tables,"刻俄柏",3,module),event)
              for module in ("X","Y"))
         switches=[(e["frame"],e["active"],e["next_attack_frame"]) for e in x["events"] if e["kind"]=="lone_talent_changed"]
-        self.assertEqual(switches,[(1251,False,1294),(1301,True,1339)])
+        self.assertEqual(switches,[(1251,False,1295),(1301,True,1343)])
         self.assertFalse(any(e["kind"]=="lone_talent_changed" for e in y["events"]))
 
     def test_carnelian_ordered_outgoing_and_incoming_heal_modifiers(self):

@@ -13,6 +13,7 @@ from .damage import HP_EPSILON
 from .elemental_projectiles import ranged_shot_release,stable_enemy_mount,stationary_cast_mounts
 from .hoolheyak_curve import tornado_scale
 from .enemy_elements import EnemyElements
+from .animated_attack_clock import attack_interval, attack_interval_raw, projectile_timing, timing_from_release
 from .fixed import ONE, mul
 from .hoolheyak_stage import _WalkingWave, _magic_aura, _mass_aura, _vulnerability
 from .levitate import ordinary_levitate
@@ -81,9 +82,14 @@ def _profile(tables, card, evidence, view):
     clip,_ = _selected_clip(tables,evidence,attack["_animKey"],view)
     board = {r["key"]:r["value"] for r in card["skill_row"]["blackboard"]}
     panel = card["panel_attributes"]
-    interval = single(single(panel["baseAttackTime"]+board["base_attack_time"])*100/panel["attackSpeed"])
+    raw_period=attack_interval_raw(_raw_f32(panel["baseAttackTime"])+_raw_f32(board["base_attack_time"]),
+                                   _raw_f32(panel["attackSpeed"]))
+    interval=single(raw_period/ONE)
     scale = min(attack["_maxAnimScale"],max(single(.1),single(interval/single(clip["duration"]))))
     pre = single(scale*attack["_preDelay"])
+    step=_raw_f32(tables.fixed_timestep())
+    spell=fixed_wait_frames(single(pre/tables.fixed_timestep()))-1
+    repeat=timing_from_release(raw_period,step,spell,single(single(clip["duration"])*scale)).repeat_frames(step)
     curve = parts["ScaleAtkScaleViaTimeRatioBehaviour"]["_scaleCurve"]["m_Curve"]
     first, plateau, last = curve
     if ([k["value"] for k in curve]!=[0.,1.,1.] or first["time"]!=0. or last["time"]!=1.
@@ -91,7 +97,7 @@ def _profile(tables, card, evidence, view):
             or not 0.<first["outSlope"]*plateau["time"]<3. or any(k["weightedMode"] for k in curve)
             or plateau["outSlope"]!={"unity_float":"+Infinity"}):
         raise ValueError("旋风伤害曲线的单调段或平台发生变化")
-    return board, mounts, pre, interval, life, movement, curve
+    return board, mounts, pre, repeat, life, movement, curve
 
 
 def run_tornado_stage(tables, request):
@@ -113,7 +119,7 @@ def run_tornado_stage(tables, request):
     dt = tables.fixed_timestep()
     step = _raw_f32(dt)
     view = encounter["view"]
-    board,mounts,pre,interval,life,movement,curve = _profile(tables,card,evidence,view)
+    board,mounts,pre,repeat,life,movement,curve = _profile(tables,card,evidence,view)
     direction = deploy["direction"]
     dr,dc = dict(UP=(1,0),DOWN=(-1,0),LEFT=(0,-1),RIGHT=(0,1))[direction]
     end = request["end_frame"]
@@ -139,8 +145,7 @@ def run_tornado_stage(tables, request):
     parts=evidence["projectiles"][ordinary_attack["_projectileKey"]]["logic"]["components"]
     ordinary_speed,=(c["fields"]["_speed"] for c in parts if c["script"]=="AdvancedMovement")
     panel=card["panel_attributes"]
-    ordinary_interval=single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]))
-    ordinary_period=fixed_wait_frames(single(ordinary_interval/dt))
+    ordinary_interval=attack_interval(panel["baseAttackTime"],panel["attackSpeed"])
     ordinary_poll=deploy["frame"]+_birth(tables,card,evidence,view)["born_exit_update"]+1
     ordinary_pending=None
     ordinary_flights=[]
@@ -233,9 +238,9 @@ def run_tornado_stage(tables, request):
                 if target["col"]!=deploy["col"]:
                     ordinary_sign=1 if target["col"]>deploy["col"] else -1
                 ordinary_pending=ranged_shot_release(tables,evidence,ordinary_attack,attack_frame=frame,
-                                                      attack_interval=ordinary_interval,facing=view)
+                                                      attack_interval=ordinary_interval/ONE,facing=view)
                 ordinary_pending.update(target=target["id"],sign=ordinary_sign)
-                ordinary_poll=frame+ordinary_period
+                ordinary_poll=frame+projectile_timing(ordinary_pending,ordinary_interval,step).repeat_frames(step)
                 log.append(dict(kind="ordinary_attack_start",frame=frame,target=target["id"]))
             else:
                 ordinary_poll=frame+3
@@ -247,7 +252,7 @@ def run_tornado_stage(tables, request):
                 spell = frame+fixed_wait_frames(single(pre/dt))-1
                 launches[spell+1] = volley
                 log.append(dict(kind="tornado_attack",frame=frame,volley=volley,parallel_ability_frame=spell))
-                next_search+=fixed_wait_frames(single(interval/dt))
+                next_search+=repeat
             else:
                 next_search+=3
         for shot in pending[:]:

@@ -1,7 +1,7 @@
 """Element gauges and burst effects on one ordinary living enemy, in receiver-update order."""
 from .caster_equipment_traits import _trait_values
 from .caster_catalog import resolve_caster_loadout
-from .damage import HP_EPSILON, MINIMUM_RATIO, ONE_PERCENT, ordinary_arts_hit, ordinary_physical_hit
+from .damage import HP_EPSILON, MINIMUM_RATIO, ONE_PERCENT, ordinary_arts_hit, ordinary_physical_hit, ordinary_true_hit
 from .fixed import ONE, SIGN64, mul
 from .logos_curse import LogosCurse
 from .skill_recovery import READY_EPSILON, _divide
@@ -69,7 +69,7 @@ class EnemyElements:
         self.palsy_overflow = 0
         self.mantra_entry_timer = None
         self.logos_curse_remaining = 0
-        self.gallus_marks = {}
+        self.resistance_marks = {}
         self.scorched_earth = {}
         self.scorch_defense = {}
         self.qanik_auras = {}
@@ -92,18 +92,23 @@ class EnemyElements:
                 self.logos_curse = curse
             self.logos_curse_remaining = max(self.logos_curse_remaining, curse.duration)
 
-    def _arts_hit(self, attack, resistance, output_scale, resistance_scale, received_scale=ONE):
-        resistance += sum(delta for delta,remaining in self.scorched_earth.values())
+    def _arts_hit(self, attack, resistance, output_scale, resistance_scale, received_scale=ONE, fixed_penetration=0):
         if self.logos_curse is not None:
             attack += self.logos_curse.attack_add
-            resistance += self.logos_curse.resistance_add
-        if resistance_scale is not None and resistance_scale != ONE:
-            resistance = mul(resistance,_raw(resistance_scale))
-        for scale, _ in self.gallus_marks.values():
-            resistance = mul(resistance, scale)
+        resistance = self.effective_resistance(resistance, resistance_scale)
         weakness = max((aura.multiplier for aura in self.qanik_auras.values()),default=ONE)
-        return ordinary_arts_hit(attack_raw=attack, resistance_raw=resistance,
+        return ordinary_arts_hit(attack_raw=attack, resistance_raw=resistance, fixed_res_penetration_raw=fixed_penetration,
                                  hp_raw=self.hp, output_scale_raw=output_scale,received_scale_raw=mul(received_scale,weakness))
+
+    def effective_resistance(self, base, scale=ONE):
+        resistance = base + sum(delta for delta, remaining in self.scorched_earth.values())
+        if self.logos_curse is not None:
+            resistance += self.logos_curse.resistance_add
+        if scale is not None and scale != ONE:
+            resistance = mul(resistance, _raw(scale))
+        for ratio, _, _ in self.resistance_marks.values():
+            resistance = mul(resistance, ratio)
+        return resistance
 
     def qanik_event(self,tables,card,source,frame,event):
         from .qanik_aura import QanikAura, fragility_profile
@@ -129,10 +134,10 @@ class EnemyElements:
         else:
             aura.retry(self.airborne,free)
 
-    def apply_gallus_mark(self, frame, source, scale, duration):
+    def apply_resistance_mark(self, frame, source, scale, duration, expiry_event):
         self._at(frame)
-        previous_scale, remaining = self.gallus_marks.get(source, (scale, 0))
-        self.gallus_marks[source] = previous_scale, max(remaining, duration)
+        previous_scale, remaining, _ = self.resistance_marks.get(source, (scale, 0, expiry_event))
+        self.resistance_marks[source] = previous_scale, max(remaining, duration), expiry_event
 
     def apply_scorched_earth(self,frame,owner,debuff):
         self._at(frame)
@@ -145,14 +150,18 @@ class EnemyElements:
                                 resistance_add_q32=debuff[0],remaining_q32=debuff[1]))
 
     def receive_ordinary(self, frame, *, source, damage_type, attack_q32, mitigation_q32,output_scale_q32=ONE,
-                         source_card=None, resistance_scale_q32=ONE,received_scale_q32=ONE):
+                         source_card=None, resistance_scale_q32=ONE,received_scale_q32=ONE, fixed_res_penetration_q32=0):
         """Supply DEF or RES before shared skill debuffs and the final RES factor."""
         self._at(frame)
         if self.hp<=HP_EPSILON:
             return None
         if damage_type=="arts":
             self._source_calculate_damage(source_card)
-            hit = self._arts_hit(attack_q32,mitigation_q32,output_scale_q32,resistance_scale_q32,received_scale_q32)
+            hit = self._arts_hit(attack_q32,mitigation_q32,output_scale_q32,resistance_scale_q32,received_scale_q32,
+                                 fixed_res_penetration_q32)
+        elif damage_type=="true":
+            hit = ordinary_true_hit(attack_raw=attack_q32, hp_raw=self.hp, output_scale_raw=output_scale_q32,
+                                    received_scale_raw=received_scale_q32)
         elif damage_type=="physical":
             if output_scale_q32!=ONE:
                 raise ValueError("当前普通物理包只处理未修正的输出")
@@ -160,11 +169,14 @@ class EnemyElements:
             defense=self.effective_defense(mitigation_q32)
             hit = ordinary_physical_hit(attack_raw=attack_q32,defense_raw=defense,hp_raw=self.hp)
         else:
-            raise ValueError("普通伤害包需要法术或物理类型")
+            raise ValueError("普通伤害包需要法术、物理或真实类型")
         damage=hit.damage_raw
         receiver=getattr(self,"on_take_ordinary_damage",None)
         if receiver:
             damage=receiver(frame,source,damage_type,damage)
+        hp_loss = getattr(self, "ordinary_hp_loss", None)
+        if hp_loss:
+            damage = hp_loss(frame, damage_type, damage)
         if damage!=hit.damage_raw:
             remaining=self.hp-damage
             self.hp=remaining if remaining>=HP_EPSILON else 0
@@ -314,13 +326,13 @@ class EnemyElements:
             raise ValueError("请逐帧调用元素受击者更新，不能跳过或重复")
         self.last_tick = frame
         if self.hp>HP_EPSILON:
-            for source, (scale, remaining) in tuple(self.gallus_marks.items()):
+            for source, (scale, remaining, expiry_event) in tuple(self.resistance_marks.items()):
                 remaining -= self.step
                 if remaining <= 0:
-                    del self.gallus_marks[source]
-                    self.events.append(dict(kind="gallus_mark_expired",frame=frame,source=source))
+                    del self.resistance_marks[source]
+                    self.events.append(dict(kind=expiry_event,frame=frame,source=source))
                 else:
-                    self.gallus_marks[source] = scale, remaining
+                    self.resistance_marks[source] = scale, remaining, expiry_event
             for owner,(delta,remaining) in tuple(self.scorch_defense.items()):
                 remaining-=self.step
                 if remaining<=0:

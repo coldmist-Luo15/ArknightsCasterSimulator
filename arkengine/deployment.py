@@ -1,11 +1,19 @@
-"""User-confirmed 1 s protection after a successful ordinary manual operator deploy.
-
-One instance per placement, created on commit (never on drag/preview). The
-caller orders same-frame events; this is not the Born animation or a stealth buff.
-"""
+"""Ordinary operator card redeployment and protection on successful placement."""
 from dataclasses import dataclass
 
 from arkengine.frames import FPS
+
+
+def redeploy_frames(respawn_q32: int, step_q32: int) -> int:
+    """Deck ticks from a successful withdrawal to ordinary card availability.
+
+    V080 Card.OnRecycle sets COOLDOWN after this frame's deck tick. Card.OnTick
+    switches to READY when PeriodicTimer.Update first subtracts to zero or below.
+    Even a zero period needs the next deck tick for this state transition.
+    """
+    if step_q32 <= 0:
+        raise ValueError("再部署倒计时需要正的逻辑帧步长")
+    return max(1, (respawn_q32 + step_q32 - 1) // step_q32)
 
 
 @dataclass(frozen=True)

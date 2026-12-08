@@ -1,20 +1,26 @@
 """Ordinary wave, cards, moving receivers and projectiles on the 30 Hz caster clock."""
 from collections import defaultdict
 
+from .animated_attack_clock import projectile_timing
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .blocking import StationaryBlockSearch
-from .caster_flight import _movement
+from .battle_random import battle_observer
+from .battle_snapshot import SnapshotFrames, run_frame_battle
 from .caster_prefabs import caster_prefab_evidence
+from .caster_catalog import PURGATORY
 from .continuous_ranged import prepare_continuous_ranged
 from .damage import HP_EPSILON, ordinary_arts_hit, ordinary_physical_hit
 from .elemental_projectiles import ranged_shot_release, stable_enemy_mount, stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .enemy_speed import move_attribute, movement_cap
+from .fixed import ONE
+from .input_readiness import stage_readiness
 from .marcil_deploy import _birth
 from .mystic_timing import fixed_wait_frames
 from .ordinary_receiver_buffs import ReceiverBuffs, passive_buffs
 from .phalanx_wave import run_with_phalanx_waves
+from .purgatory_sp import PurgatoryAura, credit_sp, support_gauge
 from .skill_recovery import deploy_skill
 from .sbell_live import blocked_enemy_attack
 from .stage_deployment import RangedReentries
@@ -22,13 +28,17 @@ from .trace_motion import ordinary_trace_step, paracurve_horizontal_step
 from .volley_damage import _raw_f32
 
 
-class RangedOperatorBattle:
+class RangedOperatorBattle(SnapshotFrames):
     def __init__(self,tables,request,releases):
         self.tables,self.request=tables,request
+        self.frame = 0
+        self._next_frame = 0
+        self._terminal = None
         deck_only=not any(a["operator_id"]==self.uid and a.get("kind","deploy")=="deploy" for a in request["actions"])
         self.card,self.stage,self.first,self.scene,self.world=prepare_continuous_ranged(
             tables,request,self.uid,releases,native_walk=getattr(self,"native_walk",True),deck_only=deck_only)
         self.orders=RangedReentries(tables,self.stage,self.world,request,self.first["frame"])
+        self.action_operators = self.orders.manual_operators
         self.dt=tables.fixed_timestep()
         self.step=_raw_f32(self.dt)
         self.slot=self.card["skill"]
@@ -54,6 +64,8 @@ class RangedOperatorBattle:
         if self.world.incoming:
             self.world.incoming.units.clear()
         self.sp=None
+        self.purgatory_aura = PurgatoryAura.from_squad(tables, request["squad"])
+        self.support_gauges = {}
         self.corrections=defaultdict(list)
         for hit in request.get("buildup_before_attacks",()):
             self.corrections[hit["frame"],hit.get("phase","before_attack_search")].append(hit)
@@ -109,22 +121,29 @@ class RangedOperatorBattle:
         self.pending.clear()
         self.generation=None
 
-    def pool(self,frame,cells):
-        return [r for r in self.world.snapshot(frame) if self.alive(r["id"]) and
+    def pool(self,frame,cells,*,observer_born=None):
+        return [r for r in self.world.snapshot(frame,observer_born=observer_born) if self.alive(r["id"]) and
                 circle_in_range(r["row"],r["col"],self.radii[r["id"]],cells,box_query=True)]
 
-    def release_attack(self,frame,row,ability,interval,mode=None,**data):
+    def release_attack(self,frame,row,ability,period,mode=None,**data):
         if row["col"]!=self.placement["col"]:
             self.sign=1 if row["col"]>self.placement["col"] else -1
-        shot=ranged_shot_release(self.tables,self.ev,ability,attack_frame=frame,attack_interval=interval,
+        shot=ranged_shot_release(self.tables,self.ev,ability,attack_frame=frame,attack_interval=period/ONE,
                                  facing=self.view,mode_path=mode)
         shot.update(data,target=row["id"],projectile=ability["_projectileKey"],sign=self.sign,generation=self.generation)
         self.pending.append(shot)
-        self.next_attack=frame+self.ticks(interval)
+        self.last_attack_timing=projectile_timing(shot,period,self.step)
+        self.next_attack=frame+self.last_attack_timing.repeat_frames(self.step)
         return shot
 
     def projectile_receiver(self,key,frame,birth):
         return self.world.by_id(key,frame,projectile_born=birth)
+
+    def advance_projectile(self, frame, shot, dest):
+        if shot["motion"] == "ParacurveMovement":
+            return paracurve_horizontal_step(shot["position"], dest, shot["speed"], self.dt, True)
+        trace = ordinary_trace_step(shot["position"], dest, effective_dt=self.dt, round_position=True, speed=shot["speed"])
+        return trace.position, trace.reached
 
     def bolts(self,frame,*,before_birth=None):
         for shot in self.flights[:]:
@@ -136,11 +155,7 @@ class RangedOperatorBattle:
             if r:
                 dest=stable_enemy_mount(self.tables,r)
                 dest=(*dest[:2],dest[2]+r.get("height_offset",0))
-                if shot["motion"]=="ParacurveMovement":
-                    pos,hit=paracurve_horizontal_step(shot["position"],dest,shot["speed"],self.dt,True)
-                else:
-                    trace=ordinary_trace_step(shot["position"],dest,effective_dt=self.dt,round_position=True,speed=shot["speed"])
-                    pos,hit=trace.position,trace.reached
+                pos,hit=self.advance_projectile(frame,shot,dest)
                 shot["position"]=pos
                 if not hit and frame<shot["expiry"]:
                     continue
@@ -153,18 +168,25 @@ class RangedOperatorBattle:
             if frame!=shot["release_frame"]:
                 continue
             self.pending.remove(shot)
-            key=shot["target"]
-            r=self.world.by_id(key,frame) if self.alive(key) else None
-            if r is None:
-                continue
-            shot["position"],_=stationary_cast_mounts(self.tables,self.uid,shot["clock"],self.placement,r,self.view,
-                                                       caster_face_sign=shot["sign"])
-            prefab=self.ev["projectiles"][shot["projectile"]]["logic"]
-            mover=_movement(prefab)
-            body=next(c["fields"] for c in prefab["components"] if c["script"]=="SimpleProjectile")
-            shot.update(motion=mover["script"],speed=mover["fields"]["_speed"],expiry=frame+self.ticks(body["_lifeTime"]))
-            self.flights.append(shot)
-            self.log("projectile_release",frame,target=key,projectile=shot["projectile"])
+            self.release_pending(frame, shot)
+
+    def release_pending(self, frame, shot):
+        key = shot["target"]
+        row = self.world.by_id(key, frame, observer_born=shot.get("generation")) if self.alive(key) else None
+        if row is not None:
+            self.launch_projectile(frame, shot, row)
+
+    def launch_projectile(self, frame, shot, row, *, mount=2, field="muzzlaTransform"):
+        source = shot.get("source", self.uid)
+        placement = shot.get("placement", self.placement)
+        facing = shot["view"] if "view" in shot else self.view
+        shot["position"], _ = stationary_cast_mounts(self.tables, source, shot["clock"], placement, row,
+                                                      facing, mount=mount, field=field, caster_face_sign=shot["sign"])
+        model = self.tables.flight_model(shot["projectile"])
+        shot.update(motion=model["movement"], speed=model["speed"], expiry=frame+self.ticks(model["lifetime"]))
+        self.flights.append(shot)
+        details = dict(source=source, packet=shot["packet"], mount=mount) if "packet" in shot and "source" in shot else {}
+        self.log("projectile_release", frame, target=row["id"], projectile=shot["projectile"], **details)
 
     def invincible(self,key,frame):
         flags=self.world.wave.flags
@@ -200,7 +222,9 @@ class RangedOperatorBattle:
                 del self.walks[key]
         if self.blockers:
             hp={k:s.hp for k,s in self.states.items()}
-            for uid,b in self.blockers.items():
+            for uid,b in list(self.blockers.items()):
+                if uid not in self.blockers:
+                    continue
                 for key,candidate in b.candidates.items():
                     flags=self.world.wave.flags.at(key,frame) if self.world.wave.flags else ()
                     candidate["block_free"]=bool(set(flags).intersection(("BLOCK_FREE","LEVITATE","DISAPPEARED"))) or self.unblockable(key,frame)
@@ -213,7 +237,11 @@ class RangedOperatorBattle:
                     candidate["blocked_elsewhere"]=any(key in o.manager.blocked for u,o in self.blockers.items() if u!=uid)
                 before=set(b.manager.blocked)
                 b.update(frame,self.world.stats,hp,self.events,positions=self.world.positions[frame])
-                for key in b.manager.blocked:
+                for key in tuple(b.manager.blocked):
+                    if uid not in self.blockers:
+                        break
+                    if key not in b.manager.blocked:
+                        continue
                     if key not in before:
                         self.control(key,frame)
                         self.melee_clocks[uid,key]=(frame+1,None)
@@ -248,6 +276,10 @@ class RangedOperatorBattle:
         else:
             packet=ordinary_physical_hit(attack_raw=power,defense_raw=w.receiver.defenses[uid],hp_raw=unit["hp"])
         loss=packet.damage_raw
+        if unit.get("summoner") and hasattr(self, "summon_damage"):
+            loss, hp = self.summon_damage(frame,uid,key,loss,"MAGICAL" if magical else "PHYSICAL")
+            self.log("blocked_enemy_hit",frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=hp)
+            return
         if uid==self.uid:
             applied=self.receive(frame,key,loss,"MAGICAL" if magical else "PHYSICAL")
             if applied is not None:
@@ -270,7 +302,8 @@ class RangedOperatorBattle:
 
     def sync_cards(self,frame):
         w=self.world
-        self.orders.advance(frame,self.events)
+        self.orders.advance(frame,self.events,overlap_at=getattr(self,"overlap_at",None),
+                            replace=getattr(self,"replace_summon",None))
         for uid in self.units.keys()-self.orders.placed.keys():
             if self.units[uid].get("summoner"):
                 continue
@@ -298,7 +331,7 @@ class RangedOperatorBattle:
             if capacity and w.scene.tile(place["row"],place["col"])["heightType"]=="LOWLAND":
                 candidates=[dict(r,row=0,col=0,instance_uid=w.births[k]["order"],motion_mode="FLY" if r.get("airborne") else "WALK",
                                  special_condition_passed=not r.get("block_free",False)) for k,r in w.stats.items()]
-                self.blockers[uid]=StationaryBlockSearch(self.tables,dict(position=(place["row"],place["col"]),
+                self.blockers[uid]=StationaryBlockSearch(self.tables,dict(position=(place["row"],place["col"]),holder=uid,
                     capacity=capacity,mode="WALK",first_search_frame=frame+1),candidates)
             if uid==self.uid:
                 self.deploy(frame,place)
@@ -337,12 +370,62 @@ class RangedOperatorBattle:
         elif action.get("kind")=="withdraw":
             self.withdraw(frame)
 
-    def run(self):
+    def actions_for_frame(self, frame):
+        return [a for a in self.orders.orders.get(frame, ()) if a["operator_id"] in self.action_operators]
+
+    def sp_locked(self, frame):
+        return False
+
+    def owns_sp_gauge(self, uid):
+        return uid == self.uid
+
+    def update_purgatory(self, frame):
+        placements = self.orders.placed
+        for uid in self.support_gauges.keys()-placements.keys():
+            del self.support_gauges[uid]
+        for uid, place in placements.items():
+            if self.owns_sp_gauge(uid) or uid not in self.purgatory_aura.casters:
+                continue
+            if uid not in self.support_gauges or place["frame"] == frame:
+                card = self.orders.field.initial["cards"][uid]
+                self.support_gauges[uid] = support_gauge(self.tables, card, frame)
+            elif self.support_gauges[uid] is not None:
+                self.support_gauges[uid].advance(self.step)
+        self.purgatory_aura.update(placements, lambda uid,n,why: self.purgatory_grant(frame,uid,n,why))
+
+    def external_sp_gauge(self, frame, uid):
+        if uid == self.uid and self.sp is not None:
+            return self.sp, self.sp_locked(frame)
+        if self.support_gauges.get(uid) is not None:
+            return self.support_gauges[uid], False
+        return None
+
+    def purgatory_grant(self, frame, uid, amount, reason):
+        state = self.external_sp_gauge(frame, uid)
+        if state is not None:
+            gauge, blocked = state
+            self.log("purgatory_sp", frame, source=PURGATORY, target=uid, reason=reason, requested=amount,
+                     **credit_sp(gauge, amount, blocked))
+
+    def advance(self, horizon=None):
+        """Advance through an inclusive frame on this wave schedule."""
+        if self._terminal is not None:
+            return self._terminal
         w=self.world
-        reason="horizon"
-        for frame in range(self.request["end_frame"]+1):
+        trace = stage_readiness.get()
+        observe_sp = trace is not None and self.uid in trace.skills
+        observer = battle_observer.get()
+        end_frame = self.request["end_frame"]
+        if horizon is not None:
+            end_frame = min(horizon, end_frame)
+        for frame in range(self._next_frame, end_frame+1):
+            self.frame = frame
+            if observer is not None:
+                observer.before_frame(self, frame)
             self.sync_cards(frame)
-            actions=[a for a in self.orders.orders.get(frame,()) if a["operator_id"]==self.uid]
+            if self.purgatory_aura:
+                self.update_purgatory(frame)
+            actions = self.actions_for_frame(frame)
             for a in actions:
                 if a.get("kind")=="servant_withdraw" and a.get("phase")=="before_tick":
                     self.player_action(frame,a)
@@ -358,13 +441,17 @@ class RangedOperatorBattle:
                     state.tick(frame)
                     for event in state.events[before:]:
                         self.events.append(dict(event,target=k))
-            w.allied_impacts(frame,self.states,self.events,arts_modifier=getattr(self,"ally_magic",None))
+                        if event.get("damage_q32") and hasattr(self,"after_ally_damage"):
+                            self.after_ally_damage(frame,k,event["damage_q32"])
+            w.allied_impacts(frame,self.states,self.events,arts_modifier=getattr(self,"ally_magic",None),
+                             after_damage=getattr(self,"after_ally_damage",None))
             for hit in self.corrections.get((frame,"before_attack_search"),()):
                 self.states[hit["target"]].apply_buildup(frame,hit["element"],hit["amount_q32"])
             self.before_incoming(frame)
-            w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None))
+            w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
+                      summon_damage=getattr(self,"summon_damage",None))
             if w.incoming:
-                for uid,unit in self.units.items():
+                for uid,unit in tuple(self.units.items()):
                     live=w.incoming.units.get(uid)
                     unit["hp"]=live["hp"] if live else 0
                     if not live:
@@ -387,8 +474,9 @@ class RangedOperatorBattle:
             if w.incoming:
                 w.incoming.blocked_sources={key for b in self.blockers.values() for key in b.manager.blocked}
             if w.settle_exits(frame,self.alive) is not None:
-                reason="stage_defeat"
-                break
+                self._next_frame = frame + 1
+                self._terminal = "stage_defeat"
+                return self._terminal
             self.tick(frame)
             for hit in self.corrections.get((frame,"after_attack_search"),()):
                 self.states[hit["target"]].apply_buildup(frame,hit["element"],hit["amount_q32"])
@@ -397,16 +485,30 @@ class RangedOperatorBattle:
                     self.player_action(frame,a)
             self.rng.advance_spawn_offsets(self.spawn_counts.get(frame,0))
             self.after_frame(frame)
+            if observe_sp:
+                trace.observe(self.uid, frame, w.present and self.sp is not None and self.sp.points >= self.sp.cost)
             for a in actions:
                 if a.get("kind")=="servant_withdraw" and a.get("phase")=="before_tick":
                     continue
                 if a.get("kind")=="skill" or a.get("phase")!="before_coroutines":
+                    if observe_sp and a.get("kind") == "skill" and a["operator_id"] == self.uid:
+                        trace.record(frame, self.uid, "skill", self.uid, "sp_ready_since")
                     self.player_action(frame,a)
+                    if observe_sp:
+                        trace.observe(self.uid, frame, w.present and self.sp is not None and self.sp.points >= self.sp.cost)
+            self._next_frame = frame + 1
             if w.settled(frame,self.states,self.events):
-                reason="stage_victory_projected"
-                break
+                self._terminal = "stage_victory_projected"
+                return self._terminal
+            if observer is not None:
+                observer.after_frame(self, frame)
+        return "horizon"
+
+    def run(self):
+        reason = self.advance()
+        w = self.world
         return w.stage_result(dict(stage=self.stage["code"],deployment=self.placement,operator_id=self.uid,skill=self.slot,
-            module=self.card["module"],module_level=self.card["module_level"],events=self.events,through_frame=frame,
+            module=self.card["module"],module_level=self.card["module_level"],events=self.events,through_frame=self.frame,
             stop=reason,status=reason,source=self.tables.source,remaining_hp_q32={k:s.hp for k,s in self.states.items()},
             sp=self.sp.points if self.sp else None,source_hp_q32=w.hp,rng=dict(seed=self.request.get("battle_random_seed",0),draws=self.rng.draws)))
 
@@ -417,4 +519,4 @@ class RangedOperatorBattle:
 
     @classmethod
     def stage_run(cls,tables,request):
-        return run_with_phalanx_waves(lambda t,r,s:cls(t,r,s).run(),tables,request)
+        return run_with_phalanx_waves(lambda t,r,s:run_frame_battle(cls,t,r,s),tables,request)

@@ -1,6 +1,7 @@
 """Ebenholz's ordinary empty/stored attack timing before skill activation."""
 from fractions import Fraction
 
+from .fixed import ONE
 from .frames import FPS
 from .mystic_equipment import storage_speed_trigger
 from .module_effects import equipped_phase, module_stat, selected_branch
@@ -12,8 +13,10 @@ def fixed_wait_frames(frame_ratio):
 
 
 def ebenholz_timing(tables, card):
+    from .animated_attack_clock import attack_interval, timing_from_release
     key = card["operator_id"]
-    attack = tables.mystic_attack(key)
+    attack = dict(tables.mystic_attack(key), **tables._component_fields("characters", key, ("_maxAnimScale",),
+                  "mystic_animation_scale", children=("Modes","Default","Body","Attack")))
     if attack["_timeMode"] != 0 or attack["_resetCdStrategy"] != 1:
         return dict(status="unresolved", reason="unreviewed_cooldown_strategy", prefab=attack)
     unit = tables.read("excel/character_table.json")[key]
@@ -42,14 +45,13 @@ def ebenholz_timing(tables, card):
 
     def budget(attack_speed):
         ratio = base * FPS * 100 / attack_speed
-        # HALF_FRAME tests remaining time at cast end. These pinned, stable
-        # speeds are away from the threshold and the FP comparison tolerance.
-        whole = ratio.numerator // ratio.denominator
-        steady = whole + int(ratio - whole >= Fraction(1, 2))
-        return dict(attack_speed=attack_speed, nominal_frames=str(ratio),
-                    fixed_wait_frames=fixed_wait_frames(ratio), steady_cooldown_frames=steady)
+        period = attack_interval(float(base),attack_speed)
+        step = int(tables.fixed_timestep()*ONE)
+        cast = timing_from_release(period,step,0,period/ONE)
+        return dict(attack_speed=attack_speed, nominal_frames=str(ratio), period_q32=period,
+                    fixed_wait_frames=cast.end_delay, steady_cooldown_frames=cast.repeat_frames(step))
 
-    return dict(status="conditional_ordinary_attack_timing", prefab=attack,
+    return dict(status="conditional_ordinary_attack_timing", prefab=attack, base_attack_time=float(base),
                 cooldown_condition="unchanged_period_at_cast_end_and_normal_attack_update",
                 empty=budget(speed), stored=budget(speed + bonus),
                 stored_speed_bonus=bonus, on_speed_change="reset_cooldown_preserving_progress",

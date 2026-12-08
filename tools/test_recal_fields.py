@@ -3,6 +3,7 @@ import unittest
 from types import SimpleNamespace
 
 from arkengine.damage import ordinary_arts_hit
+from arkengine.caster_stage import run_caster_stage
 from arkengine.deployment import ManualDeploymentProtection
 from arkengine.fixed import ONE
 from arkengine.opening_scene import PinnedTables, load_opening_scene
@@ -145,6 +146,63 @@ class RecalTests(unittest.TestCase):
         for _ in range(100):
             jammer.handler.objects()
         self.assertEqual(b.dp, 34)
+
+    def test_snow_s3_cadence_under_frost_on_the_stage_entry(self):
+        snow = "char_1046_sbell2"
+        result = run_caster_stage(self.tables, dict(
+            scene_model="caster_combat", stage_id=STAGE_ID, recal_rune_ids=list(RUNES),
+            squad=[dict(operator_id=snow, skill=3, module="Y")],
+            actions=[dict(frame=361, operator_id=snow, row=4, col=4, direction="RIGHT"),
+                     dict(frame=704, operator_id=snow, kind="skill")], end_frame=1020,
+        ))
+        hits = sorted({event["frame"] for event in result["events"] if event["kind"] == "sbell_area_arts"})
+        self.assertEqual([right - left for left, right in zip(hits, hits[1:])], [94, 94, 94])
+
+    def test_eyja_and_logos_repeat_attacks_under_frost(self):
+        for uid, module, start_kind, release_kind, frames in (
+            ("char_180_amgoat", "Y", "eyja_ordinary_attack", "eyja_ordinary_projectile",
+             [(393, 414), (478, 499), (563, 584), (648, 669)]),
+            ("char_4133_logos", "D", "logos_attack_start", "logos_projectile_release",
+             [(393, 409), (490, 506), (587, 603), (684, 700)]),
+        ):
+            with self.subTest(uid=uid):
+                result = run_caster_stage(self.tables, dict(
+                    stage_id=STAGE_ID, recal_rune_ids=list(RUNES), battle_random_seed=2131151312,
+                    map_random_seed=628499475, squad=[dict(operator_id=uid, skill=3, module=module)],
+                    actions=[dict(frame=361, operator_id=uid, row=4, col=4, direction="RIGHT")], end_frame=700))
+                starts = [e for e in result["events"] if e["kind"] == start_kind]
+                self.assertEqual([(e["frame"], e["release_frame"]) for e in starts], frames)
+                self.assertEqual([e["frame"] for e in result["events"] if e["kind"] == release_kind],
+                                 [release for _, release in frames])
+                if uid == "char_180_amgoat":
+                    talent, = [e for e in result["events"] if e["kind"] == "eyja_deployment_talent"]
+                    self.assertEqual(talent["attack_speed"], 15)
+                else:
+                    self.assertEqual([e["action"] for e in starts], ["Attack", "Attack_2"] * 2)
+
+    def test_frost_drone_death_retimes_eyjas_running_cooldown(self):
+        snow, logos, eyja = "char_1046_sbell2", "char_4133_logos", "char_180_amgoat"
+        result = run_caster_stage(self.tables, dict(
+            stage_id=STAGE_ID, recal_rune_ids=list(RUNES), battle_random_seed=2131151312, map_random_seed=628499475,
+            squad=[dict(operator_id=snow, skill=3, module="Y"), dict(operator_id=logos, skill=2, module="D"),
+                   dict(operator_id=eyja, skill=3, module="X")],
+            actions=[dict(frame=361, operator_id=snow, row=4, col=4, direction="RIGHT"),
+                     dict(frame=704, operator_id=snow, kind="skill"),
+                     dict(frame=936, operator_id=logos, row=5, col=6, direction="RIGHT"),
+                     dict(frame=1238, operator_id=logos, kind="skill"),
+                     dict(frame=1540, operator_id=eyja, row=3, col=8, direction="UP")], end_frame=1670))
+        drone = "w0-f0-a1-n0"
+        self.assertEqual([e["frame"] for e in result["events"] if e["kind"] == "enemy_killed" and e["target"] == drone],
+                         [1628])
+        self.assertEqual([(e["frame"], e["target"]) for e in result["events"] if e["kind"] == "eyja_ordinary_attack"],
+                         [(1572, drone), (1649, "w0-f0-a9-n0")])
+        self.assertEqual([e["frame"] for e in result["events"] if e["kind"] == "eyja_ordinary_projectile"], [1593, 1670])
+
+    def test_other_recal_map_and_ordinary_id_with_runes_report_the_selected_mode(self):
+        with self.assertRaisesRegex(ValueError, "level_recalrune_02-03 尚未接入整局"):
+            run_caster_stage(self.tables, dict(stage_id="level_recalrune_02-03", recal_rune_ids=[]))
+        with self.assertRaisesRegex(ValueError, "hard_05-01 与全息词条不匹配"):
+            run_caster_stage(self.tables, dict(stage_id="hard_05-01", recal_rune_ids=list(RUNES)))
 
 
 if __name__ == "__main__":

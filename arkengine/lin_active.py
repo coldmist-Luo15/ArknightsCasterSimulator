@@ -2,7 +2,6 @@
 import json
 from bisect import bisect_right
 from copy import deepcopy
-from fractions import Fraction
 from functools import partial
 
 from .attack_range import RangeContacts, circle_in_range, range_cells
@@ -15,12 +14,9 @@ from .damage import HP_EPSILON, ordinary_arts_hit
 from .device_timeline import lin_joint_sp, vent_timeline
 from .enemy_resistance import overload_resistance_bounds
 from .fixed import ONE, mul
-from .frames import FPS
 from .health_bounds import HealthBounds, _reviewed_regular_enemy
 from .lin_interactions import LIN, barrier_hit
-from .mystic_cycle import baked_key_sample
-from .mystic_timing import fixed_wait_frames
-from .opening_scene import bundle_environment
+from .animated_attack_clock import attack_interval, baked_attack_timing
 from .skill_assets import _script_classes, lin_begin, suspendable_buff
 from .target_priority import remaining_route_priority
 from .unity_box_contact import centered_range_boxes,range_sensor_contact
@@ -33,8 +29,8 @@ def _refresh_binding(tables):
         result, source = tables._prefab_data[key]
         tables.source[key] = source
         return result
-    raw, source = tables.verified_bundle("config/buff_template_holder.ab")
-    holder, = (o for o in bundle_environment(raw).objects if o.type.name == "MonoBehaviour")
+    assets, source = tables.battle_bundle("config/buff_template_holder.ab")
+    holder, = (o for o in assets.objects if o.type.name == "MonoBehaviour")
     events = {t["templateKey"]: {e["key"]: json.loads(e["value"]["SerializedState"])
               for e in t["eventToActions"]["_items"]} for t in holder.read_typetree()["_templates"]
               if t["templateKey"].startswith("lin_t_1")
@@ -56,8 +52,8 @@ def _refresh_binding(tables):
             or (damage["_damageType"], damage["_atkScaleVar"]) != ("MAGICAL", "atk_scale")):
         raise ValueError("林三技能击杀与护盾重建分支结构发生变化")
     actor = tables.source["caster_prefabs"][LIN]
-    raw, _ = tables.verified_bundle(actor["member"])
-    root = bundle_environment(raw).container[actor["container"]].deref()
+    assets, _ = tables.battle_bundle(actor["member"])
+    root = assets.container[actor["container"]].deref()
     classes = _script_classes(tables)
     buffs = []
     for obj in root.assets_file.objects.values():
@@ -74,8 +70,8 @@ def _refresh_binding(tables):
     buff, = buffs
     if buff["templateKey"] != "lin_t_1_s_3[refresh]" or buff["lifeTimeType"] != 1 or buff["lifeTime"] <= 0:
         raise ValueError("林三技能击杀触发器缺少有限期刷新标记")
-    raw, skill_source = tables.verified_bundle("battle/prefabs/[uc]skills.ab")
-    skill = bundle_environment(raw).container["dyn/battle/prefabs/[uc]skills/skchr_lin_3.prefab"].deref()
+    assets, skill_source = tables.battle_bundle("battle/prefabs/[uc]skills.ab")
+    skill = assets.container["dyn/battle/prefabs/[uc]skills/skchr_lin_3.prefab"].deref()
     objects = skill.assets_file.objects
     components = [objects[r["component"]["m_PathID"]].read_typetree() for r in skill.read_typetree()["m_Component"]]
     ctrl, = (f for f in components if "_extraAbilities" in f)
@@ -130,8 +126,8 @@ def lin_s3_profile(tables, card):
         return dict(status="unresolved", reason="unreviewed_lin_s3_attack_ability")
     if not tables._prefab_data.get(("caster_hatred_priority",LIN,mode["mode_index"])):
         return dict(status="unresolved", reason="unreviewed_lin_s3_target_order")
-    raw, _ = tables.verified_bundle(tables.source["caster_prefabs"][LIN]["member"])
-    actor = bundle_environment(raw).container[tables.source["caster_prefabs"][LIN]["container"]].deref()
+    assets, _ = tables.battle_bundle(tables.source["caster_prefabs"][LIN]["member"])
+    actor = assets.container[tables.source["caster_prefabs"][LIN]["container"]].deref()
     cast = actor.assets_file.objects[mode["attack_component"]].read_typetree()
     if cast["_alwaysPutIncludeTargetFirst"] or ability["_selectTargetSource"]!=1:
         return dict(status="unresolved", reason="unreviewed_lin_s3_primary_target_order")
@@ -162,17 +158,17 @@ def lin_s3_profile(tables, card):
     bake = tables.read(f"bakemuzzledata/character/{LIN}_{anim['battle_skin']}.json")["bakedAnimDatas"]
     front, back = (bake[v]["bakedEvents"][act["clip"]] for v in ("Front", "Back"))
     base_interval,speed = timing.pop()
-    interval = base_interval * 100 / speed
+    period = attack_interval(base_interval,speed + module_stat(phase,"attack_speed"))
     if (front != back or front["events"] != ["OnAttack"] or len(front["eventTime"]) != 1 or act["loop"]
-            or act["speed"] != 1 or interval != act["duration"]):
+            or act["speed"] != 1):
         return dict(status="unresolved", reason="unreviewed_lin_attack_animation_or_speed")
-    ticks, _ = baked_key_sample(front["eventTime"][0], 1, tables.fixed_timestep())
     refresh = _refresh_binding(tables)
     step = _raw_f32(tables.fixed_timestep())
+    clock,_ = baked_attack_timing(period,step,act["duration"],front["eventTime"][0],cast["_maxAnimScale"])
     lifetime = _raw_f32(refresh["refresh_seconds"])
     return dict(status="lin_s3_profile", ability=mode["ability"], range_id=skill["rangeId"],
-                clip=act["clip"], baked_event_seconds=front["eventTime"][0], ticks_to_event=ticks,
-                interval_frames=fixed_wait_frames(Fraction(interval) * FPS), target_snapshot="cast_start",
+                clip=act["clip"], baked_event_seconds=front["eventTime"][0], ticks_to_event=clock.hit_delay,
+                interval_frames=clock.repeat_frames(step), target_snapshot="cast_start",
                 output_stacks=lin_output_stacks(tables, phase, card),
                 target_limit=None, target_motion=["ground","fly"], damage_type="MAGICAL", delivery="direct",
                 attack_inputs=dict(base=base, max_trust=favor, potential=potential, module=module,

@@ -12,7 +12,7 @@ from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from arkengine.mystic_timing import storage_speed_trigger
-from arkengine.opening_scene import PinnedTables, bundle_environment
+from arkengine.opening_scene import PackageTables, bundle_environment
 from arkengine.skill_assets import _script_classes
 from verify_mystic_rounding import DIGEST, LIB
 from verify_skill_recovery import verify as verify_timer
@@ -24,7 +24,7 @@ def require(test, reason):
 
 
 def assets():
-    tables = PinnedTables()
+    tables = PackageTables()
     equip_id = "uniequip_003_ebnhlz"
     card = dict(module="Y", module_ids=[equip_id], module_level=3)
     trigger = storage_speed_trigger(tables, card)

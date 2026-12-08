@@ -1,0 +1,2613 @@
+{
+  "fps": 30,
+  "hp": 1000000,
+  "defense": 1000,
+  "resistance": 50,
+  "seeds": [
+    2105660740,
+    33649632,
+    1514693937,
+    355792698,
+    876654724,
+    740402358,
+    429943712,
+    874917465,
+    1598003724,
+    755434791,
+    1440489201,
+    90420331,
+    1596395818,
+    326564885,
+    1597853714,
+    778069058,
+    1619594643,
+    35382047,
+    2007194682,
+    1713701530,
+    842731257,
+    10602142,
+    1274710050,
+    1151112900,
+    699070897,
+    2143681422,
+    193360076,
+    858469180,
+    335928378,
+    73632062,
+    1129534657,
+    805639831,
+    1662261252,
+    869195958,
+    948661189,
+    569225126,
+    65457176,
+    293328102,
+    227517506,
+    1931511935,
+    1039665034,
+    987979315,
+    2068152888,
+    1202669568,
+    2090494609,
+    673209075,
+    4484336,
+    1000520010,
+    1520966072,
+    775488689,
+    1416792542,
+    797488946,
+    1030136008,
+    527069672,
+    152622603,
+    421854090,
+    1543224618,
+    587240831,
+    225157695,
+    2042350482,
+    1327282811,
+    1015388958,
+    102922000,
+    1188473010
+  ],
+  "stage": "sub_03-3-1",
+  "enemy": "enemy_1007_slime_3",
+  "level_type": "ELITE",
+  "deploy_frame": 1,
+  "operator_tile": [
+    3,
+    3
+  ],
+  "direction": "RIGHT",
+  "target_wait_tile": [
+    3,
+    4
+  ],
+  "spawn_lead_frames": 120,
+  "windows_seconds": [
+    10,
+    30
+  ],
+  "rows": [
+    {
+      "operator": "char_4227_gallus",
+      "skill": null,
+      "module": null,
+      "branch": "无",
+      "version": "V079",
+      "start": 180,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 1295.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 3181.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 3181.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_501_durin",
+      "skill": null,
+      "module": null,
+      "branch": "无",
+      "version": "V079",
+      "start": 180,
+      "seconds": 30,
+      "method": "estimate",
+      "note": "按普攻动作和一格弹道估算命中时点。",
+      "samples": 0,
+      "damage10": {
+        "mean": 1295.0,
+        "se": null
+      },
+      "damage30": {
+        "mean": 3514.9999,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 3514.9999,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_141_nights",
+      "skill": 2,
+      "module": "uniequip_002_nights",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 870,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8196.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 22026.75,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 20490.0,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_002_amiya",
+      "skill": 3,
+      "module": "uniequip_002_amiya",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 3720,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 15468.5998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 48158.3993,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 48158.3993,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_466_qanik",
+      "skill": 2,
+      "module": "uniequip_002_qanik",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 720,
+      "seconds": 7.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7922.0246,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 12548.0245,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 5271.7122,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_344_beewax",
+      "skill": 1,
+      "module": "uniequip_002_beewax",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 20.0,
+      "method": "local",
+      "note": "固定靶调用一技能完整循环，关技能恢复缴械。",
+      "samples": 0,
+      "damage10": {
+        "mean": 3620.0,
+        "se": null
+      },
+      "damage30": {
+        "mean": 7239.9999,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 7239.9999,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_344_beewax",
+      "skill": 2,
+      "module": "uniequip_002_beewax",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 20.0,
+      "method": "estimate",
+      "note": "方尖碑落在靶格，计算出现冲击和本体群攻。落碑帧按起手动作估算。",
+      "samples": 0,
+      "damage10": {
+        "mean": 3619.9999,
+        "se": null
+      },
+      "damage30": {
+        "mean": 5882.4999,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 5882.4999,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_338_iris",
+      "skill": 2,
+      "module": "uniequip_002_iris",
+      "branch": "MSC-X",
+      "version": "V079",
+      "start": 720,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5184.7198,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 9732.7197,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 9732.7197,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_297_hamoni",
+      "skill": 1,
+      "module": "uniequip_002_hamoni",
+      "branch": "MSC-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 5.0,
+      "method": "estimate",
+      "note": "技能弹使用固定靶回放；靶未被阻挡，退态后的普攻落点按基础动作估算。",
+      "samples": 0,
+      "damage10": {
+        "mean": 4505.9999,
+        "se": null
+      },
+      "damage30": {
+        "mean": 9011.9998,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 3003.9999,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_297_hamoni",
+      "skill": 2,
+      "module": "uniequip_002_hamoni",
+      "branch": "MSC-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 2001.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 4500.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 4500.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1011_lava2",
+      "skill": 1,
+      "module": "uniequip_002_lava2",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 1320,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 1710.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 5699.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 6839.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_134_ifrit",
+      "skill": 2,
+      "module": "uniequip_002_ifrit",
+      "branch": "BLA-X",
+      "version": "V079",
+      "start": 330,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7009.4002,
+        "se": 35.9809
+      },
+      "damage30": {
+        "mean": 18991.851,
+        "se": 128.0493
+      },
+      "damage_skill": {
+        "mean": 18991.851,
+        "se": 128.0493
+      }
+    },
+    {
+      "operator": "char_134_ifrit",
+      "skill": 2,
+      "module": "uniequip_003_ifrit",
+      "branch": "BLA-D",
+      "version": "V079",
+      "start": 330,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 6757.3799,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 27951.7835,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 27951.7835,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_134_ifrit",
+      "skill": 3,
+      "module": "uniequip_002_ifrit",
+      "branch": "BLA-X",
+      "version": "V079",
+      "start": 960,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 12977.91,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 27866.853,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 24658.0291,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_134_ifrit",
+      "skill": 3,
+      "module": "uniequip_003_ifrit",
+      "branch": "BLA-D",
+      "version": "V079",
+      "start": 960,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 19638.0793,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 40550.8026,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 37426.0027,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4229_aphris",
+      "skill": 1,
+      "module": "uniequip_002_aphris",
+      "branch": "BLA-Y",
+      "version": "V079",
+      "start": 1170,
+      "seconds": 30,
+      "method": "estimate",
+      "note": "一技能已自动开启，未手动放中继器；按直线射速估算着弹。",
+      "samples": 0,
+      "damage10": {
+        "mean": 5464.2732,
+        "se": null
+      },
+      "damage30": {
+        "mean": 18214.244,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 18214.244,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_4229_aphris",
+      "skill": 2,
+      "module": "uniequip_002_aphris",
+      "branch": "BLA-Y",
+      "version": "V079",
+      "start": 180,
+      "seconds": 8.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 17183.2496,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 21994.5595,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 16495.9196,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4229_aphris",
+      "skill": 3,
+      "module": "uniequip_002_aphris",
+      "branch": "BLA-Y",
+      "version": "V079",
+      "start": 330,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 13471.668,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 50518.7549,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 50518.7549,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_213_mostma",
+      "skill": 1,
+      "module": "uniequip_002_mostma",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 570,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 3164.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 10549.9998,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 10549.9998,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_213_mostma",
+      "skill": 1,
+      "module": "uniequip_003_mostma",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 570,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 3158.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 10529.9998,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 10529.9998,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_213_mostma",
+      "skill": 2,
+      "module": "uniequip_002_mostma",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 720,
+      "seconds": 7.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5696.9998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 9916.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 5169.4998,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_213_mostma",
+      "skill": 2,
+      "module": "uniequip_003_mostma",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 720,
+      "seconds": 7.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5686.1998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 9371.6997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 5159.6998,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_213_mostma",
+      "skill": 3,
+      "module": "uniequip_002_mostma",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 27.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5697.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 14769.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 14242.4999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_213_mostma",
+      "skill": 3,
+      "module": "uniequip_003_mostma",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 27.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5686.2,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 13320.4499,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 12793.9499,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_180_amgoat",
+      "skill": 2,
+      "module": "uniequip_002_amgoat",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8475.592,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 24162.872,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 24162.872,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_180_amgoat",
+      "skill": 2,
+      "module": "uniequip_003_amgoat",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7555.5964,
+        "se": 131.076
+      },
+      "damage30": {
+        "mean": 22009.101,
+        "se": 104.0756
+      },
+      "damage_skill": {
+        "mean": 22009.101,
+        "se": 104.0756
+      }
+    },
+    {
+      "operator": "char_180_amgoat",
+      "skill": 3,
+      "module": "uniequip_002_amgoat",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 870,
+      "seconds": 15.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 22686.263,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 40182.2744,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 34029.3945,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_180_amgoat",
+      "skill": 3,
+      "module": "uniequip_003_amgoat",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 870,
+      "seconds": 15.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 20069.9748,
+        "se": 103.8741
+      },
+      "damage30": {
+        "mean": 34965.8605,
+        "se": 131.7209
+      },
+      "damage_skill": {
+        "mean": 30057.5743,
+        "se": 103.8741
+      }
+    },
+    {
+      "operator": "char_2013_cerber",
+      "skill": 1,
+      "module": "uniequip_002_cerber",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 300,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 6660.0791,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 22813.7084,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 22813.7084,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_2013_cerber",
+      "skill": 1,
+      "module": "uniequip_003_cerber",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 300,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5983.5998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 17950.7994,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 17950.7994,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_2013_cerber",
+      "skill": 2,
+      "module": "uniequip_002_cerber",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 570,
+      "seconds": 40.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 19368.8878,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 60334.9674,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 80818.0072,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_2013_cerber",
+      "skill": 2,
+      "module": "uniequip_003_cerber",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 570,
+      "seconds": 40.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 14059.9997,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 44288.9991,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 59754.9988,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_2013_cerber",
+      "skill": 3,
+      "module": "uniequip_002_cerber",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 870,
+      "seconds": 60.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 15126.7395,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 43386.3984,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 89036.6168,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_2013_cerber",
+      "skill": 3,
+      "module": "uniequip_003_cerber",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 870,
+      "seconds": 60.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 13649.9994,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 40949.9983,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 83849.9965,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4027_heyak",
+      "skill": 2,
+      "module": "uniequip_002_heyak",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 270,
+      "seconds": 16.0,
+      "method": "estimate",
+      "note": "同一轻量靶吃九连发；逐弹计算浮空概率与对空天赋，弹道到达及退态后的首击取近似帧。",
+      "samples": 0,
+      "damage10": {
+        "mean": 14213.5773,
+        "se": null
+      },
+      "damage30": {
+        "mean": 28090.2954,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 23689.2955,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_4027_heyak",
+      "skill": 2,
+      "module": "uniequip_003_heyak",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 270,
+      "seconds": 16.0,
+      "method": "estimate",
+      "note": "同一轻量靶吃九连发；逐弹计算浮空概率与对空天赋，弹道到达及退态后的首击取近似帧。",
+      "samples": 0,
+      "damage10": {
+        "mean": 10806.0611,
+        "se": null
+      },
+      "damage30": {
+        "mean": 21587.6018,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 18010.1019,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_4027_heyak",
+      "skill": 3,
+      "module": "uniequip_002_heyak",
+      "branch": "CCR-X",
+      "version": "V079",
+      "start": 570,
+      "seconds": 45.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 6361.8863,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 21206.2876,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 31809.4314,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4027_heyak",
+      "skill": 3,
+      "module": "uniequip_003_heyak",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 570,
+      "seconds": 45.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 4609.3555,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 15364.5185,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 23046.7777,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4133_logos",
+      "skill": 1,
+      "module": "uniequip_002_logos",
+      "branch": "CCR-D",
+      "version": "V079",
+      "start": 1920,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 13159.5262,
+        "se": 282.4229
+      },
+      "damage30": {
+        "mean": 47875.0676,
+        "se": 422.2562
+      },
+      "damage_skill": {
+        "mean": 47875.0676,
+        "se": 422.2562
+      }
+    },
+    {
+      "operator": "char_4133_logos",
+      "skill": 1,
+      "module": "uniequip_003_logos",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 1920,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 11682.6466,
+        "se": 261.6916
+      },
+      "damage30": {
+        "mean": 32954.1853,
+        "se": 402.009
+      },
+      "damage_skill": {
+        "mean": 32954.1853,
+        "se": 402.009
+      }
+    },
+    {
+      "operator": "char_4133_logos",
+      "skill": 2,
+      "module": "uniequip_002_logos",
+      "branch": "CCR-D",
+      "version": "V079",
+      "start": 420,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 31801.0434,
+        "se": 265.0531
+      },
+      "damage30": {
+        "mean": 82907.3148,
+        "se": 387.7613
+      },
+      "damage_skill": {
+        "mean": 76126.8627,
+        "se": 388.6104
+      }
+    },
+    {
+      "operator": "char_4133_logos",
+      "skill": 2,
+      "module": "uniequip_003_logos",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 420,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 26375.7897,
+        "se": 239.0321
+      },
+      "damage30": {
+        "mean": 65515.8406,
+        "se": 382.9694
+      },
+      "damage_skill": {
+        "mean": 58278.322,
+        "se": 330.802
+      }
+    },
+    {
+      "operator": "char_4133_logos",
+      "skill": 3,
+      "module": "uniequip_002_logos",
+      "branch": "CCR-D",
+      "version": "V079",
+      "start": 570,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 27252.0705,
+        "se": 565.9661
+      },
+      "damage30": {
+        "mean": 85755.8692,
+        "se": 1032.4063
+      },
+      "damage_skill": {
+        "mean": 85755.8692,
+        "se": 1032.4063
+      }
+    },
+    {
+      "operator": "char_4133_logos",
+      "skill": 3,
+      "module": "uniequip_003_logos",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 570,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 20213.1744,
+        "se": 466.3499
+      },
+      "damage30": {
+        "mean": 62289.512,
+        "se": 758.5551
+      },
+      "damage_skill": {
+        "mean": 62289.512,
+        "se": 758.5551
+      }
+    },
+    {
+      "operator": "char_2015_dusk",
+      "skill": 1,
+      "module": "uniequip_002_dusk",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "estimate",
+      "note": "无击杀叠攻；估算初次召唤与落点。靶格可召唤，Y 的第二只按相邻可接敌格，S3 仅刷新靶格上的一只。",
+      "samples": 0,
+      "damage10": {
+        "mean": 4991.9999,
+        "se": null
+      },
+      "damage30": {
+        "mean": 13608.9997,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 13608.9997,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_2015_dusk",
+      "skill": 1,
+      "module": "uniequip_003_dusk",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "estimate",
+      "note": "无击杀叠攻；估算初次召唤与落点。靶格可召唤，Y 的第二只按相邻可接敌格，S3 仅刷新靶格上的一只。",
+      "samples": 0,
+      "damage10": {
+        "mean": 6404.9999,
+        "se": null
+      },
+      "damage30": {
+        "mean": 20382.9995,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 20382.9995,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_2015_dusk",
+      "skill": 2,
+      "module": "uniequip_002_dusk",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 510,
+      "seconds": 20.0,
+      "method": "estimate",
+      "note": "无击杀叠攻；估算初次召唤与落点。靶格可召唤，Y 的第二只按相邻可接敌格，S3 仅刷新靶格上的一只。",
+      "samples": 0,
+      "damage10": {
+        "mean": 6305.2998,
+        "se": null
+      },
+      "damage30": {
+        "mean": 14208.5495,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 11725.5496,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_2015_dusk",
+      "skill": 2,
+      "module": "uniequip_003_dusk",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 510,
+      "seconds": 20.0,
+      "method": "estimate",
+      "note": "无击杀叠攻；估算初次召唤与落点。靶格可召唤，Y 的第二只按相邻可接敌格，S3 仅刷新靶格上的一只。",
+      "samples": 0,
+      "damage10": {
+        "mean": 7434.5997,
+        "se": null
+      },
+      "damage30": {
+        "mean": 16693.5994,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 13982.5994,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_2015_dusk",
+      "skill": 3,
+      "module": "uniequip_002_dusk",
+      "branch": "SPC-X",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 60.0,
+      "method": "estimate",
+      "note": "无击杀叠攻；估算初次召唤与落点。靶格可召唤，Y 的第二只按相邻可接敌格，S3 仅刷新靶格上的一只。",
+      "samples": 0,
+      "damage10": {
+        "mean": 4763.5997,
+        "se": null
+      },
+      "damage30": {
+        "mean": 14290.7992,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 28780.5985,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_2015_dusk",
+      "skill": 3,
+      "module": "uniequip_003_dusk",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 60.0,
+      "method": "estimate",
+      "note": "无击杀叠攻；估算初次召唤与落点。靶格可召唤，Y 的第二只按相邻可接敌格，S3 仅刷新靶格上的一只。",
+      "samples": 0,
+      "damage10": {
+        "mean": 5890.1999,
+        "se": null
+      },
+      "damage30": {
+        "mean": 18082.9998,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 32792.5997,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_4141_marcil",
+      "skill": 1,
+      "module": "uniequip_002_marcil",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 1770,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 4531.4999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 16615.4995,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 16615.4995,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4141_marcil",
+      "skill": 2,
+      "module": "uniequip_002_marcil",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 2220,
+      "seconds": 30,
+      "method": "estimate",
+      "note": "按首次使魔已完成吟唱、尚未手动关闭升级估算；剩余魔力计入自身天赋。",
+      "samples": 0,
+      "damage10": {
+        "mean": 3847.4999,
+        "se": null
+      },
+      "damage30": {
+        "mean": 14107.4997,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 14107.4997,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_4141_marcil",
+      "skill": 3,
+      "module": "uniequip_002_marcil",
+      "branch": "SPC-Y",
+      "version": "V079",
+      "start": 1320,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 0.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 29497.5,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 29497.5,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_472_pasngr",
+      "skill": 2,
+      "module": "uniequip_002_pasngr",
+      "branch": "CHA-X",
+      "version": "V079",
+      "start": 720,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 6551.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 20383.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 23295.9997,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_472_pasngr",
+      "skill": 2,
+      "module": "uniequip_003_pasngr",
+      "branch": "CHA-Y",
+      "version": "V079",
+      "start": 720,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7049.1331,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 20364.1624,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 23497.1104,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_472_pasngr",
+      "skill": 3,
+      "module": "uniequip_002_pasngr",
+      "branch": "CHA-X",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8959.9998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 13999.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 13999.9997,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_472_pasngr",
+      "skill": 3,
+      "module": "uniequip_003_pasngr",
+      "branch": "CHA-Y",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9639.8401,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 15062.2501,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 15062.2501,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_426_billro",
+      "skill": 1,
+      "module": "uniequip_002_billro",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 1050,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 4180.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 8359.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 8359.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_426_billro",
+      "skill": 1,
+      "module": "uniequip_003_billro",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 1050,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 4346.6,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 8693.1999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 8693.1999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_426_billro",
+      "skill": 2,
+      "module": "uniequip_002_billro",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 1320,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 6896.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 17555.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 17555.9997,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_426_billro",
+      "skill": 2,
+      "module": "uniequip_003_billro",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 1320,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7171.8899,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 18255.7196,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 18255.7196,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_426_billro",
+      "skill": 3,
+      "module": "uniequip_002_billro",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 1650,
+      "seconds": 21.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 6796.8167,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 26228.9269,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 26228.9269,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_426_billro",
+      "skill": 3,
+      "module": "uniequip_003_billro",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 1650,
+      "seconds": 21.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7067.7137,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 27274.3191,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 27274.3191,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4080_lin",
+      "skill": 1,
+      "module": "uniequip_002_lin",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 3296.0,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 8239.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 8239.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4080_lin",
+      "skill": 1,
+      "module": "uniequip_003_lin",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 3381.696,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 8454.2399,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 8454.2399,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4080_lin",
+      "skill": 2,
+      "module": "uniequip_002_lin",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 270,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5149.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 13904.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 13904.9997,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4080_lin",
+      "skill": 2,
+      "module": "uniequip_003_lin",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 270,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5283.8999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 14266.5297,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 14266.5297,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4080_lin",
+      "skill": 3,
+      "module": "uniequip_002_lin",
+      "branch": "PLX-X",
+      "version": "V079",
+      "start": 720,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7724.9998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 23174.9995,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 23174.9995,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4080_lin",
+      "skill": 3,
+      "module": "uniequip_003_lin",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 720,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7925.8498,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 23777.5495,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 23777.5495,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1046_sbell2",
+      "skill": 1,
+      "module": "uniequip_002_sbell2",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 180,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 2744.9498,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 2744.9498,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 2744.9498,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1046_sbell2",
+      "skill": 2,
+      "module": "uniequip_002_sbell2",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 1470,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 11085.3746,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 33256.1239,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 33256.1239,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1046_sbell2",
+      "skill": 3,
+      "module": "uniequip_002_sbell2",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 360,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 19763.6388,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 62584.8563,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 75760.6155,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 1,
+      "module": "uniequip_002_gdglow",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 570,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 14820.6822,
+        "se": 92.1437
+      },
+      "damage30": {
+        "mean": 42307.2776,
+        "se": 101.3769
+      },
+      "damage_skill": {
+        "mean": 39574.3821,
+        "se": 88.5049
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 1,
+      "module": "uniequip_003_gdglow",
+      "branch": "FUN-Y",
+      "version": "V079",
+      "start": 570,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 15609.1552,
+        "se": 86.5966
+      },
+      "damage30": {
+        "mean": 44672.4117,
+        "se": 140.3686
+      },
+      "damage_skill": {
+        "mean": 42020.345,
+        "se": 137.5403
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 2,
+      "module": "uniequip_002_gdglow",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 2220,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 11970.2321,
+        "se": 80.1409
+      },
+      "damage30": {
+        "mean": 37353.5763,
+        "se": 99.2196
+      },
+      "damage_skill": {
+        "mean": 37353.5763,
+        "se": 99.2196
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 2,
+      "module": "uniequip_003_gdglow",
+      "branch": "FUN-Y",
+      "version": "V079",
+      "start": 2220,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 12975.3349,
+        "se": 96.3721
+      },
+      "damage30": {
+        "mean": 41319.5743,
+        "se": 129.5986
+      },
+      "damage_skill": {
+        "mean": 41319.5743,
+        "se": 129.5986
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 3,
+      "module": "uniequip_002_gdglow",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 660,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 12330.8072,
+        "se": 123.8085
+      },
+      "damage30": {
+        "mean": 41477.4963,
+        "se": 176.2725
+      },
+      "damage_skill": {
+        "mean": 41477.4963,
+        "se": 176.2725
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 3,
+      "module": "uniequip_003_gdglow",
+      "branch": "FUN-Y",
+      "version": "V079",
+      "start": 660,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 12816.9028,
+        "se": 86.4032
+      },
+      "damage30": {
+        "mean": 44098.4182,
+        "se": 173.9562
+      },
+      "damage_skill": {
+        "mean": 44098.4182,
+        "se": 173.9562
+      }
+    },
+    {
+      "operator": "char_1038_whitw2",
+      "skill": 1,
+      "module": "uniequip_002_whitw2",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 300,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8489.0698,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 26541.5398,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 26541.5398,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1038_whitw2",
+      "skill": 2,
+      "module": "uniequip_002_whitw2",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 22.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 21173.5702,
+        "se": 23.9063
+      },
+      "damage30": {
+        "mean": 50144.2991,
+        "se": 386.9205
+      },
+      "damage_skill": {
+        "mean": 49221.7835,
+        "se": 235.3734
+      }
+    },
+    {
+      "operator": "char_1038_whitw2",
+      "skill": 3,
+      "module": "uniequip_002_whitw2",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 600,
+      "seconds": 40.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 16841.52,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 59497.0402,
+        "se": 4.8992
+      },
+      "damage_skill": {
+        "mean": 83470.6808,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4046_ebnhlz",
+      "skill": 3,
+      "module": "uniequip_002_ebnhlz",
+      "branch": "MSC-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9799.2177,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 31030.8559,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 31030.8559,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4046_ebnhlz",
+      "skill": 3,
+      "module": "uniequip_003_ebnhlz",
+      "branch": "MSC-Y",
+      "version": "V079",
+      "start": 420,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 10489.7426,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 31469.2278,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 31469.2278,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4046_ebnhlz",
+      "skill": 3,
+      "module": "uniequip_004_ebnhlz",
+      "branch": "MSC-D",
+      "version": "V079",
+      "start": 420,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 17840.7934,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 54376.7503,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 54376.7503,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4226_veen",
+      "skill": 1,
+      "module": "uniequip_002_veen",
+      "branch": "MSC-Y",
+      "version": "V079",
+      "start": 510,
+      "seconds": 18.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9895.1998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 21116.9995,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 16811.9996,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4226_veen",
+      "skill": 2,
+      "module": "uniequip_002_veen",
+      "branch": "MSC-Y",
+      "version": "V079",
+      "start": 780,
+      "seconds": 28.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9676.6998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 41205.8992,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 40725.8992,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4226_veen",
+      "skill": 3,
+      "module": "uniequip_002_veen",
+      "branch": "MSC-Y",
+      "version": "V079",
+      "start": 630,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9710.0797,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 40799.7185,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 40799.7185,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4146_nymph",
+      "skill": 1,
+      "module": "uniequip_002_nymph",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5793.5999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 39510.6539,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 28355.6992,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4146_nymph",
+      "skill": 1,
+      "module": "uniequip_003_nymph",
+      "branch": "PRI-Y",
+      "version": "V079",
+      "start": 420,
+      "seconds": 20.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5759.5999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 41014.8315,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 29021.6757,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4146_nymph",
+      "skill": 2,
+      "module": "uniequip_002_nymph",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 210,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5777.6249,
+        "se": 70.2832
+      },
+      "damage30": {
+        "mean": 10030.9685,
+        "se": 350.3969
+      },
+      "damage_skill": {
+        "mean": 10030.9685,
+        "se": 350.3969
+      }
+    },
+    {
+      "operator": "char_4146_nymph",
+      "skill": 2,
+      "module": "uniequip_003_nymph",
+      "branch": "PRI-Y",
+      "version": "V079",
+      "start": 210,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 5743.7186,
+        "se": 69.8708
+      },
+      "damage30": {
+        "mean": 9972.1013,
+        "se": 348.3406
+      },
+      "damage_skill": {
+        "mean": 9972.1013,
+        "se": 348.3406
+      }
+    },
+    {
+      "operator": "char_4146_nymph",
+      "skill": 3,
+      "module": "uniequip_002_nymph",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 690,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 14057.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 41321.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 48137.9996,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4146_nymph",
+      "skill": 3,
+      "module": "uniequip_003_nymph",
+      "branch": "PRI-Y",
+      "version": "V079",
+      "start": 690,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 13975.4999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 41079.4997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 47855.4996,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1040_blaze2",
+      "skill": 1,
+      "module": "uniequip_002_blaze2",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 360,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 17753.6797,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 44144.3842,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 44144.3842,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1040_blaze2",
+      "skill": 1,
+      "module": "uniequip_003_blaze2",
+      "branch": "PRI-Y",
+      "version": "V079",
+      "start": 360,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 16378.5995,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 40134.7988,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 40134.7988,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1040_blaze2",
+      "skill": 2,
+      "module": "uniequip_002_blaze2",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 510,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 26469.5926,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 66577.6401,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 73071.6276,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1040_blaze2",
+      "skill": 2,
+      "module": "uniequip_003_blaze2",
+      "branch": "PRI-Y",
+      "version": "V079",
+      "start": 510,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 23573.4993,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 59000.7482,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 64710.1231,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1040_blaze2",
+      "skill": 3,
+      "module": "uniequip_002_blaze2",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 420,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 24111.8742,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 29301.8741,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 29301.8741,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1040_blaze2",
+      "skill": 3,
+      "module": "uniequip_003_blaze2",
+      "branch": "PRI-Y",
+      "version": "V079",
+      "start": 420,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 24251.2492,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 29471.2491,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 29471.2491,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4204_mantra",
+      "skill": 2,
+      "module": "uniequip_002_mantra",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 330,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 20880.2852,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 52948.0658,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 50115.1808,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4204_mantra",
+      "skill": 3,
+      "module": "uniequip_002_mantra",
+      "branch": "PRI-X",
+      "version": "V079",
+      "start": 390,
+      "seconds": 40.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9821.2498,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 31100.6243,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 40921.8741,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_450_necras",
+      "skill": 1,
+      "module": "uniequip_002_necras",
+      "branch": "SOC-X",
+      "version": "V079",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 4510.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 11885.9996,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 11885.9996,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_450_necras",
+      "skill": 2,
+      "module": "uniequip_002_necras",
+      "branch": "SOC-X",
+      "version": "V079",
+      "start": 300,
+      "seconds": 12.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 11551.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 18391.9998,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 13983.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_450_necras",
+      "skill": 3,
+      "module": "uniequip_002_necras",
+      "branch": "SOC-X",
+      "version": "V079",
+      "start": 450,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 10259.9998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 14819.9997,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 14819.9997,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_164_nightm",
+      "skill": 1,
+      "module": "uniequip_002_nightm",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 1020,
+      "seconds": 60.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 2687.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 7679.9998,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 14975.9997,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_164_nightm",
+      "skill": 2,
+      "module": "uniequip_002_nightm",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 720,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 2887.92,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 8083.4399,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 8083.4399,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4152_morphs",
+      "skill": 1,
+      "module": "uniequip_002_morphs",
+      "branch": "SOC-X",
+      "version": "V080",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 4520.9999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 9863.9998,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 9863.9998,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4152_morphs",
+      "skill": 2,
+      "module": "uniequip_002_morphs",
+      "branch": "SOC-X",
+      "version": "V080",
+      "start": 480,
+      "seconds": 40.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 14785.3631,
+        "se": 100.2073
+      },
+      "damage30": {
+        "mean": 53961.7957,
+        "se": 414.0059
+      },
+      "damage_skill": {
+        "mean": 75193.2396,
+        "se": 444.4174
+      }
+    },
+    {
+      "operator": "char_4152_morphs",
+      "skill": 3,
+      "module": "uniequip_002_morphs",
+      "branch": "SOC-X",
+      "version": "V080",
+      "start": 330,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 37698.0238,
+        "se": 59.1238
+      },
+      "damage30": {
+        "mean": 128295.7559,
+        "se": 72.8673
+      },
+      "damage_skill": {
+        "mean": 150110.753,
+        "se": 72.5932
+      }
+    }
+  ]
+}

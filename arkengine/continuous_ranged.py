@@ -49,10 +49,12 @@ class RangedStageTargets(MovingTargets):
         self.note_mount(key,frame,"same_coroutine_wave_birth_before_projectile")
         return frame
 
-    def by_id(self,key,frame,*,projectile_born=None):
+    def by_id(self,key,frame,*,projectile_born=None,observer_born=None):
         from .stage_channel import object_position_frame
+        if observer_born is None:
+            observer_born = self.deployment_frame
         tick=object_position_frame(self.births[key],frame,self.positions,self.active,key,
-            observer_born=self.deployment_frame if projectile_born is None else projectile_born,
+            observer_born=observer_born if projectile_born is None else projectile_born,
             observer_phase="INPUT" if projectile_born is None else "COROUTINES",same_phase_rule=self.enemy_before_projectile)
         return self.receiver_at(key,tick,observer_frame=frame)
 
@@ -82,10 +84,11 @@ class RangedStageTargets(MovingTargets):
     def selectable(self,key,frame):
         return key not in self.departed and self.wave.targetable(key,frame)
 
-    def allied_impacts(self,frame,states,logs,on_dark=None,arts_modifier=None):
+    def allied_impacts(self,frame,states,logs,on_dark=None,arts_modifier=None,after_damage=None):
         for kind,hit in self.shared_hits.get(frame,()):
             key=hit["target"]
-            if key not in self.active[frame] or states[key].hp<=HP_EPSILON or key in getattr(self,"sleeping",()):
+            if (key not in self.active[frame] or states[key].hp<=HP_EPSILON or
+                    key in getattr(self,"sleeping",()) and not hit.get("can_hit_sleeping",False)):
                 continue
             state=states[key]
             prior=state.burst
@@ -112,10 +115,14 @@ class RangedStageTargets(MovingTargets):
                                  hp_after_q32=state.hp))
             if on_dark and state.burst=="DARK" and prior!="DARK":
                 on_dark(frame,key)
+            if after_damage and kind in ("ally_arts_hits","ally_physical_hits"):
+                after_damage(frame,key,result["damage_q32"])
 
 
-    def snapshot(self,frame,*,projectile_born=None):
-        return [r for r in super().snapshot(frame,projectile_born=projectile_born) if self.selectable(r["id"],frame)]
+    def snapshot(self,frame,*,projectile_born=None,observer_born=None):
+        return [row for key in self.stats
+                if (row := self.by_id(key,frame,projectile_born=projectile_born,observer_born=observer_born)) is not None
+                and self.selectable(key,frame)]
 
     def select(self,rows,frame,*,frame_by_target=None):
         by_key={r["id"]:r for r in rows}
@@ -132,7 +139,7 @@ class RangedStageTargets(MovingTargets):
             logs.append(dict(kind=reason,frame=frame,operator_id=self.operator))
 
     def receive(self,frame,states,logs,*,res_bonus=0,field_scale=None,before_fire=None,interrupt_delay=None,hit_label=None,
-                owner_damage=None,taunt=None):
+                owner_damage=None,taunt=None,summon_damage=None):
         incoming=self.incoming
         if not incoming:
             return
@@ -150,6 +157,12 @@ class RangedStageTargets(MovingTargets):
         res[self.operator]+=_raw_f32(res_bonus)
         for source,holder,loss,kind,details in incoming.damage_events(frame,self.receiver.defenses,res,self.receiver.external):
             if holder!=self.operator:
+                applied = summon_damage(frame,holder,source,loss,details.get("damage_type")) if summon_damage else None
+                if applied is not None:
+                    damage, hp = applied
+                    logs.append(dict(kind=hit_label or kind+"_hit",incoming_kind=kind+"_hit",frame=frame,
+                                     source=source,holder=holder,damage_q32=damage,hp_after_q32=hp))
+                    continue
                 unit=incoming.units[holder]
                 unit["hp"]=max(0,unit["hp"]-loss)
                 logs.append(dict(kind=hit_label or kind+"_hit",incoming_kind=kind+"_hit",frame=frame,source=source,holder=holder,damage_q32=loss,hp_after_q32=unit["hp"]))

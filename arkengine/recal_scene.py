@@ -110,6 +110,8 @@ def load_recal_scene(tables, stage_id, rune_ids):
     if stage_id != STAGE_ID:
         raise ValueError(f"全息关卡入口未接入 {stage_id}")
     tables.begin_scene()
+    if hasattr(tables, "select_stage"):
+        tables.select_stage(stage_id)
     season = tables.read("excel/crisis_v2_table.json")["recalRuneData"]["seasons"]["recalRune_season_1"]
     stage = season["stages"][stage_id]
     # Ordinary scene consumers use code/name and test difficulty before running
@@ -182,7 +184,7 @@ def load_recal_scene(tables, stage_id, rune_ids):
             for action in fragment["actions"]:
                 if action["hiddenGroup"] in rules.enabled_groups:
                     action["hiddenGroup"] = None
-    unit = tables.read("excel/character_table.json")[DEVICE]
+    unit = tables.device_table("excel/character_table.json")[DEVICE]
     preset, = level["predefines"]["tokenCards"]
     if preset["inst"]["characterKey"]!=DEVICE:
         raise ValueError("全息 H5-1 的干扰装置预设已改变")
@@ -192,9 +194,9 @@ def load_recal_scene(tables, stage_id, rune_ids):
              for k in ("maxHp","atk","def","cost","respawnTime","blockCnt","tauntLevel")}
     panel["magicResistance"] = frames[0]["data"]["magicResistance"]
     skill_id = unit["skills"][preset["skillIndex"]]["skillId"]
-    skill = tables.read("excel/skill_table.json")[skill_id]["levels"][preset["mainSkillLvl"]-1]
+    skill = tables.device_table("excel/skill_table.json")[skill_id]["levels"][preset["mainSkillLvl"]-1]
     rules.token_cards[DEVICE] = dict(initial_count=preset["initialCnt"],panel=rules.prepare_panel(DEVICE,"TRAP",panel),
         slots=tables.placement(DEVICE)["_occupiedRemainingCharacterCnt"],buildable=buildable,
-        skill=skill,range=tables.read("excel/range_table.json")[skill["rangeId"]],buffs=device_buffs)
+        skill=skill,range=tables.device_table("excel/range_table.json")[skill["rangeId"]],buffs=device_buffs)
     scene = OpeningScene(stage,level,enemies,[],{},{},tables.source,recal=rules)
     return scene

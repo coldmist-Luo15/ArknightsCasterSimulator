@@ -3,9 +3,8 @@ from collections import defaultdict
 from fractions import Fraction
 
 from .attack_range import circle_in_range,range_cells
-from .baked_mount import single
 from .caster_catalog import resolve_caster_loadout
-from .caster_first_spell import _selected_clip, attack_key_clock
+from .animated_attack_clock import timed_attack
 from .caster_prefabs import caster_prefab_evidence
 from .caster_ranges import skill_range_cells
 from .caster_runtime import default_attack,phalanx_default
@@ -16,7 +15,6 @@ from .marcil_chant import UID, resolve_chant_start
 from .marcil_deploy import _birth,companion_deck_buff
 from .marcil_mana import entry_mana
 from .module_effects import active_board, equipped_phase, talent_rows
-from .mystic_timing import fixed_wait_frames
 from .phalanx_skills import CARN
 from .continuous_ranged import prepare_continuous_ranged
 from .phalanx_wave import run_with_phalanx_waves
@@ -129,11 +127,10 @@ def _simulate(tables,request,releases):
     panel=dict(card["panel_attributes"])
     if UID in companion["affected"]:
         panel["attackSpeed"]+=companion["affected"][UID]["attack_speed_add_q32"]/ONE
-    interval = single(single(panel["baseAttackTime"]) * 100 / single(panel["attackSpeed"]))
-    delay, _ = attack_key_clock(tables, evidence, facing, "Attack", interval)
-    clip, _ = _selected_clip(tables, evidence, "Attack", facing)
-    duration = fixed_wait_frames(single(min(interval, clip["duration"]) / dt))
-    cooldown = max(duration, fixed_wait_frames(single(interval / dt)))
+    def normal_timing(view):
+        timing = timed_attack(tables, evidence, view, "Attack", panel["baseAttackTime"], panel["attackSpeed"], step)
+        return timing.hit_delay, timing.end_delay, timing.repeat_frames(step)
+    delay, duration, cooldown = normal_timing(facing)
     grid_args = dict(placement=place, rows=event["rows"], cols=event["cols"])
     if slot==1:
         grids={power:skill_range_cells(tables,card,dict(grid_args,talent_powered=power))["cells"] for power in (False,True)}
@@ -285,10 +282,7 @@ def _simulate(tables,request,releases):
             card_events.append(dict(kind="deploy",frame=frame))
             log.append(dict(kind="deploy",frame=frame,mana=mana))
             friends[UID].update(row=a["row"],col=a["col"],frame=frame,hp_q32=self_max_hp)
-            delay,_=attack_key_clock(tables,evidence,facing,"Attack",interval)
-            clip,_=_selected_clip(tables,evidence,"Attack",facing)
-            duration=fixed_wait_frames(single(min(interval,clip["duration"])/dt))
-            cooldown=max(duration,fixed_wait_frames(single(interval/dt)))
+            delay,duration,cooldown=normal_timing(facing)
             born_end=frame+_birth(tables,card,evidence,facing)["born_exit_update"]
             mode,pending,chant,poll="Default",None,None,born_end+1
             mana_timer=resume=attack_ends=check_at=None

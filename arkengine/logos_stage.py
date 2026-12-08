@@ -1,4 +1,5 @@
 """Logos S2 lock, talent projectiles and changing receiver speed on native ground waves."""
+from .animated_attack_clock import RangedAttackClock
 from .attack_range import circle_in_range,range_cells
 from .baked_mount import single
 from .caster_cast import run_committed_cast
@@ -9,7 +10,7 @@ from .marcil_deploy import _birth
 from collections import Counter
 from .caster_runtime import default_attack
 from .damage import HP_EPSILON
-from .elemental_projectiles import ranged_shot_release, stationary_cast_mounts
+from .elemental_projectiles import stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .enemy_speed import movement_cap,scaled_move_attribute
 from .fixed import ONE,mul
@@ -77,8 +78,7 @@ def _simulate(tables,request,releases):
             life["_managedBySource"] or life["_randomDelayToBorn"]):
         raise ValueError("逻各斯普通追踪弹的移动选项发生变化")
     panel=card["panel_attributes"]
-    normal_interval=single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]))
-    normal_period=fixed_wait_frames(single(normal_interval/rule.timestep))
+    attack_clock = RangedAttackClock(tables, spec, panel["baseAttackTime"])
     gauge,_=deploy_skill(tables,card,start)
     grant=int(_trait_values(card).get("sp",0))
     if grant:
@@ -241,14 +241,12 @@ def _simulate(tables,request,releases):
                     logs.append(dict(kind="lock_attack_start",frame=frame,target=key,position=[target["row"],target["col"]]))
                     search+=rule.period
                 else:
-                    shot=ranged_shot_release(tables,spec,default,attack_frame=frame,attack_interval=normal_interval,
-                                             facing=event["view"],mode_path=None)
                     action=actions[ordinary_index%len(actions)]
                     ordinary_index+=1
-                    shot["clock"]["action"]=action
-                    ordinary_due=dict(shot,target=key,sign=face_sign)
+                    timing, animation = attack_clock.animation(event["view"], action, panel["attackSpeed"])
+                    ordinary_due=dict(release_frame=frame+timing.hit_delay,clock=animation,target=key,sign=face_sign)
                     logs.append(dict(kind="ordinary_attack_start",frame=frame,target=key,action=action))
-                    search+=normal_period
+                    search+=timing.repeat_frames(attack_clock.step)
         if active and frame>entered and not controlled and focus.advance(int(rule.timestep*ONE)) and not in_attack and lock is not None:
             clear_lock(frame,"attack_state_exit")
 

@@ -26,6 +26,109 @@
       "skills": {},
       "modules": {}
     },
+    "char_141_nights": {
+      "name": "夜烟",
+      "source": {
+        "title": "夜烟",
+        "revision": 442336,
+        "page_id": 1717,
+        "url": "https://prts.wiki/api.php?action=parse&page=%E5%A4%9C%E7%83%9F&prop=text%7Crevid&format=json&formatversion=2",
+        "sha256": "753d845dcea7fc0ebd807daebc407ac029cb9410b7dda9aee13d3ac2314fc2be",
+        "snapshot": "runs/2026-11-18-phase1d/prts/char_141_nights/response.json",
+        "permalink": "https://prts.wiki/index.php?oldid=442336",
+        "retrieved_at": "2026-11-18T01:27:54.485409+00:00"
+      },
+      "branch": "中坚术师",
+      "trait": "攻击造成法术伤害",
+      "branch_notes": [
+        "可对空。"
+      ],
+      "talent_notes": {
+        "第一天赋": []
+      },
+      "skills": {
+        "1": {
+          "id": "skcom_atk_up[2]",
+          "name": "攻击力强化·β型",
+          "description_m3": "攻击力+80%",
+          "notes": [],
+          "footnotes": []
+        },
+        "2": {
+          "id": "skchr_nights_2",
+          "name": "赤色之瞳",
+          "description_m3": "最大生命值-75%；攻击力+60%，攻击速度+60",
+          "notes": [],
+          "footnotes": []
+        }
+      },
+      "modules": {
+        "uniequip_002_nights": {
+          "name": "女巫的帽子",
+          "levels": {
+            "1": "特性追加：无视目标10点法术抗性",
+            "2": "天赋【黑色迷雾】更新 攻击使目标法术抗性-24%，持续1秒",
+            "3": "天赋【黑色迷雾】更新 攻击使目标法术抗性-27%，持续1秒"
+          }
+        }
+      }
+    },
+    "char_002_amiya": {
+      "name": "阿米娅",
+      "source": {
+        "title": "阿米娅",
+        "revision": 446400,
+        "page_id": 1751,
+        "url": "https://prts.wiki/api.php?action=parse&page=%E9%98%BF%E7%B1%B3%E5%A8%85&prop=text%7Crevid&format=json&formatversion=2",
+        "sha256": "93ef322301fa60df74954a55d4badd7e754c409f5b595624a910160accb8b90d",
+        "snapshot": "runs/2026-11-18-phase1d/prts/char_002_amiya/response.json",
+        "permalink": "https://prts.wiki/index.php?oldid=446400",
+        "retrieved_at": "2026-11-18T01:27:44.256895+00:00"
+      },
+      "branch": "中坚术师",
+      "trait": "攻击造成法术伤害",
+      "branch_notes": [
+        "可对空。"
+      ],
+      "talent_notes": {
+        "第一天赋": []
+      },
+      "skills": {
+        "1": {
+          "id": "skcom_magic_rage[3]",
+          "name": "战术咏唱·γ型",
+          "description_m3": "攻击速度+90",
+          "notes": [],
+          "footnotes": []
+        },
+        "2": {
+          "id": "skchr_amiya_2",
+          "name": "精神爆发",
+          "description_m3": "每次攻击变为攻击力60%的8连发，随机攻击范围内的目标 技能自动开启，持续时间结束后阿米娅晕眩10秒",
+          "notes": [],
+          "footnotes": []
+        },
+        "3": {
+          "id": "skchr_amiya_3",
+          "name": "奇美拉",
+          "description_m3": "攻击力+230%，生命上限+100%，攻击范围扩大，伤害类型变为真实 技能结束后阿米娅强制退出战场",
+          "notes": [
+            "强制退出战场视为撤回干员，返还部分部署费用"
+          ],
+          "footnotes": []
+        }
+      },
+      "modules": {
+        "uniequip_002_amiya": {
+          "name": "DWDB-221E",
+          "levels": {
+            "1": "特性追加：普通攻击命中精英或领袖敌人时获得1点技力",
+            "2": "天赋【情绪吸收】更新 成功造成伤害后[注 1]额外回复3点技力，消灭敌人后额外获得8点技力",
+            "3": "天赋【情绪吸收】更新 成功造成伤害后[注 1]额外回复3点技力，消灭敌人后额外获得10点技力"
+          }
+        }
+      }
+    },
     "char_466_qanik": {
       "name": "雪绒",
       "source": {
@@ -129,6 +232,61 @@
         }
       }
     },
+    "char_338_iris": {
+      "name": "爱丽丝",
+      "source": {
+        "title": "爱丽丝",
+        "revision": 446381,
+        "page_id": 25288,
+        "url": "https://prts.wiki/api.php?action=parse&page=%E7%88%B1%E4%B8%BD%E4%B8%9D&prop=text%7Crevid&format=json&formatversion=2",
+        "sha256": "dc29f65c025f93e5b07b6149a1fdabc30d751c562bdcd5bddaca89ecd83bf015",
+        "snapshot": "runs/2026-11-18-phase1d/prts/char_338_iris/response.json",
+        "permalink": "https://prts.wiki/index.php?oldid=446381",
+        "retrieved_at": "2026-11-18T01:28:06.884515+00:00"
+      },
+      "branch": "秘术师",
+      "trait": "攻击造成法术伤害，在找不到攻击目标时可以将攻击能量储存起来之后一齐发射（最多3个）",
+      "branch_notes": [
+        "可对空。 能量储存与攻击占用相同的攻击间隔：在进行攻击判定时，若范围内存在有效目标，则进行普通攻击；若无有效目标且能量储存数未满，则改为储存一份攻击能量（属于攻击行为）；仅没有有效目标，且能量储存数已满的情况下才进入待机状态。 攻击被打断且弹道未能成功生成的情况下，储存的能量不会被消耗。 由储存能量形成的弹道造成攻击力100%的法术普通伤害"
+      ],
+      "talent_notes": {
+        "第一天赋": [
+          "天赋加成为攻击力倍率提升"
+        ]
+      },
+      "skills": {
+        "1": {
+          "id": "skchr_iris_1",
+          "name": "童话守卫者",
+          "description_m3": "攻击范围改变，攻击间隔大幅度缩短(*0.2)，每次攻击造成相当于攻击力50%的法术伤害",
+          "notes": [
+            "该技能的\"每次攻击的攻击倍率\"会实时应用在特性积攒的\"攻击能量\"抛射物上。"
+          ],
+          "footnotes": []
+        },
+        "2": {
+          "id": "skchr_iris_2",
+          "name": "梦乡摇篮",
+          "description_m3": "立即使攻击范围内的至多2个敌人陷入沉睡7秒，在其醒来时会对周围小范围内所有敌人造成相当于攻击力300%的法术伤害",
+          "notes": [
+            "需要目标此技能无法选择沉睡免疫的目标，也无法选择已被沉睡的目标",
+            "技能赋予的沉睡结束时生成范围伤害弹道（此时需爱丽丝在场，且被沉睡的目标仍然存活），弹道碰撞半径0.8，造成远程途径的法术普通伤害",
+            "范围伤害不无视沉睡等效果，因此可能因两个目标醒来时机不同导致因沉睡而丢失伤害。"
+          ],
+          "footnotes": []
+        }
+      },
+      "modules": {
+        "uniequip_002_iris": {
+          "name": "梦之城堡立体书",
+          "levels": {
+            "1": "特性更新：攻击造成法术伤害，在找不到攻击目标时可以将攻击能量储存起来之后一齐发射（最多4个）",
+            "2": "天赋【封印的宝盒】更新 储存的攻击能量造成的伤害提升至135%",
+            "3": "天赋【封印的宝盒】更新 储存的攻击能量造成的伤害提升至138%"
+          }
+        }
+      }
+    },
     "char_297_hamoni": {
       "name": "和弦",
       "source": {
@@ -178,6 +336,58 @@
             "1": "特性更新：攻击造成法术伤害，在找不到攻击目标时可以将攻击能量储存起来之后一齐发射（最多4个）",
             "2": "天赋【不期而至】更新 攻击被阻挡的敌人造成伤害提升20%",
             "3": "天赋【不期而至】更新 攻击被阻挡的敌人造成伤害提升22%"
+          }
+        }
+      }
+    },
+    "char_1011_lava2": {
+      "name": "炎狱炎熔",
+      "source": {
+        "title": "炎狱炎熔",
+        "revision": 446718,
+        "page_id": 26172,
+        "url": "https://prts.wiki/api.php?action=parse&page=%E7%82%8E%E7%8B%B1%E7%82%8E%E7%86%94&prop=text%7Crevid&format=json&formatversion=2",
+        "sha256": "28060b6951b4ee84a6090bb6ec89ab288539de69fa6c4cda687202babb4b7477",
+        "snapshot": "runs/2026-11-18-phase1d/prts/char_1011_lava2/response.json",
+        "permalink": "https://prts.wiki/index.php?oldid=446718",
+        "retrieved_at": "2026-11-18T01:27:45.319807+00:00"
+      },
+      "branch": "扩散术师",
+      "trait": "攻击造成群体法术伤害",
+      "branch_notes": [
+        "可对空。 攻击为范围伤害，溅射半径1.1。"
+      ],
+      "talent_notes": {
+        "第一天赋": []
+      },
+      "skills": {
+        "1": {
+          "id": "skchr_lava2_1",
+          "name": "焰淬匕首",
+          "description_m3": "攻击距离+1，攻击力+20%，同时攻击2个目标",
+          "notes": [],
+          "footnotes": []
+        },
+        "2": {
+          "id": "skchr_lava2_2",
+          "name": "狱火之环",
+          "description_m3": "停止攻击，立即选择攻击范围内生命值最高的友方单位，使其和自身被火环笼罩，每秒对各自周围8格的所有敌人造成相当于炎狱炎熔攻击力50%的法术伤害",
+          "notes": [
+            "无法选择装置或装置类召唤物。攻击范围内无可选中友方单位时，技能可以正常释放",
+            "选择的友方单位退场后，该单位身上的火环失效",
+            "炎狱炎熔退场后，全部火环失效",
+            "技能期间，自身丢失全部视野"
+          ],
+          "footnotes": []
+        }
+      },
+      "modules": {
+        "uniequip_002_lava2": {
+          "name": "萨卡兹的刀",
+          "levels": {
+            "1": "特性追加：攻击范围扩大",
+            "2": "天赋【咒术阵线】更新 首次部署后立即获得33点技力，每次部署时使在场术师干员技力+4，在场时其余友方术师干员于部署时技力[注 1]+4",
+            "3": "天赋【咒术阵线】更新 首次部署后立即获得35点技力，每次部署时使在场术师干员技力+4，在场时其余友方术师干员于部署时技力+4"
           }
         }
       }

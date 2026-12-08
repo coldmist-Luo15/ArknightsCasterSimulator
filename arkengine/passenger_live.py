@@ -9,7 +9,7 @@ from .elemental_projectiles import stable_enemy_mount, stationary_cast_mounts
 from .fixed import ONE, mul
 from .module_effects import active_board, talent_rows
 from .mostima_aura import set_period
-from .passenger_chain_stage import _attack_intervals, _projectiles, chain_flight_profile
+from .passenger_chain_stage import _attack_periods, _projectiles, chain_flight_profile
 from .passenger_isolation import isolation_clock, isolated_in
 from .passenger_storm import passenger_boards, storm_profile
 from .ranged_operator_battle import RangedOperatorBattle
@@ -29,7 +29,7 @@ class PassengerBattle(RangedOperatorBattle):
         phase=self.card["module_phase"] or {}
         extra=active_board(talent_rows(phase,1,"10",[]),self.card["elite"],self.card["level"],self.card["potential"])
         self.fast=_divide(ONE,ONE+_raw_f32(extra.get("sp_recovery_per_sec",0)))
-        self.intervals=_attack_intervals(self.panel,self.bb,self.ev)
+        self.intervals=_attack_periods(self.panel,self.bb,self.ev)
         self.marks={}
         self.slow={}
         self.storm_slow={}
@@ -42,6 +42,9 @@ class PassengerBattle(RangedOperatorBattle):
         self.history=[]
         self.storm_draws=0
         self.sp_after_cast=None
+
+    def sp_locked(self, frame):
+        return frame != self.generation and frame < self.resume
 
     def deploy(self,frame,place):
         super().deploy(frame,place)

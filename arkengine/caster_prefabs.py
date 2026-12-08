@@ -4,8 +4,7 @@ from math import isfinite, isnan
 import re
 
 from .mystic_cycle import baked_key_sample
-from .opening_scene import bundle_environment
-from .skill_assets import SCRIPT_ASSET_SHA256, _script_classes
+from .skill_assets import _script_classes
 
 
 def _json_values(value):
@@ -64,20 +63,23 @@ def _prefab(tables, kind, name):
         if kind in ("characters", "[uc]tokens","enemies"):
             entry = tables.prefab_root(relative)
             if not entry:
+                tables._prefab_data[key] = None
                 return None
             member, path = entry["bundle"], entry["container_path"]
         else:
             entry = None
             member, path = f"battle/prefabs/{kind}.ab", "dyn/" + relative + ".prefab"
-        raw, source = tables.verified_bundle(member)
-        env = bundle_environment(raw)
+        env, source = tables.battle_bundle(member)
         if path not in env.container:
+            tables._prefab_data[key] = None
             return None
+        if hasattr(env, "sources"):
+            source = env.sources[path]
         root = env.container[path].deref()
         if entry and (root.path_id != entry["root_path_id"] or source["archive"] != entry["source_archive"]):
             raise ValueError("单位预制体来源与根索引不符")
         result = dict(key=name, source=dict(source, container=path, root_id=root.path_id,
-                      script_asset_sha256=SCRIPT_ASSET_SHA256), components=_components(root,_script_classes(tables)))
+                      script_asset_sha256=tables.script_asset_sha256), components=_components(root,_script_classes(tables)))
         tables._prefab_data[key] = result
     return tables._prefab_data[key]
 
@@ -94,7 +96,7 @@ def _references(obj):
             yield "templates", obj["templateKey"]
         for field,value in obj.items():
             # BB parameter names and audio signals can also start with "projectile_".
-            if field not in ("_overrideAudioSignal","key","_blackboardKeys"):
+            if field not in ("_overrideAudioSignal","key","_blackboardKeys","overrideEffectKey"):
                 yield from _references(value)
     elif isinstance(obj, str):
         if obj.startswith("projectile_"):
@@ -106,7 +108,7 @@ def _references(obj):
 def _character_events(tables, operator_id, skin):
     rel = f"bakemuzzledata/character/{operator_id}_{skin}.json"
     baked = tables.read(rel)["bakedAnimDatas"]
-    return dict(skin=skin, file=rel, sha256=tables.source["files"]["zh_CN/gamedata/"+rel]["sha256"],
+    return dict(skin=skin, file=rel, sha256=tables.file_source(rel)["sha256"],
                 views={view: dict(skip_zero_frame_update=data["skipZeroFrameUpdate"], clips=data["bakedEvents"])
                        for view,data in baked.items()})
 

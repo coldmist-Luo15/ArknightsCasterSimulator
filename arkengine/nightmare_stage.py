@@ -4,7 +4,7 @@ from .baked_mount import single
 from .bombardier_attack import _operator_hit_offset
 from .caster_cast import run_committed_cast
 from .caster_equipment_traits import _trait_values
-from .caster_first_spell import attack_key_clock
+from .animated_attack_clock import timed_attack
 from .caster_prefabs import caster_prefab_evidence
 from .caster_start import resolve_cast_start
 from .damage import HP_EPSILON, ordinary_arts_hit
@@ -13,7 +13,6 @@ from .five_star_skills import (nightmare_airborne, nightmare_heal_flight, nightm
                               nightmare_heal_targets)
 from .fixed import ONE, mul
 from .marcil_deploy import _birth
-from .mystic_timing import fixed_wait_frames
 from .nightmare_route import _map_distance, rupture_packet
 from .phalanx_wave import ResumedGroundWalk
 from .ranged_stage import prepare_ranged_stage
@@ -54,9 +53,8 @@ def run_nightmare_stage(tables, request):
     skill_cells = range_cells(card["skill_range"] or card["base_range"], placed, scene["rows"], scene["cols"])
     gauge, _ = deploy_skill(tables, card, start)
     sp = gauge.state
-    period = single(panel["baseAttackTime"]*100/panel["attackSpeed"])
-    normal_wait = fixed_wait_frames(single(period/dt))
-    normal_key, _ = attack_key_clock(tables, ev, view, "Attack", period)
+    timing = timed_attack(tables, ev, view, "Attack", panel["baseAttackTime"], panel["attackSpeed"], step)
+    normal_key, normal_wait = timing.hit_delay, timing.repeat_frames(step)
     native_clock = run_committed_cast(tables, ev, horizon=0, facing=view,
                                       direction=placed["direction"])["natural_end"]
     next_attack = start + _birth(tables,card,ev,view)["born_exit_update"] + 1

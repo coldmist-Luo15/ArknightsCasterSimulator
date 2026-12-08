@@ -12,6 +12,7 @@ from .elemental_casters import MANTRA
 from .elemental_projectiles import stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .fixed import ONE, mul
+from .animated_attack_clock import attack_interval_raw, timing_from_release
 from .mystic_timing import fixed_wait_frames
 from .trace_motion import ordinary_trace_step
 from .volley_damage import _raw_f32
@@ -84,8 +85,11 @@ def mantra_bounce_profile(tables,card,ev):
     dt = tables.fixed_timestep()
     bb = {r["key"]:r["value"] for r in ev["skill_blackboard"]}
     attr = card["panel_attributes"]
-    period = single(single(attr["baseAttackTime"]+bb["base_attack_time"])*100/single(attr["attackSpeed"]))
+    raw_period=attack_interval_raw(_raw_f32(attr["baseAttackTime"])+_raw_f32(bb["base_attack_time"]),_raw_f32(attr["attackSpeed"]))
+    period=single(raw_period/ONE)
     delay = fixed_wait_frames(single(single(min(period,f["_preDelay"]))/dt))
+    step=_raw_f32(dt)
+    repeat=timing_from_release(raw_period,step,delay-1,period).repeat_frames(step)
     clocks = set()
     projectile = f["_projectileKey"]
     for variant in ev["projectiles"][projectile].values():
@@ -105,7 +109,7 @@ def mantra_bounce_profile(tables,card,ev):
     life,=(p["fields"] for p in ev["projectiles"][projectile]["logic"]["components"] if p["script"]=="BounceProjectile")
     if life["_lifeTimeType"]!=2 or life["_managedBySource"]:
         raise ValueError("真言弹体的默认寿命或归属已变化")
-    return dict(projectile=projectile,period=period,delay=delay,speed=speed0,bounce_speed=speed1,radius=radius,
+    return dict(projectile=projectile,period=period,period_frames=repeat,delay=delay,speed=speed0,bounce_speed=speed1,radius=radius,
                 jumps=int(bb["chain_times"]))
 
 
@@ -161,7 +165,7 @@ def run_mantra_bounce(tables,card,event):
               dict(kind="attack_start",frame=first),dict(kind="projectile_release",frame=release,projectile=projectile)]
     states = [EnemyElements.from_scene_enemy(tables,e) for e in units]
     idx,visited,primary_hit=0,[],None
-    period_ticks=fixed_wait_frames(single(period/dt))
+    period_ticks=profile["period_frames"]
     for frame in range(release+1,release+2*period_ticks+1):
         if primary_hit is not None and frame>=primary_hit+period_ticks and states[0].hp>HP_EPSILON:
             raise ValueError("下一次主攻击也已到达，需要推进两个弹体")

@@ -9,6 +9,7 @@ from .caster_prefabs import caster_prefab_evidence
 from .damage import HP_EPSILON, ordinary_arts_hit
 from .five_star_skills import _flag, _integer, _number, _targets
 from .fixed import ONE, mul
+from .animated_attack_clock import attack_interval as owner_attack_interval
 from .module_effects import active_board, talent_rows, trait_board
 from .skill_recovery import RecoveryTimer, _divide
 from .volley_damage import _raw_f32
@@ -142,8 +143,7 @@ def run_wolf_sortie(tables,card,scene,*,stream=None,map_stream=None,stage_owner=
     radius=board["attack@range_radius"]
     owner_atk=mul(_raw_f32(card["panel_attributes"]["atk"]),ONE+_raw_f32(board["atk"]))
     speed=card["panel_attributes"]["attackSpeed"]+talent[1].get("attack_speed",0)
-    attack_interval=stage_owner.interval() if stage_owner else _divide(
-        _raw_f32(card["panel_attributes"]["baseAttackTime"]),_divide(_raw_f32(speed),100*ONE))
+    attack_interval=stage_owner.interval() if stage_owner else owner_attack_interval(card["panel_attributes"]["baseAttackTime"],speed)
     attack_period=max(0,attack_interval-step)
     turn=_raw_f32(board["attack@projectile_turn_speed"])
     gain=f32(mul(turn,int(dt*ONE))/ONE)
@@ -162,7 +162,7 @@ def run_wolf_sortie(tables,card,scene,*,stream=None,map_stream=None,stage_owner=
     if terrain is not None:
         from .enemy_fear import FearMotion
         if map_stream is None:
-            map_stream=BattleRandom(terrain["map_seed"])
+            map_stream=BattleRandom(terrain["map_seed"], stream="map")
             for _ in range(_integer(terrain,"map_prior_draws") if "map_prior_draws" in terrain else 0):
                 map_stream.next_double()
         elif "map_seed" in terrain or terrain.get("map_prior_draws",0):

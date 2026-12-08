@@ -46,6 +46,20 @@ def cluster(slot):
 
 
 class NecrasStage(unittest.TestCase):
+    def test_ordinary_servant_repeated_hits_use_its_own_attack_clock(self):
+        result = run_caster_stage(PinnedTables(), dict(scenario(1, 850), end_frame=850))
+        hits = [e["frame"] for e in events(result, "servant_hit") if e["source"] == "token_10043_necras_skeltn#1"]
+        self.assertEqual(hits, [785, 839])
+
+    def test_dragon_uses_its_bound_attack_over_consecutive_hits(self):
+        tables, request = cluster(3)
+        request.update(end_frame=1000, ally_arts_hits=[
+            dict(frame=710, target="w0-f0-a0-n0", source="ally", attack=100000)])
+        result = run_caster_stage(tables, request)
+        dragon, = [e["servant"] for e in events(result, "servant_spawn") if e["dragon"]]
+        hits = [e["frame"] for e in events(result, "servant_hit") if e["source"] == dragon]
+        self.assertEqual(hits, [763, 839, 915, 991])
+
     @classmethod
     def setUpClass(cls):
         cls.tables = PinnedTables()

@@ -9,7 +9,8 @@ from .baked_mount import single
 from .caster_prefabs import _character_events, _prefab, sample_clip_events
 from .caster_runtime import current_talents
 from .damage import HP_EPSILON, ordinary_arts_hit
-from .mystic_timing import fixed_wait_frames
+from .animated_attack_clock import attack_interval, timing_from_release
+from .fixed import ONE
 from .volley_damage import _raw_f32
 
 
@@ -41,7 +42,8 @@ def run_sampling_ally_combat(tables,card,evidence,event):
     facing = "Back" if ally["direction"]=="UP" else "Front"
     skin = read_skin_actions(tables,"chararts/"+uid+".ab","defaultskin",(action,))
     clip = skin["views"][facing.lower()]["actions"][action]
-    interval = single(single(attribute["baseAttackTime"])*100/single(attribute["attackSpeed"]))
+    timer = attack_interval(attribute["baseAttackTime"],attribute["attackSpeed"])
+    interval = single(timer/ONE)
     scale = max(single(.1), single(interval/clip["duration"]))
     if ability["_maxAnimScale"]>=0:
         scale = min(scale,ability["_maxAnimScale"])
@@ -50,7 +52,8 @@ def run_sampling_ally_combat(tables,card,evidence,event):
     samples = sample_clip_events(_character_events(tables,uid,"defaultskin"),facing,clip["clip"],
                                  playback_speed=single(1/scale),timestep=tables.fixed_timestep())
     key, = (s["clip_tick"] for s in samples if s["event"]=="OnAttack")
-    period = fixed_wait_frames(single(interval/tables.fixed_timestep()))
+    step = int(tables.fixed_timestep()*ONE)
+    period = timing_from_release(timer, step, key, single(clip["duration"]*scale)).repeat_frames(step)
     relay_card = AphrisRelays(tables,card,evidence)
     occupied = {(ally["row"],ally["col"]),(place["row"],place["col"])}
     for relay in event["relays"]:

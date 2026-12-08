@@ -1,12 +1,12 @@
 """Mantra S3 against a single visible waiting enemy, through the first skill attack."""
 from .attack_range import circle_in_range, range_cells
-from .baked_mount import single
 from .caster_prefabs import caster_prefab_evidence
 from .caster_opening import deploy_to_first_cast
 from .damage import ordinary_arts_hit
 from .elemental_casters import MANTRA
 from .elemental_projectiles import stationary_ranged_shot
 from .fixed import ONE, mul
+from .animated_attack_clock import attack_interval
 from .enemy_elements import EnemyElements
 from .skill_recovery import RecoveryTimer
 from .volley_damage import _raw_f32
@@ -49,7 +49,7 @@ def run_mantra_palsy(tables,card,event):
     mode = cast["spell_frame"]
     first = mode+1
     panel = card["panel_attributes"]
-    interval = single(single(panel["baseAttackTime"])*100/single(panel["attackSpeed"]))
+    interval = attack_interval(panel["baseAttackTime"],panel["attackSpeed"])/ONE
     shot = stationary_ranged_shot(tables,ev,a,attack_frame=first,attack_interval=interval,placement=place,enemy=enemy,
                                   facing=face,round_position=event["round_position"],mode_path="Modes/S3",max_flight_ticks=32)
     release,flight = shot["release_frame"],shot["flight"]

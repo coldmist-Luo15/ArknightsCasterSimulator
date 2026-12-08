@@ -266,7 +266,7 @@ def run_caster(tables, request):
     prts = caster_prts_evidence(card["operator_id"], card["skill"], card["module"], card["module_level"])
     from .battle_random import BattleRandom
     stream=BattleRandom(request["battle_random_seed"]) if "battle_random_seed" in request else None
-    map_stream=BattleRandom(request["map_random_seed"]) if "map_random_seed" in request else None
+    map_stream=BattleRandom(request["map_random_seed"], stream="map") if "map_random_seed" in request else None
     events=[]
     for e in request.get("events",()):
         if (stream or map_stream) and events and e["frame"]<events[-1]["input"]["frame"]:

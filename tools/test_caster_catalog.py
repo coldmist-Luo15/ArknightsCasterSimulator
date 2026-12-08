@@ -17,9 +17,9 @@ class CasterCatalogTests(unittest.TestCase):
 
     def test_all_target_skill_and_module_selections(self):
         rows = caster_catalog(self.tables)["operators"]
-        self.assertEqual(len(rows), 27)
-        self.assertEqual(sum(len(row["skills"]) for row in rows), 63)
-        self.assertEqual(sum(len(row["modules"]) for row in rows), 40)
+        self.assertEqual(len(rows), 31)
+        self.assertEqual(sum(len(row["skills"]) for row in rows), 67)
+        self.assertEqual(sum(len(row["modules"]) for row in rows), 44)
         self.assertEqual(sum(m["special"] for row in rows for m in row["modules"]), 0)
         for row in rows:
             for skill in row["skills"]:

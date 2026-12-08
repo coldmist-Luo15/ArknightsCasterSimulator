@@ -1,5 +1,6 @@
 """Nymph's nightmare projectile, S3 assault and Lost Soul on shared receivers."""
 from .attack_range import circle_in_range, range_cells
+from .animated_attack_clock import RangedAttackClock, projectile_timing
 from .caster_cast import run_committed_cast
 from .caster_equipment_traits import _trait_values
 from .caster_model import _assets
@@ -26,6 +27,7 @@ class NymphCombat:
         self.ev=_assets(t,self.card)
         self.board={b["key"]:b["value"] for b in self.ev["skill_blackboard"]}
         self.normal=default_attack(t,actor.uid)["fields"]
+        self.timer=RangedAttackClock(t,self.ev,self.card["panel_attributes"]["baseAttackTime"])
         self.slot=self.card["skill"]
         if self.slot==2:
             self.skill,=(c["fields"] for c in self.ev["skill"]["components"] if c["script"]=="RangedAttack")
@@ -134,6 +136,7 @@ class NymphCombat:
             self.commit=None
         if self.restore==f:
             self.mode=self.restore=self.pending=None
+            self.timer.reset()
             self.poll=f if self.slot==2 else f+1
         if not self.closed:
             rate=self.b.sp_rate(self.a)
@@ -152,10 +155,16 @@ class NymphCombat:
                 s.hp=e.hp
                 soul.tick(f,s,self.atk(),self.factor)
                 self.b.logos._settle(e,s)
-        if not self.closed and f==self.poll:
+        if not self.closed:
             active=self.active()
+            bonus=self.talent.get("attack_speed",0) if self.stacks>=self.talent.get("stack_cnt_check",float("inf")) else 0
+            speed=self.b.attack_speed(self.a,bonus+(self.board.get("attack_speed",0) if active else 0))
+            period=self.timer.period(speed)
+            self.poll=self.timer.reschedule(f,self.poll,period)
+        if not self.closed and f==self.poll:
             rows=self.b.targets(self.a,self.cells[active])[:int(self.board["attack@max_target"]) if active else 1]
             if not rows:
+                self.timer.reset()
                 self.poll+=3
             else:
                 target=rows[0]
@@ -164,15 +173,13 @@ class NymphCombat:
                     self.sign=1 if dx>0 else -1
                 elif abs(dy)>.2:
                     self.face="Back" if dy>0 else "Front"
-                p=self.card["panel_attributes"]
-                bonus=self.talent.get("attack_speed",0) if self.stacks>=self.talent.get("stack_cnt_check",float("inf")) else 0
-                extra=bonus+(self.board.get("attack_speed",0) if active else 0)
-                iv=p["baseAttackTime"]*100/max(10,(p["attackSpeed"]+extra)*self.b.attack_speed(self.a)/p["attackSpeed"])
                 duty=self.skill if active else self.normal
-                shot=ranged_shot_release(self.b.tables,self.ev,duty,attack_frame=f,attack_interval=iv,
+                shot=ranged_shot_release(self.b.tables,self.ev,duty,attack_frame=f,attack_interval=period/ONE,
                     facing=self.face,mode_path="Modes/S3" if active else None)
                 self.pending=(shot,rows,active,duty)
-                self.poll=f+fixed_wait_frames(iv/self.b.dt)
+                timing=projectile_timing(shot,period,self.timer.step)
+                self.timer.start(f,timing)
+                self.poll=f+timing.repeat_frames(self.timer.step)
         remain=[]
         for e,pos,offset,speed,skill,atk in self.shots:
             if e.alive and not e.cursor.hidden:
@@ -236,7 +243,8 @@ class NymphCombat:
             return
         at=cast["cast_frame"]
         self.b.skill_started(self.a,at)
-        interval=self.card['panel_attributes']['baseAttackTime']*100/self.b.attack_speed(self.a) if self.slot==2 else None
+        bonus=self.talent.get("attack_speed",0) if self.stacks>=self.talent.get("stack_cnt_check",float("inf")) else 0
+        interval=self.timer.period(self.b.attack_speed(self.a,bonus))/ONE if self.slot==2 else None
         native=run_committed_cast(self.b.tables,self.ev,horizon=0,facing=self.face,direction=self.a.direction,
                                   effective_attack_interval=interval,watched_buff_survives=True)["natural_end"]
         if at==f:
@@ -247,6 +255,7 @@ class NymphCombat:
         self.mode=cast["spell_frame"]
         self.restore=at+native["end"]+1
         self.pending=None
+        self.timer.reset()
         if self.slot==2:
             row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=0,airborne=e.airborne)
             self.release_s2=(self.mode,e,row,cast['ability_clock'],self.face,self.sign)

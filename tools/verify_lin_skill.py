@@ -15,7 +15,7 @@ from arkengine.fixed import ONE
 from arkengine.caster_catalog import resolve_caster_loadout
 from arkengine.caster_runtime import default_attack
 from arkengine.lin_equipment import lin_defense_profile
-from arkengine.opening_scene import PinnedTables, bundle_environment
+from arkengine.opening_scene import PackageTables, bundle_environment
 from arkengine.skill_recovery import RecoveryTimer
 from arkengine.skill_assets import lin_attack_modes, lin_begin, lin_hit_talent, suspendable_buff
 from verify_mystic_rounding import LIB, DIGEST
@@ -172,7 +172,7 @@ def verify():
                 raise ValueError(f"{address:#x} {ins.mnemonic} {ins.op_str}")
     if struct.unpack_from("<f",image,0x9d7e6cc)[0] != 0.10000000149011612:
         raise ValueError("轰击者炮弹的平面到达半径变动")
-    tables = PinnedTables()
+    tables = PackageTables()
     skins = tables.read("excel/skin_table.json")["charSkins"]
     key = "char_4080_lin"
     skin_names = sorted({s["battleSkin"]["skinOrPrefabId"].lower() for s in skins.values()

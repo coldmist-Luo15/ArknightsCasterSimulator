@@ -7,6 +7,7 @@ from .caster_modules import splash_range_module
 DIRECTION = {"RIGHT": (0, 1), "UP": (1, 0), "LEFT": (0, -1), "DOWN": (-1, 0)}
 # Revisions of the operator pages whose text or annotated range diagrams resolve
 # targeting geometry that the skill table's nullable display range cannot encode.
+GLOBAL_DRONE_ACQUISITION = frozenset(("skchr_gdglow_3", "skchr_whitw2_1", "skchr_whitw2_3"))
 RANGE_REVISIONS = {"gdglow": 446428, "whitw2": 446481, "aphris": 446565, "marcil": 446552,
                    "pasngr": 446713, "necras": 446634}
 
@@ -116,7 +117,7 @@ def skill_range_cells(tables, loadout, event):
         raise ValueError(f"尚无该技能的独立范围 {part!r}")
     if op == "aphris":
         return {**result, **_aphris(loadout, event, origin, rows, cols, direction)}
-    if sid in ("skchr_gdglow_3", "skchr_whitw2_1", "skchr_whitw2_3"):
+    if sid in GLOBAL_DRONE_ACQUISITION:
         # S1 here is the skill's toggled-on mode; the inactive mode uses the ordinary attack.
         return dict(**result, status="resolved", shape="drone_acquisition_global",
                     cells=[(r,c) for r in range(rows) for c in range(cols)])
@@ -133,7 +134,7 @@ def skill_range_cells(tables, loadout, event):
             module = splash_range_module(tables, loadout)
             grid = tables.read("excel/range_table.json")[module["range_id"]]
     extra = 0
-    if sid == "skchr_pasngr_2":
+    if sid in ("skchr_pasngr_2", "skchr_lava2_1"):
         extra, = (v["value"] for v in loadout["skill_row"]["blackboard"] if v["key"] == "ability_range_forward_extend")
     if sid == "skchr_marcil_2":
         if not isinstance(event.get("upgraded"), bool):

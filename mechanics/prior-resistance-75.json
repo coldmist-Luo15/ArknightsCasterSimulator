@@ -1,0 +1,439 @@
+{
+  "fps": 30,
+  "hp": 1000000,
+  "defense": 1000,
+  "resistance": 75,
+  "seeds": [
+    2105660740,
+    33649632,
+    1514693937,
+    355792698,
+    876654724,
+    740402358,
+    429943712,
+    874917465,
+    1598003724,
+    755434791,
+    1440489201,
+    90420331,
+    1596395818,
+    326564885,
+    1597853714,
+    778069058,
+    1619594643,
+    35382047,
+    2007194682,
+    1713701530,
+    842731257,
+    10602142,
+    1274710050,
+    1151112900,
+    699070897,
+    2143681422,
+    193360076,
+    858469180,
+    335928378,
+    73632062,
+    1129534657,
+    805639831,
+    1662261252,
+    869195958,
+    948661189,
+    569225126,
+    65457176,
+    293328102,
+    227517506,
+    1931511935,
+    1039665034,
+    987979315,
+    2068152888,
+    1202669568,
+    2090494609,
+    673209075,
+    4484336,
+    1000520010,
+    1520966072,
+    775488689,
+    1416792542,
+    797488946,
+    1030136008,
+    527069672,
+    152622603,
+    421854090,
+    1543224618,
+    587240831,
+    225157695,
+    2042350482,
+    1327282811,
+    1015388958,
+    102922000,
+    1188473010
+  ],
+  "stage": "sub_03-3-1",
+  "enemy": "enemy_1007_slime_3",
+  "level_type": "ELITE",
+  "deploy_frame": 1,
+  "operator_tile": [
+    3,
+    3
+  ],
+  "direction": "RIGHT",
+  "target_wait_tile": [
+    3,
+    4
+  ],
+  "spawn_lead_frames": 120,
+  "windows_seconds": [
+    10,
+    30
+  ],
+  "rows": [
+    {
+      "operator": "char_002_amiya",
+      "skill": 3,
+      "module": "uniequip_002_amiya",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 3720,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 15278.0998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 47967.8993,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 47967.8993,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4229_aphris",
+      "skill": 1,
+      "module": "uniequip_002_aphris",
+      "branch": "BLA-Y",
+      "version": "V079",
+      "start": 1170,
+      "seconds": 30,
+      "method": "estimate",
+      "note": "一技能已自动开启，未手动放中继器；按直线射速估算着弹。",
+      "samples": 0,
+      "damage10": {
+        "mean": 3295.9108,
+        "se": null
+      },
+      "damage30": {
+        "mean": 10986.3694,
+        "se": null
+      },
+      "damage_skill": {
+        "mean": 10986.3694,
+        "se": null
+      }
+    },
+    {
+      "operator": "char_4229_aphris",
+      "skill": 2,
+      "module": "uniequip_002_aphris",
+      "branch": "BLA-Y",
+      "version": "V079",
+      "start": 180,
+      "seconds": 8.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 10364.4998,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 13266.5597,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 9949.9198,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4229_aphris",
+      "skill": 3,
+      "module": "uniequip_002_aphris",
+      "branch": "BLA-Y",
+      "version": "V079",
+      "start": 330,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8125.768,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 30471.6299,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 30471.6299,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_1046_sbell2",
+      "skill": 3,
+      "module": "uniequip_002_sbell2",
+      "branch": "PLX-Y",
+      "version": "V079",
+      "start": 360,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 11528.7893,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 36507.8328,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 44193.6924,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 1,
+      "module": "uniequip_002_gdglow",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 570,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 9371.902,
+        "se": 58.2673
+      },
+      "damage30": {
+        "mean": 26753.1314,
+        "se": 64.106
+      },
+      "damage_skill": {
+        "mean": 25024.9769,
+        "se": 55.9663
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 1,
+      "module": "uniequip_003_gdglow",
+      "branch": "FUN-Y",
+      "version": "V079",
+      "start": 570,
+      "seconds": 25.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 10263.5541,
+        "se": 56.9402
+      },
+      "damage30": {
+        "mean": 29373.6406,
+        "se": 92.2972
+      },
+      "damage_skill": {
+        "mean": 27629.8159,
+        "se": 90.4375
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 2,
+      "module": "uniequip_002_gdglow",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 2220,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7569.4115,
+        "se": 50.6773
+      },
+      "damage30": {
+        "mean": 23620.6438,
+        "se": 62.7418
+      },
+      "damage_skill": {
+        "mean": 23620.6438,
+        "se": 62.7418
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 2,
+      "module": "uniequip_003_gdglow",
+      "branch": "FUN-Y",
+      "version": "V079",
+      "start": 2220,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8531.727,
+        "se": 63.3679
+      },
+      "damage30": {
+        "mean": 27169.0352,
+        "se": 85.2155
+      },
+      "damage_skill": {
+        "mean": 27169.0352,
+        "se": 85.2155
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 3,
+      "module": "uniequip_002_gdglow",
+      "branch": "FUN-X",
+      "version": "V079",
+      "start": 660,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7797.4222,
+        "se": 78.2906
+      },
+      "damage30": {
+        "mean": 26228.4168,
+        "se": 111.4664
+      },
+      "damage_skill": {
+        "mean": 26228.4168,
+        "se": 111.4664
+      }
+    },
+    {
+      "operator": "char_377_gdglow",
+      "skill": 3,
+      "module": "uniequip_003_gdglow",
+      "branch": "FUN-Y",
+      "version": "V079",
+      "start": 660,
+      "seconds": 30.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 8427.5525,
+        "se": 56.8131
+      },
+      "damage30": {
+        "mean": 28996.2202,
+        "se": 114.3822
+      },
+      "damage_skill": {
+        "mean": 28996.2202,
+        "se": 114.3822
+      }
+    },
+    {
+      "operator": "char_164_nightm",
+      "skill": 2,
+      "module": "uniequip_002_nightm",
+      "branch": "CCR-Y",
+      "version": "V079",
+      "start": 720,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 1470.9601,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 4068.72,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 4068.72,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4152_morphs",
+      "skill": 1,
+      "module": "uniequip_002_morphs",
+      "branch": "SOC-X",
+      "version": "V080",
+      "start": 270,
+      "seconds": 30,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 2260.4999,
+        "se": 0.0
+      },
+      "damage30": {
+        "mean": 4931.9999,
+        "se": 0.0
+      },
+      "damage_skill": {
+        "mean": 4931.9999,
+        "se": 0.0
+      }
+    },
+    {
+      "operator": "char_4152_morphs",
+      "skill": 2,
+      "module": "uniequip_002_morphs",
+      "branch": "SOC-X",
+      "version": "V080",
+      "start": 480,
+      "seconds": 40.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 7709.9055,
+        "se": 76.8301
+      },
+      "damage30": {
+        "mean": 31893.297,
+        "se": 361.55
+      },
+      "damage_skill": {
+        "mean": 45535.6564,
+        "se": 383.4712
+      }
+    },
+    {
+      "operator": "char_4152_morphs",
+      "skill": 3,
+      "module": "uniequip_002_morphs",
+      "branch": "SOC-X",
+      "version": "V080",
+      "start": 330,
+      "seconds": 35.0,
+      "method": "stage",
+      "samples": 64,
+      "damage10": {
+        "mean": 23429.6648,
+        "se": 33.3219
+      },
+      "damage30": {
+        "mean": 81607.6911,
+        "se": 39.7475
+      },
+      "damage_skill": {
+        "mean": 95607.5684,
+        "se": 39.626
+      }
+    }
+  ],
+  "subset_role": "真伤或法穿"
+}

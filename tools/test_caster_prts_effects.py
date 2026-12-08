@@ -24,7 +24,7 @@ class CasterEvidenceTest(unittest.TestCase):
 
     def test_wiki_coverage(self):
         catalog = _records()
-        self.assertEqual((26, 71, 120), (len(catalog), sum(len(r["skills"]) for r in catalog.values()),
+        self.assertEqual((30, 80, 132), (len(catalog), sum(len(r["skills"]) for r in catalog.values()),
                          sum(len(m["levels"]) for r in catalog.values() for m in r["modules"].values())))
         units = self.tables.read("excel/character_table.json")
         for uid, row in catalog.items():
@@ -305,7 +305,7 @@ class CasterEvidenceTest(unittest.TestCase):
         self.assertEqual("eligible_targets_defeated",result["status"])
         self.assertEqual([300],[r["frame"] for r in result["events"] if r["kind"]=="manual_skill_on_ready"])
         self.assertEqual([313,331,349],[r["frame"] for r in result["events"] if r["kind"]=="select_and_release"])
-        self.assertEqual([58,148,238,317,338,356],[r["frame"] for r in result["events"] if r["kind"]=="projectile_hit"])
+        self.assertEqual([58,149,240,317,338,356],[r["frame"] for r in result["events"] if r["kind"]=="projectile_hit"])
         self.assertTrue(all(v==0 for v in result["hp_q32"].values()))
 
 

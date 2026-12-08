@@ -204,6 +204,18 @@ def _wait_ticks(seconds, dt):
     return max(1, round(_float(_float(seconds) / _float(dt))))
 
 
+def first_fragment_action_frame(level, fixed_timestep):
+    """Absolute first action anchor when the battle starts at F0, before both initial delays."""
+    waves = level.get("waves") or ()
+    if not waves or not waves[0].get("fragments"):
+        return None
+    wave, fragment = waves[0]["preDelay"], waves[0]["fragments"][0]["preDelay"]
+    if any(type(delay) not in (float, int) or not isfinite(delay) or delay < 0 for delay in (wave, fragment)):
+        raise ValueError("首波或首片段的等待时间无效")
+    # _wave_fragments removes the fragment delay from this anchor to locate the queue start.
+    return (_wait_ticks(wave, fixed_timestep) if wave else 0) + round(fragment / fixed_timestep)
+
+
 def _schedule(level, born_delay, fixed_timestep, fragment_start_frame, *, all_waves, enemy_counts=None,
               wave_releases=None,story_skipped=None,admitted=None):
     if type(fragment_start_frame) is not int or not isfinite(fixed_timestep) or fixed_timestep <= 0:

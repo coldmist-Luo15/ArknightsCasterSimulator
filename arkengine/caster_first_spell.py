@@ -42,8 +42,9 @@ def _ordinary_interval(tables, evidence, supplied):
         return single(supplied),"supplied_effective_interval"
     card = resolve_caster_loadout(tables,evidence["operator_id"],evidence["slot"],evidence["module_id"],
                                   skill_level=evidence["rank"],module_level=evidence["module_level"])
+    from .animated_attack_clock import attack_interval
     stats = card["panel_attributes"]
-    return single(single(stats["baseAttackTime"])*100/single(stats["attackSpeed"])),"max_progression_equipped_panel"
+    return attack_interval(stats["baseAttackTime"],stats["attackSpeed"])/ONE,"max_progression_equipped_panel"
 
 
 def first_ability_spell(tables,evidence,roots,*,cast,phase,facing,direction,effective_attack_interval):

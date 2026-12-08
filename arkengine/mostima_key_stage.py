@@ -1,7 +1,7 @@
 """Mostima's S3 mode, expanded aura, timed melee waves and relative push requests."""
+from .animated_attack_clock import timed_attack
 from .area_caster_skills import MOSTIMA,execute_area_skill
 from .baked_mount import single
-from .caster_first_spell import attack_key_clock
 from .fixed import ONE,mul
 from .mostima_slow import run_slow_channel
 from .mystic_timing import fixed_wait_frames
@@ -34,18 +34,19 @@ def run_mostima_key_stage(tables,request):
     panel=card["panel_attributes"]
     frames=tables.read("excel/character_table.json")[card["operator_id"]]["phases"][card["elite"]]["attributesKeyFrames"]
     base_force,={f["data"]["baseForceLevel"] for f in frames}
-    interval=single(single(panel["baseAttackTime"]+board["base_attack_time"])*100/single(panel["attackSpeed"]))
     dt=tables.fixed_timestep()
+    step=_raw_f32(dt)
     mode=cast["spell_frame"]
     finish=mode+fixed_wait_frames(single(card["skill_row"]["duration"]/dt))
-    sample,_=attack_key_clock(tables,ev,"Back" if battle.deploy["direction"]=="UP" else "Front",ability["_animKey"],interval)
+    timing=timed_attack(tables,ev,"Back" if battle.deploy["direction"]=="UP" else "Front",ability["_animKey"],
+                        panel["baseAttackTime"]+board["base_attack_time"],panel["attackSpeed"],step)
     def slow(inside):
         return execute_area_skill(tables,card,dict(kind="slow_aura",frame=mode,in_range=inside,
                                  skill_affecting=True))["result"]["move_speed_ratio_delta"]
-    settings=dict(spell=mode,sample=sample,period=fixed_wait_frames(single(interval/dt)),force=base_force+int(board["attack@force"]),
+    settings=dict(spell=mode,sample=timing.hit_delay,period=timing.repeat_frames(step),force=base_force+int(board["attack@force"]),
                   attack=mul(_raw_f32(panel["atk"]),ONE+_raw_f32(board["atk"])),local_delta=slow(True),
                   normal_cells=[(r["row"],r["col"]) for r in battle.opening["attack_range"]["cells"]])
     result=dict(stage=battle.opening["code"],squad=battle.config,deployment=battle.placement_event,cast=cast,
                 source=tables.source,range_id=battle.geometry["range_id"],skill_end_frame=finish,
-                attack_period=settings["period"],attack_key_delay=sample)
+                attack_period=settings["period"],attack_key_delay=timing.hit_delay)
     return run_slow_channel(battle,result,[],request["end_frame"],finish,slow(False),mode=settings,target_free_spans=target_free_spans)
