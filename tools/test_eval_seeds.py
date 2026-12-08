@@ -21,7 +21,7 @@ from tools.light_model import score
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDINARY = ROOT/"examples/0-4-iris-haze-s2.json"
-RECAL = ROOT/"guides/H5-1-22/02-f6718/05/request.json"
+RECAL = ROOT / "tools" / "fixtures" / "recal" / "seed-replay.json"
 
 
 class SeedEngineTests(unittest.TestCase):

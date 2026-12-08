@@ -28,6 +28,7 @@ class StandaloneModels(unittest.TestCase):
         required.update((root / "skills").rglob("*.md"))
         required.update(root / "docs" / name for name in ("跨机接续.md", "机制与版本.md", "复盘来源.md"))
         required.add(root / "mechanics/caster-damage-baseline.json")
+        required.update(root / "tools/fixtures/recal" / name for name in ("skill-timing.json", "seed-replay.json"))
         with TemporaryDirectory() as temp:
             bundle = Path(temp) / "handoff.zip"
             build(bundle, handoff=True)

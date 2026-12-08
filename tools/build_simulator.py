@@ -33,7 +33,7 @@ def package_files(handoff):
                  if p.name != "h5-1-22-two-frame-handoff.json")
     if handoff:
         for pattern in ("tools/*.py", "tools/*.cjs", "tools/vendor/*.py", "tools/vendor/*-LICENSE",
-                        "tools/vendor/source.json", "requirements*.txt"):
+                        "tools/vendor/source.json", "tools/fixtures/recal/*.json", "requirements*.txt"):
             files.update(ROOT.glob(pattern))
     else:
         files.update(ROOT / "tools" / (name + ".py") for name in RUNTIME_TOOLS)
