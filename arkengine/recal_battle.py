@@ -505,6 +505,9 @@ class RecalBattle(SnapshotFrames):
 
     def player(self,a):
         kind=a.get("kind","deploy")
+        if kind=="servant_withdraw" and a.get("if_present"):
+            self.log("servant_withdraw_skipped",operator_id=a["operator_id"],row=a.get("row"),col=a.get("col"),reason="not_deployed")
+            return
         if kind=="deploy":
             self.deploy(a)
             return

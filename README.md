@@ -1,10 +1,12 @@
-# ArknightsCasterSimulator 0.2
+# ArknightsCasterSimulator 0.2.1
 
 《明日方舟》术师队逐帧模拟器。输入关卡、编队、站位和操作，按每秒 30 个逻辑帧推进，输出实际受理的按键、选靶、伤害、控制、费用、技力和终局。原有干员采用国服 Android V079，莫菲丝采用 V080。
 
 ## 首次安装
 
-[下载 0.2 离线接续包](https://github.com/coldmist-Luo15/ArknightsCasterSimulator/raw/refs/tags/v0.2/handoff/arkskill-handoff.zip)，解压后在含 `arkengine/`、`mechanics/` 的目录运行。核心功能只需 Python 3.14 标准库，关卡和干员参数随包提供。在同一目录打开 Codex 可使用项目规则和三个 Skill。
+Windows x64 用户下载单文件面板，双击即可选帧、查看地图与实时费用、修改操作并保存 JSON。[下载调轴面板](https://github.com/coldmist-Luo15/ArknightsCasterSimulator/releases/latest/download/arkskill-axis-panel.exe) · [面板用法与地图 JSON](docs/调轴面板.md)
+
+使用 CLI 或接续开发时，解压源码包，在含 `arkengine/`、`mechanics/` 的目录运行。核心功能只需 Python 3.14 标准库，关卡和干员参数随包提供。在同一目录打开 Codex 可使用项目规则和三个 Skill。[下载离线接续包](https://github.com/coldmist-Luo15/ArknightsCasterSimulator/releases/latest/download/arkskill-handoff.zip)
 
 ```sh
 python -m tools.run_caster_model --simulator-version

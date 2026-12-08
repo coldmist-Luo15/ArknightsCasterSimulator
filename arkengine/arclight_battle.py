@@ -100,13 +100,18 @@ class ArclightBattle(RecalBattle):
     def player(self,action):
         begin=len(self.events)
         if action.get("kind")=="servant_withdraw":
-            host=self.operators.get("char_4152_morphs")
+            owner=action.get("operator_id","char_4152_morphs")
+            host=self.operators.get(owner) if owner=="char_4152_morphs" else None
             group=host.handler.kaltons if host else None
-            uid=action.get("servant") or (group and group.at.get((action.get("row"),action.get("col"))))
+            cell=(action.get("row"),action.get("col"))
+            uid=(group and group.at.get(cell)) if action.get("if_present") else (
+                action.get("servant") or (group and group.at.get(cell)))
             if group and uid in group.live:
                 group.remove(self.frame,group.live[uid],"manual")
+            elif action.get("if_present"):
+                self.log("servant_withdraw_skipped",operator_id=owner,row=cell[0],col=cell[1],reason="not_deployed")
             else:
-                self.log("servant_withdraw_rejected",operator_id="char_4152_morphs",servant=uid,reason="not_deployed")
+                self.log("servant_withdraw_rejected",operator_id=owner,servant=uid,reason="not_deployed")
             return
         actor=self.operators.get(action["operator_id"])
         gauge=getattr(actor.handler,"gauge",None) if actor else None

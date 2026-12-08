@@ -115,12 +115,17 @@ class NecrasBattle(RangedOperatorBattle):
     def player_action(self, frame, action):
         if action.get("kind") != "servant_withdraw":
             return super().player_action(frame, action)
-        uid = action.get("servant")
+        if action.get("if_present") and action.get("operator_id",self.uid)!=self.uid:
+            self.log("servant_withdraw_skipped", frame, operator_id=action["operator_id"], row=action["row"], col=action["col"], reason="not_deployed")
+            return
+        uid = None if action.get("if_present") else action.get("servant")
         if uid is None:
             cell = action["row"], action["col"]
             uid = next((k for k in self.servants.live if self.blockers[k].manager.position == cell), None)
         if uid in self.servants.live:
             self.servants.remove(frame, uid, "manual")
+        elif action.get("if_present"):
+            self.log("servant_withdraw_skipped", frame, operator_id=self.uid, row=action["row"], col=action["col"], reason="not_deployed")
         else:
             self.log("servant_withdraw_missed", frame, servant=uid, row=action.get("row"), col=action.get("col"))
 

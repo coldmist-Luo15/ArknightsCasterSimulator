@@ -1,0 +1,39 @@
+{
+  "format": "arkskill.panel.v1",
+  "map": {
+    "name": "调轴练习场",
+    "tiles": [
+      ["void","high","high","ground","ground","high","high","void"],
+      ["ground","ground","ground","ground","ground","ground","ground",{"terrain":"ground","name":"蓝门","banned":true}],
+      ["high","high","ground","high","high","ground","high","high"],
+      [{"terrain":"ground","name":"红门","banned":true},"ground","ground","ground","ground","ground","ground","ground"],
+      ["void","high","high","ground","high","high","high","void"]
+    ],
+    "banned": [[0, 2], [2, 4]]
+  },
+  "initial_dp": 20,
+  "dp_cap": 99,
+  "dp_interval_frames": 30,
+  "end_frame": 360,
+  "units": {
+    "char_4152_morphs": {"name":"莫菲丝","kind":"operator","terrain":["high"],"cost":18,"refund":9,"redeploy_frames":90},
+    "char_2015_dusk": {"name":"夕","kind":"operator","terrain":["high"],"cost":20},
+    "char_450_necras": {"name":"死芒","kind":"operator","terrain":["high"],"cost":17},
+    "kalton": {"name":"卡尔顿","kind":"summon","owner":"char_4152_morphs"},
+    "freeling": {"name":"小自在","kind":"summon","owner":"char_2015_dusk"},
+    "servant": {"name":"悲叹的仆役","kind":"summon","owner":"char_450_necras"},
+    "beacon": {"name":"信标","kind":"device"}
+  },
+  "frames": [
+    {"frame":0,"spawn":[{"unit":"beacon","row":3,"col":3}]},
+    {"frame":48,"spawn":[{"unit":"kalton","id":"kalton-1","row":1,"col":2}]},
+    {"frame":55,"ready":["char_4152_morphs"]},
+    {"frame":75,"spawn":[{"unit":"freeling","id":"freeling-1","row":1,"col":4}]},
+    {"frame":85,"spawn":[{"unit":"servant","id":"servant-1","row":3,"col":6}]}
+  ],
+  "actions": [
+    {"frame":8,"kind":"deploy","operator_id":"char_4152_morphs","row":2,"col":3,"direction":"LEFT"},
+    {"frame":70,"kind":"servant_withdraw","operator_id":"char_4152_morphs","row":1,"col":1,"if_present":true},
+    {"frame":90,"kind":"servant_withdraw","operator_id":"char_4152_morphs","row":1,"col":2,"if_present":true}
+  ]
+}

@@ -12,16 +12,17 @@ RUNTIME_TOOLS = (
     "caster_damage_benchmark", "caster_damage_stationary", "eval_seeds", "train_pruner",
     "optimize_timeline", "seed_simulation", "verify_seed_snapshots", "light_model",
     "placement_prior", "placement_geometry", "extract_prior_dataset", "diagnose_replay",
-    "rolling_checkpoints", "train_prior", "predict_prior",
+    "rolling_checkpoints", "train_prior", "predict_prior", "axis_panel", "axis_document", "axis_native",
 )
 PROJECT_DOCUMENTS = (
     "README.md", "AGENTS.md", "协议.md", "进一步开发指示.md", "轻量模仿模型.md", "术师指点.md",
-    "docs/跨机接续.md", "docs/机制与版本.md", "docs/复盘来源.md",
+    "docs/跨机接续.md", "docs/机制与版本.md", "docs/复盘来源.md", "docs/调轴面板.md",
 )
 
 
 def package_files(handoff):
     files = {ROOT / name for name in PROJECT_DOCUMENTS}
+    files.update(ROOT / "tools/panel_assets" / name for name in ("axis.ico","example.json"))
     for source in (ROOT / "arkengine").glob("*.py"):
         if handoff or source.stem not in ("runtime_data", "public_assets"):
             files.add(source)

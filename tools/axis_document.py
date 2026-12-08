@@ -1,0 +1,308 @@
+"""调轴文件和外部逐帧地图。外部事件以输入 JSON 为准。"""
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+import json
+import os
+from tempfile import NamedTemporaryFile
+
+MORPH = "char_4152_morphs"
+DUSK = "char_2015_dusk"
+NECRAS = "char_450_necras"
+SUMMONS = {MORPH: "卡尔顿", DUSK: "小自在", NECRAS: "悲叹的仆役"}
+DIRECTIONS = {"RIGHT": "右", "UP": "上", "LEFT": "左", "DOWN": "下"}
+KINDS = {"deploy": "部署", "skill": "开技", "withdraw": "撤退", "servant_withdraw": "撤退",
+         "relay_deploy": "部署中继器", "relay_withdraw": "撤回中继器", "chant_stop": "停止吟唱"}
+FORMAT = "arkskill.panel.v1"
+
+
+def number(value, label, low=0):
+    if type(value) is not int or value < low:
+        raise ValueError(f"{label}须为不小于 {low} 的整数")
+    return value
+
+
+def coord(row, col):
+    label = ""
+    r = row + 1
+    while r > 0:
+        r, rem = divmod(r - 1, 26)
+        label = chr(65 + rem) + label
+    return f"{label}{col + 1}"
+
+
+def action_at(data, index, frame, cell, choice, direction):
+    """同对象同操作保留自定义字段；条件撤退按所属干员和格子重新绑定。"""
+    actions = data["actions"]
+    old = actions[index] if index is not None else {}
+    same = (old.get("kind", "deploy"), old.get("operator_id")) == (choice.kind, choice.uid)
+    action = dict(old) if same else {}
+    action.update(frame=number(frame, "逻辑帧"), operator_id=choice.uid, kind=choice.kind)
+    if data.get("format")==FORMAT or choice.kind in ("deploy","relay_deploy","servant_withdraw"):
+        action.update(row=cell[0],col=cell[1])
+    else:
+        action.pop("row", None)
+        action.pop("col", None)
+    if data.get("format")!=FORMAT and choice.kind=="deploy":
+        action.pop("kind")
+    action.pop("servant", None)
+    action.pop("instance_id", None)
+    if choice.kind == "servant_withdraw":
+        action["if_present"] = True
+    if choice.kind in ("deploy", "relay_deploy"):
+        if direction not in DIRECTIONS:
+            raise ValueError("部署需要有效朝向")
+        action["direction"] = direction
+    action.update(choice.extra)
+    if index is None:
+        actions.append(action)
+    else:
+        actions[index] = action
+    actions.sort(key=lambda a:a["frame"])
+
+
+def write_json(path, data):
+    path = Path(path)
+    raw = json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        temp = Path(tmp.name)
+    try:
+        temp.write_text(raw, encoding="utf-8")
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def load_document(data):
+    if not isinstance(data, dict):
+        raise ValueError("根节点需要 JSON 对象")
+    if not isinstance(data.get("actions"), list):
+        raise ValueError("缺少 actions 操作列表")
+    for a in data["actions"]:
+        if not isinstance(a, dict):
+            raise ValueError("每条操作需要 JSON 对象")
+        number(a.get("frame"), "操作帧")
+    if data.get("format") == FORMAT:
+        return ExternalMap(data)
+    if isinstance(data.get("stage_id"), str) and isinstance(data.get("squad"), list):
+        from tools.axis_native import NativeMap
+        return NativeMap(data)
+    raise ValueError("请打开含 stage_id、squad、actions 的模拟请求，或 arkskill.panel.v1 地图 JSON")
+
+
+@dataclass(frozen=True)
+class Tile:
+    terrain: str
+    banned: bool = False
+    label: str = ""
+    buildable: bool = True
+
+
+@dataclass(frozen=True)
+class Piece:
+    key: str
+    name: str
+    cell: tuple
+    kind: str
+    owner: str = ""
+    direction: str = ""
+    unit: str = ""
+
+
+@dataclass
+class Choice:
+    uid: str
+    name: str
+    kind: str
+    extra: dict = field(default_factory=dict)
+    conditional: bool = False
+
+
+@dataclass
+class View:
+    frame: int
+    grid: dict
+    pieces: list
+    bar: dict
+    choices: list
+    receipts: dict
+    note: str = ""
+    terminal: bool = False
+    locks: dict = field(default_factory=dict)
+
+
+def cooldown_text(frame, ready):
+    return f"部署不可用 · 再部署还需 {ready-frame} 帧，最早 F{ready}"
+
+
+def conditional_choices(owners, pieces, cell):
+    choices = [Choice(uid, name, "servant_withdraw", conditional=not any(
+        p.kind == "summon" and p.owner == uid and p.cell == cell for p in pieces))
+        for uid, name in SUMMONS.items() if uid in owners]
+    return sorted(choices, key=lambda c:c.conditional)
+
+
+def prefix(actions, frame, before):
+    return [(i, a) for i, a in enumerate(actions) if i != before and
+            (a["frame"] < frame or a["frame"] == frame and (before is None or i < before))]
+
+
+class ExternalMap:
+    def __init__(self, data):
+        self.data = data
+        m = data["map"]
+        self.title = m.get("name", "导入地图")
+        grid = m["tiles"]
+        if not grid or not grid[0] or any(len(row) != len(grid[0]) for row in grid):
+            raise ValueError("map.tiles 须为非空矩形，从地图顶行填写")
+        self.grid = {}
+        for row, line in enumerate(reversed(grid)):
+            for col, tile in enumerate(line):
+                info = {"terrain": tile} if isinstance(tile, str) else tile
+                if info.get("terrain") not in ("high", "ground", "all", "void"):
+                    raise ValueError("地块 terrain 可用 high、ground、all、void")
+                self.grid[row, col] = Tile(info["terrain"], bool(info.get("banned")), info.get("name", ""))
+        for pos in m.get("banned", []):
+            pos = self.position(pos)
+            t = self.grid[pos]
+            self.grid[pos] = Tile(t.terrain, True, t.label)
+        self.units = data["units"]
+        self.names = {k: u["name"] for k, u in self.units.items()}
+        for uid, u in self.units.items():
+            if u.get("kind") not in ("operator", "summon", "device"):
+                raise ValueError(f"{uid} 缺少有效 kind")
+            if u["kind"] == "summon" and u.get("owner") not in self.units:
+                raise ValueError(f"{uid} 需要已声明的 owner")
+            for key in ("cost", "refund", "redeploy_frames", "skill_cooldown_frames"):
+                if key in u:
+                    number(u[key], key)
+        self.period = number(data.get("dp_interval_frames", 30), "回费周期", 1)
+        self.cap = number(data.get("dp_cap", 99), "费用上限")
+        self.initial = number(data.get("initial_dp", 0), "初始费用")
+        if self.initial > self.cap:
+            raise ValueError("初始费用超过上限")
+        self.events = defaultdict(list)
+        for event in data.get("frames", []):
+            self.events[number(event["frame"], "事件帧")].append(event)
+            for s in event.get("spawn", []):
+                self.position((s.get("row"), s.get("col")))
+                if s["unit"] not in self.units:
+                    raise ValueError(f"未定义的单位 {s['unit']}")
+        self.limit = number(data.get("end_frame", max([300, *self.events, *(a["frame"] for a in data["actions"])])), "终止帧")
+
+    def position(self, cell):
+        pos = tuple(cell)
+        if len(pos) != 2 or any(type(v) is not int for v in pos) or pos not in self.grid:
+            raise ValueError(f"坐标超出地图 {pos}")
+        return pos
+
+    def view(self, frame, cell=None, before=None):
+        frame = min(number(frame, "逻辑帧"), self.limit)
+        live, ready, available, receipts = {}, {}, {}, {}
+        actions = defaultdict(list)
+        for i, a in prefix(self.data["actions"], frame, before):
+            actions[a["frame"]].append((i, a))
+        dp, phase, last = self.initial, 0, 0
+
+        def add(key, uid, pos, direction=""):
+            u = self.units[uid]
+            live[key] = Piece(key, u["name"], pos, u["kind"], u.get("owner", ""), direction, uid)
+
+        def menu(pos, f, locks=None):
+            if pos not in self.grid:
+                return []
+            tile = self.grid[pos]
+            occupants = [p for p in live.values() if p.cell == pos]
+            choices = []
+            for uid, u in self.units.items():
+                if u["kind"] == "summon":
+                    continue
+                present = next((p for p in live.values() if p.unit==uid),None)
+                if present:
+                    if present.cell == pos:
+                        if u.get("withdraw", u["kind"] == "operator"):
+                            choices.append(Choice(uid, u["name"], "withdraw"))
+                        if ready.get(uid, self.limit+1) <= f:
+                            choices.append(Choice(uid, u["name"], "skill"))
+                        elif locks is not None and u["kind"]=="operator":
+                            next_ready = ready.get(uid) or next((t for t in sorted(self.events) if t>f
+                                and any(uid in e.get("ready",()) for e in self.events[t])),None)
+                            locks[u["name"]] = (f"开技不可用 · 距记录的就绪帧 F{next_ready} 还差 {next_ready-f} 帧"
+                                                 if next_ready else "开技不可用 · 此帧未记录就绪")
+                elif ("cost" in u and not occupants and not tile.banned and tile.terrain != "void"
+                      and (tile.terrain == "all" or tile.terrain in u.get("terrain", ["high"]))
+                      and available.get(uid, 0) <= f and u["cost"] <= dp):
+                    choices.append(Choice(uid, u["name"], "deploy"))
+                elif locks is not None and "cost" in u:
+                    if available.get(uid,0)>f:
+                        locks[u["name"]]=cooldown_text(f,available[uid])
+                    elif u["cost"]>dp:
+                        locks[u["name"]]=f"部署不可用 · 现有 {dp} 费，还差 {u['cost']-dp} 费"
+                    else:
+                        locks[u["name"]]="部署不可用 · 格子被占用、禁部署或地形不符"
+            choices.extend(conditional_choices(self.units, live.values(), pos))
+            return choices
+
+        def remove(key, f):
+            p = live.pop(key, None)
+            if p: ready.pop(p.unit, None)
+            if p and p.kind == "operator":
+                available[p.unit]=f+self.units[p.unit].get("redeploy_frames",0)
+                for sub in [item.key for item in live.values() if item.owner == p.unit]:
+                    live.pop(sub)
+
+        # Empty stretches only advance the clock until the cap. External events precede player inputs.
+        for f in sorted({frame, *(x for x in self.events if x <= frame), *actions}):
+            if dp < self.cap:
+                advance = min(f-last, (self.cap-dp)*self.period - phase)
+                gains, phase = divmod(phase+advance, self.period)
+                dp += gains
+            last = f
+            for e in self.events.get(f, ()):
+                for key in e.get("remove", ()):
+                    remove(key,f)
+                for s in e.get("spawn", ()):
+                    add(s.get("id", s["unit"]), s["unit"], (s["row"], s["col"]), s.get("direction", ""))
+                for uid in e.get("ready", ()):
+                    ready[uid] = f
+                for uid in e.get("not_ready", ()):
+                    ready.pop(uid,None)
+                for uid, tick in e.get("redeploy_ready_at",{}).items():
+                    available[uid]=number(tick,"再部署就绪帧")
+                if "dp" in e:
+                    dp = number(e["dp"], "记录费用")
+                    if dp > self.cap: raise ValueError("记录费用超过上限")
+                if "dp_phase" in e:
+                    phase = number(e["dp_phase"], "回费进度")
+                    if phase >= self.period: raise ValueError("回费进度超出周期")
+            for i, a in actions.get(f, ()):
+                uid, kind = a.get("operator_id"), a.get("kind", "deploy")
+                placed=next((p for p in live.values() if p.unit==uid),None)
+                pos = (a.get("row"), a.get("col")) if "row" in a else (placed.cell if placed else None)
+                if kind == "servant_withdraw":
+                    target = next((p for p in live.values() if p.kind == "summon" and p.owner == uid
+                                   and p.cell == pos), None)
+                    if target:
+                        remove(target.key,f)
+                    receipts[i] = "已执行" if target else "跳过 · 该格无目标"
+                    continue
+                if not any(c.uid == uid and c.kind == kind for c in menu(pos, f)):
+                    receipts[i] = "拒绝 · 此帧不可执行"
+                    continue
+                u = self.units[uid]
+                if kind == "deploy":
+                    dp -= u["cost"]
+                    add(uid, uid, pos, a.get("direction", ""))
+                elif kind == "withdraw":
+                    remove(placed.key,f)
+                    dp = min(self.cap, dp + u.get("refund", 0))
+                    available[uid] = f + u.get("redeploy_frames", 0)
+                elif kind == "skill":
+                    ready.pop(uid, None)
+                    if "skill_cooldown_frames" in u:
+                        ready[uid] = f + u["skill_cooldown_frames"]
+                receipts[i] = "已执行"
+        bar = dict(dp=dp, frame_in_cycle=phase, cycle_length=self.period, stopped_at_cap=dp==self.cap)
+        locks={}
+        choices=menu(cell,frame,locks)
+        return View(frame, self.grid, list(live.values()), bar, choices, receipts, "外部地图记录",locks=locks)

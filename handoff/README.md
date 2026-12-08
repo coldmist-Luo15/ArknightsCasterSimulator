@@ -1,7 +1,9 @@
-# ArknightsCasterSimulator 0.2 跨机包
+# ArknightsCasterSimulator 0.2.1 跨机包
 
-[下载 arkskill-handoff.zip](arkskill-handoff.zip?raw=1)。解压后，以 Python 3.14 在含 `arkengine/` 的目录运行。在同一目录打开 Codex 可使用项目规则和三个 Skill。[安装与功能](../README.md)
+Windows 上双击发布附件即可离线调轴。[下载调轴面板](https://github.com/coldmist-Luo15/ArknightsCasterSimulator/releases/latest/download/arkskill-axis-panel.exe)
+
+源码接续包解压后，以 Python 3.14 在含 `arkengine/` 的目录运行。在同一目录打开 Codex 可使用项目规则和三个 Skill。[下载 arkskill-handoff.zip](arkskill-handoff.zip?raw=1) · [安装与功能](../README.md)
 
 包内提供计算引擎、维护工具源码、版本化参数、机制示例、开发协议与术师手札。逐文件 SHA-256 见包内 `SHA256SUMS.txt`。
 
-文件大小为 12,365,092 字节。压缩包 SHA-256 为 `76fcab10cd6f957c569812b2eaa8f483b5748e75f4fa17334a0ae695e686dd6d`。
+文件大小为 12,438,905 字节。压缩包 SHA-256 为 `d89328a827ecb44c6917a3eb8f2bbdb2553caea153fb4db172cf9e92ac3adceb`。
