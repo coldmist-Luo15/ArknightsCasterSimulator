@@ -1,1 +1,3 @@
-"""Local battle primitives. This package is not yet a complete battle engine."""
+"""Offline 30 FPS caster battle simulator."""
+
+__version__ = "0.2"

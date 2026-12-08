@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from arkengine import __version__
 from arkengine.caster_catalog import MORPHEUS_NAMES, caster_catalog, caster_loadout_options
 from arkengine.caster_model import run_caster
 from arkengine.caster_prefabs import _json_values
@@ -17,6 +18,8 @@ from arkengine.v080_tables import V080Tables
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--simulator-version", action="version", version=f"arkskill {__version__}",
+                        help="显示模拟器项目版本")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--catalog", action="store_true", help="列出所有选定术师、技能与模组")
     source.add_argument("--loadout-options", action="store_true", help="组队前查看逐干员的技能、常规模组分支、完整 ID 和等级")
