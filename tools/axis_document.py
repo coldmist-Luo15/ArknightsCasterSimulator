@@ -6,6 +6,8 @@ import json
 import os
 from tempfile import NamedTemporaryFile
 
+from arkengine.frames import FPS
+
 MORPH = "char_4152_morphs"
 DUSK = "char_2015_dusk"
 NECRAS = "char_450_necras"
@@ -20,6 +22,25 @@ def number(value, label, low=0):
     if type(value) is not int or value < low:
         raise ValueError(f"{label}须为不小于 {low} 的整数")
     return value
+
+
+def frame_time(frame):
+    """30 帧时钟四舍五入到毫秒，跨分钟时保留完整关卡时间。"""
+    total_ms = (number(frame, "逻辑帧") * 1000 + FPS // 2) // FPS
+    minutes, within_minute = divmod(total_ms, 60_000)
+    seconds, millis = divmod(within_minute, 1000)
+    return f"{minutes:02}:{seconds:02}.{millis:03}"
+
+
+def next_dp_time(bar, terminal=False):
+    if terminal:
+        return "已结算"
+    if bar.get("stopped_at_cap"):
+        return "回费暂停"
+    period, phase = bar.get("cycle_length"), bar.get("frame_in_cycle")
+    if period is None or phase is None or not 0 <= phase < period:
+        return "下费时间未定"
+    return f"距下费 {(period - phase) / FPS:.3f} 秒"
 
 
 def coord(row, col):

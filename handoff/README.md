@@ -1,4 +1,4 @@
-# ArknightsCasterSimulator 0.2.1 跨机包
+# ArknightsCasterSimulator 0.2.2 跨机包
 
 Windows 上双击发布附件即可离线调轴。[下载调轴面板](https://github.com/coldmist-Luo15/ArknightsCasterSimulator/releases/latest/download/arkskill-axis-panel.exe)
 
@@ -6,4 +6,4 @@ Windows 上双击发布附件即可离线调轴。[下载调轴面板](https://g
 
 包内提供计算引擎、维护工具源码、版本化参数、机制示例、开发协议与术师手札。逐文件 SHA-256 见包内 `SHA256SUMS.txt`。
 
-文件大小为 12,438,905 字节。压缩包 SHA-256 为 `d89328a827ecb44c6917a3eb8f2bbdb2553caea153fb4db172cf9e92ac3adceb`。
+文件大小为 12,439,939 字节。压缩包 SHA-256 为 `459bd724c11b8c639b936e66dec3b4b93b1b9938bbacfa5609cb6e60df8e88f6`。

@@ -3,7 +3,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.axis_document import Choice, DUSK, MORPH, NECRAS, SUMMONS, action_at, coord, load_document, write_json
+from tools.axis_document import (
+    Choice, DUSK, MORPH, NECRAS, SUMMONS, action_at, coord, frame_time, load_document,
+    next_dp_time, write_json,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,6 +18,27 @@ def read(name):
 class ExternalFrameTests(unittest.TestCase):
     def setUp(self):
         self.data = read("tools/panel_assets/example.json")
+
+    def test_frame_time_rounds_to_milliseconds_and_rolls_over_minutes(self):
+        expected = {0: "00:00.000", 1: "00:00.033", 29: "00:00.967", 30: "00:01.000",
+                    39: "00:01.300", 40: "00:01.333", 1799: "00:59.967", 1800: "01:00.000"}
+        for frame, clock in expected.items():
+            with self.subTest(frame=frame):
+                self.assertEqual(frame_time(frame), clock)
+
+    def test_next_dp_counts_to_credit_and_handles_unavailable_clocks(self):
+        for period, interval in ((30, "1.000"), (40, "1.333"), (60, "2.000"), (37, "1.233")):
+            with self.subTest(period=period):
+                board = load_document(dict(self.data, actions=[], frames=[], dp_interval_frames=period))
+                self.assertEqual(next_dp_time(board.view(0).bar), f"距下费 {interval} 秒")
+                self.assertEqual(next_dp_time(board.view(period-1).bar), "距下费 0.033 秒")
+                after = board.view(period).bar
+                self.assertEqual(after["dp"], self.data["initial_dp"] + 1)
+                self.assertEqual(next_dp_time(after), f"距下费 {interval} 秒")
+                self.assertEqual(next_dp_time(after, terminal=True), "已结算")
+        full = load_document(dict(self.data, initial_dp=99, actions=[], frames=[]))
+        self.assertEqual(next_dp_time(full.view(50).bar), "回费暂停")
+        self.assertEqual(next_dp_time({"dp": 20}), "下费时间未定")
 
     def test_coordinates_bans_and_dp_follow_the_selected_frame(self):
         board = load_document(self.data)

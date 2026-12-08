@@ -1,4 +1,4 @@
-# ArknightsCasterSimulator 0.2.1
+# ArknightsCasterSimulator 0.2.2
 
 《明日方舟》术师队逐帧模拟器。输入关卡、编队、站位和操作，按每秒 30 个逻辑帧推进，输出实际受理的按键、选靶、伤害、控制、费用、技力和终局。原有干员采用国服 Android V079，莫菲丝采用 V080。
 

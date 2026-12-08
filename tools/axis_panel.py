@@ -10,7 +10,9 @@ from tkinter import filedialog, messagebox, ttk
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from arkengine import __version__
-from tools.axis_document import DIRECTIONS, KINDS, SUMMONS, action_at, coord, load_document, write_json
+from tools.axis_document import (
+    DIRECTIONS, KINDS, SUMMONS, action_at, coord, frame_time, load_document, next_dp_time, write_json,
+)
 
 ASSETS = (Path(sys._MEIPASS) / "tools" if getattr(sys, "frozen", False)
           else Path(__file__).resolve().parent) / "panel_assets"
@@ -49,6 +51,8 @@ class Panel:
         self.status = tk.StringVar()
         self.dp = tk.StringVar(value="—")
         self.ruler = tk.StringVar()
+        self.elapsed = tk.StringVar(value="—")
+        self.next_dp = tk.StringVar(value="—")
         self.subtitle = tk.StringVar()
         self.selection = tk.StringVar(value="点选地图格")
         self.notice = tk.StringVar()
@@ -102,6 +106,7 @@ class Panel:
         side.columnconfigure(1,weight=1)
         ttk.Label(side,text="逻辑帧",style="Section.TLabel").grid(row=0,column=0,sticky="w")
         ttk.Label(side,text="部署费用",style="CardDim.TLabel").grid(row=0,column=1,sticky="w",padx=(10,0))
+        ttk.Label(side,text="关卡时间",style="CardDim.TLabel").grid(row=0,column=2,sticky="w",padx=(10,0))
         fbox=ttk.Frame(side,style="Card.TFrame");fbox.grid(row=1,column=0,sticky="ew",pady=3)
         ttk.Button(fbox,text="−",width=2,command=lambda:self.bump(-1)).pack(side="left")
         self.frame_box=ttk.Entry(fbox,textvariable=self.frame,width=8,justify="center")
@@ -111,21 +116,23 @@ class Panel:
         ttk.Label(money,textvariable=self.dp,style="Cost.TLabel").pack(side="left")
         self.bar=ttk.Progressbar(money,length=66); self.bar.pack(side="left",padx=6)
         ttk.Label(side,textvariable=self.ruler,style="CardDim.TLabel").grid(row=2,column=1,sticky="w",padx=(10,0))
+        ttk.Label(side,textvariable=self.elapsed,style="Cost.TLabel").grid(row=1,column=2,sticky="w",padx=(10,0))
+        ttk.Label(side,textvariable=self.next_dp,style="CardDim.TLabel",width=-16).grid(row=2,column=2,sticky="w",padx=(10,0))
         self.slider=ttk.Scale(side,from_=0,to=360,command=self.slide)
-        self.slider.grid(row=3,column=0,columnspan=2,sticky="ew",pady=(6,8))
+        self.slider.grid(row=3,column=0,columnspan=3,sticky="ew",pady=(6,8))
         self.frame.trace_add("write",self.frame_changed)
-        ttk.Separator(side).grid(row=4,column=0,columnspan=2,sticky="ew",pady=(0,7))
+        ttk.Separator(side).grid(row=4,column=0,columnspan=3,sticky="ew",pady=(0,7))
         ttk.Label(side,textvariable=self.mode,style="Section.TLabel").grid(row=5,column=0,sticky="w")
-        ttk.Label(side,textvariable=self.selection,style="CardDim.TLabel").grid(row=5,column=1,sticky="e")
+        ttk.Label(side,textvariable=self.selection,style="CardDim.TLabel").grid(row=5,column=1,columnspan=2,sticky="e")
         for row,title,var in ((6,"操作对象",self.who),(7,"操作",self.what),(8,"朝向",self.direction)):
             ttk.Label(side,text=title,style="Card.TLabel").grid(row=row,column=0,sticky="w",pady=3)
             combo=ttk.Combobox(side,state="readonly",textvariable=var,width=17)
-            combo.grid(row=row,column=1,sticky="ew",pady=3)
+            combo.grid(row=row,column=1,columnspan=2,sticky="ew",pady=3)
             if row==6: self.actor=combo; combo.bind("<<ComboboxSelected>>",self.change_actor)
             elif row==7: self.kind=combo; combo.bind("<<ComboboxSelected>>",self.change_kind)
             else: self.face=combo;combo.configure(values=list(DIRECTIONS.values()))
-        ttk.Label(side,textvariable=self.notice,style="CardDim.TLabel",wraplength=300).grid(row=9,column=0,columnspan=2,sticky="w",pady=(5,3))
-        buttons=ttk.Frame(side,style="Card.TFrame");buttons.grid(row=10,column=0,columnspan=2,sticky="ew",pady=3)
+        ttk.Label(side,textvariable=self.notice,style="CardDim.TLabel",wraplength=300).grid(row=9,column=0,columnspan=3,sticky="w",pady=(5,3))
+        buttons=ttk.Frame(side,style="Card.TFrame");buttons.grid(row=10,column=0,columnspan=3,sticky="ew",pady=3)
         self.apply_btn=ttk.Button(buttons,text="添加操作",command=self.apply)
         self.apply_btn.pack(side="left")
         ttk.Button(buttons,text="新增模式",command=self.new).pack(side="left",padx=4)
@@ -207,10 +214,15 @@ class Panel:
 
     def refresh(self):
         self.cancel()
-        try: f=int(self.frame.get())
-        except ValueError: return
-        if f<0: return
         self.apply_btn.state(["disabled"])
+        self.next_dp.set("—")
+        try: f=int(self.frame.get())
+        except ValueError: f=-1
+        if f < 0:
+            self.view=None;self.elapsed.set("—");self.dp.set("—");self.ruler.set("");self.bar["value"]=0
+            self.notice.set("请输入非负整数帧")
+            return
+        self.elapsed.set(frame_time(f))
         self.notice.set("正在读取此帧…")
         self.dp.set("…");self.bar["value"]=0;self.ruler.set("")
         self.timer=self.root.after(75,self.compute)
@@ -242,8 +254,8 @@ class Panel:
     def frame_changed(self,*_):
         if self.busy: return
         try: f=int(self.frame.get())
-        except ValueError: self.cancel();self.apply_btn.state(["disabled"]);return
-        if f<0: self.cancel();self.apply_btn.state(["disabled"]);return
+        except ValueError: self.refresh();return
+        if f<0: self.refresh();return
         self.seek(f)
 
     def slide(self,value):
@@ -267,7 +279,7 @@ class Panel:
                 spot=coord(*pos) if pos is not None else "—"
                 if kind=="deploy" and pos is not None:on_map[uid]=pos
                 if kind=="withdraw":on_map.pop(uid,None)
-                self.tree.insert("","end",iid=str(i),values=(f,f"{f/30:.2f} s",name,KINDS.get(kind,kind),spot,DIRECTIONS.get(a.get("direction"),"—"),""))
+                self.tree.insert("","end",iid=str(i),values=(f,frame_time(f),name,KINDS.get(kind,kind),spot,DIRECTIONS.get(a.get("direction"),"—"),""))
         finally:self.populating=False
 
     def pick(self,event=None):
@@ -295,6 +307,8 @@ class Panel:
         if v.frame!=int(self.frame.get()) and v.terminal:
             self.busy=True;self.frame.set(str(v.frame));self.slider.set(v.frame);self.busy=False
         self.dp.set(str(v.bar.get("dp","—")))
+        self.elapsed.set(frame_time(v.frame))
+        self.next_dp.set(next_dp_time(v.bar, v.terminal))
         length=v.bar.get("cycle_length",0);phase=v.bar.get("frame_in_cycle",0)
         self.bar["maximum"]=max(1,length-1)
         self.bar["value"]=self.bar["maximum"] if v.bar.get("stopped_at_cap") else phase
@@ -306,7 +320,7 @@ class Panel:
         if self.cell:
             t=v.grid[self.cell];title=f"{coord(*self.cell)}  {LABEL[t.terrain]}"+(" · 禁部署" if t.banned else " · 不可部署" if not t.buildable else "")
         self.selection.set(title)
-        self.status.set(f"F{v.frame}   ·   {v.frame/30:.2f} 秒   ·   {v.note}   ·   "+("该条操作前" if self.row is not None else "本帧操作后"))
+        self.status.set(f"F{v.frame}   ·   {v.note}   ·   "+("该条操作前" if self.row is not None else "本帧操作后"))
         for i,a in enumerate(self.data["actions"]):
             self.tree.set(str(i),"status",v.receipts.get(i,"待执行" if a["frame"]>v.frame else "编辑中" if i==self.row else "—"))
         names=list(dict.fromkeys([*(c.name for c in v.choices),*v.locks]))
