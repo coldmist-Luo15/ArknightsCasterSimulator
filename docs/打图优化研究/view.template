@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打图时，该盯哪几只敌人？ · arkskill</title>
+<style>
+:root{--ink:#132f49;--green:#006c79;--red:#a53f1d;--line:#ccdbe2;--soft:#e8f3f5;--grey:#50657a}
+*{box-sizing:border-box}
+body{margin:0;background:#f7fafb;color:var(--ink);font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer,header{max-width:1140px;margin:auto;padding:0 36px}
+nav{display:flex;align-items:center;gap:25px;padding-block:16px;font-size:14px;flex-wrap:wrap}
+nav b{margin-right:auto;font-size:18px}
+a{color:var(--green);text-underline-offset:5px}
+header{padding-top:32px;padding-bottom:24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4.3vw,50px);line-height:1.28;letter-spacing:-.035em}
+header p{margin-top:15px;max-width:850px;font-size:18px}
+h2{font-size:26px;line-height:1.4}
+h3{font-size:18px}
+section{padding:32px 0 42px;border-bottom:1px solid var(--line)}
+section>p{max-width:850px;margin:12px 0}
+figure{margin:0}
+.board{margin-top:8px;display:grid;grid-template-columns:2.35fr 1fr;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.chart{padding:20px;min-width:0}
+.side{background:var(--ink);color:white;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.side p{font-size:15px;color:#e0eef6}
+.metric{font-size:42px;font-weight:650;line-height:1.4}
+.legend,.buttons{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.legend{font-size:14px}
+.legend b{font-size:17px;margin-right:auto}
+.chart svg{display:block;width:100%;min-height:150px;touch-action:pan-y;cursor:crosshair}
+button,select{appearance:auto;font:inherit;color:var(--ink);background:white;border:1px solid #94acb9;border-radius:5px;min-height:38px;padding:4px 12px;cursor:pointer}
+button:hover,select:hover{background:var(--soft)}
+:focus-visible{outline:3px solid #dd8c26;outline-offset:3px}
+.buttons{gap:10px;margin:10px 0}
+.small,footer{color:var(--grey);font-size:14px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.side strong{color:#8de2e4}
+.side hr{border:none;border-top:1px solid #42637a;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;background:#e7f0f4}
+.best{background:#daf0ed}
+.bar{background:var(--soft);border-radius:3px;overflow:hidden;height:16px;display:flex;margin:5px 0 15px}
+.bar i{height:100%;background:var(--green)}
+.bar i+i{background:#92ccd1}
+.bold{font-weight:650}
+#caseIdea{padding:12px 14px;margin:14px 0;background:#e7f0f4;border-left:4px solid var(--green);max-width:none}
+.scroll{overflow:auto}
+#cases{min-width:530px}
+footer{padding-block:30px 55px}
+footer a{margin-right:15px}
+small{font-size:14px}
+@media(max-width:780px){main,nav,header,footer{padding-inline:16px}nav{gap:12px}nav b{width:100%}header{padding-top:10px}header p{font-size:16px}.board,.two{grid-template-columns:1fr}.two{gap:22px}.chart{padding:13px}.side{padding:17px}.legend{gap:9px}.legend b{width:100%}h2{font-size:22px}section{padding-block:24px}th,td{padding:10px 5px}.metric{font-size:32px}.buttons{gap:6px}select,button{padding:4px 8px}table{font-size:14px}}
+@media print{body{background:white}.board,.two{break-inside:avoid}.side{color:var(--ink);background:white}.side strong,.side p{color:inherit}nav,button{display:none}}
+</style>
+<nav><b>arkskill 研究记录</b><a href="#signal">观察时机</a><a href="#pair">配对得失</a><a href="#jitter">一帧误差</a><a href="#dimo">涤墨瓶颈</a><a href="README.md">研究全文</a></nav>
+<header><h1>打图时，该盯哪几只敌人？</h1>
+<p>弧光 815 在 F7500 前后换人时，可以先数 B22 两只十字和 B24 两只工程师清了几只。这个简单信号接近小型神经网络的排序效果，但同一信号早看、晚看，价值差很多。</p></header>
+<main>
+<figure id="signal" class="board">
+<div class="chart">
+<div class="legend"><b>四敌击杀数与最终净胜的关系</b><span class="green">● R06</span><span class="red">◆ S02</span></div>
+<svg id="graph" role="img" aria-label="两条条件轴随检查帧变化的 AUC，横向按实际帧数排列"></svg>
+<div class="buttons"><button id="prev" aria-label="上一个检查点">上一处</button><select id="frame" aria-label="选择观察帧"></select><button id="next" aria-label="下一个检查点">下一处</button></div>
+<p class="small">点击图或切换观察帧。AUC 表示区分净胜和未净胜的能力，0.5 接近随机。每个检查点只看尚未结算、此前没有干员倒下或操作失败的局。</p>
+</div>
+<div class="side" aria-live="polite" id="note"></div>
+</figure>
+<section><h2>只数四只，和模型差多少？</h2>
+<p>F7582 时，从 R06 的另一批种子学习，再看 S02 的 570 局。每一行只使用当时及之前的击杀记录。可以看出谁更危险，还不能知道该按哪一手。</p>
+<div class="two"><div><table><thead><tr><th>排序依据</th><th>跨轴 AUC</th></tr></thead>
+<tbody><tr><td>B22 第二只是否击杀</td><td>0.6682</td></tr><tr class="best"><td>B22 与 B24 合计击杀数</td><td>0.7191</td></tr><tr><td>线性模型</td><td>0.7227</td></tr><tr><td>16 单元小网络</td><td>0.7227</td></tr></tbody></table>
+<p class="small">S02 的 85 局净胜中，仍有 1 局在当时只清了 1 只。直接剪掉会错失胜例。</p></div>
+<div><h3>按当时击杀数分组 · S02</h3><div id="bars"></div><p class="small">柱长为组内净胜比例，满宽对应 100%。</p></div></div>
+</section>
+<section id="pair"><h2>换一手，救回哪些局，又丢了哪些局？</h2>
+<p>在相同的 1,000 对开发种子中，R06 和 S02 有 816 局执行动作一样。其余 184 局，S02 救回 19 局，改坏 14 局。只看新增胜例会高估这次改动。</p>
+<h3>查看 66 组历史候选</h3>
+<div class="buttons"><select id="trial" aria-label="选择历史候选组"></select><label><input type="checkbox" id="gain"> 只看有改进的组</label><span id="caseMeta"></span></div>
+<p id="caseIdea"></p><div class="scroll"><table id="cases"><thead><tr><th>当时方案</th><th>净胜</th><th>救回</th><th>改坏</th><th>净增</th><th>范围待核</th></tr></thead><tbody id="arms"></tbody></table></div>
+<p class="small">仅统计通过该组前置筛选的数字开发组。范围待核保留在分母中。跨组的入选条件不同，不能横比胜率。标色为该组净胜最多的方案。</p>
+</section>
+<section id="jitter"><h2>晚一帧，会改变推荐吗？</h2>
+<p>H70 在 F6475 检查 E8、D8 的卡尔顿层数，比较莫斯提马开技帧。以下只看 156 对开发记录中五个共用后续方案的版本。F6655 正好按有 25 局净胜，晚一帧变成 0 局。</p>
+<div class="two">
+<div>
+<div class="buttons"><label for="errorMode">出现误差时</label><select id="errorMode"><option value="late">只晚一帧</option><option value="both">早晚一帧各半</option><option value="early">只早一帧</option></select></div>
+<label for="chance">偏离预定帧的概率　<b id="chanceLabel"></b></label>
+<input id="chance" type="range" min="0" max="100" value="15" style="width:98%;accent-color:var(--green)">
+<p id="jitterResult" aria-live="polite"></p>
+</div>
+<div><table><thead><tr><th>预定帧</th><th>早 1</th><th>正好</th><th>晚 1</th><th>加权净胜</th></tr></thead><tbody id="jitterRows"></tbody></table>
+<p class="small">每列以 156 局为分母。假设误差独立于局面且其他规则固定。加权值是情景估计，未实测玩家的按键分布。</p></div>
+</div></section>
+<section id="dimo"><h2>涤墨 835 的首条上鱼，缺口有多大？</h2>
+<p>W01 从 F3415 首次命中，到 F3906 首漏，未能等到 F3965 的莫斯提马主动技能。下表按同一对种子比较，敌人是 <code>w0-f1-a11-n0</code>。</p>
+<div class="scroll"><table><thead><tr><th>请求</th><th>首漏帧</th><th>末击帧</th><th>逻各斯锁定命中</th><th>剩余血量</th></tr></thead><tbody id="fish"></tbody></table></div>
+<p>W04 推迟了逻各斯开技，首漏晚了 8 帧，却多剩约 660 血。下一轮优先比较新输出来源或延长有效控制，保留原来两条支线鱼的处理人。</p>
+</section>
+</main>
+<footer>所有结果均为历史仿真记录的离线研究。没有新增实机或独立新局验收。<br><a href="README.md">方法与参考项目</a><a href="race.json">候选筛选数据</a><a href="prediction.json">模型数据</a><a href="probe.json">跨轴与涤墨数据</a></footer>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), frames=Object.keys(data.timing.S02).map(Number);
+const add=(select,label,value)=>select.add(new Option(label,value));
+const pct=x=>(x*100).toFixed(1)+'%';
+const sel=$('frame'), graph=$('graph');
+frames.forEach(f=>add(sel,'F'+f,f));sel.value='7582';
+let locate;
+function draw(){
+const f=Number(sel.value),w=Math.max(275,graph.clientWidth),height=220,x=t=>36+(t-6476)/(8405-6476)*(w-62),y=v=>185-(v-.45)*450;
+graph.setAttribute('viewBox','0 0 '+w+' '+height);
+locate=ev=>frames.reduce((a,b)=>Math.abs(x(a)-ev)<Math.abs(x(b)-ev)?a:b);
+let svg='';
+for(const v of [.5,.6,.7,.8])svg+='<path stroke="#cbdbe1" d="M32 '+y(v)+' H'+(w-12)+'"/><text fill="#50657a" font-size="12" y="'+(y(v)+4)+'" x="4">'+v+'</text>';
+for(const t of (w>490?[6476,6850,7200,7582,7800,8405]:[6476,7200,7582,8405]))svg+='<text fill="#50657a" text-anchor="middle" font-size="12" x="'+x(t)+'" y="206">'+t+'</text>';
+svg+='<path d="M'+x(f)+' 18 V185" stroke="#39526c" stroke-dasharray="4 3"/>';
+for(const a of ['R06','S02']){
+ const col=a==='R06'?'#006c79':'#a53f1d';
+ const points=frames.map(t=>[x(t),y(data.timing[a][t][2])]);
+ svg+='<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2.5"/>';
+ points.forEach(([X,Y],i)=>{let r=f===frames[i]?6:3;svg+='<g transform="translate('+X+' '+Y+')" fill="'+col+'" stroke="white">'+(a==='R06'?'<circle r="'+r+'"/>':'<rect transform="rotate(45)" x="'+(-r)+'" y="'+(-r)+'" width="'+(2*r)+'" height="'+(2*r)+'"/>')+'</g>'});
+}
+graph.innerHTML=svg;
+let [n,v,u,lo,miss]=data.timing.S02[f], auto=data.mine[f];
+$('note').innerHTML='<h3>F'+f+'　S02 · AUC</h3><div class="metric">'+u.toFixed(3)+'</div><p>到达条件的 '+n+' 局中，有 '+v+' 局最终净胜。此时若放弃只清了 0 或 1 只的 '+lo+' 局，会错过 <strong>'+miss+' 局净胜</strong>。</p><hr><p>同帧 R06 的 AUC 为 '+data.timing.R06[f][2].toFixed(3)+'。'+(auto?'按 R06 单独筛选，得分最高的批次为 '+auto.best.batches.join(' 和 ')+'。':'')+'</p>';
+$('prev').disabled=sel.selectedIndex===0;$('next').disabled=sel.selectedIndex===frames.length-1;
+}
+sel.onchange=draw;graph.onclick=e=>{sel.value=String(locate(e.clientX-graph.getBoundingClientRect().left));draw()};
+$('prev').onclick=()=>{sel.selectedIndex--;draw()};$('next').onclick=()=>{sel.selectedIndex++;draw()};
+new ResizeObserver(draw).observe(graph);draw();
+for(const [k,[v,n]] of Object.entries(data.probe.transfer.test_by_count))$('bars').innerHTML+='<div>'+k+' 只　'+v+' / '+n+'　<b>'+pct(v/n)+'</b></div><div class="bar"><i style="width:'+pct(v/n)+'"></i></div>';
+function row(id,cells,best=false){
+let tr=$(id).insertRow();if(best)tr.className='best';
+for(const x of cells)tr.insertCell().textContent=x;
+}
+function show(){
+let c=data.cases[$('trial').value],max=Math.max(...c.arms.map(x=>x[1]));
+$('caseIdea').textContent=c.idea;$('caseMeta').textContent='F'+c.start+' 分叉，'+c.n+' 对开发种子';
+$('arms').replaceChildren();for(const [name,w,a,b,p]of c.arms)row('arms',[name,w,a,b,(a>b?'+':'')+(a-b),p],w===max)
+}
+function options(){
+const t=$('trial'),old=t.value||'H70';t.replaceChildren();
+for(const [k,c]of Object.entries(data.cases)){
+ const delta=Math.max(...c.arms.map(x=>x[2]-x[3]));
+ if(!$('gain').checked||delta>0)add(t,k+'　最多 +'+delta,k)
+}
+if([...t.options].some(x=>x.value===old))t.value=old;show()
+}
+$('gain').onchange=options;$('trial').onchange=show;options();
+function jitter(){
+ const mode=$('errorMode').value,p=Number($('chance').value)/100;
+ const a=p*(mode==='early'?1:mode==='late'?0:.5), weights=[a,1-p,p-a];
+ const scores=Object.entries(data.jitter.detail).map(([f,v])=>[f,v.wins,v.wins.reduce((s,x,i)=>s+x*weights[i],0)]);
+ const best=Math.max(...scores.map(x=>x[2]));
+ $('chanceLabel').textContent=Math.round(p*100)+'%';
+ $('jitterRows').replaceChildren();
+ for(const [f,counts,s]of scores)row('jitterRows',['F'+f,...counts,s.toFixed(2)],Math.abs(s-best)<1e-9);
+ const lead=scores.filter(x=>Math.abs(x[2]-best)<1e-9).map(x=>'F'+x[0]).join('、');
+ $('jitterResult').textContent='在这个假设下，表中 '+lead+' 的加权净胜最多，约 '+best.toFixed(2)+' 局。'+(mode==='late'?'只考虑晚一帧时，晚按概率超过约 10.7%，F6654 就会超过 F6655。':'');
+}
+$('errorMode').onchange=jitter;$('chance').oninput=jitter;jitter();
+for(const k of ['V07','W01','W04']){
+const d=data.probe.dimo[k];if(d)row('fish',[k,'F'+d.frame,'F'+d.hits[1],d.locks['w0-f1-a11-n0'],d.hp.toFixed(1)],k==='W01')
+}
+</script>
+</html>

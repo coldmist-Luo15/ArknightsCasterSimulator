@@ -1,0 +1,114 @@
+{
+  "stage_id": "main_02-02",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_141_nights",
+      "elite": 2,
+      "level": 70,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_nights",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_002_amiya",
+      "elite": 2,
+      "level": 80,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_amiya",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_338_iris",
+      "elite": 2,
+      "level": 80,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_iris",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_141_nights",
+      "frame": 211,
+      "row": 3,
+      "col": 6,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_141_nights",
+            "row": 3,
+            "col": 6
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_002_amiya",
+      "frame": 752,
+      "row": 4,
+      "col": 4,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_002_amiya",
+            "row": 4,
+            "col": 4
+          },
+          {
+            "type": "deployed",
+            "actor": "char_141_nights"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_338_iris",
+      "frame": 1412,
+      "row": 2,
+      "col": 6,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_338_iris",
+            "row": 2,
+            "col": 6
+          },
+          {
+            "type": "deployed",
+            "actor": "char_002_amiya"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "actor": "char_4133_logos",
+  "earlier": "逻各斯",
+  "previous": "char_180_amgoat",
+  "later": "艾雅法拉",
+  "results": {
+    "baseline": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_1": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_2": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_3": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_4": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 1,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_5": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_6": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    },
+    "mix_7": {
+      "total": 9,
+      "clean": 9,
+      "rescued": 0,
+      "harmed": 0,
+      "pending": 0
+    }
+  },
+  "evaluations": 414,
+  "all_clean": false,
+  "solo": {
+    "total": 162,
+    "clean": 160,
+    "rescued": 0,
+    "harmed": 0,
+    "pending": 2,
+    "issues": [
+      {
+        "hand": 10,
+        "delay": 5,
+        "index": 8,
+        "before": true,
+        "pending": "圣聆初雪",
+        "first_leak": {
+          "frame": 7795,
+          "instance": "w0-f9-a2-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.09550201332325943,
+          "name": "法术大师A1",
+          "route": 37,
+          "hp": 257.8554359728005,
+          "max_hp": 2700,
+          "time": "04:19.833"
+        },
+        "rejected": []
+      },
+      {
+        "hand": 10,
+        "delay": 6,
+        "index": 8,
+        "before": true,
+        "pending": "圣聆初雪",
+        "first_leak": {
+          "frame": 7795,
+          "instance": "w0-f9-a2-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.09550201332325943,
+          "name": "法术大师A1",
+          "route": 37,
+          "hp": 257.8554359728005,
+          "max_hp": 2700,
+          "time": "04:19.833"
+        },
+        "rejected": []
+      }
+    ]
+  },
+  "witness": 9,
+  "witness_pending": 0,
+  "rows": 9,
+  "candidate": "0eaf4ed6a00f51b57522a0edcebb5eed45f49dbf7878e77738945539acb3e391"
+}

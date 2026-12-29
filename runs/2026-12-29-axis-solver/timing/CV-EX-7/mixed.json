@@ -1,0 +1,154 @@
+{
+  "rows": 9,
+  "evaluations": 72,
+  "cases": [
+    {
+      "name": "mix_1",
+      "sequence": [
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    },
+    {
+      "name": "mix_2",
+      "sequence": [
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    },
+    {
+      "name": "mix_3",
+      "sequence": [
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    },
+    {
+      "name": "mix_4",
+      "sequence": [
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    },
+    {
+      "name": "mix_5",
+      "sequence": [
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    },
+    {
+      "name": "mix_6",
+      "sequence": [
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    },
+    {
+      "name": "mix_7",
+      "sequence": [
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 99,
+      "other": {},
+      "first": null
+    }
+  ],
+  "complete": 7
+}

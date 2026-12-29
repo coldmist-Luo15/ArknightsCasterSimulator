@@ -1,0 +1,144 @@
+{
+  "stage": "main_00-04",
+  "engine_revision": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "request_sha256": "84c9a6366f646c7bbb7d1fb55e5e5bf6a5bc84af3ff6ce66347c55505f385087",
+  "total": 4,
+  "clean": 0,
+  "problems": [
+    {
+      "key": [
+        "leak",
+        "w0-f1-a0-n0"
+      ],
+      "count": 4
+    }
+  ],
+  "candidates": [
+    {
+      "name": "deploy",
+      "index": 0,
+      "hypothesis": "爱丽丝原定 F980，F0–778 观察，可部署时下在 D6，满足后再等 1 帧。原局首次可尝试 F362。没等到则按原帧，核对提前动用的费用和技力。",
+      "before": {
+        "frame": 980,
+        "operator_id": "char_338_iris",
+        "row": 3,
+        "col": 5,
+        "direction": "RIGHT"
+      },
+      "after": {
+        "frame": 980,
+        "operator_id": "char_338_iris",
+        "row": 3,
+        "col": 5,
+        "direction": "RIGHT",
+        "when": {
+          "start": 0,
+          "end": 778,
+          "delay": 1,
+          "all": [
+            {
+              "type": "deployable",
+              "actor": "char_338_iris",
+              "row": 3,
+              "col": 5
+            }
+          ],
+          "fallback": "frame"
+        }
+      },
+      "result": {
+        "wins": [
+          0,
+          4
+        ],
+        "rescued": 4,
+        "harmed": 0,
+        "both_win": 0,
+        "both_loss": 0,
+        "unverified": 0,
+        "verdict": "开发组净增，冻结该分支后另取新局复验。"
+      }
+    }
+  ],
+  "sample": [
+    909433156,
+    1498536292
+  ],
+  "focus": {
+    "until": 780,
+    "target": "w0-f1-a0-n0",
+    "name": "源石虫",
+    "hp": 550.0
+  },
+  "question": "截至 F780（含当帧）能否处理源石虫 w0-f1-a0-n0 并保住后段？",
+  "trace": {
+    "model": "OrdinaryCasterSquad",
+    "visible": [
+      [
+        156,
+        779
+      ]
+    ],
+    "ready": {
+      "0": [
+        [
+          361,
+          779
+        ]
+      ],
+      "1": [
+        [
+          210,
+          779
+        ]
+      ],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
+    "coverage": {
+      "0": {
+        "RIGHT": [],
+        "UP": [],
+        "LEFT": [],
+        "DOWN": []
+      },
+      "1": {
+        "RIGHT": [],
+        "UP": [],
+        "LEFT": [],
+        "DOWN": []
+      }
+    },
+    "digest": "aaa380e2e1af6cb6fca177651fbaa0a4a77e5fec09d9da9c85e51e4e6e038042"
+  },
+  "milestones": [
+    {
+      "name": "首漏目标按期处理",
+      "targets": [
+        "w0-f1-a0-n0"
+      ],
+      "by": 780
+    },
+    {
+      "name": "守住原有前段",
+      "at": 779,
+      "protect": true
+    },
+    {
+      "name": "守过首漏时点",
+      "at": 780
+    },
+    {
+      "name": "保住随后一只",
+      "targets": [
+        "w0-f1-a2-n0"
+      ],
+      "by": 1038,
+      "protect": true
+    }
+  ],
+  "status": "evaluated",
+  "reason": "在同组完整样本上检验每一手，原轴保留。"
+}

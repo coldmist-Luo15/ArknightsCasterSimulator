@@ -1,0 +1,350 @@
+{
+  "study_sha256": "90ca224ce4f51b9401ce53438493a7bf7ac5e88324821540dde1f75cd7228656",
+  "candidate": "rotate",
+  "choice": {
+    "case": "rescued",
+    "question": "净胜救回，核实关键动作和下一手",
+    "count": 100,
+    "sample": [
+      95527224,
+      2091554820
+    ],
+    "first_difference": 631,
+    "first_leaks": [
+      "w0-f0-a0-n0",
+      null
+    ],
+    "changed_gates": {
+      "首漏目标按期处理": "rescued",
+      "守过首漏时点": "rescued"
+    }
+  },
+  "match": {
+    "battle_random_seed": 95527224,
+    "map_random_seed": 2091554820,
+    "label": "rescued",
+    "stage_result": "rescued",
+    "first_difference": {
+      "kind": "input",
+      "frame": 631,
+      "baseline": {
+        "operator_id": "char_472_pasngr",
+        "frame": 631,
+        "row": 3,
+        "col": 8,
+        "direction": "RIGHT",
+        "kind": "deploy"
+      },
+      "candidate": {
+        "operator_id": "char_472_pasngr",
+        "frame": 631,
+        "row": 3,
+        "col": 8,
+        "direction": "DOWN",
+        "kind": "deploy"
+      }
+    },
+    "first_leaks": [
+      "w0-f0-a0-n0",
+      null
+    ],
+    "changed_gates": {
+      "首漏目标按期处理": "rescued",
+      "守过首漏时点": "rescued"
+    }
+  },
+  "runs": [
+    {
+      "row": {
+        "battle_random_seed": 95527224,
+        "map_random_seed": 2091554820,
+        "outcome": "loss",
+        "through_frame": 2394,
+        "remaining_life": 0,
+        "stage_id": "main_01-09",
+        "stop": "stage_defeat",
+        "pruned": false,
+        "first_rng_frame": null,
+        "snapshot_frames": [],
+        "frame_hooks": true,
+        "combat_unresolved": null,
+        "support_only": [],
+        "applied_rules": [
+          "skip_story_presentation_on_battle_clock"
+        ],
+        "scope_status": "observed",
+        "replay_sha256": "59deb98174f90be23196a6f88988b795ac831e8be405ca062f6da9381f13f7dc",
+        "leaks": [
+          {
+            "frame": 750,
+            "instance": "w0-f0-a0-n0",
+            "enemy": "enemy_1002_nsabr",
+            "hp_ratio": 1.0,
+            "name": "士兵",
+            "route": 0,
+            "hp": 1650.0,
+            "max_hp": 1650,
+            "time": "00:25.000"
+          },
+          {
+            "frame": 1081,
+            "instance": "w0-f0-a1-n0",
+            "enemy": "enemy_1002_nsabr",
+            "hp_ratio": 1.0,
+            "name": "士兵",
+            "route": 1,
+            "hp": 1650.0,
+            "max_hp": 1650,
+            "time": "00:36.033"
+          },
+          {
+            "frame": 1202,
+            "instance": "w0-f0-a1-n1",
+            "enemy": "enemy_1002_nsabr",
+            "hp_ratio": 1.0,
+            "name": "士兵",
+            "route": 1,
+            "hp": 1650.0,
+            "max_hp": 1650,
+            "time": "00:40.067"
+          },
+          {
+            "frame": 1238,
+            "instance": "w0-f0-a2-n0",
+            "enemy": "enemy_1000_gopro",
+            "hp_ratio": 1.0,
+            "name": "猎狗",
+            "route": 2,
+            "hp": 820.0,
+            "max_hp": 820,
+            "time": "00:41.267"
+          },
+          {
+            "frame": 1482,
+            "instance": "w0-f0-a4-n0",
+            "enemy": "enemy_1000_gopro",
+            "hp_ratio": 1.0,
+            "name": "猎狗",
+            "route": 4,
+            "hp": 820.0,
+            "max_hp": 820,
+            "time": "00:49.400"
+          },
+          {
+            "frame": 2323,
+            "instance": "w0-f1-a0-n0",
+            "enemy": "enemy_1002_nsabr",
+            "hp_ratio": 1.0,
+            "name": "士兵",
+            "route": 5,
+            "hp": 1650.0,
+            "max_hp": 1650,
+            "time": "01:17.433"
+          },
+          {
+            "frame": 2334,
+            "instance": "w0-f1-a9-n0",
+            "enemy": "enemy_1000_gopro",
+            "hp_ratio": 1.0,
+            "name": "猎狗",
+            "route": 14,
+            "hp": 820.0,
+            "max_hp": 820,
+            "time": "01:17.800"
+          },
+          {
+            "frame": 2394,
+            "instance": "w0-f1-a15-n0",
+            "enemy": "enemy_1000_gopro",
+            "hp_ratio": 1.0,
+            "name": "猎狗",
+            "route": 20,
+            "hp": 820.0,
+            "max_hp": 820,
+            "time": "01:19.800"
+          }
+        ],
+        "key_enemy_hp_ratio": 1.0,
+        "final_remaining_hp_ratio": 0.938061938061938,
+        "score": null,
+        "kills": null,
+        "hud_count": null,
+        "model_version": "V079",
+        "scenario_inputs": [],
+        "unconfirmed": [],
+        "axis_decisions": [],
+        "rejected": [],
+        "first_leak": {
+          "frame": 750,
+          "instance": "w0-f0-a0-n0",
+          "enemy": "enemy_1002_nsabr",
+          "hp_ratio": 1.0,
+          "name": "士兵",
+          "route": 0,
+          "hp": 1650.0,
+          "max_hp": 1650,
+          "time": "00:25.000"
+        },
+        "instance_history": {
+          "source": "receiver",
+          "complete": true,
+          "unknown": []
+        },
+        "gates": {
+          "首漏目标按期处理": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "escaped",
+                "frame": 750
+              }
+            }
+          },
+          "守住原有前段": {
+            "met": true,
+            "through": 749
+          },
+          "守过首漏时点": {
+            "met": false,
+            "through": 750
+          },
+          "保住随后一只": {
+            "met": true,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a3-n0": {
+                "state": "killed",
+                "frame": 1556
+              }
+            }
+          }
+        },
+        "killed_at": {
+          "w0-f0-a3-n0": 1556
+        },
+        "receipt_counts": {
+          "已执行": 2
+        },
+        "last_dp": null,
+        "index": 1
+      },
+      "digest_matched": false,
+      "probe": null
+    },
+    {
+      "row": {
+        "battle_random_seed": 95527224,
+        "map_random_seed": 2091554820,
+        "outcome": "win",
+        "through_frame": 4597,
+        "remaining_life": 8,
+        "stage_id": "main_01-09",
+        "stop": "stage_victory_projected",
+        "pruned": false,
+        "first_rng_frame": null,
+        "snapshot_frames": [],
+        "frame_hooks": true,
+        "combat_unresolved": null,
+        "support_only": [],
+        "applied_rules": [
+          "skip_story_presentation_on_battle_clock",
+          "resume_control_on_authored_route"
+        ],
+        "scope_status": "observed",
+        "replay_sha256": "9c0928d35f4ae19b4555625edac650367a3485176f4002ac017f9c6029efd253",
+        "leaks": [],
+        "key_enemy_hp_ratio": null,
+        "final_remaining_hp_ratio": 0.0,
+        "score": null,
+        "kills": null,
+        "hud_count": null,
+        "model_version": "V079",
+        "scenario_inputs": [],
+        "unconfirmed": [],
+        "axis_decisions": [],
+        "rejected": [],
+        "first_leak": null,
+        "instance_history": {
+          "source": "receiver",
+          "complete": true,
+          "unknown": []
+        },
+        "gates": {
+          "首漏目标按期处理": {
+            "met": true,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 750
+              }
+            }
+          },
+          "守住原有前段": {
+            "met": true,
+            "through": 749
+          },
+          "守过首漏时点": {
+            "met": true,
+            "through": 750
+          },
+          "保住随后一只": {
+            "met": true,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a3-n0": {
+                "state": "killed",
+                "frame": 1556
+              }
+            }
+          }
+        },
+        "killed_at": {
+          "w0-f0-a0-n0": 750,
+          "w0-f0-a1-n0": 919,
+          "w0-f0-a1-n1": 919,
+          "w0-f0-a2-n0": 1107,
+          "w0-f0-a4-n0": 1353,
+          "w0-f0-a3-n0": 1556,
+          "w0-f1-a0-n0": 2161,
+          "w0-f1-a1-n0": 2161,
+          "w0-f1-a1-n1": 2161,
+          "w0-f1-a15-n0": 2091,
+          "w0-f1-a9-n0": 2161,
+          "w0-f1-a9-n1": 2265,
+          "w0-f1-a15-n1": 2265,
+          "w0-f1-a16-n0": 2580,
+          "w0-f1-a2-n0": 2580,
+          "w0-f1-a10-n0": 2511,
+          "w0-f1-a3-n0": 2781,
+          "w0-f1-a16-n1": 3079,
+          "w0-f1-a10-n1": 2694,
+          "w0-f1-a11-n0": 3079,
+          "w0-f1-a4-n0": 3079,
+          "w0-f1-a11-n1": 3435,
+          "w0-f1-a5-n0": 3714,
+          "w0-f1-a6-n0": 3781,
+          "w0-f1-a12-n0": 3645,
+          "w0-f1-a18-n0": 3645,
+          "w0-f1-a19-n0": 3957,
+          "w0-f1-a13-n0": 3957,
+          "w0-f1-a6-n1": 3849,
+          "w0-f1-a20-n0": 3781,
+          "w0-f1-a14-n0": 3781,
+          "w0-f1-a7-n0": 3957,
+          "w0-f1-a19-n1": 4287,
+          "w0-f1-a13-n1": 4287,
+          "w0-f1-a8-n0": 4566
+        },
+        "receipt_counts": {
+          "已执行": 2
+        },
+        "last_dp": null,
+        "index": 1
+      },
+      "digest_matched": false,
+      "probe": null
+    }
+  ]
+}

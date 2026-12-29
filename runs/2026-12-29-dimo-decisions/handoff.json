@@ -1,0 +1,136 @@
+{
+  "question": "原轴上鱼多活几帧是否值得，先腾出部署费能不能让接手技能实际赶到？",
+  "baseline": "../2026-12-17-dimo-835/requests/W01.json",
+  "candidates": [
+    {
+      "name": "W04",
+      "request": "../2026-12-17-dimo-835/requests/W04.json",
+      "hypothesis": "延后单锁，检验上鱼末段是否得到更多伤害，保住第二财鱼。",
+      "family": "锁敌时机"
+    },
+    {
+      "name": "V07",
+      "request": "../2026-12-17-dimo-835/requests/V07.json",
+      "hypothesis": "换玛露西尔提早停唱，用碎片控制换第二轮伤害。",
+      "family": "接手人"
+    },
+    {
+      "name": "D01",
+      "request": "D01.json",
+      "hypothesis": "让莫斯提马技力一亮就开，核对原定 F3965 到底是不是错过了机会。",
+      "family": "就绪判断"
+    },
+    {
+      "name": "D02",
+      "request": "D02.json",
+      "hypothesis": "撤掉点燃暂驻，提前莫斯提马。查挟潮、财鱼、技能是否能按期兑现。",
+      "family": "费用顺序"
+    },
+    {
+      "name": "D04",
+      "request": "D04.json",
+      "hypothesis": "换妮芙，出水就按，验收选靶和实际恐惧。",
+      "family": "接手人"
+    },
+    {
+      "name": "D05",
+      "request": "D05.json",
+      "hypothesis": "等第二财鱼击杀，再向上鱼开恐惧，检验操戈和后续接手。",
+      "family": "选靶"
+    },
+    {
+      "name": "D06",
+      "request": "D06.json",
+      "hypothesis": "用小车减抗，查出格之前何时挂上，并检查下一手费用。",
+      "family": "减抗"
+    },
+    {
+      "name": "D07",
+      "request": "D07.json",
+      "hypothesis": "小车完成任务后，等墨贼离手再撤，保标记与返费。",
+      "family": "减抗"
+    }
+  ],
+  "milestones": [
+    {
+      "name": "右路挟潮已处理",
+      "targets": [
+        "w0-f0-a4-n0",
+        "w0-f0-a5-n0",
+        "w0-f0-a6-n0"
+      ],
+      "by": 3240,
+      "protect": true
+    },
+    {
+      "name": "守过上鱼露头时点",
+      "at": 3415,
+      "protect": true
+    },
+    {
+      "name": "第二财鱼收掉",
+      "targets": [
+        "w0-f0-aEnv-n15/cai_fish"
+      ],
+      "by": 3500,
+      "protect": true
+    },
+    {
+      "name": "妮芙锁定上鱼",
+      "event": {
+        "kind": "nymph_s2_lock",
+        "target": "w0-f1-a11-n0"
+      },
+      "by": 3511
+    },
+    {
+      "name": "上鱼恐惧",
+      "event": {
+        "kind": "fear_checkpoint",
+        "target": "w0-f1-a11-n0"
+      },
+      "by": 3511
+    },
+    {
+      "name": "上鱼减抗",
+      "event": {
+        "kind": "gallus_mark",
+        "target": "w0-f1-a11-n0"
+      },
+      "by": 3511
+    },
+    {
+      "name": "墨贼向小车发射",
+      "event": {
+        "kind": "enemy_spell_release",
+        "source": "w0-f1-a6-n0",
+        "target": "char_4227_gallus"
+      },
+      "by": 3510
+    },
+    {
+      "name": "小车主动撤回",
+      "input": {
+        "kind": "withdraw",
+        "operator_id": "char_4227_gallus"
+      },
+      "by": 3510
+    },
+    {
+      "name": "第一只上鱼收掉",
+      "targets": [
+        "w0-f1-a11-n0"
+      ]
+    },
+    {
+      "name": "第一财鱼收掉",
+      "targets": [
+        "w0-f0-aEnv-n7/cai_fish"
+      ]
+    },
+    {
+      "name": "首旺财出生时无漏",
+      "at": 4069
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "study_sha256": "534137bf800f97489b3fa8ef898b0a696972a11eea043a90274ebec4a6312ed9",
+  "candidate": "D28",
+  "choice": {
+    "case": "transfer",
+    "question": "任务改善后仍首漏，下一批缺少谁接手",
+    "count": 2,
+    "sample": [
+      1869986505,
+      719277730
+    ],
+    "first_difference": 920,
+    "first_leaks": [
+      "w0-f0-a0-n1",
+      "w0-f0-a3-n0"
+    ],
+    "changed_gates": {
+      "前两狗至F948": "rescued",
+      "前三只阿咬": "rescued",
+      "第四狗": "rescued"
+    }
+  },
+  "match": {
+    "battle_random_seed": 1869986505,
+    "map_random_seed": 719277730,
+    "label": "both_loss",
+    "stage_result": "both_loss",
+    "first_difference": {
+      "kind": "input",
+      "frame": 920,
+      "baseline": null,
+      "candidate": {
+        "frame": 920,
+        "operator_id": "char_4133_logos",
+        "kind": "skill"
+      }
+    },
+    "first_leaks": [
+      "w0-f0-a0-n1",
+      "w0-f0-a3-n0"
+    ],
+    "changed_gates": {
+      "前两狗至F948": "rescued",
+      "前三只阿咬": "rescued",
+      "第四狗": "rescued"
+    }
+  },
+  "runs": [
+    {
+      "row": {
+        "battle_random_seed": 1869986505,
+        "map_random_seed": 719277730,
+        "outcome": "loss",
+        "through_frame": 946,
+        "remaining_life": 0,
+        "stage_id": "crisis_v2_05-01",
+        "stop": "stage_defeat",
+        "pruned": false,
+        "first_rng_frame": 441,
+        "snapshot_frames": [],
+        "frame_hooks": true,
+        "combat_unresolved": null,
+        "support_only": [],
+        "applied_rules": [
+          "dimo_native_waves_and_print",
+          "dimo_contract"
+        ],
+        "scope_status": "observed",
+        "replay_sha256": "196d38a5f326a9bf60eeca053f2e7f661e9cc5aa22028e4b004003bdb382435c",
+        "leaks": [
+          {
+            "frame": 946,
+            "instance": "w0-f0-a0-n1",
+            "enemy": "enemy_1123_spsbr_2",
+            "hp_ratio": 0.010450027360048677,
+            "name": "认真的“阿咬”",
+            "route": 0,
+            "hp": 36.57509576017037,
+            "max_hp": 3500,
+            "time": "00:31.533"
+          }
+        ],
+        "key_enemy_hp_ratio": 0.8928571428571429,
+        "final_remaining_hp_ratio": 0.8681257899793291,
+        "score": 835,
+        "kills": 3,
+        "hud_count": {
+          "processed": 2,
+          "total": 57
+        },
+        "model_version": "V079",
+        "scenario_inputs": [],
+        "unconfirmed": [],
+        "axis_decisions": [
+          {
+            "index": 1,
+            "planned": 920,
+            "status": "waiting",
+            "receipt": null
+          }
+        ],
+        "rejected": [],
+        "first_leak": {
+          "frame": 946,
+          "instance": "w0-f0-a0-n1",
+          "enemy": "enemy_1123_spsbr_2",
+          "hp_ratio": 0.010450027360048677,
+          "name": "认真的“阿咬”",
+          "route": 0,
+          "hp": 36.57509576017037,
+          "max_hp": 3500,
+          "time": "00:31.533"
+        },
+        "gates": {
+          "第二狗见真言前": {
+            "met": false,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 588
+              },
+              "w0-f0-a0-n1": {
+                "state": "alive",
+                "birth": 426
+              }
+            }
+          },
+          "前两狗至F948": {
+            "met": false,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 588
+              },
+              "w0-f0-a0-n1": {
+                "state": "escaped",
+                "frame": 946
+              }
+            }
+          },
+          "前三只阿咬": {
+            "met": false,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 588
+              },
+              "w0-f0-a0-n1": {
+                "state": "escaped",
+                "frame": 946
+              },
+              "w0-f0-a0-n2": {
+                "state": "alive",
+                "birth": 697
+              }
+            }
+          },
+          "第四狗": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a1-n0": {
+                "state": "not_seen"
+              }
+            }
+          },
+          "二印 F5 确认受压": {
+            "met": false,
+            "frames": []
+          },
+          "第三贼已击杀": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a9-n0": {
+                "state": "alive",
+                "birth": 2
+              }
+            }
+          },
+          "前三贼全部处理": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a7-n0": {
+                "state": "alive",
+                "birth": 0
+              },
+              "w0-f0-a8-n0": {
+                "state": "alive",
+                "birth": 1
+              },
+              "w0-f0-a9-n0": {
+                "state": "alive",
+                "birth": 2
+              }
+            }
+          },
+          "初雪首次开技": {
+            "met": false,
+            "inputs": []
+          },
+          "第二拔山已击杀": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a3-n1": {
+                "state": "not_seen"
+              }
+            }
+          },
+          "无漏抵达 F2800": {
+            "met": false,
+            "through": 2800
+          },
+          "右路挟潮已处理": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a4-n0": {
+                "state": "not_seen"
+              },
+              "w0-f0-a5-n0": {
+                "state": "not_seen"
+              },
+              "w0-f0-a6-n0": {
+                "state": "alive",
+                "birth": 912
+              }
+            }
+          },
+          "初雪活过第四发时点": {
+            "met": false,
+            "frames": []
+          },
+          "守过上鱼露头时点": {
+            "met": false,
+            "through": 3415
+          },
+          "第二财鱼": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-aEnv-n15/cai_fish": {
+                "state": "not_seen"
+              }
+            }
+          },
+          "第一只上鱼收掉": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f1-a11-n0": {
+                "state": "not_seen"
+              }
+            }
+          },
+          "F4069 未漏": {
+            "met": false,
+            "through": 4069
+          }
+        },
+        "killed_at": {
+          "w0-f0-a0-n0": 588
+        },
+        "receipt_counts": {
+          "已执行": 1
+        },
+        "last_dp": 19,
+        "index": 7
+      },
+      "digest_matched": true,
+      "probe": {
+        "actor": "char_4133_logos",
+        "target": "w0-f0-a0-n1",
+        "windows": [
+          {
+            "start": 426,
+            "end": 694,
+            "status": "范围外"
+          },
+          {
+            "start": 695,
+            "end": 927,
+            "status": "可选"
+          },
+          {
+            "start": 928,
+            "end": 945,
+            "status": "范围外"
+          }
+        ],
+        "through": 945,
+        "seen": true,
+        "supported": true,
+        "locks": []
+      }
+    },
+    {
+      "row": {
+        "battle_random_seed": 1869986505,
+        "map_random_seed": 719277730,
+        "outcome": "loss",
+        "through_frame": 1887,
+        "remaining_life": 0,
+        "stage_id": "crisis_v2_05-01",
+        "stop": "stage_defeat",
+        "pruned": false,
+        "first_rng_frame": 441,
+        "snapshot_frames": [],
+        "frame_hooks": true,
+        "combat_unresolved": null,
+        "support_only": [],
+        "applied_rules": [
+          "dimo_native_waves_and_print",
+          "dimo_contract"
+        ],
+        "scope_status": "observed",
+        "replay_sha256": "0776a627c7e53cebf09fbf6c4b831221056a508a1e334b7b7dc3cfd705279bea",
+        "leaks": [
+          {
+            "frame": 1887,
+            "instance": "w0-f0-a3-n0",
+            "enemy": "enemy_10166_tjgdlb",
+            "hp_ratio": 0.5895845664232569,
+            "name": "拔山",
+            "route": 3,
+            "hp": 16036.700206712587,
+            "max_hp": 27200.0,
+            "time": "01:02.900"
+          }
+        ],
+        "key_enemy_hp_ratio": 0.7853964384638072,
+        "final_remaining_hp_ratio": 0.7200611298127719,
+        "score": 835,
+        "kills": 12,
+        "hud_count": {
+          "processed": 5,
+          "total": 57
+        },
+        "model_version": "V079",
+        "scenario_inputs": [],
+        "unconfirmed": [],
+        "axis_decisions": [
+          {
+            "index": 1,
+            "planned": 920,
+            "status": "triggered",
+            "observed": 919,
+            "matched": [
+              0
+            ],
+            "frame": 920,
+            "receipt": "已执行"
+          },
+          {
+            "index": 2,
+            "planned": 920,
+            "status": "triggered",
+            "observed": 935,
+            "matched": [
+              0
+            ],
+            "frame": 936,
+            "receipt": "已执行"
+          },
+          {
+            "index": 3,
+            "planned": 1281,
+            "status": "triggered",
+            "observed": 1281,
+            "matched": [
+              0
+            ],
+            "frame": 1281,
+            "receipt": "已执行"
+          },
+          {
+            "index": 4,
+            "planned": 1407,
+            "status": "skipped",
+            "observed": 919,
+            "frame": null,
+            "receipt": null
+          }
+        ],
+        "rejected": [],
+        "first_leak": {
+          "frame": 1887,
+          "instance": "w0-f0-a3-n0",
+          "enemy": "enemy_10166_tjgdlb",
+          "hp_ratio": 0.5895845664232569,
+          "name": "拔山",
+          "route": 3,
+          "hp": 16036.700206712587,
+          "max_hp": 27200.0,
+          "time": "01:02.900"
+        },
+        "gates": {
+          "第二狗见真言前": {
+            "met": false,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 588
+              },
+              "w0-f0-a0-n1": {
+                "state": "alive",
+                "birth": 426
+              }
+            }
+          },
+          "前两狗至F948": {
+            "met": true,
+            "killed": 2,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 588
+              },
+              "w0-f0-a0-n1": {
+                "state": "killed",
+                "frame": 935
+              }
+            }
+          },
+          "前三只阿咬": {
+            "met": true,
+            "killed": 3,
+            "targets": {
+              "w0-f0-a0-n0": {
+                "state": "killed",
+                "frame": 588
+              },
+              "w0-f0-a0-n1": {
+                "state": "killed",
+                "frame": 935
+              },
+              "w0-f0-a0-n2": {
+                "state": "killed",
+                "frame": 1036
+              }
+            }
+          },
+          "第四狗": {
+            "met": true,
+            "killed": 1,
+            "targets": {
+              "w0-f0-a1-n0": {
+                "state": "killed",
+                "frame": 1547
+              }
+            }
+          },
+          "二印 F5 确认受压": {
+            "met": false,
+            "frames": []
+          },
+          "第三贼已击杀": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a9-n0": {
+                "state": "alive",
+                "birth": 2
+              }
+            }
+          },
+          "前三贼全部处理": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a7-n0": {
+                "state": "alive",
+                "birth": 0
+              },
+              "w0-f0-a8-n0": {
+                "state": "alive",
+                "birth": 1
+              },
+              "w0-f0-a9-n0": {
+                "state": "alive",
+                "birth": 2
+              }
+            }
+          },
+          "初雪首次开技": {
+            "met": false,
+            "inputs": []
+          },
+          "第二拔山已击杀": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a3-n1": {
+                "state": "alive",
+                "birth": 1609
+              }
+            }
+          },
+          "无漏抵达 F2800": {
+            "met": false,
+            "through": 2800
+          },
+          "右路挟潮已处理": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-a4-n0": {
+                "state": "alive",
+                "birth": 1097
+              },
+              "w0-f0-a5-n0": {
+                "state": "alive",
+                "birth": 1005
+              },
+              "w0-f0-a6-n0": {
+                "state": "alive",
+                "birth": 912
+              }
+            }
+          },
+          "初雪活过第四发时点": {
+            "met": false,
+            "frames": []
+          },
+          "守过上鱼露头时点": {
+            "met": false,
+            "through": 3415
+          },
+          "第二财鱼": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f0-aEnv-n15/cai_fish": {
+                "state": "not_seen"
+              }
+            }
+          },
+          "第一只上鱼收掉": {
+            "met": false,
+            "killed": 0,
+            "targets": {
+              "w0-f1-a11-n0": {
+                "state": "not_seen"
+              }
+            }
+          },
+          "F4069 未漏": {
+            "met": false,
+            "through": 4069
+          }
+        },
+        "killed_at": {
+          "w0-f0-a0-n0": 588,
+          "w0-f0-a0-n1": 935,
+          "w0-f0-a0-n2": 1036,
+          "w0-f0-a1-n0": 1547
+        },
+        "receipt_counts": {
+          "已执行": 7
+        },
+        "last_dp": 10,
+        "index": 7
+      },
+      "digest_matched": true,
+      "probe": {
+        "actor": "char_4133_logos",
+        "target": "w0-f0-a0-n1",
+        "windows": [
+          {
+            "start": 426,
+            "end": 694,
+            "status": "范围外"
+          },
+          {
+            "start": 695,
+            "end": 927,
+            "status": "可选"
+          },
+          {
+            "start": 928,
+            "end": 934,
+            "status": "范围外"
+          }
+        ],
+        "through": 1886,
+        "seen": true,
+        "supported": true,
+        "locks": [
+          {
+            "frame": 922,
+            "hit_frame": 935
+          }
+        ]
+      }
+    }
+  ]
+}

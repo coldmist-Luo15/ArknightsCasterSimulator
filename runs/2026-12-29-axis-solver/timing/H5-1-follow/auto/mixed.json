@@ -1,0 +1,447 @@
+{
+  "rows": 9,
+  "evaluations": 72,
+  "cases": [
+    {
+      "name": "mix_1",
+      "sequence": [
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 112,
+      "other": {
+        "位移不同": 5
+      },
+      "first": null
+    },
+    {
+      "name": "mix_2",
+      "sequence": [
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 104,
+      "other": {
+        "位移不同": 13
+      },
+      "first": null
+    },
+    {
+      "name": "mix_3",
+      "sequence": [
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 103,
+      "other": {
+        "位移不同": 14
+      },
+      "first": null
+    },
+    {
+      "name": "mix_4",
+      "sequence": [
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6
+      ],
+      "clean": 8,
+      "verified": true,
+      "exact": 106,
+      "other": {
+        "位移不同": 10,
+        "不再受理": 1
+      },
+      "first": {
+        "index": 8,
+        "reason": null,
+        "leak": {
+          "frame": 8095,
+          "instance": "w0-f11-a5-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.542875013473531,
+          "name": "特战士兵",
+          "route": 51,
+          "hp": 1737.2000431152992,
+          "max_hp": 3200,
+          "time": "04:29.833"
+        },
+        "rejected": []
+      }
+    },
+    {
+      "name": "mix_5",
+      "sequence": [
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 102,
+      "other": {
+        "位移不同": 15
+      },
+      "first": null
+    },
+    {
+      "name": "mix_6",
+      "sequence": [
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 104,
+      "other": {
+        "位移不同": 13
+      },
+      "first": null
+    },
+    {
+      "name": "mix_7",
+      "sequence": [
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 105,
+      "other": {
+        "位移不同": 12
+      },
+      "first": null
+    }
+  ],
+  "complete": 6,
+  "diagnosis": {
+    "target": [
+      "leak",
+      "w0-f11-a5-n0"
+    ],
+    "hands": [
+      {
+        "hand": 4,
+        "delay": 3,
+        "before": 1412,
+        "after": 1415
+      },
+      {
+        "hand": 10,
+        "delay": 4,
+        "before": 3272,
+        "after": 3276
+      }
+    ],
+    "first_earlier_defeat": {
+      "actor": "char_4133_logos",
+      "name": "逻各斯",
+      "frame": 3313,
+      "before": null,
+      "occurrence": 1
+    },
+    "minimum": true,
+    "lower_bound": 2,
+    "subsets": 66,
+    "unknown": 0,
+    "other": 0,
+    "pair": [
+      574578511,
+      636471768
+    ],
+    "leak": {
+      "frame": 8095,
+      "instance": "w0-f11-a5-n0",
+      "enemy": "enemy_1037_lunsbr",
+      "hp_ratio": 0.542875013473531,
+      "name": "特战士兵",
+      "route": 51,
+      "hp": 1737.2000431152992,
+      "max_hp": 3200,
+      "time": "04:29.833"
+    },
+    "rejection": [],
+    "case": "mix_4",
+    "index": 8,
+    "evaluations": 68,
+    "budget": 66,
+    "order": {
+      "actor": "char_4133_logos",
+      "earlier": "逻各斯",
+      "previous": "char_180_amgoat",
+      "later": "艾雅法拉",
+      "results": {
+        "baseline": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_1": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_2": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_3": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_4": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 1,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_5": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_6": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        },
+        "mix_7": {
+          "total": 9,
+          "clean": 9,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0
+        }
+      },
+      "evaluations": 414,
+      "all_clean": false,
+      "solo": {
+        "total": 162,
+        "clean": 160,
+        "rescued": 0,
+        "harmed": 0,
+        "pending": 2,
+        "issues": [
+          {
+            "hand": 10,
+            "delay": 5,
+            "index": 8,
+            "before": true,
+            "pending": "圣聆初雪",
+            "first_leak": {
+              "frame": 7795,
+              "instance": "w0-f9-a2-n0",
+              "enemy": "enemy_1041_lazerd",
+              "hp_ratio": 0.09550201332325943,
+              "name": "法术大师A1",
+              "route": 37,
+              "hp": 257.8554359728005,
+              "max_hp": 2700,
+              "time": "04:19.833"
+            },
+            "rejected": []
+          },
+          {
+            "hand": 10,
+            "delay": 6,
+            "index": 8,
+            "before": true,
+            "pending": "圣聆初雪",
+            "first_leak": {
+              "frame": 7795,
+              "instance": "w0-f9-a2-n0",
+              "enemy": "enemy_1041_lazerd",
+              "hp_ratio": 0.09550201332325943,
+              "name": "法术大师A1",
+              "route": 37,
+              "hp": 257.8554359728005,
+              "max_hp": 2700,
+              "time": "04:19.833"
+            },
+            "rejected": []
+          }
+        ]
+      },
+      "witness": 9,
+      "witness_pending": 0,
+      "rows": 9,
+      "candidate": "0eaf4ed6a00f51b57522a0edcebb5eed45f49dbf7878e77738945539acb3e391",
+      "follow_up": {
+        "actor": "char_4133_logos",
+        "earlier": "逻各斯",
+        "previous": "char_180_amgoat",
+        "later": "艾雅法拉",
+        "results": {
+          "baseline": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_1": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_2": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_3": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_4": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 1,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_5": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_6": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          },
+          "mix_7": {
+            "total": 9,
+            "clean": 9,
+            "rescued": 0,
+            "harmed": 0,
+            "pending": 0
+          }
+        },
+        "evaluations": 522,
+        "all_clean": true,
+        "solo": {
+          "total": 216,
+          "clean": 216,
+          "rescued": 0,
+          "harmed": 0,
+          "pending": 0,
+          "issues": []
+        },
+        "witness": 9,
+        "witness_pending": 0,
+        "rows": 9,
+        "candidate": "431fea5343d70fabe83f1889bf8bffcdd077fe9d44c552cd10ab4612c456bbe8",
+        "neighbour": "char_377_gdglow",
+        "middle": "澄闪"
+      }
+    }
+  }
+}

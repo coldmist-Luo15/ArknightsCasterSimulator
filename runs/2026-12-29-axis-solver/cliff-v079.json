@@ -1,0 +1,169 @@
+{
+  "boundary": "源组件与内置导出一致。清技力取复生收尾动作的攻击事件，闪现取下一移动检查点方向。精确帧序待实机抽检。",
+  "bundles": {
+    "enemy_1546_cliff": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/enm_pfb_18.ab",
+      "official_md5": "7977a52b3249bd3c882c8a8f36157e2a",
+      "root_id": -2743745917543755347,
+      "sha256": "8716e8bdd8d7ea2dbd34e77a53d95c3c11f171d018d89dc3d9304860cdcba4c6"
+    },
+    "projectile_enemy_cliff": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "root_id": -2758792058481911795,
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff"
+    },
+    "projectile_enemy_cliff_2": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "root_id": -5084214837205218267,
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff"
+    },
+    "projectile_enemy_cliff_s1": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "root_id": 5786016397293197532,
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff"
+    },
+    "projectile_enemy_cliff_s2": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "root_id": 8324814891196333942,
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff"
+    },
+    "projectile_enemy_cliff_stun": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "root_id": 3682818073198925945,
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff"
+    },
+    "projectile_enemy_cliff_stun_2": {
+      "archive": "lpack_init3.dat",
+      "member": "battle/prefabs/[uc]projectiles.ab",
+      "official_md5": "f7526cefbd6de6e17a6dfbf0771960c0",
+      "root_id": -4683480537608241396,
+      "sha256": "1ec6dad0ebeb72f2a94bc84f7718504bd3f03940fb32bf23eab4b4a520e79eff"
+    }
+  },
+  "catalog": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+  "clear_filter": "TAG_TRAP_ERADIO",
+  "clock_seconds": 0.03333330154418945,
+  "direct_modifiers": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      7,
+      0
+    ]
+  ],
+  "early_wave_finish": "finish_current_wave_when_buff_finish",
+  "export_commit": "7e560050b03c34661db1d322d008733072352b2a",
+  "export_index": "120a1e5d17aa2f3654247581b317429ff0da55027f3bf624460e4db6881b3e74",
+  "holder": {
+    "archive": "config_buff_template_holder.dat",
+    "catalog_sha256": "fbcc848ed5900ee3e486d68e12d2ee788f37eb02f4e4af23a800afc71e163868",
+    "member": "config/buff_template_holder.ab",
+    "official_md5": "630fa2b2db668d5135ceb073f662bcaf",
+    "sha256": "fd4c681f7413376c3267724911340220bec693b68ac21667deedb98fc52326eb"
+  },
+  "inherited_stats": {
+    "atk": 1300,
+    "def": 2500,
+    "magicResistance": 70.0,
+    "maxHp": 65000
+  },
+  "marks_departure": "enemy_cliff_mark_die",
+  "respawns": 1,
+  "restored_fraction": 1.0,
+  "skills": [
+    {
+      "board": {
+        "def": -150.0,
+        "duration": 6.0,
+        "stun": 6.0
+      },
+      "cooldown": 900,
+      "initial": 450,
+      "length": 110,
+      "mark": 33,
+      "phase": 1,
+      "release": [
+        71,
+        77,
+        84
+      ],
+      "stun": 69
+    },
+    {
+      "board": {
+        "def": -150.0,
+        "dist": 1.5,
+        "duration": 6.0,
+        "stun": 6.0
+      },
+      "cooldown": 900,
+      "initial": 450,
+      "length": 128,
+      "mark": 37,
+      "phase": 2,
+      "release": [
+        71,
+        77,
+        84,
+        90,
+        96,
+        102
+      ],
+      "stun": 73
+    }
+  ],
+  "talent": {
+    "reborn.atk": 0.2,
+    "reborn.attack_speed": 100.0,
+    "reborn.ban_attack_time": 1.0,
+    "reborn.def": 1000.0,
+    "reborn.duration": 20.0,
+    "reborn.invincible_time": 10.0,
+    "reborn.rest_duration": 18.0,
+    "reduce_def.def": -150.0,
+    "reduce_def.duration": 6.0,
+    "trap_debuff.atk": -0.7,
+    "trap_debuff.debuff_time": 1.0,
+    "trap_debuff.def": -0.7
+  },
+  "templates": {
+    "enemy_cliff_blink": "5f14dae01a23d7c9abe2f26f83a010d228e9d21eb5e09ee123d0db3aff3c4255",
+    "enemy_cliff_debuff_reduce": "d9f0098e965901f8fb59e3e3c405580d5219b39fe810bc0b3110ec15bcfc91a7",
+    "enemy_cliff_def": "b1d2d97ff6f50609c26431a82d029430a9e3c0355511752a9d0707fccff31631",
+    "enemy_cliff_reset_eradio_sp": "f52537c5f9216d05fe7b55d73e229e8b64075614970ed91edaf0d5dca171a485",
+    "enemy_cliff_s1_mark": "72617a5893d75af2031b7c2e619e837ec08a6e3921dacc0989742f6d39c8ce87",
+    "enemy_cliff_s1_passive": "90899755405e1070f16f1ae9cab61b6facc126de32eafcc1fd5ba62732054bed",
+    "enemy_cliff_s2_mark": "ea3226d03a95f138b579ff0637a78543e79ca81d26f80eedaeb661c0414b9bc1",
+    "enemy_cliff_s2_passive": "f0241d962d2fe9a1ce03b8f45196dd32651e76b026ca9d319ebf0e3050c05b6c",
+    "enemy_cliff_trap_debuff": "a5e26467def0809e6dbd9c88f9f975afca6da6bd97a697383b8099e10995de87",
+    "finish_current_wave_when_buff_finish": "f2546a6a449767aba941f7a4feed3c8894708de7dccaeff4f15ff5079674e850"
+  },
+  "vent_modifiers": [
+    [
+      "ATK",
+      "MULTIPLIER"
+    ],
+    [
+      "DEF",
+      "MULTIPLIER"
+    ]
+  ],
+  "version": "[CN UPDATE] Client:2.7.91 Data:26-11-13-06-37-23-89286612"
+}

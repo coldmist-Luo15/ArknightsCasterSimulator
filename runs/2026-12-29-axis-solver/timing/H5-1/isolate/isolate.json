@@ -1,0 +1,52 @@
+{
+  "target": [
+    "leak",
+    "w0-f11-a5-n0"
+  ],
+  "hands": [
+    {
+      "hand": 4,
+      "delay": 3,
+      "before": 1412,
+      "after": 1415
+    },
+    {
+      "hand": 10,
+      "delay": 4,
+      "before": 3272,
+      "after": 3276
+    }
+  ],
+  "first_earlier_defeat": {
+    "actor": "char_4133_logos",
+    "name": "逻各斯",
+    "frame": 3313,
+    "before": null,
+    "occurrence": 1
+  },
+  "minimum": true,
+  "lower_bound": 2,
+  "subsets": 66,
+  "unknown": 0,
+  "other": 0,
+  "pair": [
+    574578511,
+    636471768
+  ],
+  "leak": {
+    "frame": 8095,
+    "instance": "w0-f11-a5-n0",
+    "enemy": "enemy_1037_lunsbr",
+    "hp_ratio": 0.542875013473531,
+    "name": "特战士兵",
+    "route": 51,
+    "hp": 1737.2000431152992,
+    "max_hp": 3200,
+    "time": "04:29.833"
+  },
+  "rejection": [],
+  "case": "mix_4",
+  "index": 8,
+  "evaluations": 68,
+  "budget": 66
+}

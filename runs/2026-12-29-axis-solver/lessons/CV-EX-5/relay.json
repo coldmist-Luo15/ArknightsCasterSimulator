@@ -1,0 +1,493 @@
+{
+  "stage_id": "act28side_ex05",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_4152_morphs",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_morphs",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_338_iris",
+      "elite": 2,
+      "level": 80,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_iris",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_amgoat",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_002_amiya",
+      "elite": 2,
+      "level": 80,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_amiya",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_141_nights",
+      "elite": 2,
+      "level": 70,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_nights",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_1011_lava2",
+      "elite": 2,
+      "level": 80,
+      "potential": 6,
+      "skill": 1,
+      "skill_level": 10,
+      "module": "uniequip_002_lava2",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4152_morphs",
+      "frame": 271,
+      "row": 2,
+      "col": 1,
+      "direction": "UP",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4152_morphs",
+            "row": 2,
+            "col": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_338_iris",
+      "frame": 932,
+      "row": 1,
+      "col": 3,
+      "direction": "UP",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_338_iris",
+            "row": 1,
+            "col": 3
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_4152_morphs"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 1029,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f1-a0-n0",
+            "row": 3,
+            "col": 3
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_180_amgoat",
+      "frame": 1502,
+      "row": 6,
+      "col": 1,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_180_amgoat",
+            "row": 6,
+            "col": 1
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_338_iris"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_180_amgoat",
+      "frame": 1952,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_180_amgoat"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f2-a0-n1",
+            "row": 3,
+            "col": 5
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_002_amiya",
+      "frame": 2042,
+      "row": 2,
+      "col": 8,
+      "direction": "LEFT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_002_amiya",
+            "row": 2,
+            "col": 8
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_180_amgoat"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_141_nights",
+      "frame": 2552,
+      "row": 5,
+      "col": 1,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_141_nights",
+            "row": 5,
+            "col": 1
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_002_amiya"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 3054,
+      "when": {
+        "start": 3054,
+        "end": 3650,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_141_nights",
+      "frame": 3302,
+      "when": {
+        "start": 3302,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_141_nights"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_1011_lava2",
+      "frame": 3512,
+      "row": 6,
+      "col": 3,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_1011_lava2",
+            "row": 6,
+            "col": 3
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_141_nights"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_1011_lava2",
+      "frame": 3512,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_1011_lava2"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f0-a1-n0",
+            "row": 5,
+            "col": 5
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_338_iris",
+      "frame": 4502,
+      "row": 5,
+      "col": 4,
+      "direction": "DOWN",
+      "when": {
+        "start": 4501,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_338_iris",
+            "row": 5,
+            "col": 4
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_338_iris"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 4987,
+      "when": {
+        "start": 4987,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_141_nights",
+      "frame": 4987,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_141_nights"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f4-a2-n0",
+            "row": 4,
+            "col": 2
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_338_iris",
+      "frame": 5102,
+      "when": {
+        "start": 5102,
+        "delay": 0,
+        "all": [
+          {
+            "type": "deployments",
+            "actor": "char_338_iris",
+            "value": 2
+          },
+          {
+            "type": "sp_ready",
+            "actor": "char_338_iris"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_180_amgoat",
+      "frame": 5286,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_180_amgoat"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f4-a0-n0",
+            "row": 6,
+            "col": 6
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_002_amiya",
+      "frame": 5642,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_002_amiya"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f0-a8-n0",
+            "row": 2,
+            "col": 5
+          }
+        ],
+        "end": 5853
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_002_amiya",
+      "frame": 5854,
+      "row": 2,
+      "col": 4,
+      "direction": "UP",
+      "when": {
+        "start": 5853,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_002_amiya",
+            "row": 2,
+            "col": 4
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_002_amiya"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_141_nights",
+      "frame": 6754,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_141_nights"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f3-a1-n0",
+            "row": 3,
+            "col": 2
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 7156,
+      "when": {
+        "start": 7156,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          }
+        ]
+      }
+    }
+  ]
+}

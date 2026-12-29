@@ -1,0 +1,150 @@
+{
+  "frame": 6610,
+  "split": 500,
+  "torch": "2.14.1+cu132",
+  "target": "clean(S02) - clean(R06)",
+  "counts": {
+    "excluded": [
+      {
+        "ended": 147,
+        "unverified": 153,
+        "different_prefix": 11
+      },
+      {
+        "ended": 131,
+        "unverified": 168,
+        "different_prefix": 12
+      }
+    ],
+    "linear": {
+      "columns": 1,
+      "train": {
+        "active": 189,
+        "distinct": 2,
+        "ceiling": 41,
+        "switch": 118,
+        "wins": 41,
+        "rescued": 6,
+        "harmed": 0,
+        "baseline": 35,
+        "alternative": 41,
+        "flip": 8,
+        "vs_better": 0
+      },
+      "check": {
+        "active": 189,
+        "distinct": 2,
+        "ceiling": 37,
+        "switch": 107,
+        "wins": 36,
+        "rescued": 1,
+        "harmed": 2,
+        "baseline": 37,
+        "alternative": 35,
+        "flip": 8,
+        "vs_better": -1
+      }
+    },
+    "mlp": {
+      "columns": 1,
+      "train": {
+        "active": 189,
+        "distinct": 2,
+        "ceiling": 41,
+        "switch": 118,
+        "wins": 41,
+        "rescued": 6,
+        "harmed": 0,
+        "baseline": 35,
+        "alternative": 41,
+        "flip": 8,
+        "vs_better": 0
+      },
+      "check": {
+        "active": 189,
+        "distinct": 2,
+        "ceiling": 37,
+        "switch": 107,
+        "wins": 36,
+        "rescued": 1,
+        "harmed": 2,
+        "baseline": 37,
+        "alternative": 35,
+        "flip": 8,
+        "vs_better": -1
+      }
+    }
+  },
+  "recent": {
+    "excluded": [
+      {
+        "ended": 147,
+        "unverified": 153,
+        "different_prefix": 11
+      },
+      {
+        "ended": 131,
+        "unverified": 168,
+        "different_prefix": 12
+      }
+    ],
+    "linear": {
+      "columns": 5,
+      "train": {
+        "active": 189,
+        "distinct": 6,
+        "ceiling": 41,
+        "switch": 161,
+        "wins": 41,
+        "rescued": 7,
+        "harmed": 1,
+        "baseline": 35,
+        "alternative": 41,
+        "flip": 8,
+        "vs_better": 0
+      },
+      "check": {
+        "active": 189,
+        "distinct": 5,
+        "ceiling": 37,
+        "switch": 157,
+        "wins": 35,
+        "rescued": 2,
+        "harmed": 4,
+        "baseline": 37,
+        "alternative": 35,
+        "flip": 8,
+        "vs_better": -2
+      }
+    },
+    "mlp": {
+      "columns": 5,
+      "train": {
+        "active": 189,
+        "distinct": 6,
+        "ceiling": 41,
+        "switch": 160,
+        "wins": 41,
+        "rescued": 7,
+        "harmed": 1,
+        "baseline": 35,
+        "alternative": 41,
+        "flip": 8,
+        "vs_better": 0
+      },
+      "check": {
+        "active": 189,
+        "distinct": 5,
+        "ceiling": 37,
+        "switch": 157,
+        "wins": 35,
+        "rescued": 2,
+        "harmed": 4,
+        "baseline": 37,
+        "alternative": 35,
+        "flip": 8,
+        "vs_better": -2
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "stage": "main_00-04",
+  "engine_revision": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "request_sha256": "73e885dd4a565e49455ad46c6675a26fe9a3c75c8d01adaa77186779a974a5ab",
+  "total": 4,
+  "clean": 0,
+  "problems": [
+    {
+      "key": [
+        "rejected",
+        1,
+        "拒绝 · 没有可选的沉睡目标"
+      ],
+      "count": 4
+    }
+  ],
+  "candidates": [],
+  "sample": [
+    909433156,
+    1498536292
+  ],
+  "focus": {
+    "until": 3930,
+    "index": 1,
+    "frame": 511,
+    "reason": "拒绝 · 没有可选的沉睡目标",
+    "retry": false
+  },
+  "question": "第 2 手 F511 爱丽丝 拒绝 · 没有可选的沉睡目标，能否赶在下次操作或失守前执行？",
+  "trace": {
+    "model": "OrdinaryCasterSquad",
+    "visible": [],
+    "ready": {
+      "1": [
+        [
+          1111,
+          3929
+        ]
+      ]
+    },
+    "coverage": {},
+    "digest": "3ea27a48eb96401cf1af5fd7cac184a2f1440336924a4f6a842cc678ceb5a793"
+  },
+  "milestones": [
+    {
+      "name": "先前已清目标",
+      "targets": [
+        "w0-f1-a0-n0",
+        "w0-f1-a1-n0",
+        "w0-f1-a1-n1",
+        "w0-f1-a2-n0",
+        "w0-f2-a0-n0",
+        "w0-f2-a0-n1",
+        "w0-f2-a1-n0",
+        "w0-f2-a1-n1",
+        "w0-f2-a3-n0",
+        "w1-f0-a1-n0",
+        "w1-f1-a0-n0",
+        "w1-f1-a0-n1",
+        "w1-f1-a1-n0",
+        "w1-f1-a2-n0",
+        "w1-f1-a3-n0",
+        "w1-f1-a2-n1"
+      ],
+      "by": 3929,
+      "protect": true
+    },
+    {
+      "name": "原被拒操作受理",
+      "input": {
+        "operator_id": "char_338_iris",
+        "kind": "skill"
+      },
+      "from": 511,
+      "by": 3929
+    }
+  ],
+  "status": "manual",
+  "reason": "未找到能说明本次拒绝已解除的就绪信号，先查目标条件、地块或上游资源。"
+}

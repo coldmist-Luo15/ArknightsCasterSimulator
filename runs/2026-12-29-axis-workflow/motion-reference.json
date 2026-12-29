@@ -1,0 +1,61 @@
+{
+  "before": {
+    "version": "base1",
+    "source": "f85e9940973c97bf5c152478075d512d9b9adcf05df374cf45fcf97a847e2f48",
+    "records": [
+      {
+        "end": 5204,
+        "digest": "a88688511fde9632014eb0188f9abd1f7166b6f5dd8dbda92583b53768793687",
+        "size": 1665878,
+        "seconds": 34.818
+      },
+      {
+        "end": 5910,
+        "digest": "2eefc37c06ad78d3682c1e5c121affad772614c94e2613cfd4f41e774b7b2642",
+        "size": 1982314,
+        "seconds": 241.982
+      }
+    ]
+  },
+  "after": {
+    "version": "stable1",
+    "source": "27f398fffb988f2a04e84da90580eeeed15f5aa1f55fc618a64d16fd18476ee0",
+    "records": [
+      {
+        "end": 5204,
+        "digest": "a88688511fde9632014eb0188f9abd1f7166b6f5dd8dbda92583b53768793687",
+        "size": 1665878,
+        "seconds": 7.229
+      },
+      {
+        "end": 5910,
+        "digest": "2eefc37c06ad78d3682c1e5c121affad772614c94e2613cfd4f41e774b7b2642",
+        "size": 1982314,
+        "seconds": 32.668
+      }
+    ]
+  },
+  "hashseed": 1,
+  "files": {
+    "enemy_aura.py": [
+      "6d8b8ea3a20dd069a291d396c9fb13f7d24ba565edffbe6464b57914f0c03a7f",
+      "659b9eba83976027ca5b027bb755121fb8f7a5a370429fb6766a65c21284a8a2"
+    ],
+    "mode_replay.py": [
+      "a3fc9ce68f4cdc235b85e228814fbaad0189354aff1e798f05449cdfa45b8539",
+      "5d27bf993a75760963efcf60fd5bafd893bb7279d91f0fff3726792c500263e6"
+    ],
+    "mystic_projectiles.py": [
+      "a5885903e6c87f4d5e71b15b91c7c0511d48d2ffeb01d2b0d5bc1b91a9504c45",
+      "1c131e59a1fbd3bd233c4990f2cee403b6b91e3692393fa898e4335ad8146d11"
+    ],
+    "vent_motion.py": [
+      "f85e9940973c97bf5c152478075d512d9b9adcf05df374cf45fcf97a847e2f48",
+      "27f398fffb988f2a04e84da90580eeeed15f5aa1f55fc618a64d16fd18476ee0"
+    ],
+    "volley_damage.py": [
+      "6fe4e89598c187dc6156d16031cddaf706f05237cb56834f30549eaffb5f3cce",
+      "4dd0b4c0743fc3d6707ffb8307db8cb0ad8a9ec7bbe9c8e649c36f97037e028d"
+    ]
+  }
+}

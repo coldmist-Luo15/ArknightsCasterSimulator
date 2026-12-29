@@ -1,0 +1,143 @@
+{
+  "stage_id": "sub_03-3-1",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_180_amgoat",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_amgoat",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_4152_morphs",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_morphs",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_180_amgoat",
+      "frame": 271,
+      "row": 4,
+      "col": 7,
+      "direction": "LEFT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_180_amgoat",
+            "row": 4,
+            "col": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_4152_morphs",
+      "frame": 842,
+      "row": 3,
+      "col": 3,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4152_morphs",
+            "row": 3,
+            "col": 3
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_180_amgoat"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 1202,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f1-a0-n0",
+            "row": 3,
+            "col": 6
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 3344,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f4-a2-n2",
+            "row": 4,
+            "col": 3
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_180_amgoat",
+      "frame": 3435,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_180_amgoat"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f4-a0-n0",
+            "row": 6,
+            "col": 8
+          }
+        ]
+      }
+    }
+  ]
+}

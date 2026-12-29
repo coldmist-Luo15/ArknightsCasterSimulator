@@ -1,0 +1,124 @@
+{
+  "question": "小车能否保住两次打断、压住二印同时解第三贼，初雪和第二拔山如何变化？",
+  "baseline": "D09probe0.json",
+  "candidates": [
+    {
+      "name": "D10",
+      "request": "D10.json",
+      "hypothesis": "D09 加 C4↑ 小车，验证第三只墨贼的末轮。",
+      "family": "左侧补伤"
+    },
+    {
+      "name": "D11",
+      "request": "D11.json",
+      "hypothesis": "D09 加晚落的 F3↑ 小车，保留前两次麻痹。",
+      "family": "保留打断"
+    },
+    {
+      "name": "D12",
+      "request": "D12.json",
+      "hypothesis": "D10 改落 F3↑，只付 3 费，核对下一次交班。",
+      "family": "先下省费"
+    },
+    {
+      "name": "D14",
+      "request": "D14.json",
+      "hypothesis": "只挪开技 3 帧，第四狗与第三贼是否均能解决？",
+      "family": "单锁"
+    }
+  ],
+  "milestones": [
+    {
+      "name": "前三只阿咬",
+      "targets": [
+        "w0-f0-a0-n0",
+        "w0-f0-a0-n1",
+        "w0-f0-a0-n2"
+      ],
+      "by": 1300,
+      "protect": true
+    },
+    {
+      "name": "第四狗",
+      "targets": [
+        "w0-f0-a1-n0"
+      ],
+      "by": 1680,
+      "protect": true
+    },
+    {
+      "name": "二印 F5 确认受压",
+      "event": {
+        "kind": "print_effect",
+        "index": 2,
+        "blocked_cell": [
+          5,
+          4
+        ]
+      },
+      "by": 1810
+    },
+    {
+      "name": "第三贼已击杀",
+      "targets": [
+        "w0-f0-a9-n0"
+      ],
+      "by": 2037
+    },
+    {
+      "name": "前三贼全部处理",
+      "targets": [
+        "w0-f0-a7-n0",
+        "w0-f0-a8-n0",
+        "w0-f0-a9-n0"
+      ],
+      "by": 2042
+    },
+    {
+      "name": "初雪首次开技",
+      "input": {
+        "kind": "skill",
+        "operator_id": "char_1046_sbell2"
+      },
+      "by": 2480
+    },
+    {
+      "name": "第二拔山已击杀",
+      "targets": [
+        "w0-f0-a3-n1"
+      ],
+      "by": 2700
+    },
+    {
+      "name": "无漏抵达 F2800",
+      "at": 2800
+    },
+    {
+      "name": "右路挟潮已处理",
+      "targets": [
+        "w0-f0-a4-n0",
+        "w0-f0-a5-n0",
+        "w0-f0-a6-n0"
+      ],
+      "by": 3240,
+      "protect": true
+    },
+    {
+      "name": "守过上鱼露头时点",
+      "at": 3415,
+      "protect": true
+    },
+    {
+      "name": "第一只上鱼收掉",
+      "targets": [
+        "w0-f1-a11-n0"
+      ]
+    }
+  ],
+  "pairs": [
+    [
+      17,
+      51
+    ]
+  ]
+}

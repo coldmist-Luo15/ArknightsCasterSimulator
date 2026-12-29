@@ -1,0 +1,68 @@
+{
+  "frame": 6610,
+  "split": 500,
+  "min_branch": 10,
+  "tested": 2,
+  "rule": null,
+  "train": {
+    "total": 500,
+    "known": 336,
+    "active": 189,
+    "ended": 147,
+    "unverified": 153,
+    "different_prefix": 11,
+    "baseline": 35,
+    "candidate": 41,
+    "switched": 0,
+    "policy": 35,
+    "rescued": 0,
+    "harmed": 0,
+    "vs_better": -6,
+    "best_possible": 42,
+    "changed": [],
+    "information_limit": {
+      "distinct": 2,
+      "largest": 118,
+      "conflicts": 1,
+      "win_ceiling": 41
+    }
+  },
+  "check": {
+    "total": 500,
+    "known": 320,
+    "active": 189,
+    "ended": 131,
+    "unverified": 168,
+    "different_prefix": 12,
+    "baseline": 37,
+    "candidate": 35,
+    "switched": 0,
+    "policy": 37,
+    "rescued": 0,
+    "harmed": 0,
+    "vs_better": 0,
+    "best_possible": 40,
+    "changed": [],
+    "information_limit": {
+      "distinct": 2,
+      "largest": 107,
+      "conflicts": 2,
+      "win_ceiling": 37
+    }
+  },
+  "result": "开发段没有超过两条常选方案的合格阈值，保留原轴",
+  "historical": {
+    "both_loss": 901,
+    "both_win": 66,
+    "harmed": 14,
+    "rescued": 19
+  },
+  "observed": {
+    "both_loss": 592,
+    "both_win": 66,
+    "unverified": 321,
+    "rescued": 13,
+    "harmed": 8
+  },
+  "groups": 29
+}

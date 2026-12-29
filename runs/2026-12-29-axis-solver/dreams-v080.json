@@ -1,0 +1,103 @@
+{
+  "boundary": "APK 核对组件和时间配置，锁定同版导出核对状态模板。发射后的帧内碰撞调度沿用引擎约定，未实机抽检。",
+  "catalog": "90b057306537d43bfbda48d8616a071e04453ca00412c9e63d6110065bb416bb",
+  "confirmed_matching_exports": [
+    "nightmare",
+    "morphs_s_2[nightmare]",
+    "iris_s_2",
+    "iris_s_2_countdown",
+    "morphs_s_2[nightmare_listener]",
+    "morphs_s_2[wake_burst]"
+  ],
+  "dt": 0.03333330154418945,
+  "edition": "Android CN 2.8.01 / V080",
+  "export_commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
+  "export_index": "7e2a0fd7dc7964d696dd3e1f7bae97c094398bc75e0926cb254aa21b4bddf1ac",
+  "iris": {
+    "attack": "projectile_chr_iris_s2_1",
+    "countdown": "iris_s_2[countdown]",
+    "delays": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "excluded_buffs_runtime": "field_absent",
+    "excluded_buffs_v080": [],
+    "forced": true,
+    "immediate": 1,
+    "lifetime": 0.009999999776482582,
+    "on_stop": 1,
+    "radius": 0.800000011920929,
+    "random_delay": 0.0,
+    "template": "iris_s_2",
+    "wake": "projectile_chr_iris_s2"
+  },
+  "morpheus": {
+    "aura": "morphs_s_2[nightmare]",
+    "interval": 0.10000000149011612,
+    "model_delay": 1,
+    "radius": 1.0,
+    "threshold": 0.4,
+    "wake_state_seconds": 0.009999999776482582
+  },
+  "release": "26-11-27-15-06-12-14016618",
+  "source_files": {
+    "char_4152_morphs": {
+      "archive": "client.apk",
+      "member": "charpack/char_4152_morphs.98b806.ab",
+      "official_md5": "3fff74c4e3d348a52d453cec776e7934",
+      "root_id": 5452069028423519383,
+      "sha256": "183a962be310448e0609d8903efaf6248f87d3055b602a5be456e1683b9bbd99"
+    },
+    "projectile_chr_iris_s2": {
+      "archive": "client.apk",
+      "member": "battle/prefabs/[uc]projectiles.abf58c.ab",
+      "official_md5": "f3f715a8f8984a8a6fc204849c1c29b3",
+      "root_id": 1612671990398359796,
+      "sha256": "8d4d6eef738cc58bcb9a14dd6ba18af288ceb82c55a2d9d26480e2ee67ef2155"
+    },
+    "projectile_chr_iris_s2_1": {
+      "archive": "client.apk",
+      "member": "battle/prefabs/[uc]projectiles.abf58c.ab",
+      "official_md5": "f3f715a8f8984a8a6fc204849c1c29b3",
+      "root_id": -2036287777678978214,
+      "sha256": "8d4d6eef738cc58bcb9a14dd6ba18af288ceb82c55a2d9d26480e2ee67ef2155"
+    },
+    "projectile_chr_iris_s2_1_logic": {
+      "archive": "client.apk",
+      "member": "battle/prefabs/[uc]projectiles.abf58c.ab",
+      "official_md5": "f3f715a8f8984a8a6fc204849c1c29b3",
+      "root_id": -3618105600198991786,
+      "sha256": "8d4d6eef738cc58bcb9a14dd6ba18af288ceb82c55a2d9d26480e2ee67ef2155"
+    },
+    "skchr_iris_2": {
+      "archive": "client.apk",
+      "member": "battle/prefabs/[uc]skills.13cdfc.ab",
+      "official_md5": "28db9fe9c6ac8509f0d0ebc26492c32a",
+      "root_id": 3698839612937137546,
+      "sha256": "91b929d95fb105b486c2cd710fc3bb825c262f15bd20f722eb5a8a850563534e"
+    },
+    "skchr_morphs_2": {
+      "archive": "client.apk",
+      "member": "battle/prefabs/[uc]skills.13cdfc.ab",
+      "official_md5": "28db9fe9c6ac8509f0d0ebc26492c32a",
+      "root_id": -2392965290806475964,
+      "sha256": "91b929d95fb105b486c2cd710fc3bb825c262f15bd20f722eb5a8a850563534e"
+    }
+  },
+  "table_exports": {
+    "zh_CN/gamedata/battle/buff_template_data.json": {
+      "bytes": 31640923,
+      "sha256": "e5ba32f7e9953e352bd4f813ffa45de61674e18aae18f5e8e40a4d22583fcdf2"
+    },
+    "zh_CN/gamedata/buff_table.json": {
+      "bytes": 181081,
+      "sha256": "2a37e275c319d72f005f72a1ecf08cade852a3f3223db9d4030416bc53fbcb54"
+    }
+  },
+  "time_manager": {
+    "member": "assets/bin/Data/globalgamemanagers",
+    "path_id": 8,
+    "sha256": "80f3d6d3d1d3f0b59fd1a879140bfa5ed249952fc0e8f29f071514d90c035f9a"
+  }
+}

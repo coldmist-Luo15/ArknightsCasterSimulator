@@ -1,0 +1,59 @@
+{
+  "stage_id": "main_01-07",
+  "scene_model": "caster_combat",
+  "squad": [
+    {
+      "operator_id": "char_4152_morphs",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_morphs",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4152_morphs",
+      "frame": 271,
+      "row": 5,
+      "col": 2,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4152_morphs",
+            "row": 5,
+            "col": 2
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 2524,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f4-a5-n0",
+            "row": 2,
+            "col": 3
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "stage": "main_01-09",
+  "engine_revision": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "request_sha256": "53392b35653e9f949af87aa7feceb95b1d621afac2a8ca272f677c03d27edbd5",
+  "total": 4,
+  "clean": 0,
+  "problems": [
+    {
+      "key": [
+        "leak",
+        "w0-f0-a0-n0"
+      ],
+      "count": 4
+    }
+  ],
+  "candidates": [
+    {
+      "name": "rotate",
+      "index": 0,
+      "hypothesis": "异客在 D9 从 → 改为 ↓。按原局路径，普攻范围多接触 119 帧，首段 F631–749。验证能否在漏怪前打掉目标，并保住其他路线。几何接触不保证选中。",
+      "before": {
+        "operator_id": "char_472_pasngr",
+        "frame": 631,
+        "row": 3,
+        "col": 8,
+        "direction": "RIGHT"
+      },
+      "after": {
+        "operator_id": "char_472_pasngr",
+        "frame": 631,
+        "row": 3,
+        "col": 8,
+        "direction": "DOWN"
+      },
+      "result": {
+        "wins": [
+          0,
+          4
+        ],
+        "rescued": 4,
+        "harmed": 0,
+        "both_win": 0,
+        "both_loss": 0,
+        "unverified": 0,
+        "verdict": "开发组净增，冻结该分支后另取新局复验。"
+      }
+    }
+  ],
+  "sample": [
+    909433156,
+    1498536292
+  ],
+  "focus": {
+    "until": 750,
+    "target": "w0-f0-a0-n0",
+    "name": "士兵",
+    "hp": 1650.0
+  },
+  "question": "截至 F750（含当帧）能否处理士兵 w0-f0-a0-n0 并保住后段？",
+  "trace": {
+    "model": "PassengerBattle",
+    "visible": [
+      [
+        94,
+        749
+      ]
+    ],
+    "ready": {
+      "1": []
+    },
+    "coverage": {
+      "0": {
+        "RIGHT": [],
+        "UP": [],
+        "LEFT": [],
+        "DOWN": [
+          [
+            631,
+            749
+          ]
+        ]
+      }
+    },
+    "digest": "f974dc3422880c99e1027a620c7b5a25722a0b95f7bdd1ebb897c4474c292968"
+  },
+  "milestones": [
+    {
+      "name": "首漏目标按期处理",
+      "targets": [
+        "w0-f0-a0-n0"
+      ],
+      "by": 750
+    },
+    {
+      "name": "守住原有前段",
+      "at": 749,
+      "protect": true
+    },
+    {
+      "name": "守过首漏时点",
+      "at": 750
+    },
+    {
+      "name": "保住随后一只",
+      "targets": [
+        "w0-f0-a3-n0"
+      ],
+      "by": 1556,
+      "protect": true
+    }
+  ],
+  "status": "evaluated",
+  "reason": "在同组完整样本上检验每一手，原轴保留。"
+}

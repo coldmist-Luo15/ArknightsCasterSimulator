@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>自动起排 · 百局复查</title>
+<style>
+:root{--ink:#162b36;--dull:#516872;--line:#d0d9d9;--bg:#f3f5f2;--paper:#fff;--blue:#164cbd;--deep:#123744;--ok:#0a7057;--loss:#b63627;--mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue)}button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}button{border:0;border-radius:4px;background:none}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #db8621;outline-offset:3px}
+h1,h2,h3,p{margin:0}small,.note{font-size:13px;color:var(--dull)}
+.mono{font-family:var(--mono)}[hidden]{display:none!important}
+.top{background:var(--deep);color:white}
+.top>div,.layout,.tail{max-width:1350px;margin:0 auto}
+.top>div{display:flex;align-items:center;gap:15px;padding:19px 26px}
+.top h1{font-weight:700;font-size:21px;letter-spacing:.025em}
+.top span{color:#b5d8d9;margin-left:auto;text-align:right;font-size:14px}
+.layout{display:grid;grid-template-columns:266px minmax(0,1fr);gap:30px;padding:26px}
+aside{align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+aside h2{font-size:17px;margin:4px 0 12px}
+.labels,#maps button{display:grid;grid-template-columns:1fr 57px 57px;align-items:center;text-align:right;width:100%;padding:6px 13px;gap:6px}
+.labels{font-size:13px;color:var(--dull);border-bottom:1px solid #9db0b5}
+.labels span:first-child,#maps b{text-align:left}
+#maps button{font-family:var(--mono);font-size:15px;border-bottom:1px solid var(--line);border-radius:0;min-height:35px}
+#maps button:hover{background:#e4eae9}
+#maps button[aria-current=true]{background:var(--deep);color:#fff;border:0;border-left:4px solid #2dccac;padding-left:9px}
+#maps span:last-child{font-weight:700}
+#maps button[aria-current=true] span:last-child{color:#8ce6cf}
+#maps .zero{font-weight:400;color:#728693}
+aside .note{margin:15px 8px 8px 0;line-height:1.8}
+#mobile{display:none}
+main{min-width:0}.head,.intro,.tools,.jump,.title,.row-head,.downloads,.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head,.tools,.row-head,.panel-head{justify-content:space-between}
+.title{gap:9px}.title h2{font:700 clamp(24px,2.6vw,36px) var(--mono);letter-spacing:-.035em}
+#name{font-size:19px;font-weight:650;margin-right:2px}
+#version{padding:2px 7px;background:#e2e9ed;color:#304c60;border-radius:3px;font:14px var(--mono)}
+.btn,.jump button{padding:7px 13px;border:1px solid #a5b7bf;background:var(--paper);font-size:14px;line-height:1.45}
+.btn:hover,.jump button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.btn.primary{color:white;background:var(--blue);border-color:var(--blue)}
+.btn.primary:hover{background:#123b91}
+#lead{margin:12px 0 17px;font-size:15px;line-height:1.7}
+.panel,.case,.audit{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:19px 22px}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.totals:has(>div:only-child){grid-template-columns:1fr}
+.score>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.score h3{font-size:16px}
+.score strong{font:700 31px var(--mono)}
+.score strong span{font:13px var(--mono);color:var(--dull)}
+.track{height:7px;margin:7px 0 9px;background:#e2e8eb;border-radius:2px;overflow:hidden}
+.track div{height:100%;background:#698498}
+.score:nth-child(2) .track div{background:#108566}
+.score p{font-size:13px;color:var(--dull);line-height:1.7}
+#filters{display:flex;gap:5px 8px;flex-wrap:wrap;border-top:1px solid #d8e0e2;margin:16px 0 12px;padding-top:12px}
+#filters button{display:flex;gap:6px;align-items:center;font-size:13px;padding:4px 7px;border:1px solid transparent;min-height:32px}
+#filters button:hover{background:var(--bg)}
+#filters button[aria-pressed=true]{border-color:#5b737e;background:#edf3f4}
+#filters i{height:11px;width:11px;border-radius:2px}
+.safe{background:#bdced7}.gain{background:#119472}.loss{background:#c63e31}.miss{background:#df9638}.unknown{background:#8862b8}
+#cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+#cells button{border-radius:3px;min-height:24px;height:clamp(24px,2.05vw,30px);font:13px var(--mono);color:white;padding:0}
+#cells button.safe,#cells button.miss{color:#19313d}
+#cells button.gain{background:#087f68}#cells button.unknown{background:#7852ab}
+#cells button:hover,#cells button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#cells button.dim{opacity:.12}#cells button.dim:hover{opacity:.7}
+#cells button[aria-pressed=true]{font-weight:700}
+.under{display:flex;align-items:center;justify-content:space-between;gap:5px 20px;flex-wrap:wrap;margin-top:13px;line-height:1.6}
+#picks{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#starting{border:1px solid #bed0d8;background:white;padding:3px;border-radius:3px;font-size:13px}
+#picks button{font:600 14px var(--mono);padding:3px 8px;background:#e6eff6;color:#104e7c}
+#picks button:hover{background:#ccdfec}
+.tools{margin:21px 0 0}
+.jump{gap:7px}.jump strong{font-size:18px;min-width:85px}.jump button{min-width:36px;padding:5px 9px}
+#outcome{font-weight:600;font-size:14px}
+#seeds{margin:6px 0 14px;font-size:13px;overflow-wrap:anywhere}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#cases:has(>article:only-child){grid-template-columns:1fr}
+.case{padding:16px 18px;min-width:0}.case h3{font-size:16px}
+.case .state{font-size:16px;font-weight:700}
+.yes{color:var(--ok)}.no{color:var(--loss)}.maybe{color:#7045a4}
+.fact{margin:7px 0;font-size:14px;line-height:1.7}
+.case .btn{padding:4px 9px;font-size:13px}
+.case .note{margin-top:5px;overflow-wrap:anywhere}
+.context{padding:9px 0 4px;border-top:1px solid #d9e2e2;font-size:13px;margin-top:9px}
+summary{font-size:14px;color:var(--blue);margin-top:9px;user-select:none}
+.action{padding:7px 0;border-top:1px solid #e4e9e9;font-size:13px;line-height:1.65;display:grid;grid-template-columns:24px 1fr auto;align-items:start;gap:6px}
+.action span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.action span:first-child{font:12px/1.9 var(--mono);color:#587280}
+.action span:last-child{font:13px/1.7 var(--mono);text-align:right}
+.actions{margin-top:10px}
+.audit{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.audit h3{font-size:15px;margin-bottom:6px}.audit p{font-size:13px;color:var(--dull);line-height:1.8}
+.audit select{padding:2px 5px;background:white;border:1px solid #b3c3c6;border-radius:2px}
+.audit .risk b{font:700 18px var(--mono);color:var(--ink)}
+.audit .risk{margin-bottom:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#history{display:inline-block;margin-top:7px;font-size:14px}
+.tail{padding:0 26px 24px;line-height:1.85;color:var(--dull);font-size:13px}
+@media(max-width:1080px){.layout{grid-template-columns:215px minmax(0,1fr);padding:18px;gap:20px}.labels,#maps button{grid-template-columns:1fr 42px 42px;padding-right:10px}.panel{padding:15px}.totals{gap:17px}#cells{gap:4px}}
+@media(max-width:900px){.layout{display:block;padding:20px}aside{display:none}#mobile{display:block;background:white;border:1px solid #a6b9bd;padding:8px 9px;width:100%;margin-bottom:16px;border-radius:4px}.top>div{padding:16px 20px}.top span{font-size:12px}.top h1{font-size:19px}.audit{padding:16px}#cells button{height:28px}}
+@media(max-width:680px){.top>div{padding:12px 14px;gap:9px}.top svg{width:26px}.top h1{font-size:17px}.top span{max-width:109px;font-size:11px}.layout{padding:14px}.head{gap:10px}.title h2{font-size:26px}#name{font-size:16px}.downloads{gap:6px}.panel{padding:13px}.totals{gap:13px}.score strong{font-size:25px}.score>div:first-child{display:block}.score h3{font-size:14px}.score p{font-size:12px}.btn{padding:7px 10px;font-size:13px}.tools{margin-top:16px}#seeds{margin:9px 0}#cases,.audit{grid-template-columns:1fr;gap:12px}#cells{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}#cells button{font-size:12px}.case{padding:14px 15px}#filters{gap:1px 3px}#filters button{font-size:12px;padding:3px 5px}.tail{padding:0 14px 21px}.jump{gap:5px}#lead{font-size:14px}.under{gap:7px}.actions{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div>
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><g stroke="#95ead6" stroke-width="3"><path d="M4 30V15H14V5H30V14"/><path d="M11 30H30V21H21V30" stroke="white"/></g><circle cx="14" cy="15" r="3.5" fill="#95ead6"/></svg>
+<h1>自动起排 · 百局复查</h1><span id="stamp"></span>
+</div></header>
+<div class="layout">
+<aside><h2>每百局全守数</h2>
+<div class="labels"><span>地图</span><span>起排</span><span>修订</span></div>
+<nav id="maps" aria-label="按图选择"></nav>
+<p class="note">“—” 表示只复算一条轴。六图的阵容与动作相同，2-2 的两条轴版本不同。所有关卡在开发中都见过。</p>
+</aside>
+<main>
+<select id="mobile" aria-label="选择关卡"></select>
+<div class="head">
+<div class="title"><h2 id="code"></h2><span id="name"></span><span id="version"></span></div>
+<div class="downloads"><button class="btn" id="all">导出百局种子</button><button class="btn primary" id="one">导出本局种子</button></div>
+</div>
+<p id="lead"></p>
+<section class="panel" aria-label="百局结果">
+<div class="totals" id="totals"></div>
+<div id="filters" aria-label="筛选对照局"></div>
+<div id="cells" role="group" aria-label="按局号查看。方向键切换，回车选择。"></div>
+<div class="under"><span class="note" id="tip"></span><div id="picks" class="note"></div></div>
+</section>
+<div class="tools">
+<div class="jump"><strong id="number" aria-live="polite"></strong><button class="btn" id="prev" aria-label="上一局">←</button><button class="btn" id="next" aria-label="下一局">→</button></div>
+<span id="outcome"></span>
+</div>
+<p class="note" id="seeds"></p>
+<div id="cases"></div>
+<section class="audit">
+<div><h3>少测几局，会漏掉问题吗</h3>
+<div class="risk"><label for="size">如果只抽</label><select id="size"></select><span>局，全部守住的概率为</span><b id="prob"></b></div>
+<p id="riskText"></p></div>
+<div><h3>在调轴面板复现</h3>
+<p>导入要检查的轴，按 F5 选择条件轴与「复现种子表」，选择上方导出的种子。F6 可把同目录的完整报告设为历史反例。复查候选使用 F6 的历史取样逻辑。切换起点，可以查看不同轴最先会复查的四局。</p>
+<a id="history" href="#" download>下载这张图的完整报告</a>
+</div>
+</section>
+</main></div>
+<footer class="tail">全守要求整局可核、通关、没有漏怪和按键拒绝。两侧共用相同种子。救回和改坏只比较两侧都可核实的全守变化，待核局单列。实际触发由每局条件决定，未触发的动作仍计入轴的手数。战斗以每秒 30 个逻辑帧推进。以上均为本地模拟，未作实机验收。</footer>
+<script type="application/json" id="evidence">%%RECORDS%%</script>
+<script>
+'use strict';
+const $=key=>document.getElementById(key);
+const el=(tag,txt,cls)=>{const y=document.createElement(tag);if(txt!=null)y.textContent=txt;if(cls)y.className=cls;return y};
+const put=(key,value)=>$(key).textContent=value;
+const records=JSON.parse($("evidence").textContent);
+const keys=['all','loss','gain','miss','unknown','safe','reject'];
+let active=records.find(r=>r.code==='CV-EX-5')||records[0],idx=0,filter="all";
+const display=(r,k)=>({all:'全部',loss:'改坏',gain:'救回',miss:r.b?'均未全守':'未全守',safe:r.b?'均全守':'全守',unknown:'待核',reject:'有拒绝'})[k];
+function matches(i,k){
+  if(k==='all')return true;
+  if(k==='reject')return active.a.rows[i].rejects.length>0||!!active.b?.rows[i].rejects.length;
+  return active.groups[i]===k;
+}
+function count(k){return active.groups.reduce((s,_,i)=>s+(matches(i,k)?1:0),0)}
+function btn(txt,click,cls){const x=el('button',txt,cls);x.onclick=click;return x}
+function download(name,data){
+  const a=el('a');
+  a.download=active.code+'-'+name+'.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function risk(){
+  const n=Number($('size').value),v=active.subset.find(x=>x[0]===n)[1],a=active.stats.baseline;
+  put('prob',v===0&&a.clean>=n?'<0.01%':v+'%');
+  put('riskText','直接起排的 100 局中有 '+(100-a.clean)+' 局未全守。只对这份记录等概率、不放回抽样。'+
+    (a.clean===100?'这批未发现问题，换新局仍需验证。':'若抽到的都全守，已有问题就不会在这轮抽样中出现。'));
+}
+function score(title,s){
+  const box=el('div',null,'score');
+  const head=el('div'),num=el('strong',s.clean);
+  num.append(el('span',' / 100'));head.append(el('h3',title+'全守'),num);
+  const bar=el('div',null,'track'),pct=el('div');pct.style.width=s.clean+'%';bar.append(pct);
+  box.append(head,bar,el('p',s.people+' 人 '+s.actions+' 手　通关 '+s.passed+'　战况 '+s.distinct+' 种'),
+             el('p','有拒绝 '+s.rejected+' 局　待核 '+s.pending+' 局'));
+  return box;
+}
+function activation(r){
+  active=r;filter='all';
+  Array.from($('maps').children).forEach((b,i)=>b.setAttribute("aria-current",String(records[i]===r)));
+  $('mobile').value=r.code;
+  put('code',r.code);put('name',r.title);put('version',r.version);
+  put('lead',r.b?'同一组新局，修订轴救回 '+count('gain')+' 局，改坏 '+count('loss')+' 局。'+
+    (count('unknown')?'另有 '+count('unknown')+' 对待核。':'')+
+    (r.code==='CV-EX-8'?'两条轴均未击杀克里夫。':r.code==='CV-EX-5'?'这组仍有退步，先看失去全守的局。':'') :
+    (r.code==='2-2'?'只看含莫菲丝的 V080 直接起排轴。修订轴是 V079，单独验收。':'原轴与修订轴的编队、动作相同，仅复验直接起排轴。'));
+  $('totals').replaceChildren(score('起排',r.stats.baseline));
+  if(r.b)$('totals').append(score('修订',r.stats.retained));
+  $('filters').replaceChildren();
+  for(const k of keys){
+    const n=count(k);if(!n&&k!=='all')continue;
+    const b=btn(null,()=>{filter=k;pick(r.groups.findIndex((_,i)=>matches(i,k)))});
+    b.dataset.key=k;
+    if(k!=='all'&&k!=='reject')b.append(el('i',null,k));
+    b.append(el('span',display(r,k)+' '+n));$('filters').append(b);
+  }
+  $('cells').replaceChildren();
+  r.groups.forEach((g,i)=>{
+    const b=btn(i+1,()=>{if(!matches(i,filter))filter='all';pick(i,true)},g);
+    b.title='第 '+(i+1)+' 局 · '+display(r,g)+(matches(i,'reject')?' · 有拒绝':'');
+    b.setAttribute("aria-label",b.title);
+    b.onkeydown=e=>{
+      const step=matchMedia('(max-width:680px)').matches?10:20;
+      const d={ArrowRight:1,ArrowLeft:-1,ArrowUp:-step,ArrowDown:step,Home:-i,End:99-i}[e.key];
+      if(d===undefined)return;
+      e.preventDefault();const next=Math.max(0,Math.min(99,i+d));
+      if(!matches(next,filter))filter='all';pick(next,true);
+    };
+    $('cells').append(b);
+  });
+  $('picks').replaceChildren();
+  if(r.disabled)$('picks').append(el('span','仅供查看，'+r.disabled));
+  else if(Object.values(r.picks).some(x=>x.length)){
+    const start=el('select'),list=el('span');
+    start.id='starting';start.setAttribute('aria-label','F6 复查起点');
+    for(const [k,label] of [['a','起排轴'],['b','修订轴']]){
+      if(!r[k])continue;
+      const opt=el('option',label);opt.value=k;start.append(opt);
+    }
+    const update=()=>{
+      list.replaceChildren();
+      for(const i of r.picks[start.value])list.append(btn(i,()=>{filter='all';pick(i-1,true)}));
+      if(!list.childElementCount)list.append(el('span','无对应反例'));
+    };
+    start.onchange=update;start.value=r.b?'b':'a';list.style.display='inline-flex';list.style.gap='5px';
+    $('picks').append(el('span','F6 复查起点'),start,list);update();
+  }
+  const history=$('history');
+  history.hidden=!!r.disabled;history.href=encodeURIComponent(r.code)+'/runs.json.gz';history.download=r.code+'-完整报告.json.gz';
+  risk();
+  const priority=['loss','gain','unknown','reject','miss','safe'];
+  const focus=priority.find(k=>count(k)>0);
+  pick(r.groups.findIndex((_,i)=>matches(i,focus)));
+}
+function card(title,source){
+  const r=source.rows[idx],box=el('article',null,'case'),head=el('div',null,'row-head');
+  const outcome=!r.known?'待核':r.ok?'全守':r.win?'通关，未全守':'失守';
+  head.append(el('h3',title),el('span',outcome,'state '+(!r.known?'maybe':r.ok?'yes':'no')),btn('导出'+title,()=>download(title,source.request),'btn'));
+  box.append(head,el('p','F'+r.end+' 结算　击杀 '+r.count+'　漏出 '+r.leaks,'note'));
+  if(r.leak){
+    const [name,id,route,time,hp]=r.leak;
+    box.append(el('p','F'+time+' 首漏'+name+'，余血 '+hp.toLocaleString('zh-CN')+'。','fact'),
+               el('p',(route==null?'':'路线 '+route+'　')+id,'note mono'));
+  }
+  if(r.kill!=null)box.append(el('p','F'+r.kill+' 击杀另一轴最先漏出的敌人。','fact yes'));
+  if(!r.known)box.append(el('p','参战或机制证据待核'+(r.unknown.length?'，涉及'+r.unknown.join('、'):'')+'。','fact maybe'));
+  for(const [f,n,why] of r.rejects)box.append(el('p','F'+f+' '+n+'　'+why,'fact no'));
+  const notes=el('details'),steps=el('div',null,'actions');
+  const entries=r.actions.map(([seen,frame,status,receipt],i)=>({i,seen,frame,status,receipt})).sort((a,b)=>(a.frame??Infinity)-(b.frame??Infinity)||a.i-b.i);
+  const fired=entries.filter(x=>x.status==='triggered').length;
+  notes.append(el('summary','逐手回执 · 触发 '+fired+' / '+entries.length));
+  steps.append(el('p','按实收帧排序，左列为原手号。','note'));
+  for(const a of entries){
+    const t=a.status==='triggered'?'F'+a.frame:a.status==='waiting'?'未触发':'已跳过';
+    const row=el('div',null,'action'),label=el('span',source.names[a.i]);
+    if(a.status==='triggered')label.append(el('p','F'+a.seen+' 观察到条件 · '+a.receipt,'note'));
+    row.append(el('span',a.i+1),label,el('span',t));steps.append(row);
+  }
+  notes.append(steps);box.append(notes);
+  return box;
+}
+function jump(d){
+  for(let j=idx+d;j>=0&&j<100;j+=d)if(matches(j,filter))return j;
+  return idx;
+}
+function pick(i,focus=false){
+  idx=i;
+  for(const x of $('filters').children)x.setAttribute('aria-pressed',String(x.dataset.key===filter));
+  Array.from($('cells').children).forEach((x,j)=>{
+    x.classList.toggle('dim',!matches(j,filter));x.tabIndex=j===idx?0:-1;x.setAttribute('aria-pressed',String(j===idx));
+  });
+  if(focus)$('cells').children[i].focus({preventScroll:true});
+  $('prev').disabled=jump(-1)===i;$('next').disabled=jump(1)===i;
+  const k=active.groups[i];
+  put('tip',filter==='all'?'选局看首漏与实收，可用方向键。':'已筛选 '+count(filter)+' 局，左右按钮只在这组内切换。');
+  put('number','第 '+(i+1)+' 局');
+  put('outcome',display(active,k)+(matches(i,'reject')?' · 有拒绝':''));
+  put('seeds','战斗种子 '+active.pairs[i][0]+'　地图种子 '+active.pairs[i][1]);
+  $('cases').replaceChildren(card("起排轴",active.a));
+  if(active.b)$('cases').append(card("修订轴",active.b));
+}
+$('prev').onclick=()=>pick(jump(-1));$('next').onclick=()=>pick(jump(1));
+$('one').onclick=()=>download('第'+(idx+1)+'局种子',{pairs:[active.pairs[idx]]});
+$('all').onclick=()=>download('百局种子',{pairs:active.pairs});
+$('mobile').onchange=()=>activation(records.find(r=>r.code===$('mobile').value));
+$('size').onchange=risk;
+for(const [n]of records[0].subset)$('size').append(el('option',n));
+$('size').value='12';
+put('stamp',records.length+' 张图 · '+records.filter(r=>r.b).length+' 组双轴 · '+(records.length*100).toLocaleString('zh-CN')+' 对新局');
+for(const r of records){
+  const direct=r.stats.baseline.clean,other=r.stats.retained?.clean;
+  const b=btn(null,()=>{activation(r);window.scrollTo(0,0)});
+  b.append(el('b',r.code),el('span',direct),el('span',other??'—',r.b?'':'zero'));
+  b.setAttribute('aria-label',r.code+' 起排 '+direct+(r.b?' 修订 '+other:' 单轴'));
+  $('maps').append(b);
+  const opt=el('option',r.code+'　'+r.title+'　'+direct+(r.b?' → '+other:' · 单轴'));
+  opt.value=r.code;$('mobile').append(opt);
+}
+activation(active);
+</script></body></html>

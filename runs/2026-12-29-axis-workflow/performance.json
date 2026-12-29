@@ -1,0 +1,60 @@
+{
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "engine": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "motion": [
+    {
+      "end": 5204,
+      "seconds": 6.073,
+      "size": 1665878,
+      "digest": "a88688511fde9632014eb0188f9abd1f7166b6f5dd8dbda92583b53768793687"
+    },
+    {
+      "end": 5910,
+      "seconds": 29.717,
+      "size": 1982314,
+      "digest": "2eefc37c06ad78d3682c1e5c121affad772614c94e2613cfd4f41e774b7b2642"
+    }
+  ],
+  "study": {
+    "measurements": [
+      {
+        "reuse": false,
+        "seconds": 6.185,
+        "resumed": 0,
+        "summary_sha256": "2088f8d8e4d2a40a195f0e64cb349d8472b86cfdd3c58c712f368bfbab97458d"
+      },
+      {
+        "reuse": true,
+        "seconds": 4.158,
+        "resumed": 8,
+        "summary_sha256": "2088f8d8e4d2a40a195f0e64cb349d8472b86cfdd3c58c712f368bfbab97458d"
+      },
+      {
+        "reuse": true,
+        "seconds": 4.068,
+        "resumed": 8,
+        "summary_sha256": "2088f8d8e4d2a40a195f0e64cb349d8472b86cfdd3c58c712f368bfbab97458d"
+      },
+      {
+        "reuse": false,
+        "seconds": 5.894,
+        "resumed": 0,
+        "summary_sha256": "2088f8d8e4d2a40a195f0e64cb349d8472b86cfdd3c58c712f368bfbab97458d"
+      },
+      {
+        "reuse": false,
+        "seconds": 5.818,
+        "resumed": 0,
+        "summary_sha256": "2088f8d8e4d2a40a195f0e64cb349d8472b86cfdd3c58c712f368bfbab97458d"
+      },
+      {
+        "reuse": true,
+        "seconds": 3.947,
+        "resumed": 8,
+        "summary_sha256": "2088f8d8e4d2a40a195f0e64cb349d8472b86cfdd3c58c712f368bfbab97458d"
+      }
+    ],
+    "full": 5.894,
+    "reuse": 4.068
+  }
+}

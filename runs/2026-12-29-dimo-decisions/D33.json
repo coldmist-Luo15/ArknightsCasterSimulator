@@ -1,0 +1,274 @@
+{
+  "stage_id": "crisis_v2_05-01",
+  "scene_model": "caster_combat",
+  "crisis_rune_ids": [
+    "enemy_atk_1",
+    "enemy_atk_2",
+    "enemy_physical_reduction_1",
+    "enemy_physical_reduction_2",
+    "char_hp_1",
+    "char_hp_2",
+    "char_atk_1",
+    "char_atk_2",
+    "global_lifepoint_1",
+    "extra_cost_2",
+    "char_respawntime_p2",
+    "global_pcharnum_2",
+    "tjgdlb_immune_1",
+    "tjgdlb_hidden_1",
+    "tjgdlb_atkhp_1",
+    "tjgdlb_tankreduce_1",
+    "tjgxb_cnt_1",
+    "tjgxb_immune_1",
+    "tjgxb_atkdef_1",
+    "tjgxb_hp_1",
+    "char_tile_bing_1",
+    "char_cost_guard_1",
+    "forbid_location_2",
+    "char_tile_summon_1",
+    "tjgsd_cost_1",
+    "daily_stun_1",
+    "tsz_hidden_2",
+    "tsz_atk_1",
+    "tsz_defres_1",
+    "tsz_hidden_1",
+    "tsz_aftersteal_1",
+    "frog_hidden_1",
+    "lyfrog_defweight_1",
+    "ly_bookimmune_1",
+    "ly_hidden_1",
+    "lyfrog_atk_1",
+    "ly_defres_1",
+    "lyfrog_hplife_1",
+    "frog_hp_1",
+    "frog_coin_1",
+    "ly_weight_1",
+    "char_deploy_bleed_1",
+    "char_deploy_stun_1",
+    "tjgsd_retreat_1",
+    "tjgsfj_hpatk_1",
+    "highland_losthp_1",
+    "enemy_def_1",
+    "enemy_element_res_1",
+    "global_costrecovery_1"
+  ],
+  "battle_random_seed": 17,
+  "map_random_seed": 51,
+  "excluded_operator_ids": [
+    "char_4152_morphs"
+  ],
+  "squad": [
+    {
+      "operator_id": "char_4133_logos",
+      "skill": 2,
+      "module": "D"
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "skill": 2,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_4229_aphris",
+      "skill": 3
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_1046_sbell2",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_4141_marcil",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_4146_nymph",
+      "skill": 2,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "skill": 3,
+      "module": "Y"
+    },
+    {
+      "operator_id": "char_297_hamoni",
+      "skill": 2,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_4204_mantra",
+      "skill": 3,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_450_necras",
+      "skill": 2,
+      "module": "X"
+    },
+    {
+      "operator_id": "char_4227_gallus"
+    }
+  ],
+  "actions": [
+    {
+      "frame": 360,
+      "operator_id": "char_4133_logos",
+      "row": 5,
+      "col": 3,
+      "direction": "RIGHT"
+    },
+    {
+      "frame": 904,
+      "operator_id": "char_4133_logos",
+      "kind": "skill",
+      "when": {
+        "start": 903,
+        "end": 903,
+        "delay": 1,
+        "all": [
+          {
+            "type": "enemy_hp_above",
+            "target": "w0-f0-a0-n1",
+            "value": 33
+          }
+        ]
+      }
+    },
+    {
+      "frame": 920,
+      "operator_id": "char_4204_mantra",
+      "row": 4,
+      "col": 3,
+      "direction": "LEFT",
+      "when": {
+        "start": 919,
+        "end": 990,
+        "delay": 1,
+        "all": [
+          {
+            "type": "group_kills",
+            "targets": [
+              "w0-f0-a0-n0",
+              "w0-f0-a0-n1"
+            ],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "frame": 1281,
+      "operator_id": "char_4204_mantra",
+      "kind": "skill",
+      "when": {
+        "start": 1281,
+        "end": 1380,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4204_mantra"
+          }
+        ]
+      }
+    },
+    {
+      "frame": 1407,
+      "operator_id": "char_4133_logos",
+      "kind": "skill",
+      "when": {
+        "start": 1407,
+        "end": 1407,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4133_logos"
+          }
+        ]
+      }
+    },
+    {
+      "frame": 1456,
+      "operator_id": "char_4204_mantra",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 1456,
+      "operator_id": "trap_286_tjgsd",
+      "row": 1,
+      "col": 1,
+      "direction": "UP"
+    },
+    {
+      "frame": 1487,
+      "operator_id": "trap_289_zicai",
+      "row": 5,
+      "col": 4,
+      "direction": "UP"
+    },
+    {
+      "frame": 2160,
+      "operator_id": "char_1046_sbell2",
+      "row": 5,
+      "col": 5,
+      "direction": "LEFT"
+    },
+    {
+      "frame": 2400,
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill"
+    },
+    {
+      "frame": 2924,
+      "operator_id": "char_180_amgoat",
+      "row": 4,
+      "col": 6,
+      "direction": "UP"
+    },
+    {
+      "frame": 3060,
+      "operator_id": "char_180_amgoat",
+      "kind": "withdraw"
+    },
+    {
+      "frame": 3240,
+      "operator_id": "char_4133_logos",
+      "kind": "skill"
+    },
+    {
+      "frame": 3320,
+      "operator_id": "char_213_mostma",
+      "row": 4,
+      "col": 6,
+      "direction": "UP"
+    },
+    {
+      "frame": 3965,
+      "operator_id": "char_213_mostma",
+      "kind": "skill"
+    }
+  ],
+  "version": "V079",
+  "trace_enemy_ids": [
+    "w0-f0-a6-n0",
+    "w0-f0-a5-n0",
+    "w0-f0-a4-n0",
+    "w0-f1-a11-n0",
+    "w0-f1-a9-n0",
+    "w0-f1-a6-n0",
+    "w0-f1-a1-n0"
+  ]
+}

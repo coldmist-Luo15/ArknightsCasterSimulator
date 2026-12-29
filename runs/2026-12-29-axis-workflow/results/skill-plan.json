@@ -1,0 +1,120 @@
+{
+  "stage": "main_00-04",
+  "engine_revision": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "request_sha256": "a0e3770c51d8a962cd808d8141eab151b9d69801837585f44d9bf77f7ce64b65",
+  "total": 4,
+  "clean": 0,
+  "problems": [
+    {
+      "key": [
+        "rejected",
+        2,
+        "拒绝 · 技力不足"
+      ],
+      "count": 4
+    }
+  ],
+  "candidates": [
+    {
+      "name": "skill",
+      "index": 2,
+      "hypothesis": "夜烟原定 F1040，F1040–3648 观察，技力足够后开技，满足后再等 1 帧。原局首次可尝试 F1782。超时跳过，核对下一轮是否仍能按。",
+      "before": {
+        "frame": 1040,
+        "kind": "skill",
+        "operator_id": "char_141_nights"
+      },
+      "after": {
+        "frame": 1040,
+        "kind": "skill",
+        "operator_id": "char_141_nights",
+        "when": {
+          "start": 1040,
+          "end": 3648,
+          "delay": 1,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_141_nights"
+            }
+          ],
+          "fallback": "skip"
+        }
+      },
+      "result": {
+        "wins": [
+          0,
+          4
+        ],
+        "rescued": 4,
+        "harmed": 0,
+        "both_win": 0,
+        "both_loss": 0,
+        "unverified": 0,
+        "verdict": "开发组净增，冻结该分支后另取新局复验。"
+      }
+    }
+  ],
+  "sample": [
+    909433156,
+    1498536292
+  ],
+  "focus": {
+    "until": 3650,
+    "index": 2,
+    "frame": 1040,
+    "reason": "拒绝 · 技力不足",
+    "retry": true
+  },
+  "question": "第 3 手 F1040 夜烟 拒绝 · 技力不足，能否赶在下次操作或失守前执行？",
+  "trace": {
+    "model": "OrdinaryCasterSquad",
+    "visible": [],
+    "ready": {
+      "2": [
+        [
+          1781,
+          3649
+        ]
+      ]
+    },
+    "coverage": {},
+    "digest": "44914d6fbcb80c05f1512f262b941b769f2d4922016cb6a9b4f8a9473cc1d05c"
+  },
+  "milestones": [
+    {
+      "name": "先前已清目标",
+      "targets": [
+        "w0-f1-a0-n0",
+        "w0-f1-a1-n0",
+        "w0-f1-a1-n1",
+        "w0-f1-a2-n0",
+        "w0-f2-a0-n0",
+        "w0-f2-a0-n1",
+        "w0-f2-a1-n0",
+        "w0-f2-a1-n1",
+        "w0-f2-a3-n0",
+        "w1-f0-a1-n0",
+        "w1-f1-a0-n0",
+        "w1-f1-a0-n1",
+        "w1-f1-a1-n0",
+        "w1-f1-a2-n0",
+        "w1-f1-a2-n1",
+        "w1-f1-a3-n0"
+      ],
+      "by": 3649,
+      "protect": true
+    },
+    {
+      "name": "原被拒操作受理",
+      "input": {
+        "operator_id": "char_141_nights",
+        "kind": "skill"
+      },
+      "from": 1040,
+      "by": 3649
+    }
+  ],
+  "status": "evaluated",
+  "reason": "在同组完整样本上检验每一手，原轴保留。"
+}

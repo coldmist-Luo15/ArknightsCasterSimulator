@@ -1,0 +1,145 @@
+{
+  "stage": "main_00-04",
+  "engine_revision": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "request_sha256": "bc68b87bd2f452ada88e3065ae74e2c42edde4c54a5a87de23c24e739044d884",
+  "total": 4,
+  "clean": 0,
+  "problems": [
+    {
+      "key": [
+        "leak",
+        "w0-f1-a0-n0"
+      ],
+      "count": 4
+    }
+  ],
+  "candidates": [
+    {
+      "name": "move",
+      "index": 0,
+      "hypothesis": "爱丽丝在 B3→ 朝四个方向都够不到首漏目标。保持 F510 落地，换到 D6→。按原局路径可接触 235 帧，首段 F524–758。另看随后 2 个目标，能接触 2 个。整局核对部署、实际命中、承伤和后续队友的格子。",
+      "before": {
+        "frame": 510,
+        "operator_id": "char_338_iris",
+        "row": 1,
+        "col": 2,
+        "direction": "RIGHT"
+      },
+      "after": {
+        "frame": 510,
+        "operator_id": "char_338_iris",
+        "row": 3,
+        "col": 5,
+        "direction": "RIGHT"
+      },
+      "result": {
+        "wins": [
+          0,
+          4
+        ],
+        "rescued": 4,
+        "harmed": 0,
+        "both_win": 0,
+        "both_loss": 0,
+        "unverified": 0,
+        "verdict": "开发组净增，受保护的旧击杀有延迟，结算前均已完成。另查延迟期间的承伤。"
+      }
+    }
+  ],
+  "sample": [
+    909433156,
+    1498536292
+  ],
+  "focus": {
+    "until": 780,
+    "target": "w0-f1-a0-n0",
+    "name": "源石虫",
+    "hp": 550.0
+  },
+  "question": "截至 F780（含当帧）能否处理源石虫 w0-f1-a0-n0 并保住后段？",
+  "trace": {
+    "model": "OrdinaryCasterSquad",
+    "visible": [
+      [
+        156,
+        779
+      ]
+    ],
+    "ready": {
+      "1": [
+        [
+          210,
+          509
+        ]
+      ],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    },
+    "coverage": {
+      "0": {
+        "RIGHT": [],
+        "UP": [],
+        "LEFT": [],
+        "DOWN": []
+      },
+      "1": {
+        "RIGHT": [],
+        "UP": [],
+        "LEFT": [],
+        "DOWN": []
+      }
+    },
+    "digest": "4864faea9ef0bb2e2eaa74d711b58e0a6caf10fb7d00749456ccb4c4efd6c09d",
+    "relocation": {
+      "index": 0,
+      "checked": 76,
+      "windows": [
+        [
+          524,
+          758
+        ]
+      ],
+      "follow": {
+        "w0-f1-a1-n0": 235,
+        "w0-f2-a0-n0": 101
+      }
+    }
+  },
+  "milestones": [
+    {
+      "name": "首漏目标按期处理",
+      "targets": [
+        "w0-f1-a0-n0"
+      ],
+      "by": 780
+    },
+    {
+      "name": "守住原有前段",
+      "at": 779,
+      "protect": true
+    },
+    {
+      "name": "守过首漏时点",
+      "at": 780
+    },
+    {
+      "name": "保住随后一只",
+      "targets": [
+        "w0-f2-a0-n0"
+      ],
+      "by": 1386,
+      "protect": true
+    },
+    {
+      "name": "换位后接住下一批漏敌",
+      "targets": [
+        "w0-f1-a1-n0"
+      ],
+      "by": 961
+    }
+  ],
+  "status": "evaluated",
+  "reason": "在同组完整样本上检验每一手，原轴保留。"
+}

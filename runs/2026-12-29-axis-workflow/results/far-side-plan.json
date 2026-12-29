@@ -1,0 +1,130 @@
+{
+  "stage": "main_01-09",
+  "engine_revision": "aec2c53a4f1113ad81ee5fdf8a45a4cffaef77635e40ca0d8af51f41c4888a20",
+  "request_sha256": "8c03ae98925478715e98c59b2345443857dcc0ccc990bb1505e6b258814e45d1",
+  "total": 4,
+  "clean": 0,
+  "problems": [
+    {
+      "key": [
+        "leak",
+        "w0-f0-a0-n0"
+      ],
+      "count": 4
+    }
+  ],
+  "candidates": [
+    {
+      "name": "move",
+      "index": 0,
+      "hypothesis": "异客在 G2→ 朝四个方向都够不到首漏目标。保持 F631 落地，换到 D9↓。按原局路径可接触 119 帧，首段 F631–749。另看随后 2 个目标，能接触 1 个。整局核对部署、实际命中、承伤和后续队友的格子。",
+      "before": {
+        "operator_id": "char_472_pasngr",
+        "frame": 631,
+        "row": 6,
+        "col": 1,
+        "direction": "RIGHT"
+      },
+      "after": {
+        "operator_id": "char_472_pasngr",
+        "frame": 631,
+        "row": 3,
+        "col": 8,
+        "direction": "DOWN"
+      },
+      "result": {
+        "wins": [
+          0,
+          4
+        ],
+        "rescued": 4,
+        "harmed": 0,
+        "both_win": 0,
+        "both_loss": 0,
+        "unverified": 0,
+        "verdict": "开发组净增，受保护的旧击杀有延迟，结算前均已完成。另查延迟期间的承伤。"
+      }
+    }
+  ],
+  "sample": [
+    909433156,
+    1498536292
+  ],
+  "focus": {
+    "until": 750,
+    "target": "w0-f0-a0-n0",
+    "name": "士兵",
+    "hp": 1650.0
+  },
+  "question": "截至 F750（含当帧）能否处理士兵 w0-f0-a0-n0 并保住后段？",
+  "trace": {
+    "model": "PassengerBattle",
+    "visible": [
+      [
+        94,
+        749
+      ]
+    ],
+    "ready": {
+      "1": []
+    },
+    "coverage": {
+      "0": {
+        "RIGHT": [],
+        "UP": [],
+        "LEFT": [],
+        "DOWN": []
+      }
+    },
+    "digest": "35d855765cbfca9f664006dc5e111e69bd8cfb7d72a45e6e128648c94e038f73",
+    "relocation": {
+      "index": 0,
+      "checked": 56,
+      "windows": [
+        [
+          631,
+          749
+        ]
+      ],
+      "follow": {
+        "w0-f0-a1-n0": 249,
+        "w0-f0-a4-n0": 0
+      }
+    }
+  },
+  "milestones": [
+    {
+      "name": "首漏目标按期处理",
+      "targets": [
+        "w0-f0-a0-n0"
+      ],
+      "by": 750
+    },
+    {
+      "name": "守住原有前段",
+      "at": 749,
+      "protect": true
+    },
+    {
+      "name": "守过首漏时点",
+      "at": 750
+    },
+    {
+      "name": "保住随后一只",
+      "targets": [
+        "w0-f0-a4-n0"
+      ],
+      "by": 1164,
+      "protect": true
+    },
+    {
+      "name": "换位后接住下一批漏敌",
+      "targets": [
+        "w0-f0-a1-n0"
+      ],
+      "by": 1081
+    }
+  ],
+  "status": "evaluated",
+  "reason": "在同组完整样本上检验每一手，原轴保留。"
+}

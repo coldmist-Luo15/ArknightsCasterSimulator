@@ -1,0 +1,80 @@
+{
+  "jitter": {
+    "n": 156,
+    "detail": {
+      "6653": {
+        "wins": [
+          13,
+          12,
+          22
+        ],
+        "all_three": 6
+      },
+      "6654": {
+        "wins": [
+          12,
+          22,
+          25
+        ],
+        "all_three": 8
+      },
+      "6655": {
+        "wins": [
+          22,
+          25,
+          0
+        ],
+        "all_three": 0
+      }
+    },
+    "flip": [
+      16,
+      9,
+      6
+    ]
+  },
+  "checkpoints": {
+    "values": {
+      "loss": 70739
+    },
+    "axes": 154,
+    "battle": 112,
+    "maps": 1
+  },
+  "placement": {
+    "maps": 4,
+    "training_sites": 117,
+    "source_wins": 5,
+    "historical_placements": 1,
+    "recall_at_5": 0.5902777777777778,
+    "cases": {
+      "crisis_v2_05-01": [
+        {
+          "stage": "crisis_v2_05-01",
+          "pick": {
+            "elite": 2,
+            "level": 90,
+            "module": "uniequip_002_logos",
+            "module_level": 3,
+            "operator_id": "char_4133_logos",
+            "potential": 6,
+            "skill": 2,
+            "skill_level": 10
+          },
+          "purpose": "highground_tank",
+          "row": 5,
+          "col": 3,
+          "direction": "RIGHT",
+          "directions": [
+            "RIGHT"
+          ],
+          "rank": 36,
+          "previous_rank": 29,
+          "candidates": 56,
+          "score": 0.385694055801622,
+          "baseline": 0.465
+        }
+      ]
+    }
+  }
+}

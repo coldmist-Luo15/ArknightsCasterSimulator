@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>术师整局对照 · arkskill</title>
+<style>
+:root{--ink:#162535;--dim:#526272;--paper:#f6f7f3;--blue:#154bc2;--dark:#122338;--line:#cfd8db;--saved:#04766a;--both:#b3cbd1;--mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,ul{margin:0}h1,h2{letter-spacing:-.02em}button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}button{padding:0;border:none;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ea8c19;outline-offset:2px}
+button:disabled{cursor:default;opacity:.45}.mono,.stageid,.gridbtn,.tag{font-family:var(--mono)}
+.shell{min-height:100vh;display:grid;grid-template-columns:242px minmax(0,1fr)}
+.side{background:var(--dark);color:white;padding:28px 17px 20px;position:sticky;top:0;height:100vh;overflow:auto;scrollbar-width:thin;scrollbar-color:#4c5e70 var(--dark)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:720;letter-spacing:.01em;padding:0 7px}
+.brand svg{width:35px;height:35px;flex-shrink:0}
+.sidenote{font-size:12px;color:#bed0dc;padding:8px 7px 20px}
+#filters{display:flex;border-top:1px solid #385069;border-bottom:1px solid #385069;margin-bottom:11px}
+#filters button{color:#bbd0dd;font-size:13px;flex:1;padding:8px 0;border-bottom:3px solid transparent}
+#filters [aria-pressed=true]{border-color:#4ddec4;color:white}
+#filters button:hover,#list button:hover{background:#273e55}
+#list{display:grid;gap:2px}
+#list button{display:flex;align-items:center;min-height:36px;color:#edf4f8;font-size:14px;text-align:left;gap:10px;padding:6px 9px;border-left:3px solid transparent}
+#list [aria-current=true]{background:#e9f8f3;border-color:#42ccad;color:#0a3740;font-weight:700}
+#list button[aria-current=true]:hover{background:#d4eee9}
+#list .stageid{font-size:15px;font-weight:700;flex:1}
+.delta{color:#76e6ce;font:14px var(--mono)}
+[aria-current=true] .delta{color:var(--saved)}
+.diff{color:#bdcede;font-size:12px}
+[aria-current=true] .diff{color:#38546b}
+aside details{font-size:12px;line-height:1.8;color:#c0d5df;margin:20px 8px 0;border-top:1px solid #41566a;padding:14px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+.smallNav{display:none}
+main{width:min(100%,1340px);margin:0 auto;padding:28px clamp(22px,3.4vw,64px) 38px;min-width:0}
+.heading,.headRight,.headline,.controls,.toolbar,.switch,.export,.legend span,.legend,.numbers,.opTitle{display:flex;align-items:center}
+.heading,.toolbar,.controls,.opTitle,.legend{justify-content:space-between}
+.heading{gap:20px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.headline{gap:15px;flex-wrap:wrap;line-height:1.2}
+h1{font:750 clamp(31px,3.6vw,53px)/1.05 var(--mono);letter-spacing:-.06em}
+#title{font-weight:700;font-size:clamp(19px,1.9vw,26px)}.tag{color:var(--dim);font-weight:600;font-size:13px;border:1px solid #a8b4bd;padding:2px 6px}
+.export{gap:9px;flex-shrink:0}
+.primary,.secondary{font-size:14px;font-weight:650;border-radius:4px;padding:9px 15px;display:flex;align-items:center;gap:8px;border:1px solid var(--blue)}
+.primary{background:var(--blue);color:white}
+.secondary{color:var(--blue);background:transparent}
+.primary:hover{background:#0b318d}.secondary:hover{background:#e5ecfc}
+#trials{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;background:#e6efee;font-size:14px}
+#trials[hidden]{display:none}#trials label{font-weight:bold}#trials span{font-size:12px;color:#3a5960}
+#trial{max-width:100%;padding:5px 8px;border:1px solid #a8bec7;background:white;border-radius:3px;font-size:14px}
+#reason{margin-top:15px;font-size:16px;line-height:1.75;font-weight:540;max-width:70em}
+.mini{font-size:12px;color:var(--dim)}
+.report{margin-top:25px;display:grid;grid-template-columns:clamp(246px,22.4vw,305px) minmax(0,1fr);gap:clamp(22px,3.1vw,58px)}
+h2{font-size:17px;font-weight:700;line-height:1.4}
+.numbers{gap:14px;margin-top:12px}.numbers div{flex:1}
+.numbers small{color:var(--dim);font-size:12px;display:block}
+.numbers b{font:700 clamp(37px,3.2vw,50px)/1.15 var(--mono);letter-spacing:-.06em}.numbers div:last-child b{color:var(--saved)}
+.numbers svg{width:30px;color:#5e7180;margin-top:21px}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:18px 0 14px}
+.gridbtn{background:var(--both);aspect-ratio:1;position:relative;border-radius:2px}
+.gridbtn.gain,.legend i.gain{background:var(--saved)}
+.gridbtn[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.gridbtn[aria-pressed=true]::after{content:"";position:absolute;inset:32%;background:white;box-shadow:0 0 0 1px var(--ink);border-radius:50%}
+.gridbtn:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.legend{font-size:13px;gap:5px;flex-wrap:wrap}
+.legend i{display:inline-block;height:11px;width:11px;background:var(--both);margin-right:6px}
+.legend b{margin-left:5px;font:700 15px var(--mono)}
+#diversity{font-size:13px;line-height:1.75;margin-top:16px;border-top:1px solid var(--line);padding:11px 0 4px;color:var(--dim)}
+.hint{color:var(--dim);font-size:13px;margin-top:5px}.pair{min-width:0}
+.controls h2{white-space:nowrap}
+.controls{gap:10px;min-height:34px}
+.walk{display:inline-flex;align-items:center;gap:8px}
+.walk button{height:30px;width:34px;display:grid;place-items:center;border:1px solid #9eacb6;border-radius:4px;font:19px var(--mono)}
+.walk button:not(:disabled):hover{background:white}
+#pick{font:650 15px var(--mono);text-align:center;background:white;border:1px solid #9eacb6;border-radius:3px;height:30px;width:46px;appearance:textfield}
+#pick::-webkit-outer-spin-button,#pick::-webkit-inner-spin-button{-webkit-appearance:none}
+.label{color:var(--dim);font-size:13px}
+#seeds{font-size:12px;color:#55687b;margin:8px 0 13px}
+#outcome{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+#outcome div{padding:13px 15px 13px 0;min-width:0}
+#outcome div+div{border-left:1px solid var(--line);padding-left:18px}
+#outcome strong{font-size:17px;margin-left:10px}#outcome p{font-size:13px;margin-top:4px;color:var(--dim);overflow-wrap:anywhere}
+.yes{color:var(--saved)}.no{color:#9c390b}
+.opTitle{gap:8px;flex-wrap:wrap}
+.switch{border-bottom:1px solid var(--line);gap:12px}
+.switch button{border-bottom:3px solid transparent;color:var(--dim);padding:5px 3px;font-size:14px}
+.switch [aria-pressed=true]{font-weight:700;color:var(--blue);border-bottom-color:var(--blue)}
+#roster{font-size:13px;margin:10px 0 13px;color:#445971;line-height:1.7;overflow-wrap:anywhere}
+#timeline{display:grid;gap:0;border-bottom:1px solid #a4b2bc}
+.hand{display:grid;grid-template-columns:32px minmax(0,1fr) 80px 76px;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.hand:first-child{background:#e3e9e8;border-top:0;color:var(--dim);font-size:12px;line-height:1.3;padding:7px 0}
+.hand b{font-size:14px;font-weight:650;display:inline-block}.pickdiff{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pickdiff label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim);cursor:pointer}.pickdiff input{width:16px;height:16px;margin:0;accent-color:var(--blue)}.hand.changed{border-left:3px solid #1d6ab3;background:#edf3fc}.hand.changed>span:first-child{color:var(--blue)}.empty{padding:16px 8px;color:var(--dim);font-size:14px}.hand .who{margin-right:12px;display:inline-block}
+.hand>span:first-child{text-align:center;color:var(--dim)}.hand>span:nth-child(n+3){text-align:right;padding-right:6px}
+.hand p{font-size:12px;color:var(--dim);margin-top:3px;overflow-wrap:anywhere}
+.hand .fixed{color:var(--blue);font-weight:700}
+.hand .mono{font-size:14px}.hand .clock{display:block;color:var(--dim);font:11px var(--mono);margin-top:4px}
+#foot{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin-top:12px}
+.link{font-size:13px;color:var(--blue);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+footer{border-top:1px solid #b1bec6;display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:33px;padding-top:15px;font-size:13px;color:var(--dim);line-height:1.75}
+footer b{color:var(--ink)}
+@media(min-height:900px){#list button{min-height:42px}}
+@media(max-width:1130px){.shell{grid-template-columns:203px minmax(0,1fr)}.side{padding:22px 12px}.brand{font-size:18px}.heading{gap:12px}.export button{font-size:13px;padding:9px}.report{gap:20px}.hand{grid-template-columns:26px minmax(0,1fr) 62px 71px;gap:4px}.walk{gap:5px}.headline{gap:8px}.hand .mono{font-size:13px}}
+@media(max-width:990px){.shell{display:block}.side{position:static;height:auto;padding:13px 20px;display:flex;justify-content:space-between;align-items:center}.brand{padding:0}.sidenote,#filters,#list,.side details{display:none}.smallNav{display:block}select{padding:8px 24px 8px 10px;border:1px solid #8195a6;border-radius:4px;background:var(--dark);color:white;font-size:14px}main{padding-top:20px}}
+@media(max-width:725px){.report{grid-template-columns:1fr;gap:19px}.heading{flex-wrap:wrap}.export button{font-size:13px;padding:7px 11px}main{padding:18px 16px 24px}.squad{display:grid;grid-template-columns:minmax(140px, .8fr) minmax(170px,1fr);gap:5px 18px;align-content:start}.squad h2{grid-column:1}.numbers{grid-column:1;justify-content:start;align-self:start;margin:0;gap:6px}.numbers b{font-size:30px}.numbers div{flex:0 1 63px}.numbers small{font-size:11px}.numbers svg{width:17px}.legend{display:grid;align-content:start;gap:4px}.hint{grid-column:1}.squad #grid{grid-area:1/2/5/3;align-self:center;margin:0;gap:3px}.pickdiff{margin:10px 0}.pickdiff #roster{margin:0}.squad #diversity{grid-column:1/-1;margin-top:6px;padding-top:7px}#reason{font-size:14px;margin-top:9px}.report{margin-top:17px}.heading{padding-bottom:12px}.side{padding:11px 16px}.brand{font-size:16px;gap:7px}.brand svg{width:25px;height:25px}.smallNav select{max-width:40vw}.hand b{font-size:13px}footer{grid-template-columns:1fr;gap:10px}.label{font-size:12px}.walk button{width:30px}.walk{gap:4px}.controls h2{font-size:16px}}
+@media(max-width:410px){.squad{grid-template-columns:129px minmax(115px,1fr);gap:5px 12px}h2{font-size:15px}.squad .mini{display:none}.hand{grid-template-columns:21px minmax(0,1fr) 48px 65px}.hand .mono{font-size:12px}.hand .clock{font-size:10px}.squad h2{font-size:14px}.numbers b{font-size:27px}.walk{gap:3px}.controls{gap:4px}.walk button{width:26px}.label{font-size:11px}#pick{width:34px}.legend{font-size:12px}.export{gap:6px}.brand{font-size:15px}.export button{padding:6px 9px}.tag{font-size:11px}#title{font-size:17px}}
+@media(max-width:470px){.squad{grid-template-columns:1fr 1fr;gap:7px 12px}.squad h2{grid-column:1/-1}.squad .numbers{grid-area:2/1}.squad .legend{grid-area:2/2;align-self:center;justify-content:end}.squad #grid{grid-area:3/1/4/3;margin:5px 0;gap:4px}.squad .hint{grid-column:1/-1;margin:0}.squad #diversity{margin:0}.squad .gridbtn{max-height:36px;width:100%}.squad .numbers b{font-size:31px}.walk button{height:32px}#foot{flex-wrap:wrap}}
+</style></head><body>
+<div class="shell">
+<aside class="side">
+<div><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 30V20H13V10H23V3" stroke="#6ce2c4" fill="none" stroke-width="3"/><path d="M12 32h10V22h10V12" stroke="#fff" fill="none" stroke-width="3"/><path fill="#6ce2c4" d="M20 1h6v6h-6zM0 27h6v6H0z"/></svg>术师整局对照</div>
+<p class="sidenote">15 张图 · 每图 100 对新局</p></div>
+<div class="smallNav"><select id="mobile" aria-label="切换地图"></select></div>
+<div id="filters" aria-label="筛选地图"><button data-view="all" aria-pressed="true">全部</button><button data-view="gain" aria-pressed="false">救回</button><button data-view="less" aria-pressed="false">减手</button></div>
+<nav id="list" aria-label="已验收地图"></nav>
+<details><summary>怎样读左侧数字</summary><p>绿色数字是原轴未全守、保留轴全守的局数。其余关卡标出减少的手数或不同之处。点击关卡查看同一对种子的前后变化。</p></details>
+</aside>
+<main>
+<header class="heading"><div class="headline"><h1 id="code"></h1><span id="title"></span><span class="tag" id="version"></span></div>
+<div class="export"><button class="primary" id="keep"><svg width="15" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M9 1v10 M4.5 7L9 11.5 13.5 7 M2 12v4h14v-4"/></svg>导出保留轴</button><button class="secondary" id="pool">导出种子表</button></div></header>
+<div id="trials" hidden><label for="trial">H5-1 对照组</label><select id="trial"><option value="">初验 · 19 手对 13 手</option></select><span>换序试验单列，不计入左侧各图统计。导出跟随当前选择。</span></div>
+<p id="reason"></p>
+<div class="report">
+<section class="squad" aria-label="百局结果">
+<h2>百局全守对照</h2>
+<div class="numbers"><div><small>原轴</small><b id="before"></b></div>
+<svg viewBox="0 0 38 20" aria-hidden="true"><path d="M0 10h34M25 2l9 8-9 8" stroke="currentColor" fill="none" stroke-width="2.5"/></svg>
+<div><small>保留轴</small><b id="after"></b></div></div>
+<div id="grid" role="group" aria-label="每格对应同一对种子，方向键可切换"></div>
+<div class="legend"><span><i class="gain"></i>救回<b id="gain"></b></span><span><i></i>两轴全守<b id="both"></b></span></div>
+<p class="hint">点一格查看该局<span class="mini">，也可用方向键</span></p>
+<p id="diversity"></p>
+</section>
+<section class="pair" aria-label="逐局操作">
+<div class="controls"><h2 id="round" aria-live="polite"></h2>
+<div class="walk"><button id="prev" aria-label="上一局">←</button><label class="label" for="pick">跳到</label><input type="number" min="1" max="100" id="pick" inputmode="numeric"><span class="label">局</span><button id="next" aria-label="下一局">→</button></div></div>
+<div id="seeds"></div>
+<div id="outcome"></div>
+<div class="opTitle"><h2>操作实收</h2><div class="switch"><button id="tabOld" aria-pressed="false">原轴</button><button id="tabKept" aria-pressed="true">保留轴</button></div></div>
+<div class="pickdiff"><div id="roster"></div><label><input id="changes" type="checkbox">只看有变化的操作</label></div>
+<div id="timeline"></div>
+<div id="foot"><span class="mini">蓝条表示另一轴没有相同的干员配置、动作和条件。按实收先后排列，保留原手号。未触发的手列在最后。</span><button class="link" id="old">导出原轴</button></div>
+</section>
+</div>
+<footer>
+<p><b>在调轴面板复现</b><br>导入操作轴，按 F5 选择条件轴和「复现种子表」，载入同图的种子表。F6 可另取新局。每项对照使用 100 对种子，H5-1 的十组晚按共用同一批。</p>
+<p><b>统计范围</b><br>全守要求通关、无漏、无输入拒绝且机制已覆盖。这是模拟记录，未作实机验收。未通过整体验收的 CV-EX-5、CV-EX-8 不在这 15 图内。</p>
+</footer>
+</main>
+</div>
+<script id="evidence" type="application/json">%%RECORDS%%</script>
+<script>
+'use strict';
+const {records,trials}=JSON.parse(document.getElementById("evidence").textContent);
+const by=id=>document.getElementById(id);
+const put=(id,n)=>by(id).textContent=n;
+const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
+const nameOf=r=>r.code+' '+r.title;
+const delta=r=>r.kept.clean-r.old.clean;
+let selected=records[0],index=0,axis="kept",filter="all";
+function nav(){
+  for(const f of by('filters').querySelectorAll("button")) f.setAttribute("aria-pressed",String(f.dataset.view===filter));
+  by('list').replaceChildren();
+  const shown=records.filter(r=>filter==="all"||(filter==="gain"?delta(r)>0:r.kept.entries.length<r.old.entries.length));
+  if(!shown.some(r=>r.code===selected.code)){selected=shown[0];activate();return}
+  for(const r of shown){
+    const b=el('button'),diff=r.old.entries.length-r.kept.entries.length;
+    const status=delta(r)?'+'+delta(r):diff>0?'少 '+diff+' 手':diff<0?'多 '+(-diff)+' 手':'换位';
+    b.title=nameOf(r);
+    b.setAttribute('aria-label',nameOf(r)+(delta(r)?' 救回 '+delta(r)+' 局':' '+status));
+    b.setAttribute('aria-current',String(r.code===selected.code));
+    b.append(el('span',r.code,'stageid'),el('span',status,delta(r)?'delta':'diff'));
+    b.onclick=()=>{selected=r;activate();by('list').querySelector('[aria-current=true]').focus({preventScroll:true});window.scrollTo(0,0)};
+    by('list').append(b);
+  }
+}
+function activate(preferred){
+  const r=selected;
+  nav(); by('mobile').value=r.code;
+  by('trials').hidden=r.code!=='H5-1';by('trial').value=r.trial||'';
+  document.title=r.code+' · 术师整局对照';
+  put('title',r.title);put('code',r.code);put('version',r.kept.version);put('reason',r.reason);
+  put('before',r.old.clean);put('after',r.kept.clean);put('gain',delta(r));put('both',r.old.clean);
+  put('diversity','原轴通关 '+r.old.passed+' 局，保留轴通关 '+r.kept.passed+' 局。保留轴记录到 '+r.kept.distinct+' 种可辨战况。'+(r.kept.distinct<100?'不同种子可能产生相同战况。':''));
+  by('grid').replaceChildren();
+  r.pairs.forEach((p,i)=>{
+    const good=r.old.events[i][0];
+    const button=el('button',null,good?'gridbtn':'gridbtn gain');
+    button.title='第 '+(i+1)+' 局 · '+(good?'两轴全守':'保留轴救回');
+    button.setAttribute('aria-label',button.title);
+    button.onclick=()=>choose(i,true);
+    button.onkeydown=e=>{
+      const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-10,ArrowDown:10,Home:-i,End:99-i}[e.key];
+      if(d!==undefined){e.preventDefault();choose(i+d,true)}
+    };
+    by('grid').append(button);
+  });
+  axis="kept";by("changes").checked=false; choose(preferred??Math.max(0,r.old.events.findIndex(x=>!x[0])));
+}
+function frame(n){
+  if(n==null)return '—';
+  const t=Math.round(n*1000/30),fmt=x=>String(x).padStart(2,'0');
+  return fmt(Math.floor(t/60000))+':'+fmt(Math.floor(t/1000)%60)+'.'+String(t%1000).padStart(3,'0');
+}
+function choose(i,focus=false){
+  index=Number.isInteger(i)?Math.min(99,Math.max(0,i)):index;
+  const r=selected;
+  Array.from(by("grid").children).forEach((node,j)=>{node.setAttribute("aria-pressed",String(j===index));node.tabIndex=j===index?0:-1});
+  if(focus)by("grid").children[index].focus({preventScroll:true});
+  by('prev').disabled=index===0;by('next').disabled=index===99;
+  by('pick').value=index+1;put('round','第 '+(index+1)+' 局');
+  put('seeds','战斗种子 '+r.pairs[index][0]+'　地图种子 '+r.pairs[index][1]);
+  by('outcome').replaceChildren();
+  for(const side of ['old','kept']){
+    const section=el('div'),ev=r[side].events[index],leak=ev[4];
+    const state=ev[0]?'全守':ev[1]?'通关，漏 '+ev[3]+' 只':'失守';
+    section.append(el('span',side==='old'?'原轴':'保留轴','label'),el('strong',state,ev[0]?'yes':'no'));
+    const hit=side==='kept'?r.pursuit[index]:null;
+    const desc=hit!=null?'F'+hit+' 击杀原轴首漏的'+r.old.events[index][4][1]+'，全局无漏':leak?'F'+leak[0]+' 首漏'+leak[1]+'，余血 '+leak[3]:'F'+ev[2]+' 结算，未漏怪';
+    const facts=el('p',desc);if(leak||hit!=null)facts.title=r.old.events[index][4][2];
+    section.append(facts);by('outcome').append(section);
+  }
+  showAxis(axis);
+}
+function showAxis(side){
+  axis=side;
+  const r=selected[side],events=r.events[index][5];
+  for(const [label,id,key] of [['原轴','tabOld','old'],['保留轴','tabKept','kept']]){
+    put(id,label+' '+selected[key].entries.length+' 手');by(id).setAttribute('aria-pressed',String(key===side));
+  }
+  put('roster',r.roster.join('　·　'));
+  const target=by('timeline');target.replaceChildren();
+  const head=el('div',null,'hand');
+  for(const title of ['手','操作与触发条件','观测帧','实收帧'])head.append(el('span',title));
+  target.append(head);
+  const steps=r.entries.map((v,i)=>({text:v,i,when:events[i]})).sort((a,b)=>(a.when?.[1]??Infinity)-(b.when?.[1]??Infinity)||a.i-b.i);
+  for(const {text,i,when} of steps){
+    if(by('changes').checked&&!r.different[i])continue;
+    const line=el('div',null,r.different[i]?'hand changed':'hand'),description=el('div');
+    description.append(el('b',text[0],'who'),el('b',text[1]),el('p',text[2]));
+    const stamp=el('span',when?String(when[1]):'未触发',when?'mono fixed':'mini');
+    if(when)stamp.append(el("span",frame(when[1]),'clock'));
+    line.append(el('span',i+1,'mono'),description,el('span',when?when[0]:'—','mono'),stamp);
+    target.append(line);
+  }
+  if(target.children.length===1)target.append(el('p','这一侧的操作都能在另一轴找到。可切换到另一侧查看增减的手。','empty'));
+}
+function download(suffix,data){
+  const link=el('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+  link.download=selected.code+'-'+(selected.trial?'换序-'+selected.trial+'-':'')+suffix+'.json';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+for(const r of trials){const opt=el('option',r.label);opt.value=r.trial;by('trial').append(opt)}
+by('trial').onchange=()=>{
+  const next=trials.find(t=>t.trial===by('trial').value)||records.find(t=>t.code==='H5-1');
+  const same=next.pairs.every((p,i)=>p[0]===selected.pairs[i][0]&&p[1]===selected.pairs[i][1]);
+  selected=next;activate(same?index:undefined);
+};
+by('changes').onchange=()=>showAxis(axis);
+by('keep').onclick=()=>download('保留轴',selected.kept.query);
+by('old').onclick=()=>download('原轴',selected.old.query);
+by('pool').onclick=()=>download('验收种子',{pairs:selected.pairs});
+by('tabOld').onclick=()=>showAxis('old');
+by('tabKept').onclick=()=>showAxis('kept');
+by('prev').onclick=()=>choose(index-1);by('next').onclick=()=>choose(index+1);
+by('pick').onchange=e=>choose(e.target.valueAsNumber-1);
+by('pick').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+for(const b of by('filters').querySelectorAll("button"))b.onclick=()=>{filter=b.dataset.view;nav()};
+for(const r of records){const opt=el('option',r.code);opt.value=r.code;by('mobile').append(opt)}
+by('mobile').onchange=e=>{filter='all';selected=records.find(r=>r.code===e.target.value);activate()};
+activate();
+</script></body></html>

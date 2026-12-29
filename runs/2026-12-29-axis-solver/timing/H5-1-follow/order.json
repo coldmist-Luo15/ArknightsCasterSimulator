@@ -1,0 +1,357 @@
+{
+  "stage_id": "hard_05-01",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_4204_mantra",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_mantra",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_amgoat",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_logos",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_003_gdglow",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 1,
+      "skill_level": 10,
+      "module": "uniequip_002_whitw2",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_1046_sbell2",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_sbell2",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4204_mantra",
+      "frame": 271,
+      "row": 3,
+      "col": 8,
+      "direction": "LEFT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4204_mantra",
+            "row": 3,
+            "col": 8
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4204_mantra",
+      "frame": 541,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4204_mantra"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f0-a1-n0",
+            "row": 5,
+            "col": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_180_amgoat",
+      "frame": 842,
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_180_amgoat",
+            "row": 5,
+            "col": 6
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_377_gdglow"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_4133_logos",
+      "frame": 1412,
+      "row": 5,
+      "col": 4,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4133_logos",
+            "row": 5,
+            "col": 4
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_4204_mantra"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4133_logos",
+      "frame": 2499,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4133_logos"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f3-a0-n0",
+            "row": 5,
+            "col": 3
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_377_gdglow",
+      "frame": 2732,
+      "row": 2,
+      "col": 5,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_377_gdglow",
+            "row": 2,
+            "col": 5
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_4133_logos"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_1038_whitw2",
+      "frame": 3332,
+      "row": 5,
+      "col": 10,
+      "direction": "UP",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_1038_whitw2",
+            "row": 5,
+            "col": 10
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_180_amgoat"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_180_amgoat",
+      "frame": 3443,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_180_amgoat"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f3-a1-n0",
+            "row": 7,
+            "col": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_1038_whitw2",
+      "frame": 3512,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_1038_whitw2"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f5-a1-n0",
+            "row": 3,
+            "col": 1
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_1046_sbell2",
+      "frame": 3992,
+      "row": 4,
+      "col": 4,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_1046_sbell2",
+            "row": 4,
+            "col": 4
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_1038_whitw2"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_1046_sbell2",
+      "frame": 4232,
+      "when": {
+        "start": 4232,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_1046_sbell2"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_377_gdglow",
+      "frame": 5613,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_377_gdglow"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f8-a0-n0",
+            "row": 2,
+            "col": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_1046_sbell2",
+      "frame": 6833,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_1046_sbell2"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f10-a1-n0",
+            "row": 2,
+            "col": 4
+          }
+        ]
+      }
+    }
+  ]
+}

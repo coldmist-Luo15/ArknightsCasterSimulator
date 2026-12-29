@@ -1,0 +1,182 @@
+{
+  "rows": 9,
+  "evaluations": 72,
+  "cases": [
+    {
+      "name": "mix_1",
+      "sequence": [
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 110,
+      "other": {
+        "位移不同": 7
+      },
+      "first": null
+    },
+    {
+      "name": "mix_2",
+      "sequence": [
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 103,
+      "other": {
+        "位移不同": 14
+      },
+      "first": null
+    },
+    {
+      "name": "mix_3",
+      "sequence": [
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 101,
+      "other": {
+        "位移不同": 16
+      },
+      "first": null
+    },
+    {
+      "name": "mix_4",
+      "sequence": [
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 106,
+      "other": {
+        "位移不同": 11
+      },
+      "first": null
+    },
+    {
+      "name": "mix_5",
+      "sequence": [
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 102,
+      "other": {
+        "位移不同": 15
+      },
+      "first": null
+    },
+    {
+      "name": "mix_6",
+      "sequence": [
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 105,
+      "other": {
+        "位移不同": 12
+      },
+      "first": null
+    },
+    {
+      "name": "mix_7",
+      "sequence": [
+        3,
+        0,
+        6,
+        1,
+        5,
+        2,
+        4,
+        3,
+        0,
+        6,
+        1,
+        5,
+        2
+      ],
+      "clean": 9,
+      "verified": true,
+      "exact": 102,
+      "other": {
+        "位移不同": 15
+      },
+      "first": null
+    }
+  ],
+  "complete": 7
+}

@@ -1,0 +1,114 @@
+{
+  "stage_id": "main_05-09",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 90
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_4152_morphs",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_morphs",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_141_nights",
+      "elite": 2,
+      "level": 70,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_nights",
+      "module_level": 3
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 2,
+      "skill_level": 10,
+      "module": "uniequip_002_amgoat",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4152_morphs",
+      "frame": 271,
+      "row": 5,
+      "col": 5,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4152_morphs",
+            "row": 5,
+            "col": 5
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_141_nights",
+      "frame": 782,
+      "row": 2,
+      "col": 8,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_141_nights",
+            "row": 2,
+            "col": 8
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_4152_morphs"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "char_180_amgoat",
+      "frame": 1352,
+      "row": 2,
+      "col": 6,
+      "direction": "RIGHT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_180_amgoat",
+            "row": 2,
+            "col": 6
+          },
+          {
+            "type": "deployed_once",
+            "actor": "char_141_nights"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "stage_id": "main_01-09",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_4152_morphs",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_morphs",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4152_morphs",
+      "frame": 271,
+      "row": 3,
+      "col": 8,
+      "direction": "DOWN",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4152_morphs",
+            "row": 3,
+            "col": 8
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 507,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f0-a0-n0",
+            "row": 3,
+            "col": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4152_morphs",
+      "frame": 3364,
+      "when": {
+        "start": 0,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4152_morphs"
+          },
+          {
+            "type": "enemy_at",
+            "target": "w0-f1-a5-n0",
+            "row": 3,
+            "col": 7
+          }
+        ]
+      }
+    }
+  ]
+}
