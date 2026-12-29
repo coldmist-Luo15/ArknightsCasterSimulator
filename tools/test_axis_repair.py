@@ -63,6 +63,56 @@ class RepairTests(unittest.TestCase):
         self.assertEqual(b, saved)
         self.assertFalse(verified(b))
 
+    def test_distinct_historical_runs_can_have_different_missing_members(self):
+        b = issue_batch()
+        q = b["request"]
+        q["squad"].append(dict(q["squad"][0], operator_id="char_141_nights"))
+        q["actions"].append(dict(q["actions"][0], operator_id="char_141_nights", col=3))
+        b["request_sha256"] = fingerprint(q)
+        for row in b["runs"]:
+            row["field"]["names"]["char_141_nights"] = "夜烟"
+            row["field"]["orders"].append(dict(index=2, receipt="已执行", frame=7))
+        b["runs"][1].update(unconfirmed=["夜烟"], scope_status="unconfirmed")
+        picked = select(b)
+        self.assertEqual([x["issue"] for x in picked["selected"]], [["unconfirmed", "爱丽丝"], ["unconfirmed", "夜烟"]])
+        self.assertTrue(all(x["diagnostic"] for x in picked["selected"]))
+        self.assertEqual(len(picked["retired"]), 4)
+        self.assertIsNone(inactive(b))
+        self.assertFalse(verified(b))
+        b["runs"][1]["field"]["orders"].pop()
+        with self.assertRaises(ValueError):
+            select(b)
+
+    def test_independent_rejection_does_not_block_historical_diagnostic(self):
+        b = issue_batch()
+        other = b["runs"][3]
+        other["rejected"] = [dict(index=1, frame=22, reason="拒绝 · stunned")]
+        other["axis_decisions"][0].update(status="triggered", frame=22, receipt="拒绝 · stunned")
+        saved = deepcopy(b)
+        records = cases([b], {"V079": [("baseline", b["request"], "")]}, None, [], 4)
+        selected = {x["index"]: x for x in records["selected"]}
+        self.assertEqual(len(records["retired"]), 4)
+        self.assertEqual(selected[1]["issue"], ["unconfirmed", "爱丽丝"])
+        self.assertTrue(selected[1]["diagnostic"])
+        self.assertEqual(selected[4]["issue"], ["rejected", 1, "拒绝 · stunned"])
+        self.assertFalse(selected[4]["diagnostic"])
+        self.assertFalse(verified(b))
+        self.assertIsNone(inactive(b))
+        self.assertEqual(list(repairs({"old": b}, None, {})), [])
+        self.assertEqual(b, saved)
+
+    def test_unconfirmed_rejection_and_missing_receipts_still_block_import(self):
+        for index, change in [
+            (0, dict(rejected=[dict(index=1, frame=22, reason="拒绝 · stunned")])),
+            (1, dict(receipt_counts={"未确认": 1})),
+            (1, dict(pruned=True)),
+            (1, dict(combat_unresolved=True)),
+        ]:
+            b = issue_batch()
+            b["runs"][index].update(change)
+            with self.subTest(index=index, change=change), self.assertRaises(ValueError):
+                select(b)
+
     def test_reject_ambiguous_or_incomplete_evidence(self):
         for patch in [
             dict(scenario_inputs=["manual"]),

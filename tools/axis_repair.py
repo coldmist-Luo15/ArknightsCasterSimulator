@@ -3,65 +3,73 @@
 from copy import deepcopy
 
 from .axis_chant import MARCIL, chant_window
-from .axis_compare import complete_context
+from .axis_compare import complete_context, settled
 from .axis_search import full_series, simplify
 from .axis_search_log import DIRECTIONS
 from .axis_tactics import _changeable, ready_action
 
 
+def inactive_deployment(q, r, *, only_idle=False):
+    """单局有唯一待核成员时，以执行回执确认其唯一的部署区间。"""
+    if not complete_context(r) or r.get("rejected"):
+        return
+    if r.get("scope_status") != "unconfirmed" or len(r.get("unconfirmed", ())) != 1:
+        return
+    (name,) = r["unconfirmed"]
+    field = r.get("field", {})
+    ids = [uid for uid, n in field.get("names", {}).items() if n == name]
+    if len(ids) != 1:
+        return
+    (uid,) = ids
+    plans = [
+        (i, a)
+        for i, a in enumerate(q["actions"])
+        if a.get("kind", "deploy") == "deploy" and a["operator_id"] == uid
+    ]
+    if len(plans) != 1:
+        return
+    index, _ = plans[0]
+    start = next(
+        (
+            v["frame"]
+            for v in field.get("orders", ())
+            if v["index"] == index and v.get("receipt") == "已执行"
+        ),
+        None,
+    )
+    if type(start) is not int or not 0 <= start < r["through_frame"]:
+        return
+    if only_idle:
+        skills = {
+            j
+            for j, a in enumerate(q["actions"])
+            if a.get("kind") == "skill" and a.get("operator_id") == uid
+        }
+        if any(c.get("actor") == uid for c in field.get("casts", ())):
+            return
+        if any(o.get("receipt") == "已执行" and o["index"] in skills for o in field.get("orders", ())):
+            return
+    end = next((v["frame"] for v in field.get("departures", ()) if v["actor"] == uid), r["through_frame"])
+    if type(end) is not int or not start < end <= r["through_frame"]:
+        return
+    return uid, (index, start, end, name)
+
+
 def inactive(batch, *, only_idle=False):
-    """单人未确认。历史可保留有受理无伤害的证据，改键只考虑尚未按过的技能。"""
-    # Only a whole deployment with a unique missing participant is actionable.
-    # Support-only actors, unknown clocks and rejected attempts require other fixes.
-    q = batch["request"]
+    """同批修轴只接受同一人的可定位问题，批内有拒绝时先处理拒绝。"""
     if not full_series(batch):
         return
     cases = {}
     for r in batch["runs"]:
-        if not complete_context(r) or r.get("rejected"):
+        if r.get("rejected"):
             return
-        if r.get("scope_status") == "observed" and not r.get("unconfirmed"):
+        if settled(r):
             continue
-        if r.get("scope_status") != "unconfirmed" or len(r.get("unconfirmed", ())) != 1:
+        evidence = inactive_deployment(batch["request"], r, only_idle=only_idle)
+        if not evidence:
             return
-        (name,) = r["unconfirmed"]
-        field = r.get("field", {})
-        ids = [uid for uid, n in field.get("names", {}).items() if n == name]
-        if len(ids) != 1:
-            return
-        (uid,) = ids
-        plans = [
-            (i, a)
-            for i, a in enumerate(q["actions"])
-            if a.get("kind", "deploy") == "deploy" and a["operator_id"] == uid
-        ]
-        if len(plans) != 1:
-            return
-        index, _ = plans[0]
-        start = next(
-            (
-                v["frame"]
-                for v in field.get("orders", ())
-                if v["index"] == index and v.get("receipt") == "已执行"
-            ),
-            None,
-        )
-        if type(start) is not int or not 0 <= start < r["through_frame"]:
-            return
-        if only_idle:
-            skills = {
-                j
-                for j, a in enumerate(q["actions"])
-                if a.get("kind") == "skill" and a.get("operator_id") == uid
-            }
-            if any(c.get("actor") == uid for c in field.get("casts", ())):
-                return
-            if any(o.get("receipt") == "已执行" and o["index"] in skills for o in field.get("orders", ())):
-                return
-        end = next((v["frame"] for v in field.get("departures", ()) if v["actor"] == uid), r["through_frame"])
-        if type(end) is not int or not start < end <= r["through_frame"]:
-            return
-        cases.setdefault(uid, []).append((index, start, end, name))
+        uid, interval = evidence
+        cases.setdefault(uid, []).append(interval)
     if len(cases) == 1:
         (uid,) = cases
         return uid, cases[uid]

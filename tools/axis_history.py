@@ -6,8 +6,8 @@ from .axis_compare import clean, environment, index_runs, pair, settled
 from .axis_experiment import excluded_pairs
 from .axis_native import combat_version
 from .axis_plan import problem
-from .axis_repair import inactive
-from .axis_search import verified
+from .axis_repair import inactive_deployment
+from .axis_search import full_series
 from .eval_seeds import fingerprint, stream_key
 
 
@@ -70,7 +70,7 @@ def cases(history, starts, map_sha, pairs, limit, *, exclude=()):
     """先保护当前轴曾丢掉的通关和全守，再按未确认、失败、带漏通关分层。"""
     if type(limit) is not int or limit < 1:
         raise ValueError("反例数量须是正整数")
-    regressions = defaultdict(deque)
+    regressions, lost_clean = defaultdict(deque), defaultdict(deque)
     current, others = defaultdict(deque), defaultdict(deque)
     sources, retired = [], set()
     seen = {stream_key(p) for p in pairs}
@@ -95,8 +95,11 @@ def cases(history, starts, map_sha, pairs, limit, *, exclude=()):
                 raise ValueError("反例的关卡、词条、模型、禁用名单或地图包与本轮不符")
             rows = list(indexed[name].values())
             aligned = dict(b, runs=rows)
-            if not b.get("engine_revision") or not (verified(aligned) or inactive(aligned)):
-                raise ValueError("反例须来自整局结算，未确认仅接受一名已部署且回执齐全的成员作诊断")
+            # 历史只选种子。逐局确认待核人的部署证据，不把不同局的拒绝或人员混在一起。
+            if not b.get("engine_revision") or not full_series(aligned) or not all(
+                settled(row) or inactive_deployment(q, row) for row in rows
+            ):
+                raise ValueError("反例须来自整局结算，待核局只接受一名已部署且回执齐全的成员作诊断")
             is_current = fingerprint(q) == fingerprint(starts[version][0][1])
             source["batches"][name] = dict(
                 version=version,
@@ -132,10 +135,14 @@ def cases(history, starts, map_sha, pairs, limit, *, exclude=()):
                 key = (row["outcome"], issue)
                 if is_current and regression:
                     regressions[key].append(item)
+                    if clean(original):
+                        lost_clean[key].append(item)
                 (current if is_current else others)[key].append(item)
         sources.append(source)
 
     selected = []
+    # 先覆盖一例从全守退步的旧局，再按问题轮询。多次漏怪通关的退步可能先挤满预算。
+    _take(lost_clean, seen, selected, 1)
     _take(regressions, seen, selected, (limit + 1) // 2)
     _take(current, seen, selected, limit)
     _take(others, seen, selected, limit)

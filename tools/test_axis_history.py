@@ -73,6 +73,26 @@ class TransferTest(unittest.TestCase):
         v = cases([study], self.by_version, None, [(2, 12)], 2)
         self.assertEqual([r["index"] for r in v["selected"]], [3, 1])
 
+    def test_protect_lost_clean_even_behind_earlier_leaky_wins(self):
+        baseline = deepcopy(self.b)
+        baseline["request"]["actions"][0]["frame"] += 1
+        baseline["request_sha256"] = fingerprint(baseline["request"])
+        baseline["runs"][1].update(leaks=[], first_leak=None)
+        for row in self.b["runs"][:2]:
+            row["outcome"] = "loss"
+        trial = dict(
+            format="arkskill.study.v1",
+            engine_revision="old",
+            completed=["baseline", "retained"],
+            batches={"baseline": baseline, "retained": self.b},
+            pairs=self.b["pairs"],
+        )
+        sample = cases([trial], self.by_version, None, [], 1)
+        self.assertEqual([x["index"] for x in sample["selected"]], [2])
+        self.assertEqual(len(sample["retired"]), 4)
+        skipped = cases([trial], self.by_version, None, [(2, 12)], 1)
+        self.assertEqual([x["index"] for x in skipped["selected"]], [1])
+
     def test_exclude_only_is_transitive_and_never_added_to_development(self):
         source = dict(
             format="arkskill.solve.v1",
