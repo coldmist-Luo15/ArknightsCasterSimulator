@@ -9,6 +9,7 @@ import re
 from arkengine.fixed import ONE
 from arkengine.replay_scope import DEPLOY
 from .eval_seeds import write_json
+from . import threat_audit
 
 
 def archival_stats(report,scope):
@@ -83,7 +84,7 @@ def select_report(data, seed=None, map_seed=None):
     return data
 
 
-def diagnose(data, seed=None, map_seed=None, *, idle_frames=300):
+def diagnose(data, seed=None, map_seed=None, *, idle_frames=300, target=None, request=None, pack=None):
     if idle_frames<1:
         raise ValueError("空窗阈值需要为正帧数")
     r = select_report(data, seed, map_seed)
@@ -94,6 +95,10 @@ def diagnose(data, seed=None, map_seed=None, *, idle_frames=300):
     raw = r.get("events")
     has_events = isinstance(raw, list)
     events = [e for e in raw or [] if isinstance(e, dict) and isinstance(e.get("frame"), int)]
+    if (request is not None or target is not None) and not events:
+        raise ValueError("交接诊断需要逐帧事件，请用该局双种子和请求重放")
+    events.sort(key=lambda e: e["frame"])
+    packets = []
     end = r.get("through_frame")
     outcome = r.get("outcome")
     stop = r.get("stop", r.get("status"))
@@ -143,7 +148,7 @@ def diagnose(data, seed=None, map_seed=None, *, idle_frames=300):
     for a in participations:
         if a.get("first_deploy"):
             players.add(a["operator_id"])
-    for e in sorted(events, key=lambda e:e["frame"]):
+    for e in events:
         f, kind = e["frame"], e.get("kind","")
         key, uid, source = ident(e), e.get("operator_id"), e.get("source")
         if not isinstance(source,str):
@@ -215,11 +220,16 @@ def diagnose(data, seed=None, map_seed=None, *, idle_frames=300):
                 effective=packet
         if after is not None:
             last_hp[key]=after
+            if after == 0:
+                x["hp_zero_frame"] = f
+            else:
+                x.pop("hp_zero_frame", None)
         elif before is not None and effective is not None:
             last_hp[key]=before-effective
         actor=owners.get(uid) or owners.get(source)
         if actor is None and source:
             actor=next((a for a in owners.values() if source.startswith(a.split("_")[-1]+"_")),None)
+        packets.append((f, key, actor or uid or source, kind, effective))
         if effective is None:
             unmeasured.add(actor or key)
             unmeasured.add(key)
@@ -264,6 +274,14 @@ def diagnose(data, seed=None, map_seed=None, *, idle_frames=300):
         top_remaining=sorted(live,key=lambda x:(-x["hp"],x["instance"]))[:3],rejected=rejected,purgatory_sp=grants,
         deaths=deaths,operators=efficiencies,unattributed_damage=unattributed if has_events else None,
         aggregate={k:r[k] for k in ("failed_seeds","first_leak_frames","frequent_leaked_enemies","mean_leaks_on_fail") if k in r})
+    if target is None and has_events and result["leaks"]:
+        first = result["leaks"][0]
+        if first["frame"] is not None:
+            target = first["instance"]
+    if target is not None:
+        result["handoff"] = threat_audit.describe(r, events, enemies, packets, target, request, pack=pack)
+    elif request is not None:
+        raise ValueError("本局没有带时间的漏怪记录，请指定 --target 敌人实例")
     return result
 
 
@@ -306,6 +324,8 @@ def markdown(d):
         "", "## 有效伤害与空窗", "- 在场干员　"+items(f"{op(x['operator'])} {num(x['damage'])}（{pct(x['share'])}）" for x in d['operators']),
         f"- ≥{d['idle_threshold_frames']} 帧未造成有效伤害　"+items(f"{op(x['operator'])} F{x['longest_gap'][0]}–{x['longest_gap'][1]}" for x in d['operators'] if x['long_idle']),
         "- 环境及未归属有效伤害　"+num(d['unattributed_damage'])]
+    if "handoff" in d:
+        lines.extend(threat_audit.render(d["handoff"], d["operator_names"]))
     return "\n".join(lines)
 
 
@@ -316,12 +336,17 @@ def main():
     p.add_argument("--output",type=Path,help="写入结构化 JSON，同时按 --format 输出终端报告")
     p.add_argument("--seed",type=int)
     p.add_argument("--map-seed",type=int)
+    p.add_argument("--target",help="交接诊断的敌人实例 ID，默认取首漏")
+    p.add_argument("--request",type=Path,help="同版本同种子的请求，核对动作回执及后续安排")
     p.add_argument("--idle-frames",type=int,default=300)
     a=p.parse_args()
     try:
         buf=a.replay.read_bytes()
         data=json.loads(gzip.decompress(buf) if buf.startswith(b"\x1f\x8b") else buf)
-        result=diagnose(data,a.seed,a.map_seed,idle_frames=a.idle_frames)
+        if a.output and a.output.resolve() in {f.resolve() for f in (a.request, a.replay) if f}:
+            raise ValueError("输出路径不能覆盖请求或回放")
+        request = json.loads(a.request.read_bytes()) if a.request else None
+        result=diagnose(data,a.seed,a.map_seed,idle_frames=a.idle_frames,request=request,target=a.target)
         if a.output:
             write_json(a.output,result)
         print(markdown(result) if a.format=="markdown" else json.dumps(result,ensure_ascii=False,indent=2))

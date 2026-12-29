@@ -3,7 +3,7 @@ from collections import Counter
 
 from .caster_catalog import AMIYA, HAZE, IRIS, MORPHEUS, MORPHEUS_NAMES, PURGATORY
 from .opening_scene import ordinary_fragment_anchor
-from .recal_scene import STAGE_ID
+from .recal_scene import ORIGINAL_H5, STAGE_ID
 from .skill_recovery import LIN_DRAW_OPTIONS
 
 
@@ -44,7 +44,7 @@ def _roster(tables, request):
 
 def combat_scope(tables, request, report):
     actors = _roster(tables, request)
-    arclight=request.get("stage_id")=="crisis_v2_04-01"
+    crisis = request.get("stage_id") in ("crisis_v2_04-01", "crisis_v2_05-01")
     primary = report.get("operator_id")
     through = report.get("through_frame")
     limited = set(report.get("support_only_allies", ()))
@@ -52,7 +52,11 @@ def combat_scope(tables, request, report):
     rules = {}
     seen = set()
     enemy_attacks = {}
-    attempted = {a.get("operator_id") for a in request.get("actions", ()) if a.get("kind", "deploy") == "deploy"
+    actions = request.get("actions", ())
+    if "axis_decisions" in report:
+        from .action_timeline import resolved_actions
+        actions = [a for _, a in resolved_actions(actions, report["axis_decisions"], through)]
+    attempted = {a.get("operator_id") for a in actions if a.get("kind", "deploy") == "deploy"
                  and (through is None or a.get("frame", 0) <= through)}
 
     def record_rule(e):
@@ -102,6 +106,9 @@ def combat_scope(tables, request, report):
         if kind == "kalton_spawn" and MORPHEUS in actors:
             owner = MORPHEUS
             tokens[e["servant"]] = owner
+        if crisis and kind == "servant_spawn" and e.get("operator_id") in actors:
+            owner = e["operator_id"]
+            tokens[e["servant"]] = owner
         if kind == "register_block":
             holder = e.get("holder")
             owner = tokens.get(holder, holder)
@@ -119,12 +126,12 @@ def combat_scope(tables, request, report):
             actor.setdefault("first_deploy", _note(e))
         elif kind.endswith("_rejected"):
             actor.setdefault("first_rejection", _note(e, reason=e.get("reason")))
-        elif kind in CAST or arclight and kind=="skill_pressed":
+        elif kind in CAST or crisis and kind=="skill_pressed":
             actor.setdefault("first_cast", _note(e))
         elif (kind in RELEASE or kind.endswith(("_attack_start", "_projectile_release")) or
-              arclight and kind=="mostima_attack" and "release_frame" in e):
+              crisis and kind=="mostima_attack" and "release_frame" in e):
             actor.setdefault("first_attack", _note(e))
-        elif kind == "kalton_spawn":
+        elif kind == "kalton_spawn" or crisis and kind == "servant_spawn":
             actor["summons"] += 1
             actor.setdefault("first_summon", _note(e))
         elif kind == "register_block":
@@ -146,7 +153,7 @@ def combat_scope(tables, request, report):
         else:
             actor["participation"] = "unconfirmed"
     clock = request.get("clock", {})
-    recal = request.get("stage_id") in (STAGE_ID, "crisis_v2_04-01")
+    recal = request.get("stage_id") == STAGE_ID or crisis
     native_anchor = 0 if recal else None
     if not recal and not report.get("error") and request.get("stage_id"):
         try:
@@ -154,7 +161,7 @@ def combat_scope(tables, request, report):
         except (KeyError, ValueError, OSError):
             pass  # Retain observed events even when the native reference clock is unavailable.
     start = 0 if recal else clock.get("fragment_start_frame")
-    default_ordinary_clock = (primary in (MORPHEUS, IRIS, HAZE, PURGATORY) or
+    default_ordinary_clock = (request.get("stage_id") == ORIGINAL_H5 or primary in (MORPHEUS, IRIS, HAZE, PURGATORY) or
                               primary == AMIYA and report.get("skill") == 3 or
                               PURGATORY in actors and any(isinstance(e, dict) and e.get("kind")=="purgatory_sp"
                                                          for e in report.get("events", ())))

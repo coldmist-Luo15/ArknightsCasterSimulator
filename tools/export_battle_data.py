@@ -306,7 +306,7 @@ class Export:
             path = "levels/" + stage["levelId"].lower() + ".json"
             self.table(path)
             level = t.read(path)
-            if uid in main_contracts and not (uid == "crisis_v2_04-01" and uid in selected_ids):
+            if uid in main_contracts and not (uid in ("crisis_v2_04-01", "crisis_v2_05-01") and uid in selected_ids):
                 if uid in selected_ids:
                     enemy_ids.update(r["id"] for r in level["enemyDbRefs"] if r["useDb"])
                 continue
@@ -358,7 +358,9 @@ class Export:
         animation_packs = NPC_ART if "level_recalrune_01-03" in ids else NPC_ART[:1]
         if "crisis_v2_04-01" in ids:
             animation_packs += ("refs/arts/enm_art_10.ab", "refs/arts/enm_art_13.ab")
-        for member in animation_packs:
+        if "crisis_v2_05-01" in ids:
+            animation_packs += tuple(f"refs/arts/enm_art_{i}.ab" for i in (1, 6, 25, 26))
+        for member in dict.fromkeys(animation_packs):
             env, src = self.assets(member)
             record = self.register(member, src)
             for obj in env.objects:

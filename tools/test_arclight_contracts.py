@@ -12,11 +12,11 @@ from arkengine.opening_scene import PinnedTables
 from tools.seed_simulation import tables_for
 
 
-RUN=Path(__file__).resolve().parents[1]/"runs/2026-12-07-arclight-775"
+FIXTURES = Path(__file__).resolve().parent / "fixtures/arclight"
 
 
 def read(name):
-    return json.loads((RUN/name).read_text("utf8"))
+    return json.loads((FIXTURES / name).read_bytes())
 
 
 def battle(actions=None):

@@ -32,7 +32,11 @@ class CounterIntervalTests(unittest.TestCase):
         request["clock"]["cost_model"] = "uniform_frames"  # Archived P146 input clock.
         request["end_frame"] = 5204
         request["actions"] = [a for a in request["actions"] if a["frame"] <= request["end_frame"]]
-        mode = run_opening(request)["mode_replay"]
+        report = run_opening(request)
+        mode = report["mode_replay"]
+        self.assertEqual([e["instance_id"] for e in report["events"]
+                          if e["frame"] == 5081 and e["kind"] == "enemy_stun_hold"],
+                         ["w0-f5-a0-n1", "w0-f5-a6-n0", "w0-f4-a2-n0", "w0-f5-a7-n0"])
         branch, = mode["scenarios"]
         replay = branch["replay"]
         life = replay["enemy_lifecycle"]

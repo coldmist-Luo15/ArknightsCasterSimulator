@@ -37,6 +37,20 @@ def summon_tiles(battle, cells, options, disallowed, changes):
 
 class Servants:
     def __init__(self, battle):
+        self.load_model(battle)
+        self.block_volumes = {k: battle.world.scene.enemies[r["enemy_key"]]["attributes"]["blockVolume"]["m_value"]
+                              for k, r in battle.world.stats.items()}
+        self.disallowed = {(p["row"], p["col"]) for p in battle.world.scene.level["tilesDisallowToLocate"] or ()}
+        self.tile_changes = defaultdict(list)
+        self.tile_state = {}
+        for change in battle.request.get("tile_build_events", ()):
+            self.tile_changes[change["frame"]].append(change)
+        self.candidates = [dict(r, row=0, col=0, instance_uid=battle.world.births[k]["order"],
+                                motion_mode="FLY" if r.get("airborne") else "WALK",
+                                special_condition_passed=not r.get("block_free", False))
+                           for k, r in battle.world.stats.items()]
+
+    def load_model(self, battle):
         self.b = battle
         tables, card = battle.tables, battle.card
         self.token_id, = battle.ev["tokens"]
@@ -66,17 +80,6 @@ class Servants:
                           if c["script"] == "NecromancerQueueTileSelector" and "/TrySpawnToken/" in c["path"]}
         self.aura_extends = any(c["fields"]["_extendable"] for equip in battle.ev["equipment"].values()
                                 for c in equip["components"] if c["script"] == "AutoLoadBoxRange")
-        self.block_volumes = {k: battle.world.scene.enemies[r["enemy_key"]]["attributes"]["blockVolume"]["m_value"]
-                              for k, r in battle.world.stats.items()}
-        self.disallowed = {(p["row"], p["col"]) for p in battle.world.scene.level["tilesDisallowToLocate"] or ()}
-        self.tile_changes = defaultdict(list)
-        self.tile_state = {}
-        for change in battle.request.get("tile_build_events", ()):
-            self.tile_changes[change["frame"]].append(change)
-        self.candidates = [dict(r, row=0, col=0, instance_uid=battle.world.births[k]["order"],
-                                motion_mode="FLY" if r.get("airborne") else "WALK",
-                                special_condition_passed=not r.get("block_free", False))
-                           for k, r in battle.world.stats.items()]
 
     def skin(self, tables, prefab):
         cache = ("servant_skin", self.token_id)
@@ -115,21 +118,28 @@ class Servants:
             state = self.tile_state.setdefault(pos, dict(self.b.world.scene.tile(*pos)))
             state.update(event["changes"])
 
+    def available_tiles(self, opts):
+        return summon_tiles(self.b, self.b.owner_cells(), opts, self.disallowed, self.tile_state)
+
+    def enemy_tiles(self, frame, selector):
+        b = self.b
+        return {tile_of(p) for k, p in b.world.positions[frame].items() if b.alive(k)
+                and k in b.world.active[frame] and b.world.selectable(k, frame)
+                and k not in b.sleeping and selector["_targetMotion"] & (2 if b.world.stats[k].get("airborne") else 1)}
+
     def attempt(self, frame, preferred=None):
         b = self.b
         selector = self.selectors["S3" if b.cast and b.cast.get("s3_mode") else "Default"]
         opts = selector["_options"]
         candidates = []
         if len(self.live) < self.upgrade["max_token_cnt"]:
-            candidates = summon_tiles(b, b.owner_cells(), opts, self.disallowed, self.tile_state)
+            candidates = self.available_tiles(opts)
         if candidates:
             # NecromancerQueueTileSelector._DoFilter shuffles, moves tiles with
             # eligible enemies forward, then moves the valid queued tile to front.
             pool = candidates+[preferred] if preferred in candidates else candidates
             shuffled = b.rng.select_targets(pool, len(pool))
-            occupied = {tile_of(p) for k, p in b.world.positions[frame].items() if b.alive(k)
-                        and k in b.world.active[frame] and b.world.selectable(k, frame)
-                        and k not in b.sleeping and selector["_targetMotion"] & (2 if b.world.stats[k].get("airborne") else 1)}
+            occupied = self.enemy_tiles(frame, selector)
             pos = preferred if preferred in candidates else next((p for p in shuffled if p in occupied), shuffled[0])
             reason = "defeated_tile" if preferred == pos else "enemy_tile" if pos in occupied else "free_tile"
             b.log("servant_tile_selected", frame, preferred=preferred, available=candidates, position=pos, rule=reason,
@@ -183,27 +193,31 @@ class Servants:
         return t
 
     def attributes(self, t):
+        capacity, resistance = self.combat_stats(t)
+        uid = t["id"]
+        self.b.world.receiver.defenses[uid] = t["defense"]
+        self.b.world.receiver.resistances[uid] = resistance
+        self.b.blockers[uid].manager.capacity = capacity
+
+    def combat_stats(self, t, speed=None):
         b, base, lv = self.b, self.base, t["level"]
         def bonus(key):
             if t["dragon"]:
                 return self.dragon.get(key, 0) + lv*b.bb.get("attack@"+key, 0)
             return lv*self.upgrade.get(key, 0)
-        uid = t["id"]
         t["maximum"] = _raw_f32(base["maxHp"]*(1+bonus("max_hp")))
         t["atk"] = _raw_f32(base["atk"]*(1+bonus("atk")))
         t["defense"] = _raw_f32(base["def"]*(1+bonus("def")))
-        b.world.receiver.defenses[uid] = t["defense"]
-        b.world.receiver.resistances[uid] = _raw_f32(base["magicResistance"]+bonus("magic_resistance"))
         ability = self.attacks["Dragon" if t["dragon"] else "Default"]
         clip = ability["_animKey"]
         view = "Back" if t["placement"]["direction"] == "UP" else "Front"
         key_time, = self.bake[view]["bakedEvents"][clip]["eventTime"]
         base_time = _raw_f32(base["baseAttackTime"]) + _raw_f32(bonus("base_attack_time"))
-        period = attack_interval_raw(base_time, _raw_f32(base["attackSpeed"] + bonus("attack_speed")))
+        period = attack_interval_raw(base_time, _raw_f32((base["attackSpeed"] if speed is None else speed) + bonus("attack_speed")))
         timing, _ = baked_attack_timing(period, b.step, self.clips[view][clip], key_time, ability["_maxAnimScale"])
         t["hit_delay"], t["repeat_frames"] = timing.hit_delay, timing.repeat_frames(b.step)
         capacity = self.dragon["block_cnt"] + lv//3 if t["dragon"] else lv*self.upgrade["block_cnt"]
-        b.blockers[uid].manager.capacity = int(base["blockCnt"] + capacity)
+        return int(base["blockCnt"] + capacity), _raw_f32(base["magicResistance"]+bonus("magic_resistance"))
 
     def health(self, t, value):
         t["hp"] = min(t["maximum"], value)

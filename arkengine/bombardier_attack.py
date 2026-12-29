@@ -12,6 +12,13 @@ from .trace_motion import paracurve_reach_ticks
 from .volley_damage import _raw_f32
 
 
+def shell_contact(point, half_size, row, col, radius):
+    """实际落点的矩形与受击圆相交。地图坐标按 x 列、y 行读取。"""
+    dx = max(0,abs(col-point[0])-half_size[0])
+    dy = max(0,abs(row-point[1])-half_size[1])
+    return hypot(dx,dy)<=radius
+
+
 def _gun(tables, scene, enemy):
     cache = ("bombardier_gun", enemy, scene.stage["stageId"])
     if cache in tables._prefab_data:

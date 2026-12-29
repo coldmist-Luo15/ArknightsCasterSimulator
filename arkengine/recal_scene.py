@@ -10,6 +10,8 @@ from .opening_scene import OpeningScene, _enemy_rows
 
 
 STAGE_ID = "level_recalrune_01-03"
+ORIGINAL_H5 = "hard_05-01"
+H5_STAGES = frozenset((STAGE_ID, ORIGINAL_H5))
 DEVICE = "trap_006_antidr"
 ATTRIBUTE = {"atk":"atk", "max_hp":"maxHp", "def":"def", "magic_resistance":"magicResistance",
              "move_speed":"moveSpeed", "taunt_level":"tauntLevel"}
@@ -184,10 +186,16 @@ def load_recal_scene(tables, stage_id, rune_ids):
             for action in fragment["actions"]:
                 if action["hiddenGroup"] in rules.enabled_groups:
                     action["hiddenGroup"] = None
+    attach_device_card(tables, level, rules, buildable, device_buffs)
+    return OpeningScene(stage,level,enemies,[],{},{},tables.source,recal=rules)
+
+
+def attach_device_card(tables, level, rules, buildable, device_buffs):
+    """Read the map's card and operator level, then apply only that mode's modifiers."""
     unit = tables.device_table("excel/character_table.json")[DEVICE]
     preset, = level["predefines"]["tokenCards"]
     if preset["inst"]["characterKey"]!=DEVICE:
-        raise ValueError("全息 H5-1 的干扰装置预设已改变")
+        raise ValueError("H5-1 的干扰装置预设已改变")
     phase = unit["phases"][0]
     frames = phase["attributesKeyFrames"]
     panel = {k:base_integer_at_level(frames,preset["inst"]["level"],k)
@@ -198,5 +206,19 @@ def load_recal_scene(tables, stage_id, rune_ids):
     rules.token_cards[DEVICE] = dict(initial_count=preset["initialCnt"],panel=rules.prepare_panel(DEVICE,"TRAP",panel),
         slots=tables.placement(DEVICE)["_occupiedRemainingCharacterCnt"],buildable=buildable,
         skill=skill,range=tables.device_table("excel/range_table.json")[skill["rangeId"]],buffs=device_buffs)
-    scene = OpeningScene(stage,level,enemies,[],{},{},tables.source,recal=rules)
-    return scene
+
+
+
+def attach_original_h5_cards(scene, tables):
+    """The ordinary SUB stage has two reserve cards. No inventory is on the field at F0."""
+    group = scene.level["predefines"]
+    cards = group["tokenCards"]
+    if (len(cards) != 1 or group.get("characterCards") or group.get("characterInsts") or group.get("tokenInsts")
+            or any(cards[0].get(k) for k in ("hidden","overrideSkillBlackboard","overrideTalents","masterInfos",
+                                              "tmplId","uniEquipIds","alias"))
+            or cards[0]["inst"]["phase"] != "PHASE_0" or cards[0]["initialCnt"] != 2):
+        raise ValueError("普通 H5-1 的初始卡片或在场单位已改变")
+    # Shared operator/device runtime. No seasonal selection, stats, groups or cost drain.
+    rules = RecalRules(0, (), enemy_buffs={k: {} for k in scene.enemies})
+    attach_device_card(tables, scene.level, rules, ("RANGED",), {})
+    scene.recal = rules

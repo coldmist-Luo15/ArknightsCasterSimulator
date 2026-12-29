@@ -177,11 +177,15 @@ class EnemyElements:
         hp_loss = getattr(self, "ordinary_hp_loss", None)
         if hp_loss:
             damage = hp_loss(frame, damage_type, damage)
+        if frame < getattr(self,"protected_until",0):
+            damage = 0
         if damage!=hit.damage_raw:
             remaining=self.hp-damage
             self.hp=remaining if remaining>=HP_EPSILON else 0
         else:
             self.hp=hit.hp_after_raw
+        if self.hp<=HP_EPSILON and getattr(self,"on_lethal",None):
+            self.on_lethal(frame)
         row = dict(kind="ordinary_hit",frame=frame,source=source,damage_type=damage_type,
                    attack_q32=attack_q32,damage_q32=damage,hp_after_q32=self.hp)
         if damage!=hit.damage_raw:
@@ -212,9 +216,13 @@ class EnemyElements:
         self._source_calculate_damage(source_card)
         hit = ordinary_arts_hit(attack_raw=amount,resistance_raw=self.elemental_resistance,hp_raw=self.hp)
         damage = mul(hit.damage_raw,_raw(output_scale_q32))
+        if frame < getattr(self,"protected_until",0):
+            damage = 0
         self.hp = max(0,self.hp-damage)
         if self.hp<HP_EPSILON:
             self.hp = 0
+        if self.hp<=HP_EPSILON and getattr(self,"on_lethal",None):
+            self.on_lethal(frame)
         row = dict(frame=frame,kind="elemental_hp",source=source,base_q32=amount,
                    damage_q32=damage,hp_after_q32=self.hp)
         self.events.append(row)
@@ -277,10 +285,15 @@ class EnemyElements:
         if self.hp<=HP_EPSILON:
             self.events.append(dict(frame=frame,kind="arts_hit_skipped",reason="dead"))
             return None
+        if frame < getattr(self,"protected_until",0):
+            self.events.append(dict(frame=frame,kind="arts_hit_skipped",reason="invincible"))
+            return None
         attack = _raw(attack_q32)
         self._source_calculate_damage(card)
         hit = self._arts_hit(attack,effective_arts_resistance_q32,ONE,resistance_scale_q32)
         self.hp = hit.hp_after_raw
+        if self.hp<=HP_EPSILON and getattr(self,"on_lethal",None):
+            self.on_lethal(frame)
         row=dict(frame=frame,kind="arts_hp",damage_q32=hit.damage_raw,hp_after_q32=self.hp)
         if source is not None:
             row["source"]=source

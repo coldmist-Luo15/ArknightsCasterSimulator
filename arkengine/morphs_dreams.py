@@ -21,6 +21,31 @@ def innate_dream_resistance(tables, enemy, prefab):
     return sleep, nightmare, block_free
 
 
+def nightmare_burst_profile(templates):
+    """Resolve the short-lived pending buff separately from the six-second control."""
+    listener_key = "morphs_s_2[nightmare_listener]"
+    incoming = templates["nightmare"]["eventToActions"]
+    chain = [a["$type"].split("+")[-1].split(",")[0] for a in incoming["ON_TAKE_DAMAGE"]]
+    cleanup, = incoming["ON_BUFF_BEFORE_FINISH"]
+    if (chain[-2:] != ["TriggerNightmareWake", "FinishBuff"]
+            or "+FinishAllBuffsWithCertainAbnormalCombo," not in cleanup["$type"]
+            or cleanup["_abnormalCombo"] != "SLEEPING"):
+        raise ValueError("噩梦唤醒与清理睡眠的顺序已改变")
+    events = templates[listener_key]["eventToActions"]
+    short, = (a["_buff"] for a in events["ON_NIGHTMARE_WAKE"] if "_buff" in a)
+    finish, = templates[short["templateKey"]]["eventToActions"]["ON_BUFF_FINISH"]
+    gate, aoe = events["ON_BUFF_FINISH"][:2]
+    if (short["lifeTimeType"] != "LIMITED" or finish["_buffKey"] != listener_key
+            or "+FinishBuffsById," not in finish["$type"]
+            or (gate["_blackboardKey"], gate["_condType"], gate["_valueToCompare"]) != ("wake_pending", "GT", 0)
+            or "+AOEDamage," not in aoe["$type"] or not aoe["_useRadius"]):
+        raise ValueError("噩梦有限时状态或伤害监听不符")
+    seconds, = (p["value"] for p in short["blackboard"] if p["key"] == short["durationKey"])
+    if seconds <= 0:
+        raise ValueError("噩梦伤害延迟应为正")
+    return seconds, aoe["_radius"]
+
+
 class Dreams:
     def __init__(self, battle):
         self.b = battle
@@ -29,8 +54,8 @@ class Dreams:
         self.ratio = _raw_f32(params["nightmare_wake_hp_ratio"])
         self.duration = params[buff["durationKey"]]
         templates = battle.tables.read("battle/buff_template_data.json")
-        nodes = templates["morphs_s_2[nightmare_listener]"]["eventToActions"]["ON_BUFF_FINISH"]
-        self.radius = next(n["_radius"] for n in nodes if "_radius" in n)
+        delay, self.radius = nightmare_burst_profile(templates)
+        self.burst_delay = battle.ticks(delay)
         aura = next(c for c in battle.ev["character"]["components"]
                     if c["path"] == "Modes/S2/Body/GeneralAbilities/Ability0" and c["script"] == "GlobalAuraAbility")
         self.interval = battle.ticks(aura["fields"]["_buffs"][0]["triggerInterval"])
@@ -86,7 +111,7 @@ class Dreams:
             return 0
         return ONE
 
-    def sleep(self, frame, key, end, *, source):
+    def sleep(self, frame, key, end, *, source, record=True):
         b = self.b
         flags = b.world.wave.flags.at(key, frame)
         if key in self.immune or "SLEEP_IMMUNE" in flags or key in self.active or not b.alive(key):
@@ -98,7 +123,8 @@ class Dreams:
         if b.world.incoming and key in b.world.incoming.enemies:
             receiver = b.world.incoming.enemies[key]
             receiver.update(shot=None, sleep_until=self.asleep[key]-1)
-        b.log("morphs_sleep", frame, target=key, until=self.asleep[key], source=source)
+        if record:
+            b.log("morphs_sleep", frame, target=key, until=self.asleep[key], source=source)
 
     def clear(self, frame, key, reason):
         self.asleep.pop(key, None)
@@ -108,12 +134,16 @@ class Dreams:
         if inc and key in inc.enemies:
             inc.enemies[key].pop("sleep_until", None)
         if dream:
+            # V080 ON_BUFF_BEFORE_FINISH ends every remaining SLEEPING-combo buff.
+            if hasattr(self.b, "end_sleep_buffs"):
+                self.b.end_sleep_buffs(frame, key, reason)
             self.b.log("nightmare_end", frame, target=key, reason=reason, accumulated_q32=dream["damage"])
         return dream
 
     def advance(self, frame):
         b = self.b
-        for key in tuple(self.sleeping):
+        # The underlying sleep buff can outlive its effective status. Nightmare grants sleep immunity.
+        for key in tuple(self.asleep):
             end = self.active[key]["end"] if key in self.active else self.asleep[key]
             if not b.alive(key) or frame >= end:
                 self.clear(frame, key, "expired" if b.alive(key) else "target_left")
@@ -143,6 +173,7 @@ class Dreams:
             end = frame + b.ticks(self.duration * b.resistance(key, frame))
             cap = mul(_raw_f32(b.world.stats[key]["hp"]), self.ratio)
             self.active[key] = dict(end=end, damage=0, cap=cap, power=b.power(), generation=b.generation)
+            self.sleeping.discard(key)
             if b.world.incoming and key in b.world.incoming.enemies:
                 b.world.incoming.enemies[key]["sleep_until"] = end-1
             b.kaltons.enqueue(frame, "nightmare", preferred=tile_of(pos), outside=True)
@@ -156,7 +187,7 @@ class Dreams:
         if dream["damage"] >= dream["cap"]:
             pos = b.world.positions[frame].get(key) or b.world.positions[frame-1][key]
             self.clear(frame, key, "damage_threshold")
-            self.bursts[frame+1].append((key, pos, dream))
+            self.bursts[frame+self.burst_delay].append((key, pos, dream))
 
     def burst(self, frame):
         b = self.b

@@ -36,6 +36,7 @@ class Settings:
     primary: str | None = None
     key_enemies: tuple = ()
     inputs: bool = False
+    manual_receipts: bool = False  # 只保留当帧回执，不建立全轴就绪观察器
     digest: bool = False
     shadow_pruners: dict = field(default_factory=dict)
     max_rem_hp: float = .25
@@ -285,12 +286,23 @@ def failure_metrics(result, battle, key_enemies):
     return leaks, sum(ratios)/len(ratios) if ratios else None
 
 
-def run_seed(request, pair, settings, plan, *, capture=False, tables=None):
+def missing_stage_rules(stage, rules, selected):
+    """主图未点指标时不强求词条事件。只要选过指标，就必须有对应的正式回执。"""
+    native = {"crisis_v2_04-01": ("arclight_native_wave_gravity_and_hostiles", "arclight_contract"),
+              "crisis_v2_05-01": ("dimo_native_waves_and_print", "dimo_contract")}
+    if stage not in native:
+        return []
+    wave, contract = native[stage]
+    return [k for k in ([wave, contract] if selected else [wave]) if k not in rules]
+
+
+def run_seed(request, pair, settings, plan, *, capture=False, tables=None, inspect_result=None,
+             monitor_factory=Monitor):
     tables = tables or tables_for(request)
     tables.begin_scene()
     scene = dict(request, battle_random_seed=pair[0], map_random_seed=pair[1])
-    monitor = Monitor(settings, plan, capture)
-    with battle_observer.set(monitor), trace_manual_inputs.set(settings.inputs):
+    monitor = monitor_factory(settings, plan, capture)
+    with battle_observer.set(monitor), trace_manual_inputs.set(settings.inputs or settings.manual_receipts):
         try:
             result = run_caster_stage(tables, scene)
         except _Pruned:
@@ -311,8 +323,12 @@ def run_seed(request, pair, settings, plan, *, capture=False, tables=None):
                applied_rules=[a["rule"] for a in scope["applied_rules"]], scope_status=scope["status"])
     if row["outcome"] in ("win", "loss"):
         critical_fallback = "base_receiver_and_route_without_special_enemy_actions" in row["applied_rules"]
-        if (row["combat_unresolved"] or row["support_only"] or critical_fallback or scope["status"] == "scenario_inputs" or
-                request["stage_id"]=="crisis_v2_04-01" and scope["status"]!="observed" or
+        selected = any(request.get(k) for k in ("crisis_rune_ids", "contract_ids", "rune_ids"))
+        missing = missing_stage_rules(request["stage_id"], row["applied_rules"], selected)
+        if missing:
+            row["missing_rules"] = missing
+        if (row["combat_unresolved"] or row["support_only"] or critical_fallback or missing or scope["status"] == "scenario_inputs" or
+                request["stage_id"] in ("crisis_v2_04-01", "crisis_v2_05-01") and scope["status"]!="observed" or
                 row["outcome"] == "win" and scope["status"] != "observed"):
             row.update(projected_outcome=row["outcome"], outcome="unsettled",
                        reason="formal_combat_scope_unverified")
@@ -334,4 +350,6 @@ def run_seed(request, pair, settings, plan, *, capture=False, tables=None):
     row.update(leaks=leaks, key_enemy_hp_ratio=ratio)
     row["final_remaining_hp_ratio"] = (final_remaining_effective_hp(monitor.battle)
         if monitor.battle is not None and row["outcome"] in ("win", "loss") else None)
+    if inspect_result is not None:
+        inspect_result(row, result, monitor.battle, scope)
     return row, monitor.samples

@@ -14,7 +14,7 @@ from .mystic_damage import delta_projectile_impact, delta_projectile_profile
 from .mystic_projectiles import ordinary_projectiles_for_releases
 from .mystic_storage import ENEMY_LEVEL_BITS, redistribute_charges, spend_on_target
 from .skill_recovery import READY_EPSILON, RecoveryTimer, _divide
-from .volley_damage import _position_samples, _raw_f32, _talent_at_hit, first_volley_damage
+from .volley_damage import PositionIndex, _position_samples, _raw_f32, _talent_at_hit, first_volley_damage
 
 
 def impact_mode_changes(switch):
@@ -502,6 +502,8 @@ def mode_replay(tables, scene, card, placement, switch, cycle, sp, damage, event
     scenarios = []
     profile = cycle["profile"]
     first_frame = sp["deployment_frame"] + 1
+    # 每次重排重新建立索引。这里只复用原有移动事件，不复用伤害、存亡、选靶或弹道结论。
+    positions = PositionIndex(history)
     volleys = {}
     live_delta = damage is not None and selected_branch(tables,card)=="msc-d"
     lin_impacts = {}
@@ -575,7 +577,7 @@ def mode_replay(tables, scene, card, placement, switch, cycle, sp, damage, event
                         row["vent_hits_before_first_impact"] = [dict(frame=e["frame"], instance_id=e["instance_id"],
                             alias=e.get("alias"), first_impact=first_impact) for e in scheduled]
                 hp = first_volley_damage(tables, scene, card, spawned, projected, end,
-                                         history=history, dead_by=dead_by, finished_by=finished_at_exit, receiver_hp_bounds=upper,
+                                         history=positions, dead_by=dead_by, finished_by=finished_at_exit, receiver_hp_bounds=upper,
                                          receiver_hp_floors=floors, source_mode_by_impact_frame=impact_mode_changes(switch),
                                          base_resistance_through=base_resistance_through, aura=aura, energy_timeline=device_hit)
                 row["damage"] = hp
@@ -623,7 +625,7 @@ def mode_replay(tables, scene, card, placement, switch, cycle, sp, damage, event
                     last_facing[0]<tick<=cast["start"] for tick,_ in changes):
                 prior_face,prior_sign=last_facing[2:]
             flight=ordinary_projectiles_for_releases(tables,scene,placement,profile,
-                [(target,frame,normal_count,anim_time)],spawned,history,end,mode=mode,
+                [(target,frame,normal_count,anim_time)],spawned,positions,end,mode=mode,
                 extra_count=extra_count,round_position=round_position,
                 cast_starts={(target,frame):[cast["start"]]} if mode=="S3" else None,
                 previous_face=prior_face,previous_sign=prior_sign)

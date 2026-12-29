@@ -12,8 +12,10 @@ DIMS = ("战略", "技巧", "调遣", "应变", "洞察", "筹划")
 
 def import_tree(raw, widget):
     data = raw["data"]
-    if data["mapId"] != "crisis_v2_04-01":
-        raise ValueError("输入必须是弧光主图")
+    stage = data["mapId"]
+    sizes = {"crisis_v2_04-01": (62, 7), "crisis_v2_05-01": (64, 8)}
+    if stage not in sizes:
+        raise ValueError("输入必须是弧光或涤墨主图")
     blocks = re.split(r'(?=<div style="position:absolute;left:)', unquote(widget))
     numbered = []
     for block in blocks:
@@ -34,6 +36,9 @@ def import_tree(raw, widget):
             block, = (b for xx, yy, b in numbered if abs(x-xx)<=1 and abs(y-yy)<=1 and "评分图标_" in b)
             dim = re.search(r'评分图标_(.+?)\.png"[^>]+/>\s*(\d+)&nbsp;', block)
             icon = re.search(r"background-image:url\([^)]*/([^/)]+)\.png\)", block)[1].lower()
+            # 涤墨 PRTS 406600 的重装落地晕眩使用了不带等级后缀的同名图标。
+            if (stage, row["id"], icon) == ("crisis_v2_05-01", "node_40", "g_char_deploy_stun"):
+                icon += "_1"
             if (not dim or int(dim[2])!=rune["score"] or dim[1] not in DIMS
                     or rune["runeName"] not in block or icon.removesuffix("_ver2") != rune["runeIcon"]):
                 raise ValueError(f"节点 {node['id']} 的交叉核对失败")
@@ -60,7 +65,8 @@ def import_tree(raw, widget):
         packs.append(dict(id=row["id"], name=name, bonus=row["rewardScore"],
                           dimension=DIMS[int(dim[1])] if dim else None, daily=row["isDaily"]))
     roads = [[r["startId"], r["endId"]] for r in data["roads"]]
-    if Counter(n["type"] for n in nodes) != dict(NORMAL=62, START=7, KEYPOINT=3, TREASURE=3):
+    normal, starts = sizes[stage]
+    if Counter(n["type"] for n in nodes) != dict(NORMAL=normal, START=starts, KEYPOINT=3, TREASURE=3):
         raise ValueError("主图结构改变，需复核")
     return dict(stage=data["mapId"], dimensions=list(DIMS), packs=packs, nodes=nodes, roads=roads)
 

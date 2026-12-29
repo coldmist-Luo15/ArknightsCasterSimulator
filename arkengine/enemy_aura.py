@@ -50,7 +50,18 @@ class ResistanceAura:
         self.finish_on_hp_zero = frozenset(finish_on_hp_zero)
         self.frames, self.positions = defaultdict(list), defaultdict(list)
         self.first_move = {}
-        for frame, events in sorted(history.items()):
+        self.through = -1
+        self._append(sorted(history.items()))
+
+    def extend_to(self, history, frame):
+        """只读截至命中帧已确定的移动轨迹，避免计入会被减速改写的后续位置。"""
+        if frame < self.through:
+            raise ValueError("光环轨迹不能回退")
+        self._append((f, history.get(f, ())) for f in range(self.through + 1, frame + 1))
+
+    def _append(self, rows):
+        for frame, events in rows:
+            self.through = frame
             for kind, row in events:
                 if kind in ("free_motion_sample","post_wait_motion_sample","exit_motion_sample"):
                     pos = row["row"],row["col"]

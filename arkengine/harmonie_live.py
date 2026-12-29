@@ -12,7 +12,43 @@ from .stage_channel import object_position_frame
 from .volley_damage import _raw_f32
 
 
-class HarmonieBattle(RangedOperatorBattle):
+class WaterAura:
+    """Separate ground contact from periodically attaching damage to a selectable target."""
+
+    def water(self,frame,rows):
+        for key in tuple(self.wet-rows.keys()):
+            self.wet.remove(key)
+            self.dots.pop(key,None)
+        for key,row in rows.items():
+            contact=(frame>self.attach and frame>row["birth_frame"] and not row.get("airborne",False)
+                     and circle_in_range(*row["position"],row["radius"],self.cells,box_query=True))
+            if key in self.wet and key not in self.dots and row["targetable"] and (frame-self.attach-1)%10==0:
+                first=self.visible_dot_tick(key,frame)
+                self.attach_dot(key,first)
+                self.log("water_damage_attached",frame,target=key,first_target_tick=first)
+            if key in self.dots:
+                first,timer=self.dots[key]
+                if frame>=first and timer.advance(self.step):
+                    self.damage(frame,key,_raw_f32(self.bb["damage_value"]),"water_damage")
+            if contact and key not in self.wet and self.alive(key):
+                self.wet.add(key)
+                self.control(key,frame,self.bb["move_speed"])
+                if row["targetable"]:
+                    self.attach_dot(key,frame+1)
+                self.log("water_enter",frame,target=key,position=row["position"],blocked=row["blocked"],
+                         primary_eligible=(row["blocked"] or row["is_blocking"]) and row["targetable"],speed_delta=self.bb["move_speed"],stored=self.attacks.stored)
+            elif not contact and key in self.wet:
+                self.wet.remove(key)
+                self.dots.pop(key,None)
+                self.log("water_exit",frame,target=key,position=row["position"])
+
+    def attach_dot(self,key,first):
+        timer=RecoveryTimer(_raw_f32(self.pulse))
+        timer.remaining=0
+        self.dots[key]=(first,timer)
+
+
+class HarmonieBattle(WaterAura,RangedOperatorBattle):
     uid=HAMONI
 
     def __init__(self,tables,request,releases):
@@ -117,39 +153,10 @@ class HarmonieBattle(RangedOperatorBattle):
         self.log(kind,frame,target=key,damage_q32=hit["damage_q32"],hp_q32=state.hp,hp_after_q32=state.hp,
                  position=self.world.positions[frame][key],**details)
 
-    def water(self,frame,rows):
-        for key in tuple(self.wet-rows.keys()):
-            self.wet.remove(key)
-            self.dots.pop(key,None)
-        for key,row in rows.items():
-            contact=(frame>self.attach and frame>self.world.births[key]["frame"] and not row.get("airborne",False)
-                     and circle_in_range(*row["position"],self.radii[key],self.cells,box_query=True))
-            if key in self.wet and key not in self.dots and row["targetable"] and (frame-self.attach-1)%10==0:
-                tick=object_position_frame(self.world.births[key],frame,self.world.positions,self.world.active,key,
-                                           observer_born=self.generation,observer_phase="INPUT")
-                first=frame+int(tick==frame)
-                self.attach_dot(key,first)
-                self.log("water_damage_attached",frame,target=key,first_target_tick=first)
-            if key in self.dots:
-                first,timer=self.dots[key]
-                if frame>=first and timer.advance(self.step):
-                    self.damage(frame,key,_raw_f32(self.bb["damage_value"]),"water_damage")
-            if contact and key not in self.wet and self.alive(key):
-                self.wet.add(key)
-                self.control(key,frame,self.bb["move_speed"])
-                if row["targetable"]:
-                    self.attach_dot(key,frame+1)
-                self.log("water_enter",frame,target=key,position=row["position"],blocked=row["blocked"],
-                         primary_eligible=(row["blocked"] or row["is_blocking"]) and row["targetable"],speed_delta=self.bb["move_speed"],stored=self.attacks.stored)
-            elif not contact and key in self.wet:
-                self.wet.remove(key)
-                self.dots.pop(key,None)
-                self.log("water_exit",frame,target=key,position=row["position"])
-
-    def attach_dot(self,key,first):
-        timer=RecoveryTimer(_raw_f32(self.pulse))
-        timer.remaining=0
-        self.dots[key]=(first,timer)
+    def visible_dot_tick(self,key,frame):
+        tick=object_position_frame(self.world.births[key],frame,self.world.positions,self.world.active,key,
+                                   observer_born=self.generation,observer_phase="INPUT")
+        return frame+int(tick==frame)
 
     def tick(self,frame):
         if not self.attacks:
@@ -162,6 +169,7 @@ class HarmonieBattle(RangedOperatorBattle):
             if row:
                 flags=self.world.wave.flags.at(key,frame) if self.world.wave.flags else ()
                 row.update(position=(row["row"],row["col"]),radius=self.radii[key],blocked=key in self.held,
+                           birth_frame=self.world.births[key]["frame"],
                            is_blocking=row.get("is_blocking",False) or "BLOCKING" in flags,
                            targetable=self.world.selectable(key,frame) and frame>self.hidden.get(key,-1))
                 rows[key]=row

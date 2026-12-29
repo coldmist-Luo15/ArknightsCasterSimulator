@@ -8,11 +8,90 @@ sys.path.insert(0, str(ROOT))
 from arkengine.device_timeline import _lin_sp_interval, channel_offsets, lin_joint_sp, vent_timeline
 from arkengine.blacksteel_threats import _bombardier_target, _gunner_route, _trigger_frames, _within_steal_radius
 from arkengine.bombardier_attack import first_shot, shell_attack
+from arkengine.enemy_aura import ResistanceAura
 from arkengine.enemy_resistance import overload_resistance_bounds
 from arkengine.fixed import ONE
 from arkengine.health_bounds import HealthBounds
 from arkengine.lin_interactions import LIN
+from arkengine.mystic_projectiles import _receiver_positions
 from arkengine.opening_scene import PinnedTables, load_opening_scene
+from arkengine.volley_damage import PositionCursor, PositionIndex, _position_samples
+
+
+class VentHistoryTests(unittest.TestCase):
+    def test_projectile_track_and_splash_share_only_one_final_history(self):
+        history = {1:[("free_motion_sample", dict(instance_id="a", row=1, col=2, active_ticks=1))],
+                   4:[("checkpoint_begin", dict(instance_id="a", disappeared=True, position=dict(row=1, col=3)))],
+                   6:[("post_wait_motion_sample", dict(instance_id="a", row=3, col=2, active_ticks=1))],
+                   8:[("route_end_in_range", dict(instance_id="a"))]}
+        index = PositionIndex(history)
+        reference = _receiver_positions("a", history, 1, 9)
+        track = _receiver_positions("a", index, 1, 9)
+        self.assertEqual(track[3], (1,2))
+        self.assertEqual(index.cursor.through, 3)
+        for frame in (0, 1, 3, 5, 9, 7, 6, 4, 11):
+            self.assertEqual(track.get(frame), reference.get(frame))
+        active, hidden = {}, {}
+        frames = {2,4,7,8}
+        points = _position_samples(index, frames, active, hidden)
+        expect_active, expect_hidden = {}, {}
+        self.assertEqual(points, _position_samples(history, frames, expect_active, expect_hidden))
+        self.assertEqual((active, hidden), (expect_active, expect_hidden))
+        points[2].clear()
+        hidden[4].clear()
+        active[7].clear()
+        self.assertEqual(track[2], (1,2))
+        self.assertEqual(index.at(4)[2], {"a":(1,3)})
+        self.assertEqual(index.at(7)[1], {"a"})
+        self.assertEqual(_position_samples(PositionIndex({}), {2}), {2:{}})
+
+    def test_adjacent_refresh_reads_only_the_new_trajectory(self):
+        def step(x):
+            return "free_motion_sample", dict(instance_id="a", row=1, col=x, active_ticks=1)
+
+        history = {0:[step(0)], 1:[step(1)], 2:[step(2)]}
+        cursor = PositionCursor(history)
+        active, hidden = {}, {}
+        first = cursor.sample({0,1}, active, hidden)
+        self.assertEqual(first[1]["a"], (1,1))
+        history[2] = [step(1.5)]
+        history[3] = [("checkpoint_begin", dict(instance_id="a", disappeared=True, position=dict(row=1, col=2)))]
+        history[4] = [step(3)]
+        history[5] = [("route_end_in_range", dict(instance_id="a"))]
+        self.assertEqual(cursor.sample({1,2}, active, hidden), {1:{"a":(1,1)}, 2:{"a":(1,1.5)}})
+        later = cursor.sample({3,4,5}, active, hidden)
+        self.assertEqual(later, {3:{"a":None}, 4:{"a":(1,3)}, 5:{}})
+        self.assertEqual((hidden[3], hidden[4], active[3], active[4], active[5]),
+                         ({"a":(1,2)}, {}, set(), {"a"}, set()))
+        self.assertEqual(cursor.ended, {"a"})
+        self.assertEqual(_position_samples(history, {3,4,5}), later)
+        with self.assertRaises(ValueError):
+            cursor.sample({4})
+
+    def test_aura_extension_matches_rebuilding_on_corrected_positions(self):
+        spawned = {k:dict(enemy=k, spawn_frame=0) for k in ("caster", "target")}
+
+        def aura(data):
+            return ResistanceAura(spawned, data, ["caster"], {"target":0.2}, 2.5, 30)
+
+        def step(k, x):
+            return "free_motion_sample", dict(instance_id=k, row=1, col=x, active_ticks=1)
+
+        history = {0:[step("caster", 0), step("target", 2)], 2:[step("target", 5)]}
+        trace = aura({})
+        trace.extend_to(history, 1)
+        history[2] = [step("target", 2.1)]
+        history[4] = [("route_end_in_range", dict(instance_id="caster"))]
+        history[7] = [("range_motion_unresolved", dict(instance_id="target"))]
+        full = aura(history)
+        for f in (2,3,4,5,6,7):
+            trace.extend_to(history, f)
+            self.assertEqual(trace.bonus_bounds("target", f), full.bonus_bounds("target", f))
+        self.assertEqual(trace.bonus_bounds("target", 3), (30,30))
+        self.assertEqual(trace.bonus_bounds("target", 6), (0,0))
+        self.assertIsNone(trace.position("target", 7))
+        with self.assertRaises(ValueError):
+            trace.extend_to(history, 2)
 
 
 class VentTests(unittest.TestCase):

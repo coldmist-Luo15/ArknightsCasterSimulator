@@ -4,6 +4,9 @@ from math import dist
 from .baked_mount import single
 
 from .caster_catalog import AMIYA, HAZE, IRIS, PURGATORY, resolve_caster_loadout
+from .eyja_aura import EYJA
+from .eyja_squad import SquadEyja
+from .fixed import ONE, mul
 from .input_readiness import stage_readiness
 from .iris_haze_stage import Haze, Iris
 from .purgatory_amiya_stage import Amiya, Purgatory
@@ -11,30 +14,35 @@ from .ranged_operator_battle import RangedOperatorBattle
 from .volley_damage import _raw_f32
 
 
-ACTORS = {IRIS: Iris, HAZE: Haze, PURGATORY: Purgatory, AMIYA: Amiya}
+ACTORS = {IRIS: Iris, HAZE: Haze, PURGATORY: Purgatory, AMIYA: Amiya, EYJA: SquadEyja}
 
 
-class OrdinaryCasterSquad(RangedOperatorBattle):
-    def __init__(self, tables, request, releases):
-        picks = {p["operator_id"]: p for p in request["squad"] if p["operator_id"] in ACTORS}
-        self.uid = next((a["operator_id"] for a in request["actions"] if a["operator_id"] in picks
-                         and a.get("kind", "deploy") == "deploy"), next(iter(picks)))
-        super().__init__(tables, request, releases)
+class CompanionCasters:
+    """Actor scheduling shared by ordinary teams and Morpheus with active allies."""
+
+    def start_actors(self, picks):
+        tables = self.tables
+        self.waking = []
         self.actors = {}
         for uid, pick in picks.items():
             params = {k: pick[k] for k in ("skill", "module", "module_level", "skill_level", "elite", "level", "potential")}
             card = self.card if uid == self.uid else resolve_caster_loadout(tables, uid, **params)
             self.actors[uid] = ACTORS[uid](self, card)
         self.action_operators.update(picks)
-        self.world.sleeping = set()
-        self.external_sleep = defaultdict(list)
-        self.external_until = {}
-        for span in request.get("enemy_target_flags", ()):
-            if span["flag"] == "SLEEPING":
-                key = span["target"]
-                first = max(self.world.births[key]["frame"], span["start_frame"])
-                if first <= span["end_frame"]:
-                    self.external_sleep[first].append((key, span["end_frame"]+1))
+
+    @property
+    def flame_bonus(self):
+        actor = self.actors.get(EYJA)
+        return actor.core.flame.bonus("CASTER", owner_on_field=EYJA in self.orders.placed) if actor else 0
+
+    def ally_magic(self, hit, key, attack, res):
+        if EYJA in self.actors:
+            profession = hit.get("profession")
+            if profession is None and (uid := hit.get("operator_id")):
+                profession = self.tables.read("excel/character_table.json").get(uid, {}).get("profession")
+            if profession == "CASTER":
+                attack = mul(attack, ONE + self.flame_bonus)
+        return attack, res
 
     def cancel_pending(self, uid):
         self.pending[:] = [s for s in self.pending if s["source"] != uid]
@@ -42,19 +50,15 @@ class OrdinaryCasterSquad(RangedOperatorBattle):
     def external_sp_gauge(self, frame, uid):
         actor = self.actors.get(uid)
         if actor and actor.generation is not None:
-            return actor.sp, frame < actor.recover
+            return actor.sp, frame != actor.generation and frame < actor.recover
         return super().external_sp_gauge(frame, uid)
 
     def owns_sp_gauge(self, uid):
-        return uid in self.actors
+        return uid in self.actors or super().owns_sp_gauge(uid)
 
     def leave_actor(self, uid):
         self.cancel_pending(uid)
-        self.actors[uid].generation = None
-
-    def clear_owner(self):
-        self.leave_actor(self.uid)
-        self.generation = None
+        self.actors[uid].leave()
 
     def sync_cards(self, frame):
         super().sync_cards(frame)
@@ -75,7 +79,7 @@ class OrdinaryCasterSquad(RangedOperatorBattle):
         self.before_coroutines = []
         for action in super().actions_for_frame(frame):
             phase = action.get("phase")
-            if action.get("kind") != "skill" or phase not in ("input", "before_coroutines"):
+            if action["operator_id"] not in self.actors or action.get("kind") != "skill" or phase not in ("input", "before_coroutines"):
                 remaining.append(action)
             elif phase == "input":
                 self.player_action(frame, action)
@@ -85,8 +89,10 @@ class OrdinaryCasterSquad(RangedOperatorBattle):
 
     def player_action(self, frame, action):
         uid = action["operator_id"]
+        if uid not in self.actors:
+            return super().player_action(frame, action)
         actor = self.actors[uid]
-        if actor.generation is None:
+        if actor.generation is None or self.reject_stunned(frame,action):
             return
         if action.get("kind") == "skill":
             trace = stage_readiness.get()
@@ -106,38 +112,6 @@ class OrdinaryCasterSquad(RangedOperatorBattle):
                 if self.world.incoming:
                     self.world.incoming.withdraw(uid)
                 self.log("withdraw", frame, operator_id=uid)
-
-    def sleep(self, frame, key, end):
-        self.world.sleeping.add(key)
-        if key in self.world.positions[frame]:
-            self.control(key, frame)
-        if self.world.incoming and key in self.world.incoming.enemies:
-            receiver = self.world.incoming.enemies[key]
-            receiver.update(shot=None, sleep_until=max(receiver.get("sleep_until",-1), end-1))
-
-    def advance_sleep(self, frame):
-        iris = self.actors.get(IRIS)
-        for key, end in self.external_sleep.get(frame, ()):
-            self.external_until[key] = max(end, self.external_until.get(key, 0))
-            self.sleep(frame, key, self.external_until[key])
-        self.waking = []
-        for key in sorted(self.world.sleeping, key=lambda k: self.world.births[k]["order"]):
-            if iris and key in iris.dreams:
-                end, generation = iris.dreams[key]
-                if frame >= end or not self.alive(key):
-                    del iris.dreams[key]
-                    if self.alive(key):
-                        self.waking.append((key, generation))
-            if (not iris or key not in iris.dreams) and frame >= self.external_until.get(key, 0):
-                self.world.sleeping.remove(key)
-                if self.alive(key):
-                    self.log("sleep_end", frame, target=key)
-
-    def movement(self, key, frame):
-        return key in self.world.sleeping, False, 0
-
-    def unblockable(self, key, frame):
-        return key in self.world.sleeping
 
     def release_pending(self, frame, shot):
         if shot["source"] == PURGATORY:
@@ -185,32 +159,94 @@ class OrdinaryCasterSquad(RangedOperatorBattle):
         self.log(kind, frame, source=uid, target=key, attack_q32=attack, damage_type=damage_type,
                  damage_q32=hit["damage_q32"], hp_after_q32=state.hp,
                  **({"effective_res_q32":effective} if damage_type=="arts" else {}), **data)
+        if hit["damage_q32"] and hasattr(self, "after_ally_damage"):
+            self.after_ally_damage(frame, key, hit["damage_q32"])
         return hit
 
     def impact(self, frame, row, shot):
         if row["id"] not in self.world.sleeping:
             self.actors[shot["source"]].hit(frame, row["id"], shot)
 
-    def tick(self, frame):
+    def wake_iris(self, frame):
         # All expiring buffs have detached. Sample each collision after controlled routes have advanced.
-        if self.waking and IRIS in self.orders.placed:
+        pending, self.waking = self.waking, []
+        if pending and IRIS in self.orders.placed:
             iris = self.actors[IRIS]
-            centers = {key:self.world.positions[frame][key] for key, gen in self.waking
+            centers = {key:self.world.positions[frame][key] for key, gen in pending
                        if iris.generation == gen and key in self.world.active[frame] and self.alive(key)}
             for key in sorted(centers, key=lambda k:self.world.births[k]["order"]):
                 if len(centers) > 1:
                     self.world.note_mount(key, frame, "simultaneous_sleep_expiry_before_iris_burst_contacts")
                 iris.wake(frame, key, centers[key])
+
+    def tick(self, frame):
+        self.wake_iris(frame)
+        super().tick(frame)
         for uid, actor in self.actors.items():
             if actor.generation is not None and uid not in self.orders.placed:
                 self.leave_actor(uid)
-            if actor.generation is None or frame <= actor.generation:
+            if actor.generation == frame:
                 continue
-            actor.sp.advance(self.step, stopped=frame < actor.recover)
-            actor.tick(frame)
+            actor.advance(frame)
+            if actor.generation is None:
+                continue
             trace = stage_readiness.get()
             if trace and uid != self.uid and uid in trace.skills:
                 trace.observe(uid, frame, actor.sp.points >= actor.sp.cost)
         for action in self.before_coroutines:
             self.player_action(frame, action)
         self.bolts(frame)
+
+
+class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
+    def __init__(self, tables, request, releases):
+        picks = {p["operator_id"]: p for p in request["squad"] if p["operator_id"] in ACTORS}
+        self.uid = next((a["operator_id"] for a in request["actions"] if a["operator_id"] in picks
+                         and a.get("kind", "deploy") == "deploy"), next(iter(picks)))
+        super().__init__(tables, request, releases)
+        self.world.sleeping = set()
+        self.start_actors(picks)
+        self.external_sleep = defaultdict(list)
+        self.external_until = {}
+        for span in request.get("enemy_target_flags", ()):
+            if span["flag"] == "SLEEPING":
+                key = span["target"]
+                first = max(self.world.births[key]["frame"], span["start_frame"])
+                if first <= span["end_frame"]:
+                    self.external_sleep[first].append((key, span["end_frame"]+1))
+
+    def clear_owner(self):
+        self.leave_actor(self.uid)
+        self.generation = None
+
+    def sleep(self, frame, key, end):
+        self.world.sleeping.add(key)
+        if key in self.world.positions[frame]:
+            self.control(key, frame)
+        if self.world.incoming and key in self.world.incoming.enemies:
+            receiver = self.world.incoming.enemies[key]
+            receiver.update(shot=None, sleep_until=max(receiver.get("sleep_until",-1), end-1))
+
+    def advance_sleep(self, frame):
+        iris = self.actors.get(IRIS)
+        for key, end in self.external_sleep.get(frame, ()):
+            self.external_until[key] = max(end, self.external_until.get(key, 0))
+            self.sleep(frame, key, self.external_until[key])
+        self.waking = []
+        for key in sorted(self.world.sleeping, key=lambda k: self.world.births[k]["order"]):
+            if iris and key in iris.dreams:
+                end, generation = iris.dreams[key]
+                if frame >= end or not self.alive(key):
+                    del iris.dreams[key]
+                    if self.alive(key):
+                        self.waking.append((key, generation))
+            if (not iris or key not in iris.dreams) and frame >= self.external_until.get(key, 0):
+                self.world.sleeping.remove(key)
+                if self.alive(key):
+                    self.log("sleep_end", frame, target=key)
+
+    def movement(self, key, frame):
+        return key in self.world.sleeping, False, 0
+
+    def unblockable(self, key, frame):
+        return key in self.world.sleeping

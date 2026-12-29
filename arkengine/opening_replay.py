@@ -24,6 +24,7 @@ from .lin_active import certify_joint_activation, lin_s3_replay
 from .device_timeline import lin_joint_sp, opening_vents
 from .vent_motion import first_vent_segment
 from .opening_cards import resolve_card, tile_permits_card
+from .terrain_recovery import healing_ratio
 from .opening_scene import PinnedTables, load_opening_scene
 from .opening_spawns import native_wave_schedule, opening_spawns
 from .routes import compile_route
@@ -330,7 +331,8 @@ def _run_with_wave_releases(request, *, tables, lin_hits):
         releases.update(updates)
 
 
-def _run_with_vent_removals(request, *, tables, wave_releases, hold_wave=None, lin_hits=None, combat_clock=False):
+def _run_with_vent_removals(request, *, tables, wave_releases, hold_wave=None, lin_hits=None, combat_clock=False,
+                            healing_tiles=False):
     removals = {}
     coroutine_deaths = set()
     incoming = {}
@@ -338,7 +340,8 @@ def _run_with_vent_removals(request, *, tables, wave_releases, hold_wave=None, l
     while True:
         report = _run_opening_pass(request, tables=tables, wave_releases=wave_releases, hold_wave=hold_wave,
                                    vent_removals=removals, vent_received_hits=list(incoming.values()),
-                                   motion_stuns=stuns.values(), coroutine_deaths=coroutine_deaths, lin_hits=lin_hits,combat_clock=combat_clock)
+                                   motion_stuns=stuns.values(), coroutine_deaths=coroutine_deaths, lin_hits=lin_hits,combat_clock=combat_clock,
+                                   healing_tiles=healing_tiles)
         device = report.get("device_timeline", {})
         if not device:
             return report
@@ -366,10 +369,12 @@ def _run_with_vent_removals(request, *, tables, wave_releases, hold_wave=None, l
                 if hit.get("guaranteed"):
                     groups[kind, hit["alias"], hit["frame"], hit["phase"]].append(hit)
         hits = {(key, i):h for key, group in groups.items() for i,h in enumerate(group)}
-        by_case = [{(c["instance_id"],c["frame"],c["duration_ticks"],c["motion_source"])
-                    for row in case["replay"].get("joint_operator_events", ()) for c in row.get("confirmed_stuns", ())}
+        # 用集合查各分支都确认的眩晕，保留原受击列表的同帧顺序，避免进程散列影响重排。
+        by_case = [dict.fromkeys((c["instance_id"],c["frame"],c["duration_ticks"],c["motion_source"])
+                                 for row in case["replay"].get("joint_operator_events", ())
+                                 for c in row.get("confirmed_stuns", ()))
                    for case in report.get("mode_replay", {}).get("scenarios", ())]
-        common = set.intersection(*by_case) if by_case else set()
+        common = set.intersection(*(set(rows) for rows in by_case)) if by_case else set()
         deadlines = removals | updates
         kills_by_case = [{(k, e["frame"]) for e in scenario["replay"].get("joint_operator_events", ())
                           if e["phase"] == "COROUTINES" for k,v in e["receiver_updates"].items()
@@ -382,12 +387,13 @@ def _run_with_vent_removals(request, *, tables, wave_releases, hold_wave=None, l
         coroutine_deaths.update(known_deaths)
         removals.update(updates)
         incoming.update(hits)
-        for k,f,d,source in common:
-            stuns[k,f,d,source] = dict(instance_id=k, frame=f, duration_ticks=d,motion_source=source)
+        for k,f,d,source in by_case[0] if by_case else ():
+            if (k,f,d,source) in common:
+                stuns[k,f,d,source] = dict(instance_id=k, frame=f, duration_ticks=d,motion_source=source)
 
 
 def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_removals=None, vent_received_hits=(),
-                      motion_stuns=(), coroutine_deaths=(), lin_hits=None,combat_clock=False):
+                      motion_stuns=(), coroutine_deaths=(), lin_hits=None,combat_clock=False,healing_tiles=False):
     unknown = set(request) - {"stage_id", "squad", "description", "clock", "actions", "end_frame",
                               "movement", "cost_sample_frames", "track_attack_range", "track_ordinary_attack",
                               "track_skill_points", "sp_sample_frames", "track_damage", "eyja_deployment_seed", *LIN_DRAW_OPTIONS}
@@ -428,6 +434,8 @@ def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_re
                    life=options["maxLifePoint"],
                    map_rows=len(grid), map_cols=len(grid[0]), route_count=len(scene.level["routes"]),
                    enemy_types=list(scene.enemies), predefines=scene.predefines, cards=cards)
+    if scene.recal and scene.recal.token_cards:
+        initial["reserve_cards"] = {uid: card["initial_count"] for uid,card in scene.recal.token_cards.items()}
     report = dict(stage_id=stage_id, code=scene.stage["code"], fps=FPS, initial=initial,
                   relative_schedule=schedule, source=deepcopy(tables.source),
                   scope="opening_economy_first_manual_deploy_and_first_fragment_births")
@@ -740,8 +748,9 @@ def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_re
             elif (row, col) in predefine_positions:
                 halt("predefined_unit_tile_interaction", row=row, col=col)
                 return
-            elif (scene.tile(row, col)["effects"] or scene.tile(row, col)["blackboard"]
-                  or scene.tile(row, col)["playerSideMask"] != "ALL"):
+            elif ((scene.tile(row, col)["effects"] or scene.tile(row, col)["blackboard"]
+                   or scene.tile(row, col)["playerSideMask"] != "ALL")
+                  and not (healing_tiles and healing_ratio(scene.tile(row, col)) is not None)):
                 halt("unresolved_tile_effect_or_side", row=row, col=col)
                 return
             elif ({"row": row, "col": col} in (scene.level["tilesDisallowToLocate"] or [])
@@ -932,7 +941,9 @@ def _run_opening_pass(request, *, tables, wave_releases, hold_wave=None, vent_re
                     operator_id=actions[blocked_frame][0]["operator_id"])
     aura = resistance_aura(tables,scene,spawned,projected_events) if track_range else None
     if aura:
-        report["enemy_resistance_aura"] = aura.report(loop.frame)
+        # 持续战斗在移动和阻挡后逐帧检查护障，准备阶段仅需来源参与放波及死亡修正。
+        # 独立开局报告仍导出完整投影接触史，喷口与受击计算继续沿用同一个 aura。
+        report["enemy_resistance_aura"] = (dict(sources=aura.sources) if combat_clock else aura.report(loop.frame))
     lin_key = "char_4080_lin"
     if (track_damage and track_range and track_sp and lin_key in placements
             and cards[lin_key]["skill_id"] == "skchr_lin_3"):

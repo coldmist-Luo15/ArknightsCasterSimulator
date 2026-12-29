@@ -36,7 +36,6 @@ class Purgatory(Caster):
         self.ordinary_cells = self.cells
         self.skill_cells = skill_range_cells(b.tables, self.card, dict(placement=place, rows=b.scene["rows"],
                                                                        cols=b.scene["cols"]))["cells"]
-        self.base_power = self.power = _raw_f32(self.panel["atk"])
         self.active = False
         period = attack_interval(self.panel["baseAttackTime"], self.panel["attackSpeed"])
         self.timings = {active:attack_animation(b.tables, self.ev, self.view, action["_animKey"], period, b.step,
@@ -50,7 +49,6 @@ class Purgatory(Caster):
     def change_mode(self, frame, active):
         self.active = active
         self.cells = self.skill_cells if active else self.ordinary_cells
-        self.power = mul(self.base_power, ONE+_raw_f32(self.bb["atk"])) if active else self.base_power
         self.log(frame, "purgatory_skill_start" if active else "purgatory_skill_end", attack_q32=self.power)
 
     def tick(self, frame):
@@ -114,7 +112,6 @@ class Amiya(Caster):
     def deploy(self, frame, place):
         super().deploy(frame, place)
         self.active = False
-        self.base_power = self.power = _raw_f32(self.panel["atk"])
         self.skill_cells = range_cells(self.card["skill_range"], place, self.b.scene["rows"], self.b.scene["cols"])
         period = attack_interval(self.panel["baseAttackTime"], self.panel["attackSpeed"])
         self.timings = {}
@@ -133,7 +130,6 @@ class Amiya(Caster):
     def activate(self, frame):
         self.active = True
         self.cells = self.skill_cells
-        self.power = mul(self.base_power, ONE+_raw_f32(self.bb["atk"]))
         maximum = mul(_raw_f32(self.panel["maxHp"]), ONE+_raw_f32(self.bb["max_hp"]))
         hp = self.change_max_hp(maximum)
         self.b.cancel_pending(self.uid)

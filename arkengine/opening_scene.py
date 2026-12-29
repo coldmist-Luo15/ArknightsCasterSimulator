@@ -208,7 +208,7 @@ class OpeningScene:
     recal: "RecalRules | None" = None
 
     def enemy_level(self, enemy):
-        """Level-zero DB rows overlay a newly allocated EnemyData whose levelType starts at NORMAL."""
+        """DB rows overlay a newly allocated EnemyData whose levelType starts at NORMAL."""
         field = self.enemies[enemy]["levelType"]
         return field["m_value"] if field["m_defined"] else "NORMAL"
 
@@ -220,6 +220,32 @@ class OpeningScene:
                 or not 0 <= col < len(grid[0])):
             raise ValueError(f"地图坐标越界或不是整数 ({row}, {col})")
         return data["tiles"][grid[len(grid) - 1 - row][col]]
+
+
+def _enemy_level_row(database, key, level):
+    """Overlay defined fields in order, keeping explicit zero/false values and the pinned base intact."""
+    entries = database.get(key, ())
+    if type(level) is not int or not 0 <= level < len(entries):
+        raise ValueError(f"敌人等级行缺失 {key} Lv{level}")
+    def overlay(base, patch):
+        if patch is None:
+            return base
+        if isinstance(patch, dict):
+            if "m_defined" in patch:
+                return patch if patch["m_defined"] else base
+            result = dict(base or {})
+            for field, value in patch.items():
+                result[field] = overlay(result.get(field), value)
+            return result
+        return patch
+    data = None
+    for index in range(level+1):
+        matches = [r for r in entries if r["level"] == index]
+        if len(matches) != 1:
+            raise ValueError(f"敌人等级行不唯一或缺失 {key} Lv{index}")
+        patch = matches[0]["enemyData"]
+        data = patch if index == 0 else overlay(data, patch)
+    return data
 
 
 def _enemy_rows(level, tables, *, allow_talent_override=False):
@@ -235,12 +261,9 @@ def _enemy_rows(level, tables, *, allow_talent_override=False):
         key = ref["id"]
         overrides = ref["overwrittenData"]
         if (ref["useDb"] is not True or (overrides is not None and not allow_talent_override)
-                or ref["level"] != 0 or key in enemies):
-            raise ValueError(f"尚未支持敌人行的覆盖、非基础等级或重复引用 {key}")
-        rows = [r for r in database.get(key, []) if r["level"] == ref["level"]]
-        if len(rows) != 1:
-            raise ValueError(f"敌人基础等级行不唯一或缺失 {key}")
-        data = rows[0]["enemyData"]
+                or key in enemies):
+            raise ValueError(f"尚未支持敌人行的覆盖或重复引用 {key}")
+        data = _enemy_level_row(database, key, ref["level"])
         if overrides is not None:
             def defined(value):
                 if isinstance(value, dict):
@@ -258,6 +281,9 @@ def _enemy_rows(level, tables, *, allow_talent_override=False):
 def _opening_predefines(scene, tables):
     group = scene.level["predefines"] or {}
     if group.get("characterCards") or group.get("tokenCards"):
+        from .recal_scene import ORIGINAL_H5, attach_original_h5_cards
+        if scene.stage.get("stageId") == ORIGINAL_H5:
+            return attach_original_h5_cards(scene,tables)
         raise ValueError("尚未实现关卡预置手牌")
     for category in ("characterInsts", "tokenInsts"):
         for i, unit in enumerate(group.get(category) or []):

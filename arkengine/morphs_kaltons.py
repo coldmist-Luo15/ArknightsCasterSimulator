@@ -6,6 +6,7 @@ from .attack_range import circle_in_range, range_cells
 from .attributes import base_integer_at_level
 from .baked_mount import single
 from .blocking import StationaryBlockSearch
+from .damage import HP_EPSILON
 from .fixed import ONE
 from .necras_servants import summon_tiles, tile_of
 from .volley_damage import _raw_f32
@@ -77,7 +78,7 @@ class Kaltons:
         if preferred in b.world.tiles and (outside or preferred in cells):
             candidates.extend(summon_tiles(b, [preferred], self.options, self.disallowed, self.tile_state))
         enemies = {k: pos for k, pos in b.world.positions[frame].items() if k in b.world.active[frame]
-                   and b.alive(k) and not b.world.stats[k].get("airborne") and k not in b.dreams.sleeping
+                   and b.alive(k) and not b.world.stats[k].get("airborne") and k not in b.dreams.asleep
                    and b.world.selectable(k, frame)}
         anchors = [pos for k, pos in enemies.items() if circle_in_range(*pos, b.radii[k], cells, box_query=True)]
         return self.choose_tile(candidates,preferred,enemies.values(),anchors)
@@ -197,7 +198,8 @@ class Kaltons:
     def damage(self, frame, uid, source, loss, *, forced=False):
         b, t = self.b, self.live[uid]
         guarded = t["stacked"] and not forced
-        if not forced and loss < t["hp"]:
+        # 同一帧后续命中与普通受击器必须使用相同的存活阈值。
+        if not forced and t["hp"] - loss > HP_EPSILON:
             self.health(t, t["hp"] - loss)
             return loss, t["hp"]
         layers = 1 + int(forced and t["stacked"])
@@ -234,6 +236,9 @@ class Kaltons:
             self.attempt(frame, self.queue.popleft())
             self.spawn_at = frame + self.delay
         for uid, t in list(self.live.items()):
+            if t.get("stun_until",0)>frame:
+                t["pending"]=None
+                continue
             if t["pending"] and frame == t["pending"][0]:
                 _, targets = t["pending"]
                 t["pending"] = None

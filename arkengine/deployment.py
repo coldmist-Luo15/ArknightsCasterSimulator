@@ -16,6 +16,17 @@ def redeploy_frames(respawn_q32: int, step_q32: int) -> int:
     return max(1, (respawn_q32 + step_q32 - 1) // step_q32)
 
 
+def _within_window(committed, frame):
+    return committed <= frame < committed + FPS
+
+
+def manual_protected(unit, frame):
+    """只标记普通干员卡。每次以本次部署回执为准，预置物、装置和召唤物不继承。"""
+    if not unit.get("manual_operator"):
+        return False
+    return _within_window(unit["placement"]["frame"], frame)
+
+
 @dataclass(frozen=True)
 class ManualDeploymentProtection:
     committed_frame: int
@@ -27,7 +38,7 @@ class ManualDeploymentProtection:
     def active_at(self, frame):
         if type(frame) is not int or frame < self.committed_frame:
             raise ValueError('Query this placement only at or after its commit')
-        return frame - self.committed_frame < FPS
+        return _within_window(self.committed_frame, frame)
 
     def enemy_selectable(self, frame, *, otherwise_selectable):
         if type(otherwise_selectable) is not bool:

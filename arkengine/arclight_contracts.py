@@ -13,17 +13,21 @@ def tree():
 
 
 def selection(request):
+    return select_tree(request, tree(), "弧光")
+
+
+def select_tree(request, data, label):
+    """两期主图使用各自的指标、起点与奖励，共用连通性和互斥检查。"""
     fields = [k for k in ("crisis_rune_ids", "contract_ids", "rune_ids") if k in request]
     if len(fields)>1 or "recal_rune_ids" in request:
-        raise ValueError("弧光请用一份 crisis_rune_ids 指标列表")
+        raise ValueError(f"{label}请用一份 crisis_rune_ids 指标列表")
     ids = request[fields[0]] if fields else []
     if not isinstance(ids,(list,tuple)) or any(not isinstance(i,str) for i in ids) or len(set(ids)) != len(ids):
-        raise ValueError("弧光指标必须为不重复的 ID 列表")
-    data = tree()
+        raise ValueError(f"{label}指标必须为不重复的 ID 列表")
     nodes = [n for n in data["nodes"] if n["type"]=="NORMAL"]
     chosen = [n for n in nodes if n["rune"] in ids]
     if len(chosen)!=len(ids):
-        raise ValueError(f"未知弧光指标 {sorted(set(ids)-{n['rune'] for n in chosen})}")
+        raise ValueError(f"未知{label}指标 {sorted(set(ids)-{n['rune'] for n in chosen})}")
     mutex = Counter(n["mutex"] for n in chosen if "mutex" in n)
     if any(v>1 for v in mutex.values()):
         raise ValueError(f"不能同时选择互斥指标 {[n['rune'] for n in chosen if mutex[n.get('mutex')]>1]}")
@@ -31,7 +35,7 @@ def selection(request):
     # The late-season benchmark uses all three already claimed keypoints as new roots.
     unlocked = request.get("crisis_unlocked_keypoints", sorted(keypoints))
     if not isinstance(unlocked,(list,tuple)) or any(k not in keypoints for k in unlocked):
-        raise ValueError("未知的弧光阵眼 ID")
+        raise ValueError(f"未知的{label}阵眼 ID")
     reached = {n["id"] for n in data["nodes"] if n["type"]=="START"} | set(unlocked)
     allowed = reached | {n["id"] for n in chosen}
     neighbors = defaultdict(list)

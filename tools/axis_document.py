@@ -8,8 +8,10 @@ import os
 from tempfile import NamedTemporaryFile
 
 from arkengine.frames import FPS
+from arkengine.action_timeline import validate_when
 from arkengine.natural_cost import NaturalCostClock
 from arkengine.opening_scene import PinnedTables
+from tools.axis_map import write_map
 
 MORPH = "char_4152_morphs"
 DUSK = "char_2015_dusk"
@@ -55,12 +57,23 @@ def coord(row, col):
     return f"{label}{col + 1}"
 
 
+def parse_coord(text):
+    import re
+    match = re.fullmatch(r"([A-Z]+)([1-9][0-9]*)", text.strip().upper())
+    if not match:
+        raise ValueError("请填写地图坐标，例如 E8")
+    row = 0
+    for letter in match[1]:
+        row = row * 26 + ord(letter) - 64
+    return row - 1, int(match[2]) - 1
+
+
 def action_at(data, index, frame, cell, choice, direction):
     """同对象同操作保留自定义字段；条件撤退按所属干员和格子重新绑定。"""
     actions = data["actions"]
     old = actions[index] if index is not None else {}
     same = (old.get("kind", "deploy"), old.get("operator_id")) == (choice.kind, choice.uid)
-    action = dict(old) if same else {}
+    action = dict(old) if same else ({"when": old["when"]} if "when" in old else {})
     action.update(frame=number(frame, "逻辑帧"), operator_id=choice.uid, kind=choice.kind)
     if data.get("format")==FORMAT or choice.kind in ("deploy","relay_deploy","servant_withdraw"):
         action.update(row=cell[0],col=cell[1])
@@ -97,9 +110,22 @@ def write_json(path, data):
         temp.unlink(missing_ok=True)
 
 
+def save_document(path, data, pack=None):
+    if Path(path).suffix.lower() == ".arkmap":
+        write_map(path, pack, data)
+    elif Path(path).suffix.lower() == ".json":
+        write_json(path, data)
+    else:
+        raise ValueError("文件名请使用 .json 或 .arkmap 扩展名")
+
+
 def editable_document(data):
     if not isinstance(data, dict):
         raise ValueError("根节点需要 JSON 对象")
+    if data.get("format") == "arkskill.map-reference.v1":
+        raise ValueError("这是静态制图参考，请使用制图脚本生成 .arkmap 后导入")
+    if data.get("format") == "arkskill.batch.v1":
+        raise ValueError("这是整局报告。请在对应关卡按 F5，选「复现种子表」导入")
     if data.get("format") == FORMAT:
         return {"units": {}, "actions": [], **data}
     if isinstance(data.get("stage_id"), str) and not ("combat_scope" in data or "battle_outcome" in data):
@@ -107,7 +133,7 @@ def editable_document(data):
     return data
 
 
-def load_document(data):
+def load_document(data, pack=None):
     data = editable_document(data)
     if not isinstance(data.get("actions"), list):
         raise ValueError("缺少 actions 操作列表")
@@ -116,10 +142,40 @@ def load_document(data):
             raise ValueError("每条操作需要 JSON 对象")
         number(a.get("frame"), "操作帧")
     if data.get("format") == FORMAT:
+        if any("when" in a for a in data["actions"]):
+            raise ValueError("练习场只有外部帧记录，条件轴需要正式关卡地图")
         return ExternalMap(data)
     if isinstance(data.get("stage_id"), str) and isinstance(data.get("squad"), list):
         from tools.axis_native import NativeMap
-        return NativeMap(data)
+        board = NativeMap(data, pack=pack)
+        owners = set(board.squad_ids)
+        if board.shared:
+            owners.update(board.scene.recal.token_cards)
+        for i, a in enumerate(data["actions"]):
+            if "when" in a:
+                try:
+                    validate_when(a, actors=board.squad_ids, devices=owners, grid=board.grid, ordinary=not board.shared)
+                    if a.get("operator_id") not in owners:
+                        raise ValueError("条件动作的执行者不在编队或可用装置中")
+                    if a.get("kind","deploy") in ("deploy","relay_deploy","servant_withdraw"):
+                        if (a.get("row"), a.get("col")) not in board.grid:
+                            raise ValueError("操作格缺失或超出地图")
+                    rule = a["when"]
+                    for test in rule.get("all", rule.get("any")):
+                        if "enemy" in test and test["enemy"] not in board.enemy_names:
+                            raise ValueError(f"本图没有该种类敌人 {test['enemy']}")
+                        for key in test.get("targets", [test.get("target")]):
+                            if key and key not in board.enemy_choices and not board.dynamic_target(key):
+                                raise ValueError(f"找不到敌人实例 {key}，请从此图的实例列表选择")
+                        if test["type"] == "carp_exposed":
+                            from arkengine.dimo_scene import FISH, STAGE
+                            key = test["target"]
+                            if (board.stage != STAGE or
+                                    board.enemy_choices.get(key, {}).get("enemy") != FISH and not key.endswith("/cai_fish")):
+                                raise ValueError("出水完成只适用于涤墨的鱼实例")
+                except ValueError as exc:
+                    raise ValueError(f"第 {i + 1} 条操作 · {exc}") from exc
+        return board
     raise ValueError("请打开含 stage_id、squad、actions 的模拟请求，或 arkskill.panel.v1 地图 JSON")
 
 
@@ -162,6 +218,10 @@ class View:
     note: str = ""
     terminal: bool = False
     locks: dict = field(default_factory=dict)
+    decisions: list = field(default_factory=list)
+    enemies: list = field(default_factory=list)
+    life: int | None = None
+    kills: int | None = None
 
 
 def cooldown_text(frame, ready):

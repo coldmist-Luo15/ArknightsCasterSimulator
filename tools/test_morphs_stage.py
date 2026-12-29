@@ -103,6 +103,8 @@ class MorpheusStage(unittest.TestCase):
                 self.assertTrue(all(events(r, name) for name in (*expected, "kalton_spawn", "kalton_hit", "morphs_skill_effect")))
                 self.assertEqual((r["stop"], r["remaining_life"]), ("stage_defeat", 0))
                 self.assertGreater(r["through_frame"], events(r, "morphs_skill_end")[0]["frame"])
+                for kind in ("morphs_skill_start", "morphs_skill_effect", "morphs_skill_end", "skill_rejected"):
+                    self.assertTrue(all(e["operator_id"] == MORPHEUS for e in events(r, kind)))
                 if slot == 1:
                     self.assertTrue(any(e["stacks"] > 0 for e in events(r, "morphs_s1_charge")))
                 if slot == 2:

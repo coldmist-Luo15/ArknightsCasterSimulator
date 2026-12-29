@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import sys
 from tempfile import NamedTemporaryFile
 
 
@@ -13,15 +14,33 @@ def engine_revision():
     return _engine_revision(overrides)
 
 
+def source_digest(path):
+    """Git 工作树和源码归档的文本换行可不同。二进制地图和计算包逐字节参与版本。"""
+    data = path.read_bytes()
+    if path.suffix in (".py", ".json"):
+        data = data.replace(b"\r\n", b"\n")
+    return sha256(data).hexdigest()
+
+
+def source_hashes(root):
+    """单文件面板只有打包的模块字节码。构建时按源码运行的相同顺序记下源文件摘要。"""
+    return [(p.name, source_digest(p)) for p in sorted((root/"arkengine").glob("*.py"))
+            if p.stem not in ("runtime_data", "public_assets")]
+
+
 @lru_cache(maxsize=4)
 def _engine_revision(overrides):
     root=Path(__file__).resolve().parents[1]
     digest=sha256()
     # Source acquisition helpers do not execute during a battle and are absent from the offline zip.
-    runtime = [p for p in (root/"arkengine").glob("*.py") if p.stem not in ("runtime_data", "public_assets")]
-    for path in [*sorted([*runtime,*(root/"mechanics").glob("*.zip"),root/"mechanics/arclight-contracts-V079.json"]),*overrides]:
+    files = (json.loads((root/"engine-sources.json").read_bytes()) if getattr(sys, "frozen", False)
+             else source_hashes(root))
+    for name, digest_hex in files:
+        digest.update(name.encode()+b"\0")
+        digest.update(bytes.fromhex(digest_hex))
+    for path in [*sorted([*(root/"mechanics").glob("*.zip"),*(root/"mechanics").glob("*-contracts-V079.json")]),*overrides]:
         digest.update(path.name.encode()+b"\0")
-        digest.update(sha256(path.read_bytes()).digest())
+        digest.update(bytes.fromhex(source_digest(path)))
     return digest.hexdigest()
 
 

@@ -30,6 +30,20 @@ class BlockingTests(unittest.TestCase):
         self.assertEqual(blocks.check(dict(enemy,id="b")),"insufficient_capacity")
         self.assertEqual(blocks.release("a")["used"],0)
 
+    def test_search_skips_disappeared_enemies_until_reentry(self):
+        spec=dict(position=(0,0),capacity=1,mode="WALK",first_search_frame=0)
+        row=dict(id="a",prefab="enemy_1006_shield",row=0,col=0,motion_mode="WALK",instance_uid=5)
+        cursor=StationaryBlockSearch(self.tables,spec,[row])
+        enemies={"a":dict(blocked=False)}
+        log=[]
+        for frame in range(6):
+            positions={"a":None} if frame<3 else {}
+            cursor.update(frame,enemies,{"a":ONE},log,positions=positions)
+            self.assertFalse(enemies["a"]["blocked"])
+        cursor.update(6,enemies,{"a":ONE},log,positions={"a":(.3,0)})
+        self.assertTrue(enemies["a"]["blocked"])
+        self.assertEqual([(e["kind"],e["frame"],e["origin"]) for e in log],[("register_block",6,(.3,0))])
+
     def test_same_weight_uses_native_instance_uid(self):
         # Distinct distances within the same 0.001 square-distance bucket.
         spec=dict(position=(0,0),capacity=1,mode="WALK",first_search_frame=0)

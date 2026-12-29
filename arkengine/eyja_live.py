@@ -247,9 +247,16 @@ class EyjaAttacks:
         if self.resistance_scale:
             res=mul(res,self.resistance_scale(key,frame))
         hit=state.receive_ordinary(frame,source=EYJA,damage_type="arts",attack_q32=mul(atk,_raw_f32(scale)),mitigation_q32=res-self.pen)
+        self.hit_sp(frame,key,kind)
+        self.log.append(dict(kind=kind,frame=frame,target=key,receiver=key,damage_q32=hit["damage_q32"],hp_q32=state.hp,sp=self.gauge.points))
+
+    def hit_sp(self,frame,key,kind):
         if self.place and kind!="stop_hit" and frame>=self.recovery and self.world.stats[key]["level"] in ("ELITE","BOSS"):
             self.gauge.points=min(self.gauge.maximum,self.gauge.points+int(self.trait.get("sp",0)))
-        self.log.append(dict(kind=kind,frame=frame,target=key,receiver=key,damage_q32=hit["damage_q32"],hp_q32=state.hp,sp=self.gauge.points))
+
+    def mark_ignition(self,frame,key):
+        duration=_raw_f32(self.ignition["duration"])
+        self.debuff[key]=frame+(duration+self.step-1)//self.step
 
     def advance_shots(self,frame):
         for s in tuple(self.shots):
@@ -283,8 +290,7 @@ class EyjaAttacks:
                 continue
             center=e if e else dict(col=s["position"][0],row=s["position"][1])
             if e:
-                duration=_raw_f32(self.ignition["duration"])
-                self.debuff[key]=frame+(duration+self.step-1)//self.step
+                self.mark_ignition(frame,key)
             for other in self.world.snapshot(frame,projectile_born=s["born"]):
                 uid=other["id"]
                 if (uid==key and e) or ignition_circle_overlap(center,other,self.ignition["radius"],self.world.wave.radii[uid]):
@@ -292,7 +298,7 @@ class EyjaAttacks:
             if e:
                 self.impact(frame,key,"stop_hit",atk,self.ignition["extra_scale"])
 
-    def tick(self,frame):
+    def tick(self,frame,*,stunned=False):
         if self.place:
             if frame>=self.recovery and self.gauge.advance(self.step) and self.slot==2:
                 self.log.append(dict(kind="natural_sp",frame=frame,sp=self.gauge.points))
@@ -303,6 +309,12 @@ class EyjaAttacks:
                 self.spell=self.expiry=self.release=None
                 self.pending_more=False
                 self.poll=frame
+            if stunned:
+                self.windup=self.release=None
+                self.pending_more=False
+                self.poll=frame+1
+                self.advance_shots(frame)
+                return
             if self.spell is None:
                 if frame == self.poll or self.attack_clock.ready(frame, self.attack_speed):
                     self.start_normal(frame)
@@ -322,7 +334,10 @@ class EyjaAttacks:
 
 def _simulate(tables,request,releases):
     deck_only=not any(a.get("kind","deploy")=="deploy" and a["operator_id"]==EYJA for a in request["actions"])
-    card,stage,_,event,world=prepare_continuous_ranged(tables,request,EYJA,releases,native_walk=False,deck_only=deck_only)
+    # 只有明确指定旧版独立部署种子的取证请求保留原先的路程插值。
+    # 普通整局与同场执行器用同一帧步长，不能因增加一名未部署队员而改变接敌时刻。
+    native_walk = "eyja_deployment_seed" not in request or "battle_random_seed" in request
+    card,stage,_,event,world=prepare_continuous_ranged(tables,request,EYJA,releases,native_walk=native_walk,deck_only=deck_only)
     field=DeploymentField(tables,stage,world.scene)
     stream=tables.combat_random(request.get("battle_random_seed",request.get("eyja_deployment_seed",0)))
     births=Counter(b["frame"] for b in world.births.values())

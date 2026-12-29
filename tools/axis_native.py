@@ -1,28 +1,92 @@
 """为编辑器读取正式入口的帧状态。技能试按使用独立状态，不消耗本局 RNG。"""
 from collections import defaultdict
+from math import floor
 from types import SimpleNamespace
 
+from arkengine.action_timeline import resolved_actions
 from arkengine.arclight_battle import ArclightBattle
-from arkengine.arclight_scene import STAGE, load_scene
+from arkengine.arclight_scene import STAGE, STAR, load_scene
 from arkengine.battle_random import battle_observer
 from arkengine.caster_catalog import MORPHEUS_NAMES, resolve_caster_loadout
 from arkengine.caster_stage import run_caster_stage
+from arkengine.caster_start import trace_manual_inputs
+from arkengine.damage import HP_EPSILON
+from arkengine.dimo_battle import DimoBattle
+from arkengine.dimo_scene import STAGE as DIMO, load_scene as load_dimo
+from arkengine.fixed import ONE
 from arkengine.opening_replay import _run_with_vent_removals
 from arkengine.natural_cost import NaturalCostClock
 from arkengine.opening_scene import PinnedTables, load_opening_scene, ordinary_fragment_anchor
-from arkengine.recal_battle import RecalBattle
-from arkengine.recal_scene import STAGE_ID, load_recal_scene
+from arkengine.recal_battle import OrdinaryH5Battle, RecalBattle
+from arkengine.recal_scene import ORIGINAL_H5, STAGE_ID, load_recal_scene
 from arkengine.stage_deployment import RangedReentries
 from arkengine.v080_tables import V080Tables
 from tools.axis_document import Choice, Piece, Tile, View, MORPH, NECRAS, SUMMONS, conditional_choices, cooldown_text, number, prefix
+from tools.axis_map import spawn_batches
+from tools.run_caster_seeds import stage_input_receipts
+
+SHARED = {STAGE: ArclightBattle, DIMO: DimoBattle, STAGE_ID: RecalBattle, ORIGINAL_H5: OrdinaryH5Battle}
+
+
+def combat_version(data):
+    modern = data.get("version") == "V080" or any(
+        str(p.get("operator", p.get("operator_id"))).strip().casefold() in MORPHEUS_NAMES
+        for p in data["squad"])
+    return "V080" if modern else "V079"
+
+
+def native_tables(data, pack=None):
+    tables = V080Tables() if combat_version(data) == "V080" else PinnedTables()
+    if pack:
+        tables.mount_stage(pack, data["stage_id"])
+    return tables
+
+
+def enemy_catalog(scene):
+    """实例名跟随原生波次索引。弧光的破壳、内层、出警为三个独立目标。"""
+    names = {uid: (r.get("name") or {}).get("m_value") or uid for uid, r in scene.enemies.items()}
+    entries = {}
+    for action, keys in spawn_batches(scene.level):
+        if action.get("hiddenGroup") or action.get("key") == STAR:
+            continue
+        for key in keys:
+            uid = action["key"]
+            seen = set()
+            while uid and uid not in seen:
+                seen.add(uid)
+                entries[key] = dict(enemy=uid, name=names.get(uid, uid), route=action["routeIndex"])
+                if scene.stage.get("stageId") != STAGE:
+                    break
+                board = scene.enemies.get(uid, {}).get("talentBlackboard") or ()
+                uid = next((r.get("valueStr") for r in board if r["key"] == "passive.enemy_key"), None)
+                key += "/eject"
+    return names, entries
+
+
+def visible_enemies(b, names):
+    if isinstance(b, RecalBattle):
+        units = ((e.id, e.key, e.row, e.col, e.hp / ONE, e.attr("maxHp"))
+                 for e in b.live.values() if getattr(e, "objective", True) and not e.cursor.hidden)
+    else:
+        w = b.world
+        units = ((key, w.stats[key]["enemy_key"], *pos, b.states[key].hp / ONE, w.stats[key]["hp"])
+                 for key, pos in w.positions.get(b.frame, {}).items()
+                 if key in w.active.get(b.frame, ()) and b.alive(key))
+    return [dict(instance=key, name=names.get(uid, uid), enemy=uid, row=r, col=c,
+                 cell=(floor(r+.5), floor(c+.5)), hp=hp, max_hp=maximum)
+            for key, uid, r, c, hp, maximum in units]
 
 
 REASONS = {"sp_not_ready":"技力不足", "insufficient_sp":"技力不足", "skill_active":"技能持续中",
+           "cast_failed_at_ability_or_target_gate":"技能生效条件或目标不满足",
            "inactive_or_busy":"干员尚未就绪或忙碌", "not_deployed":"目标未在场", "no_skill":"无手动技能",
            "passive_skill":"被动技能", "no_sleep_target":"没有可选的沉睡目标", "deployment_limit":"部署位已满",
            "tile_unavailable":"格子不可用", "tile_occupied":"格子已占用", "illegal_tile":"地形不符或禁部署",
            "insufficient_dp":"费用不足", "insufficient_cost":"费用不足", "card_unavailable":"部署卡不可用",
-           "unsupported_shared_skill":"此技能尚未接入该图", "skill_while_active":"技能持续中"}
+           "unsupported_shared_skill":"此技能尚未接入该图", "skill_while_active":"技能持续中",
+           "already_deployed":"已在场", "no_stock":"库存不足", "owner_unavailable":"干员不在场",
+           "rejected_during_birth":"入场动作尚未结束", "rejected_at_trigger_gate":"未满足施放条件",
+           "not_chanting":"尚未吟唱", "repress_unavailable":"不在可停止的额外吟唱期"}
 
 
 def skill_lock(handler, status):
@@ -47,16 +111,26 @@ def result_label(events):
         if "rejected" in k or k == "skill_while_active":
             why=str(e.get("reason", k))
             return "拒绝 · " + REASONS.get(why,why)
-        if k == "skill_button" and e.get("outcome", "").startswith(("rejected", "insufficient")):
-            return "拒绝 · " + e["outcome"]
+        if k == "skill_button" or k == "trigger_delivery" and e.get("trigger") == "MANUAL":
+            outcome = e.get("outcome", "")
+            if outcome.startswith(("rejected", "insufficient")) or outcome in (
+                    "sp_not_ready", "owner_unavailable", "not_discardable", "skill_active",
+                    "wrong_trigger_for_new_cast", "cast_failed_at_ability_or_target_gate", "state_switch_rejected"):
+                return "拒绝 · " + REASONS.get(outcome, outcome)
     for e in events:
         k = e["kind"]
-        if k in ("deploy", "deployment", "deployed", "withdraw", "relay_deploy", "relay_withdraw",
-                 "chant_start", "skill_pressed", "trigger_skill", "skill_cast", "volcano_cast", "iris_cast",
+        if k in ("deploy", "deployment", "deployed", "ally_deployed", "withdraw", "relay_deploy", "relay_withdraw",
+                 "chant_start", "additional_chant_stopped", "skill_pressed", "trigger_skill", "skill_cast", "volcano_cast", "iris_cast",
                  "kalton_leave", "servant_leave") or k.endswith(("_skill_start", "_skill_end")):
             return "已执行"
-        if k in ("skill_button", "trigger_delivery") and (e.get("cast_frame") is not None or
-                e.get("outcome", "").startswith(("cast_", "discarded"))):
+        # 弧光同场的延迟施法会先受理按键，实际 skill_cast 留到后续帧。
+        if k == "skill_button" and "outcome" not in e and (
+                "sp_before" in e or e.get("operator_id") == "char_1046_sbell2" and "sp" in e):
+            # SnowCaster.press 受理时只记 sp，未受理时显式写 outcome。受理与后续施放分开看。
+            return "已执行"
+        if (k == "skill_button" or k == "trigger_delivery" and e.get("trigger") == "MANUAL") and (
+                e.get("cast_frame") is not None or e.get("outcome", "").startswith(("cast_and_", "discarded"))
+                or e.get("outcome") == "cast_reached_ability_specific_spell"):
             return "已执行"
     return "未确认"
 
@@ -98,28 +172,38 @@ def field_grid(scene):
 
 
 class NativeMap:
-    def __init__(self, data):
+    def __init__(self, data, pack=None):
         self.data = data
+        self.pack = pack
         self.stage = data["stage_id"]
         picks = [p.get("operator", p.get("operator_id")) for p in data["squad"]]
-        modern = data.get("version") == "V080" or any(str(p).strip().casefold() in MORPHEUS_NAMES for p in picks)
-        self.t = V080Tables() if modern else PinnedTables()
+        self.t = native_tables(data, pack)
         self.t.begin_scene()
-        self.shared = self.stage in (STAGE, STAGE_ID)
+        self.shared = self.stage in SHARED
         if self.stage == STAGE:
             self.scene = load_scene(self.t, data)
+        elif self.stage == DIMO:
+            self.scene = load_dimo(self.t, data)
         elif self.stage == STAGE_ID:
             self.scene = load_recal_scene(self.t, self.stage, data.get("recal_rune_ids"))
         else:
             self.scene = load_opening_scene(stage_id=self.stage, tables=self.t)
         self.title = " ".join(s for s in (self.scene.stage.get("code"),self.scene.stage.get("name")) if s)
         self.grid = field_grid(self.scene)
-        self.names = {k:u["name"] for k,u in self.t.read("excel/character_table.json").items()}
+        self.names = {k:u["name"] for k,u in self.t.device_table("excel/character_table.json").items()}
+        self.enemy_names, self.enemy_choices = enemy_catalog(self.scene)
+        if self.shared and self.stage != ORIGINAL_H5:
+            self.title += f"  ·  {self.scene.recal.score} 分"
         self.squad_ids = [p if p in self.names else resolve_caster_loadout(self.t, p, pick.get("skill"))["operator_id"]
                           for p, pick in zip(picks, data["squad"])]
         self.limit = data.get("end_frame")
         self._last = None
         self._observed = None
+
+    def dynamic_target(self, key):
+        # 涤墨的环境增援在局中生成。其他运行时子实例允许使用回放中的完整 ID。
+        return (self.stage == DIMO and key.startswith("w0-f0-aEnv-n") and "/" in key or
+                "/" in key and key.split("/", 1)[0] in self.enemy_choices and self.stage != STAGE)
 
     def _pieces(self, b):
         pieces = []
@@ -129,16 +213,26 @@ class NativeMap:
             direction = getattr(getattr(b,"fields",None),"direction", item.get("direction",""))
             pieces.append(Piece(f"preset{n}", self.names.get(key,key), (p["row"],p["col"]), "device", direction=direction))
         if isinstance(b, RecalBattle):
+            if isinstance(b, DimoBattle):
+                for pos, (uid, _) in b.fields.devices.items():
+                    pieces.append(Piece(uid, self.names.get(uid, uid), pos, "device"))
+            # 同场召唤物也在 operators 中承担阻挡，只按所属干员显示一次。
+            summons = {}
+            for actor in b.operators.values():
+                for attr, owner in (("kaltons", MORPH), ("servants", NECRAS)):
+                    group = getattr(actor.handler, attr, None)
+                    if group:
+                        for key, token in group.live.items():
+                            summons[key] = Piece(key, SUMMONS[owner], tuple(token["position"]), "summon", owner)
             for key, actor in b.operators.items():
+                if key in summons:
+                    continue
                 pieces.append(Piece(key,self.names.get(actor.uid,actor.uid),(actor.row,actor.col),
                                     "operator" if actor.uid in b.cards else "device", direction=actor.direction, unit=actor.uid))
-                groups = getattr(actor.handler,"kaltons",None)
-                if groups:
-                    pieces.extend(Piece(k,SUMMONS[MORPH],tuple(v["position"]),"summon",MORPH)
-                                  for k,v in groups.live.items())
                 if hasattr(actor.handler,"active_relay_cells"):
                     for k,v in actor.handler.field.card.active.items():
                         pieces.append(Piece(k,"中继器",(v["row"],v["col"]),"device",actor.uid,v["direction"]))
+            pieces.extend(summons.values())
             return pieces
         if b is not None:
             for uid,v in b.orders.placed.items():
@@ -170,7 +264,7 @@ class NativeMap:
             probe = dict(operator_id=uid, frame=b.frame, row=r, col=c, direction="RIGHT")
             if shared:
                 card, _, _, _, reason = b.deployment_terms(probe)
-                if not reason:
+                if not reason and not (isinstance(b, DimoBattle) and uid in b.scene.recal.token_cards):
                     try: b.factory(uid,card)
                     except ValueError: continue
             else:
@@ -226,7 +320,8 @@ class NativeMap:
         choices.extend(conditional_choices(pieces, cell))
         return choices, locks
 
-    def _receipts(self, actions, events, through):
+    @staticmethod
+    def _receipts(actions, events, through):
         same = defaultdict(list)
         for i,a in actions:
             if a["frame"] <= through:
@@ -250,10 +345,28 @@ class NativeMap:
                         span = [e for e in span if e.get("operator_id",a.get("operator_id"))==a.get("operator_id")]
                     out[i] = result_label(span)
             else:
-                for i,a in batch:
+                # 普通图没有 player_input 分隔符。按同帧、干员和动作对应正式手动回执。
+                watches = [[(f, j)] for j in range(len(batch))]
+                manual = stage_input_receipts({"actions": [a for _, a in batch]},
+                                              {"events": rows, "through_frame": through}, watches)
+                for (i,a), (rec,) in zip(batch, manual, strict=True):
                     uid = a.get("operator_id")
                     kind = a.get("kind","deploy")
-                    relevant = [e for e in rows if e.get("operator_id",uid)==uid]
+                    same_kind = [x for _, x in batch if x.get("kind", "deploy") == kind]
+                    fallback_owner = uid if len(same_kind) == 1 else None
+                    relevant = [e for e in rows if (e.get("operator_id") or e.get("source") or fallback_owner) == uid]
+                    if kind == "skill":
+                        if rec["status"] == "accepted":
+                            out[i] = "已执行"
+                            continue
+                        if rec["status"].startswith("rejected:"):
+                            why = rec["status"].split(":", 1)[1]
+                            out[i] = "拒绝 · " + REASONS.get(why, why)
+                            continue
+                        if (sum(x.get("operator_id") == uid for x in same_kind) > 1
+                                or any(e.get("trigger") == "MANUAL" for e in relevant)):
+                            out[i] = "未确认"
+                            continue
                     if kind == "servant_withdraw":
                         target = (a.get("row"),a.get("col"))
                         for j,e in enumerate(token_rows):
@@ -353,13 +466,15 @@ class NativeMap:
             return View(f,self.grid,self._pieces(None),clock.bar(dp,cap),[],{},"空编队预览 · 可添加干员")
         indexed = prefix(self.data["actions"],f,before)
         # Keep later inputs for look-ahead mechanics such as the second chant button.
-        acts = [a for i,a in enumerate(self.data["actions"]) if i!=before and (a["frame"]!=f or before is None or i<before)]
+        original = [(i, a) for i, a in enumerate(self.data["actions"]) if i != before and
+                    ("when" in a or a["frame"] != f or before is None or i < before)]
+        acts = [a for _, a in original]
         q = dict(self.data,actions=acts,end_frame=f)
         if self.shared:
             if before is None and self._last is not None and self._last.frame <= f:
                 b = self._last
             else:
-                cls = ArclightBattle if self.stage==STAGE else RecalBattle
+                cls = SHARED[self.stage]
                 b = cls(self.t,q)
             b.advance(f)
             if before is None: self._last=b
@@ -373,7 +488,8 @@ class NativeMap:
                 observer = Observe(f)
                 token = battle_observer.set(observer)
                 try:
-                    report = run_caster_stage(self.t,q)
+                    with trace_manual_inputs.set(True):
+                        report = run_caster_stage(self.t,q)
                 finally:
                     battle_observer.reset(token)
                 b = observer.saved.restore(self.t) if observer.saved else observer.kernel
@@ -381,8 +497,24 @@ class NativeMap:
             if b is None:
                 return self._economy(q,min(f,report.get("through_frame",f)),cell,indexed,report)
         pieces = self._pieces(b)
+        decisions = b.timeline.report() if b.timeline else []
+        if decisions:
+            indexed = [(original[i][0], a) for i, a in resolved_actions(acts, decisions, b.frame)]
+            for d in decisions:
+                d["index"] = original[d["index"]][0]
         clock,dp,cap = (b.clock,b.dp,b.cap) if self.shared else (b.orders.field.timer,b.orders.field.dp,b.orders.field.cap)
         ended = bool(b._terminal)
         choices,locks = ([],{}) if ended else self._menu(b,cell,pieces)
-        return View(b.frame,self.grid,pieces,clock.bar(dp,cap),choices,self._receipts(indexed,b.events,b.frame),
-                    "整局已结算" if ended else "引擎实算",ended,locks)
+        life = b.life if self.shared else b.world.life
+        kills = (sum(getattr(b.enemies.get(row["instance"]), "objective", True) for row in b.finishes)
+                 if self.shared else sum(s.hp <= HP_EPSILON and k not in b.world.departed for k, s in b.states.items()))
+        grid = self.grid
+        if isinstance(b, DimoBattle):
+            grid = dict(grid)
+            for pos, word in b.fields.words.items():
+                t = grid[pos]
+                label = {"Empty":"字格", "Camp":"兵", "Fortune":"财", "Highland":"山"}.get(word, word)
+                grid[pos] = Tile(t.terrain, t.banned, label, t.buildable)
+        return View(b.frame,grid,pieces,clock.bar(dp,cap),choices,self._receipts(indexed,b.events,b.frame),
+                    "整局已结算" if ended else "引擎实算",ended,locks,decisions,
+                    visible_enemies(b, self.enemy_names), life, kills)

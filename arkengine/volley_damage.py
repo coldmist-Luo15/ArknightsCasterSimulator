@@ -17,12 +17,24 @@ def _raw_f32(value):
 
 
 def _position_samples(history, frames, active_samples=None, hidden_samples=None):
-    contacts = RangeContacts()
-    samples = {}
-    active = set()
-    hidden = {}
-    for frame in range(max(frames, default=-1) + 1):
-        for kind, fields in history.get(frame, ()):
+    if isinstance(history, PositionIndex):
+        return history.sample(frames, active_samples, hidden_samples)
+    return PositionCursor(history).sample(frames, active_samples, hidden_samples)
+
+
+class PositionCursor:
+    """按帧读取已经定稿的移动事件。后续减速、眩晕可以改写尚未读取的帧。"""
+
+    def __init__(self, history):
+        self.history = history
+        self.contacts = RangeContacts()
+        self.active, self.ended = set(), set()
+        self.hidden = {}
+        self.through = -1
+
+    def _step(self, frame):
+        contacts, active, hidden = self.contacts, self.active, self.hidden
+        for kind, fields in self.history.get(frame, ()):
             contacts.update(frame, kind, fields)
             instance = fields["instance_id"]
             if kind == "checkpoint_begin" and fields["disappeared"]:
@@ -32,19 +44,66 @@ def _position_samples(history, frames, active_samples=None, hidden_samples=None)
                          "range_motion_unresolved", "route_end_in_range"):
                 hidden.pop(instance, None)
             if kind == "route_end_in_range":
+                self.ended.add(instance)
                 contacts.positions.pop(instance, None)
             if kind in ("route_end_in_range", "range_motion_unresolved") or (
                     kind == "checkpoint_begin" and (fields["disappeared"] or fields.get("command") == "APPEAR_AT_POS")):
                 active.discard(instance)
             elif kind in ("free_motion_sample", "exit_motion_sample", "post_wait_motion_sample") and fields.get("active_ticks", 0) > 0:
                 active.add(instance)
-        if frame in frames:
-            samples[frame] = contacts.positions.copy()
+        self.through = frame
+
+    def sample(self, frames, active_samples=None, hidden_samples=None):
+        samples = {}
+        for frame in sorted(frames):
+            if frame < 0:
+                continue
+            if frame < self.through:
+                raise ValueError("历史采样不能倒退，请为独立回放重新创建游标")
+            for tick in range(self.through + 1, frame + 1):
+                self._step(tick)
+            samples[frame] = self.contacts.positions.copy()
             if active_samples is not None:
-                active_samples[frame] = active.copy()
+                active_samples[frame] = self.active.copy()
             if hidden_samples is not None:
-                hidden_samples[frame] = hidden.copy()
-    return samples
+                hidden_samples[frame] = self.hidden.copy()
+        return samples
+
+
+class PositionIndex:
+    """仅给同一次已定稿的轨迹回放使用。弹道可以回查抬手帧，伤害可以回查前一帧。"""
+
+    def __init__(self, history):
+        self.cursor = PositionCursor(history)
+        self.frames = []
+
+    def at(self, frame):
+        if frame < 0:
+            raise IndexError("不存在负帧位置")
+        c = self.cursor
+        for tick in range(len(self.frames), frame + 1):
+            c._step(tick)
+            if tick and not c.history.get(tick):
+                self.frames.append(self.frames[-1])
+                continue
+            previous = self.frames[-1] if tick else (None, None, None)
+            active = previous[1] if previous[1] == c.active else frozenset(c.active)
+            hidden = previous[2] if previous[2] == c.hidden else c.hidden.copy()
+            self.frames.append((c.contacts.positions.copy(), active, hidden))
+        return self.frames[frame]
+
+    def sample(self, frames, active_samples=None, hidden_samples=None):
+        samples = {}
+        for f in sorted(frames):
+            if f < 0:
+                continue
+            positions, active, hidden = self.at(f)
+            samples[f] = positions.copy()
+            if active_samples is not None:
+                active_samples[f] = set(active)
+            if hidden_samples is not None:
+                hidden_samples[f] = hidden.copy()
+        return samples
 
 
 def _talent_distances(origin, other, radius):

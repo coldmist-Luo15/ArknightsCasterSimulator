@@ -46,6 +46,8 @@ class EnemyTargetFlags:
             self.spans[span["target"]].append(span)
 
     def at(self,key,frame):
+        if key not in self.spans and (key in self.held or not self.passives[key]):
+            return set()
         flags={s["flag"] for s in self.spans.get(key,()) if s["start_frame"]<=frame<=s["end_frame"]}
         if key not in self.held:
             flags.update(flag for flag,delay in self.passives[key].items()

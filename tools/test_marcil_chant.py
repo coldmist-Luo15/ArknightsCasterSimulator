@@ -165,7 +165,7 @@ class MarcilleChant(unittest.TestCase):
         request=json.loads((Path(__file__).resolve().parents[1]/"examples/S3-6-marcil-s3.json").read_bytes())
         request["squad"][0]["skill"]=1
         request["squad"].append(dict(operator="卡涅利安",skill=1,module="Y"))
-        request.update(scene_model="caster_combat",stage_id="main_01-09",end_frame=454,marcil_entry_mana=4)
+        request.update(scene_model="caster_combat",stage_id="main_01-09",end_frame=490,marcil_entry_mana=4)
         request["clock"]["fragment_start_frame"]=0
         deploy,press,*_=request["actions"]
         carnelian="char_426_billro"
@@ -174,8 +174,16 @@ class MarcilleChant(unittest.TestCase):
         disabled=run_caster_stage(CrossbowTables(),dict(request,actions=deploys))
         enabled=run_caster_stage(CrossbowTables(),dict(request,actions=[*deploys,dict(press,frame=290)]))
         events=enabled["events"]
-        self.assertEqual([(e["frame"],e["kind"]) for e in events if e.get("holder")==carnelian and e["kind"]=="incoming_hit"],
-                         [(311,"incoming_hit"),(382,"incoming_hit"),(453,"incoming_hit")])
+        # F241 索敌时，F210 部署的玛露西尔已出保护，F215 部署的卡涅利安仍在保护期。
+        marcil = "char_4141_marcil"
+        self.assertEqual([(e["frame"], e["holder"]) for e in events if e["kind"] == "crossbow_start"],
+                         [(241, marcil), (313, carnelian), (385, carnelian), (457, carnelian)])
+        self.assertEqual([(e["frame"], e["holder"]) for e in events if e["kind"] == "incoming_hit"],
+                         [(270, marcil), (340, carnelian), (411, carnelian), (482, carnelian)])
+        self.assertEqual([(e["frame"], e["target"]) for e in enabled["heals"]],
+                         [(353, marcil), (436, carnelian)])
+        self.assertEqual([(e["frame"], e["mana"]) for e in events if e["kind"] == "mana_spent"],
+                         [(353, 2), (436, 0)])
         healer,=(e for e in enabled["heals"] if e["target"]==carnelian)
         self.assertEqual(healer["frame"],436)
         spent,=(e for e in events if e["kind"]=="mana_spent" and e["frame"]==healer["frame"])

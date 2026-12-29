@@ -10,7 +10,7 @@ from .enemy_aura import DRONE, resistance_aura
 from .fixed import ONE
 from .lin_interactions import AXE, MELEE_ONLY
 from .vent_walk import _slowed_leg, _walk_tick
-from .volley_damage import _position_samples
+from .volley_damage import PositionCursor
 
 
 def _overload(tables, enemy_key, stats, frame, step, *, object_trigger=False):
@@ -112,16 +112,22 @@ def first_vent_segment(tables, scene, motion, history, radii, births, horizon, *
         stuns[instance][tick] = tick+s["duration_ticks"]
     through = positions_through = None
     pending = None
+    # 每次纠正移动只删除当前脉冲之后的轨迹，已读前缀在本次重排中不会再改变。
+    cursor = PositionCursor(history)
+    aura = None
     for idx, frame in enumerate(frames):
         following = frames[idx+1] if idx+1 < len(frames) else min(horizon+1, unsupported_spawn)
         if pending:
             break
         active = {}
-        positions = _position_samples(history, {frame,frame-1} if frame in triggers else {frame}, active)
+        positions = cursor.sample({frame,frame-1} if frame in triggers else {frame}, active)
         snapshot = positions[frame]
-        aura = resistance_aura(tables, scene, receivers, history) if frame >= drone_spawn else None
-        ended = {row["instance_id"] for f, rows in history.items() if f <= frame
-                 for kind, row in rows if kind == "route_end_in_range"}
+        if frame >= drone_spawn:
+            if aura is None:
+                aura = resistance_aura(tables, scene, receivers, {})
+            if aura is not None:
+                aura.extend_to(history, frame)
+        ended = cursor.ended
         updates, planned = [], {}
         amounts = dict(energy)
         for key,start in bomber_births.items():

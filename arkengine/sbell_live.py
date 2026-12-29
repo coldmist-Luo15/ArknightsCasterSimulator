@@ -406,7 +406,8 @@ def blocked_enemy_attack(tables,wave,incoming,key):
     step=_raw_f32(tables.fixed_timestep())
     prefab=unit["prefabKey"]["m_value"] or birth["enemy_key"]
     parts=(_prefab(tables,"enemies",prefab) or {}).get("components",())
-    ability=next((c["fields"] for c in parts if c["path"]=="Default/Body/Combat" and c["script"]=="MeleeAttack"),None)
+    paths=("Default/Body/Combat","Modes/Default/Body/Combat")
+    ability=next((c["fields"] for c in parts if c["path"] in paths and c["script"]=="MeleeAttack"),None)
     attrs=unit["attributes"]
     interval=_raw_f32(attrs["baseAttackTime"]["m_value"]*100/max(10,attrs["attackSpeed"]["m_value"]))
     period=max(1,(interval-READY_EPSILON+step)//step)

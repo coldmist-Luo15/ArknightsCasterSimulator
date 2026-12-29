@@ -104,7 +104,7 @@ class RangedReentries:
                     action, frame, allow_overlap=overlap is not None) is None
                 trace.observe(key, frame, available)
 
-    def advance(self,frame,log,*,overlap_at=None,replace=None):
+    def advance(self,frame,log,*,overlap_at=None,replace=None,record_inputs=False):
         deployed=None
         field=self.field
         trace = stage_readiness.get()
@@ -120,8 +120,13 @@ class RangedReentries:
                 if order and trace is not None:
                     self.observe_deployments(f, trace, overlap_at)
                 uid=a["operator_id"]
-                if a.get("kind","deploy")=="withdraw" and uid not in self.manual_operators and uid in self.placed:
-                    self.leave(f,uid,manual=True)
+                if a.get("kind","deploy")=="withdraw" and uid not in self.manual_operators:
+                    if uid in self.placed:
+                        self.leave(f,uid,manual=True)
+                        if record_inputs:
+                            log.append(dict(kind="withdraw",frame=f,operator_id=uid))
+                    elif record_inputs:
+                        log.append(dict(kind="withdraw_rejected",frame=f,operator_id=uid,reason="not_deployed"))
                 if a.get("kind","deploy")!="deploy":
                     continue
                 if trace is not None:
@@ -130,12 +135,14 @@ class RangedReentries:
                 overlap = overlap_at(a) if overlap_at else None
                 reason="already_deployed" if uid in self.placed else field.place_operator(a,allow_overlap=overlap is not None)
                 if reason:
-                    if f>self.first and uid==self.uid:
+                    if record_inputs or f>self.first and uid==self.uid:
                         log.append(dict(kind="deploy_rejected",frame=f,reason=reason,operator_id=uid))
                     continue
                 if overlap is not None:
                     replace(f, overlap, uid)
                 self.placed[uid],self.paid[uid]=a,price
+                if record_inputs and uid not in self.manual_operators:
+                    log.append(dict(kind="ally_deployed",frame=f,operator_id=uid,row=a["row"],col=a["col"]))
                 if uid==self.uid and f>self.first:
                     w=self.world
                     w.hp=_raw_f32(w.cards[uid]["panel_attributes"]["maxHp"])

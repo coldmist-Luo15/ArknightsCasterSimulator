@@ -105,6 +105,16 @@ class ModelData:
         self._prefab_data = {}
         self._requested_level = None
 
+    def mount_stage(self, path, stage_id):
+        """仅在当前这份表中使用指定地图包，不改变其他预览线程或进程的关卡来源。"""
+        path = Path(path).resolve()
+        pack = _parameters(path)
+        if pack.index.get("kind") != "stage" or stage_id not in pack.index.get("stages", {}):
+            raise ValueError(f"所选地图包中没有关卡 {stage_id}")
+        if self._stages is not None or self._active_stage is not None:
+            raise ValueError("请在开始读取关卡前装载地图包")
+        self._extra_stages.append(path)
+
     def _stage_files(self):
         if self._stages is None:
             paths = [p for p in self._stage_paths if p.is_file()] + self._extra_stages
@@ -130,9 +140,10 @@ class ModelData:
             self.source.pop("stage_parameters", None)
 
     def select_stage(self, stage_id):
-        if stage_id == "crisis_v2_04-01" and not any(stage_id in p.index["stages"] for p in
+        supplemental = {"crisis_v2_04-01": "arclight", "crisis_v2_05-01": "dimo"}
+        if stage_id in supplemental and not any(stage_id in p.index["stages"] for p in
                 self._stage_files() if p.path in self._extra_stages):
-            archive = MODEL_DIR / "stages-arclight-V079.zip"
+            archive = MODEL_DIR / f"stages-{supplemental[stage_id]}-V079.zip"
             if archive.is_file():
                 pack = _parameters(archive)
                 self._activate(pack)

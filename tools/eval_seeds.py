@@ -37,15 +37,28 @@ def write_json(path, value):
             temporary.unlink(missing_ok=True)
 
 
-def seed_pool(request, count, base=0, pool=None, *, exclude=()):
-    fixed = request.get("map_random_seed", 0)
+def stream_key(pair):
+    """BattleRandom 用种子的绝对值初始化。报告保留原符号，去重和排除按实际流。"""
+    if (not isinstance(pair, (list, tuple)) or len(pair) != 2 or
+            any(type(n) is not int or not -(1 << 31) <= n < 1 << 31 for n in pair)):
+        raise ValueError("种子池需要有符号 32 位的战斗、地图种子")
+    return abs(pair[0]), abs(pair[1])
+
+
+def seed_pool(request, count, base=0, pool=None, *, exclude=(), double_random=False):
+    if type(count) is not int or count <= 0:
+        raise ValueError("局数须为正整数")
+    if double_random and pool is not None:
+        raise ValueError("显式种子表不能同时重新抽取双随机种子")
+    fixed = None if double_random else request.get("map_random_seed", 0)
+    used = {stream_key(p) for p in exclude}
     if pool is None:
-        used = set(exclude)
         pairs = []
         for pair in trial_seeds(count + len(used) + 100, base, fixed):
-            if pair not in used:
+            key = stream_key(pair)
+            if key not in used:
                 pairs.append(pair)
-                used.add(pair)
+                used.add(key)
                 if len(pairs) == count:
                     return pairs
         raise ValueError("无法生成所需的不重复种子对")
@@ -56,13 +69,12 @@ def seed_pool(request, count, base=0, pool=None, *, exclude=()):
         elif isinstance(entry, dict):
             pair = (entry["battle_random_seed"], entry.get("map_random_seed", fixed))
         else:
-            pair = tuple(entry)
-        if len(pair) != 2 or any(type(n) is not int or not -(1<<31) <= n < 1<<31 for n in pair):
-            raise ValueError("种子池需要有符号 32 位的战斗、地图种子")
-        pairs.append(pair)
-    if len(set(pairs)) != len(pairs) or len(pairs) < count:
+            pair = entry
+        stream_key(pair)
+        pairs.append(tuple(pair))
+    if len({stream_key(p) for p in pairs}) != len(pairs) or len(pairs) < count:
         raise ValueError("种子池有重复的种子对或长度不足")
-    if set(pairs[:count]).intersection(exclude):
+    if any(stream_key(p) in used for p in pairs[:count]):
         raise ValueError("指定种子池与排除的种子重叠")
     return pairs[:count]
 
@@ -268,6 +280,7 @@ def main():
     p.add_argument("--request", type=Path, required=True)
     p.add_argument("--seeds", type=int, help="默认 100；提供种子池时默认取全池")
     p.add_argument("--base-seed", type=int, default=0)
+    p.add_argument("--double-random", action="store_true", help="同时重抽战斗与地图种子。默认沿用请求中的地图种子")
     p.add_argument("--seed-pool", type=Path, help="JSON 战斗种子数组或 [战斗种子,地图种子] 数组")
     p.add_argument("--workers", type=int, default=DEFAULT_WORKERS)
     p.add_argument("--early-stop", action="store_true")
@@ -315,10 +328,7 @@ def main():
             used = {(r["battle_random_seed"], r["map_random_seed"]) for r in previous["runs"]}
             excluded.update(used)
             exclusion_reports.append(dict(file=path.name, seeds=len(used), report_sha256=fingerprint(previous)))
-        if shadow:
-            # Automatically generated seeds are nonnegative; explicit pools may use either sign.
-            excluded = {(bs, ms) for b, m in excluded for bs in (b, -b) for ms in (m, -m)}
-        pairs = seed_pool(request, count, args.base_seed, pool, exclude=excluded)
+        pairs = seed_pool(request, count, args.base_seed, pool, exclude=excluded, double_random=args.double_random)
         output_paths=[p.resolve() for p in (args.checkpoints,args.append_checkpoints,args.output) if p]
         if len(output_paths)!=len(set(output_paths)):
             raise ValueError("批次输出、导出样本与追加样本须使用不同文件")
@@ -345,6 +355,7 @@ def main():
                 sample_sink=sink if stream or args.append_checkpoints else None)
             if args.append_checkpoints:
                 report["rolling_checkpoints"]=append_settled(args.append_checkpoints,appended,request["stage_id"])
+        report["sampling"] = "pool" if pool is not None else "double_random" if args.double_random else "fixed_map"
         if shadow:
             report["shadow_audit"].update(base_seed=args.base_seed if pool is None else None,
                 seed_pool_file=args.seed_pool.name if args.seed_pool else None, excluded_reports=exclusion_reports)

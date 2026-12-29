@@ -15,6 +15,7 @@ from .carnelian_live import CarnelianBattle
 from .carnelian_stage import run_carnelian_stage
 from .ceobe_stage import run_ceobe_stage
 from .ebenholz_stage import run_ebenholz_stage
+from .eyja_aura import EYJA
 from .eyja_stage import run_eyja_stage
 from .gallus_stage import run_gallus_stage
 from .goldenglow_stage import run_goldenglow_stage
@@ -41,7 +42,7 @@ from .opening_replay import run_opening
 from .passenger_live import PassengerBattle
 from .passenger_stage import run_passenger_stage
 from .passenger_chain_stage import run_passenger_chain_stage
-from .recal_scene import STAGE_ID as RECAL_H5_1
+from .recal_scene import STAGE_ID as RECAL_H5_1, ORIGINAL_H5
 from .qanik_link import run_qanik_stage
 from .sbell_stage import run_sbell_stage
 from .stage_channel import UnsupportedChannelScene
@@ -100,6 +101,10 @@ ORDINARY_STAGE_SKILLS = {
 
 def _run_with_recipients(handler, tables, request, squad, active_ids):
     recipients = [card["operator_id"] for card in squad if card["operator_id"] not in active_ids]
+    for action in request["actions"]:
+        if (action.get("kind") == "withdraw" and action.get("operator_id") in recipients and
+                isinstance(action.get("when"),dict) and action["when"].get("delay",1) == 0):
+            raise ValueError("普通图仅参与站位的队友在帧初撤退，请至少延迟 1 帧")
     from .battle_random import battle_observer
     observer = battle_observer.get()
     if observer is not None and hasattr(observer, "recipients"):
@@ -129,6 +134,10 @@ def run_caster_stage(tables,request):
     if morpheus and tables.data_version != "V080":
         from .v080_tables import V080Tables
         tables = V080Tables()
+    if stage_id == ORIGINAL_H5:
+        from .recal_battle import OrdinaryH5Battle
+        from .battle_snapshot import run_frame_battle
+        return run_frame_battle(OrdinaryH5Battle, tables, request)
     if stage_id == RECAL_H5_1:
         from .recal_battle import run_recal_stage
         return run_recal_stage(tables, request)
@@ -136,6 +145,10 @@ def run_caster_stage(tables,request):
         from .arclight_battle import ArclightBattle
         from .battle_snapshot import run_frame_battle
         return run_frame_battle(ArclightBattle,tables,request)
+    if stage_id == "crisis_v2_05-01":
+        from .dimo_battle import DimoBattle
+        from .battle_snapshot import run_frame_battle
+        return run_frame_battle(DimoBattle, tables, request)
     if isinstance(stage_id, str) and stage_id.lower().rsplit("/", 1)[-1].removeprefix("level_").startswith("crisis_v2_"):
         raise ValueError(f"危机合约主图 {stage_id} 可读原图，所选指标与满编同场战斗尚未接入正式整局入口")
     if isinstance(stage_id, str) and stage_id.startswith("level_recalrune_"):
@@ -149,15 +162,31 @@ def run_caster_stage(tables,request):
              AMIYA:AMIYA, "amiya":AMIYA, "阿米娅":AMIYA, "术师阿米娅":AMIYA, "术士阿米娅":AMIYA}
     casters = {names[key]: p for p in request["squad"]
                  if (key := str(p.get("operator", p.get("operator_id"))).strip().casefold()) in names}
+    # Retain Eyja's dedicated single-caster and Ifrit executors for legacy timelines.
+    if casters or morpheus or (len(request["squad"]) == 1 and any("when" in a for a in actions)):
+        for pick in request["squad"]:
+            name = str(pick.get("operator", pick.get("operator_id"))).strip().casefold()
+            if name in (EYJA, "艾雅法拉", "eyjafjalla"):
+                casters[EYJA] = pick
     buttons = {a["operator_id"] for a in actions if a.get("kind") == "skill"}
     deployed = {a["operator_id"] for a in actions if a.get("kind", "deploy") == "deploy"}
     ordinary = None
     paired_deployment = bool(deployed & casters.keys()) and MorpheusBattle.uid not in deployed
-    if casters and buttons <= casters.keys() and (buttons or paired_deployment or not deployed):
+    if morpheus and MorpheusBattle.uid in deployed and casters:
+        from .morphs_squad import MorpheusSquad, LIVE_ALLIES
+        team = {uid: p for uid, p in casters.items() if uid in LIVE_ALLIES}
+        ordinary = MorpheusSquad if team else MorpheusBattle
+        active = {MorpheusBattle.uid: morpheus, **team}
+    elif casters and buttons <= casters.keys() and (buttons or paired_deployment or not deployed):
         ordinary, active = OrdinaryCasterSquad, casters
     elif morpheus and (len(request["squad"]) == 1 or MorpheusBattle.uid in deployed):
         ordinary, active = MorpheusBattle, {MorpheusBattle.uid: morpheus}
     if ordinary and mode in (None, "caster_combat"):
+        if EYJA in active and "eyja_deployment_seed" in request:
+            seed = request["eyja_deployment_seed"]
+            if request.get("battle_random_seed", seed) != seed:
+                raise ValueError("艾雅法拉部署与后续技能必须使用同一条战斗随机流")
+            request = dict(request, battle_random_seed=seed)
         squad = [stage_loadout(tables, p) if p in active.values() else shared_barrier_loadout(
                  tables, p, position_only=True) for p in request["squad"]]
         return _run_with_recipients(ordinary.stage_run, tables.for_combat(request.get("battle_random_seed", 0)),
@@ -198,6 +227,12 @@ def run_caster_stage(tables,request):
                 and all(a.get("kind")!="skill" or a["operator_id"]==selected["operator_id"] for a in actions)):
             live_handler=entry[0].stage_run
     if PURGATORY in casters and (live_handler or eyja) and mode in (None, "caster_combat"):
+        request = _ordinary_request(tables, request)
+    # 旧开局请求的 first_affordable 由 opening_replay 的费用时钟解析，无观察窗口。
+    if any("when" in a and a["when"] != "first_affordable" for a in actions):
+        if not live_handler or mode not in (None, "caster_combat") or (request.get("track_damage") and "char_4046_ebnhlz" in operators):
+            raise ValueError("该编队使用专项执行器，未提供条件输入时钟。请切换帧数轴或使用支持逐帧输入的编队")
+        mode = "caster_combat"
         request = _ordinary_request(tables, request)
     if mode is None:
         if (not tracked and (live_handler or blaze or operators and (operators<=pair or continuous_solo or marcil or ifrit_support or shared or aphris or snow or logos or nymph or eyja)) and all("frame" in a for a in actions)

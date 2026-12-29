@@ -17,12 +17,14 @@ from tools.seed_simulation import Settings, prune_signal, tables_for
 from tools.train_pruner import train
 
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures/arclight"
+
+
 class ArclightMapTests(unittest.TestCase):
     def test_terminal_settlement_uses_reported_frame(self):
-        root = Path(__file__).resolve().parents[1]/"runs/2026-12-07-arclight"
         for name, status in (("base_request", "defeat"), ("winning_request", "victory_projected")):
             with self.subTest(axis=name):
-                q = read_json(root/f"{name}.json")
+                q = read_json(FIXTURES / f"{name}.json")
                 replay = ArclightBattle(tables_for(q), q).run()
                 settled = replay["settlement"]
                 self.assertEqual(settled["through_frame"], replay["through_frame"])
@@ -44,8 +46,7 @@ class ArclightMapTests(unittest.TestCase):
         self.assertEqual(cardinal(-.4,.1),"DOWN")
 
     def test_direction_changes_actual_attack_clock_and_reverses(self):
-        p=Path(__file__).resolve().parents[1]/"runs/2026-12-07-arclight/winning_request.json"
-        q=read_json(p)
+        q = read_json(FIXTURES / "winning_request.json")
         q["squad"]=q["squad"][:1]
         first=q["actions"][0]
         for direction,row,frames in (("DOWN",5,[319,357]),("RIGHT",5,[319,367]),("LEFT",5,[319,367]),("UP",3,[319,384])):

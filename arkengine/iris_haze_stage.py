@@ -35,8 +35,24 @@ class Caster:
                                          module_id=card["module"], module_level=card["module_level"])
         self.bb = {r["key"]: r["value"] for r in card["skill_row"]["blackboard"]}
         self.panel = card["panel_attributes"]
-        self.power = _raw_f32(self.panel["atk"])
+        self.base_power = _raw_f32(self.panel["atk"])
         self.generation = self.sp = None
+
+    def attack_power(self):
+        skill = _raw_f32(self.bb["atk"]) if getattr(self, "active", False) else 0
+        return mul(self.base_power, ONE + getattr(self.b, "flame_bonus", 0) + skill)
+
+    @property
+    def power(self):
+        return self.attack_power()
+
+    def leave(self):
+        self.generation = None
+
+    def advance(self, frame):
+        if self.generation is not None:
+            self.sp.advance(self.b.step, stopped=frame < self.recover)
+            self.tick(frame)
 
     def deploy(self, frame, place):
         b = self.b
@@ -79,6 +95,8 @@ class Caster:
         return unit["hp"]
 
     def targets(self, frame):
+        if getattr(self.b,"units",{}).get(self.uid,{}).get("stun_until",0)>frame:
+            return {}
         rows = self.b.pool(frame, self.cells, observer_born=self.generation)
         return {r["id"]: r for r in rows if r["id"] not in self.b.world.sleeping}
 
@@ -117,6 +135,28 @@ class Caster:
         return cast
 
 
+def iris_wake_radius(ev, attack):
+    """Bind the sleep projectile to the immediate, zero-delay stop collider it emits on finish."""
+    missiles = ev["projectiles"][attack["_projectileKey"]]
+    controller = component(missiles.get("logic") or missiles["base"], "", "SimpleProjectile")["_actionController"]
+    buff, = (p for p in controller["_extraBuffsInTheEnd"] if p["buffKey"] == "iris_s_2[sleep]")
+    event = ev["templates"][buff["templateKey"]]["eventToActions"]["ON_BUFF_FINISH"][-1]
+    if ("+EmitProjectile," not in event["$type"] or event["_ev"] != "ON_HIT_OBJECT"
+            or not event["_forceDealHitTarget"] or event["_projectileKey"]
+            or buff["attributes"]["abnormalCombos"] not in ([0], ["SLEEPING"])):
+        raise ValueError("爱丽丝睡眠结束时的发射条件不符")
+    key, = (r["valueStr"] for r in buff["blackboard"] if r["key"] == "projectile")
+    shot = ev["projectiles"][key]["base"]
+    move = component(shot, "", "AttachToTarget")
+    hit = component(shot, "", "HitBehaviour")
+    body = component(shot, "", "SimpleProjectile")
+    if (body["_randomDelayToBorn"] or not move["_immediatelyReach"] or move["_delayToStart"]
+            or move["_delayTime"] or move["_extraDelayTime"] or not move["_stopIfTargetDead"]
+            or not hit["_onlyCheckHitWhenStop"] or hit["_onlyCheckHitWhenReachTarget"]):
+        raise ValueError("爱丽丝醒转弹体已不满足即时停弹条件")
+    return component(shot, "", "CircleCollider2D")["m_Radius"]
+
+
 class Iris(Caster):
     def __init__(self, battle, card):
         super().__init__(battle, card)
@@ -126,13 +166,20 @@ class Iris(Caster):
         self.skill = component(self.ev["skill"], "", "RangedAttack")
         unit = battle.tables.read("excel/character_table.json")[self.uid]
         self.capacity = int(trait_board(unit, card["module_phase"] or {}, card)["times"])
-        self.stored_power = mul(self.power, _raw_f32(_board(card, 0, "1").get("atk_scale", 1)))
-        self.burst_power = mul(self.power, _raw_f32(self.bb["atk_scale"]))
-        wake_projectile = self.ev["projectiles"]["projectile_chr_iris_s2"]["base"]
-        self.radius = next(c["fields"]["m_Radius"] for c in wake_projectile["components"] if c["script"] == "CircleCollider2D")
+        self.stored_scale = _raw_f32(_board(card, 0, "1").get("atk_scale", 1))
+        self.burst_scale = _raw_f32(self.bb["atk_scale"])
+        self.radius = iris_wake_radius(self.ev, self.skill)
         self.immune = {k for k, row in battle.world.stats.items() if innate_dream_resistance(
             battle.tables, battle.world.scene.enemies[row["enemy_key"]], row["prefab"])[0]}
         self.dreams = {}
+
+    @property
+    def stored_power(self):
+        return mul(self.power, self.stored_scale)
+
+    @property
+    def burst_power(self):
+        return mul(self.power, self.burst_scale)
 
     def deploy(self, frame, place):
         super().deploy(frame, place)
@@ -147,7 +194,8 @@ class Iris(Caster):
 
     def can_sleep(self, key, frame):
         return (key not in self.immune and "SLEEP_IMMUNE" not in self.b.world.wave.flags.at(key, frame)
-                and key not in self.b.world.sleeping)
+                and key not in self.b.world.sleeping
+                and not (hasattr(self.b, "dreams") and key in self.b.dreams.active))
 
     def button(self, frame, action):
         rows = self.targets(frame)
@@ -168,6 +216,9 @@ class Iris(Caster):
     def tick(self, frame):
         if frame == self.end:
             self.log(frame, "iris_cast_end", first_recovery_tick=self.recover)
+        if getattr(self.b,"units",{}).get(self.uid,{}).get("stun_until",0)>frame:
+            self.charge_at = None
+            return
         if self.charge_at == frame:
             self.stored += 1
             self.charge_at = None
@@ -234,7 +285,6 @@ class Haze(Caster):
     def begin_deployment(self, frame, place, rows, cols):
         super().begin_deployment(frame, place, rows, cols)
         self.active = self.sequence = False
-        self.power = self.attack_power()
         self.timer = AnimatedAttackClock(self.gauge.step)
 
     def button(self, frame, action):
@@ -249,12 +299,8 @@ class Haze(Caster):
             maximum = mul(maximum, ONE+_raw_f32(self.bb["max_hp"]))
         hp = self.change_max_hp(maximum)
         self.active = active
-        self.power = self.attack_power()
         self.log(frame, "haze_skill_start" if active else "haze_skill_end", max_hp_q32=maximum,
                  source_hp_q32=hp, attack_q32=self.power, attack_speed=self.speed())
-
-    def attack_power(self):
-        return mul(_raw_f32(self.panel["atk"]), ONE+(_raw_f32(self.bb["atk"]) if self.active else 0))
 
     def speed(self):
         return self.panel["attackSpeed"] + (self.bb["attack_speed"] if self.active else 0)

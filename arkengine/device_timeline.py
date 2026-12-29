@@ -1,4 +1,5 @@
 """Ordinary V079 heat vent recovery, channel clock and per-pulse contact snapshots."""
+from dataclasses import dataclass
 from fractions import Fraction
 
 from .attack_range import circle_in_range, range_cells
@@ -52,28 +53,50 @@ def _pulse_contact(target, cells, board):
     return record
 
 
-def vent_timeline(tables, scene, horizon, *, first_object_frame=1, received_hits=(), targets_at=None):
-    """Received hits are confirmed ON_TAKE_DAMAGE events with before_objects or after_objects timing.
+@dataclass
+class VentClock:
+    """共用预置装置时钟。对象阶段读技力，协程阶段取接触并结束引导。"""
+    unit: dict
+    board: dict
+    cells: list
+    gauge: NaturalSkillPoints
+    step: int
+    offsets: tuple
+    end: int
+    start: int | None = None
+    stopped: bool = False
 
-    targets_at(alias, frame) returns current snapshots of potential contacts, or None for unknown.
-    This timeline never invents damage recipients or feeds conditional effects back into movement.
-    """
-    if type(first_object_frame) is not int or type(horizon) is not int or min(first_object_frame, horizon) < 0:
-        raise ValueError("喷口首个对象更新帧与终点须为非负整数")
+    def credit(self, frame, phase):
+        before = self.gauge.points
+        if not self.stopped:
+            self.gauge.points = min(self.gauge.maximum, before + int(self.board["sp"]))
+        return dict(frame=frame, phase=phase, before=before, after=self.gauge.points, stopped=self.stopped)
+
+    def advance(self, frame):
+        self.gauge.advance(self.step, stopped=self.stopped)
+        self.stopped = self.start is not None
+        if not self.stopped and self.gauge.points == self.gauge.cost:
+            self.start, self.stopped = frame, True
+            self.gauge.points -= self.gauge.cost
+            return True
+        return False
+
+    def channel(self, frame):
+        if self.start is None:
+            return False, False
+        age = frame - self.start
+        if age == self.end:
+            self.start = None
+        return age in self.offsets, age == self.end
+
+
+def vent_clocks(tables, scene):
     _templates(tables)
     profile = tables._prefab_data["lin_ordinary_shield_and_spout"]
     step = int(tables.fixed_timestep() * ONE)
     ranges = tables.device_table("excel/range_table.json")
     grid = scene.level["mapData"]["map"]
     devices = {}
-    hits = {}
-    for hit in received_hits:
-        frame, alias, phase = hit["frame"], hit["alias"], hit["phase"]
-        if (type(frame) is not int or not first_object_frame <= frame <= horizon
-                or alias not in scene.device_skills or phase not in ("before_objects", "after_objects")):
-            raise ValueError("喷口受击事件缺少在场设备、有效帧或相对对象更新顺序")
-        index = (alias, frame, phase)
-        hits[index] = hits.get(index, 0) + 1
     for unit in scene.predefines:
         if unit["inst"]["characterKey"] != "trap_124_eradio":
             continue
@@ -91,35 +114,47 @@ def vent_timeline(tables, scene, horizon, *, first_object_frame=1, received_hits
         cells = range_cells(ranges[skill["rangeId"]], dict(**unit["position"], direction=unit["direction"]),
                             len(grid), len(grid[0]))
         gauge = NaturalSkillPoints(min(sp["initSp"], sp["spCost"]), sp["spCost"], sp["spCost"], RecoveryTimer(ONE))
+        devices[alias] = VentClock(unit, board, cells, gauge, step, tuple(offsets), end)
+    return devices
+
+
+def vent_timeline(tables, scene, horizon, *, first_object_frame=1, received_hits=(), targets_at=None):
+    """Received hits are confirmed ON_TAKE_DAMAGE events with before_objects or after_objects timing.
+
+    targets_at(alias, frame) returns current snapshots of potential contacts, or None for unknown.
+    This timeline never invents damage recipients or feeds conditional effects back into movement.
+    """
+    if type(first_object_frame) is not int or type(horizon) is not int or min(first_object_frame, horizon) < 0:
+        raise ValueError("喷口首个对象更新帧与终点须为非负整数")
+    step = int(tables.fixed_timestep() * ONE)
+    devices = {}
+    hits = {}
+    for hit in received_hits:
+        frame, alias, phase = hit["frame"], hit["alias"], hit["phase"]
+        if (type(frame) is not int or not first_object_frame <= frame <= horizon
+                or alias not in scene.device_skills or phase not in ("before_objects", "after_objects")):
+            raise ValueError("喷口受击事件缺少在场设备、有效帧或相对对象更新顺序")
+        index = (alias, frame, phase)
+        hits[index] = hits.get(index, 0) + 1
+    for alias, clock in vent_clocks(tables, scene).items():
+        gauge, board, cells = clock.gauge, clock.board, clock.cells
         casts, pulses, credits, ends = [], [], [], []
-        devices[alias] = dict(skill_level=unit["mainSkillLvl"], initial_sp=gauge.points, cost=gauge.cost,
+        devices[alias] = dict(skill_level=clock.unit["mainSkillLvl"], initial_sp=gauge.points, cost=gauge.cost,
                               recovery_per_hit=board["sp"], cells=cells, casts=casts, pulses=pulses, ends=ends, hits=credits)
-        start, stopped = None, False
         for frame in range(first_object_frame, horizon + 1):
-            def credit(phase):
-                for _ in range(hits.get((alias, frame, phase), 0)):
-                    before = gauge.points
-                    if not stopped:
-                        gauge.points = min(gauge.maximum, before + int(board["sp"]))
-                    credits.append(dict(frame=frame, phase=phase, before=before, after=gauge.points, stopped=stopped))
-            credit("before_objects")
-            gauge.advance(step, stopped=stopped)
-            stopped = start is not None
-            if start is None and gauge.points == gauge.cost:
-                start, stopped = frame, True
-                gauge.points -= gauge.cost
+            for _ in range(hits.get((alias, frame, "before_objects"), 0)):
+                credits.append(clock.credit(frame, "before_objects"))
+            if clock.advance(frame):
                 casts.append(frame)
-            credit("after_objects")
-            if start is None:
-                continue
-            age = frame - start
-            if age in offsets:
+            for _ in range(hits.get((alias, frame, "after_objects"), 0)):
+                credits.append(clock.credit(frame, "after_objects"))
+            pulse, ended = clock.channel(frame)
+            if pulse:
                 current = None if targets_at is None else targets_at(alias, frame)
                 contacts = None if current is None else [v for t in current if (v := _pulse_contact(t, cells, board))]
                 pulses.append(dict(frame=frame, phase="COROUTINES", contacts=contacts))
-            if age == end:
+            if ended:
                 ends.append(frame)
-                start = None
         devices[alias]["final_sp"] = gauge.points
     return dict(devices=devices, first_object_frame=first_object_frame, through_frame=horizon, step_q32=step,
                 conditions=["deterministic_fixed_time_and_uninterrupted_channel", "all_external_vent_hits_supplied",

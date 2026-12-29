@@ -1,0 +1,295 @@
+{
+  "scene_model": "caster_combat",
+  "stage_id": "crisis_v2_04-01",
+  "battle_random_seed": 17,
+  "map_random_seed": 51,
+  "crisis_rune_ids": [
+    "enemy_atk_1"
+  ],
+  "squad": [
+    {
+      "operator_id": "char_4133_logos",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_4204_mantra",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_1046_sbell2",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_4146_nymph",
+      "skill": 2,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_4229_aphris",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_4141_marcil",
+      "skill": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_501_durin",
+      "level": 30,
+      "potential": 6,
+      "elite": 0
+    },
+    {
+      "operator_id": "char_4152_morphs",
+      "skill": 3,
+      "module": "uniequip_002_morphs",
+      "module_level": 3,
+      "skill_level": 10,
+      "level": 90,
+      "potential": 6,
+      "elite": 2
+    },
+    {
+      "operator_id": "char_141_nights",
+      "skill": 2,
+      "skill_level": 10,
+      "level": 70,
+      "potential": 6,
+      "elite": 2
+    }
+  ],
+  "actions": [
+    {
+      "operator_id": "char_4133_logos",
+      "frame": 287,
+      "row": 5,
+      "col": 3,
+      "direction": "DOWN"
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "frame": 870,
+      "row": 3,
+      "col": 6,
+      "direction": "RIGHT"
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "kind": "skill",
+      "frame": 1400
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "frame": 1480,
+      "row": 6,
+      "col": 7,
+      "direction": "RIGHT"
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "frame": 2100,
+      "row": 3,
+      "col": 9,
+      "direction": "LEFT"
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "kind": "skill",
+      "frame": 2350
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "kind": "skill",
+      "frame": 2920
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "frame": 3100,
+      "row": 5,
+      "col": 6,
+      "direction": "DOWN"
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "kind": "skill",
+      "frame": 3500
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "kind": "skill",
+      "frame": 3500
+    },
+    {
+      "operator_id": "char_4204_mantra",
+      "frame": 3710,
+      "row": 5,
+      "col": 5,
+      "direction": "DOWN"
+    },
+    {
+      "operator_id": "char_1046_sbell2",
+      "frame": 4390,
+      "row": 3,
+      "col": 4,
+      "direction": "UP"
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "kind": "skill",
+      "frame": 4530
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "kind": "skill",
+      "frame": 4550
+    },
+    {
+      "operator_id": "char_4204_mantra",
+      "kind": "skill",
+      "frame": 4800
+    },
+    {
+      "operator_id": "char_4146_nymph",
+      "frame": 5010,
+      "row": 4,
+      "col": 9,
+      "direction": "LEFT"
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "kind": "skill",
+      "frame": 5100
+    },
+    {
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill",
+      "frame": 5400
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "kind": "skill",
+      "frame": 5800
+    },
+    {
+      "operator_id": "char_4141_marcil",
+      "frame": 6030,
+      "row": 5,
+      "col": 2,
+      "direction": "DOWN"
+    },
+    {
+      "operator_id": "char_4146_nymph",
+      "kind": "skill",
+      "frame": 6050
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "kind": "skill",
+      "frame": 6600
+    },
+    {
+      "operator_id": "char_4146_nymph",
+      "kind": "skill",
+      "frame": 6620
+    },
+    {
+      "operator_id": "char_1038_whitw2",
+      "kind": "skill",
+      "frame": 6700
+    },
+    {
+      "operator_id": "char_4204_mantra",
+      "kind": "skill",
+      "frame": 7570
+    },
+    {
+      "operator_id": "char_4141_marcil",
+      "kind": "skill",
+      "frame": 7800
+    },
+    {
+      "operator_id": "char_180_amgoat",
+      "kind": "skill",
+      "frame": 8040
+    },
+    {
+      "operator_id": "char_213_mostma",
+      "kind": "skill",
+      "frame": 8140
+    },
+    {
+      "operator_id": "char_377_gdglow",
+      "kind": "skill",
+      "frame": 8180
+    },
+    {
+      "operator_id": "char_1046_sbell2",
+      "kind": "skill",
+      "frame": 8210
+    },
+    {
+      "operator_id": "char_4146_nymph",
+      "kind": "skill",
+      "frame": 8310
+    },
+    {
+      "operator_id": "char_4133_logos",
+      "kind": "skill",
+      "frame": 8600
+    }
+  ]
+}

@@ -59,9 +59,7 @@ class NecrasBattle(RangedOperatorBattle):
         self.attached_shots = []
         self.controls = request.get("operator_status_effects", ())
         if self.slot == 2:
-            self.lasso = next(c["fields"] for c in self.ev["skill"]["components"] if c["script"] == "RangedAttack")
-            parts = self.ev["projectiles"][self.lasso["_projectileKey"]]["logic"]["components"]
-            self.lasso_speed = next(c["fields"]["_speed"] for c in parts if c["script"] == "HarpoonMovement")
+            self.prepare_lasso()
         self.spawn_delay = self.ticks(next(v["value"] for v in
             self.ev["templates"]["necras_t_1"]["eventToActions"]["ON_OWNER_KILLED"][1]["_succeedNodes"][1]
             ["_buff"]["blackboard"] if v["key"] == "interval"))
@@ -220,6 +218,9 @@ class NecrasBattle(RangedOperatorBattle):
         if not self.world.present:
             return
         pos = self.world.positions[frame].get(key) or self.world.positions.get(frame-1, {}).get(key)
+        self.death_in_range(frame, key, pos)
+
+    def death_in_range(self, frame, key, pos):
         in_owner = pos is not None and self.in_cells(key, pos, self.owner_cells())
         token_aura = (pos is not None and self.card["module_level"] == 3 and
                       any(self.in_cells(key, pos, self.servants.cells(t, t["channel"] is not None, extend=self.servants.aura_extends))
@@ -240,10 +241,7 @@ class NecrasBattle(RangedOperatorBattle):
         power = self.power(frame) if self.generation == shot["generation"] else shot["cached_power"]
         self.hit(frame, row["id"], self.uid, power, 1, "necras_hit")
 
-    def tick(self, frame):
-        if not self.world.present:
-            return
-        self.collect_deaths(frame)
+    def summon_due(self, frame):
         if self.spawn_queue and frame >= self.spawn_at:
             source = self.spawn_queue.popleft()
             count = len(self.servants.live)
@@ -251,6 +249,12 @@ class NecrasBattle(RangedOperatorBattle):
             self.log("servant_summon_attempt", frame, source=source, count=count, queued=len(self.spawn_queue))
             self.servants.attempt(frame, preferred)
             self.spawn_at = frame+self.spawn_delay
+
+    def tick(self, frame):
+        if not self.world.present:
+            return
+        self.collect_deaths(frame)
+        self.summon_due(frame)
         for due in self.dragon_delays[:]:
             if due == frame:
                 self.servants.upgrade_dragon(frame)
@@ -283,14 +287,22 @@ class NecrasBattle(RangedOperatorBattle):
         self.bolts(frame)
         self.cleanup(frame)
 
+    def prepare_lasso(self):
+        self.lasso = next(c["fields"] for c in self.ev["skill"]["components"] if c["script"] == "RangedAttack")
+        parts = self.ev["projectiles"][self.lasso["_projectileKey"]]["logic"]["components"]
+        self.lasso_speed = next(c["fields"]["_speed"] for c in parts if c["script"] == "HarpoonMovement")
+
+    def lasso_targets(self, frame):
+        rows = self.targets(frame, self.skill_cells)
+        return self.world.wave.attack_order([r["id"] for r in rows], frame, observer_born=self.generation)
+
     def button(self, frame, action):
         if self.cast or self.sp.points < self.sp.cost:
             self.log("skill_rejected", frame, sp=self.sp.points)
             return
         targets = []
         if self.slot == 2:
-            rows = self.targets(frame, self.skill_cells)
-            targets = self.world.wave.attack_order([r["id"] for r in rows], frame, observer_born=self.generation)
+            targets = self.lasso_targets(frame)
             if not targets:
                 self.log("skill_rejected", frame, reason="no_target")
                 return
@@ -345,6 +357,29 @@ class NecrasBattle(RangedOperatorBattle):
         else:
             self.advance_s3(frame, cast)
 
+    def lasso_flags(self, key, frame):
+        return self.world.wave.flags.at(key, frame) if self.world.wave.flags else ()
+
+    def attach_sleep(self, frame, key, flags, expires):
+        attrs = self.world.scene.enemies[self.world.stats[key]["enemy_key"]]["attributes"]
+        if attrs["sleepImmune"]["m_value"] or key in self.sleep_immune or "SLEEP_IMMUNE" in flags:
+            return False
+        self.sleeping.add(key)
+        self.control(key, frame)
+        for uid, blocker in self.blockers.items():
+            if key in blocker.manager.blocked:
+                blocker.manager.release(key)
+                blocker.stable.pop(key, None)
+                blocker.tweens.pop(key, None)
+                self.world.stats[key]["blocked"] = False
+                self.melee_clocks.pop((uid, key), None)
+                self.log("release_block", frame, holder=uid, target=key)
+        inc = self.world.incoming
+        if inc and key in inc.enemies:
+            inc.enemies[key]["shot"] = None
+            inc.enemies[key]["sleep_until"] = expires - 1
+        return True
+
     def advance_lasso(self, frame, cast):
         interrupted = any(e.get("operator_id", self.uid) == self.uid and e["flag"] in ("STUN", "FROZEN", "SILENCE")
                           and e["start_frame"] <= frame <= e["end_frame"] for e in self.controls)
@@ -356,7 +391,7 @@ class NecrasBattle(RangedOperatorBattle):
                     self.links[key] = dict(position=origin, born=frame)
                     self.log("tether_release", frame, target=key)
         for key, link in list(self.links.items()):
-            flags = self.world.wave.flags.at(key, frame) if self.world.wave.flags else ()
+            flags = self.lasso_flags(key, frame)
             row = self.world.receiver_at(key, frame)
             if (interrupted or not self.alive(key) or row is None or
                     {"LEVITATE", "OUT_OF_GROUND", "DISAPPEARED"}.intersection(flags) or frame == link.get("expires")):
@@ -371,24 +406,8 @@ class NecrasBattle(RangedOperatorBattle):
                 if not move.reached:
                     continue
                 link.update(attached=True, pulse=frame, expires=link["born"]+self.ticks(self.bb["hit_duration"]))
-                attrs = self.world.scene.enemies[self.world.stats[key]["enemy_key"]]["attributes"]
-                immune = attrs["sleepImmune"]["m_value"] or key in self.sleep_immune or "SLEEP_IMMUNE" in flags
-                if not immune:
-                    self.sleeping.add(key)
-                    self.control(key, frame)
-                    for uid, blocker in self.blockers.items():
-                        if key in blocker.manager.blocked:
-                            blocker.manager.release(key)
-                            blocker.stable.pop(key, None)
-                            blocker.tweens.pop(key, None)
-                            self.world.stats[key]["blocked"] = False
-                            self.melee_clocks.pop((uid, key), None)
-                            self.log("release_block", frame, holder=uid, target=key)
-                    inc = self.world.incoming
-                    if inc and key in inc.enemies:
-                        inc.enemies[key]["shot"] = None
-                        inc.enemies[key]["sleep_until"] = link["expires"]-1
-                self.log("tether_attach", frame, target=key, sleeping=not immune)
+                sleeping = self.attach_sleep(frame, key, flags, link["expires"])
+                self.log("tether_attach", frame, target=key, sleeping=sleeping)
             if frame == link["pulse"]:
                 self.hit(frame, key, self.uid, self.power(frame), self.bb["atk_scale"], "tether_hit")
                 link["pulse"] += self.ticks(self.bb["interval"])
@@ -403,12 +422,16 @@ class NecrasBattle(RangedOperatorBattle):
         if frame == cast.get("end"):
             self.finish(frame)
 
-    def unlink(self, frame, key):
-        del self.links[key]
-        self.sleeping.discard(key)
+    def wake_sleep(self, frame, key):
         inc = self.world.incoming
         if inc and key in inc.enemies:
             inc.enemies[key].pop("sleep_until", None)
+
+    def unlink(self, frame, key):
+        del self.links[key]
+        if key in self.sleeping:
+            self.sleeping.remove(key)
+            self.wake_sleep(frame, key)
         self.log("tether_end", frame, target=key)
 
     def advance_s3(self, frame, cast):

@@ -132,8 +132,9 @@ class ChannelStage:
 
 def prepare_channel(tables,request,*,operator,skill,module=None,stage_id=None,direction=None,range_options=None,
                     supporting_deploys=(),phalanx_default_mode=False,contact_checked_during_replay=False,automatic=False,
-                    allow_no_module=False,allow_idle=False,completing_waves=None,allow_partial_movement=False,live_deployment=False):
-    supports={a["operator_id"] for a in supporting_deploys}
+                    allow_no_module=False,allow_idle=False,completing_waves=None,allow_partial_movement=False,live_deployment=False,
+                    bench_ids=(),healing_tiles=False):
+    supports={a["operator_id"] for a in supporting_deploys} | set(bench_ids)
     primary=[p for p in request["squad"] if p["operator_id"] not in supports]
     pick,=primary
     module=module or pick.get("module")
@@ -165,7 +166,8 @@ def prepare_channel(tables,request,*,operator,skill,module=None,stage_id=None,di
     if completing_waves is None:
         opening=run_opening(base,tables=tables)
     else:
-        opening=_run_with_vent_removals(base,tables=tables,wave_releases=completing_waves,combat_clock=allow_partial_movement)
+        opening=_run_with_vent_removals(base,tables=tables,wave_releases=completing_waves,combat_clock=allow_partial_movement,
+                                         healing_tiles=healing_tiles)
         pending=opening.get("wave_schedule",{}).get("pending") or {}
         if (pending and not allow_partial_movement and
                 pending["frame"]<=base["end_frame"]):

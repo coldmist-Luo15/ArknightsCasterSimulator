@@ -109,6 +109,11 @@ class EnemyAttacks:
     def profile(self, enemy):
         return _profile(self.b, enemy)
 
+    def current_profile(self, enemy):
+        if enemy.key not in self.profiles:
+            self.profiles[enemy.key] = self.profile(enemy)
+        return self.profiles[enemy.key]
+
     def __init__(self, battle):
         self.b = battle
         self.states, self.profiles, self.body = {}, {}, {}
@@ -151,9 +156,7 @@ class EnemyAttacks:
         for e in tuple(self.b.live.values()):
             if e.prefab in self.passive or f < e.attack_ready_from or e.cursor.hidden:
                 continue
-            if e.key not in self.profiles:
-                self.profiles[e.key] = self.profile(e)
-            p = self.profiles[e.key]
+            p = self.current_profile(e)
             c = self.states.get(e.id)
             if c is None:
                 c = self.states[e.id] = Clock(e.attack_ready_from)
@@ -192,7 +195,7 @@ class EnemyAttacks:
 
     def _emit(self, e, p, actors):
         f = self.b.frame
-        attack = _raw_f32(e.attr("atk"))
+        attack = _raw_f32(e.attr("atk") * p.get("attack_scale", 1))
         for a in actors:
             if not a.alive:
                 continue
@@ -220,7 +223,7 @@ class EnemyAttacks:
                 if self.b.disarmed(e) or _control(e, f)[0] or mantra and mantra.interrupt(e):
                     c.hold_until = 0
                     continue
-                p = self.profiles[e.key]
+                p = self.current_profile(e)
                 self._emit(e, p, self._targets(e, p) if p["select_at_spell"] else c.targets)
         remaining = []
         for born, e, a, attack, pos, p in self.flights:

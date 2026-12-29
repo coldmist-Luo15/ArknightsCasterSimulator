@@ -101,13 +101,15 @@ class ArclightBattle(RecalBattle):
         begin=len(self.events)
         if action.get("kind")=="servant_withdraw":
             owner=action.get("operator_id","char_4152_morphs")
-            host=self.operators.get(owner) if owner=="char_4152_morphs" else None
-            group=host.handler.kaltons if host else None
+            host=self.operators.get(owner)
+            group=getattr(host.handler,"kaltons",None) if host else None
+            if host and owner=="char_450_necras":
+                group=host.handler.servants
             cell=(action.get("row"),action.get("col"))
             uid=(group and group.at.get(cell)) if action.get("if_present") else (
                 action.get("servant") or (group and group.at.get(cell)))
             if group and uid in group.live:
-                group.remove(self.frame,group.live[uid],"manual")
+                group.remove(self.frame,uid if owner=="char_450_necras" else group.live[uid],"manual")
             elif action.get("if_present"):
                 self.log("servant_withdraw_skipped",operator_id=owner,row=cell[0],col=cell[1],reason="not_deployed")
             else:
@@ -173,6 +175,15 @@ class ArclightBattle(RecalBattle):
 
     @staticmethod
     def factory(uid,card):
+        if uid=="char_450_necras" and card["skill"]==1:
+            from .arclight_necras import ArclightNecras
+            return ArclightNecras
+        if uid=="char_297_hamoni" and card["skill"]==2:
+            from .arclight_harmonie import ArclightHarmonie
+            return ArclightHarmonie
+        if uid=="char_180_amgoat" and card["skill"]==2:
+            from .recal_eyja import EyjaCombat
+            return EyjaCombat
         if uid==GALLUS:
             from .arclight_gallus import ArclightGallus
             return ArclightGallus
@@ -194,6 +205,8 @@ class ArclightBattle(RecalBattle):
             self.log("mechanic_unresolved",target=target,rule=rule)
 
     def active_block(self,actor):
+        if self.frame < getattr(actor.handler, "first_search_frame", 0):
+            return 0
         effect=self.block_effects.get(actor.key)
         count=actor.card["panel_attributes"].get("blockCnt",0)
         if effect and self.frame<effect[0]:
@@ -285,9 +298,9 @@ class ArclightBattle(RecalBattle):
             return
         super().finish_enemy(target)
         self.block_assignments.pop(target.id,None)
-        host=self.operators.get("char_4152_morphs")
-        if host:
-            host.handler.death_of(target)
+        for host in tuple(self.operators.values()):
+            if host.alive and hasattr(host.handler,"death_of"):
+                host.handler.death_of(target)
         if target.prefab==BOOTH:
             self.death_queue[self.frame+30].append(("blast",target))
             self.death_queue[self.frame+33].append(("eject",target))

@@ -122,9 +122,11 @@ class MarcilleCombat:
                         self.b.log("shard_stun",target=e.id,until=e.stun_until)
 
     def press(self):
-        if self.chant or self.closed:
+        if self.closed:
             return
         f=self.b.frame
+        if self.chant:
+            return self._repress(f)
         next_press=next_chant_button(self.b.actions, f)
         options={"repress_frame":next_press} if next_press is not None else {}
         attempt=resolve_cast_start(self.b.tables,self.ev,frame=f,phase="after_tick",sp=self.mana,facing=self.face,
@@ -140,6 +142,35 @@ class MarcilleCombat:
         for e in attempt["events"]:
             self.events[e["frame"]].append(e)
         self.b.log("chant_start",operator_id=self.a.uid,mana=self.mana,cast_frame=attempt["cast_frame"])
+
+    def _repress(self, frame):
+        """条件轴可能在首次按键以后才排出第二按。只替换尚未发生的咏唱与爆破。"""
+        chant = self.chant
+        start = chant["events"][0]["frame"]
+        booked = next((e["kind"] for e in chant["events"] if e["frame"] == frame and
+                       e["kind"] in ("additional_chant_stopped", "repress_unavailable")), None)
+        if booked == "additional_chant_stopped" and getattr(self, "stopped", None) != frame:
+            self.stopped = frame
+            self.b.log(booked, operator_id=self.a.uid)
+            return
+        if start < frame < chant["cast_frame"] and not booked:
+            attempt = resolve_cast_start(self.b.tables, self.ev, frame=start, phase="after_tick",
+                sp=chant["mana_at_trigger"], facing=self.face, direction=self.a.direction, owner_state="idle",
+                chant_options={"repress_frame": frame})
+            if any(e["kind"] == "additional_chant_stopped" for e in attempt["events"]):
+                old = self.b.cast_starts.get(chant["cast_frame"], [])
+                old[:] = [a for a in old if a is not self.a]
+                self.chant = attempt
+                self.resume = attempt["blast_clock"]["first_unblocked_recovery_tick"]
+                self.events.clear()
+                for event in attempt["events"]:
+                    if event["frame"] > frame:
+                        self.events[event["frame"]].append(event)
+                self.b.skill_started(self.a, frame)
+                self.stopped = frame
+                self.b.log("additional_chant_stopped", operator_id=self.a.uid)
+                return
+        self.b.log("skill_rejected", operator_id=self.a.uid, reason="repress_unavailable")
 
     def close(self):
         self.closed=True

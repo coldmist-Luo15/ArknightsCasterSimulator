@@ -2,15 +2,18 @@
 from collections import defaultdict
 
 from .animated_attack_clock import projectile_timing
+from .action_timeline import ActionTimeline
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .blocking import StationaryBlockSearch
+from .blacksteel_live import attach_blacksteel
 from .battle_random import battle_observer
 from .battle_snapshot import SnapshotFrames, run_frame_battle
 from .caster_prefabs import caster_prefab_evidence
 from .caster_catalog import PURGATORY
 from .continuous_ranged import prepare_continuous_ranged
 from .damage import HP_EPSILON, ordinary_arts_hit, ordinary_physical_hit
+from .deployment import manual_protected
 from .elemental_projectiles import ranged_shot_release, stable_enemy_mount, stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .enemy_speed import move_attribute, movement_cap
@@ -24,8 +27,12 @@ from .purgatory_sp import PurgatoryAura, credit_sp, support_gauge
 from .skill_recovery import deploy_skill
 from .sbell_live import blocked_enemy_attack
 from .stage_deployment import RangedReentries
+from .terrain_recovery import advance_runes, rune_tiles
 from .trace_motion import ordinary_trace_step, paracurve_horizontal_step
 from .volley_damage import _raw_f32
+
+
+BLOCK_FREE_FLAGS = frozenset(("BLOCK_FREE","LEVITATE","DISAPPEARED"))
 
 
 class RangedOperatorBattle(SnapshotFrames):
@@ -36,8 +43,11 @@ class RangedOperatorBattle(SnapshotFrames):
         self._terminal = None
         deck_only=not any(a["operator_id"]==self.uid and a.get("kind","deploy")=="deploy" for a in request["actions"])
         self.card,self.stage,self.first,self.scene,self.world=prepare_continuous_ranged(
-            tables,request,self.uid,releases,native_walk=getattr(self,"native_walk",True),deck_only=deck_only)
+            tables,request,self.uid,releases,native_walk=getattr(self,"native_walk",True),deck_only=deck_only,include_bench=True,
+            healing_tiles=True)
+        self.healing_tiles=rune_tiles(self.world.scene)
         self.orders=RangedReentries(tables,self.stage,self.world,request,self.first["frame"])
+        self.timeline = ActionTimeline.attach(request["actions"], self.orders.orders, ordinary=True)
         self.action_operators = self.orders.manual_operators
         self.dt=tables.fixed_timestep()
         self.step=_raw_f32(self.dt)
@@ -86,6 +96,7 @@ class RangedOperatorBattle(SnapshotFrames):
                     if "prob" in values:
                         frame=self.world.births[key]["frame"]
                         self.buff_events[frame].append(dict(frame=frame,target=key,template=buff["templateKey"],prob=values["prob"]))
+        self.blacksteel=attach_blacksteel(self)
         self.spawn_counts=defaultdict(int)
         for birth in self.world.births.values():
             self.spawn_counts[birth["frame"]]+=1
@@ -188,7 +199,19 @@ class RangedOperatorBattle(SnapshotFrames):
         details = dict(source=source, packet=shot["packet"], mount=mount) if "packet" in shot and "source" in shot else {}
         self.log("projectile_release", frame, target=row["id"], projectile=shot["projectile"], **details)
 
+    def stunned(self,uid,frame):
+        return frame<self.units.get(uid,{}).get("stun_until",0)
+
+    def reject_stunned(self,frame,action):
+        uid=action["operator_id"]
+        if action.get("kind")=="skill" and self.stunned(uid,frame):
+            self.log("skill_rejected",frame,source=uid,operator_id=uid,reason="stunned")
+            return True
+        return False
+
     def invincible(self,key,frame):
+        if frame<getattr(self.world,"protected_until",{}).get(key,0):
+            return True
         flags=self.world.wave.flags
         return bool(flags and "INVINCIBLE" in flags.at(key,frame))
 
@@ -215,7 +238,8 @@ class RangedOperatorBattle(SnapshotFrames):
             paused,slowed,ratio=self.movement(key,frame)
             blocked=any(key in b.manager.blocked for b in self.blockers.values())
             if self.alive(key):
-                walk=self.world.step_walk(self.tables,walk,key,frame,ratio,slowed=slowed,paused=paused or blocked)
+                cap=self.blacksteel.speed_cap(key,frame,walk,ratio if slowed else 0) if self.blacksteel else None
+                walk=self.world.step_walk(self.tables,walk,key,frame,ratio,slowed=slowed,paused=paused or blocked,cap=cap)
             if walk and self.alive(key):
                 self.walks[key]=walk
             else:
@@ -225,16 +249,31 @@ class RangedOperatorBattle(SnapshotFrames):
             for uid,b in list(self.blockers.items()):
                 if uid not in self.blockers:
                     continue
-                for key,candidate in b.candidates.items():
+                # 已阻挡者逐帧检查解除。只有搜索帧、在场且有生命的其他敌人才会参加新登记。
+                # 保留候选遍历顺序，并在每个阻挡者开始时读取上一位刚释放或登记的结果。
+                held=b.manager.blocked
+                searching=b.search_due(frame)
+                positions=self.world.positions[frame]
+                if searching or held:
+                    stunned=self.stunned(uid,frame)
+                    elsewhere={k for u,o in self.blockers.items() if u!=uid for k in o.manager.blocked}
+                    candidates=(b.candidates.items() if searching or len(held)>1
+                                else [(k,b.candidates[k]) for k in held])
+                else:
+                    candidates=()
+                for key,candidate in candidates:
+                    if key not in held and (not searching or hp[key]<=0 or positions.get(key) is None):
+                        continue
                     flags=self.world.wave.flags.at(key,frame) if self.world.wave.flags else ()
-                    candidate["block_free"]=bool(set(flags).intersection(("BLOCK_FREE","LEVITATE","DISAPPEARED"))) or self.unblockable(key,frame)
-                    if candidate["block_free"] and key in b.manager.blocked:
+                    candidate["block_free"]=(stunned or not BLOCK_FREE_FLAGS.isdisjoint(flags)
+                        or self.unblockable(key,frame) or bool(self.blacksteel and self.blacksteel.block_free(key,frame)))
+                    if candidate["block_free"] and key in held:
                         b.manager.release(key)
                         b.stable.pop(key,None)
                         b.tweens.pop(key,None)
                         self.melee_clocks.pop((uid,key),None)
                         self.log("release_block",frame,target=key,holder=uid)
-                    candidate["blocked_elsewhere"]=any(key in o.manager.blocked for u,o in self.blockers.items() if u!=uid)
+                    candidate["blocked_elsewhere"]=key in elsewhere
                 before=set(b.manager.blocked)
                 b.update(frame,self.world.stats,hp,self.events,positions=self.world.positions[frame])
                 for key in tuple(b.manager.blocked):
@@ -242,17 +281,22 @@ class RangedOperatorBattle(SnapshotFrames):
                         break
                     if key not in b.manager.blocked:
                         continue
+                    ranged=self.world.incoming
+                    shared=ranged and ranged.shared_block_attack(key)
                     if key not in before:
                         self.control(key,frame)
-                        self.melee_clocks[uid,key]=(frame+1,None)
-                        if self.world.incoming and key in self.world.incoming.enemies:
-                            self.world.incoming.enemies[key]["shot"]=None
+                        if not shared:
+                            self.melee_clocks[uid,key]=(frame+1,None)
+                            if ranged and key in ranged.enemies:
+                                ranged.enemies[key]["shot"]=None
                     self.world.positions[frame][key]=b.candidates[key]["position"]
                     if key in self.walks:
                         self.walks[key].position=b.candidates[key]["position"]
-                    self.blocked_attack(frame,uid,key)
+                    if not shared:
+                        self.blocked_attack(frame,uid,key)
+            held_now={k for b in self.blockers.values() for k in b.manager.blocked}
             for key,row in self.world.stats.items():
-                row["blocked"]=any(key in b.manager.blocked for b in self.blockers.values())
+                row["blocked"]=key in held_now
 
     def unblockable(self,key,frame):
         return False
@@ -265,7 +309,10 @@ class RangedOperatorBattle(SnapshotFrames):
         enemy=w.stats[key]["enemy_key"]
         if enemy not in self.melee_profiles:
             self.melee_profiles[enemy]=blocked_enemy_attack(self.tables,w.wave,w.incoming,key)
-        delay,period,power,magical=self.melee_profiles[enemy]
+        profile=self.melee_profiles[enemy]
+        if self.blacksteel:
+            profile=self.blacksteel.energy.blocked(key,profile)
+        delay,period,power,magical=profile
         ready,hit=self.melee_clocks[uid,key]
         if frame==ready:
             self.melee_clocks[uid,key]=frame+period,frame+delay
@@ -274,11 +321,23 @@ class RangedOperatorBattle(SnapshotFrames):
         if magical:
             packet=ordinary_arts_hit(attack_raw=power,resistance_raw=w.receiver.resistances[uid],hp_raw=unit["hp"])
         else:
-            packet=ordinary_physical_hit(attack_raw=power,defense_raw=w.receiver.defenses[uid],hp_raw=unit["hp"])
+            defense=w.receiver.defenses[uid]
+            if self.blacksteel:
+                defense=self.blacksteel.defense(uid,frame,defense)
+            packet=ordinary_physical_hit(attack_raw=power,defense_raw=defense,hp_raw=unit["hp"])
+        self.receive_packet(frame,uid,key,packet,magical,"blocked_enemy_hit")
+
+    def receive_packet(self,frame,uid,key,packet,magical,kind):
+        """Route direct damage through the same summon, transfer, HP and exit callbacks."""
+        unit=self.units[uid]
+        w=self.world
+        if manual_protected(unit, frame):
+            self.log("deployment_protected",frame,holder=uid,source=key)
+            return
         loss=packet.damage_raw
         if unit.get("summoner") and hasattr(self, "summon_damage"):
             loss, hp = self.summon_damage(frame,uid,key,loss,"MAGICAL" if magical else "PHYSICAL")
-            self.log("blocked_enemy_hit",frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=hp)
+            self.log(kind,frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=hp)
             return
         if uid==self.uid:
             applied=self.receive(frame,key,loss,"MAGICAL" if magical else "PHYSICAL")
@@ -287,7 +346,7 @@ class RangedOperatorBattle(SnapshotFrames):
             unit["hp"]=w.hp
         else:
             unit["hp"]=packet.hp_after_raw
-        self.log("blocked_enemy_hit",frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=unit["hp"])
+        self.log(kind,frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=unit["hp"])
         if w.incoming and uid in w.incoming.units:
             w.incoming.units[uid]["hp"]=unit["hp"]
         if unit["hp"]<=HP_EPSILON:
@@ -303,7 +362,7 @@ class RangedOperatorBattle(SnapshotFrames):
     def sync_cards(self,frame):
         w=self.world
         self.orders.advance(frame,self.events,overlap_at=getattr(self,"overlap_at",None),
-                            replace=getattr(self,"replace_summon",None))
+                            replace=getattr(self,"replace_summon",None),record_inputs=True)
         for uid in self.units.keys()-self.orders.placed.keys():
             if self.units[uid].get("summoner"):
                 continue
@@ -318,7 +377,7 @@ class RangedOperatorBattle(SnapshotFrames):
             if uid in self.units:
                 continue
             panel=w.cards[uid]["panel_attributes"]
-            unit=dict(placement=place,hp=_raw_f32(panel["maxHp"]),maximum=_raw_f32(panel["maxHp"]))
+            unit=dict(placement=place,manual_operator=True,hp=_raw_f32(panel["maxHp"]),maximum=_raw_f32(panel["maxHp"]))
             unit["healable"]=not any(7 in (b.get("attributes") or {}).get("abnormalFlags",())
                                       for b in passive_buffs(self.tables,"characters",uid))
             shape=self.tables._component_fields("characters",uid,("m_Radius",),"ranged_ally_collision",component_type="CircleCollider2D")
@@ -363,7 +422,7 @@ class RangedOperatorBattle(SnapshotFrames):
         pass
 
     def player_action(self,frame,action):
-        if not self.world.present:
+        if not self.world.present or self.reject_stunned(frame,action):
             return
         if action.get("kind")=="skill":
             self.button(frame,action)
@@ -447,7 +506,11 @@ class RangedOperatorBattle(SnapshotFrames):
                              after_damage=getattr(self,"after_ally_damage",None))
             for hit in self.corrections.get((frame,"before_attack_search"),()):
                 self.states[hit["target"]].apply_buildup(frame,hit["element"],hit["amount_q32"])
+            if self.healing_tiles:
+                advance_runes(self,frame)
             self.before_incoming(frame)
+            if self.blacksteel and frame:
+                self.blacksteel.objects(frame)
             w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
                       summon_damage=getattr(self,"summon_damage",None))
             if w.incoming:
@@ -472,11 +535,14 @@ class RangedOperatorBattle(SnapshotFrames):
                     self.log("ally_heal",frame,target=uid,displayed_heal_q32=amount,restored_q32=restored)
             self.update_walks(frame)
             if w.incoming:
-                w.incoming.blocked_sources={key for b in self.blockers.values() for key in b.manager.blocked}
+                w.incoming.blocked_targets={k:uid for uid,b in self.blockers.items() for k in b.manager.blocked}
+                w.incoming.blocked_sources=set(w.incoming.blocked_targets)
             if w.settle_exits(frame,self.alive) is not None:
                 self._next_frame = frame + 1
                 self._terminal = "stage_defeat"
                 return self._terminal
+            if self.blacksteel:
+                self.blacksteel.field.aura(frame)
             self.tick(frame)
             for hit in self.corrections.get((frame,"after_attack_search"),()):
                 self.states[hit["target"]].apply_buildup(frame,hit["element"],hit["amount_q32"])
@@ -485,6 +551,12 @@ class RangedOperatorBattle(SnapshotFrames):
                     self.player_action(frame,a)
             self.rng.advance_spawn_offsets(self.spawn_counts.get(frame,0))
             self.after_frame(frame)
+            if self.blacksteel and frame:
+                self.blacksteel.coroutines(frame)
+            if self.timeline and self.timeline.observe(self, frame, before_input=True):
+                # 早阶段的按键已交付，不能再次调用可能有副作用的 actions_for_frame。
+                actions = [a for a in self.orders.orders[frame] if a["operator_id"] in self.action_operators
+                           and a.get("phase", "after_tick") == "after_tick"]
             if observe_sp:
                 trace.observe(self.uid, frame, w.present and self.sp is not None and self.sp.points >= self.sp.cost)
             for a in actions:
@@ -496,6 +568,8 @@ class RangedOperatorBattle(SnapshotFrames):
                     self.player_action(frame,a)
                     if observe_sp:
                         trace.observe(self.uid, frame, w.present and self.sp is not None and self.sp.points >= self.sp.cost)
+            if self.timeline:
+                self.timeline.observe(self, frame, before_input=False)
             self._next_frame = frame + 1
             if w.settled(frame,self.states,self.events):
                 self._terminal = "stage_victory_projected"
@@ -508,6 +582,7 @@ class RangedOperatorBattle(SnapshotFrames):
         reason = self.advance()
         w = self.world
         return w.stage_result(dict(stage=self.stage["code"],deployment=self.placement,operator_id=self.uid,skill=self.slot,
+            **({"axis_decisions": self.timeline.report()} if self.timeline else {}),
             module=self.card["module"],module_level=self.card["module_level"],events=self.events,through_frame=self.frame,
             stop=reason,status=reason,source=self.tables.source,remaining_hp_q32={k:s.hp for k,s in self.states.items()},
             sp=self.sp.points if self.sp else None,source_hp_q32=w.hp,rng=dict(seed=self.request.get("battle_random_seed",0),draws=self.rng.draws)))
@@ -519,4 +594,6 @@ class RangedOperatorBattle(SnapshotFrames):
 
     @classmethod
     def stage_run(cls,tables,request):
-        return run_with_phalanx_waves(lambda t,r,s:run_frame_battle(cls,t,r,s),tables,request)
+        # 普通整局的最后一手通常早于尾波，先给移动轨迹预留四分钟，减少从 F0 重建。
+        return run_with_phalanx_waves(lambda t,r,s:run_frame_battle(cls,t,r,s),tables,request,
+                                      first_window_frames=4*60*30)

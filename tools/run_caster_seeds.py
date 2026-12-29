@@ -102,13 +102,16 @@ def stage_input_receipts(request, result, watches):
             elif (kind == "skill" and e.get("outcome") and
                   (name == "skill_button" or name == "trigger_delivery" and e.get("trigger") == "MANUAL")):
                 outcome = e["outcome"]
-                if (name == "trigger_delivery" and e.get("cast_frame") is not None or outcome.startswith("cast_and_")
-                        or outcome in ("cast_reached_ability_specific_spell", "discarded")):
-                    statuses.add("accepted")
-                elif (outcome.startswith("rejected_") or outcome in
+                if (outcome.startswith("rejected_") or outcome in
                       ("insufficient_sp", "skill_active", "sp_not_ready", "owner_unavailable", "not_discardable",
                        "wrong_trigger_for_new_cast", "cast_failed_at_ability_or_target_gate", "state_switch_rejected")):
                     statuses.add("rejected:" + outcome)
+                elif (name == "trigger_delivery" and e.get("cast_frame") is not None or outcome.startswith("cast_and_")
+                        or outcome in ("cast_reached_ability_specific_spell", "discarded")):
+                    statuses.add("accepted")
+        # 触发器的通用拒绝与干员自身的拒绝原因常同帧出现，保留更具体的一条。
+        if len(statuses) > 1 and all(s.startswith("rejected:") for s in statuses):
+            statuses.discard("rejected:rejected_at_trigger_gate")
         if len(statuses) == 1:
             record["status"] = statuses.pop()
         return record

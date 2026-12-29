@@ -12,6 +12,7 @@ from arkengine.caster_catalog import MORPHEUS, resolve_caster_loadout
 from arkengine.caster_ranges import GLOBAL_DRONE_ACQUISITION
 from arkengine.caster_prefabs import caster_prefab_evidence
 from arkengine.eyja_ignition import ignition_circle_overlap
+from arkengine.lin_incoming import CLIFF
 from arkengine.morphs_kaltons import kalton_tile_options
 from arkengine.necras_servants import permits_summon
 from arkengine.opening_scene import PinnedTables
@@ -75,6 +76,18 @@ def load_profile(tables, pick):
     uid = pick.get("operator", pick.get("operator_id"))
     return resolve_caster_loadout(tables, uid, **{k:pick[k] for k in
         ("skill", "module", "module_level", "skill_level", "elite", "level", "potential") if k in pick})
+
+
+def enemy_range(data):
+    """会远攻的混合敌人也能威胁高台。护障等光环半径不属于攻击范围。"""
+    if data["applyWay"]["m_value"] in ("RANGED", "ALL"):
+        return max(0.0, data["rangeRadius"]["m_value"])
+    return 0.0
+
+
+def health_pools(key, data):
+    """只计已在战斗入口实装的整条生命。扣点数仍按单个实例算。"""
+    return 2 if (data.get("prefabKey", {}).get("m_value") or key) == CLIFF else 1
 
 
 def native_profiles(tables, scene):
@@ -177,7 +190,7 @@ class BattleMap:
         self.identity, entry = matches[0]
         if request.get("stage_id", self.identity["stage_id"]) != self.identity["stage_id"]:
             raise ValueError("请求中的关卡与 --stage 不一致")
-        if self.identity["mode"] == "crisis_v2" and self.identity["stage_id"]!="crisis_v2_04-01" and any(request.get(k) for k in
+        if self.identity["mode"] == "crisis_v2" and self.identity["stage_id"] not in ("crisis_v2_04-01","crisis_v2_05-01") and any(request.get(k) for k in
                 ("crisis_rune_ids", "rune_ids", "contract_ids", "recal_rune_ids")):
             raise ValueError("该主图指标尚未绑定到正式处理器，可读取未加词条的原图先验")
         self.notes = []
@@ -204,12 +217,15 @@ class BattleMap:
         self.blue = graph_distance(walk, {r.goal for r in self.routes})
         self.occupancy = defaultdict(list)
         self.exposure = Counter()
+        # Keep identity and authored order for joint planning. These are deliberately
+        # the same estimates as occupancy, never a replay or a deadline for pruning.
+        self.trajectories = {}
         self.cache = {}
         # Movement exposure is a pre-combat estimate. Integrate authored route legs, waits,
         # wave/fragment offsets and versioned speed; each footprint uses the same estimator.
         self.global_features = None if topology_only else self._timing(tables, banned)
 
-    def _timing(self, tables, banned):
+    def _timing(self, tables, banned, *, route_scale=False):
         lv = self.level
         origin = 0 if self.scene.recal else first_fragment_action_frame(lv, tables.fixed_timestep())
         origin -= round(30*lv["waves"][0]["fragments"][0]["preDelay"])
@@ -232,17 +248,21 @@ class BattleMap:
                     e = self.enemies[spawn.enemy]
                     attr = e["attributes"]
                     speed, res = attr["moveSpeed"]["m_value"], attr["magicResistance"]["m_value"]
+                    if route_scale and speed>0:
+                        from arkengine.enemy_speed import move_attribute,movement_cap
+                        speed=movement_cap(move_attribute(speed),lv["options"]["moveMultiplier"])
                     level = e["levelType"]["m_value"] if e["levelType"]["m_defined"] else "NORMAL"
                     elite = level in ("ELITE", "BOSS")
                     hp = attr["maxHp"]["m_value"]
-                    radius = e["rangeRadius"]["m_value"] if e["applyWay"]["m_value"] == "RANGED" else 0
+                    radius = enemy_range(e)
                     count += 1
                     res_total.append(res)
                     ranges.append(radius)
-                    boss_hp += hp if level == "BOSS" else 0
+                    boss_hp += hp * health_pools(spawn.enemy, e) if level == "BOSS" else 0
                     tick = start + round(30*spawn.order[2])
                     born = tick
                     last = max(last, tick)
+                    path = self.trajectories[spawn.instance] = []
                     if speed <= 0:
                         self.notes.append(f"{spawn.enemy} 的静止时长由关卡事件决定，未计入移动停留估计")
                         continue
@@ -270,6 +290,7 @@ class BattleMap:
                             if distance <= 1.5:  # appearance at a distant waypoint has no walked segment
                                 end += 30*distance/speed
                         self.occupancy[cell].append((tick, end, route.name, elite, res))
+                        path.append((cell, tick, end))
                         if elite:
                             self.elite_frames += end-tick
                         if radius > 0:
@@ -312,8 +333,11 @@ class BattleMap:
                 max((uninterrupted_line(r.path, cells) for r in self.routes),default=0), high/frames if frames else 0.)
         return self.cache[key]
 
-    def sites(self, tables, pick, phase):
-        sites = placements(tables, self.scene, [pick], self.notes,require_executor=self.identity["stage_id"]!="crisis_v2_04-01")
+    def sites(self, tables, pick, phase, *, raw_sites=None):
+        # The squad planner needs the exact footprints as well as their features.
+        sites = raw_sites if raw_sites is not None else placements(
+            tables, self.scene, [pick], self.notes,
+            require_executor=self.identity["stage_id"] not in ("crisis_v2_04-01","crisis_v2_05-01"))
         result = []
         seen = {}
         if not sites:

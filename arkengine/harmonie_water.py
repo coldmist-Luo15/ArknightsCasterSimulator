@@ -5,7 +5,7 @@ from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .blocking import StationaryBlockSearch
 from .caster_cast import run_committed_cast
-from .animated_attack_clock import attack_interval, projectile_timing, timed_attack
+from .animated_attack_clock import AnimatedAttackClock, attack_interval, projectile_timing, timed_attack
 from .caster_prefabs import _prefab, caster_prefab_evidence
 from .caster_start import resolve_cast_start
 from .damage import HP_EPSILON, ordinary_arts_hit
@@ -102,7 +102,7 @@ def _read_combat_clip(tables,key):
 
 class WaterAttacks:
     """One attack mode with shared storage and independently homing packets."""
-    def __init__(self,tables,card,evidence,place,facing,cells,attach,stored,charge_key,events,*,active=True):
+    def __init__(self,tables,card,evidence,place,facing,cells,attach,stored,charge_key,events,*,active=True,speed=None):
         dt=tables.fixed_timestep()
         components=evidence["character"]["components"]
         path="Modes/S2/Body/Attack" if active else "Modes/Default/Body/Attack"
@@ -123,28 +123,41 @@ class WaterAttacks:
         if not stored<=capacity<=len(mounts):
             raise ValueError("储能超过技能的可用发射挂点")
         base=profile["base_attack_seconds"] if active else card["panel_attributes"]["baseAttackTime"]
-        speed=profile["attack_speed"]
-        period=attack_interval(base,speed)
-        step=int(dt*ONE)
-        shot=ranged_shot_release(tables,evidence,attack,attack_frame=0,attack_interval=period/ONE,facing=facing)
-        cycle=projectile_timing(shot,period,step).repeat_frames(step)
-        charge_timing=timed_attack(tables,evidence,facing,charge_key,base,speed,step)
-        self.charge_cycle=charge_timing.repeat_frames(step)
-        charge_wait=charge_timing.hit_delay
         self.tables,self.place,self.facing=tables,place,facing
+        self.base,self.evidence,self.attack,self.charge_key=base,evidence,attack,charge_key
+        self.timer=AnimatedAttackClock(int(dt*ONE))
         self.cells,self.dt,self.events=cells,dt,events
         self.keys,self.mount_fields=keys,mount_fields
         self.mounts=[attack["_mountPointType"],*mounts]
         self.capacity,self.stored=capacity,stored
-        self.cycle,self.shot,self.charge_wait=cycle,shot,charge_wait
         self.power=profile["attack_raw"]
-        self.boosted=mul(self.power,_raw_f32(profile["blocked_attack_scale"]))
+        self.blocked_scale=_raw_f32(profile["blocked_attack_scale"])
+        self.boosted=mul(self.power,self.blocked_scale)
         self.projectiles=[]
         self.pending=None
         self.search=attach+1
         self.face_sign=-1 if place["direction"]=="LEFT" else 1
         self.active=active
         self.awake_until=None
+        self.speed=None
+        self.set_speed(attach,profile["attack_speed"] if speed is None else speed)
+
+    def set_speed(self,frame,speed):
+        if speed==self.speed:
+            return
+        self.speed=speed
+        step=self.timer.step
+        period=attack_interval(self.base,speed)
+        # A change of gravity preserves the current animation key and cooldown progress.
+        if self.awake_until is not None and frame<=self.awake_until:
+            self.search=self.awake_until=self.timer.reschedule(frame,self.search,period)
+        self.shot=ranged_shot_release(self.tables,self.evidence,self.attack,attack_frame=0,
+                                      attack_interval=period/ONE,facing=self.facing)
+        self.shot_timing=projectile_timing(self.shot,period,step)
+        self.charge_timing=timed_attack(self.tables,self.evidence,self.facing,self.charge_key,self.base,speed,step)
+        self.cycle=self.shot_timing.repeat_frames(step)
+        self.charge_cycle=self.charge_timing.repeat_frames(step)
+        self.charge_wait=self.charge_timing.hit_delay
 
     def advance(self,frame,enemies,hp,pick,damage,*,move_flights=True):
         for bullet in tuple(self.projectiles) if move_flights else ():
@@ -169,6 +182,7 @@ class WaterAttacks:
                         and circle_in_range(*e["position"],e["radius"],self.cells,box_query=True)]
             target=pick(candidates,frame) if candidates else None
             if target is not None or self.stored<self.capacity:
+                self.timer.start(frame,self.shot_timing if target is not None else self.charge_timing)
                 delay=self.shot["release_frame"] if target is not None else self.charge_wait
                 self.pending=frame+delay,target
                 self.events.append(dict(kind="attack_start" if target is not None else "charge_start",frame=frame,target=target,

@@ -7,6 +7,7 @@ from math import ceil, floor, hypot
 from .attack_range import cached_box_contact
 from .battle_outcome import ordinary_battle_outcome
 from .battle_random import battle_observer
+from .action_timeline import ActionTimeline
 from .battle_snapshot import SnapshotFrames, run_frame_battle
 from .caster_catalog import resolve_caster_loadout
 from .damage import ordinary_arts_hit, ordinary_physical_hit
@@ -152,6 +153,9 @@ class RecalBattle(SnapshotFrames):
         from .recal_enemy_attacks import EnemyAttacks
         return RecalFields(self), EnemyAttacks(self)
 
+    def environment_tick(self):
+        """After scheduled spawns, before the movement and target-acquisition pass."""
+
     def __init__(self,tables,request):
         self.request=request
         self.seed=request.get("battle_random_seed",0)
@@ -193,6 +197,7 @@ class RecalBattle(SnapshotFrames):
         self.live={}
         self.spawns=defaultdict(list)
         self.actions=actions_by_frame(request["actions"])
+        self.timeline = ActionTimeline.attach(request["actions"], self.actions)
         self.paid_count=Counter()
         self.ready_at=Counter()
         self.inventory=Counter({uid:item["initial_count"] for uid,item in self.scene.recal.token_cards.items()})
@@ -517,6 +522,8 @@ class RecalBattle(SnapshotFrames):
         elif kind=="withdraw":
             self.dp=min(self.cap,self.dp+min(int(actor.card["panel_attributes"]["cost"]),actor.paid//2))
             self.leave(actor,kind)
+        elif kind=="chant_stop" and actor.uid=="char_4141_marcil" and not getattr(actor.handler,"chant",None):
+            self.log("skill_rejected",operator_id=actor.uid,reason="not_chanting")
         elif kind=="skill" or kind=="chant_stop" and actor.uid=="char_4141_marcil":
             actor.handler.press()
         elif kind in ("relay_deploy","relay_withdraw") and hasattr(actor.handler,"relay"):
@@ -577,6 +584,7 @@ class RecalBattle(SnapshotFrames):
                 self.log("spawn",target=enemy.id,enemy=enemy.key,route=spawn["route_index"])
                 if enemy.id in self.trace_ids:
                     self.trace_movement(enemy)
+            self.environment_tick()
             for e in tuple(self.live.values()):
                 self.movement(e)
                 if e.id in self.trace_ids:
@@ -593,6 +601,8 @@ class RecalBattle(SnapshotFrames):
             for actor in self.cast_starts.pop(f,()):
                 if actor.alive:
                     self.mantra.grant(actor)
+            if self.timeline:
+                self.timeline.observe(self, f, before_input=True)
             if observe_inputs:
                 observe_inputs()
             for a in self.actions.get(f,()):
@@ -602,6 +612,8 @@ class RecalBattle(SnapshotFrames):
                 if observe_inputs:
                     observe_inputs()
             self.end_frame_observations()
+            if self.timeline:
+                self.timeline.observe(self, f, before_input=False)
             self._next_frame = f + 1
             if self.life<=0:
                 self._terminal = "stage_defeat"
@@ -647,7 +659,38 @@ class RecalBattle(SnapshotFrames):
             kills=sum(e["kind"]=="enemy_killed" for e in self.events),events=self.events,
             remaining={e.id:dict(enemy=e.key,hp=e.hp/ONE,row=e.row,col=e.col) for e in self.live.values()},
             combat_unresolved=[],settlement=self.settlement,
+            **({"axis_decisions": self.timeline.report()} if self.timeline else {}),
             **({"traced_enemy_ids": sorted(self.trace_ids)} if self.trace_ids else {}))
+
+
+class OrdinaryH5Battle(RecalBattle):
+    """Original H5-1 level and objective with its unmodified drone, caster and device handlers."""
+    def load_scene(self, tables, request):
+        from .opening_scene import load_opening_scene
+        from .recal_scene import ORIGINAL_H5
+        from .opening_spawns import first_fragment_action_frame
+        if request["stage_id"] != ORIGINAL_H5:
+            raise ValueError(f"普通 H5-1 应使用关卡 {ORIGINAL_H5}")
+        if "recal_rune_ids" in request:
+            raise ValueError(f"普通 H5-1 关卡 {ORIGINAL_H5} 与全息词条不匹配，请切换为全息 H5-1 后再选词条")
+        scene = load_opening_scene(tables=tables, stage_id=ORIGINAL_H5)
+        if (not scene.recal or scene.recal.rune_ids or scene.recal.char_modifiers or scene.recal.enabled_groups
+                or first_fragment_action_frame(scene.level, tables.fixed_timestep()) != 0):
+            raise ValueError("普通 H5-1 的开局参数与共享战斗时钟不一致")
+        return scene
+
+    def map_positions(self):
+        return stage_tile_positions(self.tables, self.scene)
+
+    def selection_report(self):
+        return []
+
+    def run(self):
+        report = super().run()
+        for name in ("score", "rune_ids", "rune_selection"):
+            del report[name]
+        report["remaining_inventory"] = dict(self.inventory)
+        return report
 
 
 def run_recal_stage(tables,request):

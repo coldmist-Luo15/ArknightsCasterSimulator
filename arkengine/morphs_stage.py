@@ -26,6 +26,7 @@ class MorpheusBattle(RangedOperatorBattle):
         request = dict(request, actions=[dict(a, operator_id=a.get("operator_id", self.uid))
                        if a.get("kind") == "servant_withdraw" else a for a in request["actions"]])
         super().__init__(tables, request, releases)
+        self.morphs_flights = self.flights
         self.configure_morpheus()
         self.kaltons = Kaltons(self)
         self.dreams = Dreams(self)
@@ -85,7 +86,8 @@ class MorpheusBattle(RangedOperatorBattle):
         self.dreams.advance(frame)
         for action in self.orders.orders.get(frame, ()):
             actor = action["operator_id"]
-            if actor != self.uid and action.get("kind", "deploy") in ("deploy", "skill") and actor in self.units:
+            if (actor != self.uid and actor not in getattr(self, "actors", {}) and
+                    action.get("kind", "deploy") in ("deploy", "skill") and actor in self.units):
                 self.world.wave.assumptions.append(dict(kind="rule_applied", frame=frame, target=actor,
                     rule="ally_uses_stage_receivers_and_supplied_combat_events", action=action.get("kind","deploy")))
 
@@ -119,16 +121,19 @@ class MorpheusBattle(RangedOperatorBattle):
         return int(self.talent1["max_token_cnt"] + (self.bb["talent@skill_token_cnt_add"] if self.mode else 0))
 
     def power(self):
-        return mul(self.base_power, ONE + _raw_f32(self.bb["atk"])) if self.mode else self.base_power
+        skill = _raw_f32(self.bb["atk"]) if self.mode else 0
+        return mul(self.base_power, ONE + getattr(self, "flame_bonus", 0) + skill)
 
     def blocks(self):
         return {key for uid in self.kaltons.live for key in self.blockers[uid].manager.blocked}
 
     def movement(self, key, frame):
-        return key in self.dreams.sleeping, False, 0
+        return key in self.dreams.asleep, False, 0
 
     def unblockable(self, key, frame):
-        return key in self.dreams.sleeping or key in self.dreams.block_free
+        # Keep the previously verified blocker hand-off until control ends.
+        # An ally's permission to deal damage is checked separately.
+        return key in self.dreams.asleep or key in self.dreams.block_free
 
     def update_walks(self, frame):
         for key, state in self.states.items():
@@ -139,7 +144,13 @@ class MorpheusBattle(RangedOperatorBattle):
 
     def targets(self, frame, cells, *, held=(), ground_only=False, allow_sleep=False, after=False):
         found = []
+        # 物体按出生次序读取本帧或前一帧。保留两帧的并集及浮空重映射，仍按实例原序选靶。
+        now = self.world.active.get(frame, ())
+        prev = () if after else self.world.active.get(frame - 1, ())
+        lifts = self.world.levitations
         for key in self.states:
+            if key not in now and key not in prev and key not in lifts:
+                continue
             if not self.alive(key) or not self.world.selectable(key, frame):
                 continue
             if key in self.dreams.sleeping and not allow_sleep:
@@ -240,7 +251,7 @@ class MorpheusBattle(RangedOperatorBattle):
 
     def button(self, frame, action):
         if self.cast or self.sp.points < self.sp.cost:
-            self.log("skill_rejected", frame, skill=self.slot, sp=self.sp.points)
+            self.log("skill_rejected", frame, operator_id=self.uid, skill=self.slot, sp=self.sp.points)
             return
         phase = action.get("phase", "after_tick")
         cast = resolve_cast_start(self.tables, self.ev, frame=frame, phase=phase, facing=self.view,
@@ -262,14 +273,14 @@ class MorpheusBattle(RangedOperatorBattle):
         self.cast = cast
         if cast["cast_frame"] == frame:
             self.sp.points = cast["sp_after"]
-        self.log("morphs_skill_start", frame, skill=self.slot, cast_frame=cast["cast_frame"], spell_frame=cast["spell_frame"])
+        self.log("morphs_skill_start", frame, operator_id=self.uid, skill=self.slot, cast_frame=cast["cast_frame"], spell_frame=cast["spell_frame"])
 
     def update_cast(self, frame):
         cast = self.cast
         if frame == cast["cast_frame"]:
             self.sp.points = cast["sp_after"]
         if frame == cast["spell_frame"]:
-            self.log("morphs_skill_effect", frame, skill=self.slot)
+            self.log("morphs_skill_effect", frame, operator_id=self.uid, skill=self.slot)
             if self.slot == 1:
                 for key in cast["targets"]:
                     if self.world.receiver_at(key, frame):
@@ -288,7 +299,7 @@ class MorpheusBattle(RangedOperatorBattle):
             self.resume_sp = cast["recovery"]
             self.attack_clock.reset()
             self.next_attack = frame+1
-            self.log("morphs_skill_end", frame, skill=self.slot)
+            self.log("morphs_skill_end", frame, operator_id=self.uid, skill=self.slot)
 
     def tick(self, frame):
         self.dreams.burst(frame)
@@ -303,6 +314,8 @@ class MorpheusBattle(RangedOperatorBattle):
         self.search_attack(frame)
 
     def search_attack(self, frame, *, after=False):
+        if getattr(self,"units",{}).get(self.uid,{}).get("stun_until",0)>frame:
+            return
         if self.cast and not self.mode or self.windup or frame < self.next_attack:
             return
         speed = self.owner_attack_speed()
@@ -341,7 +354,7 @@ class MorpheusBattle(RangedOperatorBattle):
         row = self.world.receiver_at(key, frame)
         if row is None:
             return
-        self.flights.append(dict(target=key, projectile=projectile, position=position, mode=mode, speed=speed, servant=servant,
+        self.morphs_flights.append(dict(target=key, projectile=projectile, position=position, mode=mode, speed=speed, servant=servant,
                             expiry=frame+life, born=frame, generation=self.generation, power=self.power(),
                             dest=stable_enemy_mount(self.tables, row), center=(row["row"], row["col"])))
         self.log("projectile_release", frame, target=key, projectile=projectile)
@@ -368,7 +381,7 @@ class MorpheusBattle(RangedOperatorBattle):
             if not self.alive(key) or not group.expirations:
                 del self.dots[key]
 
-    def impact(self, frame, shot):
+    def morphs_impact(self, frame, shot):
         key, mode = shot["target"], shot["mode"]
         own = shot["generation"] == self.generation and self.world.present
         if mode == -1:
@@ -402,7 +415,7 @@ class MorpheusBattle(RangedOperatorBattle):
             self.hit_token(frame, uid, mul(power, _raw_f32(self.bb["attack@splash_atk_scale"])))
 
     def after_frame(self, frame):
-        for shot in self.flights[:]:
+        for shot in self.morphs_flights[:]:
             if shot["born"] == frame:
                 continue
             key = shot["target"]
@@ -410,7 +423,7 @@ class MorpheusBattle(RangedOperatorBattle):
             if row is not None:
                 shot.update(dest=stable_enemy_mount(self.tables, row), center=(row["row"], row["col"]))
             elif shot["mode"] != 3:
-                self.flights.remove(shot)
+                self.morphs_flights.remove(shot)
                 continue
             elif not shot.get("lost"):
                 self.world.note_mount(key, frame, "morphs_s3_splash_at_last_tracked_position")
@@ -420,8 +433,8 @@ class MorpheusBattle(RangedOperatorBattle):
             shot["position"] = motion.position
             if motion.reached or frame >= shot["expiry"]:
                 if motion.reached or shot["mode"] != -1:
-                    self.impact(frame, shot)
-                self.flights.remove(shot)
+                    self.morphs_impact(frame, shot)
+                self.morphs_flights.remove(shot)
         windup = self.windup
         if windup and windup["release_frame"] == frame:
             mode = windup["mode"]

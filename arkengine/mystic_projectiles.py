@@ -6,6 +6,7 @@ from .attack_range import RangeContacts
 from .baked_mount import baked_position, single, transform_point
 from .projectile_scene import enemy_hit_mount, projectile_profiles, stage_tile_positions
 from .trace_motion import ordinary_trace_step
+from .volley_damage import PositionIndex
 
 
 def _settled_cast_facing(placement,samples,starts,launch,dt,turn_seconds,previous_face,previous_sign=None):
@@ -54,7 +55,23 @@ def _ordinary_mover(variant):
             and not life["_stopWhenSourceInvalid"])
 
 
+class _ReceiverTrack:
+    """按弹道实际走到的帧查询，失去目标或已命中后不再向前采样。"""
+
+    def __init__(self, index, target, start, end):
+        self.index, self.target, self.start, self.end = index, target, start, end
+
+    def get(self, frame):
+        if self.start <= frame <= self.end:
+            return self.index.at(frame)[0].get(self.target)
+        return None
+
+    __getitem__ = get
+
+
 def _receiver_positions(target, history, launch, end):
+    if isinstance(history, PositionIndex):
+        return _ReceiverTrack(history, target, launch, end)
     motion = RangeContacts()
     samples = {}
     for frame in range(end + 1):

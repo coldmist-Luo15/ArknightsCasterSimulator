@@ -11,18 +11,25 @@ from .target_priority import remaining_route_priority
 from .volley_damage import _raw_f32
 
 
-def run_with_phalanx_waves(simulate,tables,request):
+def run_with_phalanx_waves(simulate,tables,request,*,first_window_frames=0):
     """Reschedule later ordinary waves using finish callbacks from the admitted combat."""
     clock={"stage_played_state":"THREE_STAR",**request["clock"]}
     requested=request.get("end_frame")
     horizon=requested if requested is not None else max(1800,clock["fragment_start_frame"],
                 *(a.get("frame",0) for a in request["actions"]))
+    # 仅改变第一遍预备的轨迹长度。沿用原有翻倍序列，终止和波次放行仍由实际战斗决定。
+    if requested is None:
+        while horizon<first_window_frames:
+            horizon*=2
     releases={}
     while True:
         result=simulate(tables,dict(request,clock=clock,end_frame=horizon),releases)
         pending=result.get("wave_schedule_pending") or {}
         if pending.get("reason")=="wave_enemy_release_frames_unknown":
-            finished=result["scheduler_release_frames"]
+            finished=dict(result["scheduler_release_frames"])
+            # Some first forms release the wave while the receiver remains in play.
+            for key,when in result.get("phase_release_frames",{}).items():
+                finished[key]=min(when,finished.get(key,when))
             updates={key:finished[key] for key in pending["instances"] if key in finished and key not in releases}
             # Once the native timeout has elapsed, survivors cannot hold this
             # barrier any longer. Their actual escape/kill callbacks remain live.
@@ -79,7 +86,9 @@ class PhalanxWave:
                             rule="weighted_stage_group_and_linked_pack",seed=schedule["battle_random_seed"]))
             for key,birth in self.births.items():
                 enemy=self.scene.enemies[birth["enemy_key"]]
-                if enemy["skills"] or enemy["applyWay"]["m_value"]=="RANGED" and not ordinary_ranged(self.scene,birth["enemy_key"]):
+                energy = any(v["key"] == "blacksteel_energy.max_stack_cnt" for v in enemy.get("talentBlackboard") or ())
+                aura = any(v["key"] == "magdef_add.magic_resistance" for v in enemy.get("talentBlackboard") or ())
+                if energy or aura or enemy["skills"] or enemy["applyWay"]["m_value"]=="RANGED" and not ordinary_ranged(self.scene,birth["enemy_key"]):
                     self.assumptions.append(dict(kind="rule_applied",frame=birth["frame"],target=key,
                         enemy=birth["enemy_key"],rule="base_receiver_and_route_without_special_enemy_actions"))
         self.attrs={}

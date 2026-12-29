@@ -179,7 +179,8 @@ class StationaryBlockSearch:
             if first!=frame:
                 raise ValueError("移动目标的阻挡搜索需要连续的对象更新位置")
             for eid,candidate in self.candidates.items():
-                candidate["alive"]=eid in positions
+                # Authored DISAPPEAR checkpoints retain the instance with no world position until APPEAR_AT_POS.
+                candidate["alive"]=positions.get(eid) is not None
                 if candidate["alive"] and eid not in self.manager.blocked:
                     candidate["position"]=positions[eid]
         for tick in range(first,frame+1):
@@ -187,6 +188,10 @@ class StationaryBlockSearch:
         self.last=frame
         for eid,candidate in self.candidates.items():
             enemies[eid]["position"]=candidate["position"]
+
+    def search_due(self,frame):
+        return (frame>=self.first and (self.withdraw is None or frame<self.withdraw)
+                and (frame-self.first)%3==0)
 
     def _update_frame(self,frame,enemies,health,log):
         for eid,(began,origin,destination) in list(self.tweens.items()):
@@ -200,7 +205,7 @@ class StationaryBlockSearch:
                 self.stable.pop(eid)
                 enemies[eid]["blocked"]=False
                 log.append(dict(kind="release_block",frame=frame,target=eid))
-        if frame<self.first or (self.withdraw is not None and frame>=self.withdraw) or (frame-self.first)%3:
+        if not self.search_due(frame):
             return
         eligible=[e for eid,e in self.candidates.items() if health[eid]>0 and self.manager.check(e)=="eligible"]
         by_distance={}

@@ -44,6 +44,8 @@ class RangedStageTargets(MovingTargets):
             for hit in request.get(kind,()):
                 self.shared_hits[hit["frame"]].append((kind,hit))
         self.mount_rules=set()
+        self.phase_release_frames={}
+        self.protected_until={}
 
     def enemy_before_projectile(self,key,frame):
         self.note_mount(key,frame,"same_coroutine_wave_birth_before_projectile")
@@ -60,7 +62,8 @@ class RangedStageTargets(MovingTargets):
 
     def receiver_at(self,key,tick,*,observer_frame=None,after_input=False):
         row=super().receiver_at(key,tick,observer_frame=observer_frame,after_input=after_input)
-        if key in self.departed:
+        observation=tick if observer_frame is None else observer_frame
+        if key in self.departed or self.protected_until and observation<self.protected_until.get(key,0):
             return None
         if row is not None:
             row["receiver_mount_rule"]=lambda rule:self.note_mount(key,tick,rule)
@@ -82,12 +85,13 @@ class RangedStageTargets(MovingTargets):
         return result
 
     def selectable(self,key,frame):
-        return key not in self.departed and self.wave.targetable(key,frame)
+        return key not in self.departed and frame>=self.protected_until.get(key,0) and self.wave.targetable(key,frame)
 
     def allied_impacts(self,frame,states,logs,on_dark=None,arts_modifier=None,after_damage=None):
         for kind,hit in self.shared_hits.get(frame,()):
             key=hit["target"]
             if (key not in self.active[frame] or states[key].hp<=HP_EPSILON or
+                    frame<self.protected_until.get(key,0) or
                     key in getattr(self,"sleeping",()) and not hit.get("can_hit_sleeping",False)):
                 continue
             state=states[key]
@@ -156,6 +160,9 @@ class RangedStageTargets(MovingTargets):
         res=dict(self.receiver.resistances)
         res[self.operator]+=_raw_f32(res_bonus)
         for source,holder,loss,kind,details in incoming.damage_events(frame,self.receiver.defenses,res,self.receiver.external):
+            if incoming.blacksteel and holder in incoming.blacksteel.vents:
+                incoming.blacksteel.credit(frame, holder, source, loss, kind)
+                continue
             if holder!=self.operator:
                 applied = summon_damage(frame,holder,source,loss,details.get("damage_type")) if summon_damage else None
                 if applied is not None:
@@ -233,13 +240,15 @@ class RangedStageTargets(MovingTargets):
         result["events"]=sorted((e for e in result["events"] if e["frame"]<=frame),key=lambda e:e["frame"])
         self._sync_outcome(frame,result["events"])
         finished=self.receiver.deaths|self.receiver.exits
+        if self.phase_release_frames:
+            result["phase_release_frames"]=dict(self.phase_release_frames)
         result.update(remaining_life=self.life,escapes=self.escaped,holder_hp_q32=self.hp,
             battle_outcome=self.receiver.outcome(frame),wave_schedule_pending=self.schedule["pending"],
             scheduler_release_frames=finished,applied_rules=self.wave.applied_rules(frame,finished))
         return result
 
 
-def prepare_continuous_ranged(tables,request,operator,releases,*,native_walk=True,deck_only=False):
+def prepare_continuous_ranged(tables,request,operator,releases,*,native_walk=True,deck_only=False,include_bench=False,healing_tiles=False):
     if deck_only:
         # prepare_channel needs a position for its range geometry. An off-map card never enters the stage input.
         deploy=dict(operator_id=operator,frame=request["end_frame"]+1,row=0,col=0,direction="RIGHT")
@@ -254,12 +263,16 @@ def prepare_continuous_ranged(tables,request,operator,releases,*,native_walk=Tru
             unique.setdefault(a["operator_id"],{k:a[k] for k in fields})
     supports=list(unique.values())
     opening["actions"]=sorted([*opening["actions"],*supports],key=lambda a:a["frame"])
-    opening["squad"]=[p for p in request["squad"] if p["operator_id"]==operator or p["operator_id"] in unique]
+    # 正式逐帧卡片栏还需要未排部署的队友，供编辑器和“该格已可部署”探测。
+    # 只把实际排了部署的人交给受击器，不用虚构部署来挂载这些卡片。
+    opening["squad"]=[p for p in request["squad"] if include_bench or p["operator_id"]==operator or p["operator_id"] in unique]
+    bench={p["operator_id"] for p in opening["squad"] if p["operator_id"]!=operator and p["operator_id"] not in unique}
     from .caster_catalog import shared_barrier_panel
     ally_cards={p["operator_id"]:shared_barrier_panel(tables,p) for p in opening["squad"] if p["operator_id"] in unique}
     pick=next(p for p in request["squad"] if p["operator_id"]==operator)
     battle=prepare_channel(tables,opening,operator=operator,skill=pick["skill"],allow_idle=True,allow_no_module=True,
-        contact_checked_during_replay=True,completing_waves=releases,allow_partial_movement=True,live_deployment=True,supporting_deploys=supports)
+        contact_checked_during_replay=True,completing_waves=releases,allow_partial_movement=True,live_deployment=True,
+        supporting_deploys=supports,bench_ids=bench,healing_tiles=healing_tiles)
     world=RangedStageTargets(tables,battle,request,battle.card,deploy,native_walk=native_walk,supports=supports,ally_cards=ally_cards)
     grid=battle.scene.level["mapData"]["map"]
     tile=world.tiles[deploy["row"],deploy["col"]]

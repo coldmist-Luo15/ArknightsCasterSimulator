@@ -31,7 +31,7 @@ class ReceiverView:
             return None
         def note(rule):
             self.note_mount(key,frame,rule)
-        return dict(row=enemy.row,col=enemy.col,airborne=enemy.airborne,prefab=enemy.prefab,
+        return dict(id=key,row=enemy.row,col=enemy.col,airborne=enemy.airborne,prefab=enemy.prefab,
                     tile_z=0,receiver_mount_rule=note)
 
     receiver_at=by_id
@@ -169,10 +169,12 @@ class ArclightMorpheus(MorpheusBattle):
         self.sp=self.gauge.state
         self.resume_sp=arena.frame+1
         self.flights=[]
+        self.morphs_flights=self.flights
         self.kaltons=SharedKaltons(self)
 
     def log(self,kind,frame,**data):
-        self.arena.log(kind,operator_id=self.uid,**data)
+        data.setdefault("operator_id", self.uid)
+        self.arena.log(kind,**data)
 
     def alive(self,key):
         return key in self.arena.live
