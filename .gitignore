@@ -6,6 +6,18 @@
 *.py[cod]
 /.claude/settings.local.json
 /.arkdata/
+/dist/arkskill-simulator.zip
+/dist/arkskill-handoff.zip
+/dist/arkskill-axis-panel.exe
+/dist/arkskill-axis-panel-portable.zip
+/dist/arkskill-axis-panel-portable.zip.sha256
+/dist/arkskill-map-kit.zip
+/dist/示例地图.arkmap
+/dist/AI制图/
+/dist/调轴面板.md
+/dist/自动打图.md
+/dist/20261229-axis-workflow/
+/dist/20261229-axis-solver/
 **/.pytest_cache/
 *.marshal
 /runs/**/native-analysis/il2cppdumper/*.exe
@@ -24,10 +36,7 @@
 /runs/2026-11-18-cn2791-gamedata/pinned-source.tar.gz
 runtime-members.zip
 *.partial
-/dist/arkskill-simulator.zip
-/dist/arkskill-handoff.zip
-/dist/arkskill-axis-panel.exe
-/关卡存放器/
 
 /guides/H5-1-22/
 /workbench/h5-1-seven/
+/关卡存放器/

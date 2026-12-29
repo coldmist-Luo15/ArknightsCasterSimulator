@@ -100,7 +100,10 @@ def predict(stage, model, top_k=5, *, request=None, phase=.5, benchmark=None, pr
     weights = [score(head, ctx.global_features) for head in model["demand"]]
     base = benchmark or read_json(BENCHMARK)
     pool, cache = [], {}
+    excluded = set((request or {}).get("excluded_operator_ids", ()))
     for r in base["rows"]:
+        if r["operator"] in excluded:
+            continue
         pick = dict(operator_id=r["operator"], skill=r["skill"], module=r["module"])
         card = load_profile(load_tables(r["version"]), pick)
         roles = [n for n,f in zip(ROLES, tags(card)) if f]
@@ -161,7 +164,7 @@ def predict(stage, model, top_k=5, *, request=None, phase=.5, benchmark=None, pr
                                 rank=rank, morpheus=m, sites=cells[:top_k], ranked=roster[role],
                                 kalton_ground_tiles=len(ctx.land), selected_runes=list(ctx.scene.recal.rune_ids) if ctx.scene.recal else [],
                                 routes=[dict(route=r.name,path=r.path) for r in ctx.routes]))
-    if not any(p["operator_id"] == MORPHEUS for _,p,_,_ in pool):
+    if MORPHEUS not in excluded and not any(p["operator_id"] == MORPHEUS for _,p,_,_ in pool):
         reviews.append(dict(role=None,rank=None,reason="当前统一伤害基准缺少莫菲丝，须补齐基准才能核对排名"))
     return dict(stage=ctx.identity, demand=dict(zip(ROLES, weights)), map_features=dict(zip(MAP_FEATURES,ctx.global_features)),
                 deployment_phase=phase, candidates=roster, heatmaps=heatmaps, case_review=reviews, damage_window=damage_window,

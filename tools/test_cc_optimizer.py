@@ -3,19 +3,53 @@ from pathlib import Path
 from runpy import run_path
 
 from tools.eval_seeds import seed_pool
-from tools.optimize_timeline import at_ready, comfort, local_stats, pauses, rank
+from tools.optimize_timeline import (at_ready, comfort, local_stats, optimize, paired_changes, pauses,
+                                     rank, sensitivity, valid)
 
 
 def column(frame, outcomes=("win","win"), status="accepted", hp=.4):
     wins=outcomes.count("win")
     return dict(pass_rate=wins/len(outcomes), combat_unresolved_detected=False, support_only_operators=[],
                 unsettled_count=0, failure_summary=dict(mean_leaks_on_fail=1, mean_key_enemy_rem_hp_ratio=hp),
-                runs=[dict(outcome=s, frame_hooks=True, first_rng_frame=10, leaks=[] if s=="win" else [1],
+                runs=[dict(outcome=s, battle_random_seed=n, map_random_seed=0,
+                           frame_hooks=True, first_rng_frame=10, leaks=[] if s=="win" else [1],
                            key_enemy_hp_ratio=None if s=="win" else hp,
-                           input_records=[dict(frame=frame,status=status)]) for s in outcomes])
+                           input_records=[dict(frame=frame,status=status)]) for n,s in enumerate(outcomes)])
 
 
 class OptimizerTests(unittest.TestCase):
+    def test_frame_shifts_are_joined_by_both_seeds_and_report_harm(self):
+        a, b = column(90, ("loss", "win")), column(91, ("win", "loss"))
+        for col in a, b:
+            for m, row in enumerate(col["runs"]):
+                row.update(battle_random_seed=1, map_random_seed=m)
+        b["runs"].reverse()
+        self.assertEqual(local_stats({90: a, 91: b}, 90, 0)["window"], [90, 90])
+        move = sensitivity({90: a, 91: b}, 90, 0)[1]
+        self.assertEqual((move["rescued"], move["harmed"], move["reached"]), (1, 1, 2))
+        b["runs"][1]["outcome"] = "unsettled"
+        self.assertEqual(paired_changes(a, b)["unverified"], 1)
+        self.assertFalse(valid(b))
+        b["runs"][1]["map_random_seed"] = 1
+        with self.assertRaises(ValueError):
+            paired_changes(a, b)
+        self.assertFalse(valid(dict(a, early_stopped=True)))
+        self.assertFalse(valid(dict(a, pruned_count=1)))
+
+    def test_sampling_and_rejecting_preview_or_unresolved_policy_frames(self):
+        q = dict(map_random_seed=97, actions=[dict(frame=1)])
+        a = seed_pool(q, 5, 7)
+        b = seed_pool(q, 5, 7, double_random=True)
+        self.assertEqual({m for _, m in a}, {97})
+        self.assertEqual(len({m for _, m in b}), 5)
+        self.assertEqual([s for s, _ in a], [s for s, _ in b])
+        c = seed_pool(q, 5, 7, double_random=True, exclude=[(-s,-m) for s,m in b])
+        self.assertFalse(set(b).intersection(c))
+        with self.assertRaises(ValueError):
+            optimize(dict(q, end_frame=100))
+        with self.assertRaises(ValueError):
+            optimize(dict(q, actions=[dict(frame=1, when={})]))
+
     def test_player_export_shows_each_optimized_action_in_pause_order(self):
         render = run_path(str(Path(__file__).resolve().parents[1]/"skills/arknights-timeline/scripts/export_timeline.py"))["render"]
         actions = [dict(frame=25, operation="撤退", anchor="看退场"), dict(frame=25, operation="部署")]

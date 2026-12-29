@@ -33,6 +33,10 @@ def planning_scene(tables, identity, stage, constraints, notes):
     if uid=="crisis_v2_04-01":
         from arkengine.arclight_scene import load_scene
         return load_scene(tables,constraints)
+    if uid=="crisis_v2_05-01":
+        from arkengine.dimo_scene import load_scene
+        notes.append("字格的拓印、临时召唤和入水后的位移按本局战斗复核。静态路线只覆盖原生波次。")
+        return load_scene(tables,constraints)
     runes = constraints.get("recal_rune_ids")
     if runes is not None:
         return load_recal_scene(tables, uid, runes)
@@ -501,9 +505,9 @@ def plan_stage(tables, identity, row, constraints, picks, entry_target=None):
         plan["settlement_check"] = f"从 F0 连续复跑到结算，允许损失至多 {life_loss} 点生命。"
         if (identity["mode"] == "NORMAL" and len(plan["assignments"]) > 1
                 and any(s["operator_id"] == MORPHEUS for s in plan["assignments"])):
-            plan["execution_note"] = "普通莫菲丝混队入口按占格、受击和外部事件处理队友，队友自主火力尚待同场验证。"
+            plan["execution_note"] = "普通图的莫菲丝可与夜烟 S2、爱丽丝 S2、术师阿米娅 S3、炎狱炎熔 S1 自主合队，其余队友按实际回放核对。"
     return dict(stage=identity, model_version=tables.data_version, battle_random_seed=seed,
-                rune_ids=scene.recal.rune_ids if scene.recal else constraints.get("recal_rune_ids"),
+                rune_ids=scene.recal.rune_ids if scene.recal and identity['mode']!='NORMAL' else constraints.get("recal_rune_ids"),
                 native_fragment_start_frame=0 if scene.recal else first_fragment_action_frame(scene.level, tables.fixed_timestep()),
                 constraints=dict(max_operators=cap, available_slots=slots, initial_cost=opts["initialCost"],
                                  initial_life=opts["maxLifePoint"], max_life_loss=life_loss),

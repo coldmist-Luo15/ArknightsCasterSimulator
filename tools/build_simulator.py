@@ -11,13 +11,18 @@ RUNTIME_TOOLS = (
     "run_caster_model", "run_caster_seeds", "run_caster_timing", "run_opening",
     "caster_damage_benchmark", "caster_damage_stationary", "eval_seeds", "train_pruner",
     "optimize_timeline", "seed_simulation", "verify_seed_snapshots", "light_model",
-    "placement_prior", "placement_geometry", "extract_prior_dataset", "diagnose_replay",
+    "placement_prior", "placement_geometry", "extract_prior_dataset", "diagnose_replay", "threat_audit",
     "rolling_checkpoints", "train_prior", "predict_prior", "axis_panel", "axis_document", "axis_native",
-    "axis_library", "axis_roster", "axis_roster_ui",
+    "axis_library", "axis_roster", "axis_roster_ui", "axis_map", "axis_conditions_ui", "axis_batch", "axis_batch_ui",
+    "axis_branch", "axis_brief", "axis_capabilities", "axis_challenge", "axis_chant", "axis_history", "axis_repair", "axis_survival", "axis_returns", "axis_regroup", "axis_jammer", "axis_decisions", "axis_draft", "axis_gates", "axis_motion", "axis_openers",
+    "axis_reinforce", "axis_relief", "axis_revision", "axis_routes", "axis_search", "axis_search_log", "axis_solve",
+    "axis_solver_ui", "axis_tactics", "axis_isolate", "axis_timing_order", "axis_tolerance", "axis_windows",
+    "axis_compare", "axis_fork", "axis_milestones", "axis_experiment", "axis_signal", "axis_review", "axis_plan",
 )
 PROJECT_DOCUMENTS = (
     "README.md", "AGENTS.md", "协议.md", "进一步开发指示.md", "轻量模仿模型.md", "术师指点.md",
-    "docs/跨机接续.md", "docs/机制与版本.md", "docs/复盘来源.md", "docs/调轴面板.md",
+    "docs/跨机接续.md", "docs/机制与版本.md", "docs/复盘来源.md", "docs/调轴面板.md", "prompts/生成调轴地图.md",
+    "docs/打图实验.md", "docs/项目记忆.md", "docs/自动打图.md", "docs/项目能力总览.md",
 )
 
 
@@ -35,7 +40,8 @@ def package_files(handoff):
                  if p.name != "h5-1-22-two-frame-handoff.json")
     if handoff:
         for pattern in ("tools/*.py", "tools/*.cjs", "tools/vendor/*.py", "tools/vendor/*-LICENSE",
-                        "tools/vendor/source.json", "tools/fixtures/recal/*.json", "requirements*.txt"):
+                        "tools/vendor/source.json", "tools/fixtures/recal/*.json", "tools/fixtures/arclight/*.json",
+                        "tools/fixtures/dimo/**/*.json", "requirements*.txt"):
             files.update(ROOT.glob(pattern))
     else:
         files.update(ROOT / "tools" / (name + ".py") for name in RUNTIME_TOOLS)

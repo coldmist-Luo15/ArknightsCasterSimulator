@@ -8,7 +8,7 @@ from pathlib import Path
 from random import Random
 from statistics import fmean
 
-from .eval_seeds import DEFAULT_WORKERS, evaluate, read_json, seed_pool, write_json
+from .eval_seeds import DEFAULT_WORKERS, evaluate, read_json, seed_pool, stream_key, write_json
 from .seed_simulation import Settings
 
 
@@ -22,7 +22,10 @@ def receipts(report, i):
 
 
 def valid(report):
-    return (not report["combat_unresolved_detected"] and not report["support_only_operators"] and
+    return (bool(report["runs"]) and not report.get("early_stopped") and not report.get("pruned_count") and
+            len(report["runs"]) == report.get("total_target_seeds", len(report["runs"])) and
+            all(row["outcome"] in ("win", "loss") and "input_records" in row for row in report["runs"]) and
+            not report["combat_unresolved_detected"] and not report["support_only_operators"] and
             not report["unsettled_count"] and all(r["status"] in ("accepted", "not_reached")
             for row in report["runs"] for r in row.get("input_records", ())))
 
@@ -50,18 +53,49 @@ def rank(report, target, comfort=0.):
     return (valid(report), rate >= target, rate, smooth+comfort)
 
 
+def paired_changes(left, right):
+    """同池实际胜败翻转。待核和异常无胜负标签，不把它们当作被另一轴救回的失败局。"""
+    def index(rows):
+        keyed = {(r["battle_random_seed"], r["map_random_seed"]): r["outcome"] for r in rows}
+        if len({stream_key(k) for k in keyed}) != len(rows):
+            raise ValueError("动作对照的种子对重复")
+        return keyed
+    a, b = index(left["runs"]), index(right["runs"])
+    if not a or a.keys() != b.keys():
+        raise ValueError("动作对照需要完整同池")
+    results = {("win", "win"): "both_win", ("loss", "win"): "rescued",
+               ("win", "loss"): "harmed", ("loss", "loss"): "both_loss"}
+    counts = dict.fromkeys([*results.values(), "unverified"], 0)
+    for k, outcome in a.items():
+        counts[results.get((outcome, b[k]), "unverified")] += 1
+    return counts
+
+
+def sensitivity(cells, center, i):
+    """以精确帧为基准，偏一帧的损失与收益分列。没有实测的误触分布时不代入概率。"""
+    return [dict(offset=f-center, frame=f, reached=len(receipts(col, i)),
+                 rejected=sum(r["status"] != "accepted" for r in receipts(col, i)),
+                 **paired_changes(cells[center], col)) for f, col in sorted(cells.items())]
+
+
 def local_stats(cells, center, i):
     """A window is contiguous, and keeps every paired winning seed and confirmed input."""
     base = cells[center]
-    wins = {k for k, r in enumerate(base["runs"]) if r["outcome"] == "win"}
+    def indexed(col):
+        return {(r["battle_random_seed"], r["map_random_seed"]): r for r in col["runs"]}
+    by_frame = {f: indexed(col) for f, col in cells.items()}
+    if any(len(rows) != len(cells[f]["runs"]) or rows.keys() != by_frame[center].keys()
+           for f, rows in by_frame.items()):
+        raise ValueError("容错区间须按同一批完整双种子比较")
+    wins = {k for k, r in by_frame[center].items() if r["outcome"] == "win"}
     reached = receipts(base, i)
     def accepted(f):
         col = cells[f]
         rec = receipts(col, i)
         return bool(rec) and valid(col) and all(r["status"] == "accepted" for r in rec)
     def survives(f):
-        return accepted(f) and bool(wins) and all(cells[f]["runs"][k]["outcome"] == "win" and
-            cells[f]["runs"][k]["input_records"][i]["status"] == "accepted" for k in wins)
+        return accepted(f) and bool(wins) and all(by_frame[f][k]["outcome"] == "win" and
+            by_frame[f][k]["input_records"][i]["status"] == "accepted" for k in wins)
     def interval(test):
         if not test(center):
             return None
@@ -96,15 +130,19 @@ def compact(report):
 
 
 def optimize(q, *, indices=None, shift=3, budget=20, seeds_eval=20, seeds_final=100, target=.10,
-             min_window=2, workers=DEFAULT_WORKERS, base_seed=0, key_enemies=()):
+             min_window=2, workers=DEFAULT_WORKERS, base_seed=0, key_enemies=(), double_random=False):
     if min(budget, seeds_eval, seeds_final, min_window, workers) < 1 or shift < 0 or not 0 <= target <= 1:
         raise ValueError("检查预算、样本数、帧边界及目标通过率")
     actions = q["actions"]
+    if any("when" in a for a in actions):
+        raise ValueError("条件轴的原定帧不等于实按帧，请用 tools.axis_experiment 比较触发条件和观察延迟")
+    if q.get("end_frame") is not None:
+        raise ValueError("整局精修需要移除 end_frame")
     base = tuple(a["frame"] for a in actions)
     if not base or any(type(f) is not int or f < 0 for f in base) or tuple(sorted(base)) != base:
         raise ValueError("精修需要按时间排列的非负整数帧操作，同帧沿用输入顺序")
-    pool = seed_pool(q, seeds_eval, base_seed)
-    final = seed_pool(q, seeds_final, base_seed+1, exclude=pool)
+    pool = seed_pool(q, seeds_eval, base_seed, double_random=double_random)
+    final = seed_pool(q, seeds_final, base_seed+1, exclude=pool, double_random=double_random)
     settings = Settings(inputs=True, key_enemies=tuple(key_enemies))
     cache = {}
     def request(frames):
@@ -158,7 +196,7 @@ def optimize(q, *, indices=None, shift=3, budget=20, seeds_eval=20, seeds_final=
                     visited.add(frames)
                     report = measure(frames)
                     key = quality(frames, report)
-                    if key > best_key:
+                    if not report["early_stopped"] and key > best_key:
                         best, best_key = frames, key
                 ranked.append((key, j))
             ranked.sort(reverse=True)
@@ -190,17 +228,21 @@ def optimize(q, *, indices=None, shift=3, budget=20, seeds_eval=20, seeds_final=
         raise ValueError("已测范围内没有所有已执行动作均有成功回执的候选轴")
     nodes = []
     for i, frame in enumerate(best):
-        stats = local_stats(sweep(best, i), frame, i)
+        cells = sweep(best, i)
+        stats = local_stats(cells, frame, i)
+        stats["sensitivity"] = sensitivity(cells, frame, i)
         window = stats["window"]
         nodes.append(dict(index=i, frame=frame, tuned=i in tune, ready_anchor=i in anchors,
                           precise_pause=bool(window and stats["node_type"] == "deterministic" and window[1]-window[0]<2),
                           **stats))
     # Freeze the request before the holdout. Both axes always finish the same independent pairs.
-    before = evaluate(q, final, settings=settings, workers=workers, target=target)
-    after = before if base == best else evaluate(request(best), final, settings=settings, workers=workers, target=target)
+    confirmation = Settings(prefix=False, inputs=True, key_enemies=tuple(key_enemies))
+    before = evaluate(q, final, settings=confirmation, workers=workers, target=target)
+    after = before if base == best else evaluate(request(best), final, settings=confirmation, workers=workers, target=target)
     best_request = request(best)
     encoded = json.dumps(best_request, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     report = dict(algorithm=algorithm, request_sha256=sha256(encoded).hexdigest(), search_seed_pairs=pool, final_seed_pairs=final,
+                  sampling="double_random" if double_random else "fixed_map", final_paired=paired_changes(before, after),
                   search_budget=budget, search_candidates=len(visited), evaluated_axes=len({frames for frames, _ in cache}),
                   tune_indices=tune, ready_anchors=anchors, target_pass_rate=target, deterministic_min_window=min_window,
                   training_before=compact(baseline), training_after=compact(measure(best, full=True)),
@@ -219,6 +261,7 @@ def main():
     p.add_argument("--seeds-eval", type=int, default=20)
     p.add_argument("--seeds-final", type=int, default=100)
     p.add_argument("--base-seed", type=int, default=0)
+    p.add_argument("--double-random", action="store_true", help="同时重抽战斗与地图种子。默认保留原地图种子")
     p.add_argument("--target-pass-rate", type=float, default=.10)
     p.add_argument("--deterministic-min-window", type=int, default=2)
     p.add_argument("--workers", type=int, default=DEFAULT_WORKERS)
@@ -228,7 +271,7 @@ def main():
         indices = tuple(map(int, a.tune_indices.split(","))) if a.tune_indices is not None else None
         q, report = optimize(read_json(a.request), indices=indices, shift=a.max_shift, budget=a.budget,
             seeds_eval=a.seeds_eval, seeds_final=a.seeds_final, target=a.target_pass_rate, min_window=a.deterministic_min_window,
-            workers=a.workers, base_seed=a.base_seed, key_enemies=a.key_enemy)
+            workers=a.workers, base_seed=a.base_seed, key_enemies=a.key_enemy, double_random=a.double_random)
         write_json(a.output_dir/"best_request.json", q)
         write_json(a.output_dir/"optimization_report.json", report)
     except (ValueError, OSError, KeyError, TypeError) as exc:

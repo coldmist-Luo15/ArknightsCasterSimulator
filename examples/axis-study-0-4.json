@@ -1,0 +1,19 @@
+{
+  "question": "爱丽丝第一次开技偏一帧，是否影响受理、夜烟接手和整局结果？",
+  "baseline": "0-4-iris-haze-s2.json",
+  "candidates": [
+    {
+      "name": "爱丽丝开技",
+      "hypothesis": "只改第一次开技，先验按键回执，再查夜烟能否接手和最终漏怪。",
+      "vary": {"index": 2, "field": "frame", "offsets": [-1, 1]}
+    }
+  ],
+  "milestones": [
+    {"name": "第一只按时处理", "targets": ["w0-f1-a0-n0"], "by": 562, "protect": true},
+    {"name": "第二批两只", "targets": ["w0-f1-a1-n0", "w0-f1-a1-n1"], "by": 900},
+    {"name": "前段无漏", "at": 1300, "protect": true},
+    {"name": "爱丽丝开技", "input": {"kind": "skill", "operator_id": "char_338_iris"}, "by": 1341},
+    {"name": "夜烟接手", "input": {"kind": "skill", "operator_id": "char_141_nights"}, "by": 1950},
+    {"name": "后段无漏", "at": 3930}
+  ]
+}

@@ -215,6 +215,33 @@ class NativeFrameTests(unittest.TestCase):
         self.assertEqual(s.view(660,(4,10),before=0).bar["dp"]-v.bar["dp"]+
                          v.bar["natural_gains"]-s.view(660,(4,10),before=0).bar["natural_gains"],19)
 
+    def test_arclight_summons_have_one_piece_and_the_correct_owner(self):
+        for uid, skill, row, col, facing in ((NECRAS,1,5,6,"UP"), (MORPH,3,4,10,"LEFT")):
+            with self.subTest(uid=uid):
+                q=dict(stage_id="crisis_v2_04-01",crisis_rune_ids=[],battle_random_seed=17,map_random_seed=51,
+                       squad=[dict(operator_id=uid,skill=skill)],actions=[
+                           dict(frame=660,operator_id=uid,row=row,col=col,direction=facing),
+                           dict(frame=871,operator_id=uid,kind="skill")])
+                board=load_document(q)
+                view=board.view(1180)
+                tokens=[p for p in view.pieces if p.name==SUMMONS[uid]]
+                self.assertTrue(tokens)
+                self.assertEqual(len(tokens),len({p.key for p in tokens}))
+                self.assertTrue(all(p.kind=="summon" and p.owner==uid for p in tokens))
+                options=board.view(1180,tokens[0].cell).choices
+                self.assertEqual([(c.uid,c.kind,c.conditional) for c in options],[(uid,"servant_withdraw",False)])
+
+    def test_arclight_delayed_cast_receipt_uses_the_button_frame(self):
+        uid="char_1046_sbell2"
+        q=dict(stage_id="crisis_v2_04-01",crisis_rune_ids=[],battle_random_seed=17,map_random_seed=51,
+               squad=[dict(operator_id=uid,skill=3)],actions=[
+                   dict(frame=660,operator_id=uid,row=5,col=6,direction="UP"),
+                   dict(frame=661,operator_id=uid,kind="skill"),
+                   dict(frame=1095,operator_id=uid,kind="skill")])
+        view=load_document(q).view(1095)
+        self.assertTrue(view.receipts[1].startswith("拒绝"))
+        self.assertEqual(view.receipts[2],"已执行")
+
     def test_specialist_native_dp_and_coordinates(self):
         s=load_document(read("skills/arknights-timeline/assets/0-4-request.json"))
         before=s.view(331,(3,5),before=0);after=s.view(331,(3,5))

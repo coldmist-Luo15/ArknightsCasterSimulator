@@ -29,6 +29,11 @@ class StandaloneModels(unittest.TestCase):
         required.update(root / "docs" / name for name in ("跨机接续.md", "机制与版本.md", "复盘来源.md"))
         required.add(root / "mechanics/caster-damage-baseline.json")
         required.update(root / "tools/fixtures/recal" / name for name in ("skill-timing.json", "seed-replay.json"))
+        required.update(root / "tools/fixtures/arclight" / name for name in (
+            "825-opening-request.json", "base_request.json", "winning_request.json",
+            "selection-775.json", "contract-routes.json"))
+        required.update(root / "tools/fixtures/dimo" / name for name in (
+            "contracts-825.json", "contracts-835.json", "requests/A01.json", "requests/A05.json", "requests/H01.json"))
         with TemporaryDirectory() as temp:
             bundle = Path(temp) / "handoff.zip"
             build(bundle, handoff=True)

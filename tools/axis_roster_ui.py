@@ -31,7 +31,7 @@ class RosterDialog:
         ttk.Button(buttons, text="添加…", command=lambda: self.edit(None)).pack(side="left")
         ttk.Button(buttons, text="编辑…", command=self.edit_selected).pack(side="left", padx=3)
         ttk.Button(buttons, text="移出", command=self.remove).pack(side="left")
-        ttk.Button(buttons, text="保存到 JSON", command=self.finish).pack(side="right")
+        ttk.Button(buttons, text="保存编队和操作轴", command=self.finish).pack(side="right")
         ttk.Button(buttons, text="取消", command=self.win.destroy).pack(side="right", padx=3)
         scroll.pack(side="right", fill="y")
         self.tree.pack(fill="both", expand=True)
@@ -71,7 +71,7 @@ class RosterDialog:
         selected=self.tree.selection()
         if not selected:return
         uid=selected[0]
-        if messagebox.askyesno("移出干员",f"移出{self.draft.name(uid)}，并清理该干员和所属召唤物的操作与逐帧记录？",
+        if messagebox.askyesno("移出干员",f"移出{self.draft.name(uid)}，并清理该干员与所属召唤物的操作、逐帧记录，以及观察该干员的条件操作？",
                                parent=self.win):
             self.draft.remove(uid)
             self.refresh()

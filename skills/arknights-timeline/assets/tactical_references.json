@@ -33,5 +33,27 @@
     "caster_decision": "若第一只只差一次命中就会死，先找能让它多留一轮攻击的控制或召唤物，把主力技能留给下一路。若两只目标争同一片控制区，优先试只延后其中一只。",
     "conditions": "查敌人的可阻挡性、控制抗性以及控制期间谁还能打它。分别给第一只的最后一击和第二路的第一击设期限，算清两处都赶不赶得上。",
     "caster_comparison": "https://www.bilibili.com/video/BV12SKp6fEph/?t=48"
+  },
+  {
+    "stage_id": "crisis_v2_05-01",
+    "stage": "涤墨作战（日服）",
+    "roster": "可露希尔、酒神和助战真言等混编",
+    "score": 920,
+    "topics": ["保后手技能", "控制失手", "后段漏怪"],
+    "url": "https://github.com/holmesfems/arknights-agent-lab/blob/322ddc0bbc5f23971cd307cef5ac630e9b059e3c/experiments/2026-12-11_cc-bokusen-shokaku/CODEX_920_RUN.md",
+    "author_account": "arknights-agent-lab 报告同一批 600 组模拟中，伊桑第二次早开让中段到达从 177 增至 235，最终完成从 56 降至 45，因此保持原排。日服 920 胜局自动记录到 56/57，最后手动换人。",
+    "caster_decision": "尝试提前真言、单锁、妮芙恐惧或莫斯提马前，标出当前要救的一只和下一次必须控制的那一只。按实测打断、主目标、退技、回转和下一次开技复查。列出同一局里前者改善、后者失守的反例。",
+    "conditions": "固定本图词条和完整双种子，先比整局。分歧前已自然结束的局保留在分母。同一只更晚漏时还要比余血和后继攻击，另一路先漏时重排接手人。"
+  },
+  {
+    "stage_id": "crisis_v2_05-01",
+    "stage": "涤墨作战（日服）",
+    "roster": "可露希尔、望、伊内丝和琴柳等混编",
+    "score": 920,
+    "topics": ["开局费压", "留费换班", "两敌争控制格"],
+    "url": "https://github.com/holmesfems/arknights-agent-lab/blob/322ddc0bbc5f23971cd307cef5ac630e9b059e3c/experiments/2026-12-11_cc-bokusen-shokaku/own60011_timeline.tsv",
+    "author_account": "胜局伊内丝首试落地未生效，撤棋后重试。后段为琴柳留费，按实际费用舍弃第三石，等到够费再换班。",
+    "caster_decision": "要加小车、召唤物或中继器时，先看下一人最晚入场、追加扣费、退费与格位。若补伤会挤掉接手，先试不花费的控制时点或换格。看到动作被拒后才走补救，并把被拒记入实操风险。",
+    "conditions": "负费和收入来自该队特定机制。术师队按国服本局的实际卡费与词条扣费判断，不照搬阈值。检查部署位、占格和撤退后的下一发仇恨。"
   }
 ]

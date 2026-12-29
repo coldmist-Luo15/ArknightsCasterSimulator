@@ -118,4 +118,8 @@ class Roster:
         else:
             self.data["squad"].pop(index)
         self.ids.pop(index)
-        self.data["actions"] = [a for a in self.data["actions"] if a.get("operator_id") not in keys]
+        def uses_removed(action):
+            rule = action.get("when", {})
+            return action.get("operator_id") in keys or any(
+                s.get("actor") in keys for s in rule.get("all", rule.get("any", ())))
+        self.data["actions"] = [a for a in self.data["actions"] if not uses_removed(a)]

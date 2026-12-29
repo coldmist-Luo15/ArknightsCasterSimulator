@@ -49,7 +49,7 @@ def brief(tables, identity, row):
             options.append(dict(id=rune["runeId"], group=rune["exclusiveGroupId"], essential=rune["essential"],
                                 score=rune["score"], description=packed["description"], effects=packed["runes"]))
     scope = ("V079 危机合约主图的原始路线和出兵。当前主合约指标与满编同场尚无整局入口。"
-             if identity["mode"] == "crisis_v2" else
+             if identity["mode"] == "crisis_v2" and identity["stage_id"] not in ("crisis_v2_04-01","crisis_v2_05-01") else
              "V079 原表，含尚未筛选的波次动作与词条。实际选入、出生时间与结算查正式回放。")
     return dict(stage=identity, version=tables.source["version_label"], level_file=path, scope=scope,
                 base_options=level["options"], rows_from_game_row_zero=list(reversed(grid["map"])),
