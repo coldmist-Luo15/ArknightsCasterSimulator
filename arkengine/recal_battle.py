@@ -477,7 +477,7 @@ class RecalBattle(SnapshotFrames):
             return DurinCombat
         if uid==EYJA and card["skill"]==3:
             return EyjaCombat
-        if uid=="char_4229_aphris" and card["skill"] in (2,3):
+        if uid=="char_4229_aphris" and card["skill"] in (1,2,3):
             return AphrisCombat
         if uid=="char_213_mostma" and card["skill"]==3:
             from .recal_mostima import MostimaCombat

@@ -34,6 +34,7 @@ class AphrisRelays:
         self.next_ready = None
         self.active = {}
         self.boosted = False
+        self.sustained = False
         self.events = []
 
     @property
@@ -75,6 +76,15 @@ class AphrisRelays:
         if self.queued and self.next_ready is None:
             self.next_ready = frame + self.cooldown
         self.record(frame, "relay_withdraw", relay=key, cause=cause)
+
+    def sustain(self, frame):
+        # S1 extends all current and future tokens in place. No S3 stock
+        # change, withdrawal, respawn reset or second deployment cost.
+        self.sustained = True
+        for key, relay in self.active.items():
+            previous = relay["expires_frame"]
+            relay["expires_frame"] = None
+            self.record(frame, "relay_sustained", relay=key, previous_expiry=previous)
 
     def switch(self, frame, active):
         if self.boosted == active:
@@ -120,7 +130,7 @@ class AphrisRelays:
             return dp
         self.stock -= 1
         self.active[key] = dict(relay=key, row=row, col=col, direction=direction,
-                                expires_frame=None if self.boosted else frame + self.duration)
+                                expires_frame=None if self.boosted or self.sustained else frame + self.duration)
         self.record(frame, "relay_deploy", **self.active[key], paid=self.cost, cost_after=dp-self.cost)
         return dp-self.cost
 

@@ -20,6 +20,7 @@ SIGNALS = {
     "withdrawn": ("干员主动撤退", "actor"),
     "defeated": ("干员阵亡", "actor"),
     "deployed": ("干员在场", "actor"),
+    "deployed_frames": ("本次部署已过帧数 ≥", "actor value"),
     "deployed_once": ("干员本局已成功部署过", "actor"),
     "deployments": ("干员本局成功部署次数 ≥", "actor value"),
     "deployment_is": ("干员本局成功部署次数 =", "actor value"),
@@ -370,6 +371,9 @@ class ActionTimeline:
             return False
         if signal == "deployed":
             return True
+        if signal == "deployed_frames":
+            start = b.orders.placed[uid]["frame"] if self.ordinary else b.operators[uid].deployed_frame
+            return frame - start >= val
         if signal == "operator_hp":
             if self.ordinary:
                 unit = b.units.get(uid)

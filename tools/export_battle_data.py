@@ -151,7 +151,9 @@ class Export:
         if path not in assets.container:
             return
         obj = assets.container[path].deref()
-        data = group(obj, token=key.startswith("token_"), placement_only=key in self.placement_only)
+        # The Aphris sampling fixture also executes Astesia’s default melee attack.
+        compact = key in self.placement_only and key != "char_274_astesi"
+        data = group(obj, token=key.startswith("token_"), placement_only=compact)
         self.used_scripts.update(row[2] for row in data["nodes"] if row[1] == "MonoBehaviour")
         filename = relative + ".json"
         if kind == "[uc]projectiles" and self.index["kind"] == "model":

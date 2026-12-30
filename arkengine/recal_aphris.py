@@ -6,6 +6,7 @@ from .aphris_magazine import beam_attack_profile
 from .aphris_relays import AphrisRelays
 from .aphris_stage import AphrisCombat as StageAphrisCombat, Beam
 from .caster_prefabs import caster_prefab_evidence
+from .caster_start import resolve_cast_start
 from .fixed import ONE
 from .mostima_aura import set_period
 from .skill_recovery import _divide
@@ -50,8 +51,10 @@ class _EventSink:
 
 class AphrisCombat(StageAphrisCombat):
     def __init__(self, battle, actor):
-        if actor.card["skill"] not in (2, 3):
-            raise ValueError("谬因整局回放使用二或三技能")
+        if actor.card["skill"] not in (1, 2, 3):
+            raise ValueError("谬因需选一个已装载技能")
+        self.mapping = False
+        self.starting = None
         self.arena = battle
         self.actor = actor
         card = actor.card
@@ -129,6 +132,47 @@ class AphrisCombat(StageAphrisCombat):
                 self.last_attack = (mode, self.poll)
         self.last_speed = speed
 
+    def _start_mapping(self, frame):
+        # CastSkill.OnTick runs after SP in OBJECTS. The cast and first
+        # durable buff each have their own animation / ability callbacks.
+        if self.mapping or self.starting or self.gauge.state.points < self.gauge.state.cost:
+            return
+        if getattr(self.arena, "stunned", None) and self.arena.stunned(self.actor):
+            return
+        cast = resolve_cast_start(self.tables, self.evidence, frame=frame,
+              phase="before_coroutines", trigger="AUTO", sp=self.gauge.state.points,
+              owner_state="attack" if self.shot else "idle", **self.cast_args)
+        if cast["spell_frame"] is None:
+            return
+        self.starting = cast
+        self.recovery = float("inf")
+        self.log("aphris_auto_begin", frame, cast=cast["cast_frame"], spell=cast["spell_frame"])
+        if self.shot:
+            self.log("ordinary_beam_interrupted", frame, attack_frame=self.shot["start"])
+        self.shot = self.poll = self.last_attack = None
+        self.attack_timer.reset()
+        self._mapping_tick(frame)
+
+    def _mapping_tick(self, frame):
+        cast = self.starting
+        if not cast:
+            return
+        if frame <= cast["cast_frame"] and getattr(self.arena, "stunned", None) and self.arena.stunned(self.actor):
+            self.starting = None
+            self.recovery = self.poll = frame + 1
+            self.log("aphris_auto_interrupted", frame, reason="stunned")
+            return
+        if frame == cast["cast_frame"]:
+            self.gauge.state.points = cast["sp_after"]
+            self.arena.skill_started(self.actor, frame)
+            self.log("aphris_auto_commit", frame, skill=1)
+        if frame == cast["spell_frame"]:
+            self.mapping = True
+            self.starting = None
+            self.poll = frame + 1
+            self.field.card.sustain(frame)
+            self.log("aphris_mapping", frame, skill=1, attack_q32=self._attack())
+
     def objects(self):
         if self.closed:
             return
@@ -136,11 +180,15 @@ class AphrisCombat(StageAphrisCombat):
         self._refresh_allies()
         self.field.card.tick(frame)
         self._relay_events()
+        if self.slot == 1:
+            self._mapping_tick(frame)
         self._update_attack_clock(frame)
         rate = self.arena.sp_rate(self.actor)
         period = _divide(ONE, _raw_f32(rate)) if rate > 0 else None
         set_period(self.gauge.state, period, stopped=self.mode != "ordinary" or frame < self.recovery)
         super().objects(frame,attack_blocked=bool(getattr(self.arena,"stunned",None) and self.arena.stunned(self.actor)))
+        if self.slot == 1:
+            self._start_mapping(frame)
         if self.shot and self.shot["start"] == frame:
             mode = "ordinary" if self.shot["ordinary"] else "magazine"
             self.attack_timer.start(frame,self.profile[mode][0])
@@ -156,6 +204,9 @@ class AphrisCombat(StageAphrisCombat):
     def press(self):
         frame = self.arena.frame
         self._refresh_allies()
+        if self.slot == 1:
+            self.log("skill_rejected", frame, skill=1, reason="auto_trigger")
+            return
         previous = len(self.buttons)
         started=super().press(frame)
         if started is not None:
@@ -173,6 +224,8 @@ class AphrisCombat(StageAphrisCombat):
 
     def _attack(self, skill_bonus=0):
         relay_bonus = self.field.card.atk_bonus if self.field.card.active else 0
+        if self.mapping:
+            skill_bonus += self.board["atk"]
         return self.arena.attack(self.actor, skill_bonus + relay_bonus)
 
     def beam_hit(self, key, frame, ordinary):

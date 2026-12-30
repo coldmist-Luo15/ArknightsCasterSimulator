@@ -59,6 +59,7 @@ class Station:
     directions: frozenset = frozenset()
     incoming: tuple = ()
     receiver_radius: float | None = None
+    projected_relay: tuple = ()
 
     @property
     def uid(self):
@@ -116,8 +117,22 @@ def stations(board, tasks, pick, model, *, survey_only=False):
             site = replace(site, card=dict(site.card, panel_attributes=panel))
         cells = site.active if site.card["branch"] == "phalanx" else site.base
         spans = tuple(tuple((p, lo, hi) for p, lo, hi in t.path if p in cells and hi > lo) for t in tasks)
+        ray = ()
         if not any(spans) and not any(site.active.intersection(p for p, _, _ in t.path) for t in tasks):
-            continue
+            if profile["operator_id"] != "char_4229_aphris":
+                continue
+            from .axis_aphris import relay_projection
+
+            route = relay_projection(board, tasks, Station(profile, site, 0, 0, spans))
+            if not route:
+                continue
+            first, ray = route
+            spans = tuple(
+                tuple((p, max(lo, first), hi) for p, lo, hi in task.path if p in ray and hi > max(lo, first))
+                for task in tasks
+            )
+            if not any(spans):
+                continue
         prior = rank_score(model, row, purpose(profile))
         risk = incoming.get(tile, ())
         exposure = sum(hi - lo for _, lo, hi in risk) if incoming else board.exposure[tile]
@@ -131,6 +146,7 @@ def stations(board, tasks, pick, model, *, survey_only=False):
                 frozenset([direction] if "direction" in pick else row["directions"]),
                 risk,
                 radius,
+                ray,
             )
         )
     return sorted(result, key=lambda s: -s.prior)

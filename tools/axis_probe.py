@@ -95,6 +95,7 @@ def jobs(modes=("team", "solo"), selections=()):
 # Every run has one skill-bearing caster. Its companion is a real, attacking
 # caster with no skill, so an unlabelled automatic trigger cannot come from it.
 AUTO_EVENTS = {
+    ("aphris", 1): "aphris_mapping",
     ("marcil", 2): "marcil_familiar",
     ("ifrit", 2): "attack_hit",
     ("amgoat", 2): "replacement",

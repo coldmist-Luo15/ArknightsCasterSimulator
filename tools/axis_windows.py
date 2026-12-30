@@ -212,7 +212,7 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
     data = skill["spData"]
     speed = max(0.01, data["increment"])
     ready = frame + first_charge(station)
-    cells = station.site.active or station.site.base
+    cells = getattr(station, "projected_relay", ()) or station.site.active or station.site.base
     opportunities = []
     for task in tasks:
         for p, lo, hi in task.path:

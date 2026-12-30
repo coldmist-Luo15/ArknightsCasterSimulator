@@ -103,3 +103,9 @@
 [同一开发局四组回放](conditional-08.json.gz)复核 H12 朝下单人首排。S1 第 453 帧起吟，将原错过时限的方案从 2 杀提高到 12 杀。S2 等到 F599 部署才能不靠队友连续支付两次 35。该局首只使魔直接留场更好。详细战况见[记录](search_log.md)。
 
 普通图用 `additional_chant` 等进入可停止的追加吟唱，再结合 `enemy_at` 决定是否发送 `chant_stop`。`familiar_upgrade_ready` 检查第一只使魔在场与实时余额。三个技能都读本局的魔力。`marcil_entry_mana` 属于取证输入。参考 [PRTS 玛露西尔](https://prts.wiki/w/玛露西尔) 与本地 V079 的 `tools.verify_marcil_chant`、`tools.verify_nymph_marcil_timers`。实际录屏仍待抽检。
+
+## 连续映射与中继器
+
+[八局对照](conditional-09.json.gz)记录谬因 S1 的普通图入口。单人选位先给一条实际可布置的折线，区分开技前后的可用伤害，比较首批可接触时间和本体的射手暴露。没有直线目标的格位再查合法折线。`deployed_frames` 从本次成功部署起算，晚部署会跟着顺延。中继器到期早于同帧技能生效，首排按正常回技计算时间，受眩晕等影响时仍以战报为准。
+
+[PRTS 谬因](https://prts.wiki/w/谬因) 与 V079 数据用于核对一技能的攻击和中继持续效果。`tools.test_aphris_mapping` 在正式数据包验证。`tools.verify_aphris_relays` 另读本地 V079 核对 7 组机制指令。修复取样用星极普攻组件缺失后，F57 吃到 13 法穿，F95 失去法穿。1983 个模型包条目中仅 `char_274_astesi` 的组件树有变化。

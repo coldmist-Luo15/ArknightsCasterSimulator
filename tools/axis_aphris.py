@@ -149,6 +149,147 @@ def _opening(station, at):
     return at + first_charge(station) + 1, charge, active, refill
 
 
+def mapping_delay(tables, station, stock):
+    """Earliest relay age which survives through the AUTO spell, without squad SP bonuses."""
+    from arkengine.caster_start import resolve_cast_start
+    from arkengine.skill_recovery import READY_EPSILON, deploy_skill
+
+    card = station.site.card
+    gauge, _ = deploy_skill(tables, card, 0)
+    state = gauge.state
+    remaining = state.cost - state.points
+    if remaining <= 0:
+        ticks = 0
+    else:
+        ticks = (remaining * state.timer.period - READY_EPSILON) // gauge.step + 1
+    direction = station.site.direction
+    ev = caster_prefab_evidence(
+        tables,
+        APHRIS,
+        1,
+        skill_level=card["skill_level"],
+        module_id=card["module"],
+        module_level=card["module_level"],
+    )
+    gate = resolve_cast_start(
+        tables,
+        ev,
+        frame=ticks,
+        phase="before_coroutines",
+        trigger="AUTO",
+        sp=state.cost,
+        direction=direction,
+        facing="Back" if direction == "UP" else "Front",
+        owner_state="idle",
+    )
+    # DECK processes timeouts first. A tie at the activation frame loses the token.
+    return max(1, gate["spell_frame"] - stock.duration + 1)
+
+
+def _mapping_value(tasks, card, stock, first, spell):
+    """Compare permanent paths by each enemy's HP budget before and after the actual opening."""
+    from .axis_openers import first_cluster
+
+    cluster = first_cluster(tasks)
+    panel = card["panel_attributes"]
+    bonus = next(v["value"] for v in card["skill_row"]["blackboard"] if v["key"] == "atk")
+    period = 30 * panel["baseAttackTime"] * 100 / panel["attackSpeed"]
+    table = {}
+    for i, task in enumerate(tasks):
+        amount = panel["atk"] * max(0.05, 1 - task.res / 100) / (period * max(1, task.total_hp))
+        for pos, lo, hi in task.path:
+            normal = max(0, min(hi, spell) - max(first, lo))
+            powered = max(0, hi - max(lo, first, spell))
+            if not (normal or powered):
+                continue
+            piece = amount * ((normal + powered) * (1 + stock.atk_bonus) + powered * bonus)
+            row = table.setdefault(pos, {})
+            row[i] = row.get(i, 0) + piece
+
+    def rank(beam):
+        shares = {}
+        for pos in beam.cells:
+            for i, value in table.get(pos, {}).items():
+                shares[i] = min(1, shares.get(i, 0) + value)
+        cover = [shares.get(i, 0) for i in cluster]
+        return (min(cover, default=0), sum(cover), sum(shares.values()), len(shares), -beam.turns)
+
+    return rank
+
+
+def mapping_start(board, tasks, bank, *, allies=None):
+    from .axis_draft import Formation, contact, deployment_frame
+    from .axis_openers import first_exposure
+
+    options = board.level["options"]
+    tables = load_tables("V079")
+    timer = NaturalCostClock(options["costIncreaseTime"], tables.fixed_timestep())
+    sample = bank[0]
+    stock = _stock(tables, sample.site.card)
+    if max(sample.site.cost, stock.cost) > options["maxCost"]:
+        return
+    at = deployment_frame(timer, options["initialCost"], sample.site.cost)
+    age = mapping_delay(tables, sample, stock)
+    first = max(at + age, timer.credit_frame(sample.site.cost + stock.cost - options["initialCost"]) + 1)
+    spell = at + age + stock.duration - 1
+    rank = _mapping_value(tasks, sample.site.card, stock, first, spell)
+    candidates = []
+    for s in bank:
+        beam = max(_beams(tables, board.scene, s, allies or {}, stock), key=rank, default=None)
+        if not beam:
+            continue
+        opening, fraction, later, count, turns = rank(beam)
+        if not count:
+            continue
+        exposed, _ = first_exposure(s, at, spell)
+        safety = 1 / (1 + exposed / 90)
+        value = (opening * safety, fraction * safety, later * safety, count, -s.exposed, turns, s.prior)
+        candidates.append((value, s))
+    if not candidates:
+        return
+    _, station = max(candidates, key=lambda row: row[0])
+    vec = contact(station, at, tasks)
+    return Formation(((station, at, vec),), station.site.cost, station.site.slots, 0.0, vec)
+
+
+def relay_projection(board, tasks, station):
+    """One legal opening route for a host with no straight-line contacts.
+
+    Keep its timing and cells together. Never treat the union of mutually
+    exclusive paths as a single attack or assign contacts before paying DP.
+    """
+    from .axis_draft import deployment_frame
+
+    t = load_tables("V079")
+    opts = board.level["options"]
+    stock = _stock(t, station.site.card)
+    if max(station.site.cost, stock.cost) > opts["maxCost"]:
+        return
+    timer = NaturalCostClock(opts["costIncreaseTime"], t.fixed_timestep())
+    at = deployment_frame(timer, opts["initialCost"], station.site.cost)
+    first = max(at + 1, timer.credit_frame(station.site.cost + stock.cost - opts["initialCost"]) + 1)
+    end = max((task.due or 0 for task in tasks), default=0)
+    beams = list(_beams(t, board.scene, station, {}, stock))
+    if not beams:
+        return
+    if station.pick["skill"] == 1:
+        age = mapping_delay(t, station, stock)
+        first = max(first, at + age)
+        rank = _mapping_value(tasks, station.site.card, stock, first, at + age + stock.duration - 1)
+        beam = max(beams, key=rank)
+    else:
+        ready, charge, active, refill = _opening(station, at)
+        if station.pick["skill"] == 2:
+            best = _best(beams, tasks, max(first, ready), first + stock.duration)
+        else:
+            first = max(first, ready + charge)
+            best = _best(beams, tasks, first, min(end, first + active + refill))
+        if not best:
+            return
+        _, beam = best
+    return first, beam.cells
+
+
 def relay_solo(board, tasks, banks, required, slots, *, allies=None):
     """直线覆盖很差的安全格也能通过折线接敌；给最佳折线一次独立的开局机会。"""
     from .axis_draft import Formation, contact, deployment_frame
@@ -165,12 +306,23 @@ def relay_solo(board, tasks, banks, required, slots, *, allies=None):
             sample.uid != APHRIS
             or sample.site.slots > slots
             or sample.site.cost > opts["maxCost"]
-            or sample.pick["skill"] not in (2, 3)
+            or sample.pick["skill"] not in (1, 2, 3)
         ):
             continue
         stock = _stock(tables, sample.site.card)
         at = deployment_frame(timer, opts["initialCost"], sample.site.cost)
         ready, charge, active, refill = _opening(sample, at)
+        if sample.pick["skill"] == 1:
+            selected = mapping_start(board, tasks, bank, allies=allies)
+            if not selected:
+                continue
+            bank = (selected.members[0][0],)
+            # Compare S1 over the first token cycle. The final route is selected over all waves below.
+            ready = max(
+                at + mapping_delay(tables, sample, stock),
+                timer.credit_frame(sample.site.cost + stock.cost - opts["initialCost"]) + 1,
+            )
+            active, refill = stock.duration, stock.cooldown
         for s in bank:
             beams = _beams(tables, board.scene, s, allies or {}, stock)
             best = _best(beams, tasks, ready + charge, ready + charge + active + refill)
@@ -204,7 +356,7 @@ def complete(plan, form, board, tasks):
     if not owner:
         return
     index, s, deploy = owner
-    if s.pick["skill"] not in (2, 3):
+    if s.pick["skill"] not in (1, 2, 3):
         return
     tables = load_tables("V079")
     stock = _stock(tables, s.site.card)
@@ -221,7 +373,36 @@ def complete(plan, form, board, tasks):
     end = max((t.due or 0 for t in tasks), default=0)
     issued = []
     cost = 0
-    if s.pick["skill"] == 2:
+    if s.pick["skill"] == 1:
+        if stock.cost > opts["maxCost"]:
+            return
+        age = mapping_delay(tables, s, stock)
+        first = max(
+            form.members[-1][1] + 1,
+            deploy + age,
+            timer.credit_frame(form.cost + stock.cost - opts["initialCost"]) + 1,
+        )
+        rank = _mapping_value(tasks, s.site.card, stock, first, deploy + age + stock.duration - 1)
+        beam = max(beams, key=rank)
+        if not rank(beam)[3]:
+            return
+        point, facing = beam.relays[0]
+        gates = [dict(type="deployed", actor=APHRIS), dict(type="dp", value=stock.cost)]
+        if age > 1:
+            gates.append(dict(type="deployed_frames", actor=APHRIS, value=age - 1))
+        if actor != APHRIS:
+            gates.append(dict(type="deployed_once", actor=actor))
+        issued.append(
+            dict(
+                kind="relay_deploy", **_unit(point, facing, "line1"), **_sp_order(APHRIS, first, 0, gates, 1)
+            )
+        )
+        cost = stock.cost
+        notes.append(
+            f"谬因 S1 本次部署至少 {age} 帧后在 {_describe(beam)} 放中继器，"
+            "兼顾首波与后段。按正常回技保留原器，遇眩晕需复核到期与生效顺序。"
+        )
+    elif s.pick["skill"] == 2:
         # S2 引导按队友与中继器的实际朝向转折，普通中继器不享受弹药形态的上限提升。
         if stock.cost > opts["maxCost"]:
             return

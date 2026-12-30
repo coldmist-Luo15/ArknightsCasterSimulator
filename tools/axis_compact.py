@@ -317,6 +317,16 @@ def diversify(
     board, tasks, banks, required, choices, minimum, maximum, slots, limit, *, shared, modern, reserve
 ):
     """保持每版同一预算，首发不变，另给不同作战方式留名额。"""
+    if not modern and minimum == maximum == 1 and len(banks) == 1:
+        from .axis_aphris import APHRIS, mapping_start
+        sample = banks[0][0]
+        if sample.uid == APHRIS and sample.pick["skill"] == 1 and sample.site.slots <= slots:
+            # This loadout's true attack range includes a token. A straight
+            # line with no overlap must not eliminate a usable relay origin.
+            mapped = mapping_start(board, tasks, banks[0])
+            if mapped:
+                others = [(f, mode) for f, mode in choices if f.key != mapped.key]
+                return [(mapped, "relay"), *others[:limit-1]]
     if not choices or limit < 2 or modern:
         return choices
     if not shared:

@@ -45,6 +45,7 @@ HANDLERS = {
     (LOGOS, 1): LogosCombat,
     (LOGOS, 2): LogosCombat,
     (LOGOS, 3): LogosCombat,
+    (APHRIS, 1): AphrisCombat,
     (APHRIS, 2): AphrisCombat,
     (APHRIS, 3): AphrisCombat,
     **{(GG, n): GoldenglowCombat for n in (1, 2, 3)},

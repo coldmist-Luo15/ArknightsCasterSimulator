@@ -24,6 +24,12 @@ def source_checks(evidence):
     image = LIB.read_bytes()
     assert hashlib.sha256(image).hexdigest() == DIGEST
     sites = check_sites(image,{
+        "entity_sp_then_cast_skill_tick_and_auto_use": {
+            0x2aeaf90:"bl #0x2b52eac",0x2b52f34:"bl #0x275ce70",
+            0x275cf54:"bl #0x26f3b70",0x275cfac:"bl #0x275d094",0x2aeb208:"b #0x29d7cf4",
+            0x29e5888:"bl #0x29d3ca4",0x29e58c0:"ldr x9, [x8, #0x3c0]",
+            0x29e58cc:"tbz w0, #0, #0x29e5988",0x29e5908:"ldr x9, [x8, #0x270]",
+            0x29e5930:"ldr x9, [x8, #0x440]",0x29e5974:"ldr x3, [x8, #0x4a0]",0x29e5984:"br x3"},
         "store_bend_and_extension_separately": {0x2a18620:"str w23, [x8, #0x20]",0x2a18698:"str w22, [x8, #0x20]",
             0x2a188ac:"add w22, w22, #1",0x2a188b8:"add w27, w8, w27",0x2a188d0:"b.eq #0x2a18918",
             0x2a18914:"cinc w23, w23, ne"},
@@ -44,7 +50,7 @@ def source_checks(evidence):
         "sampling_aura_on_attachment_and_range_update": {0x2ffd404:"bl #0x2ffd8a4",0x2ffda8c:"bl #0x2ffec80",
             0x2ffda9c:"bl #0x2ffee9c",0x2ffdb10:"bl #0x2750930",0x2fff350:"b #0x2a17244",
             0x3000548:"b #0x2fff6ac"},
-    },{0x2a18000:-0x30000,0x3038000:0x10000,0x3078000:0x30000})
+    },{0x2ae8000:0x50000,0x2a18000:-0x30000,0x3038000:0x10000,0x3078000:0x30000})
     base = LIB.parents[3]
     meta = (base/"extracted/assets/bin/Data/Managed/Metadata/global-metadata.dat").read_bytes()
     assert hashlib.sha256(meta).hexdigest() == "cfb33cca91580e3aa19372b965fad93e184cb8e3bb3c2fef1a61c3100c89d0c0"
@@ -88,6 +94,13 @@ def verify():
         return card,evidence
     card,evidence = assets(3,"Y")
     native = source_checks(evidence)
+    _, mapping = assets(1,"Y")
+    action, = mapping["templates"]["aphris_sk1"]["eventToActions"]["ON_BUFF_START"]
+    assert "CreateBuffToToken" in action["$type"] and action["_buffData"]["buffKey"] == "aphris_sk1_token"
+    attacks = [x["fields"] for x in mapping["character"]["components"] if x["script"] == "AphrisMeleeAttack"
+               and x["path"].split("/")[1] in ("Default","Sk1","Sk1_Down")]
+    assert len(attacks)==3 and all({k:v for k,v in a.items() if k!="_selector"} ==
+        {k:v for k,v in attacks[0].items() if k!="_selector"} for a in attacks)
     profiles = []
     for module,level in ((None,None),("Y",1),("Y",2),("Y",3)):
         c,e = assets(2,module,level)
