@@ -221,6 +221,7 @@ class CompanionCasters:
     def movement(self, key, frame):
         paused, slowed, ratio = super().movement(key, frame)
         if self.shared_board:
+            paused |= frame < self.shared_board.targets_by_key[key].stun_until
             effect = self.shared_board.movement(key)
             if effect:
                 return paused, True, effect
@@ -275,8 +276,8 @@ class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
                     self.log("sleep_end", frame, target=key)
 
     def movement(self, key, frame):
-        _, slowed, ratio = super().movement(key, frame)
-        return key in self.world.sleeping, slowed, ratio
+        paused, slowed, ratio = super().movement(key, frame)
+        return paused or key in self.world.sleeping, slowed, ratio
 
     def unblockable(self, key, frame):
         return key in self.world.sleeping

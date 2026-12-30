@@ -18,11 +18,13 @@ from .recal_logos import LOGOS, LogosCombat
 from .recal_nymph import NymphCombat
 from .recal_wolves import WolfCombat
 from .squad_ebenholz import EBENHOLZ, SquadEbenholz
+from .squad_lin import LIN, SquadLin
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(LIN, n): SquadLin for n in (1, 2, 3)},
     (EBENHOLZ, 3): SquadEbenholz,
     (DURIN, None): DurinCombat,
     (GALLUS, None): ArclightGallus,
@@ -53,7 +55,7 @@ class Target:
         self.res = attrs["res"]
         self.airborne = attrs.get("airborne", False)
         self.order = battle.world.births[key]["order"]
-        self.slow_until = 0
+        self.slow_until = self.stun_until = 0
         self.slow_ratio = 0
 
     @property
@@ -281,6 +283,25 @@ class SquadBoard:
             target.slow_ratio, target.slow_until = ratio, until
             self.movement(target.id)
 
+    def stun(self, target, ticks, start=None):
+        if not target.alive or target.attr("stunImmune") or target.hp_locked:
+            return False
+        from math import ceil
+
+        key, frame = target.id, self.frame
+        start = frame if start is None else start
+        end = start + ceil(ticks * self.b.resistance(key, frame))
+        if end <= target.stun_until:
+            return False
+        target.stun_until = end
+        incoming = self.b.world.incoming
+        if incoming and key in incoming.enemies:
+            incoming.stun(key, end)
+        else:
+            self.b.control(key, frame)
+        self.log("enemy_stunned", target=key, until=end)
+        return True
+
     def aura_targets(self, cells):
         from .target_priority import native_box_candidates
 
@@ -314,7 +335,7 @@ class SquadBoard:
 
     @staticmethod
     def has_projectiles(handler):
-        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel"))
+        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late"))
 
     def step_projectiles(self):
         for handler in self.detached[:]:
@@ -325,16 +346,22 @@ class SquadBoard:
             if not self.has_projectiles(handler):
                 self.detached.remove(handler)
 
-    def incoming_damage(self, frame, uid, source, loss, damage_type):
+    def incoming_damage(self, frame, uid, source, loss, damage_type, *, packet=None):
         a = self.allies.get(uid)
         if uid == DURIN and a and a.alive and a.handler and a.handler.evades(damage_type):
             self.log(
                 "durin_evade", operator_id=uid, source=source, damage_type=damage_type, prevented_q32=loss
             )
             return 0
+        lin = self.allies.get(LIN)
+        if lin and lin.alive and lin.handler:
+            return lin.handler.receive(uid, source, loss, packet or dict(damage_type=damage_type))
         return loss
 
     def before_incoming(self):
+        lin = self.allies.get(LIN)
+        if lin and lin.alive and lin.handler:
+            lin.handler.before_incoming()
         a = self.allies.get(LOGOS)
         if a and a.alive and a.handler:
             self.b.world.receiver.resistances[LOGOS] = _raw_f32(a.handler.defenses()[1])

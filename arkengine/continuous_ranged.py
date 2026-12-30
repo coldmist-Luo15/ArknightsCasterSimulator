@@ -164,7 +164,7 @@ class RangedStageTargets(MovingTargets):
                 incoming.blacksteel.credit(frame, holder, source, loss, kind)
                 continue
             if incoming_damage is not None:
-                loss=incoming_damage(frame,holder,source,loss,details.get("damage_type"))
+                loss=incoming_damage(frame,holder,source,loss,details.get("damage_type"),packet=details)
             if holder!=self.operator:
                 applied = summon_damage(frame,holder,source,loss,details.get("damage_type")) if summon_damage else None
                 if applied is not None:

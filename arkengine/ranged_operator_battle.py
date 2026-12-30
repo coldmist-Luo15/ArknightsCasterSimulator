@@ -304,6 +304,9 @@ class RangedOperatorBattle(SnapshotFrames):
         return False
 
     def blocked_attack(self,frame,uid,key):
+        if getattr(self,"shared_board",None) and frame<self.shared_board.targets_by_key[key].stun_until:
+            self.melee_clocks.pop((uid,key),None)
+            return
         w=self.world
         unit=self.units[uid]
         if unit["hp"]<=HP_EPSILON:
