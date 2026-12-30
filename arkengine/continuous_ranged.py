@@ -143,7 +143,7 @@ class RangedStageTargets(MovingTargets):
             logs.append(dict(kind=reason,frame=frame,operator_id=self.operator))
 
     def receive(self,frame,states,logs,*,res_bonus=0,field_scale=None,before_fire=None,interrupt_delay=None,hit_label=None,
-                owner_damage=None,taunt=None,summon_damage=None,incoming_damage=None):
+                owner_damage=None,taunt=None,summon_damage=None,incoming_damage=None,resolve_hp=None):
         incoming=self.incoming
         if not incoming:
             return
@@ -173,7 +173,8 @@ class RangedStageTargets(MovingTargets):
                                      source=source,holder=holder,damage_q32=damage,hp_after_q32=hp))
                     continue
                 unit=incoming.units[holder]
-                unit["hp"]=max(0,unit["hp"]-loss)
+                unit["hp"]=(resolve_hp[holder](frame,source,unit["hp"],loss,details)
+                            if resolve_hp and holder in resolve_hp else max(0,unit["hp"]-loss))
                 logs.append(dict(kind=hit_label or kind+"_hit",incoming_kind=kind+"_hit",frame=frame,source=source,holder=holder,damage_q32=loss,hp_after_q32=unit["hp"]))
                 if unit["hp"]<=HP_EPSILON:
                     incoming.withdraw(holder)
@@ -181,7 +182,9 @@ class RangedStageTargets(MovingTargets):
                 continue
             if not self.present:
                 continue
-            if owner_damage is None:
+            if resolve_hp and holder in resolve_hp:
+                self.hp=resolve_hp[holder](frame,source,self.hp,loss,details)
+            elif owner_damage is None:
                 self.hp=max(0,self.hp-loss)
             else:
                 applied=owner_damage(frame,source,loss,details.get("damage_type"))
@@ -203,11 +206,11 @@ class RangedStageTargets(MovingTargets):
         except UnsupportedChannelScene:
             return ControlledRoute(tables,self,key,frame,modifier)
 
-    def step_walk(self,tables,walk,key,frame,modifier,*,slowed=False,cap=None,paused=False):
-        if not paused and self.incoming and key in self.incoming.enemies and self.incoming.holding(key,frame):
+    def step_walk(self,tables,walk,key,frame,modifier,*,slowed=False,cap=None,paused=False,displacement=None):
+        if not paused and not displacement and self.incoming and key in self.incoming.enemies and self.incoming.holding(key,frame):
             return walk
         try:
-            moving=walk.advance(self,frame,slowed,speed_cap=cap,paused=paused)
+            moving=walk.advance(self,frame,slowed,speed_cap=cap,paused=paused,**(displacement or {}))
         except UnsupportedChannelScene:
             walk=ControlledRoute(tables,self,key,frame,modifier,prior=walk)
             self.positions[frame][key]=walk.position

@@ -114,6 +114,21 @@ def extend_route(history,key,birth,profile,frame,end,source,clocks,dt,navigation
         if finished:
             return tick
 
+def redirect_walk(walk, cap, paused, temporary_goal, forced_position, navigation):
+    """Apply temporary movement without completing the original MOVE or END command."""
+    if forced_position is not None:
+        walk.position,walk.velocity=forced_position,(0.,0.)
+    elif (temporary_goal is not None and not paused
+          and hypot(walk.position[0]-temporary_goal[0],walk.position[1]-temporary_goal[1])>ROUTE_REACH_DISTANCE):
+        dest=temporary_goal
+        if navigation:
+            cell=tuple(floor(v+.5) for v in walk.position)
+            dest=navigation.get_map(dest)[1].get(cell,dest)
+        moved=advance_direct_move(walk.position,walk.velocity,dest,cap,walk.steering,walk.dt,True)
+        if moved:
+            walk.position,walk.velocity=moved
+
+
 class ControlledRoute:
     """Resume a speed-modified MOVE or checkpoint after an ordinary leg ends."""
     def __init__(self,tables,wave,key,frame,ratio,prior=None):
@@ -164,17 +179,15 @@ class ControlledRoute:
         key=self.key
         cursor=self.cursor
         cap=speed_cap if speed_cap is not None else self.slow if slowed else cursor.normal
-        if forced_position is not None or temporary_goal is not None:
-            if forced_position is not None:
-                cursor.position,cursor.velocity=forced_position,(0.,0.)
-            elif not paused and hypot(cursor.position[0]-temporary_goal[0],cursor.position[1]-temporary_goal[1])>ROUTE_REACH_DISTANCE:
-                dest=temporary_goal
-                if navigation and cursor.navigation:
-                    cell=tuple(floor(v+.5) for v in cursor.position)
-                    dest=navigation.get_map(dest)[1].get(cell,dest)
-                cursor.position,cursor.velocity=advance_direct_move(cursor.position,cursor.velocity,dest,cap,cursor.steering,cursor.dt,True)
-            rows=[("free_motion_sample",dict(instance_id=key,row=cursor.position[0],col=cursor.position[1],velocity=cursor.velocity,
-                  leg_source=self.route["commands"][cursor.index]["source"],active_ticks=cursor.ticks,leg_end=False))]
+        if (forced_position is not None or temporary_goal is not None) and not cursor.hidden:
+            current=self.route["commands"][cursor.index]
+            rows=[]
+            if current["kind"] in TIMED_WAITS:
+                # Existing holds still expire. Skip coasting to move exactly once this frame.
+                rows,_=cursor.step(frame,key,cap,True)
+            redirect_walk(cursor,cap,paused,temporary_goal,forced_position,navigation if cursor.navigation else None)
+            rows.append(("free_motion_sample",dict(instance_id=key,row=cursor.position[0],col=cursor.position[1],velocity=cursor.velocity,
+                  leg_source=current["source"],active_ticks=cursor.ticks,leg_end=False)))
             ended=False
         else:
             rows,ended=cursor.step(frame,key,cap,paused)

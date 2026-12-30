@@ -19,11 +19,13 @@ from .recal_nymph import NymphCombat
 from .recal_wolves import WolfCombat
 from .squad_ebenholz import EBENHOLZ, SquadEbenholz
 from .squad_lin import LIN, SquadLin
+from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SNOW, n): SquadSnow for n in (1, 2, 3)},
     **{(LIN, n): SquadLin for n in (1, 2, 3)},
     (EBENHOLZ, 3): SquadEbenholz,
     (DURIN, None): DurinCombat,
@@ -359,6 +361,9 @@ class SquadBoard:
         return loss
 
     def before_incoming(self):
+        snow = self.allies.get(SNOW)
+        if snow and snow.alive and snow.handler:
+            snow.handler.defenses(self.frame)
         lin = self.allies.get(LIN)
         if lin and lin.alive and lin.handler:
             lin.handler.before_incoming()
@@ -386,6 +391,9 @@ class SquadBoard:
         wolf = self.allies.get(LAPPLAND)
         if wolf and wolf.alive and isinstance(wolf.handler, WolfCombat):
             factor *= wolf.handler.move_multiplier(t)
+        snow = self.b.snow_motion
+        if snow and key in snow.contacts:
+            factor *= 1 + snow.contacts[key].layers * snow.snow_slow / ONE
         slowed = self.frame < t.slow_until
         ratio = (1 - t.slow_ratio if slowed else 1) * factor - 1
         if ratio and (key not in self.b.walks or ratio != getattr(t, "last_ratio", None)):
@@ -523,7 +531,10 @@ class SquadActor:
         self.sync()
 
     def button(self, frame, action):
-        self.actor.handler.press()
+        if self.actor.uid == SNOW:
+            self.actor.handler.press(action.get("phase", "after_tick"))
+        else:
+            self.actor.handler.press()
         self.sync()
 
     def advance(self, frame):

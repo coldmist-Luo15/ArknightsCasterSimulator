@@ -292,7 +292,8 @@ class ResumedGroundWalk:
                 forced_position=None, navigation=None):
         cap = speed_cap if speed_cap is not None else self.slow if slowed else self.normal
         if self.checkpoint is not None:
-            self._advance_checkpoint(world,frame,cap,paused=paused)
+            self._advance_checkpoint(world,frame,cap,paused=paused,temporary_goal=temporary_goal,
+                                     forced_position=forced_position,navigation=navigation)
             return True
         goal = temporary_goal if temporary_goal is not None else self.goal
         if forced_position is not None:
@@ -357,7 +358,8 @@ class ResumedGroundWalk:
         self.kind = "exit_motion_sample" if kind == "END" else "post_wait_motion_sample"
         self.sample = dict(self.sample, active_ticks=0, leg_source=command["source"])
 
-    def _advance_checkpoint(self, world, frame, cap, *, first=False, paused=False):
+    def _advance_checkpoint(self, world, frame, cap, *, first=False, paused=False, temporary_goal=None,
+                            forced_position=None,navigation=None):
         state=self.checkpoint
         sequence=state["sequence"]
         if not first:
@@ -369,10 +371,14 @@ class ResumedGroundWalk:
         if not first:
             history[:]=[(k,r) for k,r in history if r["instance_id"]!=key]
             if not state["hidden"]:
-                if not paused:
+                if forced_position is not None or temporary_goal is not None:
+                    from .stage_route_cursor import redirect_walk
+                    redirect_walk(self,cap,paused,temporary_goal,forced_position,navigation)
+                    state["displaced"]=True
+                elif not paused:
                     self.position,self.velocity=advance_wait_coast(self.position,self.velocity,cap,self.steering,self.dt)
                 goal=following["target"]
-                if (tuple(map(round,self.position))!=state["cell"]
+                if not state.get("displaced") and (tuple(map(round,self.position))!=state["cell"]
                         or hypot(self.position[0]-goal["row"],self.position[1]-goal["col"])<=ROUTE_REACH_DISTANCE):
                     raise UnsupportedChannelScene(f"F{frame} {key} 等待时跨格或触及下一检查点")
                 history.append(("free_motion_sample",dict(self.sample,row=self.position[0],col=self.position[1],
@@ -392,7 +398,7 @@ class ResumedGroundWalk:
         if offset==sequence["next_offset"]:
             self.checkpoint=None
             self.index=self.route["commands"].index(following)
-            self._enter_next(world,frame)
+            self._enter_next(world,frame,navigation if state.get("displaced") else None)
 
 
 def apply_sluggish_walk(battle,wave,key,hit,ticks,end):

@@ -86,6 +86,15 @@ class SnowCaster:
         if loss<=0 or not self.alive:
             return
         hp=self.world.hp[SNOW]
+        after, result = self.blessing_result(frame, source, hp, loss, meta)
+        self.world.hp[SNOW]=after
+        self.world.incoming.units[SNOW]["hp"]=after
+        self.log(frame,family+"_hit",source=source,holder=SNOW,damage_q32=loss,hp_before_q32=hp,hp_after_q32=after)
+        self.blessing_status(frame, result)
+        if after<=HP_EPSILON:
+            self.remove(frame,"operator_defeated")
+
+    def blessing_result(self,frame,source,hp,loss,meta):
         after=max(0,hp-loss)
         lethal=after<=HP_EPSILON
         args=dict(max_hp_q32=_raw_f32(self.card["panel_attributes"]["maxHp"]),hp_q32=after,blessing_available=self.blessing)
@@ -104,9 +113,9 @@ class SnowCaster:
             source_flags=self.wave.flags.at(source,frame) if source in self.wave.births else meta.get("source_flags",())
             sender=dict(side=meta.get("source_side","ENEMY"),id=source,flags=source_flags)
             result=run_blessing(self.tables,self.card,dict(args,callback="ON_TAKE_DAMAGE",damage_source=sender))
-        self.world.hp[SNOW]=after
-        self.world.incoming.units[SNOW]["hp"]=after
-        self.log(frame,family+"_hit",source=source,holder=SNOW,damage_q32=loss,hp_before_q32=hp,hp_after_q32=after)
+        return after, result
+
+    def blessing_status(self,frame,result):
         for app in result["buff_applications"]:
             k,seconds=app["target"],app["duration_seconds"]
             if k==SNOW:
@@ -128,8 +137,6 @@ class SnowCaster:
                     self.log(frame,"blessing_enemy_frozen",enemy=k,expiry_frame=until)
             else:
                 self.log(frame,"blessing_status",source=k,buff=app["buff"],seconds=seconds)
-        if after<=HP_EPSILON:
-            self.remove(frame,"operator_defeated")
 
     def defenses(self,frame):
         panel=self.card["panel_attributes"]
@@ -242,27 +249,34 @@ class SnowCaster:
         aura=self.live.aura_members(frame) if (self.card["module_info"] or {}).get("typeIcon")=="plx-y" else []
         data=execute_phalanx_event(self.tables,self.card,dict(**self.layout,kind="phalanx_impact",frame=frame,
              targets=self.wave.snapshot(frame),aura_count=len(aura)))
+        self.resolve_area(frame,data,aura)
+        self.impact=None
+
+    def resolve_area(self,frame,data,aura):
         self.log(frame,"area_arts_damage",hits=data["hits"],aura_members=aura)
         for key,hit in data["hits"].items():
             self.world.damage(key,frame,hit["hp_after_q32"])
             if key in self.world.deaths or self.slot!=1:
                 continue
-            req=hit["status_requests"]
-            self.live.apply_cold(key,frame,req["cold_seconds"])
-            if "push_force" in req:
-                birth=self.wave.births[key]
-                unit=self.battle.scene.enemies[birth["enemy_key"]]
-                mass=unit["attributes"]["massLevel"]["m_value"]
-                strength=push_force(self.tables,req["push_force"],mass)
-                if strength:
-                    body=enemy_push_profile(self.tables,unit["prefabKey"]["m_value"] or birth["enemy_key"])
-                    prior=self.live.motions.get(key)
-                    motion=start_push(self.tables,body,self.wave.positions[frame][key],DIRECTION[self.place["direction"]],
-                        force_level=req["push_force"],weight=mass,frame=frame,previous=prior[1] if prior else None,
-                        move_multiplier=self.battle.scene.level["options"]["moveMultiplier"])
-                    self.live.apply_push(key,frame,body,motion)
-                    self.log(frame,"snow_push_impulse",enemy=key,position=motion.position,weight=mass,force=strength,velocity=motion.velocity)
-        self.impact=None
+            self.apply_status(frame,key,hit)
+
+    def apply_status(self,frame,key,hit):
+        req=hit["status_requests"]
+        self.live.apply_cold(key,frame,req["cold_seconds"])
+        if "push_force" in req:
+            birth=self.wave.births[key]
+            unit=self.battle.scene.enemies[birth["enemy_key"]]
+            mass=unit["attributes"]["massLevel"]["m_value"]
+            strength=push_force(self.tables,req["push_force"],mass)
+            if strength:
+                body=enemy_push_profile(self.tables,unit["prefabKey"]["m_value"] or birth["enemy_key"])
+                prior=self.live.motions.get(key)
+                motion=start_push(self.tables,body,self.wave.positions[frame][key],DIRECTION[self.place["direction"]],
+                    force_level=req["push_force"],weight=mass,frame=frame,previous=prior[1] if prior else None,
+                    move_multiplier=self.battle.scene.level["options"]["moveMultiplier"])
+                self.live.apply_push(key,frame,body,motion)
+                self.log(frame,"snow_push_impulse",enemy=key,position=motion.position,weight=mass,force=strength,velocity=motion.velocity)
+
 
     def tick(self,frame):
         if self.expiry==frame:
@@ -305,6 +319,20 @@ class SnowCaster:
             self.hit(frame)
 
 
+def snow_terrain(scene):
+    ground=set()
+    exits=set()
+    grid=scene.level["mapData"]["map"]
+    for r,row in enumerate(grid):
+        for c in range(len(row)):
+            tile=scene.tile(r,c)
+            if tile["heightType"]=="LOWLAND" and tile["passableMask"]=="ALL" and tile["tileKey"]!="tile_hole":
+                ground.add((r,c))
+                if tile["tileKey"]=="tile_end":
+                    exits.add((r,c))
+    return ground, exits
+
+
 def run_sbell_stage(tables,request):
     return run_with_phalanx_waves(_stage,tables,request)
 
@@ -333,16 +361,7 @@ def _stage(tables,request,releases):
     receiver=world.incoming.units.pop(SNOW,None) if world.incoming else None
     paid=0
     deployed=[]
-    ground=set()
-    exits=set()
-    grid=scene.level["mapData"]["map"]
-    for r,row in enumerate(grid):
-        for c in range(len(row)):
-            tile=scene.tile(r,c)
-            if tile["heightType"]=="LOWLAND" and tile["passableMask"]=="ALL" and tile["tileKey"]!="tile_hole":
-                ground.add((r,c))
-                if tile["tileKey"]=="tile_end":
-                    exits.add((r,c))
+    ground, exits = snow_terrain(scene)
     random=tables.combat_random(request.get("battle_random_seed",0))
     births=defaultdict(int)
     for b in wave.births.values():

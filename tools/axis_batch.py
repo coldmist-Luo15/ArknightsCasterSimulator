@@ -20,7 +20,7 @@ from arkengine.fixed import ONE
 from tools.axis_compare import review_counts
 from tools.axis_document import FORMAT, frame_time, load_document, write_json
 from tools.axis_map import MANIFEST, read_document
-from tools.axis_native import NativeMap, native_tables
+from tools.axis_native import SHARED, NativeMap, native_tables
 from tools.eval_seeds import failure_summary, fingerprint, seed_pool
 from tools.run_caster_seeds import trial_seeds
 from tools.seed_simulation import Monitor, Settings, run_seed
@@ -83,9 +83,13 @@ def sample_pairs(request, method="random", count=1, base=None, pool=None):
 def actual_request(request, row):
     if row["outcome"] == "error" or row.get("through_frame") is None:
         raise ValueError("这局没有可复现的输入记录")
-    return dict(with_legacy_seed(request, row["battle_random_seed"]),
-                battle_random_seed=row["battle_random_seed"], map_random_seed=row["map_random_seed"],
-                actions=[a for _, a in resolved_actions(request["actions"], row["axis_decisions"], row["through_frame"])])
+    result = dict(with_legacy_seed(request, row["battle_random_seed"]),
+                  battle_random_seed=row["battle_random_seed"], map_random_seed=row["map_random_seed"],
+                  actions=[a for _, a in resolved_actions(request["actions"], row["axis_decisions"], row["through_frame"])])
+    if (request.get("scene_model") == "caster_combat" and request.get("stage_id") not in SHARED
+            and any(isinstance(a.get("when"), dict) for a in request["actions"])):
+        result["ordinary_team"] = True
+    return result
 
 
 def with_legacy_seed(request, battle):

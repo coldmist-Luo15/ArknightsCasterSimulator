@@ -174,11 +174,14 @@ def run_caster_stage(tables,request):
              AMIYA:AMIYA, "amiya":AMIYA, "阿米娅":AMIYA, "术师阿米娅":AMIYA, "术士阿米娅":AMIYA}
     casters = {names[key]: p for p in request["squad"]
                  if (key := str(p.get("operator", p.get("operator_id"))).strip().casefold()) in names}
-    # Keep scripted diagnostic scenarios on their original entry.
+    # A fixed single-caster report can include specialist-only fields, e.g. blessing_available.
+    conditional = any(isinstance(a.get("when"), dict) for a in actions)
+    fixed_snow = (len(request["squad"]) == 1 and actions and
+                  all(a.get("operator_id") == "char_1046_sbell2" for a in actions))
     if mode in (None, "caster_combat") and (
-            any(isinstance(a.get("when"), dict) for a in actions) or
+            conditional or
             mode == "caster_combat" and all("operator_id" in a for a in actions)
-            and ("end_frame" not in request or request.get("ordinary_team")) or morpheus or casters):
+            and ("end_frame" not in request and not fixed_snow or request.get("ordinary_team")) or morpheus or casters):
         from .squad_runtime import HANDLERS
         aliases = tables.read("excel/character_table.json")
         shared_names = {name.strip().casefold(): uid for uid, _ in HANDLERS

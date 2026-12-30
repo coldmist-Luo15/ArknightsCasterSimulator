@@ -51,7 +51,7 @@ class SbellSnowWave:
                 route=ResumedGroundWalk(self.tables,self.wave,key,frame,0,already_retimed=True,live_checkpoints=True)
             except UnsupportedChannelScene:
                 route=ControlledRoute(self.tables,self.wave,key,frame,0)
-            if self.incoming:
+            if self.incoming and key in self.incoming.enemies:
                 self.incoming.enemies[key]["rerouted"]=True
             self.routes[key]=route
             self.wave.escapes.pop(key,None)
@@ -61,7 +61,7 @@ class SbellSnowWave:
         self.frozen[key]=max(until,self.frozen.get(key,0))
         self.wave.attrs[key]["resistance_q32"]=self.resistances[key]+self.frozen_res
         self.route(key,frame)
-        if self.incoming:
+        if self.incoming and key in self.incoming.enemies:
             self.incoming.stun(key,self.frozen[key])
 
     def resist_ratio(self,key,frame):
@@ -100,7 +100,7 @@ class SbellSnowWave:
         self.get_navigation()
         self.route(key,frame)
         self.blocked.discard(key)
-        if self.incoming:
+        if self.incoming and key in self.incoming.enemies:
             self.incoming.enemies[key]["shot"]=None
         self.attracted[key]=selection["destination"],selection["expiry_frame"]
 
@@ -119,11 +119,44 @@ class SbellSnowWave:
             if key in self.frozen and self.frozen[key]>frame:
                 old=self.frozen[key]
                 self.frozen[key]=expiry(old)
-                if self.incoming and self.incoming.enemies[key]["hold_until"]==old:
+                if self.incoming and key in self.incoming.enemies and self.incoming.enemies[key]["hold_until"]==old:
                     self.incoming.enemies[key]["hold_until"]=self.frozen[key]
             if key in self.attracted:
                 goal,until=self.attracted[key]
                 self.attracted[key]=goal,expiry(until)
+
+    def displacement(self,key,route,frame):
+        wave=self.wave
+        forced=None
+        if key in self.motions:
+            profile,prior=self.motions[key]
+            motion=step_push(self.tables,profile,prior,frame=frame,scene=wave.scene,continuous=True)
+            if motion.velocity==(0.,0.) and prior.velocity!=(0.,0.) and motion.active:
+                self.events.append(dict(kind="snow_push_wall_contact",frame=frame,enemy=key,position=motion.position))
+            forced=motion.position
+            tile=tuple(floor(v+.5) for v in forced)
+            if wave.scene.tile(*tile)["tileKey"]=="tile_hole":
+                wave.attrs[key]["hp_q32"]=0
+                self.defeated.append(key)
+                self.events.append(dict(kind="enemy_fell_in_hole",frame=frame,enemy=key,tile=tile))
+                wave.active[frame].discard(key)
+                self.motions.pop(key,None)
+                return None, None, True
+            self.events.append(dict(kind="snow_push_motion",frame=frame,enemy=key,position=forced,
+                                    velocity=motion.velocity,active=motion.active))
+            if motion.active:
+                self.motions[key]=profile,motion
+            else:
+                del self.motions[key]
+                self.get_navigation()
+        goal=None
+        if key in self.attracted:
+            goal,until=self.attracted[key]
+            if frame>until:
+                self.events.append(dict(kind="snow_attraction_ended",frame=frame,enemy=key,original_goal=getattr(route,"goal",None)))
+                del self.attracted[key]
+                goal=None
+        return forced, goal, False
 
     def advance(self,frame):
         wave=self.wave
@@ -134,34 +167,9 @@ class SbellSnowWave:
                 self.contacts.pop(key,None)
                 self.motions.pop(key,None)
                 continue
-            forced=None
-            if key in self.motions:
-                profile,prior=self.motions[key]
-                motion=step_push(self.tables,profile,prior,frame=frame,scene=wave.scene,continuous=True)
-                if motion.velocity==(0.,0.) and prior.velocity!=(0.,0.) and motion.active:
-                    self.events.append(dict(kind="snow_push_wall_contact",frame=frame,enemy=key,position=motion.position))
-                forced=motion.position
-                tile=tuple(floor(v+.5) for v in forced)
-                if wave.scene.tile(*tile)["tileKey"]=="tile_hole":
-                    wave.attrs[key]["hp_q32"]=0
-                    self.defeated.append(key)
-                    self.events.append(dict(kind="enemy_fell_in_hole",frame=frame,enemy=key,tile=tile))
-                    wave.active[frame].discard(key)
-                    continue
-                self.events.append(dict(kind="snow_push_motion",frame=frame,enemy=key,position=forced,
-                                        velocity=motion.velocity,active=motion.active))
-                if motion.active:
-                    self.motions[key]=profile,motion
-                else:
-                    del self.motions[key]
-                    self.get_navigation()
-            goal=None
-            if key in self.attracted:
-                goal,until=self.attracted[key]
-                if frame>until:
-                    self.events.append(dict(kind="snow_attraction_ended",frame=frame,enemy=key,original_goal=route.goal))
-                    del self.attracted[key]
-                    goal=None
+            forced,goal,fell=self.displacement(key,route,frame)
+            if fell:
+                continue
             frozen=self.frozen.get(key,0)
             if frozen and frame>=frozen:
                 wave.attrs[key]["resistance_q32"]=self.resistances[key]
@@ -190,6 +198,15 @@ class SbellSnowWave:
         return sorted(k for k in w.active[frame] if w.attrs[k]["hp_q32"]>0 and
                       circle_in_range(*w.positions[frame][k],w.radii[k],w.cells,box_query=True))
 
+    def apply_contact(self,key,cell,packet,members):
+        wave=self.wave
+        self.events.append(dict(packet,enemy=key,tile=cell,aura_members=members))
+        if "hp_after_q32" in packet:
+            wave.attrs[key]["hp_q32"]=packet["hp_after_q32"]
+            if not packet["hp_after_q32"]:
+                self.defeated.append(key)
+                self.contacts.pop(key,None)
+
     def contacts_at(self,frame,snow,old_snow,active,*,after_objects=False):
         wave=self.wave
         module=self.card["module_info"]
@@ -200,12 +217,7 @@ class SbellSnowWave:
                 members=self.aura_members(frame) if module and module["typeIcon"]=="plx-y" else []
             return len(members)
         def apply(key,cell,packet):
-            self.events.append(dict(packet,enemy=key,tile=cell,aura_members=members))
-            if "hp_after_q32" in packet:
-                wave.attrs[key]["hp_q32"]=packet["hp_after_q32"]
-                if not packet["hp_after_q32"]:
-                    self.defeated.append(key)
-                    self.contacts.pop(key,None)
+            self.apply_contact(key,cell,packet,members)
 
         for key,birth in wave.births.items():
             target=wave.attrs[key]

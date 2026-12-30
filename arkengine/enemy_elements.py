@@ -69,6 +69,7 @@ class EnemyElements:
         self.palsy_overflow = 0
         self.mantra_entry_timer = None
         self.logos_curse_remaining = 0
+        self.freeze_resistance = 0
         self.resistance_marks = {}
         self.scorched_earth = {}
         self.scorch_defense = {}
@@ -101,7 +102,7 @@ class EnemyElements:
                                  hp_raw=self.hp, output_scale_raw=output_scale,received_scale_raw=mul(received_scale,weakness))
 
     def effective_resistance(self, base, scale=ONE):
-        resistance = base + sum(delta for delta, remaining in self.scorched_earth.values())
+        resistance = base + self.freeze_resistance + sum(delta for delta, remaining in self.scorched_earth.values())
         if self.logos_curse is not None:
             resistance += self.logos_curse.resistance_add
         if scale is not None and scale != ONE:

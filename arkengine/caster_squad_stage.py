@@ -213,6 +213,19 @@ class CompanionCasters:
                     actor.coroutines()
             self.shared_board.step_projectiles()
 
+    def summon_damage(self, frame, holder, source, loss, damage_type):
+        field = self.snow_motion
+        if field and field.caster and holder in field.caster.goals.holders:
+            return field.caster.goals.receive(frame, holder, source, loss)
+        parent = getattr(super(), "summon_damage", None)
+        return parent(frame, holder, source, loss, damage_type) if parent else None
+
+    def stunned(self, uid, frame):
+        field = self.snow_motion
+        if field and field.caster and uid == field.caster.actor.uid and frame < field.caster.frozen_until:
+            return True
+        return super().stunned(uid, frame)
+
     def before_incoming(self, frame):
         super().before_incoming(frame)
         if self.shared_board:
@@ -222,6 +235,8 @@ class CompanionCasters:
         paused, slowed, ratio = super().movement(key, frame)
         if self.shared_board:
             paused |= frame < self.shared_board.targets_by_key[key].stun_until
+            if self.snow_motion:
+                paused |= frame < self.snow_motion.frozen.get(key, 0)
             effect = self.shared_board.movement(key)
             if effect:
                 return paused, True, effect

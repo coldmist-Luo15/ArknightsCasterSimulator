@@ -64,6 +64,8 @@ class RangedOperatorBattle(SnapshotFrames):
         self.walks={}
         self.blockers={}
         self.melee_clocks={}
+        self.resolve_hp={}
+        self.snow_motion=None
         self.melee_profiles={}
         self.pending=[]
         self.flights=[]
@@ -240,8 +242,13 @@ class RangedOperatorBattle(SnapshotFrames):
             if self.alive(key):
                 cap=self.blacksteel.speed_cap(key,frame,walk,ratio if slowed else 0) if self.blacksteel else None
                 fear=getattr(self,"squad_fear",None)
-                if not fear or not fear.advance(key,frame,ratio if slowed else 0,paused or blocked,cap):
-                    walk=self.world.step_walk(self.tables,walk,key,frame,ratio,slowed=slowed,paused=paused or blocked,cap=cap)
+                snow=getattr(self,"snow_motion",None)
+                motion=snow.motion(key,walk,frame) if snow else None
+                if not self.alive(key):
+                    walk=None
+                elif motion or not fear or not fear.advance(key,frame,ratio if slowed else 0,paused or blocked,cap):
+                    walk=self.world.step_walk(self.tables,walk,key,frame,ratio,slowed=slowed,
+                                              paused=paused or blocked,cap=cap,displacement=motion)
             if walk and self.alive(key):
                 self.walks[key]=walk
             else:
@@ -268,7 +275,8 @@ class RangedOperatorBattle(SnapshotFrames):
                         continue
                     flags=self.world.wave.flags.at(key,frame) if self.world.wave.flags else ()
                     candidate["block_free"]=(stunned or not BLOCK_FREE_FLAGS.isdisjoint(flags)
-                        or self.unblockable(key,frame) or bool(self.blacksteel and self.blacksteel.block_free(key,frame)))
+                        or self.unblockable(key,frame) or bool(self.blacksteel and self.blacksteel.block_free(key,frame))
+                        or bool(getattr(self,"snow_motion",None) and self.snow_motion.moving(key)))
                     if candidate["block_free"] and key in held:
                         b.manager.release(key)
                         b.stable.pop(key,None)
@@ -304,7 +312,9 @@ class RangedOperatorBattle(SnapshotFrames):
         return False
 
     def blocked_attack(self,frame,uid,key):
-        if getattr(self,"shared_board",None) and frame<self.shared_board.targets_by_key[key].stun_until:
+        snow=getattr(self,"snow_motion",None)
+        if ((getattr(self,"shared_board",None) and frame<self.shared_board.targets_by_key[key].stun_until)
+                or (snow and snow.frozen.get(key,0)>frame)):
             self.melee_clocks.pop((uid,key),None)
             return
         w=self.world
@@ -318,7 +328,10 @@ class RangedOperatorBattle(SnapshotFrames):
         if self.blacksteel:
             profile=self.blacksteel.energy.blocked(key,profile)
         delay,period,power,magical=profile
-        ready,hit=self.melee_clocks[uid,key]
+        if snow and any(t>frame for t in snow.cold.get(key,())):
+            aspd=w.scene.enemies[enemy]["attributes"]["attackSpeed"]["m_value"]
+            delay,period=(round(v*aspd/max(10,aspd-30)) for v in (delay,period))
+        ready,hit=self.melee_clocks.setdefault((uid,key),(frame+1,None))
         if frame==ready:
             self.melee_clocks[uid,key]=frame+period,frame+delay
         if frame!=hit:
@@ -346,7 +359,12 @@ class RangedOperatorBattle(SnapshotFrames):
             loss, hp = self.summon_damage(frame,uid,key,loss,"MAGICAL" if magical else "PHYSICAL")
             self.log(kind,frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=hp)
             return
-        if uid==self.uid:
+        resolve_hp=getattr(self,"resolve_hp",None)
+        if resolve_hp and uid in resolve_hp:
+            unit["hp"]=resolve_hp[uid](frame,key,unit["hp"],loss,{})
+            if uid==self.uid:
+                w.hp=unit["hp"]
+        elif uid==self.uid:
             applied=self.receive(frame,key,loss,"MAGICAL" if magical else "PHYSICAL")
             if applied is not None:
                 loss=applied
@@ -489,6 +507,8 @@ class RangedOperatorBattle(SnapshotFrames):
             if observer is not None:
                 observer.before_frame(self, frame)
             self.sync_cards(frame)
+            if self.snow_motion:
+                self.snow_motion.advance_status(frame)
             if self.purgatory_aura:
                 self.update_purgatory(frame)
             actions = self.actions_for_frame(frame)
@@ -522,7 +542,7 @@ class RangedOperatorBattle(SnapshotFrames):
             w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
                       field_scale=shared_board.projectile_scale if shared_board else None,
                       incoming_damage=shared_board.incoming_damage if shared_board else None,
-                      summon_damage=getattr(self,"summon_damage",None))
+                      summon_damage=getattr(self,"summon_damage",None),resolve_hp=getattr(self,"resolve_hp",None))
             if w.incoming:
                 for uid,unit in tuple(self.units.items()):
                     live=w.incoming.units.get(uid)
