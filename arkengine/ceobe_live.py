@@ -282,5 +282,8 @@ class CeobeBattle(RangedOperatorBattle):
             self.roots[key]=max(self.roots.get(key,0),anchor+ticks)
             self.control(key,frame)
             self.log("root_applied",frame,target=key,expiry_frame=self.roots[key])
+        # A lethal peel can leave no main packet. Count one landed shot with the two resolved parts.
+        damage = sum(p["damage_q32"] for p in (peel, main) if p)
         self.log("impact",frame,target=key,skill_attack=shot["skill"],effective_defense_q32=defense,peel_ratio=ratio,
+                 operator_id=self.uid,damage_q32=damage,
                  peel=peel,main=main,impact_position=[row["row"],row["col"]],root_seconds=seconds,module_sp_credit=credit,hp_after_q32=state.hp,release_frame=shot["release_frame"])

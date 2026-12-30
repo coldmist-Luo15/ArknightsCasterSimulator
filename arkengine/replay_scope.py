@@ -142,6 +142,7 @@ def combat_scope(tables, request, report):
         loss = e.get("damage_q32", e.get("damage"))
         if _enemy(receiver) and isinstance(loss, (float, int)) and loss > 0:
             actor["positive_hits"] += 1
+            actor["last_hit_frame"] = e.get("frame")
             actor.setdefault("first_hit", _note(e, receiver=receiver))
 
     for uid, actor in actors.items():

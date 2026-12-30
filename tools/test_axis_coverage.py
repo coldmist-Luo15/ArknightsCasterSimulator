@@ -7,64 +7,9 @@ from arkengine.caster_catalog import stage_loadout
 from arkengine.caster_stage import run_caster_stage
 from tools.axis_coverage import coverage, describe
 from tools.axis_draft import default_pool, deployment_orders
+from tools.axis_probe import STAGE, stage_request
 from tools.eval_seeds import read_json
 from tools.placement_prior import BENCHMARK, load_tables
-
-STAGE = "act28side_ex08"
-
-
-def stage_request(members, end, stage=STAGE):
-    q = dict(
-        stage_id=stage,
-        scene_model="caster_combat",
-        battle_random_seed=362682414,
-        map_random_seed=1301131435,
-        clock=dict(
-            cost_input_order="cost_before_input", spawn_schedule="native_wave", fragment_start_frame=0
-        ),
-        movement=dict(first_born_tick_delay_frames=1),
-        squad=[],
-        actions=[],
-    )
-    if end is not None:
-        q["end_frame"] = end
-    # Deliberately misleading frame estimates. Only the live conditions should control the actions.
-    for short, n, manual, position, module in members:
-        p = next(
-            r
-            for r in read_json(BENCHMARK)["rows"]
-            if r["operator"].endswith("_" + short)
-            and r["skill"] == n
-            and (not module or r["module"] == module)
-        )
-        uid = p["operator"]
-        q["squad"].append(dict(operator_id=uid, skill=n, module=p["module"]))
-        row, col, direction = position
-        when = dict(start=0, delay=1, all=[dict(type="deployable", actor=uid, row=row, col=col)])
-        if len(q["squad"]) > 1:
-            when["all"].append(dict(type="deployed_once", actor=q["squad"][-2]["operator_id"]))
-        q["actions"].append(
-            dict(
-                kind="deploy",
-                operator_id=uid,
-                frame=30 + len(q["squad"]),
-                row=row,
-                col=col,
-                direction=direction,
-                when=when,
-            )
-        )
-        if manual:
-            q["actions"].append(
-                dict(
-                    kind="skill",
-                    operator_id=uid,
-                    frame=50 + len(q["squad"]),
-                    when=dict(start=1, delay=0, all=[dict(type="sp_ready", actor=uid)]),
-                )
-            )
-    q["actions"].sort(key=lambda a: a["frame"])
-    return q
 
 
 def run_one(short, n, manual=True, position=(7, 11, "DOWN"), module=None, *, end=1870, stage=STAGE):

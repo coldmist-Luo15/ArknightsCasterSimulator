@@ -139,7 +139,17 @@ def _ordinary_request(tables, request):
     return dict(request, clock=clock, movement=movement)
 
 
-def run_caster_stage(tables,request):
+def run_caster_stage(tables, request):
+    """A conditional input has to remain attributable even for direct API callers."""
+    from .caster_start import trace_manual_inputs
+
+    if not trace_manual_inputs.get() and any(a.get("when") for a in request.get("actions", ())):
+        with trace_manual_inputs.set(True):
+            return _run_caster_stage(tables, request)
+    return _run_caster_stage(tables, request)
+
+
+def _run_caster_stage(tables,request):
     stage_id = request.get("stage_id")
     morpheus = next((p for p in request.get("squad", ()) if
                      str(p.get("operator", p.get("operator_id"))).strip().casefold() in MORPHEUS_NAMES), None)
