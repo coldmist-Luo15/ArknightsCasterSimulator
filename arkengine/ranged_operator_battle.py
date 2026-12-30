@@ -239,7 +239,9 @@ class RangedOperatorBattle(SnapshotFrames):
             blocked=any(key in b.manager.blocked for b in self.blockers.values())
             if self.alive(key):
                 cap=self.blacksteel.speed_cap(key,frame,walk,ratio if slowed else 0) if self.blacksteel else None
-                walk=self.world.step_walk(self.tables,walk,key,frame,ratio,slowed=slowed,paused=paused or blocked,cap=cap)
+                fear=getattr(self,"squad_fear",None)
+                if not fear or not fear.advance(key,frame,ratio if slowed else 0,paused or blocked,cap):
+                    walk=self.world.step_walk(self.tables,walk,key,frame,ratio,slowed=slowed,paused=paused or blocked,cap=cap)
             if walk and self.alive(key):
                 self.walks[key]=walk
             else:
@@ -502,7 +504,8 @@ class RangedOperatorBattle(SnapshotFrames):
                         self.events.append(dict(event,target=k))
                         if event.get("damage_q32") and hasattr(self,"after_ally_damage"):
                             self.after_ally_damage(frame,k,event["damage_q32"])
-            w.allied_impacts(frame,self.states,self.events,arts_modifier=getattr(self,"ally_magic",None),
+            shared_board=getattr(self,"shared_board",None)
+            w.allied_impacts(frame,self.states,self.events,on_dark=shared_board.on_dark if shared_board else None,arts_modifier=getattr(self,"ally_magic",None),
                              after_damage=getattr(self,"after_ally_damage",None))
             for hit in self.corrections.get((frame,"before_attack_search"),()):
                 self.states[hit["target"]].apply_buildup(frame,hit["element"],hit["amount_q32"])
@@ -511,7 +514,6 @@ class RangedOperatorBattle(SnapshotFrames):
             self.before_incoming(frame)
             if self.blacksteel and frame:
                 self.blacksteel.objects(frame)
-            shared_board=getattr(self,"shared_board",None)
             w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
                       field_scale=shared_board.projectile_scale if shared_board else None,
                       summon_damage=getattr(self,"summon_damage",None))

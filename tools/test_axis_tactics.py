@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from unittest.mock import patch as mock_patch
 
 from .axis_tactics import (
+    _casting,
     _cycle_gap,
     cycle_options,
     exchange,
@@ -33,7 +34,13 @@ def skill(frame):
 
 def case():
     request = dict(
-        actions=[dict(kind="deploy", operator_id=M, frame=1), skill(361), skill(2494), skill(4710), skill(6800)]
+        actions=[
+            dict(kind="deploy", operator_id=M, frame=1),
+            skill(361),
+            skill(2494),
+            skill(4710),
+            skill(6800),
+        ]
     )
     leak = dict(frame=6742, instance="w0-f0-a2-n0")
     row = dict(
@@ -51,6 +58,44 @@ def case():
         ],
     )
     return dict(request=request, runs=[row])
+
+
+class SkillReachTests(unittest.TestCase):
+    def test_global_uses_observed_enemy_outside_the_base_range(self):
+        for slot in (2, 3):
+            with self.subTest(slot=slot):
+                uid = "char_1038_whitw2"
+                action = dict(kind="deploy", frame=301, operator_id=uid, direction="DOWN")
+                button = skill(2611)
+                button["operator_id"] = button["when"]["all"][0]["actor"] = uid
+                q = dict(actions=[action, button])
+                row = dict(axis_decisions=[dict(index=0, frame=301), dict(index=1, status="waiting")])
+                board = SimpleNamespace(names={uid: "荒芜拉普兰德"})
+                card = dict(operator_id=uid, skill=slot, skill_row=dict(skillType="MANUAL"))
+                with mock_patch("tools.axis_tactics.Roster") as roster:
+                    roster.return_value.loadout.return_value = card
+                    opts = list(
+                        _casting(
+                            q,
+                            board,
+                            dict(target="w0-f0-a0-n0", until=1396),
+                            dict(skill_ready={0: [[601, 1395]]}),
+                            row,
+                            {0: ({"DOWN": {(5, 11)}}, None)},
+                            {0: [(590, (4, 4, 0.1)), (601, (4, 3, 0.1))]},
+                        )
+                    )
+                if slot == 2:
+                    self.assertFalse(opts)
+                else:
+                    name, variant, _ = opts[0]
+                    self.assertEqual(name, "global_contact_0")
+                    self.assertEqual(variant["actions"][1]["frame"], 601)
+                    self.assertEqual(
+                        variant["actions"][1]["when"]["all"][1],
+                        dict(type="enemy_at", target="w0-f0-a0-n0", row=4, col=3),
+                    )
+                self.assertEqual(button["frame"], 2611)
 
 
 class CycleTests(unittest.TestCase):
@@ -89,7 +134,8 @@ class CycleTests(unittest.TestCase):
         ((name, new, why),) = variants()
         self.assertEqual(name, "cycle_0_3054")
         self.assertEqual(
-            new["actions"][2]["when"], dict(start=3054, end=3546, delay=0, all=[dict(type="sp_ready", actor=M)])
+            new["actions"][2]["when"],
+            dict(start=3054, end=3546, delay=0, all=[dict(type="sp_ready", actor=M)]),
         )
         self.assertIn("2160", why)
         self.assertEqual(new["actions"][-1], original["actions"][-1])
@@ -181,7 +227,9 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(len(items), 2)
         for (_, v, why), actor, frame in zip(items, [mate, M], [8, 5], strict=True):
             rule = v["actions"][1]["when"]
-            self.assertEqual(rule["all"], [dict(type="sp_ready", actor=M), dict(type="targeted", actor=actor)])
+            self.assertEqual(
+                rule["all"], [dict(type="sp_ready", actor=M), dict(type="targeted", actor=actor)]
+            )
             self.assertEqual(rule["start"], 3)
             self.assertIn(f"F{frame} ", why)
         self.assertEqual(q["actions"][1], skill(99))

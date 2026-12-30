@@ -167,6 +167,7 @@ class TimelineTests(unittest.TestCase):
         tests = {
             "operator_hp": dict(actor=MORPH,value=100), "deployed":dict(actor=MORPH),
             "deployed_once":dict(actor=MORPH), "deployments":dict(actor=MORPH,value=1),
+            "deployment_is":dict(actor=MORPH,value=1),
             "absent":dict(actor="char_213_mostma"), "dp":dict(value=0),
             "enemy_hp":dict(target=key,value=100), "enemy_at":dict(target=key,row=2,col=3),
             "enemy_hp_above":dict(target=key,value=1),
@@ -180,6 +181,7 @@ class TimelineTests(unittest.TestCase):
             self.assertFalse(t._matches(b,630,dict(type=name,actor=MORPH,target=BIRD,row=4,col=10)), name)
         with self.assertRaisesRegex(ValueError,"普通图的眩晕计时"):
             validate_when(withdraw(700,[dict(type="not_stunned",actor=MORPH)]))
+        self.assertFalse(t._matches(b,630,dict(type="deployment_is",actor=MORPH,value=2)))
         self.assertEqual(set(SIGNALS)-tests.keys(),
                          {"deployable","sp_ready","blocked","enemy_spawn","targeted","released","withdrawn","defeated",
                           "deploy_reserve", "deploy_rejected", "group_kills", "carp_exposed", "not_stunned"})

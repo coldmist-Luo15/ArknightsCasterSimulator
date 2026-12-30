@@ -1,5 +1,6 @@
 """按本局已经发生的事件排一次输入。无随机抽样，不读后续回放。"""
 from collections import Counter, defaultdict
+from copy import copy
 from math import floor
 
 from .damage import HP_EPSILON
@@ -350,6 +351,33 @@ class ActionTimeline:
             return getattr(gauge, "points", -1) >= getattr(gauge, "cost", 0)
         raise ValueError(f"未实现的条件 {signal}")
 
+    def _has_room_for_placement(self, b, frame, action, rule):
+        """Do not promise the same DP, slot or tile to two simultaneous conditional placements."""
+        uid = action["operator_id"]
+        tests = rule.get("all", ())
+        reserves = [t.get("value", 0) for t in tests if t["type"] in ("deployable","deploy_reserve")
+                    and t["actor"] == uid and (t["row"], t["col"]) == (action["row"], action["col"])]
+        due = frame + rule.get("delay", 1)
+        if not reserves or not self.slots.get(due):
+            return True
+        # Reuse the actual placement checks without changing the input clock, income or real hand.
+        field = copy(b.orders.field)
+        field.occupied = field.occupied.copy()
+        field.deploy_counts = field.deploy_counts.copy()
+        claimed = set(b.orders.placed)
+        overlap = getattr(b, "overlap_at", lambda _: None)
+        for _, earlier in sorted(self.slots[due], key=lambda p:p[0]):
+            actor = earlier.get("operator_id")
+            if earlier.get("kind", "deploy") != "deploy" or actor in claimed or actor not in field.initial["cards"]:
+                continue
+            if field.place_operator(earlier,allow_overlap=overlap(earlier) is not None) is None:
+                claimed.add(actor)
+        if uid in claimed:
+            return False
+        probe = dict(action, frame=due)
+        return (field.place_operator(probe,allow_overlap=overlap(probe) is not None) is None
+                and field.dp >= max(reserves))
+
     def observe(self, b, frame, *, before_input):
         # 零延迟读本帧输入前状态。其余条件等本帧全部按键结束后再看，最早排在下一帧。
         pending = self.waiting[before_input]
@@ -369,6 +397,8 @@ class ActionTimeline:
             hit = [j for j, t in enumerate(tests) if self._matches(b, frame, t)]
             rec = self.decisions[i]
             matched = len(hit) == len(tests) or (bool(hit) and "any" in rule)
+            if matched and self.ordinary and action.get("kind", "deploy") == "deploy":
+                matched = self._has_room_for_placement(b, frame, action, rule)
             stable = rule.get("stable_frames", 1)
             if stable > 1:
                 self.streak[i] = self.streak[i] + 1 if matched else 0

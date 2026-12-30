@@ -5,14 +5,22 @@ from math import floor
 
 from .area_caster_skills import APHRIS
 from .attack_range import cached_box_contact
-from .caster_drone_chain_mystic import GG
+from .caster_drone_chain_mystic import GG, LAPPLAND
+from .elemental_casters import NYMPH
 from .fixed import ONE, mul
 from .recal_aphris import AphrisCombat
 from .recal_goldenglow import GoldenglowCombat
+from .recal_lappland import LapplandCombat
 from .recal_logos import LOGOS, LogosCombat
+from .recal_nymph import NymphCombat
+from .recal_wolves import WolfCombat
 from .volley_damage import _raw_f32
 
 HANDLERS = {
+    **{(NYMPH, n): NymphCombat for n in (1, 2, 3)},
+    (LAPPLAND, 1): LapplandCombat,
+    (LAPPLAND, 2): LapplandCombat,
+    (LAPPLAND, 3): WolfCombat,
     (LOGOS, 1): LogosCombat,
     (LOGOS, 2): LogosCombat,
     (LOGOS, 3): LogosCombat,
@@ -46,6 +54,21 @@ class Target:
     @property
     def hp(self):
         return self.b.states[self.id].hp
+
+    @property
+    def position(self):
+        return self.b.world.positions[self.b.frame][self.id]
+
+    @property
+    def previous(self):
+        return self.b.world.positions.get(self.b.frame - 1, {}).get(self.id)
+
+    @property
+    def silence(self):
+        return self.b.states[self.id].silence
+
+    def attr(self, name):
+        return self.b.world.scene.enemies[self.key]["attributes"][name]["m_value"]
 
     @property
     def tile_z(self):
@@ -124,6 +147,7 @@ class SquadBoard:
     def __init__(self, battle):
         self.b = battle
         self.tables = battle.tables
+        self.events = battle.events
         self.scene = battle.world.scene
         self.dt = battle.dt
         self.rng = battle.rng
@@ -131,6 +155,8 @@ class SquadBoard:
         self.detached = []
         self.tiles = battle.world.tiles
         self.logos = self
+        self.receivers = battle.states
+        self.event_offsets = {}
         self.base_res = battle.world.receiver.resistances.copy()
         if battle.world.incoming and any(
             p["operator_id"] == LOGOS and p["skill"] == 3 for p in battle.request["squad"]
@@ -175,6 +201,30 @@ class SquadBoard:
     def skill_started(self, actor, frame):
         # The handler itself records the button outcome and cast events.
         pass
+
+    def targetable(self, actor, target):
+        return not target.cursor.hidden
+
+    def global_targets(self, actor):
+        return self.targets(actor, None)
+
+    def drone_candidates(self, actor, cells):
+        from .stage_channel import object_position_frame
+        from .target_priority import native_box_candidates
+
+        w = self.b.world
+        pool = {t.id: t for t in self.targets(actor, cells)}
+        for key in native_box_candidates(w, pool):
+            tick = object_position_frame(
+                w.births[key],
+                self.frame,
+                w.positions,
+                w.active,
+                key,
+                observer_born=actor.deployed_frame,
+                observer_phase="INPUT",
+            )
+            yield dict(id=key, moving=w.positions.get(tick - 1, {}).get(key) != w.positions[tick][key])
 
     def targets(self, actor, cells, tile_only=False):
         b = self.b
@@ -265,6 +315,9 @@ class SquadBoard:
         t = self.targets_by_key[key]
         a = self.allies.get(LOGOS)
         factor = a.handler.move_multiplier(t) if a and a.alive and a.handler else 1
+        wolf = self.allies.get(LAPPLAND)
+        if wolf and wolf.alive and isinstance(wolf.handler, WolfCombat):
+            factor *= wolf.handler.move_multiplier(t)
         slowed = self.frame < t.slow_until
         ratio = (1 - t.slow_ratio if slowed else 1) * factor - 1
         if ratio and (key not in self.b.walks or ratio != getattr(t, "last_ratio", None)):
@@ -272,10 +325,37 @@ class SquadBoard:
         t.last_ratio = ratio
         return ratio
 
+    def apply_fear(self, target, source, duration, buff_id):
+        from .squad_fear import SquadFear
+
+        if not hasattr(self.b, "squad_fear"):
+            self.b.squad_fear = SquadFear(self.b)
+        self.b.squad_fear.apply(target, source, duration, buff_id)
+
+    def receiver(self, target):
+        state = self.receivers[target.id]
+        self.event_offsets[target.id] = len(state.events)
+        return state
+
+    def _settle(self, target, state):
+        assert self.receivers[target.id] is state
+        self.emit_effects(target, self.event_offsets[target.id])
+        self.event_offsets[target.id] = len(state.events)
+
+    def on_dark(self, frame, key):
+        owner = self.allies.get(NYMPH)
+        if owner and owner.alive and owner.handler:
+            owner.handler.dark_started(self.targets_by_key[key])
+
     def emit_effects(self, target, start):
         state = self.b.states[target.id]
         for e in state.events[start:]:
+            if e["kind"] == "ordinary_hit":
+                # CompanionCasters.magic already logged this hit under the skill's name.
+                continue
             self.b.events.append(dict(e, target=target.id))
+            if e["kind"] == "burst_start" and e["element"] == "DARK":
+                self.on_dark(self.frame, target.id)
             if e.get("damage_q32") and hasattr(self.b, "after_ally_damage"):
                 self.b.after_ally_damage(self.frame, target.id, e["damage_q32"])
 
@@ -292,7 +372,7 @@ class SquadBoard:
             return 0
         return _raw_f32(host.handler.penetration_at(self.allies[uid]))
 
-    def arts(self, actor, target, attack_raw, pen_raw=0, scale_raw=ONE, kind="arts_hit"):
+    def arts(self, actor, target, attack_raw, pen_raw=0, scale_raw=ONE, kind="arts_hit", output_raw=ONE):
         if not target.alive:
             return 0
         hit = self.b.magic(
@@ -302,6 +382,7 @@ class SquadBoard:
             mul(attack_raw, scale_raw),
             kind,
             penetration=pen_raw,
+            output_scale_q32=output_raw,
             source_card=actor.card,
             operator_id=actor.uid,
         )
@@ -332,7 +413,7 @@ class SquadActor:
         h = self.actor.handler
         if self.actor.uid == LOGOS:
             return h.recover
-        return h.unblock if self.actor.uid == GG else h.recovery
+        return h.unblock if hasattr(h, "unblock") else h.recovery
 
     def deploy(self, frame, place):
         self.generation = frame
@@ -345,11 +426,15 @@ class SquadActor:
     def leave(self):
         if self.generation is not None:
             self.actor.handler.close()
+            if self.actor.uid == LAPPLAND and (
+                self.actor.handler.flights or self.actor.handler.normal_funnel
+            ):
+                self.arena.detached.append(self.actor.handler)
             if self.actor.uid == LOGOS:
                 self.arena.b.world.receiver.resistances[LOGOS] = self.arena.base_res[LOGOS]
                 if self.actor.handler.shots:
                     self.arena.detached.append(self.actor.handler)
-            if self.actor.uid == GG and (self.actor.handler.shots or self.actor.handler.blasts):
+            if self.actor.uid in (GG, NYMPH) and (self.actor.handler.shots or self.actor.handler.blasts):
                 self.arena.detached.append(self.actor.handler)
             self.sync()
             self.generation = None

@@ -568,6 +568,18 @@ def cycle_options(q, board, trace, row, shapes):
         yield f"cycle_{i}_{lo}", variant, why
 
 
+def _skill_mask(board, card, deploy, ordinary):
+    """Return an activation opportunity, not an assertion of the actual target."""
+    from .placement_geometry import purpose
+
+    if purpose(card) == "global_safe":
+        return None
+    if card.get("skill_range"):
+        grid = board.scene.level["mapData"]["map"]
+        return frozenset(range_cells(card["skill_range"], deploy, len(grid), len(grid[0])))
+    return ordinary
+
+
 def _casting(q, board, focus, trace, row, shapes, paths):
     roster = Roster(q, board)
     actions = q["actions"]
@@ -588,13 +600,13 @@ def _casting(q, board, focus, trace, row, shapes, paths):
         skill = card.get("skill_row") or {}
         if skill.get("skillType") != "MANUAL":
             continue
-        mask = shapes[i][0][deploy["direction"]]
+        mask = _skill_mask(board,card,deploy,shapes[i][0][deploy["direction"]])
         ready = trace["skill_ready"].get(i, [])
         choice = next(
             (
                 (f, _cell(*pos[:2]))
                 for f, pos in trajectory
-                if _cell(*pos[:2]) in mask
+                if (mask is None or _cell(*pos[:2]) in mask)
                 and any(lo <= f <= hi and lo > max(spent, default=-1) for lo, hi in ready)
             ),
             None,
@@ -622,7 +634,9 @@ def _casting(q, board, focus, trace, row, shapes, paths):
             f"{board.names[uid]}原局在 F{at} 已具备技力，目标 {focus['target']} 到 {coord(r, c)}。"
             f"{verb}，只在该目标到格且技力足时按。检查实际受理、命中和下一波的技能缺口。"
         )
-        chances.append((at, "contact_" + str(i), variant, why))
+        if mask is None:
+            why += "首漏目标可作为全图技能的现场信号。核对实际索敌、飞行和分流。"
+        chances.append((at, ("global_contact_" if mask is None else "contact_") + str(i), variant, why))
     for _, name, variant, why in sorted(chances, key=lambda x: x[:2]):
         yield name, variant, why
 

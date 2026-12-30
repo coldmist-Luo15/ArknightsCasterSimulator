@@ -242,11 +242,11 @@ class FearedGroundRoute:
 
 class CursorFearRoute:
     """Carry the same fear buffs through non-MOVE checkpoints and authored route flags."""
-    def __init__(self,tables,world,key,frame,navigation,stream,map_stream,prior=None):
+    def __init__(self,tables,world,key,frame,navigation,stream,map_stream,prior=None,*,walk=None):
         from .stage_route_cursor import ControlledRoute
         from .enemy_fear import FearMotion
         self.world,self.key,self.frame=world,key,frame
-        self.walk=ControlledRoute(tables,world,key,frame,0)
+        self.walk=walk if walk is not None else ControlledRoute(tables,world,key,frame,0)
         route=self.walk.route
         cursor=self.walk.cursor
         nav=navigation
@@ -274,11 +274,11 @@ class CursorFearRoute:
     def apply(self,frame,source,duration,buff_id=None):
         self.motion.apply(frame,source,duration,frame if buff_id is None else buff_id)
 
-    def advance(self,frame,move_ratio_delta=None):
+    def advance(self,frame,move_ratio_delta=None,*,paused=False,speed_cap=None):
         from .enemy_speed import move_attribute,movement_cap
         m=self.motion
-        cap=None
-        if move_ratio_delta is not None:
+        cap=speed_cap
+        if cap is None and move_ratio_delta is not None:
             cap=movement_cap(move_attribute(self.walk.route["base_move_speed"],ratio_delta=move_ratio_delta),self.walk.route["level_move_multiplier"])
         self.frame=m.frame=frame
         if m.buffs:
@@ -290,7 +290,7 @@ class CursorFearRoute:
             goal=_cell(dest)
             following=self.navigation.get_map(goal,True)[1]
             waypoint=following.get(cell,goal)
-            self.walk.advance(self.world,frame,False,speed_cap=cap,temporary_goal=dest if waypoint==goal else waypoint)
+            self.walk.advance(self.world,frame,False,speed_cap=cap,paused=paused,temporary_goal=dest if waypoint==goal else waypoint)
             m.position,m.velocity=cursor.position,cursor.velocity
             for buff_id,buff in list(m.buffs.items()):
                 buff["remaining"]-=m._buff_delta()

@@ -30,6 +30,8 @@ def _fear_events(battle, target):
 
 
 def apply_recal_fear(battle, target, source, duration, buff_id):
+    if hasattr(battle, "apply_fear"):
+        return battle.apply_fear(target,source,duration,buff_id)
     if target.attr("fearedImmune") or not duration:
         return
     cursor = target.cursor
@@ -273,6 +275,8 @@ class WolfCombat(LapplandCombat):
                 timer = RecoveryTimer(_raw_f32(self.aura["triggerInterval"]))
                 timer.remaining = 0
                 self.marks[e.id] = timer
+                if hasattr(self.battle,"control_target"):
+                    self.battle.control_target(e)
             elif not touching:
                 self.marks.pop(e.id,None)
 

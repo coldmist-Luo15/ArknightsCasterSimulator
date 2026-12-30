@@ -1,4 +1,4 @@
-"""Nymph's nightmare projectile, S3 assault and Lost Soul on shared receivers."""
+"""Nymph S1–S3 and Lost Soul on shared receivers."""
 from .attack_range import circle_in_range, range_cells
 from .animated_attack_clock import RangedAttackClock, projectile_timing
 from .caster_cast import run_committed_cast
@@ -36,6 +36,9 @@ class NymphCombat:
                 raise ValueError("妮芙二技能的退场清弹配置变化")
             delay,={c["fields"]["_delayAfterReached"] for p in variants for c in p["components"] if c["script"]=="AdvancedMovement"}
             self.blast_delay=fixed_wait_frames(delay/battle.dt)-1
+        elif self.slot==1:
+            self.skill,=(c["fields"] for c in self.ev["character"]["components"]
+                         if c["path"]=="Modes/S1/Body/Attack" and c["script"]=="RangedAttack")
         else:
             self.skill,=(c["fields"] for c in self.ev["character"]["components"] if c["path"]=="Modes/S3/Body/Attack" and c["script"]=="RangedAttackWithExtraActions")
             self.scales=s3_damage_scales(self.skill,self.board)
@@ -66,7 +69,7 @@ class NymphCombat:
         self.closed=False
 
     def active(self):
-        return self.slot==3 and not self.closed and self.mode is not None and self.mode<self.b.frame<self.restore
+        return self.slot!=2 and not self.closed and self.mode is not None and self.mode<self.b.frame<self.restore
 
     def atk(self):
         return self.b.attack(self.a,self.talent["atk"]*self.stacks+(self.board["atk"] if self.active() else 0))
@@ -85,6 +88,17 @@ class NymphCombat:
         dark=s.burst=="DARK"
         factor=self.factor if s.burst else ONE
         atk=cached if self.closed else self.atk()
+        if skill and self.slot==1:
+            if dark:
+                s.apply_elemental_hp(self.b.frame,mul(atk,_raw_f32(self.board["attack@extra_ep_damage_scale"])),
+                                     source="nymph_s1",output_scale_q32=factor)
+                elements._settle(e,s)
+            if e.alive:
+                damage=self.b.arts(self.a,e,atk,output_raw=factor,kind="nymph_s1_hit")
+                s.hp=e.hp
+                s.apply_buildup(self.b.frame,"DARK",mul(damage,_raw_f32(self.board["attack@ep_damage_ratio"])))
+                elements._settle(e,s)
+            return
         scale=self.scales[1 if dark else 0] if skill else ONE
         self.b.arts(self.a,e,atk,scale_raw=scale,output_raw=factor,kind="nymph_s3_hit" if skill else "nymph_ordinary_hit")
         if dark and skill and e.alive:
@@ -135,9 +149,11 @@ class NymphCombat:
             self.gauge.state.points-=self.gauge.state.cost
             self.commit=None
         if self.restore==f:
-            self.mode=self.restore=self.pending=None
-            self.timer.reset()
-            self.poll=f if self.slot==2 else f+1
+            self.mode=self.restore=None
+            if self.slot!=1:
+                self.pending=None
+                self.timer.reset()
+                self.poll=f if self.slot==2 else f+1
         if not self.closed:
             rate=self.b.sp_rate(self.a)
             if self.y and any(s.burst and key in self.b.live and circle_in_range(self.b.live[key].row,
@@ -162,7 +178,8 @@ class NymphCombat:
             period=self.timer.period(speed)
             self.poll=self.timer.reschedule(f,self.poll,period)
         if not self.closed and f==self.poll:
-            rows=self.b.targets(self.a,self.cells[active])[:int(self.board["attack@max_target"]) if active else 1]
+            n=int(self.board["attack@max_target"]) if active and self.slot==3 else 1
+            rows=[] if hasattr(self.b,"stunned") and self.b.stunned(self.a) else self.b.targets(self.a,self.cells[active])[:n]
             if not rows:
                 self.timer.reset()
                 self.poll+=3
@@ -175,7 +192,7 @@ class NymphCombat:
                     self.face="Back" if dy>0 else "Front"
                 duty=self.skill if active else self.normal
                 shot=ranged_shot_release(self.b.tables,self.ev,duty,attack_frame=f,attack_interval=period/ONE,
-                    facing=self.face,mode_path="Modes/S3" if active else None)
+                    facing=self.face,mode_path=f"Modes/S{self.slot}" if active else None)
                 self.pending=(shot,rows,active,duty)
                 timing=projectile_timing(shot,period,self.timer.step)
                 self.timer.start(f,timing)
@@ -222,7 +239,7 @@ class NymphCombat:
                 if (e.id,rule) not in self.notes:
                     self.b.log("rule_applied",rule=rule,target=e.id)
                     self.notes.add((e.id,rule))
-            row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=0,airborne=e.airborne,receiver_mount_rule=note)
+            row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=getattr(e,"tile_z",0),airborne=e.airborne,receiver_mount_rule=note)
             origin,mount=stationary_cast_mounts(self.b.tables,self.a.uid,shot["clock"],self.a.place,row,self.face,caster_face_sign=self.sign)
             self.shots.append((e,origin,(mount[0]-e.col,mount[1]-e.row,mount[2]),self.speeds[duty["_projectileKey"]],active,self.atk()))
 
@@ -237,14 +254,14 @@ class NymphCombat:
                 self.face="Back" if e.row>self.a.row else "Front"
         state="skill" if self.mode is not None else "born" if f<self.born else "attack" if self.pending else "idle"
         cast=resolve_cast_start(self.b.tables,self.ev,frame=f,phase="after_tick",facing=self.face,
-            direction=self.a.direction,owner_state=state,sp=self.gauge.state.points,triggerable=self.slot==3 or bool(selected))
+            direction=self.a.direction,owner_state=state,sp=self.gauge.state.points,triggerable=self.slot!=2 or bool(selected))
         if cast["cast_frame"] is None:
             self.b.log("skill_rejected",operator_id=self.a.uid,reason=cast["status"])
             return
         at=cast["cast_frame"]
         self.b.skill_started(self.a,at)
         bonus=self.talent.get("attack_speed",0) if self.stacks>=self.talent.get("stack_cnt_check",float("inf")) else 0
-        interval=self.timer.period(self.b.attack_speed(self.a,bonus))/ONE if self.slot==2 else None
+        interval=self.timer.period(self.b.attack_speed(self.a,bonus))/ONE if self.slot!=3 else None
         native=run_committed_cast(self.b.tables,self.ev,horizon=0,facing=self.face,direction=self.a.direction,
                                   effective_attack_interval=interval,watched_buff_survives=True)["natural_end"]
         if at==f:
@@ -254,14 +271,15 @@ class NymphCombat:
         self.unblock=at+native["first_recovery_tick"]
         self.mode=cast["spell_frame"]
         self.restore=at+native["end"]+1
-        self.pending=None
-        self.timer.reset()
+        if self.slot!=1:
+            self.pending=None
+            self.timer.reset()
         if self.slot==2:
-            row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=0,airborne=e.airborne)
+            row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=getattr(e,"tile_z",0),airborne=e.airborne)
             self.release_s2=(self.mode,e,row,cast['ability_clock'],self.face,self.sign)
             self.poll=self.restore
             self.b.log('nymph_s2_lock',operator_id=self.a.uid,target=e.id)
-        else:
+        elif self.slot==3:
             self.poll=self.mode+1
         self.b.log("skill_pressed",operator_id=self.a.uid,skill=self.slot,mode_frame=self.mode,expire_frame=self.restore)
 

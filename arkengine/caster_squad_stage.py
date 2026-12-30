@@ -154,7 +154,7 @@ class CompanionCasters:
         shot["remaining"] = single(remaining-self.dt)
         return tuple(single(a+single((d-a)*ratio)) for a,d in zip(pos,dest)), False
 
-    def magic(self, frame, uid, key, attack, kind, *, penetration=0, damage_type="arts", source_card=None, **data):
+    def magic(self, frame, uid, key, attack, kind, *, penetration=0, damage_type="arts", source_card=None, output_scale_q32=ONE, **data):
         if not self.alive(key) or key in self.world.sleeping or self.invincible(key, frame):
             return
         state = self.states[key]
@@ -162,7 +162,8 @@ class CompanionCasters:
             penetration += self.shared_board.penetration(uid)
         resistance = _raw_f32(self.world.stats[key]["res"])+state.res_add
         hit = state.receive_ordinary(frame, source=uid, damage_type=damage_type, attack_q32=attack,
-                                     mitigation_q32=resistance, fixed_res_penetration_q32=penetration, source_card=source_card)
+                                     mitigation_q32=resistance, fixed_res_penetration_q32=penetration, source_card=source_card,
+                                     output_scale_q32=output_scale_q32)
         effective = max(0, state.effective_resistance(resistance)-penetration)
         self.log(kind, frame, source=uid, target=key, attack_q32=attack, damage_type=damage_type,
                  damage_q32=hit["damage_q32"], hp_after_q32=state.hp,
@@ -209,11 +210,11 @@ class CompanionCasters:
                 if isinstance(actor, SquadActor):
                     actor.coroutines()
             for h in self.shared_board.detached[:]:
-                if hasattr(h, "blasts"):
+                if hasattr(h, "units") and hasattr(h, "blasts"):
                     h.coroutines()
                 else:
                     h.objects()
-                if not h.shots and not getattr(h,"blasts",None):
+                if not any(getattr(h,k,None) for k in ("shots","blasts","flights","normal_funnel")):
                     self.shared_board.detached.remove(h)
 
     def before_incoming(self, frame):

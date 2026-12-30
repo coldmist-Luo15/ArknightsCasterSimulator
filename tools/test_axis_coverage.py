@@ -41,6 +41,8 @@ def stage_request(members, end, stage=STAGE):
         q["squad"].append(dict(operator_id=uid, skill=n, module=p["module"]))
         row, col, direction = position
         when = dict(start=0, delay=1, all=[dict(type="deployable", actor=uid, row=row, col=col)])
+        if len(q["squad"]) > 1:
+            when["all"].append(dict(type="deployed_once", actor=q["squad"][-2]["operator_id"]))
         q["actions"].append(
             dict(
                 kind="deploy",
@@ -132,6 +134,21 @@ class CoverageTests(unittest.TestCase):
                 self.assertEqual([e["frame"] for e in events if e["kind"] == "skill_pressed"], [frame])
                 self.assertTrue(any(e["kind"] == kind and e["damage_q32"] > 0 for e in events))
                 self.assertFalse(any(e["kind"].endswith("_rejected") for e in events))
+
+    def test_simultaneous_deployable_does_not_spend_one_budget_twice(self):
+        q = stage_request(
+            [
+                ("logos", 3, False, (7, 11, "DOWN"), "uniequip_002_logos"),
+                ("nymph", 2, False, (6, 7, "RIGHT"), None),
+            ],
+            940,
+        )
+        # Remove the drafted predecessor. These two cards cost the same at full potential.
+        q["actions"][1]["when"]["all"].pop()
+        report = run_caster_stage(load_tables("V079"), q)
+        self.assertEqual([e["frame"] for e in report["events"] if e["kind"] == "deployed"], [271, 842])
+        self.assertFalse(any(e["kind"] == "deploy_rejected" for e in report["events"]))
+        self.assertEqual([d["frame"] for d in report["axis_decisions"]], [271, 842])
 
     def test_two_casters_keep_their_own_sp_and_targets(self):
         q = stage_request(

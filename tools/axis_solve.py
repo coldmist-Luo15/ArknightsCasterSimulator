@@ -367,11 +367,12 @@ class Search:
         swaps = [v for v in options if v[0] == "swap"]
         unscheduled = [v for v in options if v[0].startswith("restore_skill_")]
         locks = [v for v in options if v[0].startswith("lock_skill_")]
+        remote = [v for v in options if v[0].startswith("global_contact_")]
         cycles = [v for v in options if v[0].startswith("cycle_")]
         options = [
             v
             for v in options
-            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "cycle_"))
+            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "cycle_", "global_contact_"))
         ]
         if cycles:
             meta["idle_cycles"] = [dict(name=n, hypothesis=h) for n, _, h in cycles]
@@ -381,6 +382,7 @@ class Search:
             meta["exchange_positions"] = True
         suggested = chain(
             stuns[:1],
+            remote[:1],
             returns[:2],
             unscheduled[:1],
             branches[:1],
@@ -396,6 +398,7 @@ class Search:
             tours[1:],
             branches[1:],
             locks[1:2],
+            remote[1:],
             unscheduled[1:],
             cycles[1:],
             safer[1:2],

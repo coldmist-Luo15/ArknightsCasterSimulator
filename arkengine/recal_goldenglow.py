@@ -87,7 +87,9 @@ class GoldenglowCombat:
     def search(self):
         b = self.battle
         global_cast = self.active and self.slot==3
-        if global_cast and hasattr(b,"targetable"):
+        if global_cast and hasattr(b,"global_targets"):
+            target=next(iter(b.global_targets(self.actor)),None)
+        elif global_cast and hasattr(b,"targetable"):
             candidates = [e for e in b.live.values() if b.targetable(self.actor,e)]
             target = min(candidates, key=lambda e:e.priority(), default=None)
         else:
