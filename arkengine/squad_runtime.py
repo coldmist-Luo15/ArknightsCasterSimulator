@@ -17,11 +17,13 @@ from .recal_lappland import LapplandCombat
 from .recal_logos import LOGOS, LogosCombat
 from .recal_nymph import NymphCombat
 from .recal_wolves import WolfCombat
+from .squad_ebenholz import EBENHOLZ, SquadEbenholz
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    (EBENHOLZ, 3): SquadEbenholz,
     (DURIN, None): DurinCombat,
     (GALLUS, None): ArclightGallus,
     **{(NYMPH, n): NymphCombat for n in (1, 2, 3)},
@@ -411,7 +413,9 @@ class SquadBoard:
             return 0
         return _raw_f32(host.handler.penetration_at(self.allies[uid]))
 
-    def arts(self, actor, target, attack_raw, pen_raw=0, scale_raw=ONE, kind="arts_hit", output_raw=ONE):
+    def arts(
+        self, actor, target, attack_raw, pen_raw=0, scale_raw=ONE, kind="arts_hit", output_raw=ONE, **data
+    ):
         if not target.alive:
             return 0
         hit = self.b.magic(
@@ -422,10 +426,15 @@ class SquadBoard:
             kind,
             penetration=pen_raw,
             output_scale_q32=output_raw,
+            **data,
             source_card=actor.card,
             operator_id=actor.uid,
         )
-        if hit and actor.uid == LOGOS and (actor.card["module_info"] or {}).get("typeIcon") == "ccr-d":
+        if (
+            hit
+            and (actor.card["module_info"] or {}).get("typeIcon") in ("ccr-d", "msc-d")
+            and actor.uid in (LOGOS, EBENHOLZ)
+        ):
             state = self.b.states[target.id]
             start = len(state.events)
             state.apply_module_arts(self.frame, actor.card, hit["damage_q32"])

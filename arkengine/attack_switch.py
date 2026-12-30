@@ -156,10 +156,10 @@ def ordinary_attack_setup(tables, card, cycle, timing):
                 charge_limits=charge_limits(tables, card), module_speed_trigger=storage_speed_trigger(tables, card))
 
 
-def attack_switches(tables, card, cycle, timing, sp, *, include_ordinary=False):
+def attack_switches(tables, card, cycle, timing, sp, *, include_ordinary=False, live_input=False):
     buttons = [b for b in sp.get("buttons", []) if b["outcome"] in ("activated", "stopped")
                and not (b.get("mode_canceled_before_effect") or b.get("no_mode_effect"))]
-    if not buttons:
+    if not buttons and not live_input:
         if not include_ordinary or card.get("skill_id") != "skchr_ebnhlz_3" or not cycle.get("profile"):
             return None
         return ordinary_attack_setup(tables, card, cycle, timing)

@@ -39,7 +39,7 @@ def _life_cases(damage):
 
 def _attack_frames(switch, changes, range_events, unknown, levels, bounds, on_release,
                    first_frame, first_cast, end, step, priority, device_hit=None, walking_target=None, lin_impacts=None,
-                   projectile_tick=None, *, initial_storage=(0,0), storage_speed_state=None, initial_inside=(), live=None):
+                   projectile_tick=None, *, initial_storage=(0,0), storage_speed_state=None, initial_inside=(), live=None, input_state=None):
     normal,extra=initial_storage
     mode = "Default"
     deterministic_skill_start = None
@@ -139,15 +139,33 @@ def _attack_frames(switch, changes, range_events, unknown, levels, bounds, on_re
              **({"target_priority": ranked} if ranked else {}))
         return None
 
+    live_input = input_state is not None
+    # Persist the explicit attack state. Python generators cannot be saved in a battle snapshot.
+    resume_at = first_frame
+    resume_phase = "tick"
+    if input_state:
+        (resume_at, resume_phase, normal, extra, mode, deterministic_skill_start, speed_buff,
+         timer, cast, cooldown, finished_through) = input_state["attack"]
+
     def phases():
-        for tick in range(first_frame, end + 1):
-            yield tick, "tick"
-            for phase in ("unity_fixed_resume", "after_tick"):
-                if (tick,phase) in changes:
-                    yield tick, phase
+        for tick in range(resume_at, end + 1):
+            if tick != resume_at or resume_phase == "tick":
+                yield tick, "tick"
+            if (tick,"unity_fixed_resume") in changes and (tick != resume_at or resume_phase != "after_tick"):
+                yield tick, "unity_fixed_resume"
+            if (tick,"after_tick") in changes or live_input:
+                yield tick, "after_tick"
 
     for frame, phase in phases():
-        yield frame, events
+        if live_input:
+            # Pause before input. A manual stop can still be delivered after the object tick.
+            input_state["attack"] = (frame, phase, normal, extra, mode, deterministic_skill_start,
+                                     speed_buff, timer, cast, cooldown, finished_through)
+            yield frame, events, phase
+            if phase=="after_tick" and (frame,phase) not in changes:
+                continue
+        else:
+            yield frame, events
         late = phase != "tick"
         completed = frame if late else frame - 1
         stop = finish_tick(completed)

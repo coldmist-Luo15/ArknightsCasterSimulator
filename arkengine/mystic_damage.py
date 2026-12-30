@@ -186,7 +186,7 @@ def delta_projectile_flight(tables,card,hit,end):
 def delta_projectile_impact(tables,card,receiver,frame,hit,base_resistance):
     """Use live source attack and the projectile's original damage packet."""
     from .damage import HP_EPSILON
-    from .volley_damage import _raw_f32, _talent_distances
+    from .volley_damage import _raw_f32
     profile=delta_projectile_profile(tables,card,hit)
     launch_mode=hit.get("launch_mode",hit["mode"])
     packet=profile if launch_mode==hit["mode"] else delta_projectile_profile(tables,card,dict(hit,mode=launch_mode))
@@ -201,6 +201,16 @@ def delta_projectile_impact(tables,card,receiver,frame,hit,base_resistance):
     def deal(scale,source):
         receiver.hit_with_module_arts(frame,card,attack_q32=mul(atk,_raw_f32(scale)),
             effective_arts_resistance_q32=base_resistance+receiver.res_add,source=source)
+    def extra(scale):
+        receiver.apply_elemental_hp(frame,mul(atk,_raw_f32(scale)),source="ebnhlz_e_004[t_2_ele]")
+    resolve_delta_packets(receiver, profile, packet, hit, deal, extra)
+
+
+def resolve_delta_packets(receiver, profile, packet, hit, deal, extra):
+    """Dispatch the same launch scale, isolation check and elemental packet on either receiver."""
+    from .damage import HP_EPSILON
+    from .volley_damage import _talent_distances
+    target,others=hit["target_center"],hit["other_living_centers"]
     # The attachment array is applied in ascending index before this projectile's normal hit.
     if not any(_talent_distances(target,p,profile["talent_radius"])[1] for p in others):
         deal(profile["isolated_scale"],"ebnhlz_t_2")
@@ -208,7 +218,7 @@ def delta_projectile_impact(tables,card,receiver,frame,hit,base_resistance):
         return
     elemental=profile["hit_talent"]["necrosis_scale"]
     if receiver.burst=="DARK" and elemental:
-        receiver.apply_elemental_hp(frame,mul(atk,_raw_f32(elemental)),source="ebnhlz_e_004[t_2_ele]")
+        extra(elemental)
     if receiver.hp>HP_EPSILON:
         kind=hit["projectile"]
         deal(packet[kind+"_scale"],packet[kind+"_projectile"])

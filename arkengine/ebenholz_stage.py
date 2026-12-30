@@ -226,9 +226,15 @@ class EbenholzBattle:
                 start=len(state.events)
                 state.tick(frame)
                 self.element_events(key,state,frame,start)
+        self.move_shots(frame)
+
+    def flight_lost(self,key,frame):
+        return key in self.deaths or key in self.exits
+
+    def move_shots(self,frame):
         for shot in tuple(self.shots):
             key=shot["target"]
-            if key in self.deaths or key in self.exits:
+            if self.flight_lost(key,frame):
                 self.shots.remove(shot)
                 continue
             move=ordinary_trace_step(shot["position"],self.receiver_mount(key,frame),effective_dt=self.dt,
@@ -314,14 +320,19 @@ def _attack_schedule(world,buttons):
     for frame in switch["natural_returns_to_default"]:
         phase="unity_fixed_resume" if frame in switch.get("natural_after_fixed",()) else "tick"
         changes[frame,phase]=("Default","natural_end")
+    _prepare_projectiles(world,profile,switch)
+    hit_modes={frame+1:dest for (frame,_),(dest,_) in sorted(changes.items(),
+        key=lambda item:(item[0][0],("tick","unity_fixed_resume","after_tick").index(item[0][1])))}
+    return profile,switch,changes,hit_modes,skill_events
+
+
+def _prepare_projectiles(world,profile,switch):
+    tables=world.tables
     world.layouts={m:_release_layout(tables,profile,m) for m in switch["modes"]}
     keys={layout[k][0] for layout in world.layouts.values() for k in ("main","stored","extra")}
     specs={k:next(iter(v.values())) for k,v in projectile_profiles(tables,sorted(keys)).items()}
     world.speeds={k:v["movement"]["_speed"] for k,v in specs.items()}
     world.lifetimes={k:v["lifecycle"]["_lifeTime"] for k,v in specs.items()}
-    hit_modes={frame+1:dest for (frame,_),(dest,_) in sorted(changes.items(),
-        key=lambda item:(item[0][0],("tick","unity_fixed_resume","after_tick").index(item[0][1])))}
-    return profile,switch,changes,hit_modes,skill_events
 
 
 class AlliedEbenholz:
