@@ -27,6 +27,22 @@ from .trace_motion import ordinary_trace_step,paracurve_horizontal_step
 from .volley_damage import _raw_f32
 
 
+def execution_profile(ev):
+    """Read the S1 aura gate and its independent secondary projectile from the skill."""
+    parts=ev["character"]["components"]
+    halo,=(r["fields"] for r in parts if r["path"]=="Modes/S1/Body/GeneralAbilities/Ability0" and r["script"]=="AuraAbility")
+    mark,=halo["_buffs"]
+    actions=ev["templates"][mark["templateKey"]]["eventToActions"]["ON_BUFF_TRIGGER"]
+    emitter=actions[-1]
+    if (not halo["_removeBuffWhenTargetLeave"] or mark["waitFirstTriggerInterval"] or
+            emitter["_startPointTarget"]!="BUFF_OWNER" or emitter["_mountPoint"]!="HIT" or
+            not emitter["_actions"][0]["_triggerOnCalculateDamage"]):
+        raise ValueError("殁亡的范围附着或派生伤害配置已变化")
+    secondary=next(r["fields"]["_speed"] for r in ev["projectiles"]["projectile_chr_logos_s1_2"]["logic"]["components"]
+                   if r["script"]=="ParacurveMovement")
+    return mark,secondary
+
+
 def run_logos_mode_stage(tables,request):
     return run_with_phalanx_waves(_simulate,tables,request)
 
@@ -100,16 +116,7 @@ def _simulate(tables,request,releases):
     control="clear"
     pending=None
     if slot==1:
-        halo,=(r["fields"] for r in parts if r["path"]=="Modes/S1/Body/GeneralAbilities/Ability0" and r["script"]=="AuraAbility")
-        mark,=halo["_buffs"]
-        actions=ev["templates"][mark["templateKey"]]["eventToActions"]["ON_BUFF_TRIGGER"]
-        emitter=actions[-1]
-        if (not halo["_removeBuffWhenTargetLeave"] or mark["waitFirstTriggerInterval"] or
-                emitter["_startPointTarget"]!="BUFF_OWNER" or emitter["_mountPoint"]!="HIT" or
-                not emitter["_actions"][0]["_triggerOnCalculateDamage"]):
-            raise ValueError("殁亡的范围附着或派生伤害配置已变化")
-        secondary=next(r["fields"]["_speed"] for r in ev["projectiles"]["projectile_chr_logos_s1_2"]["logic"]["components"]
-                       if r["script"]=="ParacurveMovement")
+        mark,secondary=execution_profile(ev)
     else:
         timing=run_committed_cast(tables,ev,horizon=0,facing=face,direction=deploy["direction"])["natural_end"]
         end_ability,=(r["fields"] for r in parts if r["script"]=="EliminateProjectileAbility")

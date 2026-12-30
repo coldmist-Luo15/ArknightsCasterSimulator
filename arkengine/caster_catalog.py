@@ -189,7 +189,7 @@ def supports_combat_loadout(card):
     unmodded_slots={"char_180_amgoat":(2,3),"char_4204_mantra":(2,),"char_4133_logos":(1,2,3), "char_4146_nymph":(2,3),
                     "char_1046_sbell2":(1,2,3),"char_4229_aphris":(2,3),"char_4226_veen":(2,3),"char_466_qanik":(2,),
                     "char_4080_lin":(1,2,3),"char_4046_ebnhlz":(3,)}
-    return card["operator_id"] in (GALLUS, MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA) or bool(card["module"]) or card["skill"] in unmodded_slots.get(card["operator_id"],())
+    return card["operator_id"] in (GALLUS, "char_501_durin", MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA) or bool(card["module"]) or card["skill"] in unmodded_slots.get(card["operator_id"],())
 
 
 def require_available_skill(operator_id, slot):
@@ -259,7 +259,11 @@ def shared_barrier_panel(tables,config):
 
 def stage_loadout(tables,pick):
     """Expand a caster shortcut into the same squad record used by the opening and stage replays."""
-    if pick.get("operator_id") in (MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA, "char_180_amgoat", "char_4229_aphris") and "operator" not in pick:
+    # A short ID and a localized name must resolve the same default ranks.
+    if "operator" not in pick and pick.get("operator_id") in target_casters(tables):
+        require_available_skill(pick["operator_id"],pick.get("skill"))
+        if all(k in pick for k in ("elite","level","potential","module","module_level","skill","skill_level")):
+            return pick
         pick = dict(pick)
         pick["operator"] = pick.pop("operator_id")
     if "operator" not in pick:

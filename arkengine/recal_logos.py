@@ -11,7 +11,7 @@ from .caster_prefabs import caster_prefab_evidence
 from .caster_runtime import default_attack
 from .caster_start import resolve_cast_start
 from .elemental_casters import _board
-from .elemental_projectiles import stationary_cast_mounts
+from .elemental_projectiles import stable_enemy_mount, stationary_cast_mounts
 from .enemy_elements import EnemyElements
 from .fixed import ONE, mul
 from .logos_lock import LOGOS, lock_definition, talent_launch
@@ -112,15 +112,17 @@ class _Shot:
     speed: float
     talent: bool
     cached: int
+    fixed: int | None = None
 
 
 class LogosCombat:
     def __init__(self, battle, actor):
         self.b, self.actor, self.card = battle, actor, actor.card
-        if actor.uid != LOGOS or self.card["skill"] not in (2, 3):
-            raise ValueError("全息逻各斯入口支持二、三技能")
+        self.slot = self.card["skill"]
+        if actor.uid != LOGOS or self.slot not in (1, 2, 3):
+            raise ValueError("逻各斯技能编号不符")
         self.lock = lock_definition(battle.tables, self.card) if self.card["skill"] == 2 else None
-        self.ev = self.lock.evidence if self.lock else caster_prefab_evidence(battle.tables, LOGOS, 3,
+        self.ev = self.lock.evidence if self.lock else caster_prefab_evidence(battle.tables, LOGOS, self.slot,
             skill_level=self.card["skill_level"], module_id=self.card["module"], module_level=self.card["module_level"])
         self.board = {r["key"]: r["value"] for r in self.ev["skill_blackboard"]}
         self.talent = _board(self.card, 0, "11_root") or _board(self.card, 0, "1")
@@ -136,11 +138,17 @@ class LogosCombat:
             self.in_attack = False
             self.focus = RecoveryTimer(self.lock.focus_poll_q32)
         else:
-            self.skill, = (c["fields"] for c in parts if c["path"] == "Modes/S3/Body/Attack" and c["script"] == "RangedAttack")
-            replace, = (c["fields"] for c in parts if c["path"] == "Modes/S3" and c["script"] == "SimpleUnitAnimatorHooker")
+            self.skill, = (c["fields"] for c in parts if c["path"] == f"Modes/S{self.slot}/Body/Attack" and c["script"] == "RangedAttack")
+            replace, = (c["fields"] for c in parts if c["path"] == f"Modes/S{self.slot}" and c["script"] == "SimpleUnitAnimatorHooker")
             self.skill_anim = next(r["toAnimKey"] for r in replace["_replaceAnimPairs"] if r["fromAnimKey"] == "Attack")
             keys.append(self.skill["_projectileKey"])
-            end, = (r["fields"] for r in parts if r["script"] == "EliminateProjectileAbility")
+            if self.slot == 1:
+                from .logos_modes import execution_profile
+                mark,self.secondary=execution_profile(self.ev)
+                self.interval=_raw_f32(mark["triggerInterval"])
+                self.aura={}
+            else:
+                end, = (r["fields"] for r in parts if r["script"] == "EliminateProjectileAbility")
         self.movers = {}
         for key in keys:
             components = self.ev["projectiles"][key]["logic"]["components"]
@@ -155,9 +163,9 @@ class LogosCombat:
         self.base_cells = range_cells(self.card["base_range"], actor.place, battle.rows, battle.cols)
         self.skill_cells = self.base_cells if self.lock else range_cells(self.card["skill_range"], actor.place, battle.rows, battle.cols)
         self.gauge, _ = deploy_skill(battle.tables, self.card, actor.deployed_frame)
-        self.timing = run_committed_cast(battle.tables, self.ev, horizon=0, facing=self.face,
+        self.timing = None if self.slot == 1 else run_committed_cast(battle.tables, self.ev, horizon=0, facing=self.face,
                                          direction=actor.direction)["natural_end"]
-        if not self.lock:
+        if self.slot == 3:
             clip, _ = _selected_clip(battle.tables, self.ev, end["_animKey"], self.face)
             self.clear_delay, _ = attack_key_clock(battle.tables, self.ev, self.face, end["_animKey"], clip["duration"])
             self.restore_delay = fixed_wait_frames(single(clip["duration"] / battle.dt))
@@ -182,7 +190,7 @@ class LogosCombat:
                 self.noted.add((target.key, rule))
                 self._log("rule_applied", target=target.id, rule=rule)
         return dict(id=target.id, prefab=target.prefab, airborne=target.airborne, row=target.row, col=target.col,
-                    tile_z=0, receiver_mount_rule=note)
+                    tile_z=getattr(target,"tile_z",0), receiver_mount_rule=note)
 
     def _attack(self):
         return self.b.attack(self.actor, self.board.get("atk", 0) if self.active else 0)
@@ -219,7 +227,7 @@ class LogosCombat:
             self.poll = frame + 3
             self.attack_clock.reset()
             return
-        targets = targets[:int(self.board["attack@max_target"]) if self.active else 1]
+        targets = targets[:int(self.board.get("attack@max_target",1)) if self.active else 1]
         if targets[0].col != self.actor.col:
             self.sign = 1 if targets[0].col > self.actor.col else -1
         action = self.skill_anim if self.active else ("Attack", "Attack_2")[self.index % 2]
@@ -286,10 +294,10 @@ class LogosCombat:
             shot.position, hit = step.position, step.reached
         if not hit:
             return True
-        attack = shot.cached if self.closed else self._attack()
+        attack = shot.fixed if shot.fixed is not None else shot.cached if self.closed else self._attack()
         self.b.arts(self.actor, t, attack, pen_raw=self.pen,
                     scale_raw=_raw_f32(self.talent["atk_scale"]) if shot.talent else ONE,
-                    kind="logos_talent_hit" if shot.talent else "logos_ordinary_hit")
+                    kind="execution_projectile_hit" if shot.fixed is not None else "logos_talent_hit" if shot.talent else "logos_ordinary_hit")
         if shot.talent and t.alive:
             if "element_atk_scale" in self.talent:
                 self.b.logos.talent_element(self.actor, t, mul(attack, _raw_f32(self.talent["element_atk_scale"])))
@@ -306,6 +314,37 @@ class LogosCombat:
         modifier, = self.b.tables.read("buff_table.json")["sluggish"]["attributes"]["attributeModifiers"]
         return abs(modifier["value"])
 
+    def _execute(self):
+        inside = self.b.aura_targets(self.skill_cells)
+        ids = {t.id for t in inside}
+        for key in self.aura.keys() - ids:
+            del self.aura[key]
+        limit = mul(self._attack(), _raw_f32(self.board["attack@kill_atk_scale"]))
+        for t in inside:
+            if t.id not in self.aura:
+                timer = self.aura[t.id] = RecoveryTimer(self.interval)
+                timer.remaining=0
+                continue
+            timer=self.aura[t.id]
+            if not timer or not timer.advance(self.gauge.step) or not t.alive or t.hp >= limit:
+                continue
+            saved=t.hp
+            if not self.b.execute(self.actor,t,_raw_f32(self.board["attack@kill_damage"])):
+                continue
+            self.aura[t.id]=None
+            if t.alive:
+                continue
+            self._talent()
+            peers=[other.id for other in inside if other.alive and not other.hidden]
+            if peers:
+                key,=self.b.rng.select_targets(peers,1)
+                other=self.b.targets_by_key[key]
+                start=stable_enemy_mount(self.b.tables,self._enemy(t))
+                hit=stable_enemy_mount(self.b.tables,self._enemy(other))
+                offset=hit[0]-other.col,hit[1]-other.row,hit[2]
+                self.shots.append(_Shot(other,start[:2],offset,self.b.frame+1,True,self.secondary,False,saved,saved))
+                self._log("execution_projectile",from_target=t.id,target=key)
+
     def objects(self):
         f = self.b.frame
         if not self.closed and f >= self.recover:
@@ -313,13 +352,17 @@ class LogosCombat:
         if f == self.commit:
             self.gauge.state.points -= self.gauge.state.cost
         if f == self.mode:
-            self.active, self.field = True, self.lock is None
+            self.active, self.field = True, self.slot==3
+            if self.slot==1:
+                self._log("logos_auto_skill_start",skill=1)
             if self.lock:
                 self.focus = RecoveryTimer(self.lock.focus_poll_q32)
             self.poll = f + 1
         self.shots = [shot for shot in self.shots if self._advance(shot)]
         if self.closed:
             return
+        if self.active and self.slot==1:
+            self._execute()
         if f == self.end:
             self.active = False
             self.pending = self.poll = None
@@ -331,13 +374,25 @@ class LogosCombat:
                 self.clear = f + 1 + self.clear_delay
                 self.restore = f + 1 + self.restore_delay
         if f == self.clear:
-            before = self.b.hostile.flights
-            cleared = [shot for shot in before if self.contains(shot[4])]
-            self.b.hostile.flights = [shot for shot in before if not self.contains(shot[4])]
-            self._log("projectile_elimination", cleared=[shot[1].id for shot in cleared])
+            if hasattr(self.b,"eliminate"):
+                cleared = self.b.eliminate(self.contains)
+            else:
+                before = self.b.hostile.flights
+                cleared = [shot[1].id for shot in before if self.contains(shot[4])]
+                self.b.hostile.flights = [shot for shot in before if not self.contains(shot[4])]
+            self._log("projectile_elimination", cleared=cleared)
             self.field = False
         if f == self.restore:
             self.poll = f + 1
+        if getattr(self.b,"stunned",None) and self.b.stunned(self.actor):
+            self.pending = None
+            if self.lock:
+                self.lock_due = None
+                self.in_attack = False
+                self._clear_lock()
+            if self.poll is not None and self.poll <= f:
+                self.poll = f+1
+            return
         if f == self.poll or self.attack_clock.ready(f, self.b.attack_speed(self.actor)):
             self._search()
         if self.active and self.lock and f > self.mode and self.focus.advance(int(self.b.dt * ONE)) and not self.in_attack:
@@ -353,20 +408,27 @@ class LogosCombat:
                 self.b.arts(self.actor, target, self._attack(), pen_raw=self.pen,
                             scale_raw=self.lock.base_scale + self.stacks * self.lock.scale_step, kind="logos_lock_hit")
                 self.stacks = min(self.stacks + 1, int(self.board["attack@max_stack_cnt"]))
+                if hasattr(self.b,"control_target") and target.alive:
+                    self.b.control_target(target)
                 if not target.alive:
                     self._clear_lock()
                 self._talent()
         if self.pending and self.b.frame == self.pending[0]:
             self._release()
-        if self.attack_clock.finish_in_coroutines(self.b.frame):
+        if self.attack_clock.finish_in_coroutines(self.b.frame) and not (getattr(self.b,"stunned",None) and self.b.stunned(self.actor)):
             self._search()
+        if self.slot==1 and self.mode is None and self.gauge.state.points>=self.gauge.state.cost:
+            self.press(automatic=True)
 
-    def press(self):
+    def press(self, *, automatic=False):
         f = self.b.frame
+        if self.slot==1 and not automatic:
+            self._log("skill_button_rejected", reason="auto_trigger")
+            return False
         if self.closed or f < self.born_end or self.end is not None and f <= self.end:
             self._log("skill_button_rejected", reason="inactive_or_busy")
             return False
-        cast = resolve_cast_start(self.b.tables, self.ev, frame=f, phase="after_tick", facing=self.face,
+        cast = resolve_cast_start(self.b.tables, self.ev, frame=f, phase="before_coroutines" if automatic else "after_tick", facing=self.face,
             direction=self.actor.direction, sp=self.gauge.state.points,
             owner_state="attack" if self.attack_clock.cast_end is not None else "idle")
         if cast["spell_frame"] is None:
@@ -376,6 +438,11 @@ class LogosCombat:
         self.b.skill_started(self.actor, self.commit)
         if self.commit == f:
             self.gauge.state.points = cast["sp_after"]
+        if automatic:
+            self.recover = float("inf")
+            self.poll = self.pending = None
+            self.attack_clock.reset()
+            return True
         self.end = (self.mode + fixed_wait_frames(single(single(self.lock.duration) / self.b.dt)) if self.lock
                     else self.commit + self.timing["end"] + 1)
         self.recover = self.commit + self.timing["first_recovery_tick"]

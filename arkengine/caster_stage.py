@@ -63,6 +63,18 @@ STAGE_SKILLS = {
     ("main_01-09","char_472_pasngr",3): ("passenger_s3_storm",run_passenger_stage),
 }
 
+# These stage handlers own one active caster. Match the same card registry in the
+# editor and planner, so adding a valid skill cannot leave a stale second allowlist.
+SOLO_STAGE_HANDLERS = {
+    "char_2013_cerber": (CeobeBattle, (1, 2)),
+    "char_4027_heyak": (HoolheyakBattle, (3,)),
+    "char_164_nightm": (NightmareBattle, (1, 2)),
+    NecrasBattle.uid: (NecrasBattle, (1, 2, 3)),
+    PassengerBattle.uid: (PassengerBattle, (2, 3)),
+    CarnelianBattle.uid: (CarnelianBattle, (1, 2, 3)),
+    HarmonieBattle.uid: (HarmonieBattle, (2,)),
+}
+
 ORDINARY_STAGE_SKILLS = {
     ("char_4046_ebnhlz",3):run_ebenholz_stage,
     **{("char_1040_blaze2",s):run_blaze_stage for s in (1,2,3)},
@@ -230,9 +242,7 @@ def run_caster_stage(tables,request):
     ifrit_support=operators=={"char_134_ifrit","char_180_amgoat"}
     continuous_solo=len(request["squad"])==1 and bool(operators.intersection(
         ("char_4204_mantra","char_134_ifrit","char_213_mostma","char_1038_whitw2","char_377_gdglow",GALLUS)))
-    live_classes={"char_2013_cerber":(CeobeBattle,(1,2)),"char_4027_heyak":(HoolheyakBattle,(3,)),"char_164_nightm":(NightmareBattle,(1,2)),
-                  NecrasBattle.uid:(NecrasBattle,(1,2,3)),PassengerBattle.uid:(PassengerBattle,(2,3)),
-                  CarnelianBattle.uid:(CarnelianBattle,(1,2,3)),HarmonieBattle.uid:(HarmonieBattle,(2,))}
+    live_classes = SOLO_STAGE_HANDLERS
     actors=[p for p in request["squad"] if p.get("operator_id",p.get("operator")) in live_classes or
             str(p.get("operator","")).strip().casefold() in ("刻俄柏","ceobe","霍尔海雅","ho'olheyak","夜魔","nightmare","死芒","necrass","异客","passenger","卡涅利安","carnelian","和弦","harmonie")]
     live_handler=None

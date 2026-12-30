@@ -65,6 +65,12 @@ class LogosLockTests(unittest.TestCase):
         self.assertEqual((1848,[1805]),(clear["frame"],[e["born"] for e in clear["cleared"]]))
         slow=[(e["frame"],e["factor"]) for e in result["events"] if e["kind"]=="hostile_projectile_speed"]
         self.assertEqual([(1806,.05)],slow)
+        live=deepcopy(s3)
+        live["actions"][1]["when"]=dict(start=930,delay=0,all=[dict(type="sp_ready",actor="char_4133_logos")])
+        actual=run_caster_stage(LogosWaveTables(),live)["events"]
+        self.assertEqual([(1848,[1805])],[(e["frame"],[p["born"] for p in e["cleared"]])
+                                           for e in actual if e["kind"]=="projectile_elimination"])
+        self.assertEqual([1884],[e["frame"] for e in actual if e["kind"]=="crossbow_hit"])
         disarmed=run_caster_stage(LogosWaveTables(),dict(s3,caster_control=[dict(frame=1835,state="disarm")]))
         self.assertEqual([1841,1884],[e["frame"] for e in disarmed["events"] if e["kind"]=="crossbow_hit"])
 

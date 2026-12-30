@@ -74,7 +74,9 @@ def stations(board, tasks, pick, model, *, survey_only=False):
     tables = load_tables(version(pick))
     card = load_profile(tables, pick)
     if not survey_only and not available(board.identity["stage_id"], card["operator_id"], card["skill"]):
-        raise ValueError(f"{card['name']} 的该技能不在本关自动组队的执行范围内")
+        from .axis_coverage import route
+        _, _, why = route(board.identity["stage_id"], card["operator_id"], card["skill"])
+        raise ValueError(f"{card['name']} 的该技能不在本关自动组队的执行范围内，{why}")
     profile = {k: card[k] for k in LOADOUT}
     if ("row" in pick) != ("col" in pick) or (
         "row" in pick and any(type(pick[k]) is not int for k in ("row", "col"))
@@ -340,8 +342,23 @@ def balance(form):
     )
 
 
+def deployment_orders(members):
+    """Exhaust small lineups. For large ones test each early or late insertion once."""
+    order = tuple(s for s, _, _ in members)
+    if len(order) <= 6:
+        yield from permutations(order)
+        return
+    yield order
+    for i, station in enumerate(order):
+        rest = order[:i] + order[i + 1:]
+        for j in range(len(order)):
+            # Moving either adjacent member creates the same swap.
+            if j not in (i, i-1):
+                yield rest[:j] + (station,) + rest[j:]
+
+
 def reorder(board, tasks, forms, chosen):
-    """对普通图可同场的每人一次部署做全排列。站位保持不变，重算费用和接触区间。"""
+    """站位保持不变。逐个部署顺序重算费用和接触区间。"""
     opts = board.level["options"]
     timer = NaturalCostClock(opts["costIncreaseTime"], load_tables("V079").fixed_timestep())
     profiles = lambda f: frozenset(tuple(s.pick.items()) for s, _, _ in f.members)
@@ -355,7 +372,7 @@ def reorder(board, tasks, forms, chosen):
         if key not in wanted or placements in seen:
             continue
         seen.add(placements)
-        for order in permutations(s for s, _, _ in form.members):
+        for order in deployment_orders(form.members):
             members = []
             total, at = 0, -1
             for s in order:
@@ -641,7 +658,7 @@ def draft(
     elif board.identity["mode"] != "NORMAL" or board.scene.recal:
         raise ValueError("空轴组队目前支持普通图和 H5-1，其他同场战斗请从完整请求开始")
     else:
-        max_operators = min(max_operators, len(MODERN))
+        max_operators = min(max_operators, 13, len(MODERN))
     if min_operators > max_operators:
         raise ValueError(f"当前关卡与同场执行器至多可排 {max_operators} 人")
     board.estimated_exposure = refine(board, load_tables("V079"))
@@ -778,8 +795,11 @@ def draft(
 
             fit_relays(plan, form, board, tasks)
         plans.append(plan)
+    from .axis_coverage import coverage
+
     return dict(
         format="arkskill.draft.v1",
+        coverage=coverage(sid),
         stage=board.identity,
         map_key=board.map_key,
         notes=list(dict.fromkeys(board.notes)),

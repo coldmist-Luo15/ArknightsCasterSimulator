@@ -1,12 +1,25 @@
 """Run shared caster handlers on the ordinary stage's actual board and input clock."""
 
+from collections.abc import Mapping
+from math import floor
+
 from .area_caster_skills import APHRIS
 from .attack_range import cached_box_contact
+from .caster_drone_chain_mystic import GG
 from .fixed import ONE, mul
 from .recal_aphris import AphrisCombat
+from .recal_goldenglow import GoldenglowCombat
+from .recal_logos import LOGOS, LogosCombat
 from .volley_damage import _raw_f32
 
-HANDLERS = {(APHRIS, 2): AphrisCombat, (APHRIS, 3): AphrisCombat}
+HANDLERS = {
+    (LOGOS, 1): LogosCombat,
+    (LOGOS, 2): LogosCombat,
+    (LOGOS, 3): LogosCombat,
+    (APHRIS, 2): AphrisCombat,
+    (APHRIS, 3): AphrisCombat,
+    **{(GG, n): GoldenglowCombat for n in (1, 2, 3)},
+}
 
 
 class Target:
@@ -16,6 +29,13 @@ class Target:
         self.b = battle
         self.id = key
         self.radius = battle.radii[key]
+        attrs = battle.world.stats[key]
+        self.key = attrs["enemy_key"]
+        self.level = attrs["level"]
+        self.prefab = attrs["prefab"]
+        self.res = attrs["res"]
+        self.airborne = attrs.get("airborne", False)
+        self.order = battle.world.births[key]["order"]
         self.slow_until = 0
         self.slow_ratio = 0
 
@@ -24,12 +44,53 @@ class Target:
         return self.b.alive(self.id) and self.id in self.b.world.active[self.b.frame]
 
     @property
+    def hp(self):
+        return self.b.states[self.id].hp
+
+    @property
+    def tile_z(self):
+        tile = self.b.world.tiles.get((floor(self.row + 0.5), floor(self.col + 0.5)))
+        return tile["position"]["z"] - tile["locate_height_offset"] if tile else 0
+
+    @property
+    def cursor(self):
+        return self
+
+    @property
+    def hidden(self):
+        return (
+            not self.alive
+            or not self.b.world.selectable(self.id, self.b.frame)
+            or self.id in self.b.world.sleeping
+        )
+
+    @property
     def row(self):
         return self.b.world.positions[self.b.frame][self.id][0]
 
     @property
     def col(self):
         return self.b.world.positions[self.b.frame][self.id][1]
+
+
+class LiveTargets(Mapping):
+    """Look up attached drones' targets without scanning future waves at every tick."""
+
+    def __init__(self, board):
+        self.board = board
+
+    def __getitem__(self, key):
+        target = self.board.targets_by_key[key]
+        if not target.alive:
+            raise KeyError(key)
+        return target
+
+    def __iter__(self):
+        b = self.board.b
+        return (k for k in self.board.targets_by_key if k in b.world.active[b.frame] and b.alive(k))
+
+    def __len__(self):
+        return sum(1 for _ in self)
 
 
 class Ally:
@@ -45,7 +106,13 @@ class Ally:
 
     @property
     def place(self):
-        return self.arena.b.orders.placed[self.uid]
+        b = self.arena.b
+        entry = b.orders.placed[self.uid]
+        if getattr(self, "_entry", None) is not entry:
+            tile = b.world.tiles[entry["row"], entry["col"]]
+            self._entry = entry
+            self._place = dict(entry, tile_z=tile["position"]["z"] - tile["locate_height_offset"])
+        return self._place
 
     row = property(lambda self: self.place["row"])
     col = property(lambda self: self.place["col"])
@@ -58,9 +125,21 @@ class SquadBoard:
         self.b = battle
         self.tables = battle.tables
         self.scene = battle.world.scene
+        self.dt = battle.dt
+        self.rng = battle.rng
+        self.rows, self.cols = battle.scene["rows"], battle.scene["cols"]
+        self.detached = []
+        self.tiles = battle.world.tiles
+        self.logos = self
+        self.base_res = battle.world.receiver.resistances.copy()
+        if battle.world.incoming and any(
+            p["operator_id"] == LOGOS and p["skill"] == 3 for p in battle.request["squad"]
+        ):
+            battle.world.incoming.live_projectiles = True
         self.targets_by_key = {key: Target(battle, key) for key in battle.states}
         self.allies = {uid: Ally(self, uid, card) for uid, card in battle.world.cards.items()}
         self.relays = set()
+        self.live = LiveTargets(self)
 
     @property
     def frame(self):
@@ -99,17 +178,17 @@ class SquadBoard:
 
     def targets(self, actor, cells, tile_only=False):
         b = self.b
-        cells = frozenset(cells)
+        cells = None if cells is None else frozenset(cells)
         rows = b.world.snapshot(self.frame, observer_born=actor.deployed_frame)
         keys = [
             r["id"]
             for r in rows
-            if b.alive(r["id"])
+            if self.targets_by_key[r["id"]].alive
             and r["id"] not in b.world.sleeping
             and (
                 (round(r["row"]), round(r["col"])) in cells
                 if tile_only
-                else cached_box_contact(r["row"], r["col"], b.radii[r["id"]], cells)
+                else cells is None or cached_box_contact(r["row"], r["col"], b.radii[r["id"]], cells)
             )
         ]
         return [
@@ -131,7 +210,81 @@ class SquadBoard:
     def slow(self, target, ratio, until):
         if target.slow_until <= self.frame or ratio >= target.slow_ratio:
             target.slow_ratio, target.slow_until = ratio, until
-            self.b.control(target.id, self.frame, -ratio)
+            self.movement(target.id)
+
+    def aura_targets(self, cells):
+        from .target_priority import native_box_candidates
+
+        w = self.b.world
+        area = frozenset(cells)
+        return [
+            self.targets_by_key[key]
+            for key in native_box_candidates(w, w.active[self.frame])
+            if not self.targets_by_key[key].hidden
+            and cached_box_contact(*w.positions[self.frame][key], self.b.radii[key], area)
+        ]
+
+    def execute(self, actor, target, loss):
+        if not target.alive or self.b.invincible(target.id, self.frame):
+            return False
+        state = self.b.states[target.id]
+        before = state.hp
+        state.hp = max(0, before - loss)
+        if not state.hp and getattr(state, "on_lethal", None):
+            state.on_lethal(self.frame)
+        self.log(
+            "execution",
+            operator_id=actor.uid,
+            source=actor.uid,
+            target=target.id,
+            hp_before_q32=before,
+            hp_after_q32=state.hp,
+            damage_q32=before - state.hp,
+        )
+        return True
+
+    def before_incoming(self):
+        a = self.allies.get(LOGOS)
+        if a and a.alive and a.handler:
+            self.b.world.receiver.resistances[LOGOS] = _raw_f32(a.handler.defenses()[1])
+
+    def projectile_scale(self, position):
+        a = self.allies.get(LOGOS)
+        if a and a.alive and a.handler and a.handler.field and a.handler.contains(position):
+            return a.handler.board["projectile_move_scale"]
+        return 1
+
+    def eliminate(self, inside):
+        incoming = self.b.world.incoming
+        return incoming.eliminate(inside) if incoming else []
+
+    def control_target(self, target):
+        self.movement(target.id)
+
+    def movement(self, key):
+        t = self.targets_by_key[key]
+        a = self.allies.get(LOGOS)
+        factor = a.handler.move_multiplier(t) if a and a.alive and a.handler else 1
+        slowed = self.frame < t.slow_until
+        ratio = (1 - t.slow_ratio if slowed else 1) * factor - 1
+        if ratio and (key not in self.b.walks or ratio != getattr(t, "last_ratio", None)):
+            self.b.control(key, self.frame, ratio)
+        t.last_ratio = ratio
+        return ratio
+
+    def emit_effects(self, target, start):
+        state = self.b.states[target.id]
+        for e in state.events[start:]:
+            self.b.events.append(dict(e, target=target.id))
+            if e.get("damage_q32") and hasattr(self.b, "after_ally_damage"):
+                self.b.after_ally_damage(self.frame, target.id, e["damage_q32"])
+
+    def talent_element(self, actor, target, amount):
+        state = self.b.states[target.id]
+        if state.burst == "DARK" and target.alive and not self.b.invincible(target.id, self.frame):
+            start = len(state.events)
+            state.apply_elemental_hp(self.frame, amount, source="logos_delta_talent", source_card=actor.card)
+            self.emit_effects(target, start)
 
     def penetration(self, uid):
         host = self.allies.get(APHRIS)
@@ -149,8 +302,14 @@ class SquadBoard:
             mul(attack_raw, scale_raw),
             kind,
             penetration=pen_raw,
+            source_card=actor.card,
             operator_id=actor.uid,
         )
+        if hit and actor.uid == LOGOS and (actor.card["module_info"] or {}).get("typeIcon") == "ccr-d":
+            state = self.b.states[target.id]
+            start = len(state.events)
+            state.apply_module_arts(self.frame, actor.card, hit["damage_q32"])
+            self.emit_effects(target, start)
         return hit["damage_q32"] if hit else 0
 
 
@@ -170,7 +329,10 @@ class SquadActor:
 
     @property
     def recover(self):
-        return self.actor.handler.recovery
+        h = self.actor.handler
+        if self.actor.uid == LOGOS:
+            return h.recover
+        return h.unblock if self.actor.uid == GG else h.recovery
 
     def deploy(self, frame, place):
         self.generation = frame
@@ -183,6 +345,12 @@ class SquadActor:
     def leave(self):
         if self.generation is not None:
             self.actor.handler.close()
+            if self.actor.uid == LOGOS:
+                self.arena.b.world.receiver.resistances[LOGOS] = self.arena.base_res[LOGOS]
+                if self.actor.handler.shots:
+                    self.arena.detached.append(self.actor.handler)
+            if self.actor.uid == GG and (self.actor.handler.shots or self.actor.handler.blasts):
+                self.arena.detached.append(self.actor.handler)
             self.sync()
             self.generation = None
             self.actor.handler = None

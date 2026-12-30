@@ -47,3 +47,9 @@
 [少人 Wiki 的 CV-EX-8 记录](https://wiki.arkrec.com/operation/CV-EX-8%2B%E6%AD%A3%E4%B8%AD%E7%9B%AE%E6%A0%87)中普通术师最少两人，有黑键与逻各斯、澄闪与荒芜拉普兰德、澄闪与逻各斯、林与逻各斯、逻各斯与妮芙五组。突袭分组另有[莫菲丝 S3](https://www.bilibili.com/video/BV1tL1kzwEfk)和[谬因 S3](https://www.bilibili.com/video/BV14NNZ6XE2v)的单人记录。只参考队伍、技能、模组和记录链接，未观看或复刻视频时间轴。普通两人结果不能证明已经求出最低人数。
 
 按[PRTS 的关卡说明](https://prts.wiki/w/CV-EX-8_%E6%AD%A3%E4%B8%AD%E7%9B%AE%E6%A0%87)和内置关卡核对，突袭有单独的敌人倍率与克里夫技能冷却。本目录只验普通。模拟仍用已记录的移动恢复、同距选靶、装置范围和黑钢地图事件顺序，逐局见 `applied_rules`。未进行实机核验，优先抽查卡尔顿落点、轰击者溅射、第二次部署折射和眩晕边界。
+
+## 检查当前版本的候选入口
+
+在仓库根目录运行 `python -m tools.axis_coverage act28side_ex08`。按干员、技能、模组查询登记状态可加 `--output coverage.json`。`draft` 和 `search_log.md` 的预检也列出同场、仅单人、专项及未登记的技能。清单按项目内置伤害基准的范围统计。登记和战斗回执要分开核对。
+
+[澄闪、逻各斯回执](conditional-01.json.gz)含三局请求、双随机种子、结算、事件计数和各人的有效命中。0-4、2-2 的自动技分别满命 24/24、51/51，另有 CV-EX-8 两人试排的 14/37 败局，均为开发局。

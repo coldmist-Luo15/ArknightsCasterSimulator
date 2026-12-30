@@ -511,7 +511,9 @@ class RangedOperatorBattle(SnapshotFrames):
             self.before_incoming(frame)
             if self.blacksteel and frame:
                 self.blacksteel.objects(frame)
+            shared_board=getattr(self,"shared_board",None)
             w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
+                      field_scale=shared_board.projectile_scale if shared_board else None,
                       summon_damage=getattr(self,"summon_damage",None))
             if w.incoming:
                 for uid,unit in tuple(self.units.items()):

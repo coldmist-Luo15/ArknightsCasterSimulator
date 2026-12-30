@@ -40,6 +40,10 @@ def preflight(draft, names):
         "### 莫菲丝与可召唤格",
         "",
     ]
+    if draft.get("coverage"):
+        from .axis_coverage import describe
+
+        lines[-2:-2] = ["### 本关技能与编队入口", "", *describe(draft["coverage"]), ""]
     for m in draft["survey"]:
         if not m["legal"]:
             lines.append(f"- S{m['skill']} 没有满足约束的站位。")

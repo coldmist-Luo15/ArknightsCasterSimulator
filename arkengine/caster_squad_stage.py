@@ -154,7 +154,7 @@ class CompanionCasters:
         shot["remaining"] = single(remaining-self.dt)
         return tuple(single(a+single((d-a)*ratio)) for a,d in zip(pos,dest)), False
 
-    def magic(self, frame, uid, key, attack, kind, *, penetration=0, damage_type="arts", **data):
+    def magic(self, frame, uid, key, attack, kind, *, penetration=0, damage_type="arts", source_card=None, **data):
         if not self.alive(key) or key in self.world.sleeping or self.invincible(key, frame):
             return
         state = self.states[key]
@@ -162,7 +162,7 @@ class CompanionCasters:
             penetration += self.shared_board.penetration(uid)
         resistance = _raw_f32(self.world.stats[key]["res"])+state.res_add
         hit = state.receive_ordinary(frame, source=uid, damage_type=damage_type, attack_q32=attack,
-                                     mitigation_q32=resistance, fixed_res_penetration_q32=penetration)
+                                     mitigation_q32=resistance, fixed_res_penetration_q32=penetration, source_card=source_card)
         effective = max(0, state.effective_resistance(resistance)-penetration)
         self.log(kind, frame, source=uid, target=key, attack_q32=attack, damage_type=damage_type,
                  damage_q32=hit["damage_q32"], hp_after_q32=state.hp,
@@ -208,13 +208,25 @@ class CompanionCasters:
             for actor in self.actors.values():
                 if isinstance(actor, SquadActor):
                     actor.coroutines()
+            for h in self.shared_board.detached[:]:
+                if hasattr(h, "blasts"):
+                    h.coroutines()
+                else:
+                    h.objects()
+                if not h.shots and not getattr(h,"blasts",None):
+                    self.shared_board.detached.remove(h)
+
+    def before_incoming(self, frame):
+        super().before_incoming(frame)
+        if self.shared_board:
+            self.shared_board.before_incoming()
 
     def movement(self, key, frame):
         paused, slowed, ratio = super().movement(key, frame)
         if self.shared_board:
-            t = self.shared_board.targets_by_key[key]
-            if frame < t.slow_until:
-                return paused, True, -t.slow_ratio
+            effect = self.shared_board.movement(key)
+            if effect:
+                return paused, True, effect
         return paused, slowed, ratio
 
 

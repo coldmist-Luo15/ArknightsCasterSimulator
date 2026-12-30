@@ -2,6 +2,7 @@
 
 from arkengine.caster_catalog import MORPHEUS
 from arkengine.caster_squad_stage import ACTORS
+from arkengine.caster_stage import SOLO_STAGE_HANDLERS
 from arkengine.morphs_squad import LIVE_ALLIES
 from arkengine.recal_scene import STAGE_ID as RECAL
 
@@ -12,15 +13,7 @@ __all__ = ("ADVICE", "MODERN", "RECAL", "SOLO", "TOGETHER", "available", "compat
 # paths would receive buffs but would not take their own autonomous turns.
 TOGETHER = LIVE_ALLIES
 MODERN = frozenset({*LIVE_ALLIES, MORPHEUS})
-SOLO = {
-    "char_2013_cerber": (2,),
-    "char_4027_heyak": (3,),
-    "char_164_nightm": (1, 2),
-    "char_450_necras": (1, 2, 3),
-    "char_472_pasngr": (2, 3),
-    "char_426_billro": (1, 2, 3),
-    "char_297_hamoni": (2,),
-}
+SOLO = {uid: slots for uid, (_, slots) in SOLO_STAGE_HANDLERS.items()}
 
 ADVICE = {
     "char_2013_cerber": "对高防单体开技，检查杂兵是否分走选靶。",
