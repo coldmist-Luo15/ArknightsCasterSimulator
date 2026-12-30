@@ -1,0 +1,4789 @@
+{
+  "engine": "7d4a477b5725e0c36cbdafbe6e00d5af0f73543f98d7aa5bcc51c9a059468327",
+  "solver": "efb97b02f7b1b5a92ff5de3175f1285c406849384fa1b8e2624bc25ac47efd46",
+  "stages": [
+    {
+      "stage": "main_00-04",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 74,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 74,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 84,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 84,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 84,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 84,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 21,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 21,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 67,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 67,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 21,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 21,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 70,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 21,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 21,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 70,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "main_01-07",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 62,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 62,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 58,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 58,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "main_01-09",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 59,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 59,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 60,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 60,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 60,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 60,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 15,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 15,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 50,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 50,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 15,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 15,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 53,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 15,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 15,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 53,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "main_02-02",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 51,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 51,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 47,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "main_04-02",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 48,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "main_05-09",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 52,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "wk_melee_5",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 96,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 96,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "act28side_04",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 27,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 27,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 25,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 25,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 23,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 23,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 25,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 25,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 24,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 25,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 24,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "act28side_ex05",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 36,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 36,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 40,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "act28side_ex07",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 11,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 11,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 11,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 11,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 11,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 11,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 43,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "act28side_ex08",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 60,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 60,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 64,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 16,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 64,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "hard_05-01",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4229_aphris",
+            "skill": 3,
+            "module": "uniequip_002_aphris"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要当前场上的 relays 与朝向，空数组表示场上没有"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_213_mostma",
+            "skill": 3,
+            "module": "uniequip_002_mostma"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_213_mostma",
+            "skill": 3,
+            "module": "uniequip_003_mostma"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4133_logos",
+            "skill": 3,
+            "module": "uniequip_002_logos"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4133_logos",
+            "skill": 3,
+            "module": "uniequip_003_logos"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4141_marcil",
+            "skill": 3,
+            "module": "uniequip_002_marcil"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1046_sbell2",
+            "skill": 3,
+            "module": "uniequip_002_sbell2"
+          },
+          "eligible": 7,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_377_gdglow",
+            "skill": 3,
+            "module": "uniequip_002_gdglow"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_377_gdglow",
+            "skill": 3,
+            "module": "uniequip_003_gdglow"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1038_whitw2",
+            "skill": 3,
+            "module": "uniequip_002_whitw2"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4146_nymph",
+            "skill": 3,
+            "module": "uniequip_002_nymph"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4146_nymph",
+            "skill": 3,
+            "module": "uniequip_003_nymph"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4204_mantra",
+            "skill": 3,
+            "module": "uniequip_002_mantra"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4229_aphris",
+            "skill": 2,
+            "module": "uniequip_002_aphris"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要当前场上的 allied_turns 与朝向，空数组表示场上没有"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_4133_logos",
+            "skill": 2,
+            "module": "uniequip_002_logos"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4133_logos",
+            "skill": 2,
+            "module": "uniequip_003_logos"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4146_nymph",
+            "skill": 2,
+            "module": "uniequip_002_nymph"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4146_nymph",
+            "skill": 2,
+            "module": "uniequip_003_nymph"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1038_whitw2",
+            "skill": 1,
+            "module": "uniequip_002_whitw2"
+          },
+          "eligible": 28,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_501_durin",
+            "skill": null,
+            "module": null
+          },
+          "eligible": 28,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "sub_02-01",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 51,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 51,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 52,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 47,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 13,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 47,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "sub_03-3-1",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 38,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 38,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 40,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "sub_05-1-2",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 48,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 43,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 44,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 12,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 44,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "wk_armor_1",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 10,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 10,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 10,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 10,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 40,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 10,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 10,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 40,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "stage": "wk_armor_3",
+      "rows": [
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 3,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 2,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4152_morphs",
+            "skill": 1,
+            "module": "uniequip_002_morphs"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_002_amiya",
+            "skill": 3,
+            "module": "uniequip_002_amiya"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 3,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_002_heyak"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_4027_heyak",
+            "skill": 3,
+            "module": "uniequip_003_heyak"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 3,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 8,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 3,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 8,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 3,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_141_nights",
+            "skill": 2,
+            "module": "uniequip_002_nights"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_338_iris",
+            "skill": 2,
+            "module": "uniequip_002_iris"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_297_hamoni",
+            "skill": 2,
+            "module": "uniequip_002_hamoni"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_002_amgoat"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_180_amgoat",
+            "skill": 2,
+            "module": "uniequip_003_amgoat"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_002_cerber"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_2013_cerber",
+            "skill": 2,
+            "module": "uniequip_003_cerber"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_002_pasngr"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_472_pasngr",
+            "skill": 2,
+            "module": "uniequip_003_pasngr"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 8,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 2,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 8,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 2,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 2,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_1011_lava2",
+            "skill": 1,
+            "module": "uniequip_002_lava2"
+          },
+          "eligible": 32,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_002_billro"
+          },
+          "eligible": 8,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_426_billro",
+            "skill": 1,
+            "module": "uniequip_003_billro"
+          },
+          "eligible": 8,
+          "notes": []
+        },
+        {
+          "pick": {
+            "operator_id": "char_450_necras",
+            "skill": 1,
+            "module": "uniequip_002_necras"
+          },
+          "eligible": 0,
+          "notes": [
+            "需要本次生成或升级仆役的实际判定中心 servant_center"
+          ]
+        },
+        {
+          "pick": {
+            "operator_id": "char_164_nightm",
+            "skill": 1,
+            "module": "uniequip_002_nightm"
+          },
+          "eligible": 32,
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

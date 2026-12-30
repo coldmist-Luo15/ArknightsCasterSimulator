@@ -1,0 +1,53 @@
+{
+  "engine": "7d4a477b5725e0c36cbdafbe6e00d5af0f73543f98d7aa5bcc51c9a059468327",
+  "solver": "efb97b02f7b1b5a92ff5de3175f1285c406849384fa1b8e2624bc25ac47efd46",
+  "stage": "hard_05-01",
+  "trials": 1,
+  "budget": 10,
+  "base": 3215109,
+  "rounds": 3,
+  "configs": {
+    "one": {
+      "max_operators": 1
+    },
+    "aphris": {
+      "max_operators": 1,
+      "pool": [
+        {
+          "operator_id": "char_4229_aphris",
+          "skill": 3,
+          "module": "uniequip_002_aphris"
+        }
+      ],
+      "required": [
+        "char_4229_aphris"
+      ]
+    },
+    "logos": {
+      "max_operators": 1,
+      "pool": [
+        {
+          "operator_id": "char_4133_logos",
+          "skill": 3,
+          "module": "uniequip_003_logos"
+        }
+      ],
+      "required": [
+        "char_4133_logos"
+      ]
+    },
+    "whitw2": {
+      "max_operators": 1,
+      "pool": [
+        {
+          "operator_id": "char_1038_whitw2",
+          "skill": 3,
+          "module": "uniequip_002_whitw2"
+        }
+      ],
+      "required": [
+        "char_1038_whitw2"
+      ]
+    }
+  }
+}

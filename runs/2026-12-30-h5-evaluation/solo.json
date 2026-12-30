@@ -1,0 +1,4208 @@
+{
+  "one": {
+    "retained": "17b8051d5dd2c9850f6dce9ee8a4251c9d63392b8f9bd10289a3e39641f62191",
+    "unique": 10,
+    "executions": 14,
+    "rechecked": "30a53336ffdda5cf9beead4a8504a231ee2c16719db35a2df4a3fb7b0744084f",
+    "actions": [
+      {
+        "index": 0,
+        "frame": 271,
+        "receipt": "已执行"
+      },
+      {
+        "index": 1,
+        "frame": 722,
+        "receipt": "已执行"
+      },
+      {
+        "index": 2,
+        "frame": 1472,
+        "receipt": "已执行"
+      },
+      {
+        "index": 3,
+        "frame": 3572,
+        "receipt": "已执行"
+      }
+    ],
+    "cases": [
+      {
+        "hash": "f0d7811c181b6b0c860ab1540077a2e56d2f265cf39ed04e32df55784a9a916f",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4204_mantra",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_mantra",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4204_mantra",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4204_mantra",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4204_mantra",
+              "frame": 541,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4204_mantra"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4204_mantra",
+              "frame": 3863,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4204_mantra"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f3-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4204_mantra",
+              "frame": 6965,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4204_mantra"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a1-n0",
+                    "row": 4,
+                    "col": 5
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "4bfdf214d269df0df948903eeef0b2fa1382dd6e89b68e4a7b3a898185de8daa",
+        "first_leak": {
+          "frame": 3460,
+          "instance": "w0-f3-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.09466668690244356,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 255.60005463659763,
+          "max_hp": 2700,
+          "time": "01:55.333"
+        },
+        "kills": 11,
+        "outcome": "loss",
+        "through_frame": 3546,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4204_mantra",
+            "frame": 3209,
+            "dp": 97
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "ba14bca6964fa9f30dd7cb07f7acee6ec279ad385be2092ee7e03109ba0a2d91",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 2,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 4,
+              "col": 8,
+              "direction": "RIGHT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 652,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 5,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3019,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f3-a0-n0",
+                    "row": 5,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 5445,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f6-a0-n0",
+                    "row": 5,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7577,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f9-a3-n0",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "0d81695e5cd4a9c4661845284403ebdd597875aefa7a4d1650e1d626a2df0379",
+        "first_leak": {
+          "frame": 1578,
+          "instance": "w0-f1-a3-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.4560156435292447,
+          "name": "特战士兵",
+          "route": 7,
+          "hp": 1459.250059293583,
+          "max_hp": 3200,
+          "time": "00:52.600"
+        },
+        "kills": 3,
+        "outcome": "loss",
+        "through_frame": 1768,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "83d2071cbe457fe1b968c6e3831bf1d38f4974122799c286cd39809d0395e107",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_180_amgoat",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_amgoat",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_180_amgoat",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_180_amgoat",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_180_amgoat",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_180_amgoat"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 5,
+                    "col": 9
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_180_amgoat",
+              "frame": 3863,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_180_amgoat"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f3-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_180_amgoat",
+              "frame": 7429,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_180_amgoat"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 4,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "87c84e7605d98b793c6607666891fc1f7abf4c47f9a6cdab29ef1694960ed9c8",
+        "first_leak": {
+          "frame": 1656,
+          "instance": "w0-f1-a4-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.3590750170986576,
+          "name": "特战士兵",
+          "route": 8,
+          "hp": 1149.0400547157042,
+          "max_hp": 3200,
+          "time": "00:55.200"
+        },
+        "kills": 10,
+        "outcome": "loss",
+        "through_frame": 3521,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_180_amgoat",
+            "frame": 3270,
+            "dp": 99
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "90c1e8de10664f0676871a2364318d1696244a15db5b85f6d8a562b156de9668",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1046_sbell2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_sbell2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1046_sbell2",
+              "frame": 362,
+              "row": 5,
+              "col": 10,
+              "direction": "RIGHT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1046_sbell2",
+                    "row": 5,
+                    "col": 10
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1046_sbell2",
+              "frame": 652,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1046_sbell2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 5,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1046_sbell2",
+              "frame": 4778,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1046_sbell2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f5-a1-n0",
+                    "row": 3,
+                    "col": 9
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1046_sbell2",
+              "frame": 7570,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1046_sbell2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f9-a0-n0",
+                    "row": 5,
+                    "col": 8
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "27f64f76350523dc4b39979bf2a658132535263cd1fceca19851af98be261904",
+        "first_leak": {
+          "frame": 3424,
+          "instance": "w0-f3-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 1.0,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 2700.0,
+          "max_hp": 2700,
+          "time": "01:54.133"
+        },
+        "kills": 10,
+        "outcome": "loss",
+        "through_frame": 3546,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "d6f8cdefdbb56a97f8998b907836823da3ca12d8f3a5fc8a2b0e31015ae54af1",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 4056,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f5-a1-n0",
+                    "row": 2,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "b359f99eae30799f3ad1490082eeb5e540a5d0415898e3e1ca944826c046b39d",
+        "first_leak": {
+          "frame": 3582,
+          "instance": "w0-f3-a0-n2",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.6600000075995922,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 1782.000020518899,
+          "max_hp": 2700,
+          "time": "01:59.400"
+        },
+        "kills": 13,
+        "outcome": "loss",
+        "through_frame": 3805,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3367,
+            "dp": 99
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "13076407fb64ebe679bc7eecceaa1265534df22aef67c6c5195ad408c3854c7d",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 2978,
+              "when": {
+                "start": 2978,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "targeted",
+                    "actor": "char_4133_logos"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "f5027ecba4336f2519ada3c5f3cc7894f78c6ba05cbe189b907df18e51f605b7",
+        "first_leak": {
+          "frame": 4361,
+          "instance": "w0-f3-a1-n0",
+          "enemy": "enemy_1038_lunmag_2",
+          "hp_ratio": 0.2286250274340079,
+          "name": "特战术师组长",
+          "route": 14,
+          "hp": 1371.7501646040473,
+          "max_hp": 6000,
+          "time": "02:25.367"
+        },
+        "kills": 19,
+        "outcome": "loss",
+        "through_frame": 5157,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 4135,
+            "dp": 99
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "2dc00a462b7586a6046b83da2c623c2ea98f14fcafc1338b51d94e5891409258",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3319,
+              "when": {
+                "start": 3319,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "b0ad795a6adb62732729d926e7c03b356d5af1f6458190b907580998ff09223c",
+        "first_leak": {
+          "frame": 3600,
+          "instance": "w0-f3-a0-n2",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.6600000075995922,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 1782.000020518899,
+          "max_hp": 2700,
+          "time": "02:00.000"
+        },
+        "kills": 17,
+        "outcome": "loss",
+        "through_frame": 4221,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3419,
+            "dp": 99
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "d8ec01c4273c4b2bf2fbcb7d39f92567ab1a3dbe8a844b43d4b8531e142106d0",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 1472,
+              "row": 4,
+              "col": 8,
+              "direction": "UP",
+              "when": {
+                "start": 271,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 4056,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f5-a1-n0",
+                    "row": 2,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "6dbf5e990d156dc5fe808ee1468a10cdc9f65476a45bee304bdc1d4dddedc180",
+        "first_leak": {
+          "frame": 4094,
+          "instance": "w0-f4-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.1998750212817039,
+          "name": "法术大师A1",
+          "route": 15,
+          "hp": 539.6625574606005,
+          "max_hp": 2700,
+          "time": "02:16.467"
+        },
+        "kills": 15,
+        "outcome": "loss",
+        "through_frame": 4174,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3903,
+            "dp": 81
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "17b8051d5dd2c9850f6dce9ee8a4251c9d63392b8f9bd10289a3e39641f62191",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 1472,
+              "row": 4,
+              "col": 4,
+              "direction": "UP",
+              "when": {
+                "start": 271,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 2978,
+              "when": {
+                "start": 2978,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "targeted",
+                    "actor": "char_4133_logos"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "30a53336ffdda5cf9beead4a8504a231ee2c16719db35a2df4a3fb7b0744084f",
+        "first_leak": {
+          "frame": 5592,
+          "instance": "w0-f6-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 1.0,
+          "name": "法术大师A1",
+          "route": 19,
+          "hp": 2700.0,
+          "max_hp": 2700,
+          "time": "03:06.400"
+        },
+        "kills": 22,
+        "outcome": "loss",
+        "through_frame": 5634,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 4324,
+            "dp": 95
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "a04d4d60229a910567893e8bec3afa56de4ac34cfd2401c58bda632c4e8e5bf2",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "UP",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 2978,
+              "when": {
+                "start": 2978,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "targeted",
+                    "actor": "char_4133_logos"
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "3d99925152943fbe507815f33e07ba4bfe59fd0ed68c0b0cda1a7db819615551",
+        "first_leak": {
+          "frame": 2463,
+          "instance": "w0-f2-a2-n0",
+          "enemy": "enemy_1029_shdsbr",
+          "hp_ratio": 0.5024390355115984,
+          "name": "持盾刀兵",
+          "route": 11,
+          "hp": 1030.0000227987766,
+          "max_hp": 2050,
+          "time": "01:22.100"
+        },
+        "kills": 18,
+        "outcome": "loss",
+        "through_frame": 5154,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 4213,
+            "dp": 99
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      }
+    ]
+  },
+  "logos": {
+    "retained": "78ccb67a0653c0713381d4aa262e329019025fcc988f49002e4f5f5540214f7e",
+    "unique": 10,
+    "executions": 14,
+    "rechecked": "ccc130e6e7684554fcc27c576ff0cef3de8a77c5559e8dd79d22e34cb99b93e7",
+    "actions": [
+      {
+        "index": 0,
+        "frame": 271,
+        "receipt": "已执行"
+      },
+      {
+        "index": 1,
+        "frame": 613,
+        "receipt": "已执行"
+      },
+      {
+        "index": 2,
+        "frame": 1472,
+        "receipt": "已执行"
+      },
+      {
+        "index": 3,
+        "frame": 3084,
+        "receipt": "已执行"
+      }
+    ],
+    "cases": [
+      {
+        "hash": "7c226d36f58e591d366062582e6083bbd3652072edec474f77d95e7404050409",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 4056,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f5-a1-n0",
+                    "row": 2,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7354,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "466f8c341aadd14f3400730e3bd5406005ae27a89fab6ba31a04a68526a22da0",
+        "first_leak": {
+          "frame": 3582,
+          "instance": "w0-f3-a0-n2",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.6623333408807714,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 1788.300020378083,
+          "max_hp": 2700,
+          "time": "01:59.400"
+        },
+        "kills": 13,
+        "outcome": "loss",
+        "through_frame": 3786,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3331,
+            "dp": 99
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "f7bcb3cd16502f5d760fef9472a083a4a2eceba8214ab4cddab7c1370cb96fa4",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 4,
+              "col": 8,
+              "direction": "RIGHT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 5,
+                    "col": 9
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3080,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f3-a0-n1",
+                    "row": 5,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 5431,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f6-a6-n0",
+                    "row": 2,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 8101,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 2,
+                    "col": 9
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "975c55a9b398fc37be53960903df54d5e9335c448280c84a06fc10680146d653",
+        "first_leak": {
+          "frame": 2463,
+          "instance": "w0-f2-a2-n0",
+          "enemy": "enemy_1029_shdsbr",
+          "hp_ratio": 0.5058536695816168,
+          "name": "持盾刀兵",
+          "route": 11,
+          "hp": 1037.0000226423144,
+          "max_hp": 2050,
+          "time": "01:22.100"
+        },
+        "kills": 8,
+        "outcome": "loss",
+        "through_frame": 3460,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3124,
+            "dp": 95
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "418b966df24b717bb8b1617a09daff9f07d8b093d1281083836014609cea65ce",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3084,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 6757,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "a41382a6ef408538e3ce0aa96f041374c7e1dc221e49ba89b9723eb00b124c0a",
+        "first_leak": {
+          "frame": 3786,
+          "instance": "w0-f4-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 1.0,
+          "name": "法术大师A1",
+          "route": 15,
+          "hp": 2700.0,
+          "max_hp": 2700,
+          "time": "02:06.200"
+        },
+        "kills": 16,
+        "outcome": "loss",
+        "through_frame": 3908,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3191,
+            "dp": 97
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "250d7ecb57a866c9f35a95be33241f03542ba32f0c37be481ccb8ca17cf1cd42",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 2,
+              "col": 5,
+              "direction": "RIGHT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 2,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 1038,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a3-n0",
+                    "row": 4,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 4007,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f5-a2-n0",
+                    "row": 1,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 7429,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 4,
+                    "col": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "c248c9bb4573cf9e7bc18a797b6c11317318c10a9e9da1d4d8e1b1b4ecf5de12",
+        "first_leak": {
+          "frame": 952,
+          "instance": "w0-f1-a1-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 1.0,
+          "name": "特战士兵",
+          "route": 5,
+          "hp": 3200.0,
+          "max_hp": 3200,
+          "time": "00:31.733"
+        },
+        "kills": 9,
+        "outcome": "loss",
+        "through_frame": 3521,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 2900,
+            "dp": 87
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "7cffa0d92c676da0193ef8272096f81ddb7e91430104eb251eead7f4cec9e831",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 2,
+              "col": 5,
+              "direction": "UP",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 2,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a2-n0",
+                    "row": 2,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3751,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f5-a2-n0",
+                    "row": 4,
+                    "col": 3
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 6682,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 2,
+                    "col": 4
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "dc732f3bcb3a54fe7cb18fbe13cedd23fa6d6dd563fe196f29f0b07051259124",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.6834375070757233,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 2187.0000226423144,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 12,
+        "outcome": "loss",
+        "through_frame": 3564,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 2904,
+            "dp": 87
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "872c31692cd3d0eb9e865b9f08af20fff83a7d578697c673cbcc7007ab5372ec",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3084,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3150,
+              "when": {
+                "start": 3150,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "ed1c1aae55b070f38987b833b7b3271b9130201214146e9ce69a532c5197fbd0",
+        "first_leak": {
+          "frame": 3786,
+          "instance": "w0-f4-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 1.0,
+          "name": "法术大师A1",
+          "route": 15,
+          "hp": 2700.0,
+          "max_hp": 2700,
+          "time": "02:06.200"
+        },
+        "kills": 16,
+        "outcome": "loss",
+        "through_frame": 3908,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3191,
+            "dp": 97
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "78ccb67a0653c0713381d4aa262e329019025fcc988f49002e4f5f5540214f7e",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 1472,
+              "row": 4,
+              "col": 8,
+              "direction": "UP",
+              "when": {
+                "start": 271,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3084,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 6757,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "ccc130e6e7684554fcc27c576ff0cef3de8a77c5559e8dd79d22e34cb99b93e7",
+        "first_leak": {
+          "frame": 4257,
+          "instance": "w0-f3-a1-n0",
+          "enemy": "enemy_1038_lunmag_2",
+          "hp_ratio": 1.0,
+          "name": "特战术师组长",
+          "route": 14,
+          "hp": 6000.0,
+          "max_hp": 6000,
+          "time": "02:21.900"
+        },
+        "kills": 20,
+        "outcome": "loss",
+        "through_frame": 5147,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3801,
+            "dp": 77
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "b2e34df9a818e0edc86f6999b6089140c886331e4911d084bf8d19c6740e868d",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 5,
+              "col": 6,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3084,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 6757,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "84438c1ea143d634637c1842db6fa4f48ff5f743c1adcbd29aaeab1478506e3c",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 1.0,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 3200.0,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 9,
+        "outcome": "loss",
+        "through_frame": 3478,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3111,
+            "dp": 94
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "8e7d0f9d0246c38757b9d216047b02c728886422bc307e1a799ac8ca7fcb10f5",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 1472,
+              "row": 4,
+              "col": 8,
+              "direction": "UP",
+              "when": {
+                "start": 271,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3084,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3682,
+              "when": {
+                "start": 3682,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "6140b51b850d67fe2be78ac116edae9bef7fdbabc2052fe1be98129dbcdcfd05",
+        "first_leak": {
+          "frame": 4257,
+          "instance": "w0-f3-a1-n0",
+          "enemy": "enemy_1038_lunmag_2",
+          "hp_ratio": 1.0,
+          "name": "特战术师组长",
+          "route": 14,
+          "hp": 6000.0,
+          "max_hp": 6000,
+          "time": "02:21.900"
+        },
+        "kills": 20,
+        "outcome": "loss",
+        "through_frame": 5147,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3801,
+            "dp": 77
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "ef7b786985cd85e85c66f8b1e4f43ee2262e5005d441f2462e8342e072e141d5",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_4133_logos",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_003_logos",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_4133_logos",
+              "frame": 271,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_4133_logos",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 721,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f0-a1-n0",
+                    "row": 5,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 1472,
+              "row": 4,
+              "col": 8,
+              "direction": "UP",
+              "when": {
+                "start": 271,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 2672,
+              "row": 4,
+              "col": 4,
+              "direction": "UP",
+              "when": {
+                "start": 1472,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 3084,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_4133_logos",
+              "frame": 6757,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_4133_logos"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f10-a0-n0",
+                    "row": 3,
+                    "col": 4
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "00071369bd24ea707a72b95a340803bb4a353ac68258f444680072d7b857045c",
+        "first_leak": {
+          "frame": 4257,
+          "instance": "w0-f3-a1-n0",
+          "enemy": "enemy_1038_lunmag_2",
+          "hp_ratio": 1.0,
+          "name": "特战术师组长",
+          "route": 14,
+          "hp": 6000.0,
+          "max_hp": 6000,
+          "time": "02:21.900"
+        },
+        "kills": 20,
+        "outcome": "loss",
+        "through_frame": 5165,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_4133_logos",
+            "frame": 3829,
+            "dp": 38
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      }
+    ]
+  },
+  "whitw2": {
+    "retained": "08ec612bfb588fba4c16a23ecbb34f80b11680d09da7ea01de7ee187edf4d30d",
+    "unique": 10,
+    "executions": 14,
+    "rechecked": "b27fc6bed092dd5ad5bcf1f0d267dc59471073c097563b8cf75a498b6059dbaf",
+    "actions": [
+      {
+        "index": 0,
+        "frame": 301,
+        "receipt": "已执行"
+      },
+      {
+        "index": 1,
+        "frame": 601,
+        "receipt": "已执行"
+      },
+      {
+        "index": 2,
+        "frame": 1502,
+        "receipt": "已执行"
+      }
+    ],
+    "cases": [
+      {
+        "hash": "8de7a1a1897ca74fab287e35f9c981865156ea8ae92761c900d5dc20391af591",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 2733,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 1,
+                    "col": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "1689ad3d45c8f1681f3412c3e0cff7177e0c6aa26dbd0c185a7afde1f8c5b209",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 1.0,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 3200.0,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 1,
+        "outcome": "loss",
+        "through_frame": 1086,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "54b9915b4f84b9d6b232e1fec63c2ed46e3e8457ac802c670ff61b8c4a89b8ab",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 3,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 3,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 2733,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 1,
+                    "col": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "1b52a53792678018ffc38024785f5d0fa3925a52c31cd7f89c6637fff6a35a7f",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.35312501874286684,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 1130.0000599771738,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 0,
+        "outcome": "loss",
+        "through_frame": 1086,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "ea660e1ea42ced60e52e10110ec5ecc683ce50111a6b88e45945142b9945e760",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 2,
+              "col": 5,
+              "direction": "UP",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 2,
+                    "col": 5
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 2733,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 1,
+                    "col": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "e93b107a7fe9a5d6d8586db534880b78468a8a24f8d7e4b28874861336af342c",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.8059375051944516,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 2579.0000166222453,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 0,
+        "outcome": "loss",
+        "through_frame": 1086,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "d6231c66273464a89f86236d8eefc2f99cec6b36c994519fa0590bb3dadd3508",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 4,
+              "col": 8,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 2733,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 1,
+                    "col": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "4449d87c429ce453dbf0034adffeccdd5dccad93cb5035d6282768f598843699",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.8059375051944516,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 2579.0000166222453,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 0,
+        "outcome": "loss",
+        "through_frame": 1086,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "6e512d2fa301fc2f9106b64a93ad3fa19e34cc067e3f667954091667528d1c0f",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 4,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 4
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 2733,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 1,
+                    "col": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "f96b3067a27f9e77ee25bcf6375e18fe9349ac7e559c223f586b4a0b48de5261",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 1.0,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 3200.0,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 1,
+        "outcome": "loss",
+        "through_frame": 1086,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "de275ff618bc5dd89369f2323eb9203e8b0aba9957053cb56422d41077c3e2a1",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 6,
+              "direction": "RIGHT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 2733,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f4-a0-n0",
+                    "row": 1,
+                    "col": 0
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "3fb0a4a104872437ec9d83b8163486be90e82a56ac1f67152d176ebe45cfd0ff",
+        "first_leak": {
+          "frame": 878,
+          "instance": "w0-f1-a2-n0",
+          "enemy": "enemy_1037_lunsbr",
+          "hp_ratio": 0.5903125100140459,
+          "name": "特战士兵",
+          "route": 6,
+          "hp": 1889.0000320449471,
+          "max_hp": 3200,
+          "time": "00:29.267"
+        },
+        "kills": 0,
+        "outcome": "loss",
+        "through_frame": 1086,
+        "departures": [],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "b1ec38c7f38afbba5d74b1140342f97fff4fd31009c535c4a9dff27da1905fbc",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 601,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 4,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "b3f2652f6623d5ce257c8880d2e217097264dd402370b99d7862eba10f8581a2",
+        "first_leak": {
+          "frame": 3460,
+          "instance": "w0-f3-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.12344446474824239,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 333.30005482025445,
+          "max_hp": 2700,
+          "time": "01:55.333"
+        },
+        "kills": 13,
+        "outcome": "loss",
+        "through_frame": 3546,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_1038_whitw2",
+            "frame": 3043,
+            "dp": 91
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "6c6b709cab917108ce6d88ffb8dd3385b1bebcf0f877eca1b795fb45fb82fee5",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 601,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 4,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 3032,
+              "when": {
+                "start": 3032,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "36949c4ae82f8360f045947a7a2cd805724cb02b7ce9698fc6c1482aba659e41",
+        "first_leak": {
+          "frame": 3460,
+          "instance": "w0-f3-a0-n0",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.12344446474824239,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 333.30005482025445,
+          "max_hp": 2700,
+          "time": "01:55.333"
+        },
+        "kills": 13,
+        "outcome": "loss",
+        "through_frame": 3546,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_1038_whitw2",
+            "frame": 3043,
+            "dp": 91
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "08ec612bfb588fba4c16a23ecbb34f80b11680d09da7ea01de7ee187edf4d30d",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 6,
+              "direction": "DOWN",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 601,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 4,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "deploy",
+              "operator_id": "trap_006_antidr",
+              "frame": 1502,
+              "row": 4,
+              "col": 8,
+              "direction": "UP",
+              "when": {
+                "start": 301,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "trap_006_antidr",
+                    "row": 4,
+                    "col": 8
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "b27fc6bed092dd5ad5bcf1f0d267dc59471073c097563b8cf75a498b6059dbaf",
+        "first_leak": {
+          "frame": 3909,
+          "instance": "w0-f3-a0-n1",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.1830741001534517,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 494.30007041431963,
+          "max_hp": 2700,
+          "time": "02:10.300"
+        },
+        "kills": 14,
+        "outcome": "loss",
+        "through_frame": 3970,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_1038_whitw2",
+            "frame": 3589,
+            "dp": 69
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      },
+      {
+        "hash": "1940f0fa52425cf0a8ab8548ec2efcac57519bcb68f56b08732c1239425bd3b1",
+        "request": {
+          "stage_id": "hard_05-01",
+          "scene_model": "caster_combat",
+          "clock": {
+            "cost_input_order": "cost_before_input",
+            "spawn_schedule": "native_wave",
+            "fragment_start_frame": 0
+          },
+          "movement": {
+            "first_born_tick_delay_frames": 1
+          },
+          "squad": [
+            {
+              "operator_id": "char_1038_whitw2",
+              "elite": 2,
+              "level": 90,
+              "potential": 6,
+              "skill": 3,
+              "skill_level": 10,
+              "module": "uniequip_002_whitw2",
+              "module_level": 3
+            }
+          ],
+          "actions": [
+            {
+              "kind": "deploy",
+              "operator_id": "char_1038_whitw2",
+              "frame": 301,
+              "row": 5,
+              "col": 6,
+              "direction": "LEFT",
+              "when": {
+                "start": 0,
+                "delay": 1,
+                "all": [
+                  {
+                    "type": "deployable",
+                    "actor": "char_1038_whitw2",
+                    "row": 5,
+                    "col": 6
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 601,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f1-a2-n0",
+                    "row": 4,
+                    "col": 7
+                  }
+                ]
+              }
+            },
+            {
+              "kind": "skill",
+              "operator_id": "char_1038_whitw2",
+              "frame": 5613,
+              "when": {
+                "start": 0,
+                "delay": 0,
+                "all": [
+                  {
+                    "type": "sp_ready",
+                    "actor": "char_1038_whitw2"
+                  },
+                  {
+                    "type": "enemy_at",
+                    "target": "w0-f8-a0-n0",
+                    "row": 2,
+                    "col": 0
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replay_sha256": "4e804ea081e07fdd6d98c05b5b96b060e55b7d237737feac5e39b5bee9763b2f",
+        "first_leak": {
+          "frame": 3521,
+          "instance": "w0-f3-a0-n1",
+          "enemy": "enemy_1041_lazerd",
+          "hp_ratio": 0.5587407520254729,
+          "name": "法术大师A1",
+          "route": 13,
+          "hp": 1508.6000304687768,
+          "max_hp": 2700,
+          "time": "01:57.367"
+        },
+        "kills": 14,
+        "outcome": "loss",
+        "through_frame": 3607,
+        "departures": [
+          {
+            "kind": "operator_defeated",
+            "actor": "char_1038_whitw2",
+            "frame": 3099,
+            "dp": 93
+          }
+        ],
+        "key": [
+          1335934845,
+          722381664
+        ],
+        "observed": true,
+        "clean": false
+      }
+    ]
+  },
+  "aphris": {
+    "error": "ValueError: 必选干员不在可用候选中，请提供配置或核对锁格、技能与禁用名单 ['char_4229_aphris']",
+    "unique": 0,
+    "executions": 0
+  }
+}

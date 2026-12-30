@@ -1,0 +1,1259 @@
+[
+  {
+    "code": "5-9",
+    "initial": "0201ce1ab22f45cb8886e256ebdc68123bfbbdca26f1272e2dd6787d0fe5a5b1",
+    "deaths": [],
+    "status": "pending",
+    "best": null,
+    "request": null
+  },
+  {
+    "code": "5-9",
+    "initial": "0c2a8d8571f8f15fdf3c6bda44019153de9a042082c9ae78b26ff4917371c352",
+    "deaths": [],
+    "status": "pending",
+    "best": null,
+    "request": null
+  },
+  {
+    "code": "CV-EX-5",
+    "initial": "c8f443bec07f5347f3266c916f35c41d858a2dbb732518aff48ced94f3029ecf",
+    "deaths": [
+      {
+        "kind": "operator_defeated",
+        "actor": "char_338_iris",
+        "frame": 589,
+        "dp": null
+      }
+    ],
+    "status": "partial",
+    "best": {
+      "hash": "53896a4501bb0520c1a318b3c29dcbd7084d2157968bcd026b6f6bf884802937",
+      "members": 1,
+      "actions": 7,
+      "evaluated": 1,
+      "passed": 0,
+      "clean": 0,
+      "verified": true,
+      "distinct": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        -3
+      ],
+      "example": "未全守或有拒绝，算至 F2257，击杀 3，漏 3，拒绝 0，首漏 F1563 w0-f1-a1-n0 匪帮混混头目，余血 2968.00"
+    },
+    "request": {
+      "stage_id": "act28side_ex05",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_338_iris",
+          "elite": 2,
+          "level": 80,
+          "potential": 6,
+          "skill": 2,
+          "skill_level": 10,
+          "module": "uniequip_002_iris",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_338_iris",
+          "frame": 362,
+          "row": 1,
+          "col": 2,
+          "direction": "UP",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_338_iris",
+                "row": 1,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_338_iris",
+          "frame": 1029,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_338_iris"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a0-n0",
+                "row": 3,
+                "col": 3
+              }
+            ],
+            "stable_frames": 2
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_338_iris",
+          "frame": 2500,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_338_iris"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a0-n0",
+                "row": 4,
+                "col": 3
+              }
+            ],
+            "stable_frames": 2
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_338_iris",
+          "frame": 3789,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_338_iris"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a1-n0",
+                "row": 4,
+                "col": 3
+              }
+            ],
+            "stable_frames": 2
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_338_iris",
+          "frame": 4887,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_338_iris"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f4-a2-n0",
+                "row": 4,
+                "col": 3
+              }
+            ],
+            "stable_frames": 2
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_338_iris",
+          "frame": 6083,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_338_iris"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f4-a1-n0",
+                "row": 3,
+                "col": 3
+              }
+            ],
+            "stable_frames": 2
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_338_iris",
+          "frame": 7156,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_338_iris"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a8-n0",
+                "row": 3,
+                "col": 3
+              }
+            ],
+            "stable_frames": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "code": "CV-EX-5",
+    "initial": "3b69511f48bc09f2be40a49155e83b9193c0919110a7aeabf9bf6e40a453e9a9",
+    "deaths": [
+      {
+        "kind": "operator_defeated",
+        "actor": "char_297_hamoni",
+        "frame": 589,
+        "dp": null
+      }
+    ],
+    "status": "partial",
+    "best": {
+      "hash": "ef6bb351dcf00a538f0dcebcfbe480d93848418807bd750c0bf05c92bd7149ef",
+      "members": 1,
+      "actions": 4,
+      "evaluated": 1,
+      "passed": 0,
+      "clean": 0,
+      "verified": true,
+      "distinct": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        -3
+      ],
+      "example": "未全守或有拒绝，算至 F2620，击杀 5，漏 3，拒绝 0，首漏 F2417 w0-f2-a1-n0 匪帮混混头目，余血 2968.00"
+    },
+    "request": {
+      "stage_id": "act28side_ex05",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_297_hamoni",
+          "elite": 2,
+          "level": 80,
+          "potential": 6,
+          "skill": 2,
+          "skill_level": 10,
+          "module": "uniequip_002_hamoni",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_297_hamoni",
+          "frame": 362,
+          "row": 1,
+          "col": 2,
+          "direction": "UP",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_297_hamoni",
+                "row": 1,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_297_hamoni",
+          "frame": 1333,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_297_hamoni"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a1-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_297_hamoni",
+          "frame": 4887,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_297_hamoni"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f4-a2-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_297_hamoni",
+          "frame": 6704,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_297_hamoni"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f3-a1-n0",
+                "row": 3,
+                "col": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "code": "CV-EX-8",
+    "initial": "a883f2a2b5d8d4957fe981ec392ae03d10ec2da878f66d461fb1ef1f65acedf5",
+    "deaths": [],
+    "status": "partial",
+    "best": {
+      "hash": "f3e3b1140f842fb8bb638a0ea67050b688de0f8871fcf220da510870ae20793b",
+      "members": 1,
+      "actions": 8,
+      "evaluated": 1,
+      "passed": 0,
+      "clean": 0,
+      "verified": true,
+      "distinct": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        14,
+        -3
+      ],
+      "example": "未全守或有拒绝，算至 F5368，击杀 14，漏 3，拒绝 0，首漏 F5249 w0-f1-a3-n0 匪帮射手头目，余血 10320.00"
+    },
+    "request": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_426_billro",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 3,
+          "skill_level": 10,
+          "module": "uniequip_002_billro",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_426_billro",
+          "frame": 362,
+          "row": 2,
+          "col": 4,
+          "direction": "RIGHT",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_426_billro",
+                "row": 2,
+                "col": 4
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 1052,
+          "when": {
+            "start": 1052,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 2602,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a3-n0",
+                "row": 2,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 4763,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a2-n0",
+                "row": 2,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 6878,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a7-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 9204,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a4-n0",
+                "row": 2,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 10952,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a8-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 12572,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a12-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "code": "CV-EX-8",
+    "initial": "d5040ed12717a09ab249c0295f9af30aca75501e8708f9530b7bccd5d96be940",
+    "deaths": [],
+    "status": "partial",
+    "best": {
+      "hash": "464cfb7e720931814f4cfa380916fb477805b5305e26d9131e7a8a2e6f7fad9c",
+      "members": 1,
+      "actions": 8,
+      "evaluated": 1,
+      "passed": 0,
+      "clean": 0,
+      "verified": true,
+      "distinct": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        13,
+        -3
+      ],
+      "example": "未全守或有拒绝，算至 F5249，击杀 13，漏 3，拒绝 0，首漏 F5018 w0-f1-a2-n0 匪帮射手头目，余血 1340.49"
+    },
+    "request": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_426_billro",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 3,
+          "skill_level": 10,
+          "module": "uniequip_003_billro",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_426_billro",
+          "frame": 362,
+          "row": 2,
+          "col": 4,
+          "direction": "RIGHT",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_426_billro",
+                "row": 2,
+                "col": 4
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 1052,
+          "when": {
+            "start": 1052,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 2602,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a3-n0",
+                "row": 2,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 4763,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a2-n0",
+                "row": 2,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 6878,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a7-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 9204,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a4-n0",
+                "row": 2,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 10952,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a8-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 12572,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a12-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "code": "CV-EX-8",
+    "initial": "02e16c96ebd4258ab69682288f72011da881408051c4fe17553d2ed0cc7c2b0d",
+    "deaths": [],
+    "status": "partial",
+    "best": {
+      "hash": "602e6f8dda2a6b441b005808a00e63953c5147fafafe78007582b9ead58c1aed",
+      "members": 1,
+      "actions": 9,
+      "evaluated": 1,
+      "passed": 0,
+      "clean": 0,
+      "verified": true,
+      "distinct": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        -3
+      ],
+      "example": "未全守或有拒绝，算至 F2308，击杀 2，漏 3，拒绝 0，首漏 F1396 w0-f0-a0-n0 匪帮混混头目，余血 4328.00"
+    },
+    "request": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_426_billro",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 1,
+          "skill_level": 10,
+          "module": "uniequip_002_billro",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_426_billro",
+          "frame": 362,
+          "row": 3,
+          "col": 2,
+          "direction": "RIGHT",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_426_billro",
+                "row": 3,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 752,
+          "when": {
+            "start": 752,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 2900,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a2-n0",
+                "row": 4,
+                "col": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 4266,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a2-n0",
+                "row": 4,
+                "col": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 5466,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a2-n1",
+                "row": 4,
+                "col": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 6878,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a7-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 9152,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a0-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 11152,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a2-n0",
+                "row": 4,
+                "col": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 12302,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a9-n0",
+                "row": 4,
+                "col": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "code": "CV-EX-8",
+    "initial": "76898215a8621e01d101ef6f41c74d36c6ec54bfdeaad22fdd20e10a2a76f1d1",
+    "deaths": [],
+    "status": "partial",
+    "best": {
+      "hash": "c5f0576b5206d94f890981e73de46c77be7eeae3a50970f8611e0a245410dc75",
+      "members": 1,
+      "actions": 9,
+      "evaluated": 1,
+      "passed": 0,
+      "clean": 0,
+      "verified": true,
+      "distinct": 1,
+      "score": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        -3
+      ],
+      "example": "未全守或有拒绝，算至 F2092，击杀 3，漏 3，拒绝 0，首漏 F1396 w0-f0-a0-n0 匪帮混混头目，余血 6000.00"
+    },
+    "request": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_426_billro",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 1,
+          "skill_level": 10,
+          "module": "uniequip_003_billro",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_426_billro",
+          "frame": 362,
+          "row": 7,
+          "col": 11,
+          "direction": "RIGHT",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_426_billro",
+                "row": 7,
+                "col": 11
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 752,
+          "when": {
+            "start": 752,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 1900,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f0-a2-n0",
+                "row": 7,
+                "col": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 3451,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a2-n1",
+                "row": 6,
+                "col": 12
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 4995,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w0-f1-a7-n0",
+                "row": 7,
+                "col": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 7652,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a0-n0",
+                "row": 6,
+                "col": 12
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 8802,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a1-n0",
+                "row": 7,
+                "col": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 10052,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a4-n1",
+                "row": 6,
+                "col": 12
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_426_billro",
+          "frame": 11262,
+          "when": {
+            "start": 0,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_426_billro"
+              },
+              {
+                "type": "enemy_at",
+                "target": "w1-f0-a10-n0",
+                "row": 5,
+                "col": 11
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

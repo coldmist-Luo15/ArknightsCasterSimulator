@@ -1,0 +1,170 @@
+{
+  "stage_id": "hard_05-01",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_4229_aphris",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_aphris",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4229_aphris",
+      "frame": 422,
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT",
+      "when": {
+        "start": 421,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4229_aphris",
+            "row": 5,
+            "col": 10
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4229_aphris",
+      "frame": 635,
+      "when": {
+        "start": 635,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "ray1",
+      "frame": 640,
+      "direction": "LEFT",
+      "row": 5,
+      "col": 8
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "ray2",
+      "frame": 641,
+      "direction": "DOWN",
+      "row": 5,
+      "col": 4
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "ray3",
+      "frame": 692,
+      "direction": "LEFT",
+      "row": 3,
+      "col": 4
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "trap_006_antidr",
+      "frame": 3105,
+      "row": 3,
+      "col": 8,
+      "direction": "UP",
+      "when": {
+        "start": 3104,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "trap_006_antidr",
+            "row": 3,
+            "col": 8
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "trap_006_antidr",
+      "frame": 3920,
+      "row": 4,
+      "col": 4,
+      "direction": "UP",
+      "when": {
+        "start": 3919,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "trap_006_antidr",
+            "row": 4,
+            "col": 4
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4229_aphris",
+      "frame": 5609,
+      "when": {
+        "start": 5609,
+        "delay": 0,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "next0",
+      "frame": 5619,
+      "direction": "LEFT",
+      "row": 5,
+      "col": 8
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "next1",
+      "frame": 5620,
+      "direction": "DOWN",
+      "row": 5,
+      "col": 5
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "next2",
+      "frame": 5621,
+      "direction": "RIGHT",
+      "row": 3,
+      "col": 5
+    }
+  ]
+}
