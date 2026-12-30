@@ -1,0 +1,60 @@
+{
+  "solver": "f3e2d13b2b54fed24ee6bce695deec2f8a10719f65027c7c4aec0e7debc7347a",
+  "cases": {
+    "crisis_v2_04-01": {
+      "payload": "ffdcd050226dc98dc85151a3b17a481b2efb5dadaba3f762bd4947d2122d7f6d",
+      "counts": {
+        "char_4133_logos": 68,
+        "char_180_amgoat": 68,
+        "char_4227_gallus": 68,
+        "char_450_necras": 68,
+        "char_213_mostma": 68,
+        "char_4204_mantra": 68,
+        "char_1046_sbell2": 68,
+        "char_4146_nymph": 68,
+        "char_4229_aphris": 68,
+        "char_4141_marcil": 68,
+        "char_501_durin": 68,
+        "char_4152_morphs": 68,
+        "char_1038_whitw2": 68
+      },
+      "before": [
+        "H5-1 同场执行尚缺 char_180_amgoat 的技能 2",
+        "H5-1 同场执行尚缺 char_4227_gallus 的技能 None",
+        "H5-1 同场执行尚缺 char_450_necras 的技能 1",
+        "H5-1 同场执行尚缺 char_4152_morphs 的技能 3"
+      ],
+      "after": []
+    },
+    "crisis_v2_05-01": {
+      "payload": "ac54ca0fd0f25b5f314deae1267acd2ae11327391563266a507cba5dfc4e14b1",
+      "counts": {
+        "char_4133_logos": 44,
+        "char_180_amgoat": 44,
+        "char_4229_aphris": 44,
+        "char_213_mostma": 44,
+        "char_1046_sbell2": 44,
+        "char_4141_marcil": 44,
+        "char_4146_nymph": 44,
+        "char_1038_whitw2": 44,
+        "char_377_gdglow": 44,
+        "char_297_hamoni": 44,
+        "char_4204_mantra": 44,
+        "char_450_necras": 44,
+        "char_4227_gallus": 44
+      },
+      "before": [
+        "字格的拓印、临时召唤和入水后的位移按本局战斗复核。静态路线只覆盖原生波次。",
+        "条件分支出兵依赖关卡事件，候选覆盖仅统计主波次已准入的出兵。",
+        "H5-1 同场执行尚缺 char_180_amgoat 的技能 2",
+        "H5-1 同场执行尚缺 char_297_hamoni 的技能 2",
+        "H5-1 同场执行尚缺 char_450_necras 的技能 2",
+        "H5-1 同场执行尚缺 char_4227_gallus 的技能 None"
+      ],
+      "after": [
+        "字格的拓印、临时召唤和入水后的位移按本局战斗复核。静态路线只覆盖原生波次。",
+        "条件分支出兵依赖关卡事件，候选覆盖仅统计主波次已准入的出兵。"
+      ]
+    }
+  }
+}
