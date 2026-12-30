@@ -90,7 +90,7 @@ class Return:
     gains: tuple
 
 
-def _reserve(batch, banks, step, *, skip=(), tail=False):
+def _reserve(batch, banks, step, *, skip=(), tail=False, skill_rule=_changeable):
     """只外推确实成功部署过、随后被击倒的成员。手排多次进退和自定义操作保留。"""
     actions = batch["request"]["actions"]
     losses = [r for r in batch["runs"] if r.get("first_leak")]
@@ -99,7 +99,7 @@ def _reserve(batch, banks, step, *, skip=(), tail=False):
         if i in skip or a.get("kind", "deploy") != "deploy" or uid not in banks or not _can_move(a):
             continue
         if any(
-            v.get("operator_id") == uid and (v.get("kind") != "skill" or not _changeable(v, uid))
+            v.get("operator_id") == uid and (v.get("kind") != "skill" or not skill_rule(v, uid))
             for j, v in enumerate(actions)
             if j != i and j not in skip
         ):
@@ -286,6 +286,74 @@ def _commands(batch, members, *, cast, immediate=False):
     return q, "".join(notes) + "逐局核对前段、转火、第二轮实收与后续接力。"
 
 
+def _repeating_order(action, uid):
+    """可直接续上的自动轮转。自定义条件、手排和只放一次的技能交回原策略。"""
+    rule = action.get("when", {})
+    tests = rule.get("all")
+    ready = dict(type="sp_ready", actor=uid)
+    return (
+        action.get("phase", "after_tick") == "after_tick"
+        and set(rule) == {"start", "delay", "all"}
+        and rule["delay"] == 0
+        and tests in ([ready], [ready, dict(type="not_stunned", actor=uid)])
+    )
+
+
+def _resume_companions(batch, context):
+    """为被提前击倒的队友恢复原位与朝向，保留原有技能循环和所有中继。"""
+    from arkengine.area_caster_skills import APHRIS
+
+    q, board = batch["request"], context["board"]
+    if board.scene.recal:
+        return []
+    banks = {b[0].uid: b for b in context["banks"] if b and b[0].uid != APHRIS and b[0].pick in q["squad"]}
+    if not banks:
+        return []
+    step = int(load_tables("V079").fixed_timestep() * ONE)
+    options = {}
+    for row in batch["runs"]:
+        if not row.get("first_leak"):
+            continue
+        case = dict(request=q, runs=[row])
+        for uid, death, ready, price, charge in _reserve(case, banks, step, skill_rule=_repeating_order):
+            end = row["first_leak"]["frame"] - (charge or 0) - 2
+            if ready - 1 > end or price > board.level["options"]["maxCost"]:
+                continue
+            actions = q["actions"]
+            first = next(
+                a for a in actions if a.get("kind", "deploy") == "deploy" and a["operator_id"] == uid
+            )
+            if not first.get("when") or charge is None:
+                continue
+            used = {o["index"] for o in row["field"]["orders"] if o["receipt"] == "已执行"}
+            if not any(
+                i not in used
+                and a.get("operator_id") == uid
+                and a.get("kind") == "skill"
+                and a["when"]["start"] <= end + charge
+                for i, a in enumerate(actions)
+            ):
+                continue
+            if uid in options and options[uid][0] <= ready:
+                continue
+            change = deepcopy(q)
+            position = dict(row=first["row"], col=first["col"])
+            tests = [
+                dict(type="deployable", actor=uid, **position),
+                dict(type="deployment_is", actor=uid, value=1),
+            ]
+            deploy = dict(first, frame=ready, when=dict(start=0, end=end, delay=1, all=tests))
+            change["actions"].append(deploy)
+            change["actions"].sort(key=lambda a: a["frame"])
+            name = banks[uid][0].site.card["name"]
+            note = (
+                f"{name}在 F{death} 阵亡，预计 F{ready} 能回 {coord(**position)}。"
+                f"等冷却、{price} 费和原格可用，只在首漏前有时间蓄技时补一次。保留原循环与中继。"
+            )
+            options[uid] = ready, ("return_resume_" + uid, change, note)
+    return [v[1] for v in sorted(options.values(), key=lambda v: v[0])]
+
+
 def return_options(batch, context):
     """按首漏敌人出场、半程或可部署时机给出少量整局候选。"""
     if not context:
@@ -293,7 +361,9 @@ def return_options(batch, context):
     if any(a.get("kind") == "relay_deploy" for a in batch["request"]["actions"]):
         from .axis_aphris import relay_returns
 
-        return relay_returns(batch, context)
+        hosts = relay_returns(batch, context)
+        peers = _resume_companions(batch, context)
+        return hosts[:1] + peers + hosts[1:]
     variants = []
     controls = []
     for anchor, prefer in (("spawn", True), ("middle", False), ("ready", True)):

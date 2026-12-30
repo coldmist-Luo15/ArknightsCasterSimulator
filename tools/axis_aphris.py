@@ -379,6 +379,15 @@ def _generation(action, n):
     return [t.get("value") for t in gates if t["type"] == "deployment_is" and t.get("actor") == APHRIS] == [n]
 
 
+def _same_target(test, actions, indices, order):
+    if test.get("type") != "enemy_hp" or test.get("value") != 100:
+        return False
+    return any(
+        _generation(order, n) and test in actions[idx].get("when", {}).get("all", ())
+        for n, idx in enumerate(indices[1:], 2)
+    )
+
+
 def _last_death(row, indices, cooldown):
     leak = row.get("first_leak")
     if not leak:
@@ -410,6 +419,32 @@ def _observed_goals(tasks, losses):
     return [replace(t, path=known[t.key]) if t.key in known else t for t in tasks]
 
 
+def _fixed_peers(deps, squad):
+    """A conditional replacement on the same tile retains the allied turn in the ray."""
+    peers = {p["operator_id"]: [] for p in squad if p["operator_id"] != APHRIS}
+    for a in deps:
+        uid = a["operator_id"]
+        if uid == APHRIS:
+            continue
+        if uid not in peers:
+            return False
+        peers[uid].append(a)
+    for uid, turns in peers.items():
+        if len(turns) == 1:
+            continue
+        if len(turns) != 2:
+            return False
+        first, other = turns
+        if any(first[k] != other[k] for k in ("row", "col", "direction")):
+            return False
+        if other.get("when", {}).get("all") != [
+            dict(type="deployable", actor=uid, row=first["row"], col=first["col"]),
+            dict(type="deployment_is", actor=uid, value=1),
+        ]:
+            return False
+    return True
+
+
 def relay_returns(batch, context):
     """After a real death, compare returning to the old ray and moving to the missed lane."""
     from arkengine.deployment import redeploy_frames
@@ -431,12 +466,7 @@ def relay_returns(batch, context):
         if a.get("operator_id") == APHRIS and a.get("kind", "deploy") == "deploy"
     ]
     n = len(indices)
-    if (
-        not n
-        or len(deps) != len(q["squad"]) + n - 1
-        or len(set(a["operator_id"] for a in deps)) != len(q["squad"])
-        or not any(a.get("kind") == "relay_deploy" for a in host)
-    ):
+    if not n or not _fixed_peers(deps, q["squad"]) or not any(a.get("kind") == "relay_deploy" for a in host):
         return []
     if any(not _generation(actions[j], k) for k, j in enumerate(indices[1:], 1)):
         return []
@@ -452,7 +482,7 @@ def relay_returns(batch, context):
             a["kind"] not in ("skill", "relay_deploy")
             or rule.get("fallback", "skip") != "skip"
             or not any(t["type"] == "sp_ready" and t["actor"] == APHRIS for t in rule.get("all", ()))
-            or any(t["type"] not in allowed for t in rule["all"])
+            or any(t["type"] not in allowed and not _same_target(t, actions, indices, a) for t in rule["all"])
             or n > 1
             and not any(_generation(a, k) for k in range(1, n + 1))
         ):
@@ -492,12 +522,33 @@ def relay_returns(batch, context):
         return []
     danger = _threat_before_death(batch["runs"], tasks, ready + charge, cutoff)
     paths = _coverage(tasks, ready + charge, until)
+    # A deployed replacement also changes aggro. Let the original team finish
+    # if it can do so before the last viable handoff on the observed route.
+    after = at
+    if n > 1 and len(goals) == 1:
+        from .axis_compare import clean, settled
+
+        target = next(iter(goals))
+        observed = [
+            r["killed_at"][target]
+            for r in batch["runs"]
+            if target in (r.get("killed_at") or {}) and settled(r) and clean(r)
+        ]
+        if observed:
+            after = max(at, max(observed) + 2)
+    late_start = ready + charge + (after - at)
+    delayed = []
     protect = []
     candidates = []
     for s in bank:
         if s.site.at in peers:
             continue
         choices = list(_beams(tables, board.scene, s, peers, stock))
+        if after > at and late_start < cutoff:
+            late = _best(choices, urgent, late_start, cutoff)
+            if late and len(late[1].relays) * stock.cost <= board.level["options"]["maxCost"]:
+                hazard, _ = first_exposure(s, after, cutoff)
+                delayed.append((late[0], -hazard, s, late[1]))
         if danger and choices:
             safety, _ = first_exposure(s, at, cutoff)
             guarded = max(choices, key=lambda beam: _defense_score(beam, danger, paths))
@@ -524,6 +575,8 @@ def relay_returns(batch, context):
     proposals = []
     used = set()
     variants = []
+    if delayed:
+        variants.append(("pending", *max(delayed, key=lambda v: v[:2])[-2:]))
     if protect:
         variants.append(("protect", *max(protect, key=lambda v: v[:2])[-2:]))
         variants.append(("protect_safe", *max(protect, key=lambda v: (v[0][0], v[1], v[0][1:]))[-2:]))
@@ -534,7 +587,8 @@ def relay_returns(batch, context):
     ):
         variants.append((label, *max(candidates, key=rank)[-2:]))
     for label, s, beam in variants:
-        identity = s.ident, beam.relays
+        planned = after if label == "pending" else at
+        identity = s.ident, beam.relays, planned
         if identity in used:
             continue
         used.add(identity)
@@ -542,9 +596,10 @@ def relay_returns(batch, context):
         for a in changed["actions"]:
             if n == 1 and a["operator_id"] == APHRIS and a.get("kind") in ("skill", "relay_deploy"):
                 a["when"]["all"].append(dict(type="deployment_is", actor=APHRIS, value=1))
-        deploy = dict(previous, **_unit(s.site.at, s.site.direction), frame=at)
+        deploy = dict(previous, **_unit(s.site.at, s.site.direction), frame=planned)
+        cast_at = ready + planned - at
         deploy["when"] = dict(
-            start=0,
+            start=planned - 1 if label == "pending" else 0,
             delay=1,
             all=[
                 dict(type="deployment_is", actor=APHRIS, value=n),
@@ -560,15 +615,20 @@ def relay_returns(batch, context):
             dict(type="not_stunned", actor=APHRIS),
             dict(type="dp", value=len(beam.relays) * stock.cost),
         ]
+        if label == "pending":
+            # Basic attacks can finish the job while the second SP gauge fills.
+            gates.append(dict(type="enemy_hp", target=target, value=100))
         orders = changed["actions"]
-        orders.extend((deploy, dict(kind="skill", **_sp_order(APHRIS, ready, 0, gates, 1))))
+        orders.extend((deploy, dict(kind="skill", **_sp_order(APHRIS, cast_at, 0, gates, 1))))
         occupied = {a.get("relay") for a in orders}
         for i, (p, face) in enumerate(beam.relays, 1):
             key = f"return_{i}" if n == 1 else f"return{n + 1}_{i}"
             while key in occupied:
                 key += "_"
             orders.append(
-                dict(kind="relay_deploy", **_unit(p, face, key), **_sp_order(APHRIS, ready, 0, gates, 3 + i))
+                dict(
+                    kind="relay_deploy", **_unit(p, face, key), **_sp_order(APHRIS, cast_at, 0, gates, 3 + i)
+                )
             )
         orders.sort(key=lambda a: a["frame"])
         price = s.site.cost * (2 + min(2, n)) // 2
@@ -580,6 +640,8 @@ def relay_returns(batch, context):
             why += f"只接第 {n} 次阵亡之后的缺口。"
             if len(goals) == 1:
                 why += f"等 {next(iter(goals))} 仍在场才上，已退场则保留费用。"
+        if label == "pending":
+            why += f"其他满命局最晚 F{planned - 2} 击杀，F{planned - 1} 才检查是否仍需接手。"
         if label.startswith("protect"):
             why += "优先截击曾以溅射击倒队友的敌人，须在其离手前接敌。"
         proposals.append(("return_relay_" + label, changed, why))

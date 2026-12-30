@@ -91,6 +91,66 @@ class OrdinaryRelayTests(unittest.TestCase):
         manual["actions"][19].pop("when")
         self.assertFalse(return_options(dict(request=manual, runs=[case]), self.context))
 
+    def test_resume_a_caster_in_a_relay_team_after_an_early_loss(self):
+        from pathlib import Path
+
+        from tools.axis_aphris import _fixed_peers
+        from tools.axis_compare import read_report
+
+        archive = Path(__file__).resolve().parents[1] / "runs/2026-12-30-wave-planning"
+        batches = read_report(archive / "resume-development.json.gz")["batches"]
+        base = batches["baseline"]
+        (case,) = [r for r in base["runs"] if r["first_leak"]]
+        q = base["request"]
+        (option,) = return_options(base, self.context)
+        name, changed, _ = option
+        self.assertEqual(name, "return_resume_" + MORPHEUS)
+        self.assertEqual(changed, batches["resume"]["request"])
+        (deploy,) = [a for a in changed["actions"] if a not in q["actions"]]
+        self.assertEqual((deploy["frame"], deploy["row"], deploy["col"]), (3922, 3, 2))
+        self.assertEqual(deploy["when"]["end"], case["first_leak"]["frame"] - 212)
+        self.assertIn(dict(type="deployment_is", actor=MORPHEUS, value=1), deploy["when"]["all"])
+        deps = [a for a in changed["actions"] if a["kind"] == "deploy"]
+        self.assertTrue(_fixed_peers(deps, q["squad"]))
+        deploy["direction"] = "LEFT"
+        self.assertFalse(_fixed_peers(deps, q["squad"]))
+        for manual in (True, False):
+            bad = deepcopy(dict(request=q, runs=[case]))
+            if manual:
+                bad["request"]["actions"][1].pop("when")
+            else:
+                bad["runs"][0]["field"]["orders"][0]["receipt"] = "待核"
+            self.assertFalse(return_options(bad, self.context))
+
+    def test_wait_for_the_normal_kill_then_check_life_again_before_casting(self):
+        from pathlib import Path
+
+        from tools.axis_compare import read_report
+
+        archive = Path(__file__).resolve().parents[1] / "runs/2026-12-30-wave-planning"
+        batches = read_report(archive / "guard-development.json.gz")["batches"]
+        base, guard = batches["baseline"], batches["guard"]
+        options = return_options(base, self.context)
+        name, plan, _ = options[0]
+        self.assertEqual(name, "return_relay_pending")
+        self.assertEqual(plan, guard["request"])
+        follow = [a for a in plan["actions"] if a not in base["request"]["actions"]]
+        deploy, skill, relay = follow
+        (case,) = [r for r in base["runs"] if r["first_leak"]]
+        key = case["first_leak"]["instance"]
+        last = max(r["killed_at"].get(key, 0) for r in base["runs"])
+        self.assertEqual(deploy["when"]["start"], last + 1)
+        for order in (deploy, skill, relay):
+            self.assertIn(dict(type="enemy_hp", target=key, value=100), order["when"]["all"])
+        for before, after in zip(base["runs"], guard["runs"], strict=True):
+            self.assertTrue(clean(after) and settled(after))
+            if before["first_leak"]:
+                self.assertEqual(after["receipt_counts"]["已执行"], before["receipt_counts"]["已执行"] + 1)
+                self.assertLess(after["killed_at"][key], skill["frame"])
+            else:
+                self.assertEqual(before["killed_at"], after["killed_at"])
+                self.assertEqual(before["receipt_counts"], after["receipt_counts"])
+
     def test_live_board_and_input_receipts_use_the_relay_identity(self):
         q = deepcopy(self.solo)
         q["actions"] = q["actions"][:5]
