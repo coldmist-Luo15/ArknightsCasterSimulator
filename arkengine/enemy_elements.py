@@ -71,6 +71,7 @@ class EnemyElements:
         self.logos_curse_remaining = 0
         self.freeze_resistance = 0
         self.resistance_marks = {}
+        self.resistance_aura = ONE
         self.scorched_earth = {}
         self.scorch_defense = {}
         self.qanik_auras = {}
@@ -105,6 +106,8 @@ class EnemyElements:
         resistance = base + self.freeze_resistance + sum(delta for delta, remaining in self.scorched_earth.values())
         if self.logos_curse is not None:
             resistance += self.logos_curse.resistance_add
+        if self.resistance_aura != ONE:
+            resistance = mul(resistance, self.resistance_aura)
         if scale is not None and scale != ONE:
             resistance = mul(resistance, _raw(scale))
         for ratio, _, _ in self.resistance_marks.values():

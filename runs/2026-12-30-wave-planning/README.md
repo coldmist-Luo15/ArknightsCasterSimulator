@@ -87,3 +87,5 @@
 [到格条件的修复](conditional-06.json.gz)记录莫斯提马与逻各斯在同局的三种安排。技能可用 `sp_ready` 与 `enemy_in_base_range` 并列。后者的 `target` 填敌人实例，由开技者当时的基础射程检查，扩大或全图技能仍可用指定格。`frame` 是计划帧，实际时点看 `axis_decisions` 和技能回执。对应的 E3 方案解决了原先首漏的目标，仍在斧手头目处漏怪。
 
 [莫菲丝退场回归](guard-departures.json.gz)把原来的两组种子逐局从头跑到结算，`entry`、`departure`、`inactive_attacks` 分别记录本体部署、离场和离场期间的新攻击。原 8 组对照与 11 组开发共 19 局的战报摘要、逐敌击杀、条件回执与结算相同。开发第 9 局 F1820 阵亡，F3922 返回，中间没有本体新起手。这里重复使用既有输入，不增加独立样本。
+
+[伊芙利特的同场回执](conditional-07.json.gz)包括 CV-EX-8 普通与莫菲丝组成的两套首排、转向和按首漏到格开技。四局未通关。`python -m unittest tools.test_squad_ifrit` 对比专项和同场，`tools.verify_ifrit_s2_override` 复核 V079 指令、灼伤时钟和有无重叠的关卡对照，后者需要本地原生库。

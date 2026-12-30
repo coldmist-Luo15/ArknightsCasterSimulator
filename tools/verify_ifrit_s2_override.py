@@ -94,16 +94,26 @@ def verify():
         assert ticks == expected and not group.expirations, (attached, ticks)
         cases.append(dict(attached=attached, ticks=ticks))
     request = json.loads((Path(__file__).resolve().parents[1]/"examples/SK-3-ifrit-s2-x.json").read_bytes())
+    # The shared animation clock now repeats every 83 frames, not 81.
+    # Keep the historical F741 input as the non-overlap control. At F743
+    # the next attack has a charge and overlaps the first burn again.
     request["actions"][0].update(row=2, col=4, direction="UP")
+    control = run_caster_stage(tables, request)
+    target = "w0-f2-a3-n0"
+    hits = [(e["frame"], e["kind"]) for e in control["events"]
+            if e.get("target") == target and e["kind"] in {"attack_hit", "ordinary_attack", "burn_tick"}]
+    assert hits == [(3841, "attack_hit"), (3871, "burn_tick"), (3897, "ordinary_attack"),
+                    (3901, "burn_tick"), (3931, "burn_tick")], hits
+    request["actions"][0]["frame"] = 743
     result = run_caster_stage(tables, request)
     key = "w0-f2-a3-n0"
     events = [e for e in result["events"] if e.get("target") == key]
-    second = [e for e in events if e["frame"] == 3924]
+    second = [e for e in events if e["frame"] == 3926]
     assert [e["kind"] for e in second] == ["burn_waiting","attack_hit"] and second[-1]["hp_after_q32"] == 0
     assert second[0]["active_expires"] == 3934
     assert [e["frame"] for e in events if e["kind"] == "defense_delta"] == [3843]
     assert [e["frame"] for e in events if e["kind"] == "burn_tick"] == [3873,3903]
-    assert result["stop"] == "stage_defeat" and result["through_frame"] > 3924
+    assert result["stop"] == "stage_defeat" and result["through_frame"] > 3926
     eyja=dict(operator="艾雅法拉",skill=2,module="Y")
     support=[dict(operator_id="char_180_amgoat",frame=3872,row=2,col=6,direction="RIGHT"),
              dict(operator_id="char_180_amgoat",kind="withdraw",phase="after_tick",frame=3880)]
@@ -113,7 +123,7 @@ def verify():
                  e["kind"]=="burn_tick"]
     assert burn_attack==[(3873,5415610146176),(3903,4668629450752)]
     return dict(library_sha256=DIGEST, native_site_count=sum(map(len, sites.values())), clocks=cases,
-                sk3=dict(target=key, stop=result["stop"], events=events,ally_aura_burn_attack=burn_attack),
+                sk3=dict(target=key, non_overlap_control=hits, deployment=743, stop=result["stop"], events=events,ally_aura_burn_attack=burn_attack),
                 native_limit="0x9d80b86 的受保护 DEFAULT 跳表项未独立解码；分组策略据资源枚举、组内代码及公开机制说明交叉判读。")
 
 

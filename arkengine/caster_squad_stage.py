@@ -84,7 +84,10 @@ class CompanionCasters:
         self.before_coroutines = []
         for action in super().actions_for_frame(frame):
             phase = action.get("phase")
-            if action["operator_id"] not in self.actors or action.get("kind") != "skill" or phase not in ("input", "before_coroutines"):
+            if (action["operator_id"] in self.actors and action.get("kind") == "withdraw"
+                    and phase in ("input", "before_coroutines")):
+                self.before_coroutines.append(action)
+            elif action["operator_id"] not in self.actors or action.get("kind") != "skill" or phase not in ("input", "before_coroutines"):
                 remaining.append(action)
             elif phase == "input":
                 self.player_action(frame, action)
@@ -191,6 +194,8 @@ class CompanionCasters:
                 iris.wake(frame, key, centers[key])
 
     def tick(self, frame):
+        if self.shared_board:
+            self.shared_board.after_walks()
         self.wake_iris(frame)
         super().tick(frame)
         for uid, actor in self.actors.items():
@@ -204,6 +209,8 @@ class CompanionCasters:
             trace = stage_readiness.get()
             if trace and uid != self.uid and uid in trace.skills:
                 trace.observe(uid, frame, actor.sp is not None and actor.sp.points >= actor.sp.cost)
+        if self.shared_board and self.shared_board.ifrit:
+            self.shared_board.ifrit.advance()
         for action in self.before_coroutines:
             self.player_action(frame, action)
         self.bolts(frame)

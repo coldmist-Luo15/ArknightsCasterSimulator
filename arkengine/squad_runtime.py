@@ -18,6 +18,7 @@ from .recal_logos import LOGOS, LogosCombat
 from .recal_nymph import NymphCombat
 from .recal_wolves import WolfCombat
 from .squad_ebenholz import EBENHOLZ, SquadEbenholz
+from .squad_ifrit import IFRIT, IfritEffects, SquadIfrit
 from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
@@ -27,6 +28,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(IFRIT, n): SquadIfrit for n in (2, 3)},
     **{(MANTRA, n): SquadMantra for n in (2, 3)},
     **{(SNOW, n): SquadSnow for n in (1, 2, 3)},
     **{(LIN, n): SquadLin for n in (1, 2, 3)},
@@ -194,6 +196,7 @@ class SquadBoard:
         self.allies = {uid: Ally(self, uid, card) for uid, card in battle.world.cards.items()}
         self.relays = set()
         self.live = LiveTargets(self)
+        self.ifrit = IfritEffects(self) if IFRIT in self.allies else None
         self.time_field = TimeField(self) if MOSTIMA in self.allies else None
         self.palsy_decay = PalsyDecay(self) if MANTRA in self.allies else None
         if MANTRA in self.allies and battle.world.wave.flags:
@@ -390,6 +393,10 @@ class SquadBoard:
             return lin.handler.receive(uid, source, loss, packet or dict(damage_type=damage_type))
         return loss
 
+    def after_walks(self):
+        if self.ifrit:
+            self.ifrit.aura(self.allies[IFRIT].handler)
+
     def before_incoming(self):
         if self.time_field:
             self.time_field.update_sp()
@@ -469,6 +476,8 @@ class SquadBoard:
             row = dict(e, target=target.id)
             if e["kind"] == "elemental_hp" and e.get("source") in ("mantra_s_3_overflow", "mantra_t_1", "mantra_projectile"):
                 row["operator_id"] = MANTRA
+            if e.get("source") == "ifrit_e_003_ele":
+                row["operator_id"] = IFRIT
             self.b.events.append(row)
             if e["kind"] == "burst_start" and e["element"] == "DARK":
                 self.on_dark(self.frame, target.id)
@@ -571,7 +580,7 @@ class SquadActor:
         self.sync()
 
     def button(self, frame, action):
-        if self.actor.uid == SNOW:
+        if self.actor.uid in (SNOW, IFRIT):
             self.actor.handler.press(action.get("phase", "after_tick"))
         else:
             self.actor.handler.press()
