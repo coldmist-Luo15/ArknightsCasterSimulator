@@ -3,7 +3,7 @@
 from arkengine.caster_catalog import MORPHEUS
 from arkengine.caster_squad_stage import ACTORS
 from arkengine.morphs_squad import LIVE_ALLIES
-from arkengine.recal_scene import H5_STAGES, STAGE_ID as RECAL
+from arkengine.recal_scene import STAGE_ID as RECAL
 
 __all__ = ("ADVICE", "MODERN", "RECAL", "SOLO", "TOGETHER", "available", "compatible")
 
@@ -37,7 +37,7 @@ ADVICE = {
     "char_1038_whitw2": "核对使魔、主靶和下一批的切换。",
     "char_4141_marcil": "核对法力与吟唱，收尾另查撤退和再部署。",
     "char_213_mostma": "核对自然回技加成与控制覆盖，保留后手。",
-    "char_4229_aphris": "核对直线覆盖和实际法伤减抗效果。",
+    "char_4229_aphris": "按中继器转向、延长和技能回收检查路径，再核实际受击与法穿。",
     "char_4146_nymph": "区分元素值结算和实际法伤，核对恐惧生效位置。",
     "char_4204_mantra": "核对法术伤害与元素效果触发先后。",
     "char_501_durin": "低费补漏，核对实际转火和承伤。",
@@ -45,11 +45,11 @@ ADVICE = {
 
 
 def available(stage, uid, skill):
-    if stage in H5_STAGES:
-        from arkengine.recal_battle import RecalBattle
+    from .axis_native import SHARED
 
+    if stage in SHARED:
         try:
-            RecalBattle.factory(uid, dict(skill=skill))
+            SHARED[stage].factory(uid, dict(skill=skill))
         except ValueError:
             return False
         return True

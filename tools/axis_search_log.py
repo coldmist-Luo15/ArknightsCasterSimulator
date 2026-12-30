@@ -96,6 +96,7 @@ def preflight(draft, names):
         )
         if p.get("strategy") == "alternate":
             lines.append("多支队伍依赖同一前排。本组暂去掉重复首发之一，重新选位、排费并核对后半场。")
+        lines.extend(f"- {note}" for note in p.get("tactics", ()))
         for estimate in p.get("gate_estimates", ()):
             actor = next(u["name"] for u in p["people"] if u["operator_id"] == estimate["actor"])
             lines.append(

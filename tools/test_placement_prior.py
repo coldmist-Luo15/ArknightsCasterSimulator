@@ -43,6 +43,19 @@ class PriorTests(unittest.TestCase):
             self.assertEqual(len(choices), len({r["operator_id"] for r in choices}))
         damage = result["candidates"]["主核输出"]
         pressure = result["candidates"]["真伤或法穿"]
+        from tools.axis_capabilities import available
+        live = result["executable_candidates"]
+        self.assertTrue(live["主核输出"])
+        for candidates in live.values():
+            self.assertEqual(len(candidates), len({p["operator_id"] for p in candidates}))
+            for p in candidates:
+                self.assertTrue(p["executor_available"] and p["sites"])
+                self.assertTrue(available("crisis_v2_04-01", p["operator_id"], p["skill"]))
+        self.assertFalse(next(p for p in damage if p["name"] == "烛煌")["executor_available"])
+        self.assertTrue(available("crisis_v2_04-01", "char_4152_morphs", 3))
+        self.assertFalse(available("crisis_v2_05-01", "char_4152_morphs", 3))
+        self.assertTrue(available("crisis_v2_05-01", "char_450_necras", 2))
+        self.assertFalse(available("crisis_v2_04-01", "char_450_necras", 2))
         self.assertEqual([(c["name"], c["skill"]) for c in damage],
                          [("莫菲丝", 3), ("逻各斯", 3), ("烛煌", 2)])
         self.assertEqual([(c["name"], c["skill"]) for c in pressure],

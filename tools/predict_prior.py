@@ -112,7 +112,10 @@ def predict(stage, model, top_k=5, *, request=None, phase=.5, benchmark=None, pr
     required = {key_for(r) for r, _, _, roles in pool if "真伤或法穿" in roles}
     pressure, resistance = resistance_rows(base, pressure_benchmark, required,
                                          ctx.global_features[MAP_FEATURES.index("max_res")], ctx.notes)
+    from .axis_capabilities import available
+
     roster, heatmaps, reviews = {}, [], []
+    executable = {}
     estimates = {"主核输出": [], "真伤或法穿": []}
     for role in ROLES:
         candidates = []
@@ -142,6 +145,7 @@ def predict(stage, model, top_k=5, *, request=None, phase=.5, benchmark=None, pr
                 panel = ctx.scene.recal.prepare_panel(pick["operator_id"], "CASTER", panel)
             metrics, site = role_values(role, panel, cells, damage, damage_window)
             choice = dict(**pick, name=card["name"], version=row["version"], roles=roles, role_metrics=metrics,
+                          executor_available=available(ctx.identity["stage_id"], pick["operator_id"], pick["skill"]),
                           score=next(iter(metrics.values())), score_metric=next(iter(metrics)),
                           metric_site=site, damage10=damage["damage10"]["mean"], damage30=damage["damage30"]["mean"],
                           damage_method=damage["method"], benchmark_resistance=target_res)
@@ -153,6 +157,13 @@ def predict(stage, model, top_k=5, *, request=None, phase=.5, benchmark=None, pr
         distinct = {}
         for _, choice, cells in candidates:
             distinct.setdefault(choice["operator_id"], (choice, cells))
+        # 保留原来的纯几何和伤害榜。另给能在本图自主行动的技能排序，
+        # 在干员去重之前过滤，否则未接入的技能会挡住同一干员已接入的另一招。
+        ready = {}
+        for _, choice, cells in candidates:
+            if choice["executor_available"]:
+                ready.setdefault(choice["operator_id"], (choice, cells))
+        executable[role] = [dict(p, sites=cells[:top_k]) for p, cells in list(ready.values())[:3]]
         selected = list(distinct.values())[:3]
         roster[role] = [p for p,_ in selected]
         heatmaps.extend(dict(role=role, name=p["name"], operator_id=p["operator_id"], skill=p["skill"],
@@ -167,14 +178,15 @@ def predict(stage, model, top_k=5, *, request=None, phase=.5, benchmark=None, pr
     if MORPHEUS not in excluded and not any(p["operator_id"] == MORPHEUS for _,p,_,_ in pool):
         reviews.append(dict(role=None,rank=None,reason="当前统一伤害基准缺少莫菲丝，须补齐基准才能核对排名"))
     return dict(stage=ctx.identity, demand=dict(zip(ROLES, weights)), map_features=dict(zip(MAP_FEATURES,ctx.global_features)),
-                deployment_phase=phase, candidates=roster, heatmaps=heatmaps, case_review=reviews, damage_window=damage_window,
+                deployment_phase=phase, candidates=roster, executable_candidates=executable,
+                heatmaps=heatmaps, case_review=reviews, damage_window=damage_window,
                 estimate_only_damage=estimates,
                 rank_basis=dict(demand="需求头估计本图优先考虑的职能。每个职能独立选三名不同干员。",
                     damage=f"输出按 {damage_window} 秒单靶期望总伤排序，平手比较另一窗口。法穿榜优先采用与本图最高法抗匹配的同靶实测。仅有估算的配置单列待测。",
                     coverage=SITE_ORDER, support="覆盖指标依次比较，同值时比较固定窗口伤害。地图几何只表示接敌机会。落地补技力比较部署费，高台承伤先比较静态生命面板。",
                     sites="按技能用途的几何基准分加有界线性残差排序。" if
                     model["placement"].get("kind")=="purpose_geometry_residual" else "按原站位模型的预测分排序。"),
-                scope="原图读图先验。进门与覆盖按无阻挡路线估计，单靶基准和机理条件仍需在实际整队回放核对。",
+                scope="candidates 是读图和单靶基准排名。executable_candidates 另查本图该技能能否自主行动。同场组合、费用、实际阻挡与全守仍须整局回放。",
                 notes=list(dict.fromkeys(ctx.notes)))
 
 

@@ -69,7 +69,8 @@ def propose(batch, context):
     cost = int(card["panel"]["cost"])
     if cost > opts["maxCost"]:
         return []
-    booked = {(a["row"], a["col"]) for a in deploys.values()}
+    relays = {i: a for i, a in enumerate(q["actions"]) if a.get("kind") == "relay_deploy"}
+    booked = {(a["row"], a["col"]) for a in (*deploys.values(), *relays.values())}
     costs = {bank[0].uid: bank[0].site.cost for bank in context["banks"] if bank[0].pick in q["squad"]}
     costs[DEVICE] = cost
     if any(a["operator_id"] not in costs for a in deploys.values()):
@@ -80,11 +81,19 @@ def propose(batch, context):
             o["frame"]
             for r in rows
             for o in r.get("field", {}).get("orders", ())
-            if o["index"] in deploys and o.get("frame") is not None
+            if (o["index"] in deploys or o["index"] in relays) and o.get("frame") is not None
         ),
         default=0,
     )
     spent = sum(costs[a["operator_id"]] for a in deploys.values())
+    if relays:
+        from .axis_aphris import APHRIS, _stock
+
+        owner = next((b[0] for b in context["banks"] if b[0].uid == APHRIS and b[0].pick in q["squad"]), None)
+        if not owner:
+            return []
+        spent += len(relays) * _stock(load_tables("V079"), owner.site.card).cost
+        last = max(last, *(a["frame"] for a in relays.values()))
     timer = NaturalCostClock(opts["costIncreaseTime"], load_tables("V079").fixed_timestep())
     at = deployment_frame(timer, opts["initialCost"], spent + cost, last)
     tasks = {
@@ -124,3 +133,72 @@ def propose(batch, context):
             why += "先查 " + "、".join(dict.fromkeys(intent[:3])) + "，再看装置承伤和下次锁定。"
         result.append((f"jammer_{n + 1}", v, why))
     return result
+
+
+def intercept(plan, form, board, tasks):
+    """按无人机进入我方普攻区之前的滞空时间布设手牌，不把两台的重叠范围算两次。"""
+    scene = board.scene
+    rule = getattr(scene, "recal", None)
+    card = rule.token_cards.get(DEVICE) if rule else None
+    if not card:
+        return
+    opts = scene.level["options"]
+    unit_cost = int(card["panel"]["cost"])
+    if unit_cost > opts["maxCost"]:
+        return
+    allies = {s.site.at for s, _, _ in form.members}
+    reach = set().union(*(s.site.base for s, _, _ in form.members))
+    available = [(p, set(shape)) for p, shape in _positions(scene, card) if p not in allies]
+    spans = []
+    for t in tasks:
+        tags = scene.enemies[t.enemy]["enemyTags"]["m_value"] or ()
+        if not t.ranged or "drone" not in tags or "disarmed_immune" in rule.enemy_buffs.get(t.enemy, {}):
+            continue
+        for p, lo, hi in t.path:
+            if p in reach:
+                break
+            if hi > lo:
+                spans.append((p, lo, hi))
+    if not spans:
+        return
+    timer = NaturalCostClock(opts["costIncreaseTime"], load_tables("V079").fixed_timestep())
+    covered = set()
+    last = form.members[-1][1]
+    for _ in range(card["initial_count"]):
+        if plan["slots"] + card["slots"] + sum(scene.predefine_slot_costs.values()) > opts["characterLimit"]:
+            break
+        at = deployment_frame(timer, opts["initialCost"], plan["cost"] + unit_cost, last)
+        trials = []
+        for pos, shape in available:
+            gain = sum(max(0, hi - max(lo, at)) for p, lo, hi in spans if p in shape and p not in covered)
+            if gain > 0:
+                trials.append((gain, -board.estimated_exposure.get(pos, 0), pos, shape))
+        if not trials:
+            break
+        gain, _, (r, c), shape = max(trials)
+        covered.update(shape)
+        available = [(p, area) for p, area in available if p != (r, c)]
+        hand = dict(
+            kind="deploy",
+            operator_id=DEVICE,
+            frame=at,
+            row=r,
+            col=c,
+            direction="UP",
+            when=dict(
+                start=at - 1,
+                delay=1,
+                all=[
+                    dict(type="deployable", actor=DEVICE, row=r, col=c),
+                    dict(type="deployed_once", actor=form.members[-1][0].uid),
+                ],
+            ),
+        )
+        plan["request"]["actions"].append(hand)
+        plan["cost"] += unit_cost
+        plan["slots"] += card["slots"]
+        plan["tactics"].append(
+            f"预计 F{at}，等 {unit_cost} 费够在 {coord(r, c)} 放干扰装置，"
+            f"按无阻挡轨迹逐架累计，新增覆盖约 {gain / 30:.1f} 秒。核对装置被毁后的下一次锁定。"
+        )
+        last = at

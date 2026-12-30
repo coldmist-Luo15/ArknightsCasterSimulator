@@ -221,12 +221,17 @@ def select_diverse(forms, limit, key):
     return (chosen + rest)[:limit]
 
 
+def task_weights(tasks):
+    first = min((t.due for t in tasks if t.due is not None), default=0)
+    weights = [(t.weight**0.5) * (1 + 0.5 * (t.due is not None and t.due <= first + 150)) for t in tasks]
+    total = sum(weights)
+    return first, [w / total for w in weights]
+
+
 def build_formations(board, tasks, banks, required, max_members, slots, beam, *, opening=None):
     opts = board.level["options"]
     timer = NaturalCostClock(opts["costIncreaseTime"], load_tables("V079").fixed_timestep())
-    first = min((t.due for t in tasks if t.due is not None), default=0)
-    weights = [(t.weight**0.5) * (1 + 0.5 * (t.due is not None and t.due <= first + 150)) for t in tasks]
-    weights = [w / sum(weights) for w in weights]
+    first, weights = task_weights(tasks)
     pool = [Formation((), 0, 0, 0, (0.0,) * len(tasks))]
     history = []
     contacts = {}
@@ -715,6 +720,22 @@ def draft(
             rotate_core(
                 board, tasks, subset, mandatory, choices, eligible, min_operators, max_operators, slots, beam
             )
+        from .axis_compact import diversify
+
+        choices = diversify(
+            board,
+            tasks,
+            subset,
+            mandatory,
+            choices,
+            min_operators,
+            max_operators,
+            slots,
+            limit,
+            shared=sid in H5_STAGES,
+            modern=MORPHEUS in mandatory,
+            reserve=reserve,
+        )
         selection.extend(choices)
         if sid not in H5_STAGES and choices:
             reserve.extend(reorder(board, tasks, eligible, [f for f, _ in choices]))
@@ -729,6 +750,22 @@ def draft(
         base = _ordinary_request(load_tables("V079"), base)
     if excluded:
         base["excluded_operator_ids"] = sorted(excluded)
+    plans = []
+    for form, strategy in selection:
+        plan = materialize(base, form, tasks, strategy=strategy)
+        if strategy == "coverage":
+            plan["tactics"] = ["单人留场。只靠普攻和自然生成的仆役守路，核对实际落格、承伤和下一只接手。"]
+        if strategy == "blocker":
+            plan["tactics"] = ["单人先试召唤物接手。核对实际落点和阻挡，留意重召或献祭后漏掉的敌人。"]
+        if strategy in ("compact", "reserve_finish"):
+            from .axis_compact import complete
+
+            complete(plan, form, board, tasks)
+        if sid in H5_STAGES:
+            from .axis_aphris import complete as fit_relays
+
+            fit_relays(plan, form, board, tasks)
+        plans.append(plan)
     return dict(
         format="arkskill.draft.v1",
         stage=board.identity,
@@ -752,5 +789,5 @@ def draft(
         ],
         groups=passage(tasks),
         reserve=[materialize(base, f, tasks, strategy="coverage") for f in reserve],
-        plans=[materialize(base, f, tasks, strategy=strategy) for f, strategy in selection],
+        plans=plans,
     )

@@ -4,7 +4,9 @@ from copy import deepcopy
 from dataclasses import dataclass
 from itertools import combinations, takewhile
 
+from arkengine.area_caster_skills import APHRIS
 from arkengine.baked_mount import single
+from arkengine.elemental_casters import NECRAS
 from arkengine.blocking import enemy_block_profile
 from arkengine.caster_catalog import MORPHEUS, resolve_caster_loadout
 from arkengine.caster_prefabs import caster_prefab_evidence
@@ -149,6 +151,11 @@ def placements(tables, scene, picks, notes, *, require_executor=True):
     occupied = {cell(u["position"]) for u in scene.predefines}
     tiles = {(r, c): scene.tile(r, c) for r in range(rows) for c in range(cols) if (r, c) not in occupied}
     result = []
+    if scene.recal and require_executor:
+        # 四个同场入口的可用干员并不相同。使用正式编辑器与回放共用的关卡分派。
+        from tools.axis_native import SHARED
+
+        battle = SHARED[scene.stage["stageId"]]
     for pick in picks:
         name = pick.get("operator", pick.get("operator_id"))
         card = resolve_caster_loadout(tables, name, **{k: pick[k] for k in
@@ -161,17 +168,34 @@ def placements(tables, scene, picks, notes, *, require_executor=True):
         hand = resolve_card(tables, uid, **equipment)
         cost = hand["cost"]
         if scene.recal:
-            from arkengine.recal_battle import RecalBattle
             if require_executor:
                 try:
-                    RecalBattle.factory(uid,card)
+                    battle.factory(uid, card)
                 except ValueError as exc:
                     notes.append(str(exc))
                     continue
             cost = int(scene.recal.prepare_panel(uid, "CASTER", card["panel_attributes"])["cost"])
+        # 空图只投影当前几何。队友转向、中继延伸和仆役生成后的位置由实战重算。
+        state = None
         landings = set()
         summon_block = 0
-        if uid == MORPHEUS:
+        if uid == APHRIS:
+            state = dict(relays=[], allied_turns=[])
+        elif card.get("skill_id") == "skchr_marcil_2":
+            # 部署后的第一次开技没有升级使魔。第二次的扩展格不能提前算入。
+            state = dict(upgraded=False)
+        elif uid == NECRAS and card["skill"]:
+            # Default 召唤在不开技能时也会发生。这里只取普攻范围内的合法格。
+            # S1 的圆形伤害还依赖生成或升级时的仆役中心，不提前给爆炸计分。
+            if card["skill"] == 1:
+                state = dict(area="summon_tiles")
+            evidence = caster_prefab_evidence(tables, uid, card["skill"], skill_level=card["skill_level"],
+                                               module_id=card["module"], module_level=card["module_level"])
+            selector, = (c["fields"]["_options"] for c in evidence["character"]["components"]
+                         if c["script"] == "NecromancerQueueTileSelector"
+                         and c["path"].startswith("Modes/Default/") and "/TrySpawnToken/" in c["path"])
+            landings = {p for p, tile in tiles.items() if permits_summon(tile, selector, p in banned)}
+        elif uid == MORPHEUS:
             evidence = caster_prefab_evidence(tables, uid, card["skill"])
             selector = kalton_tile_options(evidence)
             token_id, = evidence["tokens"]
@@ -184,7 +208,7 @@ def placements(tables, scene, picks, notes, *, require_executor=True):
             for heading in ("RIGHT", "UP", "LEFT", "DOWN"):
                 place = dict(row=pos[0], col=pos[1], direction=heading)
                 base = set(placement_range(tables, card, place, rows, cols)["cells"])
-                active = placement_range(tables, card, place, rows, cols, True) if card["skill"] else {}
+                active = placement_range(tables, card, place, rows, cols, True, state=state) if card["skill"] else {}
                 if active.get("reason") and active["reason"] not in notes:
                     notes.append(active["reason"])
                 result.append(Site(card, pos, heading, base, set(active.get("cells", ())),

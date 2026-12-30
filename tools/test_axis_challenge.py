@@ -41,6 +41,20 @@ class ChallengeTests(unittest.TestCase):
         extra["provisional"]["runs"][1]["unconfirmed"] = ["x"]
         self.assertIsNone(choose(choices, extra))
 
+    def test_spare_slot_for_equal_cost_position(self):
+        def samples(outcomes, offset):
+            items = sequence([4, 1, 1, 1], outcomes, offset=offset)
+            for i, item in enumerate(items):
+                item["request"]["actions"][0].update(operator_id="a", kind="deploy", row=0, col=i)
+                item["request_sha256"] = fingerprint(item["request"])
+            return items
+
+        items = samples([[0]] * 4, 0)
+        choices = finalists({b["request_sha256"]: b for b in items}, items[1])
+        self.assertEqual(list(choices), ["baseline", "provisional", "alternate_2"])
+        extra = samples([[0, 0], [3, 3], [0, 0], [4, 0]], 50)
+        self.assertEqual(choose(choices, dict(zip(choices, extra[:3], strict=True))), "alternate_2")
+
     def test_does_not_exchange_a_guarded_success_or_accept_a_duplicate(self):
         a, b = sequence([3, 1], [[0], [0]])
         opts = finalists(dict(a=a, b=b), b)
@@ -58,7 +72,9 @@ class ChallengeTests(unittest.TestCase):
         q["actions"][0]["direction"] = "DOWN"
         with TemporaryDirectory() as d:
             p = Path(d) / "round"
-            result = solve(p, request=q, budget=1, trials=1, base=351, challenge=2, confirm=1, confirm_base=650)
+            result = solve(
+                p, request=q, budget=1, trials=1, base=351, challenge=2, confirm=1, confirm_base=650
+            )
             extra = result["challenge_pairs"]
             self.assertEqual(len(extra), 2)
             group = next(iter(result["versions"].values()))

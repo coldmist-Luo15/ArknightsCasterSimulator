@@ -228,6 +228,25 @@ def idle_buttons(request, rows):
     }
 
 
+def _omit_buttons(actions, buttons):
+    """同一轮开技和中继器按同一观测信号送出。不能只删开技，把空投指令留下。"""
+    links = []
+    for i in buttons:
+        action = actions[i]
+        when = action.get("when")
+        if when:
+            links.append((action["operator_id"], {k: v for k, v in when.items() if k != "delay"}))
+    return [
+        a
+        for i, a in enumerate(actions)
+        if i not in buttons
+        and not (
+            a.get("kind") == "relay_deploy"
+            and (a["operator_id"], {k: v for k, v in a.get("when", {}).items() if k != "delay"}) in links
+        )
+    ]
+
+
 def simplify(request, minimum, required, rows=()):
     """仅精简由求解器新建的轴。重接部署前置关系，不改用户提供的轴或任意现场逻辑。"""
     actions = request["actions"]
@@ -237,7 +256,7 @@ def simplify(request, minimum, required, rows=()):
     unused = idle_buttons(request, rows)
     if unused:
         q = deepcopy(request)
-        q["actions"] = [a for i, a in enumerate(q["actions"]) if i not in unused]
+        q["actions"] = _omit_buttons(q["actions"], unused)
         yield (
             "idle",
             q,
@@ -284,11 +303,12 @@ def simplify(request, minimum, required, rows=()):
             yield "drop_" + uid, q, f"去掉 {uid}，按余下人员的顺序重新等费，核对每批是否仍然全守。"
     if len(buttons) > 1:
         q = deepcopy(request)
-        q["actions"] = [a for a in q["actions"] if a.get("kind") != "skill"]
+        q["actions"] = _omit_buttons(q["actions"], buttons)
         yield "autonomous", q, "取消手动开技，检验单靠普攻、被动与自动技能能否整局全守。"
     for i in reversed(buttons):
         q = deepcopy(request)
-        removed = q["actions"].pop(i)
+        removed = actions[i]
+        q["actions"] = _omit_buttons(q["actions"], {i})
         yield "omit_" + str(i), q, f"去掉 {removed['operator_id']} 第 {i + 1} 手技能，确认是否实际必需。"
 
 

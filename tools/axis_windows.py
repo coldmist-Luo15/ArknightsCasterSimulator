@@ -4,8 +4,10 @@ from bisect import bisect_left
 from functools import lru_cache
 from math import ceil
 
-from arkengine.caster_catalog import AMIYA, PURGATORY
+from arkengine.caster_catalog import AMIYA, IRIS, MORPHEUS, PURGATORY
+from arkengine.elemental_casters import NECRAS, NYMPH
 from arkengine.eyja_aura import EYJA
+from arkengine.passenger_live import PassengerBattle
 from tools.axis_document import coord
 
 
@@ -116,10 +118,78 @@ def _entry_bonus(loadout):
 def first_charge(station, *, returning=False):
     """返场的炎狱炎熔不再获得首次部署加成。其他来源的额外回复由回放决定。"""
     data = station.site.card["skill_row"]["spData"]
+    from arkengine.caster_drone_chain_mystic import LAPPLAND
+    from arkengine.elemental_casters import _board
+
     entry = station.uid == EYJA or station.uid == PURGATORY and not returning
     bonus = _entry_bonus(tuple(sorted(station.pick.items()))) if entry else 0
+    if station.uid == LAPPLAND:
+        # 与同场的浮游单元执行器相同，取当前潜能和模组的队内初始技力。
+        bonus = int(_board(station.site.card, 1, "2")["sp"])
     missing = max(0, data["spCost"] - data["initSp"] - bonus)
     return ceil(30 * missing / max(0.01, data["increment"]))
+
+
+@lru_cache(maxsize=64)
+def _cast_clock(uid, slot, level, module, tier, facing):
+    from arkengine.caster_cast import run_committed_cast
+    from arkengine.caster_prefabs import caster_prefab_evidence
+    from tools.placement_prior import load_tables
+
+    tables = load_tables("V080" if uid == MORPHEUS else "V079")
+    evidence = caster_prefab_evidence(
+        tables, uid, slot, skill_level=level, module_id=module, module_level=tier
+    )
+    timing = run_committed_cast(tables, evidence, horizon=0, facing=facing, commit_phase="after_tick")
+    return timing["natural_end"]["end"], timing["natural_end"]["first_recovery_tick"]
+
+
+def _clock(station):
+    card = station.site.card
+    return _cast_clock(
+        station.uid,
+        card["skill"],
+        card["skill_level"],
+        card["module"],
+        card["module_level"],
+        "Back" if station.site.direction == "UP" else "Front",
+    )
+
+
+def _resummons(station, frame, tasks, strategy):
+    """空场也能重召。按施法动作结束和恢复技力的时钟排队，实际按键仍等现场技力。"""
+    card = station.site.card
+    end, recover = _clock(station)
+    data = card["skill_row"]["spData"]
+    cycle = recover - 1 + ceil(30 * data["spCost"] / data["increment"])
+    ready = frame + first_charge(station)
+    last = ceil(max((t.due or 0 for t in tasks), default=0))
+    result = []
+    for at in range(ready, last, cycle):
+        start = max(frame + 1, at - cycle + recover)
+        result.append(
+            dict(
+                ready_est=at,
+                at_est=at,
+                duration=end,
+                cycle=cycle,
+                timing_note=f"约 F{at} 技力满即重召，检查仆役重生格和爆炸命中。",
+                action=dict(
+                    kind="skill",
+                    operator_id=station.uid,
+                    frame=at,
+                    when=dict(
+                        start=start,
+                        end=min(last, at + recover - 1),
+                        delay=0,
+                        all=[dict(type="sp_ready", actor=station.uid)],
+                    ),
+                ),
+            )
+        )
+        if strategy == "reserve":
+            break
+    return result
 
 
 def skill_windows(station, frame, tasks, *, strategy="cycle"):
@@ -131,6 +201,9 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
 
     if station.uid == MARCIL and station.pick["skill"] == 3:
         return chant_window(station, frame, tasks, early=strategy == "early")
+    profile = (station.uid, station.pick["skill"])
+    if profile == (NECRAS, 1) and strategy != "hold":
+        return _resummons(station, frame, tasks, strategy)
     data = skill["spData"]
     speed = max(0.01, data["increment"])
     ready = frame + first_charge(station)
@@ -145,16 +218,28 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
         return []
     opportunities.sort(key=lambda o: (o[0], -o[1].weight, o[1].key))
     duration = max(0, round(skill["duration"] * 30))
+    # 三技能按攻击次数结束，表内 -1 不表示常驻。预计时长只给战前窗口分组。
+    volley = station.uid == NECRAS and station.pick["skill"] == 3
+    if volley:
+        panel = station.site.card["panel_attributes"]
+        params = {b["key"]: b["value"] for b in skill["blackboard"]}
+        count = params["attack@necras_s_3[attack_cnt].max_stack_cnt"]
+        duration = ceil(30 * count * panel["baseAttackTime"] * 100 / panel["attackSpeed"])
+    # 有些技能表内 duration=-1，但动作完成就会重新回技。不要把它们当成开关技。
+    instant = profile in {(MORPHEUS, 1), (PassengerBattle.uid, 3), (NYMPH, 2)}
+    if instant:
+        duration, recovery = _clock(station)
     # Infinite/toggle durations, Chimera's forced leave and non-temporal SP
     # recovery need a replay observation before proposing another activation.
     once = (
         station.uid == AMIYA
-        or skill["duration"] < 0
+        or (skill["duration"] < 0 and not (volley or instant))
         or data["spType"] != "INCREASE_WITH_TIME"
         or data["increment"] <= 0
         or strategy == "reserve"
     )
-    cycle = None if once else duration + max(1, ceil(30 * data["spCost"] / speed))
+    pause = recovery - 1 if instant else duration
+    cycle = None if once else pause + max(1, ceil(30 * data["spCost"] / speed))
     if strategy == "early" and station.uid != AMIYA:
         # Reserve the first cast for the earliest exit it can reach, rather
         # than a stationary enemy that entered the same range at spawn.
@@ -174,7 +259,9 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
     elif strategy == "gates":
         chosen = defend_gates(opportunities, cells, ready, duration, cycle)
     else:
-        chosen = select_windows(opportunities, duration, cycle, force_first=strategy == "early")
+        # 阵法术师不开技没有普攻，单人队优先接住首个可以接触的敌人。
+        first = strategy == "early" or station.site.card.get("branch") == "phalanx"
+        chosen = select_windows(opportunities, duration, cycle, force_first=first)
     result = []
     for at, target, p in chosen:
         result.append(
@@ -201,6 +288,22 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
                 ),
             )
         )
+        if profile in {(IRIS, 2), (PassengerBattle.uid, 3), (NECRAS, 2)}:
+            # 出生、地道出口有一帧差。当前格已可见时，输入阶段的选靶器可能还读不到对象。
+            result[-1]["action"]["when"]["stable_frames"] = 2
+            result[-1]["timing_note"] = (
+                f"预计 F{at}，等 {target.name} {target.key} 在 {coord(*p)} 且技力够，连续两帧确认后开。"
+            )
+        if volley:
+            # 仆役可能已经拦住或击杀原定的进格目标。此技不要求目标存活。
+            signal = result[-1]["action"]["when"]
+            signal.update(start=at)
+            if cycle:
+                signal["end"] = at + cycle - 1
+            signal["all"] = [dict(type="sp_ready", actor=station.uid)]
+            result[-1]["timing_note"] = (
+                f"预计 {target.name} 到 {coord(*p)}，F{at} 起技力够即开，核三次齐射与仆役献祭。"
+            )
         if cycle:
             ready = at + cycle
     return result

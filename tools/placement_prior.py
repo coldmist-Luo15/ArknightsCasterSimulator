@@ -14,6 +14,7 @@ from arkengine.caster_prefabs import caster_prefab_evidence
 from arkengine.eyja_ignition import ignition_circle_overlap
 from arkengine.lin_incoming import CLIFF
 from arkengine.morphs_kaltons import kalton_tile_options
+from arkengine.elemental_casters import NECRAS
 from arkengine.necras_servants import permits_summon
 from arkengine.opening_scene import PinnedTables
 from arkengine.opening_spawns import first_fragment_action_frame
@@ -369,12 +370,16 @@ class BattleMap:
             row = dict(row=s.at[0], col=s.at[1], direction=s.direction, directions=[s.direction], deploy_cost=s.cost, features=features)
             if ring_radius is not None:
                 row["skill_projection_condition"] = "火圈由烛煌本人承载，按格心投影。其他友方成为最高生命宿主时须按其位置复算。"
-            if s.card["operator_id"] == MORPHEUS:
+            if s.card["operator_id"] == "char_4229_aphris":
+                row["skill_projection_condition"] = "尚未部署中继器和转向队友，按直线投影。实战按当帧折线重算。"
+            servant_spawn = s.card.get("skill_id") == "skchr_necras_1"
+            if servant_spawn:
+                row["skill_projection_condition"] = "仆役候选召唤区。实际爆炸中心由生成或升级时的位置确定。"
+            if s.card["operator_id"] in (MORPHEUS, NECRAS):
                 row["summonable_in_base"] = sorted(s.landings)
             if role[ROLES.index("召唤物阻挡")]:
-                # A summon needs a ground enemy on the relevant route. Only Kalton's
-                # exact landing set is known here; other placements still need replay.
-                footprint = s.landings if s.card["operator_id"] == MORPHEUS else active
+                # 当前已解析的合法落格不含未来占位，具体生成仍须回放。
+                footprint = s.landings if s.card["operator_id"] in (MORPHEUS, NECRAS) else active
                 row["ground_routes_in_range"] = sum(r.ground and bool(footprint.intersection(r.path)) for r in self.routes)
             seen[key] = row
             result.append(row)

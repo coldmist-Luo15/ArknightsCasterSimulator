@@ -7,7 +7,7 @@ from tools.eval_seeds import fingerprint, stream_key, write_json
 
 
 def finalists(seen, provisional):
-    """保留首次全守、最后一次精简前及精简后。数轮都全守时也只补算至多三条轴。"""
+    """先保全守及精简链，剩余席位复验同成本的异格方案。总计至多三条。"""
     trail = []
     for item in seen.values():
         if not verified(item) or not all(map(clean, item["runs"])):
@@ -21,6 +21,29 @@ def finalists(seen, provisional):
         options["previous"] = trail[-2]
     if len(trail) > 1:
         options["provisional"] = trail[-1]
+
+    # 首张图的一局不能决定同人同手的站位优劣。保留原全守对照，不因手数下限跳过补测。
+    def positions(b):
+        return tuple(
+            (a.get("operator_id"), a["row"], a["col"], a.get("direction"))
+            for a in b["request"]["actions"]
+            if a.get("kind", "deploy") == "deploy" and "row" in a and "col" in a
+        )
+
+    if len(options) < 3:
+        used = {positions(b) for b in options.values()}
+        for item in seen.values():
+            if (
+                verified(item)
+                and all(map(clean, item["runs"]))
+                and cost(item) == cost(provisional)
+                and item["request"]["squad"] == provisional["request"]["squad"]
+                and positions(item) not in used
+            ):
+                options[f"alternate_{len(options)}"] = item
+                used.add(positions(item))
+                if len(options) == 3:
+                    break
     return options
 
 
@@ -72,7 +95,12 @@ def run(search, pairs, describe):
     target.mkdir()
     questions = {"previous": "最末一次改进之前的整局轴", "provisional": "开发中暂时保留的完整轴"}
     candidates = [
-        dict(name=k, request=k + ".json", family="challenge", hypothesis=questions[k])
+        dict(
+            name=k,
+            request=k + ".json",
+            family="challenge",
+            hypothesis=questions.get(k, "保持候选的人数和手数，只复核另一处全守站位"),
+        )
         for k in options
         if k != BASE
     ]
@@ -125,7 +153,9 @@ def run(search, pairs, describe):
         f"{k} 全守 {b['clean']}/{b['evaluated']}" + ("" if b["verified"] else "（有待核局）")
         for k, b in summaries.items()
     )
-    text = f"补测 {message}。" + (f"保留 {winner}。" if verified_name else "所有补测均待核，仅保留原案供复盘。")
+    text = f"补测 {message}。" + (
+        f"保留 {winner}。" if verified_name else "所有补测均待核，仅保留原案供复盘。"
+    )
     search.log("\n" + text + "\n")
     return dict(
         status=status,
