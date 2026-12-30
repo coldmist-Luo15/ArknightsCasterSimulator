@@ -181,8 +181,22 @@ def _preflight(plan, requests, pairs):
         "## 换约实验",
         "",
     ]
+    if "assist" in plan:
+        proof = plan["assist"]
+        lines.append("按第一对开发种子完整复现原局。接力时保持编队、指标和实战执行器不变。")
+        if proof.get("target"):
+            win = proof["window"]
+            lines.append(
+                f"F{win['pressed']} 真言开技，首漏 {proof['target']} 得到 {proof['hit_count']} 次授层，"
+                f"本轮已用 {len(win['grants'])}/{proof['limit']} 次。先比较接手时机，再核人员撤换造成的后段损失。"
+            )
+        else:
+            lines.append("首漏没有对应的授层空缺，只复核原局。")
     for item in plan["candidates"]:
         why = item.get("reason") or item.get("key", "预算外")
+        if "assist" in plan:
+            lines.append(f"- {why}，{item['hypothesis']}")
+            continue
         if "rescue_sha256" in plan:
             lines.append(f"- {why}，{item['actor']} 在 F{item['lost_at']} 阵亡。{item['hypothesis']}")
             continue
@@ -217,6 +231,7 @@ def search(
     combine=(),
     opening=None,
     rescue=None,
+    assist=False,
     plan_only=False,
     append_checkpoints=None,
     no_deaths=False,
@@ -235,7 +250,29 @@ def search(
         raise ValueError("需要至少一对战斗和地图整数种子")
     if len({stream_key(p) for p in pairs}) != len(pairs):
         raise ValueError("双随机样本中存在重复随机流")
-    if rescue is not None:
+    output = Path(output)
+    if assist:
+        from .contract_support import prepare_assist
+
+        if opening is not None or rescue is not None or sidegrades or exchanges or combine or plan_only:
+            raise ValueError("接力诊断需单独进行一局观测，不能与只排计划、调约或其他修复模式合用")
+        if type(budget) is not int or budget < 1:
+            raise ValueError("候选预算须为正整数")
+        q = audit_options(request)
+        rules = rules_for(q)
+        score = rules.selection(q)[1]["score"]
+        before = (engine_revision(), contract_revision())
+        start = dict(score=score, no_deaths=no_deaths, candidates=[])
+        folder = {"baseline": q}
+        log = _preflight(start, folder, pairs[:1])
+        output.mkdir(parents=True, exist_ok=False)
+        (output / "search_log.md").write_text(
+            log + "\n先看第一对开发局的首漏、真言命中和授层空缺，再比较同组整局接手。\n", encoding="utf8"
+        )
+        plan, requests = prepare_assist(q, pairs[0], budget)
+        if before != (engine_revision(), contract_revision()):
+            raise ValueError("诊断期间引擎或合约工具版本变化")
+    elif rescue is not None:
         from .contract_rescue import prepare_rescue
 
         if exchanges or sidegrades or combine or opening is not None:
@@ -258,8 +295,8 @@ def search(
         hashes={k: fingerprint(v) for k, v in requests.items()},
     )
     log = _preflight(plan, requests, pairs)
-    output = Path(output)
-    output.mkdir(parents=True, exist_ok=False)
+    if not assist:
+        output.mkdir(parents=True, exist_ok=False)
     (output / "search_log.md").write_text(log, encoding="utf8")
     write_json(output / "plan.json", plan)
     for k, q in requests.items():
@@ -287,6 +324,9 @@ def main():
     parser.add_argument(
         "--rescue", type=Path, help="读取该轴上轮合约 result.json，按首位阵亡试错开锁敌和换位"
     )
+    parser.add_argument(
+        "--assist", action="store_true", help="从第一对开发局首漏和真言实收授层，比较同编队接手"
+    )
     parser.add_argument("--sidegrades", action="store_true", help="允许同分转约")
     parser.add_argument("--plan-only", action="store_true", help="只列换约候选，不记战果")
     parser.add_argument("--no-deaths", action="store_true", help="另要求干员无阵亡")
@@ -311,6 +351,7 @@ def main():
         sidegrades=args.sidegrades,
         opening=read_json(args.opening) if args.opening else None,
         rescue=read_json(args.rescue) if args.rescue else None,
+        assist=args.assist,
         plan_only=args.plan_only,
         append_checkpoints=args.append_checkpoints,
         no_deaths=args.no_deaths,

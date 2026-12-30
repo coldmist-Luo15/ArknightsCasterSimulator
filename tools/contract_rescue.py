@@ -123,6 +123,42 @@ def _sites(board, squad, actions, group):
         )
 
 
+def after_release(actions, group, until, context):
+    """上一局已离手的法弹到达前收人。组内还有技能、中继或现场判断时保留原计划。"""
+    loss = context["loss"]
+    hit = context.get("lethal_hit") or {}
+    shot = context.get("release") or {}
+    uid = loss["operator_id"]
+    if (
+        not shot.get("source")
+        or shot.get("target") != uid
+        or shot["source"] != hit.get("source")
+        or hit.get("kind") != "enemy_spell_hit"
+        or shot.get("kind") != "enemy_spell_release"
+    ):
+        return
+    frame = shot["frame"] + 1
+    if frame >= loss["frame"] or any("when" in actions[i] or actions[i]["frame"] >= frame for i in group):
+        return
+    if not any(
+        e.get("source") == shot["source"] and e.get("release_frame") == shot["frame"]
+        for e in context.get("recent_locks", ())
+    ):
+        return
+    moved = deepcopy(actions)
+    if until is None:
+        moved.append(dict(kind="withdraw", operator_id=uid, frame=frame))
+    else:
+        end = next((x for x in moved[group[-1] + 1 :] if x["operator_id"] == uid), None)
+        if not end or end.get("kind") != "withdraw" or "when" in end or until <= frame:
+            return
+        end["frame"] = frame
+    yield (
+        sorted(moved, key=lambda x: x["frame"]),
+        f"{shot['source']} 在 F{shot['frame']} 对本轮目标出弹，试 F{frame} 收人并核查后续转火。",
+    )
+
+
 def _alternatives(q, board, row):
     context = row["first_casualty"]
     event = context["loss"]
@@ -133,6 +169,7 @@ def _alternatives(q, board, row):
         return
     group, until = tour
     entered = actions[group[0]]["frame"]
+    yield from after_release(actions, group, until, context)
     for firing in context.get("recent_locks", ()):
         for key, phrase in [("frame", "锁定"), ("release_frame", "出弹")]:
             if key not in firing:

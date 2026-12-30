@@ -3,16 +3,18 @@
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import nullcontext
-from itertools import zip_longest
+from itertools import chain, zip_longest
+from math import ceil
 
 from arkengine.arclight_scene import STAR
 from arkengine.battle_features import FEATURE_NAMES
 from arkengine.caster_prefabs import _json_values
 from tools.axis_batch import Runner, with_legacy_seed
 from tools.axis_compare import clean, settled
+from tools.contract_branch import Opening, shared_frame
 from tools.eval_seeds import axis_id, fingerprint
 from tools.rolling_checkpoints import append_settled, engine_revision
-from tools.seed_simulation import run_seed
+from tools.seed_simulation import Monitor, run_seed
 
 
 def _event(e):
@@ -94,11 +96,24 @@ def casualty(events):
             if e["kind"] in ("enemy_attack_start", "enemy_spell_start")
             and (uid in (e.get("targets") or ()) or e.get("target") == uid)
         ]
-        return dict(loss=_event(loss), lethal_hit=hit, recent_locks=locks[-2:])
+        release = None
+        if hit and hit.get("source") and hit["kind"] == "enemy_spell_hit":
+            # 已锁定但被打断的法弹不会出现在释放记录里。只使用同来源、同目标的实际出弹。
+            release = next(
+                (
+                    _event(e)
+                    for e in reversed(events[:idx])
+                    if e["kind"] == "enemy_spell_release"
+                    and e.get("target") == uid
+                    and e.get("source") == hit["source"]
+                ),
+                None,
+            )
+        return dict(loss=_event(loss), lethal_hit=hit, recent_locks=locks[-2:], release=release)
     return None
 
 
-def _one(job):
+def _one(job, monitor_factory=Monitor):
     name, request, pair, expected, no_deaths = job
     runner = Runner(request)
     runner.settings.checkpoints = True
@@ -113,6 +128,10 @@ def _one(job):
         row["spawns"] = sum(e["kind"] == "spawn" for e in events)
         row["objectives"] = objective_counts(events, battle.schedule["events"], report.get("hud_count"))
         row["first_casualty"] = casualty(events)
+        if getattr(battle, "mantra", None):
+            from tools.contract_support import grants
+
+            row["mantra_rounds"] = grants(events)
         trace.extend(
             _event(e)
             for e in events
@@ -142,6 +161,7 @@ def _one(job):
         {},
         tables=runner.tables,
         inspect_result=observe,
+        monitor_factory=monitor_factory,
     )
     row.setdefault("first_leak", None)
     row["credited"] = qualifies(row, expected, no_deaths=no_deaths)
@@ -230,6 +250,26 @@ def summarize(rows, scores):
     )
 
 
+def _family(jobs):
+    # 同一进程顺序执行，整局轨迹和抽样点分别保留。按实际输入复核后才允许共用开局。
+    at = shared_frame([j[1] for j in jobs])
+    opening = Opening(at)
+    return [_one(job, opening.factory) for job in jobs]
+
+
+def _families(plan, requests, scores, size):
+    # 换约、条件动作和早开局不共用战斗状态。每组只处理同一对随机流。
+    width = min(6, ceil(len(scores) * len(plan["pairs"]) / size))
+    if width > 1 and (shared_frame(list(requests.values())) or 0) < 300:
+        width = 1
+    names = list(scores)
+    for pair in plan["pairs"]:
+        for i in range(0, len(names), width):
+            yield [
+                (name, requests[name], pair, scores[name], plan["no_deaths"]) for name in names[i : i + width]
+            ]
+
+
 def compare(plan, requests, *, workers, checkpoints):
     from .contract_search import contract_revision
 
@@ -246,12 +286,9 @@ def compare(plan, requests, *, workers, checkpoints):
     samples = []
     size = min(workers, len(scores) * len(plan["pairs"]))
     with ProcessPoolExecutor(max_workers=size) if size > 1 else nullcontext() as pool:
-        jobs = (
-            (name, requests[name], pair, scores[name], plan["no_deaths"])
-            for pair in plan["pairs"]
-            for name in scores
-        )
-        for name, row, trace, extra in pool.map(_one, jobs) if pool else map(_one, jobs):
+        jobs = _families(plan, requests, scores, size)
+        batches = pool.map(_family, jobs) if pool else map(_family, jobs)
+        for name, row, trace, extra in chain.from_iterable(batches):
             if name == "baseline":
                 baseline = trace
             else:
@@ -261,4 +298,8 @@ def compare(plan, requests, *, workers, checkpoints):
     if engine_revision() != revision or contract_revision() != plan["contract_revision"]:
         raise ValueError("计算中引擎或合约工具版本有变，未合并结果")
     result = summarize(rows, scores)
+    if "assist" in plan:
+        from .contract_support import describe
+
+        result["summary"] += "\n" + describe(result, plan["assist"])
     return dict(result, plan=plan, rolling=append_settled(checkpoints, samples, plan["stage_id"]))
