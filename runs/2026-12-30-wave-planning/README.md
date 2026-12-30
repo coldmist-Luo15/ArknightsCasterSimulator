@@ -79,3 +79,5 @@
 在仓库根目录运行 `python -m tools.axis_coverage act28side_ex08`。按干员、技能、模组查询登记状态可加 `--output coverage.json`。`draft` 和 `search_log.md` 的预检也列出同场、仅单人、专项及未登记的技能。清单按项目内置伤害基准的范围统计。登记和战斗回执要分开核对。
 
 [澄闪、逻各斯回执](conditional-01.json.gz)含三局请求、双随机种子、结算、事件计数和各人的有效命中。0-4、2-2 的自动技分别满命 24/24、51/51，另有 CV-EX-8 两人试排的 14/37 败局，均为开发局。
+
+[真言回执](conditional-04.json.gz)含 0-4 单人 S2 开发局和 CV-EX-8 普通与林 S1 的失守局。后一局是同场检查。覆盖命令 `python -m tools.axis_coverage act28side_ex08` 将装载目录中另行移除的 13 个技能槽单列。

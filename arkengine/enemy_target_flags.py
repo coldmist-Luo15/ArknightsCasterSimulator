@@ -34,6 +34,7 @@ class EnemyTargetFlags:
         by_type={}
         self.passives={}
         self.held=set()
+        self.revealed=set()
         self.released={}
         self.spans=defaultdict(list)
         for key,birth in births.items():
@@ -52,6 +53,8 @@ class EnemyTargetFlags:
         if key not in self.held:
             flags.update(flag for flag,delay in self.passives[key].items()
                          if key not in self.released or frame>=self.released[key]+delay)
+        if key in self.revealed:
+            flags.discard("INVISIBLE")
         return flags
 
     def update_blocked(self,keys,frame):

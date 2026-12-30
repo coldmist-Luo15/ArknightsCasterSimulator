@@ -23,6 +23,12 @@ class MorpheusSquad(CompanionCasters, MorpheusBattle):
                 raise ValueError(f"{uid} 尚未接入该技能的同场执行")
         self.start_actors(picks)
 
+    def button(self, frame, action):
+        before = self.cast
+        super().button(frame, action)
+        if self.shared_board and self.cast is not before and self.cast:
+            self.shared_board.skill_started(self.shared_board.allies[self.uid], self.cast["cast_frame"])
+
     def clear_owner(self):
         # A teammate's reserved shot remains live if only the host leaves.
         pending = [item for item in self.pending if item.get("source") in self.actors]

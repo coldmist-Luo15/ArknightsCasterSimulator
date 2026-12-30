@@ -33,20 +33,7 @@ class MantraCombat:
         self.module = burst_output_scale(self.card)
         parts = self.ev["character"]["components"]
         self.normal = default_attack(t, actor.uid)["fields"]
-        self.skill, = (c["fields"] for c in parts if c["path"] == "Modes/S3/Body/Attack" and c["script"] == "RangedAttack")
-        self.speeds = {}
-        for action in (self.normal, self.skill):
-            key = action["_projectileKey"]
-            self.speeds[key], = (c["fields"]["_speed"] for c in self.ev["projectiles"][key]["logic"]["components"]
-                                 if c["script"] == "AdvancedMovement")
-        buff, = (b for r in self.ev["skill"]["components"] if r["script"] == "ActiveBuffAbility"
-                 for b in r["fields"]["_buffs"] if b["templateKey"] == "mantra_s_3[self]")
-        self.first_delay = buff["firstTriggerInterval"]
-        flush = self.ev["templates"]["mantra_s_3[enemy_trigger]"]["eventToActions"]["ON_BUFF_FINISH"][0]["_succeedNodes"][-1]
-        overflow_key = flush["_loopBody"][0]["_projectileKey"]
-        over = self.ev["projectiles"][overflow_key]["base"]["components"]
-        self.bounce, = (c["fields"] for c in over if c["script"] == "BouncedAdvancedMovement")
-        self.radius, = (c["fields"]["m_Radius"] for c in over if c["type"] == "CircleCollider2D")
+        self._attacks(t,parts)
         aura, = (c["fields"] for c in parts if c["script"] == "GlobalAuraAbility" and c["path"] == "Modes/Default/Body/Talents/1")
         self.aura = RecoveryTimer(_raw_f32(aura["_interval"]))
         self.aura.remaining = 0
@@ -59,7 +46,7 @@ class MantraCombat:
         control = t.read("buff_table.json")[graph["ON_BUFF_TRIGGER"][2]["_buffKey"]]
         seconds, = (v["value"] for v in control["blackboard"] if v["key"] == control["durationKey"])
         self.control = fixed_wait_frames(seconds / battle.dt) + 1
-        self.base, self.wide = (range_cells(self.card[k], actor.place, battle.rows, battle.cols) for k in ("base_range", "skill_range"))
+        self.base, self.wide = (range_cells(self.card[k] or self.card["base_range"], actor.place, battle.rows, battle.cols) for k in ("base_range", "skill_range"))
         self.face = "Back" if actor.direction == "UP" else "Front"
         self.sign = -1 if actor.direction == "LEFT" else 1
         self.step = _raw_f32(battle.dt)
@@ -74,6 +61,22 @@ class MantraCombat:
         self.flights = []
         self.grants = 0
         battle.mantra = self
+
+    def _attacks(self,t,parts):
+        self.skill, = (c["fields"] for c in parts if c["path"] == "Modes/S3/Body/Attack" and c["script"] == "RangedAttack")
+        self.speeds = {}
+        for action in (self.normal, self.skill):
+            key = action["_projectileKey"]
+            self.speeds[key], = (c["fields"]["_speed"] for c in self.ev["projectiles"][key]["logic"]["components"]
+                                 if c["script"] == "AdvancedMovement")
+        buff, = (b for r in self.ev["skill"]["components"] if r["script"] == "ActiveBuffAbility"
+                 for b in r["fields"]["_buffs"] if b["templateKey"] == "mantra_s_3[self]")
+        self.first_delay = buff["firstTriggerInterval"]
+        flush = self.ev["templates"]["mantra_s_3[enemy_trigger]"]["eventToActions"]["ON_BUFF_FINISH"][0]["_succeedNodes"][-1]
+        overflow_key = flush["_loopBody"][0]["_projectileKey"]
+        over = self.ev["projectiles"][overflow_key]["base"]["components"]
+        self.bounce, = (c["fields"] for c in over if c["script"] == "BouncedAdvancedMovement")
+        self.radius, = (c["fields"]["m_Radius"] for c in over if c["type"] == "CircleCollider2D")
 
     def state(self, e):
         s = self.b.logos.receiver(e)
@@ -110,13 +113,16 @@ class MantraCombat:
         s = self.b.logos.receivers.get(e.id)
         return bool(s and s.palsy_stacks and not s.palsy_immune)
 
+    def _control_ticks(self, e):
+        return self.control
+
     def interrupt(self, e):
         if not self.can_interrupt(e):
             return False
         s = self.state(e)
         aura = not self.closed and e.id in self.listeners
         s.palsy_stacks -= int(not aura or self.b.rng.dice(1 - self.talent["prob"]))
-        e.stun_until = max(e.stun_until, self.b.frame + self.control)
+        e.stun_until = max(e.stun_until, self.b.frame + self._control_ticks(e))
         if aura:
             s.apply_elemental_hp(self.b.frame, mul(self.atk(), _raw_f32(self.talent["atk_scale"])),
                                  source="mantra_t_1", output_scale_q32=self.module if s.burst else ONE)
@@ -143,14 +149,17 @@ class MantraCombat:
                     s.add_palsy(f, 1, "mantra_t_2")
                     self.b.logos._settle(e, s)
 
-    def _overflow(self, e, s):
+    def _overflow(self, e, s, position=None):
         s.palsy_overflow -= 1
-        self.flights.append(dict(e=e, position=(e.col, e.row, 0.), speed=self.bounce["_speed"],
+        self.flights.append(dict(e=e, position=position or (e.col, e.row, 0.), speed=self.bounce["_speed"],
                                  born=self.b.frame, overflow=True, jump=False, power=self.atk()))
         self.b.log("mantra_overflow_release", target=e.id)
 
+    def _members(self):
+        return {e.id: e for e in self.b.targets(self.a, self.wide)} if self.active else {}
+
     def _field(self):
-        live = {e.id: e for e in self.b.targets(self.a, self.wide)} if self.active else {}
+        live = self._members()
         for key in tuple(self.members):
             if key not in live:
                 e, _, _ = self.members.pop(key)
@@ -224,7 +233,7 @@ class MantraCombat:
             self.attack_timer.reset()
             self.active = True
             self.grants = 0
-            self.grant_timer = RecoveryTimer(_raw_f32(self.first_delay))
+            self.grant_timer = RecoveryTimer(_raw_f32(self.first_delay)) if self.first_delay is not None else None
             self.aura.remaining = 0
             self.poll = f + 1
         if f == self.end:
@@ -240,7 +249,13 @@ class MantraCombat:
             self.listeners = {k for k,e in self.b.live.items() if not e.cursor.hidden}
         if self.active or self.members:
             self._field()
+        self._attack_tick(f)
+
+    def _attack_tick(self, f):
         self._flights()
+        self._poll(f)
+
+    def _poll(self, f):
         if self.attack_timer.cooldown and self.poll is not None and f<=self.poll:
             period=attack_interval(self.card["panel_attributes"]["baseAttackTime"],self.b.attack_speed(self.a))
             if self.attack_timer.cooldown.period!=period:
@@ -292,7 +307,7 @@ class MantraCombat:
         self.end, self.recover = at + self.clock["end"], at + self.clock["first_recovery_tick"]
         self.poll = self.pending = None
         self.attack_timer.reset()
-        self.b.log("skill_pressed", operator_id=self.a.uid, skill=3, mode_frame=self.mode, end_frame=self.end)
+        self.b.log("skill_pressed", operator_id=self.a.uid, skill=self.card["skill"], mode_frame=self.mode, end_frame=self.end)
 
     def close(self):
         self.closed = True

@@ -212,6 +212,7 @@ class CompanionCasters:
                 if isinstance(actor, SquadActor):
                     actor.coroutines()
             self.shared_board.step_projectiles()
+            self.shared_board.pending_grants()
 
     def summon_damage(self, frame, holder, source, loss, damage_type):
         field = self.snow_motion

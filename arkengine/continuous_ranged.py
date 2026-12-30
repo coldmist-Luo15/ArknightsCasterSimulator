@@ -253,7 +253,7 @@ class RangedStageTargets(MovingTargets):
         return result
 
 
-def prepare_continuous_ranged(tables,request,operator,releases,*,native_walk=True,deck_only=False,include_bench=False,healing_tiles=False):
+def prepare_continuous_ranged(tables,request,operator,releases,*,native_walk=True,deck_only=False,include_bench=False,healing_tiles=False,defer_deployments=False):
     if deck_only:
         # prepare_channel needs a position for its range geometry. An off-map card never enters the stage input.
         deploy=dict(operator_id=operator,frame=request["end_frame"]+1,row=0,col=0,direction="RIGHT")
@@ -277,7 +277,7 @@ def prepare_continuous_ranged(tables,request,operator,releases,*,native_walk=Tru
     pick=next(p for p in request["squad"] if p["operator_id"]==operator)
     battle=prepare_channel(tables,opening,operator=operator,skill=pick["skill"],allow_idle=True,allow_no_module=True,
         contact_checked_during_replay=True,completing_waves=releases,allow_partial_movement=True,live_deployment=True,
-        supporting_deploys=supports,bench_ids=bench,healing_tiles=healing_tiles)
+        supporting_deploys=supports,bench_ids=bench,healing_tiles=healing_tiles,defer_deployments=defer_deployments)
     world=RangedStageTargets(tables,battle,request,battle.card,deploy,native_walk=native_walk,supports=supports,ally_cards=ally_cards)
     grid=battle.scene.level["mapData"]["map"]
     tile=world.tiles[deploy["row"],deploy["col"]]

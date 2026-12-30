@@ -141,6 +141,7 @@ class SquadLin:
             return
         self._log("skill_pressed", skill=self.slot, outcome=cast["status"], sp=state.points)
         self.cast = cast["cast_frame"]
+        self.board.skill_started(self.actor, self.cast)
         self.switch = spell, cast.get("toggled_after", True)
         if self.slot != 3:
             state.points = cast["sp_after"]

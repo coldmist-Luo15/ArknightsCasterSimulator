@@ -161,6 +161,8 @@ class SquadSnow(SnowCaster):
         self.log(arena.frame, "snow_field_created", tiles=len(self.snow), skill=self.slot)
 
     def log(self, frame, kind, **details):
+        if kind == "skill_cast":
+            self.arena.skill_started(self.actor, frame)
         details.setdefault("operator_id", SNOW)
         super().log(frame, kind, **details)
 

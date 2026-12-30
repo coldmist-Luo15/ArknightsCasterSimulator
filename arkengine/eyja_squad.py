@@ -51,6 +51,8 @@ class SquadEyja:
 
     def append(self, event):
         self.b.events.append(dict(event, source=EYJA, operator_id=EYJA))
+        if self.b.shared_board and event["kind"] in ("volcano_cast", "replacement"):
+            self.b.shared_board.skill_started(self.b.shared_board.allies[EYJA], event["frame"])
 
     @property
     def sp(self):

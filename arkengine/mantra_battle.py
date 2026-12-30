@@ -32,7 +32,7 @@ def burst_output_scale(card):
     return _raw_f32(_trait_values(card)["damage_scale"])
 
 
-def apply_mantra_hit(tables,card,evidence,state,frame,*,attack_q32,arts_resistance_q32,bounce=0):
+def apply_mantra_hit(tables,card,evidence,state,frame,*,attack_q32,arts_resistance_q32,bounce=0,resolve_arts=None):
     """Run one confirmed primary or bounced projectile action against a persistent receiver."""
     slot = card["skill"]
     if card["operator_id"]!=MANTRA or slot not in (1,2):
@@ -53,13 +53,19 @@ def apply_mantra_hit(tables,card,evidence,state,frame,*,attack_q32,arts_resistan
     before = state.hp
     if before<=HP_EPSILON:
         return dict(frame=frame,status="already_defeated")
-    hit = ordinary_arts_hit(attack_raw=mul(attack_q32,_raw_f32(scale)),hp_raw=before,
-                            resistance_raw=arts_resistance_q32)
-    dealt = mul(hit.damage_raw,module if state.burst else ONE)
-    state.hp = max(0,before-dealt)
-    if state.hp<HP_EPSILON:
-        state.hp = 0
-    ep = state.apply_buildup(frame,"SANITY",mul(before-state.hp,_raw_f32(ratio)))
+    attack = mul(attack_q32,_raw_f32(scale))
+    output = module if state.burst else ONE
+    if resolve_arts is None:
+        hit = ordinary_arts_hit(attack_raw=attack,hp_raw=before,resistance_raw=arts_resistance_q32)
+        dealt = mul(hit.damage_raw,output)
+        state.hp = max(0,before-dealt)
+        if state.hp<HP_EPSILON:
+            state.hp = 0
+    else:
+        dealt = resolve_arts(attack,output)
+        if not dealt:
+            return dict(frame=frame,status="no_damage")
+    ep = state.apply_buildup(frame,"SANITY",mul(max(0,before-state.hp),_raw_f32(ratio)))
     extra = None
     if state.burst=="SANITY" and state.hp>HP_EPSILON:
         damage = condition["_succeedNodes"][0]
@@ -133,7 +139,7 @@ def run_mantra_bounce(tables,card,event):
     profile=mantra_bounce_profile(tables,card,ev)
     dt=tables.fixed_timestep()
     attr=card["panel_attributes"]
-    period,delay,projectile=profile["period"],profile["delay"],profile["projectile"]
+    delay,projectile=profile["delay"],profile["projectile"]
     speed0,speed1,radius=profile["speed"],profile["bounce_speed"],profile["radius"]
     clock = dict(action="Attack",first_key_seconds=0,playback_speed=1)
     shots = [stationary_cast_mounts(tables,MANTRA,clock,place,e,face,static_mode_clips=("Default","Idle","Skill_2_Begin","Skill_2_Loop"))

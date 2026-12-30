@@ -12,9 +12,9 @@ import zipfile
 from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM, arm64_const as R
 
 from arkengine.caster_stage import run_caster_stage
-from arkengine.mantra_stage import entry_tile_priority
+from arkengine.mantra_stage import entry_talent,entry_tile_priority
 from arkengine.opening_scene import PackageTables,bundle_environment
-from arkengine.ranged_stage import prepare_ranged_stage
+from arkengine.continuous_ranged import prepare_continuous_ranged
 from tools.v079_instructions import check_sites
 from tools.verify_mystic_rounding import LIB,DIGEST
 
@@ -122,12 +122,21 @@ def verify():
         cases[direction]=expected
 
     def symmetric_start(*args,**kwargs):
-        prepared=prepare_ranged_stage(*args,**kwargs)
+        prepared=prepare_continuous_ranged(*args,**kwargs)
         world=prepared[-1]
         world.scene.level=deepcopy(world.scene.level)
         rows=world.scene.level["mapData"]["map"]
         # Change only the selection fixture after loading and validating the real route geometry.
         rows[len(rows)-1-4][10]=rows[len(rows)-1-6][10]
+        # The live replay requires a signed 32-bit seed. Exercise unresolved
+        # ties only at the local selector, with no RNG stream attached.
+        from arkengine.caster_prefabs import caster_prefab_evidence
+        card, _, deploy, _, _ = prepared
+        ev=caster_prefab_evidence(t,card["operator_id"],card["skill"],skill_level=card["skill_level"],
+                                  module_id=card["module"],module_level=card["module_level"])
+        local=entry_talent(t,card,ev,world,deploy,stream=None)
+        assert local["selected_start_tile"] is None and local["entry_random_draws"] is None
+        assert not local["exact_stack_grant_frames"] and local["unresolved"]
         return prepared
 
     tied_cases={}
@@ -136,14 +145,20 @@ def verify():
                   actions=[dict(request["actions"][0],row=5,col=7,direction="RIGHT")],end_frame=1410)
         expected_grants={"w0-f0-a0-n0":585,"w0-f0-a0-n1":646,"w0-f0-a1-n0":797,"w0-f0-a1-n1":858,
                          "w0-f0-a1-n2":919,"w0-f0-a2-n0":950,"w0-f0-a2-n1":981}
-        with patch(f"arkengine.{module}.prepare_ranged_stage",side_effect=symmetric_start):
-            for seed,tile,expected in ((None,None,{}),(0,(4,10),{}),(1,(6,10),expected_grants)):
+        with patch(f"arkengine.{module}.prepare_continuous_ranged",side_effect=symmetric_start):
+            for seed,tile,expected in ((0,(4,10),{}),(1,(6,10),expected_grants)):
                 result=run_caster_stage(t,dict(tied,battle_random_seed=seed))
                 entry=result["entry_talent"]
                 assert entry["priority_start_tiles"]==[(4,10),(6,10)]
                 assert entry["selected_start_tile"]==tile
-                assert entry["entry_random_draws"]==(None if seed is None else 4)
+                assert entry["entry_random_draws"]==4
                 assert entry["exact_stack_grant_frames"]==expected
+                with patch("arkengine.ranged_operator_battle.prepare_continuous_ranged",side_effect=symmetric_start):
+                    replay=run_caster_stage(t,dict(tied,battle_random_seed=seed,ordinary_team=True))
+                events=replay["events"]
+                assert [e["tile"] for e in events if e["kind"]=="mantra_entry_tile"]==[tile]
+                assert {e["target"]:e["frame"] for e in events
+                        if e["kind"]=="palsy_stack_grant" and e["source"]=="mantra_t_2"}==expected
             tied_cases[slot]=expected_grants
     return dict(native_instruction_counts={k:len(v) for k,v in sites.items()},native_pairs=comparisons,
                 stages=cases,skill2_grants=grants,tied_start_grants=tied_cases)

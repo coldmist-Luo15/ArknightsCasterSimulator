@@ -44,7 +44,7 @@ class RangedOperatorBattle(SnapshotFrames):
         deck_only=not any(a["operator_id"]==self.uid and a.get("kind","deploy")=="deploy" for a in request["actions"])
         self.card,self.stage,self.first,self.scene,self.world=prepare_continuous_ranged(
             tables,request,self.uid,releases,native_walk=getattr(self,"native_walk",True),deck_only=deck_only,include_bench=True,
-            healing_tiles=True)
+            healing_tiles=True, defer_deployments=True)
         self.healing_tiles=rune_tiles(self.world.scene)
         self.orders=RangedReentries(tables,self.stage,self.world,request,self.first["frame"])
         self.timeline = ActionTimeline.attach(request["actions"], self.orders.orders, ordinary=True)
@@ -64,6 +64,7 @@ class RangedOperatorBattle(SnapshotFrames):
         self.walks={}
         self.blockers={}
         self.melee_clocks={}
+        self.melee_interrupts={}
         self.resolve_hp={}
         self.snow_motion=None
         self.melee_profiles={}
@@ -332,8 +333,17 @@ class RangedOperatorBattle(SnapshotFrames):
             aspd=w.scene.enemies[enemy]["attributes"]["attackSpeed"]["m_value"]
             delay,period=(round(v*aspd/max(10,aspd-30)) for v in (delay,period))
         ready,hit=self.melee_clocks.setdefault((uid,key),(frame+1,None))
+        shared=getattr(self,"shared_board",None)
+        mantra=shared.mantra if shared else None
         if frame==ready:
             self.melee_clocks[uid,key]=frame+period,frame+delay
+            if mantra and mantra.delay_for(key) is not None and mantra.delay<delay:
+                self.melee_interrupts[uid,key]=frame+mantra.delay
+        if mantra and hit is not None and frame in (hit,self.melee_interrupts.get((uid,key))):
+            self.melee_interrupts.pop((uid,key),None)
+            if not mantra.interrupt_enemy(frame,key):
+                self.melee_clocks.pop((uid,key),None)
+                return
         if frame!=hit:
             return
         if magical:
@@ -539,7 +549,10 @@ class RangedOperatorBattle(SnapshotFrames):
             self.before_incoming(frame)
             if self.blacksteel and frame:
                 self.blacksteel.objects(frame)
+            mantra=shared_board.mantra if shared_board else None
             w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
+                      before_fire=mantra.interrupt_enemy if mantra else None,
+                      interrupt_delay=mantra.delay_for if mantra else None,
                       field_scale=shared_board.projectile_scale if shared_board else None,
                       incoming_damage=shared_board.incoming_damage if shared_board else None,
                       summon_damage=getattr(self,"summon_damage",None),resolve_hp=getattr(self,"resolve_hp",None))

@@ -133,7 +133,7 @@ class ChannelStage:
 def prepare_channel(tables,request,*,operator,skill,module=None,stage_id=None,direction=None,range_options=None,
                     supporting_deploys=(),phalanx_default_mode=False,contact_checked_during_replay=False,automatic=False,
                     allow_no_module=False,allow_idle=False,completing_waves=None,allow_partial_movement=False,live_deployment=False,
-                    bench_ids=(),healing_tiles=False):
+                    bench_ids=(),healing_tiles=False,defer_deployments=False):
     supports={a["operator_id"] for a in supporting_deploys} | set(bench_ids)
     primary=[p for p in request["squad"] if p["operator_id"] not in supports]
     pick,=primary
@@ -158,7 +158,11 @@ def prepare_channel(tables,request,*,operator,skill,module=None,stage_id=None,di
              not deploy["frame"]<button["frame"]<=request["end_frame"])):
         raise ValueError("引导回放需要指定朝向的有效部署和冻结输入阶段的技能操作")
     base=dict(request,actions=[a for a in request["actions"] if a is deploy or a in supporting_deploys],track_attack_range=True)
-    if live_deployment:
+    if defer_deployments:
+        # The input loop owns placements. Planned frames can precede the condition
+        # by thousands of ticks, and an unavailable tile may never be requested.
+        base["actions"]=[]
+    elif live_deployment:
         base["actions"]=[a for a in base["actions"] if a["frame"]<=request["end_frame"]]
     base.pop("scene_model",None)
     base.pop("enemy_target_flags",None)

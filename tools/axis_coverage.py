@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from arkengine.caster_catalog import GALLUS
+from arkengine.caster_catalog import GALLUS, REMOVED_SKILL_SLOTS
 from arkengine.caster_stage import ORDINARY_STAGE_SKILLS, run_gallus_stage
 from tools.axis_capabilities import SOLO, available
 from tools.axis_native import SHARED
@@ -76,6 +76,16 @@ def coverage(stage):
         enabled_configurations=sum(len(v["modules"]) for v in supported),
         missing_operators=sorted(units[k]["name"] for k in all_ids - enabled),
         by_skill=dict(Counter(v["status"] for v in rows)),
+        catalog_removed_slots=[
+            dict(
+                operator_id=uid,
+                name=units[uid]["name"],
+                skill=slot,
+                reason="装载目录 REMOVED_SKILL_SLOTS 明确移除，未纳入伤害基准和默认候选",
+            )
+            for uid, slots in REMOVED_SKILL_SLOTS.items()
+            for slot in slots
+        ],
         rows=rows,
     )
 
@@ -101,6 +111,16 @@ def describe(c):
                 + "、".join(n + " " + "/".join(slots) for n, slots in names.items())
                 + "。"
             )
+    removed = c.get("catalog_removed_slots", ())
+    if removed:
+        excluded = {}
+        for item in removed:
+            excluded.setdefault(item["name"], []).append(f"S{item['skill']}")
+        lines.append(
+            f"- 装载目录另行移除 {len(excluded)} 人的 {len(removed)} 个技能槽，未计入上表。"
+            + "、".join(name + " " + "/".join(slots) for name, slots in excluded.items())
+            + "。"
+        )
     return lines
 
 

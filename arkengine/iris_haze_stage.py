@@ -124,6 +124,8 @@ class Caster:
         if cast["cast_frame"] is None:
             self.log(frame, "skill_rejected", reason=cast["status"] if has_target else "no_sleep_target", sp=self.sp.points)
             return None
+        if getattr(self.b, "shared_board", None):
+            self.b.shared_board.skill_started(self.b.shared_board.allies[self.uid], cast["cast_frame"])
         self.sp.points = cast["sp_after"]
         self.spell = cast["spell_frame"]
         if self.spell is None:

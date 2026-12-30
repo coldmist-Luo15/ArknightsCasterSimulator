@@ -103,6 +103,8 @@ def combat_scope(tables, request, report):
             continue
         explicit = source or e.get("operator_id")
         owner = tokens.get(explicit, explicit) if isinstance(explicit, str) else None
+        if kind == "elemental_hp" and owner not in actors and e.get("operator_id") in actors:
+            owner = e["operator_id"]
         if kind == "kalton_spawn" and MORPHEUS in actors:
             owner = MORPHEUS
             tokens[e["servant"]] = owner

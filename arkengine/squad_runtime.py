@@ -19,12 +19,14 @@ from .recal_nymph import NymphCombat
 from .recal_wolves import WolfCombat
 from .squad_ebenholz import EBENHOLZ, SquadEbenholz
 from .squad_lin import LIN, SquadLin
+from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(MANTRA, n): SquadMantra for n in (2, 3)},
     **{(SNOW, n): SquadSnow for n in (1, 2, 3)},
     **{(LIN, n): SquadLin for n in (1, 2, 3)},
     (EBENHOLZ, 3): SquadEbenholz,
@@ -75,6 +77,11 @@ class Target:
     @property
     def previous(self):
         return self.b.world.positions.get(self.b.frame - 1, {}).get(self.id)
+
+    def priority(self):
+        w=self.b.world
+        keys=w.wave.attack_order([k for k in w.active[self.b.frame] if self.b.alive(k)],self.b.frame)
+        return keys.index(self.id) if self.id in keys else len(keys)
 
     @property
     def silence(self):
@@ -172,6 +179,8 @@ class SquadBoard:
         self.detached = []
         self.tiles = battle.world.tiles
         self.logos = self
+        self.mantra = None
+        self.cast_starts = {}
         self.receivers = battle.states
         self.event_offsets = {}
         self.base_res = battle.world.receiver.resistances.copy()
@@ -183,6 +192,13 @@ class SquadBoard:
         self.allies = {uid: Ally(self, uid, card) for uid, card in battle.world.cards.items()}
         self.relays = set()
         self.live = LiveTargets(self)
+        self.palsy_decay = PalsyDecay(self) if MANTRA in self.allies else None
+        if MANTRA in self.allies and battle.world.wave.flags:
+            for event in battle.request.get("enemy_invisible", ()):
+                uid = event["id"]
+                if uid not in self.targets_by_key or event["start_frame"] > event["end_frame"]:
+                    raise ValueError("隐匿状态需要实际目标和闭区间")
+                battle.world.wave.flags.spans[uid].append(dict(event,flag="INVISIBLE"))
         if GALLUS in self.allies:
             from .caster_prefabs import caster_prefab_evidence
             from .gallus_stage import card_buffs
@@ -222,8 +238,19 @@ class SquadBoard:
         self.b.log(kind, self.frame, **data)
 
     def skill_started(self, actor, frame):
-        # The handler itself records the button outcome and cast events.
-        pass
+        h = self.mantra
+        if h is None or h.slot != 3 or h.closed or frame is None or actor is h.a:
+            return
+        if frame <= self.frame:
+            h.grant(actor)
+        else:
+            self.cast_starts.setdefault(frame,{})[actor.uid] = actor.deployed_frame
+
+    def pending_grants(self):
+        for uid, deployed in self.cast_starts.pop(self.frame,{}).items():
+            actor=self.allies[uid]
+            if actor.alive and actor.deployed_frame == deployed:
+                self.skill_started(actor,self.frame)
 
     def targetable(self, actor, target):
         return not target.cursor.hidden
@@ -361,6 +388,8 @@ class SquadBoard:
         return loss
 
     def before_incoming(self):
+        if self.palsy_decay:
+            self.palsy_decay.advance()
         snow = self.allies.get(SNOW)
         if snow and snow.alive and snow.handler:
             snow.handler.defenses(self.frame)
@@ -429,7 +458,10 @@ class SquadBoard:
             if e["kind"] == "ordinary_hit":
                 # CompanionCasters.magic already logged this hit under the skill's name.
                 continue
-            self.b.events.append(dict(e, target=target.id))
+            row = dict(e, target=target.id)
+            if e["kind"] == "elemental_hp" and e.get("source") in ("mantra_s_3_overflow", "mantra_t_1", "mantra_projectile"):
+                row["operator_id"] = MANTRA
+            self.b.events.append(row)
             if e["kind"] == "burst_start" and e["element"] == "DARK":
                 self.on_dark(self.frame, target.id)
             if e.get("damage_q32") and hasattr(self.b, "after_ally_damage"):
@@ -495,7 +527,7 @@ class SquadActor:
     @property
     def recover(self):
         h = self.actor.handler
-        if self.actor.uid == LOGOS:
+        if self.actor.uid in (LOGOS, MANTRA):
             return h.recover
         return h.unblock if hasattr(h, "unblock") else h.recovery
 

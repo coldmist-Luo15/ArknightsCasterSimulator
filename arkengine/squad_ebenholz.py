@@ -104,6 +104,8 @@ class SquadEbenholz(EbenholzBattle):
                 if outcome == "stopped" and not fields.get("no_mode_effect"):
                     self.changes[self.frame, "after_tick"] = ("Default", "stopped")
                 self.unblock = self.gauge.expires_at or self.frame + 1
+                if outcome == "activated":
+                    self.board.skill_started(self.actor, self.frame)
                 self.board.log("skill_pressed", skill=3, **fields)
             else:
                 fields.setdefault("reason", outcome)

@@ -82,6 +82,14 @@ class CoverageTests(unittest.TestCase):
                 self.assertIn("elite", card)
                 self.assertIn("level", card)
 
+    def test_removed_slots_are_reported_separately(self):
+        audit = coverage(STAGE)
+        removed = {(r["operator_id"], r["skill"]) for r in audit["catalog_removed_slots"]}
+        self.assertEqual((len({uid for uid, _ in removed}), len(removed)), (11, 13))
+        self.assertIn(("char_4204_mantra", 1), removed)
+        self.assertTrue(removed.isdisjoint((r["operator_id"], r["skill"]) for r in audit["rows"]))
+        self.assertIn("真言 S1", describe(audit)[-1])
+
     def test_coverage_matches_pool_before_budget(self):
         audit = coverage(STAGE)
         self.assertEqual((audit["operators"], audit["skills"], audit["configurations"]), (32, 72, 109))
