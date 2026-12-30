@@ -69,6 +69,29 @@ def _match(event, test):
     return True
 
 
+def escape_path(world, leak):
+    """Compress observed target cells in half-open intervals, keeping tunnel gaps."""
+    from arkengine.action_timeline import _cell
+
+    key = leak["instance"]
+    birth = world.births.get(key)
+    if not birth:
+        return []
+    spans = []
+    for f in range(birth["frame"], leak["frame"]):
+        if key not in world.active.get(f, ()):
+            continue
+        pos = world.positions.get(f, {}).get(key)
+        if pos is None:
+            continue
+        cell = list(_cell(*pos))
+        if spans and spans[-1][0] == cell and spans[-1][2] == f:
+            spans[-1][2] += 1
+        else:
+            spans.append([cell, f, f+1])
+    return spans
+
+
 def ordinary_history(report, battle, row):
     """核对普通图受击器和波次结算，单有血量归零或波次放行不能证明是本次击杀。"""
     live = isinstance(battle, RangedOperatorBattle)
@@ -189,6 +212,15 @@ class StudyRunner(Runner):
         if self.settings.digest:
             from .axis_decisions import field_evidence
             row["field"]=field_evidence(events,indexed,receipts,scope)
+            if ordinary and ordinary["live"] and row.get("first_leak"):
+                path = escape_path(battle.world, row["first_leak"])
+                if path:
+                    row["field"]["escape_path"] = dict(target=row["first_leak"]["instance"], spans=path)
+                    from arkengine.action_timeline import _cell
+                    for cycle in row["field"].get("magazines", ()):
+                        for shot in cycle["shots"]:
+                            points = battle.world.positions.get(shot["frame"], {})
+                            shot["cells"] = {k: list(_cell(*points[k])) for k in shot["targets"] if k in points}
             # 仅给完整取证报告补充已进场名单。估计到门时间不参与结算。
             row["born_at"] = (ordinary["born"] if ordinary is not None else
                               {e["target"]:e["frame"] for e in events if e["kind"]=="spawn" and e.get("target")})

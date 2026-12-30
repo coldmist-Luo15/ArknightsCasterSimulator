@@ -61,6 +61,36 @@ class OrdinaryRelayTests(unittest.TestCase):
         self.assertGreater(result["killed_at"]["w0-f1-a7-n0"], first["frame"])
         self.assertLess(result["killed_at"]["w1-f0-a1-n0"], before["field"]["departures"][-1]["frame"])
 
+    def test_catch_a_late_escape_only_after_two_confirmed_rounds(self):
+        from pathlib import Path
+
+        from tools.axis_compare import read_report
+
+        archive = Path(__file__).resolve().parents[1] / "runs/2026-12-30-wave-planning"
+        study = read_report(archive / "tail-development.json.gz")
+        baseline = study["batches"]["baseline"]
+        (case,) = [r for r in baseline["runs"] if r["first_leak"]]
+        paths = case["field"]["escape_path"]
+        self.assertEqual(paths["target"], case["first_leak"]["instance"])
+        self.assertIn([[1, 8], 15843, 17239], paths["spans"])
+        q = baseline["request"]
+        options = return_options(dict(request=q, runs=[case]), self.context)
+        third = next(v for name, v, _ in options if name == "return_relay_cover")
+        self.assertEqual(third["actions"][: len(q["actions"])], q["actions"])
+        deploy, press, relay = third["actions"][len(q["actions"]) :]
+        self.assertIn(dict(type="enemy_hp", target=paths["target"], value=100), deploy["when"]["all"])
+        for a, n in ((deploy, 2), (press, 3), (relay, 3)):
+            self.assertIn(dict(type="deployment_is", actor=APHRIS, value=n), a["when"]["all"])
+        self.assertEqual((deploy["row"], deploy["col"], relay["relay"]), (1, 1, "return3_1"))
+        self.assertEqual(audit_options(third), study["batches"]["tail"]["request"])
+        # A plan for a second deployment is not evidence it happened.
+        incomplete = deepcopy(case)
+        incomplete["field"]["orders"] = [o for o in incomplete["field"]["orders"] if o["frame"] < 7504]
+        self.assertFalse(return_options(dict(request=q, runs=[incomplete]), self.context))
+        manual = deepcopy(q)
+        manual["actions"][19].pop("when")
+        self.assertFalse(return_options(dict(request=manual, runs=[case]), self.context))
+
     def test_live_board_and_input_receipts_use_the_relay_identity(self):
         q = deepcopy(self.solo)
         q["actions"] = q["actions"][:5]

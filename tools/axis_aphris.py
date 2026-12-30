@@ -373,6 +373,43 @@ def _defense_score(beam, early, all_paths):
     return round(danger), sum(min(200, v) for v in tracked.values()), len(tracked), -len(beam.relays)
 
 
+def _generation(action, n):
+    """Each additional host turn is tied to an already successful deployment."""
+    gates = action.get("when", {}).get("all", ())
+    return [t.get("value") for t in gates if t["type"] == "deployment_is" and t.get("actor") == APHRIS] == [n]
+
+
+def _last_death(row, indices, cooldown):
+    leak = row.get("first_leak")
+    if not leak:
+        return
+    field = row.get("field", {})
+    losses = sorted(
+        d["frame"]
+        for d in field.get("departures", ())
+        if d["actor"] == APHRIS and d["kind"] == "operator_defeated"
+    )
+    if len(losses) != len(indices) or losses[-1] + cooldown >= leak["frame"]:
+        return
+    if len(indices) > 1:
+        receipts = {o["index"]: o["frame"] for o in field.get("orders", ()) if o.get("receipt") == "已执行"}
+        for i, idx in enumerate(indices):
+            if idx not in receipts or not (losses[i - 1] if i else -1) < receipts[idx] <= losses[i]:
+                return
+    return losses[-1], leak, field.get("escape_path", {})
+
+
+def _observed_goals(tasks, losses):
+    """Keep only a previously observed escape, without leaking that route into runtime inputs."""
+    from dataclasses import replace
+
+    known = {}
+    for _, leak, route in sorted(losses, key=lambda v: v[1]["frame"]):
+        if route.get("target") == leak["instance"] and route.get("spans"):
+            known.setdefault(leak["instance"], tuple((tuple(p), lo, hi) for p, lo, hi in route["spans"]))
+    return [replace(t, path=known[t.key]) if t.key in known else t for t in tasks]
+
+
 def relay_returns(batch, context):
     """After a real death, compare returning to the old ray and moving to the missed lane."""
     from arkengine.deployment import redeploy_frames
@@ -388,12 +425,24 @@ def relay_returns(batch, context):
         return []
     deps = [a for a in actions if a.get("kind", "deploy") == "deploy"]
     host = [a for a in actions if a.get("operator_id") == APHRIS]
+    indices = [
+        i
+        for i, a in enumerate(actions)
+        if a.get("operator_id") == APHRIS and a.get("kind", "deploy") == "deploy"
+    ]
+    n = len(indices)
     if (
-        len(deps) != len(q["squad"])
-        or len(set(a["operator_id"] for a in deps)) != len(deps)
+        not n
+        or len(deps) != len(q["squad"]) + n - 1
+        or len(set(a["operator_id"] for a in deps)) != len(q["squad"])
         or not any(a.get("kind") == "relay_deploy" for a in host)
     ):
         return []
+    if any(not _generation(actions[j], k) for k, j in enumerate(indices[1:], 1)):
+        return []
+    allowed = {"sp_ready", "not_stunned", "deployed_once", "dp"}
+    if n > 1:
+        allowed.add("deployment_is")
     # Preserve a user's manual or independently triggered card sequence.
     for a in host:
         if a.get("kind", "deploy") == "deploy":
@@ -403,7 +452,9 @@ def relay_returns(batch, context):
             a["kind"] not in ("skill", "relay_deploy")
             or rule.get("fallback", "skip") != "skip"
             or not any(t["type"] == "sp_ready" and t["actor"] == APHRIS for t in rule.get("all", ()))
-            or any(t["type"] not in ("sp_ready", "not_stunned", "deployed_once", "dp") for t in rule["all"])
+            or any(t["type"] not in allowed for t in rule["all"])
+            or n > 1
+            and not any(_generation(a, k) for k in range(1, n + 1))
         ):
             return []
     bank = next(
@@ -421,25 +472,19 @@ def relay_returns(batch, context):
     cooldown = redeploy_frames(
         _raw_f32(card["panel_attributes"]["respawnTime"]), int(tables.fixed_timestep() * ONE)
     )
-    losses = [
-        (d["frame"], r["first_leak"])
-        for r in batch["runs"]
-        if r.get("first_leak")
-        for d in r.get("field", {}).get("departures", ())
-        if d["actor"] == APHRIS
-        and d["kind"] == "operator_defeated"
-        and d["frame"] + cooldown < r["first_leak"]["frame"]
-    ]
+    losses = [loss for r in batch["runs"] if (loss := _last_death(r, indices, cooldown))]
     if not losses:
         return []
-    at = min(f for f, _ in losses) + cooldown + 1
-    cutoff = min(l["frame"] for _, l in losses)
-    goals = {l["instance"] for _, l in losses}
+    at = min(f for f, _, _ in losses) + cooldown + 1
+    cutoff = min(leak["frame"] for _, leak, _ in losses)
+    goals = {leak["instance"] for _, leak, _ in losses}
+    if n > 1:
+        tasks = _observed_goals(tasks, losses)
     urgent = [t for t in tasks if t.key in goals]
     if not urgent:
         return []
     stock = _stock(tables, card)
-    previous = next(a for a in deps if a["operator_id"] == APHRIS)
+    previous = actions[indices[-1]]
     peers = {(a["row"], a["col"]): a["direction"] for a in deps if a["operator_id"] != APHRIS}
     until = max(t.due or 0 for t in tasks)
     ready, charge, _, _ = _opening(bank[0], at)
@@ -459,7 +504,9 @@ def relay_returns(batch, context):
             score = _defense_score(guarded, danger, paths)
             if score[0] and len(guarded.relays) * stock.cost <= board.level["options"]["maxCost"]:
                 protect.append((score, -safety, s, guarded))
-        best = _best(choices, tasks, ready + charge, until)
+        # A late return must first catch the actual leak. Earlier waves may
+        # already have spawned and cleared long before the route projection.
+        best = _best(choices, urgent if n > 1 else tasks, ready + charge, cutoff if n > 1 else until)
         if not best:
             continue
         key, beam = best
@@ -493,19 +540,22 @@ def relay_returns(batch, context):
         used.add(identity)
         changed = deepcopy(q)
         for a in changed["actions"]:
-            if a["operator_id"] == APHRIS and a.get("kind") in ("skill", "relay_deploy"):
+            if n == 1 and a["operator_id"] == APHRIS and a.get("kind") in ("skill", "relay_deploy"):
                 a["when"]["all"].append(dict(type="deployment_is", actor=APHRIS, value=1))
         deploy = dict(previous, **_unit(s.site.at, s.site.direction), frame=at)
         deploy["when"] = dict(
             start=0,
             delay=1,
             all=[
-                dict(type="deployment_is", actor=APHRIS, value=1),
+                dict(type="deployment_is", actor=APHRIS, value=n),
                 dict(type="deployable", actor=APHRIS, row=deploy["row"], col=deploy["col"]),
             ],
         )
+        if n > 1 and len(goals) == 1:
+            # Require the original target to still be on the field.
+            deploy["when"]["all"].append(dict(type="enemy_hp", target=next(iter(goals)), value=100))
         gates = [
-            dict(type="deployment_is", actor=APHRIS, value=2),
+            dict(type="deployment_is", actor=APHRIS, value=n + 1),
             dict(type="sp_ready", actor=APHRIS),
             dict(type="not_stunned", actor=APHRIS),
             dict(type="dp", value=len(beam.relays) * stock.cost),
@@ -514,18 +564,22 @@ def relay_returns(batch, context):
         orders.extend((deploy, dict(kind="skill", **_sp_order(APHRIS, ready, 0, gates, 1))))
         occupied = {a.get("relay") for a in orders}
         for i, (p, face) in enumerate(beam.relays, 1):
-            key = f"return_{i}"
+            key = f"return_{i}" if n == 1 else f"return{n + 1}_{i}"
             while key in occupied:
                 key += "_"
             orders.append(
                 dict(kind="relay_deploy", **_unit(p, face, key), **_sp_order(APHRIS, ready, 0, gates, 3 + i))
             )
         orders.sort(key=lambda a: a["frame"])
-        price = s.site.cost * 3 // 2
+        price = s.site.cost * (2 + min(2, n)) // 2
         why = (
             f"谬因倒下后约 F{at} 可再部署。等 {price} 费与空位落 {coord(*s.site.at)}，"
             f"再等技力与 {len(beam.relays) * stock.cost} 费，按 {_describe(beam)} 重铺。复核首漏与尾波。"
         )
+        if n > 1:
+            why += f"只接第 {n} 次阵亡之后的缺口。"
+            if len(goals) == 1:
+                why += f"等 {next(iter(goals))} 仍在场才上，已退场则保留费用。"
         if label.startswith("protect"):
             why += "优先截击曾以溅射击倒队友的敌人，须在其离手前接敌。"
         proposals.append(("return_relay_" + label, changed, why))

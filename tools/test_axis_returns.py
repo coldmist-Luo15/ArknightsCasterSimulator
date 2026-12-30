@@ -25,6 +25,17 @@ def sample():
 
 
 class SecondRound(unittest.TestCase):
+    def test_escape_path_preserves_tunnel_time(self):
+        from tools.axis_milestones import escape_path
+
+        world = SimpleNamespace(
+            births={"runner": {"frame": 100}},
+            active={f: ({"runner"} if f != 102 else set()) for f in range(100, 106)},
+            positions={f: {"runner": (3.1, 4.0)} for f in range(100, 106)},
+        )
+        path = escape_path(world, dict(instance="runner", frame=105))
+        self.assertEqual(path, [[[3, 4], 100, 102], [[3, 4], 103, 105]])
+
     def test_meter_pauses_at_cap_and_tracks_actual_receipts(self):
         timer = NaturalCostClock(1, load_tables("V079").fixed_timestep())
         funds = Funds(timer, 99, 10)
