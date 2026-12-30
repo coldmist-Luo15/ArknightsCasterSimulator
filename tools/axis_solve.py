@@ -451,6 +451,20 @@ class Search:
                         "诊断已部署但未确认出手的成员，改队或改时点后从头复算", anchor["request"], options
                     )
                     continue
+            if self.generated and self.context and self.context.get("shared"):
+                from .axis_ammo import next_attempt
+
+                ammo = next_attempt(self.seen, self.context)
+                if ammo:
+                    origin, variants = ammo
+                    options = unique_options(
+                        (x for x in variants if locked_ok(x[1], self.config.get("pool"))),
+                        self.seen,
+                        self.budget - len(self.seen),
+                    )
+                    if options:
+                        self.stage("按实收弹药和收器记录重排少人分支", origin, options)
+                        continue
             pool = self.seen
             if self.trim and self.best and self.best["clean_count"] == len(self.pairs):
                 pool = {h: b for h, b in self.seen.items() if b["clean_count"] == len(self.pairs)}

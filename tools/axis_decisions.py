@@ -44,9 +44,22 @@ def field_evidence(events, indexed, receipts, scope):
     relevant = []
     casts = []
     impacts = {}
+    magazines = []
     for e in events:
         kind = e.get("kind")
         uid = e.get("operator_id") or e.get("source")
+        if kind == "relay_capacity" and e.get("delta", 0) > 0:
+            magazines.append(dict(actor=uid, start=e["frame"], shots=[]))
+        elif magazines and magazines[-1]["actor"] == uid:
+            last = magazines[-1]
+            if kind == "beam_spell" and "end" not in last:
+                last["shots"].append(
+                    dict(frame=e["frame"], targets=list(e["targets"]), left=e["remaining_ammo"])
+                )
+            if kind == "relay_capacity" and e.get("delta", 0) < 0:
+                last["end"] = e["frame"]
+            if kind == "relay_ready" and "end" in last and e.get("ready", 0) > 0:
+                last.setdefault("ready", e["frame"])
         if kind == "bombardier_impact" and e.get("point") and e.get("half_size"):
             key = (e["source"], e["holder"], tuple(e["point"][:2]), tuple(e["half_size"]))
             impacts.setdefault(key, []).append(e["frame"])
@@ -75,6 +88,8 @@ def field_evidence(events, indexed, receipts, scope):
                 if row not in relevant:
                     relevant.append(row)
     field = dict(names=names, orders=orders, departures=departures, casts=casts, attacks=relevant)
+    if magazines:
+        field["magazines"] = magazines
     if impacts:
         field["blasts"] = [
             dict(source=s, holder=h, point=list(p), half_size=list(size), frames=frames)
@@ -184,9 +199,12 @@ def decision_log(folder, result):
     out = [
         f"# {result['stage_id']} 的选轴依据",
         "",
-        "先核结算、机制范围和操作回执，再看同组全守局数。等量全守时不交换已守住的局。"
-        "全守后优先少人、少操作。两者相同，须每局都不更晚且至少一局更早收尾才替换。未全守时依次看通关、漏怪、拒绝、击杀，最后才比较同一实例的余血。"
-        "规划分数仅安排试验顺序。局数和战况种类分开统计。",
+        (
+            "先核结算、机制范围和操作回执，再看同组全守局数。等量全守时不交换已守住的局。"
+            "全守后优先少人、少操作。两者相同，须每局都不更晚且至少一局更早收尾才替换。"
+            "未全守时依次看通关、漏怪、拒绝、击杀，最后才比较同一实例的余血。"
+            "规划分数仅安排试验顺序。局数和战况种类分开统计。"
+        ),
         "",
     ]
     for version, summary in result["versions"].items():

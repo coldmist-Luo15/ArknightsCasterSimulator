@@ -55,7 +55,7 @@ def _legal(scene, station, reserved, model):
     return allowed
 
 
-def _beams(tables, scene, station, allies, stock):
+def _beams(tables, scene, station, allies, stock, *, limit=None):
     """只在现有射线上延长或拐弯，保留原生判定中的顺向、回环和地图边界。"""
     site = station.site
     grid = scene.level["mapData"]["map"]
@@ -65,6 +65,8 @@ def _beams(tables, scene, station, allies, stock):
     turns = stock.capacity + stock.extra
     if site.card["skill"] == 2:
         turns = stock.capacity
+    if limit is not None:
+        turns = min(turns, limit)
 
     def extend(chosen, offset, incoming):
         units = [_unit(p, d, str(i)) for i, (p, d) in enumerate(chosen)]
