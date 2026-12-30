@@ -1,4 +1,4 @@
-"""H5-1 双人八手的完整延迟矩阵。每条延迟策略从 F0 连算到结算。"""
+"""H5-1 单人与双人方案的完整延迟矩阵。每条延迟策略从 F0 连算到结算。"""
 
 from copy import deepcopy
 import gzip
@@ -33,8 +33,8 @@ def variants(q):
             yield f"hand_{i + 1}_{d}", v
 
 
-def summarize(report):
-    doc = read_json(HERE / "jitter.json")
+def summarize(report, manifest=HERE / "jitter.json"):
+    doc = read_json(manifest)
     assert report["engine_revision"] == doc["engine"]
     assert len(report["runs"]) == len(doc["hashes"])
     assert len({tuple(p) for p in doc["pairs"]}) == len(doc["pairs"])
@@ -53,8 +53,8 @@ def summarize(report):
     return summary
 
 
-def experiment(target, workers):
-    doc = read_json(HERE / "jitter.json")
+def experiment(target, workers, manifest=HERE / "jitter.json"):
+    doc = read_json(manifest)
     if engine_revision() != doc["engine"]:
         raise ValueError("请在冻结版本复验")
     if target.exists():
@@ -62,7 +62,7 @@ def experiment(target, workers):
     requests = dict(variants(doc["baseline"]))
     assert doc["hashes"] == {k: fingerprint(q) for k, q in requests.items()}
     spec = dict(
-        question="双人八手在逐手、同时和交错晚按时的整局变化",
+        question=doc.get("question", "双人八手在逐手、同时和交错晚按时的整局变化"),
         candidates=[
             dict(name=k, family="delay", hypothesis="按冻结输入逐局观察实收")
             for k in requests
@@ -104,5 +104,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, help="写新 .json.gz，不指定时核对本轮结果")
     p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--manifest", type=Path, default=HERE / "jitter.json")
     args = p.parse_args()
-    summarize(experiment(args.output, args.workers) if args.output else read_report(HERE / "jitter.json.gz"))
+    report = (
+        experiment(args.output, args.workers, args.manifest)
+        if args.output else read_report(args.manifest.with_suffix(".json.gz"))
+    )
+    summarize(report, args.manifest)

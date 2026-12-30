@@ -1,0 +1,281 @@
+{
+  "stage_id": "hard_05-01",
+  "scene_model": "caster_combat",
+  "clock": {
+    "cost_input_order": "cost_before_input",
+    "spawn_schedule": "native_wave",
+    "fragment_start_frame": 0
+  },
+  "movement": {
+    "first_born_tick_delay_frames": 1
+  },
+  "squad": [
+    {
+      "operator_id": "char_4229_aphris",
+      "elite": 2,
+      "level": 90,
+      "potential": 6,
+      "skill": 3,
+      "skill_level": 10,
+      "module": "uniequip_002_aphris",
+      "module_level": 3
+    }
+  ],
+  "actions": [
+    {
+      "kind": "deploy",
+      "operator_id": "char_4229_aphris",
+      "frame": 422,
+      "row": 5,
+      "col": 10,
+      "direction": "LEFT",
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "char_4229_aphris",
+            "row": 5,
+            "col": 10
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4229_aphris",
+      "frame": 633,
+      "when": {
+        "start": 632,
+        "delay": 1,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 9,
+      "direction": "LEFT",
+      "relay": "beam1_1",
+      "operator_id": "char_4229_aphris",
+      "frame": 663,
+      "when": {
+        "start": 632,
+        "delay": 31,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 4,
+      "direction": "DOWN",
+      "relay": "beam1_2",
+      "operator_id": "char_4229_aphris",
+      "frame": 693,
+      "when": {
+        "start": 632,
+        "delay": 61,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 3,
+      "col": 4,
+      "direction": "LEFT",
+      "relay": "beam1_3",
+      "operator_id": "char_4229_aphris",
+      "frame": 723,
+      "when": {
+        "start": 632,
+        "delay": 91,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "kind": "deploy",
+      "operator_id": "trap_006_antidr",
+      "frame": 3918,
+      "row": 4,
+      "col": 4,
+      "direction": "UP",
+      "when": {
+        "start": 3917,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployable",
+            "actor": "trap_006_antidr",
+            "row": 4,
+            "col": 4
+          }
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "operator_id": "char_4229_aphris",
+      "frame": 5552,
+      "when": {
+        "start": 0,
+        "delay": 1,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 9
+          },
+          {
+            "type": "enemy_spawn",
+            "target": "w0-f7-a3-n1"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 9,
+      "direction": "LEFT",
+      "relay": "beam3_1",
+      "operator_id": "char_4229_aphris",
+      "frame": 5582,
+      "when": {
+        "start": 0,
+        "delay": 31,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 9
+          },
+          {
+            "type": "enemy_spawn",
+            "target": "w0-f7-a3-n1"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 5,
+      "col": 5,
+      "direction": "DOWN",
+      "relay": "beam3_2",
+      "operator_id": "char_4229_aphris",
+      "frame": 5612,
+      "when": {
+        "start": 0,
+        "delay": 61,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 9
+          },
+          {
+            "type": "enemy_spawn",
+            "target": "w0-f7-a3-n1"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "row": 3,
+      "col": 5,
+      "direction": "RIGHT",
+      "relay": "beam3_3",
+      "operator_id": "char_4229_aphris",
+      "frame": 5642,
+      "when": {
+        "start": 0,
+        "delay": 91,
+        "all": [
+          {
+            "type": "sp_ready",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 9
+          },
+          {
+            "type": "enemy_spawn",
+            "target": "w0-f7-a3-n1"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "relay_deploy",
+      "operator_id": "char_4229_aphris",
+      "relay": "tail_10",
+      "frame": 8448,
+      "row": 5,
+      "col": 7,
+      "direction": "UP",
+      "when": {
+        "start": 8447,
+        "delay": 1,
+        "all": [
+          {
+            "type": "deployed",
+            "actor": "char_4229_aphris"
+          },
+          {
+            "type": "dp",
+            "value": 3
+          }
+        ]
+      }
+    }
+  ]
+}

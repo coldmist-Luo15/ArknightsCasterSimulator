@@ -1,0 +1,770 @@
+{
+  "engine": "7d4a477b5725e0c36cbdafbe6e00d5af0f73543f98d7aa5bcc51c9a059468327",
+  "solver": "1088150697267f28f8aeff2f2c00a98b7ba3e8ba5754993eab2b893218bc297d",
+  "question": "自动选出的单人十一手在回卡间隔修正后还有多少种延迟会失败？",
+  "baseline": {
+    "stage_id": "hard_05-01",
+    "scene_model": "caster_combat",
+    "clock": {
+      "cost_input_order": "cost_before_input",
+      "spawn_schedule": "native_wave",
+      "fragment_start_frame": 0
+    },
+    "movement": {
+      "first_born_tick_delay_frames": 1
+    },
+    "squad": [
+      {
+        "operator_id": "char_4229_aphris",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 3,
+        "skill_level": 10,
+        "module": "uniequip_002_aphris",
+        "module_level": 3
+      }
+    ],
+    "actions": [
+      {
+        "kind": "deploy",
+        "operator_id": "char_4229_aphris",
+        "frame": 422,
+        "row": 5,
+        "col": 10,
+        "direction": "LEFT",
+        "when": {
+          "start": 0,
+          "delay": 1,
+          "all": [
+            {
+              "type": "deployable",
+              "actor": "char_4229_aphris",
+              "row": 5,
+              "col": 10
+            }
+          ]
+        }
+      },
+      {
+        "kind": "skill",
+        "operator_id": "char_4229_aphris",
+        "frame": 633,
+        "when": {
+          "start": 632,
+          "delay": 1,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 7
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "row": 5,
+        "col": 9,
+        "direction": "LEFT",
+        "relay": "beam1_1",
+        "operator_id": "char_4229_aphris",
+        "frame": 663,
+        "when": {
+          "start": 632,
+          "delay": 31,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 7
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "row": 5,
+        "col": 4,
+        "direction": "DOWN",
+        "relay": "beam1_2",
+        "operator_id": "char_4229_aphris",
+        "frame": 693,
+        "when": {
+          "start": 632,
+          "delay": 61,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 7
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "row": 3,
+        "col": 4,
+        "direction": "LEFT",
+        "relay": "beam1_3",
+        "operator_id": "char_4229_aphris",
+        "frame": 723,
+        "when": {
+          "start": 632,
+          "delay": 91,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 7
+            }
+          ]
+        }
+      },
+      {
+        "kind": "deploy",
+        "operator_id": "trap_006_antidr",
+        "frame": 3918,
+        "row": 4,
+        "col": 4,
+        "direction": "UP",
+        "when": {
+          "start": 3917,
+          "delay": 1,
+          "all": [
+            {
+              "type": "deployable",
+              "actor": "trap_006_antidr",
+              "row": 4,
+              "col": 4
+            }
+          ]
+        }
+      },
+      {
+        "kind": "skill",
+        "operator_id": "char_4229_aphris",
+        "frame": 5552,
+        "when": {
+          "start": 0,
+          "delay": 1,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 9
+            },
+            {
+              "type": "enemy_spawn",
+              "target": "w0-f7-a3-n1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "row": 5,
+        "col": 9,
+        "direction": "LEFT",
+        "relay": "beam3_1",
+        "operator_id": "char_4229_aphris",
+        "frame": 5582,
+        "when": {
+          "start": 0,
+          "delay": 31,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 9
+            },
+            {
+              "type": "enemy_spawn",
+              "target": "w0-f7-a3-n1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "row": 5,
+        "col": 5,
+        "direction": "DOWN",
+        "relay": "beam3_2",
+        "operator_id": "char_4229_aphris",
+        "frame": 5612,
+        "when": {
+          "start": 0,
+          "delay": 61,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 9
+            },
+            {
+              "type": "enemy_spawn",
+              "target": "w0-f7-a3-n1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "row": 3,
+        "col": 5,
+        "direction": "RIGHT",
+        "relay": "beam3_3",
+        "operator_id": "char_4229_aphris",
+        "frame": 5642,
+        "when": {
+          "start": 0,
+          "delay": 91,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 9
+            },
+            {
+              "type": "enemy_spawn",
+              "target": "w0-f7-a3-n1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "tail_10",
+        "frame": 8448,
+        "row": 5,
+        "col": 7,
+        "direction": "UP",
+        "when": {
+          "start": 8447,
+          "delay": 1,
+          "all": [
+            {
+              "type": "deployed",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "dp",
+              "value": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "hashes": {
+    "baseline": "de905a2173b63aa28f11c3aa00704976b3c1decf27da56e975cd0a8777026556",
+    "all_1": "2cf8a55e9980f3583a26177e85a6b6c43b7415cee7b3649a808e238e69e9f73a",
+    "all_2": "8e3ae910954aa732788aff7bbf850b390bbd9fb62c0dd4db6e4e5f2346862e84",
+    "all_3": "e933331330988cc507524c54d792b0cc4a0400d9d79e332956491e86c3709fbd",
+    "all_4": "8593598a4fa806fc81b7fc19ebd5a7503416b0b4d39499c73803059259a67766",
+    "all_5": "e0ebc03eb2f2fd1c7bac967b49adb2ea47fd2a8aa878ab2cb943954ae9f5299a",
+    "all_6": "04209d1175cfed5ae12f4d035f2e82a3577a45eb040a703e36be161b76c13d51",
+    "mix_1": "efcfd5c9b31879af4558ebaad81270f40b5db6928c9f569733d3d885eb5f5bd4",
+    "mix_2": "fa70a89f31abce498b454b2f3e2163bba725282a9fe01678dd730f5b284cf698",
+    "mix_3": "b828b7275c557d9fedbd685a1224bf73580c2cd9b88672a814b81368dedb6857",
+    "mix_4": "72c275056e5106b816153b538cb859bc111fb488d1a6a2aa13a1e040ce803490",
+    "mix_5": "4110ac59f1f7ad826c1713fbc4daa574e41ecf03d60e2b9bd1c625a9a8bf58db",
+    "mix_6": "1c2f4a2333cf91593c03ad8e6287344d42a3c27b45c31f8345470a8a58b1d16b",
+    "mix_7": "399be5f47562e4e67464f7e5b51654ba0089a53e8859bf8c9cec9f61a6df52b2",
+    "hand_1_1": "b4dc9d96cad2fcdae912920921b33b33273b61b7861920d132073dadf47bc352",
+    "hand_1_2": "d0d4af4531435e86c40bfe279214d73040ce6f30023a670f1b1cf08336558891",
+    "hand_1_3": "ebc17f10a27c07a6ae5715eec0aaa11d54dec7b00122a0246d2c193509b883a1",
+    "hand_1_4": "2f4bb64a6ef1542af7f0bd2d44fbe63203d4a3d1c74eae1d99874da23101374b",
+    "hand_1_5": "14bd82d97b99cfc9e5c0152ea7ff702738a3ac9d4a8ebe5ae236a7da07562b9f",
+    "hand_1_6": "393d3af3c3fcd148e231a88db8ebc0953d0839b973368998830b13acbadd24d3",
+    "hand_2_1": "93bf4ea0cd0e0e8172034cc17e7c281d6496aa2cc6035f259360dad59ef9546a",
+    "hand_2_2": "3ab06975a7f4984f0f48b0ec79108c2ae94ff308e2e5011914b87f2636776f60",
+    "hand_2_3": "fd539ecfc055483924069f7fbad15751daa6c027f6af8c9c8e8ccdb78902251a",
+    "hand_2_4": "57277cdedb68e906d7ec2664aa7a6291712f75b53fa7e67d6fdf6ffcc711111b",
+    "hand_2_5": "34b007ba686daefb122db510f574ff6749c909a1e5720dd6d2203fdab49f858d",
+    "hand_2_6": "f4f2c67010a17fa8e294b6f0700978ff6c2da90e78bc380aecf9bc453e7f5a71",
+    "hand_3_1": "a7d9f37c8af706660353fa0804697d831420d36172dbd363a802de7872dc294a",
+    "hand_3_2": "553ce8f2d4e67a5766cf5f13e6d47160005bad8574745d330c9c95ba0ee7e52b",
+    "hand_3_3": "1602f43e0d5cc6b4414e535f74bfc581d146e68875f23ec4cc809ef265e23a85",
+    "hand_3_4": "c6d1924cba449c419190daefff26ed6f5a8398045c2f2c35298f9f16e533153b",
+    "hand_3_5": "43cccc6937c49cdfda5fec4eeec780f19563f4a7ebca753404e1072a2f3912f3",
+    "hand_3_6": "cd8cdf108254005b0970b117cb8cc1f6d5565ddaa4f23793740b236eae626bd2",
+    "hand_4_1": "10f787205cc127bca2d950f8209729ab716347c32020b2f595dc9722f6c47ab1",
+    "hand_4_2": "9ac2eab09b0a0a17c5cebf717ba51a7dce491c63c9d8a9910d8af896db6f8888",
+    "hand_4_3": "a39977b994e448dec27466b67a00acfea5a23008a6a3ab44a9016f8870032ea5",
+    "hand_4_4": "7c0b8545c345cfff20394b461c2235005ae24a29d7509055901f7191e7c8dc5d",
+    "hand_4_5": "32cbda825644949a18dc6f5a97061abae2698ee950636f32862dfe12cd74f08a",
+    "hand_4_6": "c347097890fc07d06b0f51ae2463402457daecdaf00c26411cd8697538e5450f",
+    "hand_5_1": "ddc769f68362c6b6dda8299e160a67aa4ca7e1db6d24be2a1489075cd85324ac",
+    "hand_5_2": "6c107bd7f406fc61cfd996bab8a3867a8628c365efc035b27506ec78dccc01f7",
+    "hand_5_3": "583b070ae74d9b14f8d0ad09039861d0db732e88210d64e796aa26d9edcd8602",
+    "hand_5_4": "f277a1bdc9c68a52600a5b6662acd66157c62fb22c48780e5210c9f192b826a4",
+    "hand_5_5": "7d979bea9126e98b83c353a7ce727ddb52565d4f36295a6897f752e6901053c5",
+    "hand_5_6": "15e642c08a00bd9e9a5723b72b941c628398cc492f645122165a2519e79bc4c9",
+    "hand_6_1": "6d96adc26bccd806161a4333ba2d07a9eeafc1fc6a8593c69d6ad192aa8bd792",
+    "hand_6_2": "27ceedb66031ac7971883d608b0cf855802e5db1a7e6b0ed4cbf5e0555f3a392",
+    "hand_6_3": "a7f29113fea2b2781d5ef85c2bd33419e9eddd4269f25af1f96a9f6e088c8aba",
+    "hand_6_4": "e92d869cf39678f24e7237cfefe19d58bf4aec7fb208db4d536f1fad2dd4ef82",
+    "hand_6_5": "35cb17c0b2162003b8bec6b0e24399ebbcfc2e4d5e473b777a5e4d3b64922ad0",
+    "hand_6_6": "d58a53acda42c79bbce8d44e9805567ff510b52f9196bec893a3f10148a06f1f",
+    "hand_7_1": "2c5b9efd16a89076417ddaeb1c8c981279771e506e3c80ba9837dcbcf423abff",
+    "hand_7_2": "d61f8474d3174b0fae7f801b0860be8738775644756ce9d57dc5cba9c03f712f",
+    "hand_7_3": "a2604c7531754da0e63d2ca3b6c29244ba0d2b5470af4b1ee86e052b279cfccf",
+    "hand_7_4": "8d9482dac9bd3a7e5926fde54ccaf3b0e805e392b7ed524614dec2cadb065b51",
+    "hand_7_5": "879d63cb24d1e691a2561b44480c5234e4d1d4188b50e2ebdb24525bf8119136",
+    "hand_7_6": "df7038ddc5d2fa0c1fd3cfd49a6daab05430a01057da3546751e2a4d667a7af2",
+    "hand_8_1": "f549ec22236272f8ce8d8a15bda2a1f116f859bf097f9ad040902a1e93030a91",
+    "hand_8_2": "52afccf8aa83afca5648aaa8ed7f2c7dfa2358293cab318f0888c4ce514c4dbd",
+    "hand_8_3": "fbb98dd2d8913f79608cab7a1e906c4ef6ea578e08007fd34ee32a5626217b96",
+    "hand_8_4": "2c0533e3dcc71d2f7ce5ef11252a29c8a20a8249713fc1c94792375de000a5cf",
+    "hand_8_5": "e6ed309c5f85b92d375d023fb191bd0a1d66e9730beda6c35cc94c91d544ba56",
+    "hand_8_6": "108cd985ff5ba97bf9f641d289db7ec3fe5c7e0e2b9be3c22824002555b516dc",
+    "hand_9_1": "badec67e7465a37e1f4f76235f11d8e257abfed218f663bdbcfbebb9ee5dcb16",
+    "hand_9_2": "eb2d12f07a5d6be2c20a8a6d2a0fddb2913f75473a06f5118b963649a24536bf",
+    "hand_9_3": "c5356f160571ac2c2149938288134229ef05c3baf064479ef9c8f8f956bde40e",
+    "hand_9_4": "d02cc08d74ad900770561b120ac6adfb942ea5319c95349157323d555e7c0473",
+    "hand_9_5": "b600c06a9ac559a155aeceeb8e617f44f37f8bb23918575d054f1a4d6afe0760",
+    "hand_9_6": "41ce0ad0c3463221114e44a0d3739373f4105e6268897f2278758f19c3eadd80",
+    "hand_10_1": "9b7117ba5c340cf6314f1e460a7dcd36ebec118384544f52c17882b8effb3522",
+    "hand_10_2": "eb3fdbb59f6f9e4dca1c7f6b97dd2e09f094dd0c3af91c1fc00dbe7526dc6da3",
+    "hand_10_3": "ea152b3f3e1e67a89b0154f3c70ca848bb58cb1dc25395556ec4967feab8e006",
+    "hand_10_4": "0d54ae96ab960d000fffa2415cc152e91fb427f1d79f461d4ed877034a565d52",
+    "hand_10_5": "17d1b60d4828fb849fcb49d248ad06c48e8ff7571bdaf1734b07b230a1e6cf8a",
+    "hand_10_6": "d84275207fb058848b4e49b11194d584e4135506fe1030fa3a2fa2a5c80f7a4b",
+    "hand_11_1": "f89bf81cb1465d374360633f83edc78d229bb7733cee8a7fb88f589b2ab1b70b",
+    "hand_11_2": "9d9390873fe860626e0965df1fe4307fc3b05753bb191d0f14e7192d3055a952",
+    "hand_11_3": "efe3329d723986e920758fca2212eabdca91484af7ac08cb5254d637233c592a",
+    "hand_11_4": "9155f6116ee1cd78bc9f7d92c812a099b759d379301bf811291b5174a7e8ed48",
+    "hand_11_5": "04a96b135276a8f18ccc600802592f66aeb4b43839b869b665b5a581cb250513",
+    "hand_11_6": "4321e607c056f431f72e126273418ed905bf58c9b9451516841bb1eb80442658"
+  },
+  "pairs": [
+    [
+      2124218346,
+      2020146763
+    ],
+    [
+      32781435,
+      553137634
+    ],
+    [
+      1575276026,
+      600276807
+    ],
+    [
+      1365645658,
+      1970054095
+    ],
+    [
+      1363481518,
+      1284716856
+    ],
+    [
+      1821498618,
+      274262817
+    ],
+    [
+      1499155908,
+      335562940
+    ],
+    [
+      1897036363,
+      1964016871
+    ],
+    [
+      282035650,
+      798331327
+    ],
+    [
+      548040440,
+      1285203965
+    ],
+    [
+      598756267,
+      673657217
+    ],
+    [
+      1222792904,
+      939895968
+    ],
+    [
+      1537238214,
+      103739840
+    ],
+    [
+      631489441,
+      718073054
+    ],
+    [
+      851192950,
+      1073757716
+    ],
+    [
+      1017376345,
+      1337763262
+    ],
+    [
+      1020383609,
+      122225197
+    ],
+    [
+      703616039,
+      1611645457
+    ],
+    [
+      725923145,
+      1623257859
+    ],
+    [
+      395991466,
+      1602776711
+    ],
+    [
+      2129770117,
+      1713447016
+    ],
+    [
+      1935724571,
+      1001675090
+    ],
+    [
+      234251094,
+      1787696465
+    ],
+    [
+      1622236972,
+      595342214
+    ],
+    [
+      1409661832,
+      1474490552
+    ],
+    [
+      466919163,
+      738005135
+    ],
+    [
+      1987184585,
+      1045714813
+    ],
+    [
+      1291627134,
+      1171785104
+    ],
+    [
+      1100348816,
+      1918753847
+    ],
+    [
+      2023388142,
+      423513645
+    ],
+    [
+      581165777,
+      1183409267
+    ],
+    [
+      1171692010,
+      1014399282
+    ],
+    [
+      2098897760,
+      1321201163
+    ],
+    [
+      1079383430,
+      1298611543
+    ],
+    [
+      1549010516,
+      1498359121
+    ],
+    [
+      1288749720,
+      2104087376
+    ],
+    [
+      910737613,
+      948850118
+    ],
+    [
+      1451656741,
+      666115985
+    ],
+    [
+      388211008,
+      629866422
+    ],
+    [
+      200239679,
+      492151543
+    ],
+    [
+      9138451,
+      235432890
+    ],
+    [
+      279597190,
+      1626903809
+    ],
+    [
+      1217067349,
+      1064284021
+    ],
+    [
+      918426452,
+      1798492024
+    ],
+    [
+      1001900244,
+      54708874
+    ],
+    [
+      877263670,
+      1131257427
+    ],
+    [
+      2114982015,
+      817584421
+    ],
+    [
+      1554460844,
+      467582479
+    ],
+    [
+      1673367332,
+      338482082
+    ],
+    [
+      1678560328,
+      349282798
+    ],
+    [
+      1040178087,
+      1806010042
+    ],
+    [
+      806438433,
+      1425003273
+    ],
+    [
+      420968204,
+      1245058923
+    ],
+    [
+      131761953,
+      1183948988
+    ],
+    [
+      2006948483,
+      634350970
+    ],
+    [
+      471363309,
+      569864371
+    ],
+    [
+      398029223,
+      104413319
+    ],
+    [
+      470432545,
+      1525789611
+    ],
+    [
+      1910674492,
+      687080568
+    ],
+    [
+      1109231356,
+      1587537400
+    ],
+    [
+      984815106,
+      771165425
+    ],
+    [
+      1232099206,
+      749447828
+    ],
+    [
+      690562941,
+      784361844
+    ],
+    [
+      506293444,
+      842247677
+    ],
+    [
+      2044625569,
+      520035763
+    ],
+    [
+      2139528694,
+      1591652504
+    ],
+    [
+      1654515932,
+      1403603365
+    ],
+    [
+      1945672605,
+      831182137
+    ],
+    [
+      620716080,
+      154960877
+    ],
+    [
+      892700149,
+      2137135982
+    ],
+    [
+      1526222586,
+      2125504486
+    ],
+    [
+      2024437065,
+      1151998138
+    ],
+    [
+      7578851,
+      754566986
+    ],
+    [
+      635874365,
+      1823043343
+    ],
+    [
+      1695346044,
+      1713721607
+    ],
+    [
+      1433396548,
+      384955396
+    ],
+    [
+      1361895116,
+      571372335
+    ],
+    [
+      1785509836,
+      86905266
+    ],
+    [
+      887258361,
+      1790798850
+    ],
+    [
+      1717232113,
+      1163538556
+    ],
+    [
+      1768810685,
+      1088104155
+    ],
+    [
+      408851833,
+      1079734262
+    ],
+    [
+      1592710272,
+      2001849596
+    ],
+    [
+      2059956052,
+      781859078
+    ],
+    [
+      402722607,
+      659320231
+    ],
+    [
+      176393049,
+      1763136325
+    ],
+    [
+      235304662,
+      2070216906
+    ],
+    [
+      1606034634,
+      1838586679
+    ],
+    [
+      1660287138,
+      1802861807
+    ],
+    [
+      1309000205,
+      1531405238
+    ],
+    [
+      149873233,
+      1585058693
+    ],
+    [
+      1475565002,
+      788171166
+    ],
+    [
+      427758139,
+      1515858665
+    ],
+    [
+      342063235,
+      1685797217
+    ],
+    [
+      782960067,
+      1139028881
+    ],
+    [
+      1567641280,
+      1052211392
+    ],
+    [
+      211801524,
+      307836861
+    ],
+    [
+      773512328,
+      1055592507
+    ],
+    [
+      349692707,
+      832799682
+    ],
+    [
+      355509767,
+      1958832065
+    ]
+  ]
+}

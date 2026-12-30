@@ -1,0 +1,652 @@
+{
+  "engine": "7d4a477b5725e0c36cbdafbe6e00d5af0f73543f98d7aa5bcc51c9a059468327",
+  "solver": "1a5263222642b4c29d1dbab35525a18782a32c8443320c2edf36c04b9a1ed1fe",
+  "question": "谬因用最后一台普通中继，逐手、全部和交错晚按仍能全守吗？",
+  "baseline": {
+    "stage_id": "hard_05-01",
+    "scene_model": "caster_combat",
+    "clock": {
+      "cost_input_order": "cost_before_input",
+      "spawn_schedule": "native_wave",
+      "fragment_start_frame": 0
+    },
+    "movement": {
+      "first_born_tick_delay_frames": 1
+    },
+    "squad": [
+      {
+        "operator_id": "char_4229_aphris",
+        "elite": 2,
+        "level": 90,
+        "potential": 6,
+        "skill": 3,
+        "skill_level": 10,
+        "module": "uniequip_002_aphris",
+        "module_level": 3
+      }
+    ],
+    "actions": [
+      {
+        "kind": "deploy",
+        "operator_id": "char_4229_aphris",
+        "frame": 422,
+        "row": 5,
+        "col": 10,
+        "direction": "LEFT",
+        "when": {
+          "start": 421,
+          "delay": 1,
+          "all": [
+            {
+              "type": "deployable",
+              "actor": "char_4229_aphris",
+              "row": 5,
+              "col": 10
+            }
+          ]
+        }
+      },
+      {
+        "kind": "skill",
+        "operator_id": "char_4229_aphris",
+        "frame": 639,
+        "when": {
+          "start": 638,
+          "delay": 1,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "ray1",
+        "frame": 669,
+        "direction": "LEFT",
+        "row": 5,
+        "col": 8
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "ray2",
+        "frame": 699,
+        "direction": "DOWN",
+        "row": 5,
+        "col": 4
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "ray3",
+        "frame": 729,
+        "direction": "LEFT",
+        "row": 3,
+        "col": 4
+      },
+      {
+        "kind": "deploy",
+        "operator_id": "trap_006_antidr",
+        "frame": 3920,
+        "row": 4,
+        "col": 4,
+        "direction": "UP",
+        "when": {
+          "start": 3919,
+          "delay": 1,
+          "all": [
+            {
+              "type": "deployable",
+              "actor": "trap_006_antidr",
+              "row": 4,
+              "col": 4
+            }
+          ]
+        }
+      },
+      {
+        "kind": "skill",
+        "operator_id": "char_4229_aphris",
+        "frame": 5552,
+        "when": {
+          "start": 0,
+          "delay": 1,
+          "all": [
+            {
+              "type": "sp_ready",
+              "actor": "char_4229_aphris"
+            },
+            {
+              "type": "enemy_spawn",
+              "target": "w0-f7-a3-n1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "next0",
+        "frame": 5582,
+        "direction": "LEFT",
+        "row": 5,
+        "col": 8
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "next1",
+        "frame": 5612,
+        "direction": "DOWN",
+        "row": 5,
+        "col": 5
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "next2",
+        "frame": 5642,
+        "direction": "RIGHT",
+        "row": 3,
+        "col": 5
+      },
+      {
+        "kind": "relay_deploy",
+        "operator_id": "char_4229_aphris",
+        "relay": "gap_0",
+        "frame": 8520,
+        "direction": "LEFT",
+        "row": 5,
+        "col": 8
+      }
+    ]
+  },
+  "hashes": {
+    "baseline": "f29b6b708ef3688a9d5e4b301399e51d5f0812621baaa64183d704dece3fa5f8",
+    "all_1": "7d878a8491f3d16a81dcdd6c3760a0d42e8be288c68c2e1aa20d2578422125f4",
+    "all_2": "7c18a1519b7dc62e0354d4e4964e7e0dc4982f00c57027849d0aab54d1fb9f58",
+    "all_3": "781bba2805be61fec169829cee20b2242f2a3057d2ffbf4d0fac4d6bcb3971e5",
+    "all_4": "8bc76a05571163abe94aa8794a4e7a6517c03eee9c85330294ecc9798b067724",
+    "all_5": "271254d35f003a4f423e744629930004978471dd34c2a26032a2990c41453fd7",
+    "all_6": "3a1b56776613907af5a651d054103b588303d9e0433a1d3cd2ed1c32a6af23e8",
+    "mix_1": "d3151477583cf7de6fbcb9adebd24fdc11c1c0cda152d97aaeab26a27a7d0171",
+    "mix_2": "4d17c411ca6ae2f2d9274240cf7fffa67ff068e7d0d055e21a25cdcb3b854c65",
+    "mix_3": "0bd2ca18784a011f1dac50227566f77addfd0c71615f897b0159df49dc3dfa1d",
+    "mix_4": "416036d67339a158bdff4815b10f61431fd458ddfba175eaabdbce3eee875e10",
+    "mix_5": "44c387b2471916b730b8730a36b0161588858ef7f4ccf4b9f939b517614009e0",
+    "mix_6": "3e066135c090448054f3cec9e9e3fd7d5f3652fa321db3828076afb581567a5b",
+    "mix_7": "060e7053d5d45f949134dc026838237f14a28446c8168d1647b05f9f8817ef72",
+    "hand_1_1": "3d0296375d4dcf308942564d46647532b957bc5c9b282347babc7e28f6e76cb9",
+    "hand_1_2": "6de82131477b4612e67fe148b2ba7ba0a1e575cee387f7526ab0492ff23094da",
+    "hand_1_3": "ee1d9dd74f6c4ad44ba4dea1ae4b514cb32b9e105776a42f8055b0a713eb6e06",
+    "hand_1_4": "97b34b298813db282abb95324376426f80763c5bd0243f7d85a282a26db81b44",
+    "hand_1_5": "3e0a8c80481ae54246314d32bbb796bdc44c1199ea16354cf737d457a0462332",
+    "hand_1_6": "c0c690467aa75147db2244d33a2b76ac7096ee599b9161899c410eb18a9fa04e",
+    "hand_2_1": "18220502e51a557b4e3f3de671e049d1bb4f47e3da44d5052890c6f3b1f06882",
+    "hand_2_2": "bb581a7d39fcfde9e34681142dd3b193f0d5262622c1bc60e8f04cf5c0a85789",
+    "hand_2_3": "c7b6fc3b946dc51562fe4b227dcd55031c6b21e28bf5c212193c7b7690c092bd",
+    "hand_2_4": "0fa8bb2d32b0286488e803ee23db7f833707e652bd2deb93bc7695b99da85399",
+    "hand_2_5": "a465e3e60e57aa541d2705ee6f8a15170526e2517313adf0d4f1d53e9e51e62b",
+    "hand_2_6": "9a569515bd556b2db97216d2063232a26dbf22cf0f6f983af0c6e08d18d57db9",
+    "hand_3_1": "44ad997588e0a35ff29c492780a5ccf1fe9266fa5fdd13fc9e1dfa41aec9d70c",
+    "hand_3_2": "b4dc65463eeddad508e1ae4677ab38f0c594851d7d0c1f17c50800c41fde221f",
+    "hand_3_3": "77df021b716cb93bf9dfa7cfb27063d931b279d1c0357e699770dab8eb82aee6",
+    "hand_3_4": "3fd3e8e5fb5b4e8a645d62570a99ad386a90eef55d2b642172f2a31193fff27f",
+    "hand_3_5": "134aba4b6a8ce13510c3e58eee24097c0b8f6590646883756aec84e42ebb6d34",
+    "hand_3_6": "3cb0e0106ffc21c80c92af6aae8141ee53ae015c7d037282405c25ec8786c640",
+    "hand_4_1": "f94eb7378832a5ab249197a357493fbac64ea308130c50dc4c935b490dd27c9b",
+    "hand_4_2": "c759d45f47808641944d6661982b59ffea78182553158eb2147921b83d7399d3",
+    "hand_4_3": "4e3b2e46bf334345d5162a0ffb96bf422fe28c22a803ecc1bdcb20f41ce31c47",
+    "hand_4_4": "50733b9eb1cc7ae42d155c4f5be979b5190e1eccb8eb11bf4b6ca78b94182ed4",
+    "hand_4_5": "288e41820b19c56d97b3947c1f33dda739059fa557a7ea305513e27ebbff0377",
+    "hand_4_6": "e2da5b120289582a59569e4f8fb1ef36453916aed07cb7caa8dd1aee9ef6169e",
+    "hand_5_1": "8b2fb0e992cb8aeb1cfecab61cf05f8ff71eac7f781e6da2668d7ca43aa9515f",
+    "hand_5_2": "0a843a69413a8703e49074ec88537c920fa406f57c5c1305a610a7ffb223fbdf",
+    "hand_5_3": "fb7d32d8a33706429bad45dc70c43cf69922fa68e55f74674536438fc3d40c9c",
+    "hand_5_4": "75d7f0efb155736642fc94fa8191d849e2b2cfcf7a536bca9711420446a7eec3",
+    "hand_5_5": "a2c31d445e0181946cc7679fdc652f82870cdaec27428626aa1136ac0e150055",
+    "hand_5_6": "49a5b2ef748fd66e5ee16b67e90149ccfe8a7f32ebac74dd0cab7701718ccd50",
+    "hand_6_1": "e738e698480a6c1888df27e39eb2b3e3f265b605c3e3dd3092d69cdfa763c42a",
+    "hand_6_2": "9babd69a359010fb59e7ac2062fcd4e6fcbe77d2dd37359f71a1b285e8756998",
+    "hand_6_3": "de64b40a08f8d8a9c9113bedf471c63bbbc0f65429a368667895e8ceaffdf2d1",
+    "hand_6_4": "d034ecfac8ba3429d18b483d7ed3ba76dbdae2528dce334795e426cd1afc46ab",
+    "hand_6_5": "7c421de1749c5c3ec2161de6f63353101b0389d40bdfe302ccfd391e6da2ad21",
+    "hand_6_6": "8a921848e87c38afbaacbe5cac3cfe103ad6219a3aadb14941e3df78be68b0ac",
+    "hand_7_1": "1cb040973e3c9dbb6f8a9365083fb2dc6aa11c2489756da5607ad024f41a14ff",
+    "hand_7_2": "bd54cce508b8f9121897af10b67d6e4c0a754ca648d02c7c28ed9dbf7fbc9e7f",
+    "hand_7_3": "1fb4439ba3113ca9fcca1be1e28f7f985448d3121e0be0e22d67d6fa69e8323b",
+    "hand_7_4": "5e00a0a90323182ccb9fa8df0600849f21e496951bc07bf8748fc0b0c7dec163",
+    "hand_7_5": "e5889e0c5d3f4a7ddd30fa107c9001f71ce2763b1476ea63b31e6a33f4dd146a",
+    "hand_7_6": "b99e2ed1754acc5652fd1bc7c2da2f9cec124b9212432d499ceb7cfdde762783",
+    "hand_8_1": "23da90d0944a8b1d5b9c75dab9f709b021cab81bba5b1504b31bfdf5b9e83afc",
+    "hand_8_2": "c5c14266f490d83376bf4a8af4355f1c0eec89efec7b1cc8901d363f8c4f1b9c",
+    "hand_8_3": "ae23afafcfe1d01c5dd0347fe269700a015e8d464c5c24f08882edb115b76f4b",
+    "hand_8_4": "6a1306eda2bd0d6988fbf47ccf20a6e8fb359096c72a1f7928a50f0945ee4381",
+    "hand_8_5": "48105163309fc6ca839ad462ca6171ff8b744f6d4c203fbb043f149870d78361",
+    "hand_8_6": "65a91e0473920e07d694ce6a8f9af92c93aaee63e6ca6868b3341c60c6e120cf",
+    "hand_9_1": "589568961143313043e073d2be820637d92ac76571b91f5935c2c9ced2883f77",
+    "hand_9_2": "342d9fb2c5349aa32f5dca457ce612eaa19c7a18be2788603e82eac0fb2a2fa5",
+    "hand_9_3": "26be6cb5f1d010c0e628254b870c54eab1c89c45682e2443fc1cb2743676865e",
+    "hand_9_4": "2c38099b5665dbd39cca6e18b3979e482ec28d5604d5bfe9e16a09870f6ba6d0",
+    "hand_9_5": "c00736c0d37755f3ac28530940a99c5ce2d41dd494bd84add211c3cd7890e707",
+    "hand_9_6": "dba680c5db0b9e9aa1b9584dac873de21069ecde122be83b76e962f76429487e",
+    "hand_10_1": "d1ff8d4fa2a711178ba3cec2d9d00ec99d6ae3310aadd7009f48970a57479aa6",
+    "hand_10_2": "e0c3291bbecc658a69d1dbcf407ff2cf2146535dbf0a031b77471b253d4828e8",
+    "hand_10_3": "fa993ff9ce767ca29b5fb25955cc9a372adf8510850032ca078939e63e24bc54",
+    "hand_10_4": "c42f2c6414b3033c0d57d93678dff9fa728ee64b6a975488de23ca217bbadd2a",
+    "hand_10_5": "a929151b60d1581dbb3253cefa9bd78db7469012cfb81cc67fda83a2a1705baa",
+    "hand_10_6": "fc4f7442a15f2d2650f9f9cbe71b62ae42614083c37216a7025dc9f7d22aee17",
+    "hand_11_1": "5c39e22421d6e6cfca426f5848317bd62a353131a81a6bb36a2e39e581a6a48b",
+    "hand_11_2": "9e9cb1bee4d8624ccd1c727b17b57063f241283a7a66c2ed5ce44bc74ff9929f",
+    "hand_11_3": "dd7aa5a00617ba1473d74ffdeb98ee128773ff0b6a28787fbeb55487a80c64b3",
+    "hand_11_4": "5529bb7eff249e085ced98d4163ad701238be0237f7424c0a7f5cfee240e3a8c",
+    "hand_11_5": "5a031725bfd4057da51110c17728e9c00a57715722118da41a89def6769045c3",
+    "hand_11_6": "3a116ba99fad35f08142f11f8aa212bd76c2428d2eb6e33dd3e75deeffddcc2e"
+  },
+  "pairs": [
+    [
+      326106085,
+      484085988
+    ],
+    [
+      1356018677,
+      1719645766
+    ],
+    [
+      1714580224,
+      1617114538
+    ],
+    [
+      725053918,
+      1512420066
+    ],
+    [
+      339334813,
+      304096548
+    ],
+    [
+      850783773,
+      1589054987
+    ],
+    [
+      1734513754,
+      1820214052
+    ],
+    [
+      1003089734,
+      763464474
+    ],
+    [
+      305537127,
+      213278861
+    ],
+    [
+      897029894,
+      1948620458
+    ],
+    [
+      1472416271,
+      574892915
+    ],
+    [
+      1719874131,
+      1744514163
+    ],
+    [
+      520929406,
+      1387969912
+    ],
+    [
+      223827078,
+      376609363
+    ],
+    [
+      942108524,
+      1906257700
+    ],
+    [
+      400914544,
+      568055947
+    ],
+    [
+      1933604814,
+      1917393252
+    ],
+    [
+      198437351,
+      845680069
+    ],
+    [
+      1903407110,
+      1269252321
+    ],
+    [
+      761287436,
+      965707307
+    ],
+    [
+      817028476,
+      988042624
+    ],
+    [
+      1850556515,
+      892580565
+    ],
+    [
+      177985380,
+      1805780493
+    ],
+    [
+      1001453551,
+      76583188
+    ],
+    [
+      690173876,
+      2011675316
+    ],
+    [
+      2027597512,
+      1744073601
+    ],
+    [
+      1980140342,
+      309390315
+    ],
+    [
+      1971457867,
+      1867761452
+    ],
+    [
+      559560002,
+      641351659
+    ],
+    [
+      1087517631,
+      1321718591
+    ],
+    [
+      1267394028,
+      1270168847
+    ],
+    [
+      1867382986,
+      687974394
+    ],
+    [
+      1968399443,
+      2145529966
+    ],
+    [
+      189823824,
+      759507861
+    ],
+    [
+      769566274,
+      1415648592
+    ],
+    [
+      871801311,
+      415312642
+    ],
+    [
+      1298920964,
+      491211040
+    ],
+    [
+      494666349,
+      1652574222
+    ],
+    [
+      30269356,
+      1608062320
+    ],
+    [
+      1411096240,
+      623936855
+    ],
+    [
+      1352554855,
+      286136921
+    ],
+    [
+      220028047,
+      36695114
+    ],
+    [
+      27091495,
+      966148638
+    ],
+    [
+      1742864852,
+      570647337
+    ],
+    [
+      109484683,
+      1086709582
+    ],
+    [
+      246401454,
+      862650040
+    ],
+    [
+      1915466400,
+      822149472
+    ],
+    [
+      1489470962,
+      2147481070
+    ],
+    [
+      1754587483,
+      695371590
+    ],
+    [
+      271024767,
+      585803336
+    ],
+    [
+      150805604,
+      164095222
+    ],
+    [
+      348908421,
+      1640947192
+    ],
+    [
+      1144194693,
+      1580499472
+    ],
+    [
+      416455874,
+      1807032122
+    ],
+    [
+      341387406,
+      893791747
+    ],
+    [
+      1808465746,
+      2122030584
+    ],
+    [
+      1950965592,
+      102236888
+    ],
+    [
+      1783774428,
+      1960536088
+    ],
+    [
+      2063976796,
+      1794648764
+    ],
+    [
+      540823082,
+      715024213
+    ],
+    [
+      1953776450,
+      1963579850
+    ],
+    [
+      1394790045,
+      1037548639
+    ],
+    [
+      14364768,
+      1811824110
+    ],
+    [
+      1397728990,
+      1202750394
+    ],
+    [
+      822359604,
+      877937422
+    ],
+    [
+      766633917,
+      1376682421
+    ],
+    [
+      922901571,
+      1513161630
+    ],
+    [
+      1327579020,
+      2088631629
+    ],
+    [
+      1703267563,
+      955501714
+    ],
+    [
+      636383725,
+      2074900006
+    ],
+    [
+      1065569654,
+      946489480
+    ],
+    [
+      1703522172,
+      108594903
+    ],
+    [
+      2078734236,
+      1952475393
+    ],
+    [
+      417938825,
+      1546636427
+    ],
+    [
+      770423616,
+      1642518338
+    ],
+    [
+      2037917399,
+      1611645983
+    ],
+    [
+      692848198,
+      78070417
+    ],
+    [
+      1112926799,
+      633455055
+    ],
+    [
+      134636975,
+      683803480
+    ],
+    [
+      1121477430,
+      319028180
+    ],
+    [
+      1127764098,
+      804864575
+    ],
+    [
+      1482313340,
+      1878253209
+    ],
+    [
+      1923698688,
+      231202142
+    ],
+    [
+      1387450090,
+      1332574258
+    ],
+    [
+      580209170,
+      939925891
+    ],
+    [
+      1112627650,
+      1508952877
+    ],
+    [
+      1352531468,
+      1766313968
+    ],
+    [
+      1640612211,
+      1979228605
+    ],
+    [
+      1420869641,
+      681863046
+    ],
+    [
+      945333032,
+      1563971025
+    ],
+    [
+      747897916,
+      371941310
+    ],
+    [
+      1398315624,
+      1843021170
+    ],
+    [
+      579102452,
+      229479356
+    ],
+    [
+      155329727,
+      1406397081
+    ],
+    [
+      446621339,
+      1711546666
+    ],
+    [
+      906016756,
+      1317781336
+    ],
+    [
+      2138550161,
+      1960376936
+    ],
+    [
+      201397449,
+      1223312648
+    ],
+    [
+      1324403091,
+      1079403333
+    ],
+    [
+      632154421,
+      1125459320
+    ]
+  ]
+}

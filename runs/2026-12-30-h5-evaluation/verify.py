@@ -31,6 +31,90 @@ def totals(report):
     )
 
 
+def automatic(archived, pools, dev, original, jitter):
+    """普通十轴搜索的输入、逐步分支、输出与另外抽取的延迟矩阵。"""
+    grid = read_report(HERE / "grid-ammo.json.gz")
+    manifest = read_json(HERE / "freeze-grid-ammo.json")
+    assert set(grid) == set(original)
+    assert all(r["versions"] == original[sid]["versions"] for sid, r in grid.items() if sid != "hard_05-01")
+    assert totals(grid) == (16, 26, 64, 12, 10)
+    auto = read_report(HERE / "automatic.json.gz")
+    axis = read_json(HERE / "accepted/H5-1-auto.json")
+    for name in ("auto2-default", "auto2-1", "auto1-default"):
+        doc = auto[name]
+        summary = doc["search"]
+        assert summary["config"] == ({"max_operators": 1} if name == "auto2-1" else {})
+        assert summary["reference_sha256"] is None and summary["replay_reference_sha256"] is None
+        assert summary["budget_per_version"] == 10 and summary["rounds"] == 3
+        assert len(summary["pairs"]) == 1 and not summary["challenge_pairs"]
+        assert set(map(stream_key, summary["pairs"])) <= dev
+        v = summary["versions"]["V079"]
+        assert v["unique"] == 10 and v["status"] == "clean" and v["replays"] == 15
+        assert v["retained"]["hash"] == fingerprint(doc["retained"])
+        if name.startswith("auto2"):
+            assert doc["retained"] == axis and summary["solver_revision"] == manifest["solver"]
+        else:
+            assert doc["retained"] == archived["cold"]["batches"]["solo"]["request"]
+        seen = set()
+        for step, reports in zip(v["steps"], doc["steps"], strict=True):
+            assert reports["pairs"] == summary["pairs"] and reports["engine_revision"] == manifest["engine"]
+            for key, batch in reports["batches"].items():
+                digest = fingerprint(batch["request"])
+                assert digest == batch["request_sha256"] == step["results"][key]["hash"]
+                assert [list(pair(r)) for r in batch["runs"]] == summary["pairs"]
+                assert sum(map(clean, batch["runs"])) == batch["clean_count"]
+                seen.add(digest)
+        assert len(seen) == v["unique"]
+        steps = [s["batches"] for s in doc["steps"]]
+        start = steps[0]["lineup_4"]
+        assert len(start["runs"][0]["killed_at"]) == 55
+        assert steps[1]["baseline"]["request"] == start["request"]
+        assert len(start["runs"][0]["field"]["magazines"]) == 2
+        assert sum(a["kind"] == "skill" for a in start["request"]["actions"]) == 4
+        assert [len(steps[1][k]["runs"][0]["killed_at"]) for k in ("ammunition_1", "ammunition_2")] == [
+            58,
+            61,
+        ]
+        assert steps[2]["baseline"]["request"] == steps[1]["ammunition_2"]["request"]
+        assert steps[2]["ordinary_tail"]["request"] == doc["retained"]
+        assert steps[2]["ordinary_tail"]["clean_count"] == 1
+    assert fingerprint(axis) == grid["hard_05-01"]["versions"]["V079"]["retained"]["hash"]
+    assert (
+        archived["auto"]["batches"]["baseline"]["request"]
+        == archived["finalh5"]["batches"]["baseline"]["request"]
+    )
+    assert archived["auto"]["batches"]["solo"]["request"] == axis
+    assert all(
+        r["through_frame"] == 9020
+        and clean(r)
+        and len(r["killed_at"]) == 62
+        and r["receipt_counts"] == {"已执行": 11}
+        for r in archived["auto"]["batches"]["solo"]["runs"]
+    )
+    initial = auto["delays"]["cold-delay"]
+    adjusted = [x for x in auto["delays"]["cold-window"] if x["name"][0] == 84]
+    assert len(initial) == len(adjusted) == 80
+    assert sum(x["result"]["c"] for x in initial) == 65 and all(x["result"]["c"] for x in adjusted)
+    assert adjusted[0]["request"] == axis
+    used = dev.union(jitter, *pools.values())
+    for code in ("wide", "auto"):
+        ticket = read_json(HERE / f"jitter-{code}.json")
+        trials = read_report(HERE / f"jitter-{code}.json.gz")
+        selected = archived[code]["batches"]["solo" if code == "auto" else "wide"]
+        assert ticket["baseline"] == selected["request"] == read_json(HERE / f"accepted/H5-1-{code}.json")
+        assert selected["clean_count"] == 100
+        streams = set(map(stream_key, ticket["pairs"]))
+        assert len(streams) == 100 and streams.isdisjoint(used)
+        used |= streams
+        assert trials["hashes"] == ticket["hashes"] and trials["engine_revision"] == manifest["engine"]
+        assert set(trials["runs"]) == set(ticket["hashes"]) and len(trials["runs"]) == 80
+        for rows in trials["runs"].values():
+            assert [r["pair"] for r in rows] == ticket["pairs"]
+            assert all(r["clean"] and r["settled"] and not r["pruned"] and not r["rejected"] for r in rows)
+        print(code, "单人输入延迟含基准 8000 局全守")
+    print("默认预算，自动调整弹药后", totals(grid))
+
+
 def audit():
     old = read_report(HERE.parent / "2026-12-29-axis-solver/grids/grid-history.json.gz")
     grid = read_report(HERE / "grid-v1.json.gz")
@@ -151,8 +235,11 @@ def audit():
     assert axis == solo["request"] and len(axis["squad"]) == 1
     assert sum(a["kind"] == "relay_deploy" for a in axis["actions"]) == 6
     assert all(
-        clean(r) and settled(r) and r["through_frame"] == 8868
-        and len(r["killed_at"]) == 62 and r["receipt_counts"] == {"已执行": 11}
+        clean(r)
+        and settled(r)
+        and r["through_frame"] == 8868
+        and len(r["killed_at"]) == 62
+        and r["receipt_counts"] == {"已执行": 11}
         for r in solo["runs"]
     )
     spaced = archived["spaced"]["batches"]
@@ -160,14 +247,18 @@ def audit():
     slower = read_json(HERE / "accepted/H5-1-spaced.json")
     assert slower == spaced["spaced"]["request"] and len(slower["squad"]) == 1
     assert all(
-        clean(r) and settled(r) and r["through_frame"] == 8868 and len(r["killed_at"]) == 62
+        clean(r)
+        and settled(r)
+        and r["through_frame"] == 8868
+        and len(r["killed_at"]) == 62
         and r["receipt_counts"] == {"已执行": 10}
         for r in spaced["spaced"]["runs"]
     )
     probes = read_report(HERE / "relay-variants.json.gz")
     assert probes["engine"] == manifest["engine"]
     window = [
-        x["q"]["actions"][7]["frame"] for x in probes["cases"]["rcheck"]
+        x["q"]["actions"][7]["frame"]
+        for x in probes["cases"]["rcheck"]
         if x["choice"][0] == "shift" and x["r"]["c"]
     ]
     assert window == list(range(5608, 5612))
@@ -203,6 +294,7 @@ def audit():
     )
     assert op["emitted"]["relay_deploy"] == op["emitted"]["relay_withdraw"] == 6
     assert op["kills"] == 55 and op["first_leak"]["frame"] == 8219
+    automatic(archived, pools, dev, release, times)
     print("核对通过。")
 
 
