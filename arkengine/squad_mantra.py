@@ -32,7 +32,7 @@ class PalsyDecay:
     def advance(self):
         b, f = self.board.b, self.board.frame
         flags = b.world.wave.flags
-        for key in b.world.active[f]:
+        for key in sorted(b.world.active[f], key=lambda k: b.world.births[k]["order"]):
             s = b.states[key]
             if not s.palsy_stacks or not b.alive(key):
                 self.timers.pop(key, None)
@@ -140,7 +140,7 @@ class SquadMantra(MantraCombat):
                 if p and cached_box_contact(p["row"], p["col"], target.radius, cells):
                     live[key] = target
                     self.last_positions[key] = (p["col"], p["row"], 0.0)
-        for key in self.revealed - live.keys():
+        for key in sorted(self.revealed - live.keys(), key=lambda k: self.world.births[k]["order"]):
             self.b.log("field_detached", operator_id=MANTRA, target=key)
         for key in live:
             if key not in self.revealed:

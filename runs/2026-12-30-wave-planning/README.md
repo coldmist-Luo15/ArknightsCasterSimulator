@@ -83,3 +83,5 @@
 [真言回执](conditional-04.json.gz)含 0-4 单人 S2 开发局和 CV-EX-8 普通与林 S1 的失守局。后一局是同场检查。覆盖命令 `python -m tools.axis_coverage act28side_ex08` 将装载目录中另行移除的 13 个技能槽单列。
 
 [莫斯提马回执](conditional-05.json.gz)含 0-4 的单人 S3 与 CV-EX-8 配逻各斯 S3 的三组同种子尝试。后者观察到首漏推迟和有效开技，三局均失守。
+
+[到格条件的修复](conditional-06.json.gz)记录莫斯提马与逻各斯在同局的三种安排。技能可用 `sp_ready` 与 `enemy_in_base_range` 并列。后者的 `target` 填敌人实例，由开技者当时的基础射程检查，扩大或全图技能仍可用指定格。`frame` 是计划帧，实际时点看 `axis_decisions` 和技能回执。对应的 E3 方案解决了原先首漏的目标，仍在斧手头目处漏怪。

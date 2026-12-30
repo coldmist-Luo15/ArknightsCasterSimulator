@@ -43,6 +43,8 @@ class TestDraft(unittest.TestCase):
         self.assertEqual(len(choices), 4)
         self.assertEqual({f.ids[:2] for f, _ in choices}, {("a", "b"), ("e", "a"), ("e", "b")})
         self.assertTrue(all("d" in f.ids for f, _ in choices))
+        first_change = next(f for f, mode in choices if mode == "alternate")
+        self.assertNotIn("a", first_change.ids)
 
     def test_full_stage_and_loadouts(self):
         data = self.initial
@@ -126,7 +128,15 @@ class TestDraft(unittest.TestCase):
         six = draft("main_01-07", limit=6)
         modern_six = [p for p in six["plans"] if combat_version(p["request"]) == "V080"]
         self.assertEqual({len(f["people"]) for f in modern_six}, {1, 2, 3, 4, 5, 6})
-        self.assertIn("char_180_amgoat", {u["operator_id"] for f in modern_six for u in f["people"]})
+        # Verify eligibility directly. The top six now compete with newly
+        # connected casters, so their ranking cannot guarantee a specific ally.
+        eyja = "char_180_amgoat"
+        together = draft("main_01-07", required=[MORPHEUS, eyja], max_operators=2, limit=2)
+        self.assertTrue(together["plans"])
+        for item in together["plans"]:
+            self.assertEqual({u["operator_id"] for u in item["people"]}, {MORPHEUS, eyja})
+            self.assertEqual(combat_version(item["request"]), "V080")
+            load_document(item["request"])
         extra = draft("main_00-04", required=[MORPHEUS, HAZE], limit=4, max_operators=2)
         for item in extra["plans"] + extra["reserve"]:
             self.assertEqual({p["operator_id"] for p in item["people"]}, {MORPHEUS, HAZE})

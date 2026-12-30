@@ -34,6 +34,7 @@ SIGNALS = {
     "enemy_spawn": ("指定敌人出现", "target"),
     "carp_exposed": ("指定敌人出水完成", "target"),
     "enemy_at": ("指定敌人在格内", "target cell"),
+    "enemy_in_base_range": ("指定敌人在开技者基础射程内", "target"),
     "enemy_hp": ("指定敌人生命 ≤ %", "target value"),
     "enemy_hp_above": ("指定敌人生命 > %", "target value"),
     "blocked": ("指定敌人被阻挡", "target"),
@@ -91,6 +92,8 @@ def validate_when(action, *, actors=None, devices=(), grid=None, ordinary=False)
         signal = test["type"]
         if signal in ("withdrawn", "deploy_rejected") and delay == 0:
             raise ValueError("主动撤退或部署被拒在玩家输入后可见，请至少延迟 1 帧")
+        if signal == "enemy_in_base_range" and kind != "skill":
+            raise ValueError("以开技者基础射程观察目标仅适用于开技")
         if not ordinary and signal == "not_stunned":
             raise ValueError("在场且未眩晕需要普通图的眩晕计时")
         if ordinary and signal in ("deploy_rejected", "carp_exposed"):
@@ -162,6 +165,7 @@ class ActionTimeline:
         self.decisions = {}
         self.slots = defaultdict(list)
         self.reserved_buttons = {}
+        self.base_ranges = {}
         self.waiting = {True: [], False: []}
         self.streak = Counter()
         self.dead = {}
@@ -220,10 +224,52 @@ class ActionTimeline:
                     self.dead[key] = frame
                     self.counts[b.world.stats[key]["enemy_key"]] += 1
 
-    def _matches(self, b, frame, test):
+    def _in_base_range(self, b, frame, uid, target):
+        """Live deployment, map clipping, collision circle and equipment range."""
+        from .attack_range import RangeContacts, cached_box_contact
+
+        if self.ordinary:
+            w = b.world
+            place = b.orders.placed.get(uid)
+            if (
+                not place
+                or target not in w.active.get(frame, ())
+                or not b.alive(target)
+                or not w.selectable(target, frame)
+                or target in getattr(w, "sleeping", ())
+            ):
+                return False
+            card = getattr(getattr(b, "actors", {}).get(uid), "card", None) or w.cards[uid]
+            grid = w.scene.level["mapData"]["map"]
+            rows, cols = len(grid), len(grid[0])
+            pos, radius = w.positions[frame][target], b.radii[target]
+        else:
+            actor = b.operators.get(uid)
+            enemy = b.live.get(target)
+            if (
+                actor is None
+                or not actor.alive
+                or enemy is None
+                or not enemy.alive
+                or not b.targetable(actor, enemy)
+            ):
+                return False
+            place, card = actor.place, actor.card
+            rows, cols = b.rows, b.cols
+            pos, radius = (enemy.row, enemy.col), enemy.radius
+        origin = (uid, place["row"], place["col"], place["direction"])
+        if origin not in self.base_ranges:
+            projection = RangeContacts()
+            projection.deploy(b.tables, card, place, rows, cols)
+            self.base_ranges[origin] = frozenset(projection.cells)
+        return cached_box_contact(*pos, radius, self.base_ranges[origin])
+
+    def _matches(self, b, frame, test, *, owner=None):
         signal = test["type"]
         val, key, uid = test.get("value"), test.get("target"), test.get("actor")
         pos = test.get("row"), test.get("col")
+        if signal == "enemy_in_base_range":
+            return self._in_base_range(b, frame, owner, key)
         if signal == "enemy_killed":
             return self.dead.get(key) == frame
         if signal == "dead":
@@ -409,7 +455,7 @@ class ActionTimeline:
             if frame < rule.get("start", action["frame"]):
                 continue
             tests = rule.get("all", rule.get("any"))
-            hit = [j for j, t in enumerate(tests) if self._matches(b, frame, t)]
+            hit = [j for j, t in enumerate(tests) if self._matches(b, frame, t, owner=action.get("operator_id"))]
             rec = self.decisions[i]
             matched = len(hit) == len(tests) or (bool(hit) and "any" in rule)
             if matched and self.ordinary and action.get("kind", "deploy") == "deploy":

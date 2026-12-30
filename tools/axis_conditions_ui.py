@@ -67,9 +67,8 @@ class SignalRow:
         self.line = ttk.Frame(parent)
         self.line.pack(fill="x", pady=3)
         self.line.columnconfigure(1, weight=1)
-        unavailable = {"not_stunned"} if dialog.board.shared else {"deploy_rejected", "carp_exposed"}
-        labels = [name for name, key in BY_NAME.items() if key not in unavailable]
-        self.signal = ttk.Combobox(self.line, state="readonly", values=labels, width=23)
+        self.signal = ttk.Combobox(self.line, state="readonly", width=23)
+        self.available_signals()
         self.signal.grid(row=0, column=0, sticky="ew", padx=(0, 6))
         self.signal.set(SIGNALS[test["type"]][0])
         self.subject = ttk.Combobox(self.line, width=29)
@@ -81,6 +80,12 @@ class SignalRow:
         ttk.Button(self.line, text="移除", width=5, command=self.remove).grid(row=0, column=4)
         self.signal.bind("<<ComboboxSelected>>", lambda _: self.refresh({}))
         self.refresh(test)
+
+    def available_signals(self):
+        blocked = {"not_stunned"} if self.dialog.board.shared else {"deploy_rejected", "carp_exposed"}
+        if self.dialog.kind.get() != KINDS_UI["skill"]:
+            blocked.add("enemy_in_base_range")
+        self.signal.configure(values=[name for name, k in BY_NAME.items() if k not in blocked])
 
     def refresh(self, test):
         signal = BY_NAME[self.signal.get()]
@@ -200,6 +205,7 @@ class ConditionDialog:
             ("操作格", self.location, None, 7), ("朝向", self.face, list(DIRECTIONS.values()), 5),
             ("原定帧（帧数轴）", self.frame, None, 12)])
         self.inputs[1].bind("<<ComboboxSelected>>", self.action_state)
+        self.rows = []
         self.action_state()
         line("在本局首次满足条件时执行一次", [
             ("开始帧", self.start, None, 10), ("截止帧（可空）", self.end, None, 12),
@@ -222,7 +228,6 @@ class ConditionDialog:
         holder = canvas.create_window(0, 0, window=self.entries, anchor="nw")
         canvas.bind("<Configure>", lambda e: canvas.itemconfigure(holder, width=e.width))
         self.entries.bind("<Configure>", lambda _: canvas.configure(scrollregion=canvas.bbox("all")))
-        self.rows = []
         for test in prior.get("all", prior.get("any", [dict(type="enemy_killed")])):
             self.add(test)
 
@@ -254,6 +259,8 @@ class ConditionDialog:
         self.rows.append(SignalRow(self.entries, self, test))
 
     def action_state(self, event=None):
+        for row in self.rows:
+            row.available_signals()
         deploy = self.kind.get() in ("部署", "部署中继器")
         self.inputs[2].configure(state="normal" if deploy or self.kind.get() == "撤退召唤物" else "disabled")
         self.inputs[3].configure(state="readonly" if deploy else "disabled")

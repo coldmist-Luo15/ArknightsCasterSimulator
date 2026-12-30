@@ -94,7 +94,7 @@ def _changeable(a, uid):
         and rule["delay"] == 0
         and len(tests) == 2
         and tests[0] == dict(type="sp_ready", actor=uid)
-        and tests[1]["type"] == "enemy_at"
+        and tests[1]["type"] in ("enemy_at", "enemy_in_base_range")
     )
 
 
@@ -718,7 +718,9 @@ def _swap(q, board, focus, trace, shapes, paths):
 
 def proposals(q, board, focus, trace, row, shapes, paths, journey, vacancies):
     from .axis_relief import relief
+    from .axis_retarget import retarget
 
+    yield from retarget(q, board, focus, trace, row, shapes, paths, vacancies)
     yield from relief(q, board, focus, trace, shapes, journey, vacancies)
     yield from idle_skill_options(q, board, trace, shapes)
     yield from lock_options(q, board, trace, row, shapes)

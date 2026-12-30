@@ -1,8 +1,10 @@
 """从空轴生成纯术分工。静态评分只决定实验顺序，能否过关由正式整局回放判断。"""
 
 from dataclasses import dataclass, replace
+from functools import cached_property
 from itertools import permutations
 from math import ceil
+from operator import add
 from pathlib import Path
 
 from arkengine.caster_catalog import (
@@ -61,7 +63,7 @@ class Station:
     def uid(self):
         return self.pick["operator_id"]
 
-    @property
+    @cached_property
     def ident(self):
         return tuple(self.pick.items()), self.site.at, self.site.direction
 
@@ -150,26 +152,37 @@ def potential_windows(station, frame, tasks):
     )
 
 
-def contact(station, frame, tasks):
-    """Split one operator's attack time across simultaneous enemies without double counting."""
+def contact_segments(windows):
+    """Partition actual overlapping windows once, before considering deployment costs."""
     events = []
-    for i, spans in enumerate(potential_windows(station, frame, tasks)):
+    for i, spans in enumerate(windows):
         for _, lo, hi in spans:
-            if hi > frame:
-                events.extend(((max(frame, lo), 1, i), (hi, -1, i)))
-    seconds = [0.0] * len(tasks)
+            if hi > lo:
+                events.extend(((lo, 1, i), (hi, -1, i)))
     active = set()
-    last = frame
+    last = None
+    segments = []
     for at, delta, index in sorted(events):
         if active and at > last:
-            share = (at - last) / len(active)
-            for j in active:
-                seconds[j] += share
+            segments.append((last, at, tuple(active)))
         if delta == 1:
             active.add(index)
         else:
             active.discard(index)
         last = at
+    return segments
+
+
+def contact(station, frame, tasks, *, segments=None):
+    """Split one operator's attack time across simultaneous enemies without double counting."""
+    if segments is None:
+        segments = contact_segments(potential_windows(station, frame, tasks))
+    seconds = [0.0] * len(tasks)
+    for lo, hi, active in segments:
+        if hi > frame:
+            share = (hi - (lo if lo > frame else frame)) / len(active)
+            for j in active:
+                seconds[j] += share
     panel = station.site.card["panel_attributes"]
     interval = 30 * panel["baseAttackTime"] * 100 / max(1, panel["attackSpeed"])
     return tuple(
@@ -187,11 +200,11 @@ class Formation:
     strengths: tuple
     gate_estimates: tuple = ()
 
-    @property
+    @cached_property
     def ids(self):
         return tuple(s.uid for s, _, _ in self.members)
 
-    @property
+    @cached_property
     def key(self):
         return tuple(s.ident for s, _, _ in self.members)
 
@@ -204,7 +217,8 @@ def deployment_frame(timer, initial, cost, previous=-1):
 
 def tactical_value(values, weights):
     return sum(
-        w * (min(1, v) + 0.15 * min(1, v / 2) + 0.1 * (v > 0)) for w, v in zip(weights, values, strict=True)
+        w * (1.25 if v >= 2 else (1 if v >= 1 else v) + 0.15 * (v / 2) + (0.1 if v > 0 else 0.0))
+        for w, v in zip(weights, values, strict=True)
     )
 
 
@@ -230,13 +244,33 @@ def task_weights(tasks):
     return first, [w / total for w in weights]
 
 
-def build_formations(board, tasks, banks, required, max_members, slots, beam, *, opening=None):
+class ContactBook:
+    """Local to one stage and roster. Phalanx skill windows depend on the deployment frame."""
+
+    def __init__(self, tasks):
+        self.tasks = tasks
+        self.windows = {}
+        self.vectors = {}
+
+    def read(self, station, frame):
+        by_frame = self.vectors.setdefault(station.ident, {})
+        if frame not in by_frame:
+            segments = None
+            if station.site.card["branch"] != "phalanx":
+                if station.spans not in self.windows:
+                    self.windows[station.spans] = contact_segments(station.spans)
+                segments = self.windows[station.spans]
+            by_frame[frame] = contact(station, frame, self.tasks, segments=segments)
+        return by_frame[frame]
+
+
+def build_formations(board, tasks, banks, required, max_members, slots, beam, *, opening=None, book=None):
     opts = board.level["options"]
     timer = NaturalCostClock(opts["costIncreaseTime"], load_tables("V079").fixed_timestep())
     first, weights = task_weights(tasks)
     pool = [Formation((), 0, 0, 0, (0.0,) * len(tasks))]
     history = []
-    contacts = {}
+    contacts = book or ContactBook(tasks)
     shared = board.identity["stage_id"] in H5_STAGES
     solos = set() if shared else set(SOLO)
     anchors = {}
@@ -264,13 +298,10 @@ def build_formations(board, tasks, banks, required, max_members, slots, beam, *,
                 for s in bank:
                     if s.site.at in used:
                         continue
-                    key = s.ident, at
-                    if key not in contacts:
-                        contacts[key] = contact(s, at, tasks)
-                    vec = contacts[key]
+                    vec = contacts.read(s, at)
                     if not any(vec):
                         continue
-                    strengths = tuple(a + b for a, b in zip(current.strengths, vec, strict=True))
+                    strengths = tuple(map(add, current.strengths, vec, strict=True))
                     members = (*current.members, (s, at, vec))
                     # Prefer a second firing line where it improves unfinished work.
                     # The learned geometry prior is a weak tie breaker only.
@@ -369,14 +400,14 @@ def deployment_orders(members):
                 yield rest[:j] + (station,) + rest[j:]
 
 
-def reorder(board, tasks, forms, chosen):
+def reorder(board, tasks, forms, chosen, *, book=None):
     """站位保持不变。逐个部署顺序重算费用和接触区间。"""
     opts = board.level["options"]
     timer = NaturalCostClock(opts["costIncreaseTime"], load_tables("V079").fixed_timestep())
     profiles = lambda f: frozenset(tuple(s.pick.items()) for s, _, _ in f.members)
     wanted = {profiles(f) for f in chosen if 2 <= len(f.members) <= len(MODERN)}
     candidates = {}
-    cache = {}
+    cache = book or ContactBook(tasks)
     seen = set()
     for form in forms:
         key = profiles(form)
@@ -390,9 +421,7 @@ def reorder(board, tasks, forms, chosen):
             for s in order:
                 total += s.site.cost
                 at = deployment_frame(timer, opts["initialCost"], total, at)
-                if (s.ident, at) not in cache:
-                    cache[s.ident, at] = contact(s, at, tasks)
-                vec = cache[s.ident, at]
+                vec = cache.read(s, at)
                 if not any(vec):
                     break
                 members.append((s, at, vec))
@@ -523,6 +552,11 @@ def pick_plans(forms, opening, tasks, minimum, limit, modern, *, intercepts=()):
     split = next((f for f in eligible if f.gate_estimates), None)
     if split is not None and limit > 1:
         add(split, "gates")
+    # Saturated waves should not let excess damage crowd smaller squads out of
+    # the real replay budget. Keep a high-scoring control when there is room.
+    complete = [f for f in ordered if all(x >= 1 for x in f.strengths)]
+    if complete and limit > 1 and not modern:
+        add(min(complete, key=lambda f: len(f.ids)))
     add(ordered[0])
     cluster = first_cluster(tasks)
     exposed = cluster and min(ordered[0].strengths[i] for i in cluster) < 0.55
@@ -546,8 +580,8 @@ def pick_plans(forms, opening, tasks, minimum, limit, modern, *, intercepts=()):
                 return (
                     morphs_skill(f) not in used_skills,
                     len(f.ids) not in used_sizes,
-                    not any(p.ids[0] == f.ids[0] for p, _ in chosen),
                     -len(f.ids),
+                    not any(p.ids[0] == f.ids[0] for p, _ in chosen),
                     f.score,
                 )
 
@@ -594,7 +628,9 @@ def pick_plans(forms, opening, tasks, minimum, limit, modern, *, intercepts=()):
     return chosen, eligible
 
 
-def rotate_core(board, tasks, banks, mandatory, choices, eligible, minimum, maximum, slots, beam):
+def rotate_core(
+    board, tasks, banks, mandatory, choices, eligible, minimum, maximum, slots, beam, *, book=None
+):
     """让只改了后排的候选至少留一个机会重排前两人。"""
     teams = [f for f, _ in choices if len(f.ids) >= 2]
     if len(teams) < 3 or max(map(lambda f: len(f.ids), teams)) < 4 or any(s == "early" for _, s in choices):
@@ -617,20 +653,37 @@ def rotate_core(board, tasks, banks, mandatory, choices, eligible, minimum, maxi
             continue
         alternatives = [
             f
-            for f in build_formations(board, tasks, other, mandatory, maximum, slots, min(beam, 6))
+            for f in build_formations(
+                board,
+                tasks,
+                other,
+                mandatory,
+                maximum,
+                slots,
+                min(beam, 6),
+                **({"book": book} if book else {}),
+            )
             if len(f.ids) >= max(minimum, 2)
         ]
         if alternatives:
             proposals.append(max(alternatives, key=lambda f: f.score))
             eligible.extend(alternatives)
     starts = {f.ids[:2] for f, _ in choices}
+    occupied = {f.key for f, _ in choices}
+    selected = []
     for _ in range(2 if diverse else 1):
-        live = [a for a in proposals if all(f.key != a.key for f, _ in choices)]
+        live = [a for a in proposals if a.key not in occupied]
         if not live:
             break
-        alt = max(live, key=lambda f: (f.ids[:2] not in starts, f.score))
-        choices[replaceable.pop()] = alt, "alternate"
+        # 只剩一个换人名额时，优先保住真正替换共同先手的队伍。
+        alt = max(
+            live, key=lambda f: (not selected and order[0] not in f.ids, f.ids[:2] not in starts, f.score)
+        )
+        selected.append(alt)
+        occupied.add(alt.key)
         starts.add(alt.ids[:2])
+    for i, alt in zip(replaceable[len(replaceable) - len(selected) :], selected, strict=True):
+        choices[i] = alt, "alternate"
 
 
 def draft(
@@ -744,12 +797,13 @@ def draft(
             max_operators=max_operators,
         )
     selection, reserve = [], []
+    book = ContactBook(tasks)
     for subset, mandatory in formation_groups(sid, banks, required):
         needed = sum(min(bank[0].site.slots for bank in subset if bank[0].uid==uid) for uid in mandatory)
         if len(mandatory) > max_operators or needed > slots:
             continue
         opening = []
-        forms = build_formations(board, tasks, subset, mandatory, max_operators, slots, beam, opening=opening)
+        forms = build_formations(board, tasks, subset, mandatory, max_operators, slots, beam, opening=opening, book=book)
         intercepts = ()
         if MORPHEUS in mandatory and limit > 1:
             from .axis_intercept import intercept_starts
@@ -758,7 +812,7 @@ def draft(
                                        intercepts=intercepts)
         if MORPHEUS not in mandatory and len(choices) >= 4:
             rotate_core(
-                board, tasks, subset, mandatory, choices, eligible, min_operators, max_operators, slots, beam
+                board, tasks, subset, mandatory, choices, eligible, min_operators, max_operators, slots, beam, book=book
             )
         from .axis_compact import diversify
 
@@ -778,7 +832,7 @@ def draft(
         )
         selection.extend(choices)
         if sid not in H5_STAGES and choices:
-            reserve.extend(reorder(board, tasks, eligible, [f for f, _ in choices]))
+            reserve.extend(reorder(board, tasks, eligible, [f for f, _ in choices], book=book))
     if not selection:
         raise ValueError("没有满足人数、费用、格位和同场执行能力的配置。请核对必选干员与技能组合")
     base = dict(stage_id=board.identity["stage_id"], scene_model="caster_combat", **setup)

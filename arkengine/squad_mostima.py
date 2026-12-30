@@ -74,7 +74,7 @@ class TimeField:
         boosted = h.slot == 3 and h.mode is not None and h.mode <= frame < h.finish
         area = h.ranges[boosted]
         moving = {row["instance_id"] for _, row in w.history.get(frame - 1, ()) if "active_ticks" in row}
-        for key in w.active[frame - 1]:
+        for key in sorted(w.active[frame - 1], key=lambda k: w.births[k]["order"]):
             if not b.alive(key) or key in w.departed:
                 self.deltas.pop(key, None)
                 continue
