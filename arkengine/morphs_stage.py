@@ -62,6 +62,7 @@ class MorpheusBattle(RangedOperatorBattle):
 
     def clear_owner(self):
         super().clear_owner()
+        self.attack_clock.reset()
         self.cast = self.windup = None
         self.mode = self.s1_stacks = 0
         self.penetration.clear()
@@ -438,6 +439,10 @@ class MorpheusBattle(RangedOperatorBattle):
                 if motion.reached or shot["mode"] != -1:
                     self.morphs_impact(frame, shot)
                 self.morphs_flights.remove(shot)
+        # Detached shots keep their launch snapshot. Only a live deployment
+        # may release a new shot or re-target when its animation finishes.
+        if not self.world.present or self.generation is None:
+            return
         windup = self.windup
         if windup and windup["release_frame"] == frame:
             mode = windup["mode"]

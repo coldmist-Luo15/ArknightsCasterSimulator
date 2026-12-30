@@ -43,7 +43,8 @@ def first_volley(positions, seed=0):
     for i, (row, col) in enumerate(positions):
         path = deepcopy(route)
         path["startPosition"] = dict(row=row, col=col)
-        path["checkpoints"].insert(0, dict(route["checkpoints"][0], type="WAIT_FOR_SECONDS", time=12))
+        path["checkpoints"].insert(0, dict(route["checkpoints"][0], type="WAIT_FOR_SECONDS", time=12,
+                                           position=dict(row=0,col=0)))
         level["routes"].append(path)
         fragment["actions"].append(dict(action, key="enemy_1010_demon", routeIndex=i, count=1, preDelay=13))
         request["enemy_target_flags"].append(dict(target=f"w0-f0-a{i}-n0", flag="BLOCK_FREE", start_frame=0, end_frame=950))
@@ -232,8 +233,9 @@ class MorpheusStage(unittest.TestCase):
                 self.assertEqual(result["through_frame"], 950)
 
     def test_crash_target_flight_ticks_and_overlapping_hits(self):
-        result = first_volley(((1,3),(1,4),(2,3)))
-        collateral, single_dot, other = (f"w0-f0-a{i}-n0" for i in range(3))
+        # The wait now really holds all three recipients at their initial tiles.
+        result = first_volley(((1,3),(1,4),(2,3)), seed=3)
+        collateral, other, single_dot = (f"w0-f0-a{i}-n0" for i in range(3))
         primaries = [e["primary"] for e in events(result, "morphs_s3_impact")]
         self.assertCountEqual(primaries, [single_dot, other])
         splash = [e for e in events(result, "morphs_s3_splash") if e["target"] == collateral]
@@ -249,25 +251,26 @@ class MorpheusStage(unittest.TestCase):
             self.assertEqual(hit["expires"] - hit["frame"], 16)
         first, second = [e for e in impacts if e["target"] == collateral]
         self.assertEqual((first["frame"], second["frame"], second["active_expires"], second["instances"]),
-                         (922, 934, 938, 2))
+                         (919, 932, 935, 2))
         ticks = events(result, "kalton_crash_tick")
         def tick_frames(target):
             return [e["frame"] for e in ticks if e["target"] == target]
-        self.assertEqual(tick_frames(single_dot), [930, 933, 936, 939, 942])
-        self.assertEqual(tick_frames(collateral), [925, 928, 931, 934, 937, 940, 943, 946, 949])
+        self.assertEqual(tick_frames(single_dot), [925, 928, 931, 934, 937])
+        self.assertEqual(tick_frames(collateral), [922, 925, 928, 931, 934, 937, 940, 943, 946])
         self.assertEqual([e["penetration_stacks"] for e in ticks if e["target"] == single_dot], list(range(5)))
         self.assertTrue(all(e["source"] == MORPHEUS and e["damage_q32"] > 0 for e in ticks))
         self.assertEqual(result["through_frame"], 950)
 
     def test_crash_hits_one_or_three_frames_apart(self):
         cases = (
-            (((1,3),(2,3),(2,4)), 0, [928,929], [931,934,937,940,943]),
-            (((1,3),(1,4),(2,3)), 2, [920,923], [923,926,929,932,935,938]),
+            (((1,3),(1,4),(2,3)), 5, 1, [921,922], [924,927,930,933,936]),
+            (((1,3),(2,3),(2,4)), 13, 2, [922,925], [925,928,931,934,937,940]),
+            (((1,3),(1,4),(2,3)), 19, 2, [913,925], [916,919,922,925,928,931,934,937,940]),
         )
-        for positions, seed, arrivals, ticks in cases:
+        for positions, seed, index, arrivals, ticks in cases:
             with self.subTest(arrivals=arrivals):
                 result = first_volley(positions, seed)
-                target = "w0-f0-a2-n0"
+                target = f"w0-f0-a{index}-n0"
                 impacts = [e for e in events(result, "kalton_crash_impact") if e["target"] == target]
                 self.assertEqual([e["frame"] for e in impacts], arrivals)
                 self.assertEqual(impacts[1]["active_expires"], arrivals[0] + 16)
