@@ -140,7 +140,7 @@ class AphrisCombat(StageAphrisCombat):
         rate = self.arena.sp_rate(self.actor)
         period = _divide(ONE, _raw_f32(rate)) if rate > 0 else None
         set_period(self.gauge.state, period, stopped=self.mode != "ordinary" or frame < self.recovery)
-        super().objects(frame)
+        super().objects(frame,attack_blocked=bool(getattr(self.arena,"stunned",None) and self.arena.stunned(self.actor)))
         if self.shot and self.shot["start"] == frame:
             mode = "ordinary" if self.shot["ordinary"] else "magazine"
             self.attack_timer.start(frame,self.profile[mode][0])

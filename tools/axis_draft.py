@@ -468,11 +468,13 @@ def morphs_skill(form):
     return next((s.pick["skill"] for s, _, _ in form.members if s.uid == MORPHEUS), None)
 
 
-def pick_plans(forms, opening, tasks, minimum, limit, modern):
+def pick_plans(forms, opening, tasks, minimum, limit, modern, *, intercepts=()):
     """Preserve the best solo control, skill diversity and different first deployments."""
     eligible = [f for f in forms if len(f.ids) >= minimum]
-    if not eligible:
+    if not eligible and not intercepts:
         return [], []
+    if not eligible:
+        return [(f, "intercept") for f in intercepts[:limit]], []
     ordered = sorted(eligible, key=lambda f: -f.score)
     chosen = []
     seen = set()
@@ -485,7 +487,10 @@ def pick_plans(forms, opening, tasks, minimum, limit, modern):
     # Keep a stable single-Morpheus reference if allowed. With room for only
     # one plan, choose according to the configured roster and full-stage score.
     if modern and limit > 1:
-        add(next((f for f in ordered if len(f.ids) == 1), None))
+        for form in intercepts:
+            add(form, "intercept")
+        if not any(len(f.ids) == 1 for f in intercepts):
+            add(next((f for f in ordered if len(f.ids) == 1), None))
     split = next((f for f in eligible if f.gate_estimates), None)
     if split is not None and limit > 1:
         add(split, "gates")
@@ -715,7 +720,12 @@ def draft(
             continue
         opening = []
         forms = build_formations(board, tasks, subset, mandatory, max_operators, slots, beam, opening=opening)
-        choices, eligible = pick_plans(forms, opening, tasks, min_operators, limit, MORPHEUS in mandatory)
+        intercepts = ()
+        if MORPHEUS in mandatory and limit > 1:
+            from .axis_intercept import intercept_starts
+            intercepts = intercept_starts(board, tasks, subset, mandatory, min_operators, max_operators, slots)
+        choices, eligible = pick_plans(forms, opening, tasks, min_operators, limit, MORPHEUS in mandatory,
+                                       intercepts=intercepts)
         if MORPHEUS not in mandatory and len(choices) >= 4:
             rotate_core(
                 board, tasks, subset, mandatory, choices, eligible, min_operators, max_operators, slots, beam
@@ -757,11 +767,13 @@ def draft(
             plan["tactics"] = ["单人留场。只靠普攻和自然生成的仆役守路，核对实际落格、承伤和下一只接手。"]
         if strategy == "blocker":
             plan["tactics"] = ["单人先试召唤物接手。核对实际落点和阻挡，留意重召或献祭后漏掉的敌人。"]
-        if strategy in ("compact", "reserve_finish"):
+        if strategy in ("compact", "reserve_finish", "intercept"):
             from .axis_compact import complete
 
             complete(plan, form, board, tasks)
-        if sid in H5_STAGES:
+            if strategy == "intercept":
+                plan["tactics"] = ["按可召唤格与路线的重合选位。核实卡尔顿实际落点、接敌和下一次承伤。"]
+        if "char_4229_aphris" in form.ids:
             from .axis_aphris import complete as fit_relays
 
             fit_relays(plan, form, board, tasks)

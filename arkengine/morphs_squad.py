@@ -2,10 +2,13 @@
 
 from .caster_catalog import AMIYA, HAZE, IRIS, PURGATORY
 from .caster_squad_stage import CompanionCasters
+from .squad_runtime import HANDLERS
 from .eyja_aura import EYJA
 from .morphs_stage import MorpheusBattle
 
 LIVE_ALLIES = {HAZE: (2,), AMIYA: (3,), PURGATORY: (1,), IRIS: (2,), EYJA: (2, 3)}
+for _uid, _skill in HANDLERS:
+    LIVE_ALLIES[_uid] = (*LIVE_ALLIES.get(_uid, ()), _skill)
 
 
 class MorpheusSquad(CompanionCasters, MorpheusBattle):

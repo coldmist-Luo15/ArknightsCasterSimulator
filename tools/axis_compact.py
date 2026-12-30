@@ -63,6 +63,9 @@ def _skills(plan, members, tasks):
     actions = plan["request"]["actions"]
     for person, (s, deploy, _) in zip(plan["people"], members, strict=True):
         start = deploy + 1
+        guards = [dict(type="sp_ready", actor=s.uid)]
+        if plan["strategy"] == "intercept":
+            guards.append(dict(type="not_stunned", actor=s.uid))
         if plan["strategy"] == "reserve_finish" and s.uid != members[0][0].uid:
             signal = _last_reinforcement(tasks, deploy, s)
             if signal:
@@ -98,7 +101,7 @@ def _skills(plan, members, tasks):
                     kind="skill",
                     operator_id=s.uid,
                     frame=ready,
-                    when=dict(start=start, delay=0, all=[dict(type="sp_ready", actor=s.uid)]),
+                    when=dict(start=start, delay=0, all=[dict(g) for g in guards]),
                 )
             )
             person["intents"].append(
@@ -319,11 +322,15 @@ def diversify(
     if not shared:
         if minimum != 1 or limit < 3:
             return choices
+        from .axis_aphris import relay_solo
+
         experiments = blocker_initiatives(board, tasks, banks, required, slots, reserve)
+        if (beam := relay_solo(board, tasks, banks, required, slots)):
+            experiments = [(beam, "relay"), *experiments]
         # 先确定留给原分工的名额。新增单人不能替掉弥补重复开局的换人方案。
         tail = []
         for f, strategy in experiments:
-            if len(tail) >= min(2, limit - 2):
+            if len(tail) >= min(3, limit - 2):
                 break
             core = _core_starts(choices, limit - len(tail) - 1)
             if any(

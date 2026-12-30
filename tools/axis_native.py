@@ -237,6 +237,11 @@ class NativeMap:
         if b is not None:
             for uid,v in b.orders.placed.items():
                 pieces.append(Piece(uid,self.names.get(uid,uid),(v["row"],v["col"]),"operator", direction=v.get("direction","")))
+            board = getattr(b, "shared_board", None)
+            for actor in board.operators.values() if board else ():
+                if hasattr(actor.handler,"active_relay_cells"):
+                    for k,v in actor.handler.field.card.active.items():
+                        pieces.append(Piece(k,"中继器",(v["row"],v["col"]),"device",actor.uid,v["direction"]))
             for attr, owner in (("kaltons", MORPH), ("servants", NECRAS)):
                 for key,v in getattr(getattr(b,attr,None),"live",{}).items():
                     pos = v.get("position") or b.blockers[key].manager.position
@@ -294,7 +299,7 @@ class NativeMap:
             elif not shared and p.key in b.orders.placed:
                 uid,extra = p.key,{}
             else:
-                if shared and p.owner and p.name == "中继器":
+                if p.owner and p.name == "中继器":
                     choices.append(Choice(p.owner,p.name,"relay_withdraw",{"relay":p.key}))
                 continue
             choices.append(Choice(uid,p.name,"withdraw",extra))
@@ -310,8 +315,9 @@ class NativeMap:
                                    else skill_lock(handler,status))
             else:
                 locks[p.name]="开技不可用 · 此干员的开技未接入当前执行器"
-        if shared and not self.grid[cell].banned:
-            for actor in b.operators.values():
+        board = b if shared else getattr(b, "shared_board", None)
+        if board and not self.grid[cell].banned:
+            for actor in board.operators.values():
                 if not hasattr(actor.handler,"active_relay_cells"):
                     continue
                 key = f"relay-{r}-{c}"
@@ -347,6 +353,7 @@ class NativeMap:
             else:
                 # 普通图没有 player_input 分隔符。按同帧、干员和动作对应正式手动回执。
                 watches = [[(f, j)] for j in range(len(batch))]
+                relay_rows = [e for e in rows if e.get("relay") and e.get("cause", "manual") == "manual"]
                 manual = stage_input_receipts({"actions": [a for _, a in batch]},
                                               {"events": rows, "through_frame": through}, watches)
                 for (i,a), (rec,) in zip(batch, manual, strict=True):
@@ -367,6 +374,14 @@ class NativeMap:
                                 or any(e.get("trigger") == "MANUAL" for e in relevant)):
                             out[i] = "未确认"
                             continue
+                    if kind in ("relay_deploy", "relay_withdraw"):
+                        out[i] = "未确认"
+                        for j,e in enumerate(relay_rows):
+                            if (e["kind"] in (kind,kind+"_rejected") and a["relay"] == e["relay"]
+                                    and e.get("operator_id",uid) == uid):
+                                out[i] = result_label([relay_rows.pop(j)])
+                                break
+                        continue
                     if kind == "servant_withdraw":
                         target = (a.get("row"),a.get("col"))
                         for j,e in enumerate(token_rows):
@@ -380,9 +395,9 @@ class NativeMap:
                             out[i]="未确认"
                         continue
                     elif kind == "deploy":
-                        relevant = [e for e in relevant if "deploy" in e["kind"]]
+                        relevant = [e for e in relevant if "deploy" in e["kind"] and not e["kind"].startswith("relay_")]
                     elif kind == "withdraw":
-                        relevant = [e for e in relevant if "withdraw" in e["kind"]]
+                        relevant = [e for e in relevant if "withdraw" in e["kind"] and not e["kind"].startswith("relay_")]
                     else:
                         relevant = [e for e in relevant if "skill" in e["kind"] or "cast" in e["kind"]]
                     out[i] = result_label(relevant)
@@ -470,6 +485,8 @@ class NativeMap:
                     ("when" in a or a["frame"] != f or before is None or i < before)]
         acts = [a for _, a in original]
         q = dict(self.data,actions=acts,end_frame=f)
+        if not self.shared:
+            q["ordinary_team"] = True
         if self.shared:
             if before is None and self._last is not None and self._last.frame <= f:
                 b = self._last

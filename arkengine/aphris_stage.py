@@ -153,7 +153,7 @@ class AphrisCombat:
             self.counter=CasterAmmoCounter(self.evidence)
         return cast["cast_frame"]
 
-    def objects(self,frame):
+    def objects(self,frame,*,attack_blocked=False):
         if APHRIS not in self.beam.present:
             return
         if self.mode=="magazine" and self.counter.ready_to_reset and frame>self.counter.frame and self.counter.owner_tick(frame):
@@ -167,6 +167,13 @@ class AphrisCombat:
             self.gauge.state.advance(self.gauge.step)
             if self.ready is None and self.gauge.state.points==self.gauge.state.cost:
                 self.ready=frame
+        if attack_blocked:
+            if self.shot and frame <= self.shot["spell"]:
+                self.log("beam_interrupted", frame, attack_frame=self.shot["start"], reason="stunned")
+                if not self.shot["ordinary"]:
+                    self.counter.ability_event(frame,"cast_end")
+                self.shot = None
+            return
         if self.poll is None or frame<self.poll or self.mode not in ("ordinary","starting","magazine"):
             return
         if self.mode=="magazine" and not self.counter.remaining:

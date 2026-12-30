@@ -290,6 +290,10 @@ def return_options(batch, context):
     """按首漏敌人出场、半程或可部署时机给出少量整局候选。"""
     if not context:
         return []
+    if any(a.get("kind") == "relay_deploy" for a in batch["request"]["actions"]):
+        from .axis_aphris import relay_returns
+
+        return relay_returns(batch, context)
     variants = []
     controls = []
     for anchor, prefer in (("spawn", True), ("middle", False), ("ready", True)):

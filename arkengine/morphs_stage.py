@@ -209,6 +209,8 @@ class MorpheusBattle(RangedOperatorBattle):
         if own and source == self.uid and key in self.blocks():
             attack = mul(attack, _raw_f32(self.trait.get("atk_scale", 1)))
         penetration = stacks * _raw_f32(self.talent2.get("pen_per_stack", 0))
+        if getattr(self, "shared_board", None):
+            penetration += self.shared_board.penetration(source)
         state = self.states[key]
         res = _raw_f32(self.world.stats[key]["res"]) + state.res_add
         packet = state.receive_ordinary(frame, source=source, damage_type="arts", attack_q32=attack,

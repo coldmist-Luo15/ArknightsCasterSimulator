@@ -12,9 +12,11 @@ from .iris_haze_stage import Haze, Iris
 from .purgatory_amiya_stage import Amiya, Purgatory
 from .ranged_operator_battle import RangedOperatorBattle
 from .volley_damage import _raw_f32
+from .squad_runtime import APHRIS, HANDLERS, SquadActor, SquadBoard
 
 
-ACTORS = {IRIS: Iris, HAZE: Haze, PURGATORY: Purgatory, AMIYA: Amiya, EYJA: SquadEyja}
+ACTORS = {IRIS: Iris, HAZE: Haze, PURGATORY: Purgatory, AMIYA: Amiya, EYJA: SquadEyja,
+          **{uid: SquadActor for uid, _ in HANDLERS}}
 
 
 class CompanionCasters:
@@ -24,6 +26,7 @@ class CompanionCasters:
         tables = self.tables
         self.waking = []
         self.actors = {}
+        self.shared_board = SquadBoard(self) if any(ACTORS[u] is SquadActor for u in picks) else None
         for uid, pick in picks.items():
             params = {k: pick[k] for k in ("skill", "module", "module_level", "skill_level", "elite", "level", "potential")}
             card = self.card if uid == self.uid else resolve_caster_loadout(tables, uid, **params)
@@ -92,6 +95,9 @@ class CompanionCasters:
         if uid not in self.actors:
             return super().player_action(frame, action)
         actor = self.actors[uid]
+        if uid == APHRIS and action.get("kind") in ("relay_deploy", "relay_withdraw"):
+            actor.relay(action)
+            return
         if actor.generation is None or self.reject_stunned(frame,action):
             return
         if action.get("kind") == "skill":
@@ -152,6 +158,8 @@ class CompanionCasters:
         if not self.alive(key) or key in self.world.sleeping or self.invincible(key, frame):
             return
         state = self.states[key]
+        if self.shared_board and damage_type == "arts":
+            penetration += self.shared_board.penetration(uid)
         resistance = _raw_f32(self.world.stats[key]["res"])+state.res_add
         hit = state.receive_ordinary(frame, source=uid, damage_type=damage_type, attack_q32=attack,
                                      mitigation_q32=resistance, fixed_res_penetration_q32=penetration)
@@ -196,6 +204,18 @@ class CompanionCasters:
         for action in self.before_coroutines:
             self.player_action(frame, action)
         self.bolts(frame)
+        if self.shared_board:
+            for actor in self.actors.values():
+                if isinstance(actor, SquadActor):
+                    actor.coroutines()
+
+    def movement(self, key, frame):
+        paused, slowed, ratio = super().movement(key, frame)
+        if self.shared_board:
+            t = self.shared_board.targets_by_key[key]
+            if frame < t.slow_until:
+                return paused, True, -t.slow_ratio
+        return paused, slowed, ratio
 
 
 class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
@@ -246,7 +266,8 @@ class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
                     self.log("sleep_end", frame, target=key)
 
     def movement(self, key, frame):
-        return key in self.world.sleeping, False, 0
+        _, slowed, ratio = super().movement(key, frame)
+        return key in self.world.sleeping, slowed, ratio
 
     def unblockable(self, key, frame):
         return key in self.world.sleeping

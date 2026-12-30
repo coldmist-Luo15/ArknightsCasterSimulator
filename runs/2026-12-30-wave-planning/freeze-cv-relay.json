@@ -1,0 +1,1979 @@
+{
+  "engine": "a8b6ea86fa848db82574bca764db79fd722aa1bf363de5697475c443add266ae",
+  "solver": "ae90f50af922fe2e4f7b9a141d317612830d1136657691b56dbb43db9d255ded",
+  "base": 81728892,
+  "count": 10,
+  "excluded": 1909,
+  "question": "CV-EX-8 普通两人轴按致命弹来源重铺，和不再部署的同一初轴作独立整局对照。",
+  "pairs": [
+    [
+      858496929,
+      1995705883
+    ],
+    [
+      977380699,
+      162093164
+    ],
+    [
+      495022876,
+      2003917244
+    ],
+    [
+      1416036538,
+      751961693
+    ],
+    [
+      1970732647,
+      1095661575
+    ],
+    [
+      1184403081,
+      1722102098
+    ],
+    [
+      1387355510,
+      237389443
+    ],
+    [
+      393237610,
+      1101684550
+    ],
+    [
+      344022404,
+      1263918426
+    ],
+    [
+      279263386,
+      386483795
+    ]
+  ],
+  "hashes": {
+    "baseline": "c01e94aba693a6462a264c49444b9121c95775dbc44b43e23f8225977cc42846",
+    "return_safe": "3af11621e25016da3e01660a6d03670649ab48af510cf3fd8de0a92191721899"
+  },
+  "requests": {
+    "baseline": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_4152_morphs",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 3,
+          "skill_level": 10,
+          "module": "uniequip_002_morphs",
+          "module_level": 3
+        },
+        {
+          "operator_id": "char_4229_aphris",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 3,
+          "skill_level": 10,
+          "module": "uniequip_002_aphris",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_4152_morphs",
+          "frame": 271,
+          "row": 3,
+          "col": 2,
+          "direction": "UP",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4152_morphs",
+                "row": 3,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 481,
+          "when": {
+            "start": 272,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "deploy",
+          "operator_id": "char_4229_aphris",
+          "frame": 992,
+          "row": 7,
+          "col": 11,
+          "direction": "DOWN",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4229_aphris",
+                "row": 7,
+                "col": 11
+              },
+              {
+                "type": "deployed_once",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 1203,
+          "when": {
+            "start": 1202,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam1_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 1206,
+          "when": {
+            "start": 1202,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "DOWN",
+          "relay": "beam1_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 1207,
+          "when": {
+            "start": 1202,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 1,
+          "col": 8,
+          "direction": "LEFT",
+          "relay": "beam1_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 1264,
+          "when": {
+            "start": 1202,
+            "delay": 62,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 2641,
+          "when": {
+            "start": 1532,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 3573,
+          "when": {
+            "start": 3572,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam2_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 3576,
+          "when": {
+            "start": 3572,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "DOWN",
+          "relay": "beam2_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 3577,
+          "when": {
+            "start": 3572,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 1,
+          "col": 8,
+          "direction": "LEFT",
+          "relay": "beam2_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 3578,
+          "when": {
+            "start": 3572,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 4801,
+          "when": {
+            "start": 3692,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 5943,
+          "when": {
+            "start": 5942,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam3_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 5946,
+          "when": {
+            "start": 5942,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 9,
+          "direction": "LEFT",
+          "relay": "beam3_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 5947,
+          "when": {
+            "start": 5942,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 6,
+          "direction": "DOWN",
+          "relay": "beam3_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 5948,
+          "when": {
+            "start": 5942,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 6961,
+          "when": {
+            "start": 5852,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 8313,
+          "when": {
+            "start": 8312,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 6
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 10676
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam4_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 8316,
+          "when": {
+            "start": 8312,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 6
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 10676
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "DOWN",
+          "relay": "beam4_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 8317,
+          "when": {
+            "start": 8312,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 6
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 10676
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 9121,
+          "when": {
+            "start": 8012,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 10683,
+          "when": {
+            "start": 10682,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam5_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 10686,
+          "when": {
+            "start": 10682,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 9,
+          "direction": "LEFT",
+          "relay": "beam5_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 10687,
+          "when": {
+            "start": 10682,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 6,
+          "direction": "DOWN",
+          "relay": "beam5_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 10688,
+          "when": {
+            "start": 10682,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 11281,
+          "when": {
+            "start": 10172,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 13053,
+          "when": {
+            "start": 13052,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam6_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 13056,
+          "when": {
+            "start": 13052,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 9,
+          "direction": "LEFT",
+          "relay": "beam6_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 13057,
+          "when": {
+            "start": 13052,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 7,
+          "direction": "DOWN",
+          "relay": "beam6_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 13058,
+          "when": {
+            "start": 13052,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 13441,
+          "when": {
+            "start": 12332,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "return_safe": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_4152_morphs",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 3,
+          "skill_level": 10,
+          "module": "uniequip_002_morphs",
+          "module_level": 3
+        },
+        {
+          "operator_id": "char_4229_aphris",
+          "elite": 2,
+          "level": 90,
+          "potential": 6,
+          "skill": 3,
+          "skill_level": 10,
+          "module": "uniequip_002_aphris",
+          "module_level": 3
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_4152_morphs",
+          "frame": 271,
+          "row": 3,
+          "col": 2,
+          "direction": "UP",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4152_morphs",
+                "row": 3,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 481,
+          "when": {
+            "start": 272,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "deploy",
+          "operator_id": "char_4229_aphris",
+          "frame": 992,
+          "row": 7,
+          "col": 11,
+          "direction": "DOWN",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4229_aphris",
+                "row": 7,
+                "col": 11
+              },
+              {
+                "type": "deployed_once",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 1203,
+          "when": {
+            "start": 1202,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam1_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 1206,
+          "when": {
+            "start": 1202,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "DOWN",
+          "relay": "beam1_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 1207,
+          "when": {
+            "start": 1202,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 1,
+          "col": 8,
+          "direction": "LEFT",
+          "relay": "beam1_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 1264,
+          "when": {
+            "start": 1202,
+            "delay": 62,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 7
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 3509
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 2641,
+          "when": {
+            "start": 1532,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 3573,
+          "when": {
+            "start": 3572,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam2_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 3576,
+          "when": {
+            "start": 3572,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "DOWN",
+          "relay": "beam2_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 3577,
+          "when": {
+            "start": 3572,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 1,
+          "col": 8,
+          "direction": "LEFT",
+          "relay": "beam2_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 3578,
+          "when": {
+            "start": 3572,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 5935
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 4801,
+          "when": {
+            "start": 3692,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 5943,
+          "when": {
+            "start": 5942,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam3_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 5946,
+          "when": {
+            "start": 5942,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 9,
+          "direction": "LEFT",
+          "relay": "beam3_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 5947,
+          "when": {
+            "start": 5942,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 6,
+          "direction": "DOWN",
+          "relay": "beam3_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 5948,
+          "when": {
+            "start": 5942,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 8305
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 6961,
+          "when": {
+            "start": 5852,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "deploy",
+          "operator_id": "char_4229_aphris",
+          "frame": 7650,
+          "row": 2,
+          "col": 5,
+          "direction": "RIGHT",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              },
+              {
+                "type": "deployable",
+                "actor": "char_4229_aphris",
+                "row": 2,
+                "col": 5
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 7861,
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 2
+              },
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 2,
+          "col": 8,
+          "direction": "UP",
+          "relay": "return_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 7864,
+          "when": {
+            "start": 0,
+            "delay": 4,
+            "all": [
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 2
+              },
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "LEFT",
+          "relay": "return_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 7865,
+          "when": {
+            "start": 0,
+            "delay": 5,
+            "all": [
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 2
+              },
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 5,
+          "direction": "UP",
+          "relay": "return_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 7866,
+          "when": {
+            "start": 0,
+            "delay": 6,
+            "all": [
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 2
+              },
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 8313,
+          "when": {
+            "start": 8312,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 6
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 10676
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam4_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 8316,
+          "when": {
+            "start": 8312,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 6
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 10676
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 8,
+          "direction": "DOWN",
+          "relay": "beam4_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 8317,
+          "when": {
+            "start": 8312,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 6
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 10676
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 9121,
+          "when": {
+            "start": 8012,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 10683,
+          "when": {
+            "start": 10682,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam5_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 10686,
+          "when": {
+            "start": 10682,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 9,
+          "direction": "LEFT",
+          "relay": "beam5_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 10687,
+          "when": {
+            "start": 10682,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 6,
+          "direction": "DOWN",
+          "relay": "beam5_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 10688,
+          "when": {
+            "start": 10682,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ],
+            "end": 13045
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 11281,
+          "when": {
+            "start": 10172,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4229_aphris",
+          "frame": 13053,
+          "when": {
+            "start": 13052,
+            "delay": 1,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 11,
+          "direction": "LEFT",
+          "relay": "beam6_1",
+          "operator_id": "char_4229_aphris",
+          "frame": 13056,
+          "when": {
+            "start": 13052,
+            "delay": 4,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 9,
+          "direction": "LEFT",
+          "relay": "beam6_2",
+          "operator_id": "char_4229_aphris",
+          "frame": 13057,
+          "when": {
+            "start": 13052,
+            "delay": 5,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "relay_deploy",
+          "row": 5,
+          "col": 7,
+          "direction": "DOWN",
+          "relay": "beam6_3",
+          "operator_id": "char_4229_aphris",
+          "frame": 13058,
+          "when": {
+            "start": 13052,
+            "delay": 6,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "dp",
+                "value": 9
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4229_aphris"
+              },
+              {
+                "type": "deployment_is",
+                "actor": "char_4229_aphris",
+                "value": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 13441,
+          "when": {
+            "start": 12332,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              },
+              {
+                "type": "not_stunned",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "development_clean": true
+}

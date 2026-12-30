@@ -124,8 +124,10 @@ class TestDraft(unittest.TestCase):
             first, second = f["people"]
             self.assertEqual(first["frame_est"], 211 if first["operator_id"] == HAZE else 271)
             self.assertEqual(second["frame_est"], 782)
+        # 谬因已能同场，旧的“去掉莫菲丝不可能有六人”前提已失效。
+        from tools.axis_capabilities import TOGETHER
         with self.assertRaises(ValueError):
-            draft("main_00-04", excluded=[MORPHEUS], min_operators=6)
+            draft("main_00-04", excluded=[MORPHEUS], min_operators=len(TOGETHER) + 1)
 
     def test_contacts_do_not_double_the_budget_or_count_predeployment(self):
         board = BattleMap("main_00-04")

@@ -162,12 +162,31 @@ def run_caster_stage(tables,request):
              AMIYA:AMIYA, "amiya":AMIYA, "阿米娅":AMIYA, "术师阿米娅":AMIYA, "术士阿米娅":AMIYA}
     casters = {names[key]: p for p in request["squad"]
                  if (key := str(p.get("operator", p.get("operator_id"))).strip().casefold()) in names}
+    # Keep scripted diagnostic scenarios on their original entry.
+    if mode in (None, "caster_combat") and (
+            any(isinstance(a.get("when"), dict) for a in actions) or
+            mode == "caster_combat" and all("operator_id" in a for a in actions)
+            and ("end_frame" not in request or request.get("ordinary_team")) or morpheus or casters):
+        from .squad_runtime import HANDLERS
+        aliases = tables.read("excel/character_table.json")
+        shared_names = {name.strip().casefold(): uid for uid, _ in HANDLERS
+                        for name in (uid, aliases[uid]["name"], aliases[uid]["appellation"])}
+        for pick in request["squad"]:
+            uid = shared_names.get(str(pick.get("operator", pick.get("operator_id"))).strip().casefold())
+            if uid:
+                card = stage_loadout(tables, pick)
+                if (uid, card["skill"]) in HANDLERS:
+                    casters[uid] = pick
     # Retain Eyja's dedicated single-caster and Ifrit executors for legacy timelines.
     if casters or morpheus or (len(request["squad"]) == 1 and any("when" in a for a in actions)):
         for pick in request["squad"]:
             name = str(pick.get("operator", pick.get("operator_id"))).strip().casefold()
             if name in (EYJA, "艾雅法拉", "eyjafjalla"):
                 casters[EYJA] = pick
+    if "char_4229_aphris" in casters and any(a.get("kind") in RELAY_INPUTS and "operator_id" not in a for a in actions):
+        actions = [dict(a, operator_id="char_4229_aphris") if a.get("kind") in RELAY_INPUTS and "operator_id" not in a
+                   else a for a in actions]
+        request = dict(request, actions=actions)
     buttons = {a["operator_id"] for a in actions if a.get("kind") == "skill"}
     deployed = {a["operator_id"] for a in actions if a.get("kind", "deploy") == "deploy"}
     ordinary = None

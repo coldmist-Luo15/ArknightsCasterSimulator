@@ -201,6 +201,9 @@ def prepare_channel(tables,request,*,operator,skill,module=None,stage_id=None,di
             (prior_contact and not contact_checked_during_replay)):
         raise UnsupportedChannelScene("本段需要开技前无普攻、无预置干员，且部署和敌人移动均可解析")
     grid=scene.level["mapData"]["map"]
+    if live_deployment and card["operator_id"] == "char_4229_aphris" and range_options is None:
+        # Only the initial geometry is empty. The active beam reads the live board.
+        range_options = {"relays": [], "allied_turns": [], "area": "sampling_aura", "skill_active": False}
     if live_deployment and card["skill_id"] == "skchr_necras_1" and range_options is None:
         range_options = {"area": "summon_tiles"}
     geometry=skill_range_cells(tables,card,dict(placement=deploy,rows=len(grid),cols=len(grid[0]),**(range_options or {})))

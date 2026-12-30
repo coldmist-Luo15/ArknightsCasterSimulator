@@ -1,0 +1,104 @@
+"""Ordinary teams must read the live field and complete both boss phases."""
+
+import unittest
+from collections import Counter
+from copy import deepcopy
+
+from arkengine.area_caster_skills import APHRIS
+from arkengine.caster_catalog import MORPHEUS
+from arkengine.caster_stage import run_caster_stage
+from tools.axis_compare import clean, settled
+from tools.axis_document import load_document
+from tools.axis_draft import default_pool, draft
+from tools.axis_native import NativeMap
+from tools.axis_returns import return_options
+from tools.axis_review import ReplayRunner
+from tools.axis_solve import audit_options
+from tools.placement_prior import load_tables
+
+STAGE = "act28side_ex08"
+
+
+class OrdinaryRelayTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.context = {}
+        plans = draft(STAGE, max_operators=2, limit=3, context=cls.context)["plans"]
+        cls.q = next(p["request"] for p in plans if p["strategy"] == "intercept" and len(p["people"]) == 2)
+        cls.solo = next(p["request"] for p in plans if p["strategy"] == "relay")
+
+    def test_actual_death_proposes_an_armed_second_deployment(self):
+        q = audit_options(self.q)
+        self.assertEqual([p["operator_id"] for p in q["squad"]], [MORPHEUS, APHRIS])
+        self.assertNotIn("end_frame", q)
+        seeds = (1203054765, 2048630276)
+        runner = ReplayRunner(q, [], digest=True)
+        before = runner.run(0, seeds)
+        self.assertTrue(settled(before))
+        self.assertFalse(clean(before))
+        self.assertEqual(before["field"]["departures"][-1]["actor"], MORPHEUS)
+        original = deepcopy(q)
+        options = return_options({"request": q, "runs": [before]}, self.context)
+        self.assertEqual(q, original)
+        second = next(req for name, req, _ in options if name == "return_relay_protect_safe")
+        self.assertFalse(return_options({"request": second, "runs": [before]}, self.context))
+        runner = ReplayRunner(audit_options(second), [], digest=True)
+        result = runner.run(0, seeds)
+        self.assertTrue(settled(result) and clean(result))
+        self.assertFalse(result["support_only"] or result["unconfirmed"] or result["rejected"])
+        self.assertEqual(len(result["killed_at"]), len(self.context["tasks"]))
+        self.assertEqual(set(result["receipt_counts"]), {"已执行"})
+        events = runner.report["events"]
+        counts = Counter(e["kind"] for e in events)
+        self.assertGreater(counts["relay_extra_impact"], 0)
+        self.assertGreater(counts["kalton_spawn"], 0)
+        self.assertGreaterEqual(counts["relay_deploy"], 7)
+        self.assertEqual(counts["cliff_first_down"], 1)
+        first = next(e for e in events if e["kind"] == "cliff_first_down")
+        self.assertGreater(result["killed_at"]["w0-f1-a7-n0"], first["frame"])
+        self.assertLess(result["killed_at"]["w1-f0-a1-n0"], before["field"]["departures"][-1]["frame"])
+
+    def test_live_board_and_input_receipts_use_the_relay_identity(self):
+        q = deepcopy(self.solo)
+        q["actions"] = q["actions"][:5]
+        board = NativeMap(q)
+        first = next(a for a in q["actions"] if a["kind"] == "relay_deploy")
+        view = board.view(first["frame"] + 100, (first["row"], first["col"]))
+        keys = {p.key for p in view.pieces if p.owner == APHRIS}
+        self.assertIn(first["relay"], keys)
+        self.assertTrue(
+            any(c.kind == "relay_withdraw" and c.extra["relay"] == first["relay"] for c in view.choices)
+        )
+        a = dict(first, frame=1)
+        b = dict(a, relay="next")
+        events = [
+            dict(kind="relay_deploy", relay="next", frame=1, operator_id=APHRIS),
+            dict(
+                kind="relay_deploy_rejected",
+                relay=a["relay"],
+                frame=1,
+                reason="tile_occupied",
+                operator_id=APHRIS,
+            ),
+        ]
+        got = board._receipts([(0, a), (1, b)], events, 1)
+        self.assertIn("拒绝", got[0])
+        self.assertEqual(got[1], "已执行")
+
+    def test_channel_from_ready_uses_ordinary_scene(self):
+        pool = [p for p in default_pool(STAGE) if p["operator_id"] == APHRIS and p["skill"] == 2]
+        q = next(
+            p["request"]
+            for p in draft(STAGE, pool=pool, max_operators=1, limit=3)["plans"]
+            if p["strategy"] == "relay"
+        )
+        load_document(q)
+        report = run_caster_stage(load_tables("V079"), dict(q, end_frame=1800))
+        counts = Counter(e["kind"] for e in report["events"])
+        self.assertGreater(counts["channel_hit"], 0)
+        self.assertGreater(counts["relay_deploy"], 0)
+        self.assertGreater(counts["heat_vent_pulse"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

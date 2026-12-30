@@ -56,7 +56,10 @@ class SupportTests(unittest.TestCase):
         log = self.logs["release"]
         q = log["inputs"]["baseline"]
         after = log["inputs"]["rescue_001"]
-        plan, axes = prepare_rescue(q, self.logs["team"]["doc"], budget=1)
+        # 这是历史战报里的确定性提案，按其实际引擎版本重建当时的上下文。
+        doc = self.logs["team"]["doc"]
+        with patch("tools.contract_rescue.engine_revision", return_value=doc["plan"]["engine_revision"]):
+            plan, axes = prepare_rescue(q, doc, budget=1)
         self.assertEqual(axes, log["inputs"])
         self.assertEqual(plan["source"], log["doc"]["plan"]["source"])
         (removed,) = [a for a in q["actions"] if a not in after["actions"]]
@@ -64,6 +67,13 @@ class SupportTests(unittest.TestCase):
         self.assertEqual(removed["frame"], 6475)
         self.assertEqual(added, dict(removed, frame=6248))
         self.assertEqual(added["kind"], "withdraw")
+
+    def test_reject_new_proposals_from_a_different_engine(self):
+        q = self.logs["release"]["inputs"]["baseline"]
+        other = deepcopy(self.logs["team"]["doc"])
+        other["plan"]["engine_revision"] = "other-build"
+        with self.assertRaisesRegex(ValueError, "本版引擎"):
+            prepare_rescue(q, other, budget=1)
 
     def test_ignore_fake_or_too_late_projectile(self):
         shot = dict(kind="enemy_spell_release", frame=60, source="tower", target="caster")

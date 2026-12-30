@@ -149,7 +149,7 @@ def _opening(station, at):
     return at + first_charge(station) + 1, charge, active, refill
 
 
-def relay_solo(board, tasks, banks, required, slots):
+def relay_solo(board, tasks, banks, required, slots, *, allies=None):
     """直线覆盖很差的安全格也能通过折线接敌；给最佳折线一次独立的开局机会。"""
     from .axis_draft import Formation, contact, deployment_frame
 
@@ -172,7 +172,7 @@ def relay_solo(board, tasks, banks, required, slots):
         at = deployment_frame(timer, opts["initialCost"], sample.site.cost)
         ready, charge, active, refill = _opening(sample, at)
         for s in bank:
-            beams = _beams(tables, board.scene, s, {}, stock)
+            beams = _beams(tables, board.scene, s, allies or {}, stock)
             best = _best(beams, tasks, ready + charge, ready + charge + active + refill)
             if not best:
                 continue
@@ -277,6 +277,8 @@ def complete(plan, form, board, tasks):
             if at + charge >= end:
                 break
             gates = [dict(type="sp_ready", actor=APHRIS), dict(type="dp", value=reserve)]
+            if not board.scene.recal:
+                gates.append(dict(type="not_stunned", actor=APHRIS))
             if actor != APHRIS:
                 gates.append(dict(type="deployed_once", actor=actor))
             if previous:
@@ -326,3 +328,205 @@ def complete(plan, form, board, tasks):
     plan.setdefault("tactics", []).extend(notes)
     plan["request"]["actions"].extend(issued)
     plan["request"]["actions"].sort(key=lambda a: a["frame"])
+
+
+def _threat_before_death(rows, tasks, begin, end):
+    """Trace a fatal area hit back to its shooter. Its chosen holder need not be the casualty."""
+    deadlines = {}
+    for row in rows:
+        if not row.get("first_leak"):
+            continue
+        field = row.get("field", {})
+        losses = {
+            (d["actor"], d["frame"])
+            for d in field.get("departures", ())
+            if d["actor"] != APHRIS and d["kind"] == "operator_defeated" and begin < d["frame"] < end
+        }
+        for chain in field.get("attacks", ()):
+            for release in chain.get("releases", ()):
+                blast = release.get("blast") or {}
+                if not any((uid, blast.get("frame")) in losses for uid in blast.get("targets", ())):
+                    continue
+                source = chain["source"]
+                deadlines[source] = min(deadlines.get(source, end), release["frame"])
+    if not deadlines:
+        return {}
+    before = {}
+    for task in tasks:
+        if task.key not in deadlines:
+            continue
+        for p, lo, hi in task.path:
+            ticks = min(hi, deadlines[task.key]) - max(lo, begin)
+            if ticks > 0:
+                before[p] = before.get(p, 0) + ticks
+    return before
+
+
+def _defense_score(beam, early, all_paths):
+    # A loop in the beam does not add time on the same tile.
+    cells = set(beam.cells)
+    danger = sum(early.get(p, 0) for p in cells)
+    tracked = {}
+    for p in cells:
+        for i, ticks in all_paths.get(p, ()):
+            tracked[i] = tracked.get(i, 0) + ticks
+    return round(danger), sum(min(200, v) for v in tracked.values()), len(tracked), -len(beam.relays)
+
+
+def relay_returns(batch, context):
+    """After a real death, compare returning to the old ray and moving to the missed lane."""
+    from arkengine.deployment import redeploy_frames
+    from arkengine.fixed import ONE
+    from arkengine.volley_damage import _raw_f32
+
+    from .axis_openers import first_exposure
+
+    q = batch["request"]
+    actions = q["actions"]
+    board, tasks = context["board"], context["tasks"]
+    if board.scene.recal:
+        return []
+    deps = [a for a in actions if a.get("kind", "deploy") == "deploy"]
+    host = [a for a in actions if a.get("operator_id") == APHRIS]
+    if (
+        len(deps) != len(q["squad"])
+        or len(set(a["operator_id"] for a in deps)) != len(deps)
+        or not any(a.get("kind") == "relay_deploy" for a in host)
+    ):
+        return []
+    # Preserve a user's manual or independently triggered card sequence.
+    for a in host:
+        if a.get("kind", "deploy") == "deploy":
+            continue
+        rule = a.get("when", {})
+        if (
+            a["kind"] not in ("skill", "relay_deploy")
+            or rule.get("fallback", "skip") != "skip"
+            or not any(t["type"] == "sp_ready" and t["actor"] == APHRIS for t in rule.get("all", ()))
+            or any(t["type"] not in ("sp_ready", "not_stunned", "deployed_once", "dp") for t in rule["all"])
+        ):
+            return []
+    bank = next(
+        (
+            b
+            for b in context["banks"]
+            if b and b[0].uid == APHRIS and b[0].pick["skill"] == 3 and b[0].pick in q["squad"]
+        ),
+        None,
+    )
+    if not bank:
+        return []
+    tables = load_tables("V079")
+    card = bank[0].site.card
+    cooldown = redeploy_frames(
+        _raw_f32(card["panel_attributes"]["respawnTime"]), int(tables.fixed_timestep() * ONE)
+    )
+    losses = [
+        (d["frame"], r["first_leak"])
+        for r in batch["runs"]
+        if r.get("first_leak")
+        for d in r.get("field", {}).get("departures", ())
+        if d["actor"] == APHRIS
+        and d["kind"] == "operator_defeated"
+        and d["frame"] + cooldown < r["first_leak"]["frame"]
+    ]
+    if not losses:
+        return []
+    at = min(f for f, _ in losses) + cooldown + 1
+    cutoff = min(l["frame"] for _, l in losses)
+    goals = {l["instance"] for _, l in losses}
+    urgent = [t for t in tasks if t.key in goals]
+    if not urgent:
+        return []
+    stock = _stock(tables, card)
+    previous = next(a for a in deps if a["operator_id"] == APHRIS)
+    peers = {(a["row"], a["col"]): a["direction"] for a in deps if a["operator_id"] != APHRIS}
+    until = max(t.due or 0 for t in tasks)
+    ready, charge, _, _ = _opening(bank[0], at)
+    if ready + charge >= cutoff:
+        return []
+    danger = _threat_before_death(batch["runs"], tasks, ready + charge, cutoff)
+    paths = _coverage(tasks, ready + charge, until)
+    protect = []
+    candidates = []
+    for s in bank:
+        if s.site.at in peers:
+            continue
+        choices = list(_beams(tables, board.scene, s, peers, stock))
+        if danger and choices:
+            safety, _ = first_exposure(s, at, cutoff)
+            guarded = max(choices, key=lambda beam: _defense_score(beam, danger, paths))
+            score = _defense_score(guarded, danger, paths)
+            if score[0] and len(guarded.relays) * stock.cost <= board.level["options"]["maxCost"]:
+                protect.append((score, -safety, s, guarded))
+        best = _best(choices, tasks, ready + charge, until)
+        if not best:
+            continue
+        key, beam = best
+        if len(beam.relays) * stock.cost > board.level["options"]["maxCost"]:
+            continue
+        exposure, _ = first_exposure(s, at, cutoff)
+        hits = sum(
+            any(p in beam.cells and min(lim, cutoff) > max(begin, ready + charge) for p, begin, lim in t.path)
+            for t in urgent
+        )
+        same = s.site.at == (previous["row"], previous["col"]) and s.site.direction == previous["direction"]
+        candidates.append((hits, key, -exposure, same, s, beam))
+    if not candidates:
+        return []
+    proposals = []
+    used = set()
+    variants = []
+    if protect:
+        variants.append(("protect", *max(protect, key=lambda v: v[:2])[-2:]))
+        variants.append(("protect_safe", *max(protect, key=lambda v: (v[0][0], v[1], v[0][1:]))[-2:]))
+    for label, rank in (
+        ("cover", lambda v: v[:3]),
+        ("safe", lambda v: (v[0], v[2], v[1])),
+        ("original", lambda v: (v[3], v[0], v[1])),
+    ):
+        variants.append((label, *max(candidates, key=rank)[-2:]))
+    for label, s, beam in variants:
+        identity = s.ident, beam.relays
+        if identity in used:
+            continue
+        used.add(identity)
+        changed = deepcopy(q)
+        for a in changed["actions"]:
+            if a["operator_id"] == APHRIS and a.get("kind") in ("skill", "relay_deploy"):
+                a["when"]["all"].append(dict(type="deployment_is", actor=APHRIS, value=1))
+        deploy = dict(previous, **_unit(s.site.at, s.site.direction), frame=at)
+        deploy["when"] = dict(
+            start=0,
+            delay=1,
+            all=[
+                dict(type="deployment_is", actor=APHRIS, value=1),
+                dict(type="deployable", actor=APHRIS, row=deploy["row"], col=deploy["col"]),
+            ],
+        )
+        gates = [
+            dict(type="deployment_is", actor=APHRIS, value=2),
+            dict(type="sp_ready", actor=APHRIS),
+            dict(type="not_stunned", actor=APHRIS),
+            dict(type="dp", value=len(beam.relays) * stock.cost),
+        ]
+        orders = changed["actions"]
+        orders.extend((deploy, dict(kind="skill", **_sp_order(APHRIS, ready, 0, gates, 1))))
+        occupied = {a.get("relay") for a in orders}
+        for i, (p, face) in enumerate(beam.relays, 1):
+            key = f"return_{i}"
+            while key in occupied:
+                key += "_"
+            orders.append(
+                dict(kind="relay_deploy", **_unit(p, face, key), **_sp_order(APHRIS, ready, 0, gates, 3 + i))
+            )
+        orders.sort(key=lambda a: a["frame"])
+        price = s.site.cost * 3 // 2
+        why = (
+            f"谬因倒下后约 F{at} 可再部署。等 {price} 费与空位落 {coord(*s.site.at)}，"
+            f"再等技力与 {len(beam.relays) * stock.cost} 费，按 {_describe(beam)} 重铺。复核首漏与尾波。"
+        )
+        if label.startswith("protect"):
+            why += "优先截击曾以溅射击倒队友的敌人，须在其离手前接敌。"
+        proposals.append(("return_relay_" + label, changed, why))
+    return proposals

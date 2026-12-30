@@ -21,6 +21,7 @@ SIGNALS = {
     "deployed": ("干员在场", "actor"),
     "deployed_once": ("干员本局已成功部署过", "actor"),
     "deployments": ("干员本局成功部署次数 ≥", "actor value"),
+    "deployment_is": ("干员本局成功部署次数 =", "actor value"),
     "absent": ("干员不在场", "actor"),
     "dp": ("部署费用 ≥", "value"),
     "deployable": ("该格已可部署", "actor cell"),
@@ -285,9 +286,11 @@ class ActionTimeline:
             return any(e["kind"] in kinds and (e.get("target") == uid or e.get("holder") == uid
                        or uid in (e.get("targets") or ()))
                        for e in self.current_events)
-        if signal in ("deployed_once", "deployments"):
+        if signal in ("deployed_once", "deployments", "deployment_is"):
             # 成功扣费后才递增。撤回与阵亡不清零，拒绝和排队中的操作均不计。
             counts = b.orders.field.deploy_counts if self.ordinary else b.paid_count
+            if signal == "deployment_is":
+                return counts.get(uid, 0) == val
             return counts.get(uid, 0) >= (1 if signal == "deployed_once" else val)
         present = uid in (b.orders.placed if self.ordinary else b.operators)
         if signal == "not_stunned":

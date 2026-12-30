@@ -259,7 +259,7 @@ def shared_barrier_panel(tables,config):
 
 def stage_loadout(tables,pick):
     """Expand a caster shortcut into the same squad record used by the opening and stage replays."""
-    if pick.get("operator_id") in (MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA, "char_180_amgoat") and "operator" not in pick:
+    if pick.get("operator_id") in (MORPHEUS, IRIS, HAZE, PURGATORY, AMIYA, "char_180_amgoat", "char_4229_aphris") and "operator" not in pick:
         pick = dict(pick)
         pick["operator"] = pick.pop("operator_id")
     if "operator" not in pick:
