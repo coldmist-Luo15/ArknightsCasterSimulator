@@ -117,7 +117,7 @@ def extend_route(history,key,birth,profile,frame,end,source,clocks,dt,navigation
 def redirect_walk(walk, cap, paused, temporary_goal, forced_position, navigation):
     """Apply temporary movement without completing the original MOVE or END command."""
     if forced_position is not None:
-        walk.position,walk.velocity=forced_position,(0.,0.)
+        walk.position=forced_position
     elif (temporary_goal is not None and not paused
           and hypot(walk.position[0]-temporary_goal[0],walk.position[1]-temporary_goal[1])>ROUTE_REACH_DISTANCE):
         dest=temporary_goal

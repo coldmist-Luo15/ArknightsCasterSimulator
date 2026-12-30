@@ -50,6 +50,15 @@ def aura_profile(tables, card):
     return result
 
 
+def effect_expiry(card, dt, spell, natural_end):
+    """The skill's active buff expires before CastSkill unlocks SP recovery."""
+    from .mystic_timing import fixed_wait_frames
+    from .baked_mount import single
+    if card["skill"] == 2:
+        return natural_end
+    return spell + fixed_wait_frames(single(card["skill_row"]["duration"] / dt))
+
+
 def effective_period(profile, recipient, profession, active, other_same_group=0, *, base_rate=1):
     bonus = profile["owner" if recipient==MOSTIMA else "ally"] if active and profession=="CASTER" else 0
     # spRecover uses the largest priority blackboard value; other stacking groups

@@ -16,10 +16,12 @@ from .volley_damage import _raw_f32
 
 
 class MostimaCombat:
+    slots = (3,)
+
     def __init__(self, battle, actor):
         self.battle, self.actor = battle, actor
         self.card = actor.card
-        if actor.uid != MOSTIMA or self.card["skill"] != 3:
+        if actor.uid != MOSTIMA or self.card["skill"] not in self.slots:
             raise ValueError("全息时序之匙入口需要莫斯提马三技能")
         tables = battle.tables
         self.evidence = _assets(tables, self.card)
@@ -53,7 +55,7 @@ class MostimaCombat:
                 self.multipliers[inside, boosted] = 1 + sample["move_speed_ratio_delta"]
         self.characters = tables.read("excel/character_table.json")
         base = self.characters[MOSTIMA]["phases"][self.card["elite"]]["attributesKeyFrames"][-1]["data"]
-        self.force = int(base["baseForceLevel"] + self.board["attack@force"])
+        self.force = int(base["baseForceLevel"] + self.board.get("attack@force", 0))
         self.gauge, _ = deploy_skill(tables, self.card, actor.deployed_frame)
         self.poll = self.born_end + 1
         self.recover_from = actor.deployed_frame + 1

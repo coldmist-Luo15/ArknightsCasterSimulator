@@ -20,6 +20,7 @@ from .recal_wolves import WolfCombat
 from .squad_ebenholz import EBENHOLZ, SquadEbenholz
 from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
+from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
@@ -32,6 +33,7 @@ HANDLERS = {
     (EBENHOLZ, 3): SquadEbenholz,
     (DURIN, None): DurinCombat,
     (GALLUS, None): ArclightGallus,
+    **{(MOSTIMA, n): SquadMostima for n in SquadMostima.slots},
     **{(NYMPH, n): NymphCombat for n in (1, 2, 3)},
     (LAPPLAND, 1): LapplandCombat,
     (LAPPLAND, 2): LapplandCombat,
@@ -192,6 +194,7 @@ class SquadBoard:
         self.allies = {uid: Ally(self, uid, card) for uid, card in battle.world.cards.items()}
         self.relays = set()
         self.live = LiveTargets(self)
+        self.time_field = TimeField(self) if MOSTIMA in self.allies else None
         self.palsy_decay = PalsyDecay(self) if MANTRA in self.allies else None
         if MANTRA in self.allies and battle.world.wave.flags:
             for event in battle.request.get("enemy_invisible", ()):
@@ -305,7 +308,7 @@ class SquadBoard:
         return max(10, min(600, actor.card["panel_attributes"]["attackSpeed"] + bonus))
 
     def sp_rate(self, actor):
-        return 1
+        return 1 + (self.time_field.bonus(actor) if self.time_field else 0)
 
     def slow(self, target, ratio, until):
         if target.slow_until <= self.frame or ratio >= target.slow_ratio:
@@ -388,6 +391,9 @@ class SquadBoard:
         return loss
 
     def before_incoming(self):
+        if self.time_field:
+            self.time_field.update_sp()
+            self.time_field.before_walks(self.frame)
         if self.palsy_decay:
             self.palsy_decay.advance()
         snow = self.allies.get(SNOW)
@@ -420,6 +426,8 @@ class SquadBoard:
         wolf = self.allies.get(LAPPLAND)
         if wolf and wolf.alive and isinstance(wolf.handler, WolfCombat):
             factor *= wolf.handler.move_multiplier(t)
+        if self.time_field:
+            factor *= 1 + self.time_field.deltas.get(key,0)
         snow = self.b.snow_motion
         if snow and key in snow.contacts:
             factor *= 1 + snow.contacts[key].layers * snow.snow_slow / ONE

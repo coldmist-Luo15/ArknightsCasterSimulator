@@ -21,6 +21,8 @@ from .volley_damage import _raw_f32
 
 
 class SquadLin:
+    external_recovery = True
+
     def __init__(self, board, actor):
         self.board, self.actor, self.card = board, actor, actor.card
         t, c = board.tables, actor.card

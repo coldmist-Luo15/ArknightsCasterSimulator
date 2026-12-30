@@ -14,6 +14,8 @@ from .volley_damage import _raw_f32
 
 
 class SquadEbenholz(EbenholzBattle):
+    external_recovery = True
+
     def __init__(self, board, actor):
         self.board, self.actor = board, actor
         self.closed = False

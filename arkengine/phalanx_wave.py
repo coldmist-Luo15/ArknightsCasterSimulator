@@ -297,7 +297,8 @@ class ResumedGroundWalk:
             return True
         goal = temporary_goal if temporary_goal is not None else self.goal
         if forced_position is not None:
-            self.position, self.velocity = forced_position, (0.,0.)
+            # UNBALANCE owns position while the MOVE cursor retains its steering velocity.
+            self.position = forced_position
         elif not paused:
             target=goal
             if navigation is not None:

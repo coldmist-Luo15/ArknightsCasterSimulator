@@ -245,6 +245,9 @@ class RangedOperatorBattle(SnapshotFrames):
                 fear=getattr(self,"squad_fear",None)
                 snow=getattr(self,"snow_motion",None)
                 motion=snow.motion(key,walk,frame) if snow else None
+                board=getattr(self,"shared_board",None)
+                if not motion and board and board.time_field:
+                    motion=board.time_field.motion(key,frame)
                 if not self.alive(key):
                     walk=None
                 elif motion or not fear or not fear.advance(key,frame,ratio if slowed else 0,paused or blocked,cap):

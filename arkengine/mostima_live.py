@@ -15,7 +15,7 @@ from .enemy_speed import move_attribute, movement_cap
 from .fixed import ONE, mul
 from .forced_motion import enemy_push_profile, start_push, step_push
 from .marcil_deploy import _birth
-from .mostima_aura import aura_profile, effective_period, set_period
+from .mostima_aura import aura_profile, effect_expiry, effective_period, set_period
 from .mystic_timing import fixed_wait_frames
 from .phalanx_wave import run_with_phalanx_waves
 from .skill_recovery import deploy_skill
@@ -240,7 +240,8 @@ def _simulate(tables,request,releases):
                     if k not in bodies:
                         bodies[k]=enemy_push_profile(tables,world.stats[k]["prefab"])
                     motion=start_push(tables,bodies[k],pos,(pos[0]-place["row"],pos[1]-place["col"]),force_level=force,
-                                      weight=world.stats[k]["mass_level"],frame=frame,previous=pushes.get(k))
+                                      weight=world.stats[k]["mass_level"],frame=frame,previous=pushes.get(k),
+                                      move_multiplier=world.scene.level["options"]["moveMultiplier"])
                     if motion:
                         pushes[k]=motion
                         logs.append(dict(kind="push",frame=frame,target=k))
@@ -250,7 +251,7 @@ def _simulate(tables,request,releases):
             if commit is not None:
                 gauge.state.points=cast["sp_after"]
                 mode=commit if slot==2 else cast["spell_frame"]
-                finish=commit+clock["end_frame"]
+                finish=effect_expiry(card,dt,mode,commit+clock["end_frame"])
                 recovery=commit+clock["first_unblocked_recovery_tick"]
                 pulses={commit+t for t in clock.get("channel_pulse_frames",())}
                 if slot!=1:
