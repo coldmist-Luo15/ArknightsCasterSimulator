@@ -32,10 +32,10 @@ def _command(scene, cp, source):
         return dict(command, target=_cell(scene, cp["position"]),
                     reach_offset=_offset(cp["reachOffset"], source + "/reachOffset"),
                     randomize_reach_offset=cp["randomizeReachOffset"], reach_distance=distance)
-    unused_target = (cp["position"] == {"row": 0, "col": 0}
-                     and cp["reachOffset"] == {"x": 0, "y": 0}
-                     and cp["randomizeReachOffset"] is False and cp["reachDistance"] == 0)
-    if unused_target:
+    # Wait and disappear operate at the current position. Shifted maps can
+    # carry a nonzero placeholder (e.g. CV-EX-8 column 1) in that field.
+    if (cp["reachOffset"] == {"x": 0, "y": 0}
+            and cp["randomizeReachOffset"] is False and cp["reachDistance"] == 0):
         if kind in {"WAIT_FOR_SECONDS", "WAIT_CURRENT_FRAGMENT_TIME", "WAIT_CURRENT_WAVE_TIME"}:
             return dict(command, seconds=seconds)
         if kind == "DISAPPEAR" and seconds == 0:

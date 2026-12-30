@@ -29,6 +29,27 @@ class RouteCompilerTest(unittest.TestCase):
         self.assertEqual(cmds[3]["source"], "/routes/0/checkpoints/3")
         self.assertEqual(json.loads(json.dumps(plan)), plan)
 
+    def test_shifted_wait_and_portal_still_count_ticks_at_the_current_position(self):
+        from arkengine.route_timing import checkpoint_sequence
+
+        tables = PinnedTables()
+        scene = load_opening_scene(stage_id="act28side_ex08", tables=tables)
+        raw = scene.level["routes"][0]["checkpoints"]
+        self.assertEqual([raw[i]["position"] for i in (1, 3, 4)], [dict(row=0, col=1)] * 3)
+        commands = compile_route(scene, 0, "enemy_1353_esabr_2")["commands"]
+        self.assertEqual([(commands[i]["kind"], commands[i].get("seconds")) for i in (1, 3, 4)],
+                         [("WAIT_FOR_SECONDS", 3), ("DISAPPEAR", None), ("WAIT_FOR_SECONDS", 1)])
+        site = dict(row=7, col=10)
+        travel = checkpoint_sequence(commands, 3, site, timestep=tables.fixed_timestep())
+        self.assertEqual([(e["offset"], e["disappeared"], e["position"])
+                          for e in travel["events"] if e["event"] == "checkpoint_begin"],
+                         [(0, True, site), (1, True, site), (32, False, dict(row=6, col=2))])
+        normalized = deepcopy(scene)
+        for cmd in normalized.level["routes"][0]["checkpoints"]:
+            if cmd["type"] in ("WAIT_FOR_SECONDS", "DISAPPEAR"):
+                cmd["position"] = dict(row=0, col=0)
+        self.assertEqual(compile_route(normalized, 0, "enemy_1353_esabr_2")["commands"], commands)
+
     def test_other_stage_and_random_origin(self):
         plan = compile_route(self.chapter, 0, "enemy_1006_shield")
         self.assertEqual(plan["base_move_speed"], 0.75)

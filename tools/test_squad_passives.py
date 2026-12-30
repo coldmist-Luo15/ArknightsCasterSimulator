@@ -34,16 +34,20 @@ class PassiveTests(unittest.TestCase):
                 self.assertFalse(any(e["kind"].endswith("_rejected") for e in events))
 
     def test_gallus_reduces_resistance_for_another_caster(self):
-        q = stage_request([passive("gallus", (7, 11, "DOWN")), passive("durin", (6, 9, "UP"))], 1390)
-        q["actions"][0]["when"]["start"] = 809
-        q["actions"][1]["when"]["start"] = 1140
+        q = stage_request([passive("gallus", (6, 9, "RIGHT")), passive("durin", (7, 11, "DOWN"))], 1165)
+        q["actions"][0]["when"]["start"] = 900
+        q["actions"][1]["when"]["start"] = 934
         for keep, expected in ((True, (7.5, 342.25)), (False, (10, 333))):
             with self.subTest(keep=keep):
                 if not keep:
-                    q["actions"].append(dict(frame=871, kind="withdraw", operator_id=GALLUS))
+                    q["actions"].append(dict(frame=962, kind="withdraw", operator_id=GALLUS))
                 r = run_caster_stage(load_tables("V079"), q)
+                self.assertEqual(
+                    [e["frame"] for e in r["events"] if e["kind"] == "gallus_mark" and e["target"] == "w0-f0-a3-n0"],
+                    [1006] if keep else [],
+                )
                 hits = [e for e in r["events"] if e["kind"] == "durin_hit" and e["target"] == "w0-f0-a3-n0"]
-                self.assertEqual([e["frame"] for e in hits], [1250, 1298])
+                self.assertEqual([e["frame"] for e in hits], [1094, 1143])
                 self.assertEqual(
                     {(round(e["effective_res_q32"] / ONE, 2), round(e["damage_q32"] / ONE, 2)) for e in hits},
                     {expected},
