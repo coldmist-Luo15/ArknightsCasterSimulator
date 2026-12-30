@@ -93,13 +93,25 @@ class TestDraft(unittest.TestCase):
         for opts in (
             dict(required=[AMIYA], pool=pool),
             dict(required=[MORPHEUS, "char_472_pasngr"]),
-            dict(slots=1, min_operators=2),
+            dict(slots=1, min_operators=2, pool=pool),
             dict(pool=[]),
             dict(pool=[dict(pool[0], row=100)]),
             dict(required=[IRIS], excluded=[IRIS]),
         ):
             with self.subTest(opts=opts), self.assertRaises(ValueError):
                 draft("main_00-04", **opts)
+
+    def test_zero_slot_card_counts_as_a_member(self):
+        from arkengine.caster_catalog import GALLUS
+
+        ids={MORPHEUS,GALLUS}
+        out=draft("main_00-04",pool=[dict(operator_id=MORPHEUS,skill=3,module="SOC-X"),
+                                     dict(operator_id=GALLUS,skill=None,module=None)],
+                  slots=1,required=sorted(ids),min_operators=2,max_operators=2,limit=1)
+        plan=out["plans"][0]
+        self.assertEqual({u["operator_id"] for u in plan["people"]},ids)
+        self.assertEqual(plan["slots"],1)
+        self.assertFalse(any(a["operator_id"]==GALLUS and a["kind"]=="skill" for a in plan["request"]["actions"]))
 
     def test_versions_have_separate_beams_and_accept_real_morpheus_allies(self):
         by_version = {

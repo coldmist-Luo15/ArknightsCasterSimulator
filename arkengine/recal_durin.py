@@ -41,7 +41,7 @@ class DurinCombat:
             period=self.timer.period(self.b.attack_speed(self.a))
             self.poll=self.timer.reschedule(f,self.poll,period)
         if not self.closed and f==self.poll:
-            targets=self.b.targets(self.a,self.cells)
+            targets=[] if hasattr(self.b,"stunned") and self.b.stunned(self.a) else self.b.targets(self.a,self.cells)
             if targets:
                 e=targets[0]
                 dx,dy=e.col-self.a.col,e.row-self.a.row
@@ -59,7 +59,7 @@ class DurinCombat:
                 self.poll+=3
         remaining=[]
         for e,pos,offset in self.shots:
-            if e.alive:
+            if e.alive and not e.cursor.hidden:
                 step=ordinary_trace_step(pos,(e.col+offset[0],e.row+offset[1],offset[2]),effective_dt=self.b.dt,round_position=True,speed=self.speed)
                 if step.reached:
                     self.b.arts(self.a,e,self.b.attack(self.a),kind="durin_hit")
@@ -71,12 +71,12 @@ class DurinCombat:
         if self.pending and self.pending[1]["release_frame"]==self.b.frame:
             e,clock=self.pending
             self.pending=None
-            if e.alive:
+            if e.alive and not e.cursor.hidden:
                 def note(rule):
                     if (e.id,rule) not in self.notes:
                         self.notes.add((e.id,rule))
                         self.b.log("rule_applied",rule=rule,target=e.id)
-                row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=0,airborne=e.airborne,receiver_mount_rule=note)
+                row=dict(prefab=e.prefab,row=e.row,col=e.col,tile_z=getattr(e,"tile_z",0),airborne=e.airborne,receiver_mount_rule=note)
                 origin,mount=stationary_cast_mounts(self.b.tables,self.a.uid,clock["clock"],self.a.place,row,self.face,caster_face_sign=self.sign)
                 self.shots.append((e,origin,(mount[0]-e.col,mount[1]-e.row,mount[2])))
 

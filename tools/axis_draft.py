@@ -303,6 +303,18 @@ def build_formations(board, tasks, banks, required, max_members, slots, beam, *,
         live = [p for p in choices.values() if p.ids[0] not in solos]
         pool = select_diverse(live, beam, lambda f: (f.ids, tuple(s.pick["skill"] for s, _, _ in f.members)))
         history.extend(p for p in pool if required <= set(p.ids))
+        if MORPHEUS in required:
+            # Keep a reference per Morpheus skill at this depth. The beam can otherwise
+            # drop all S1 candidates except solo when a new series of high-DPS cards is loaded.
+            represented = {morphs_skill(f) for f in pool if required <= set(f.ids)}
+            alternatives = {}
+            for form in live:
+                slot = morphs_skill(form)
+                if slot is None or slot in represented or not required <= set(form.ids):
+                    continue
+                if slot not in alternatives or alternatives[slot].score < form.score:
+                    alternatives[slot] = form
+            history.extend(alternatives.values())
         if anchors:
             seen = {p.key for p in pool}
             for key in anchors:
@@ -733,7 +745,8 @@ def draft(
         )
     selection, reserve = [], []
     for subset, mandatory in formation_groups(sid, banks, required):
-        if len(mandatory) > min(max_operators, slots):
+        needed = sum(min(bank[0].site.slots for bank in subset if bank[0].uid==uid) for uid in mandatory)
+        if len(mandatory) > max_operators or needed > slots:
             continue
         opening = []
         forms = build_formations(board, tasks, subset, mandatory, max_operators, slots, beam, opening=opening)

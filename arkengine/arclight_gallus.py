@@ -26,6 +26,8 @@ class ArclightGallus(GallusWeapon):
         self.battle.log(kind, operator_id=GALLUS, **fields)
 
     def choose_target(self, frame, mode):
+        if hasattr(self.battle,"stunned") and self.battle.stunned(self.actor):
+            return None
         rows = self.battle.targets(self.actor, self.cells)
         if not rows:
             return None
@@ -39,7 +41,7 @@ class ArclightGallus(GallusWeapon):
     def flight_target(self, key, frame, born):
         target = self.battle.live.get(key)
         if target and not target.cursor.hidden:
-            return dict(row=target.row, col=target.col, tile_z=0)
+            return dict(row=target.row, col=target.col, tile_z=getattr(target,"tile_z",0))
 
     def release_target(self, key, frame):
         row = self.flight_target(key, frame, frame)

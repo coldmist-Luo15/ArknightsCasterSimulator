@@ -3,12 +3,15 @@
 from collections.abc import Mapping
 from math import floor
 
+from .arclight_gallus import ArclightGallus
 from .area_caster_skills import APHRIS
 from .attack_range import cached_box_contact
+from .caster_catalog import GALLUS
 from .caster_drone_chain_mystic import GG, LAPPLAND
 from .elemental_casters import NYMPH
 from .fixed import ONE, mul
 from .recal_aphris import AphrisCombat
+from .recal_durin import DurinCombat
 from .recal_goldenglow import GoldenglowCombat
 from .recal_lappland import LapplandCombat
 from .recal_logos import LOGOS, LogosCombat
@@ -16,7 +19,11 @@ from .recal_nymph import NymphCombat
 from .recal_wolves import WolfCombat
 from .volley_damage import _raw_f32
 
+DURIN = "char_501_durin"
+
 HANDLERS = {
+    (DURIN, None): DurinCombat,
+    (GALLUS, None): ArclightGallus,
     **{(NYMPH, n): NymphCombat for n in (1, 2, 3)},
     (LAPPLAND, 1): LapplandCombat,
     (LAPPLAND, 2): LapplandCombat,
@@ -66,6 +73,10 @@ class Target:
     @property
     def silence(self):
         return self.b.states[self.id].silence
+
+    @property
+    def hp_locked(self):
+        return self.b.invincible(self.id, self.b.frame)
 
     def attr(self, name):
         return self.b.world.scene.enemies[self.key]["attributes"][name]["m_value"]
@@ -166,6 +177,12 @@ class SquadBoard:
         self.allies = {uid: Ally(self, uid, card) for uid, card in battle.world.cards.items()}
         self.relays = set()
         self.live = LiveTargets(self)
+        if GALLUS in self.allies:
+            from .caster_prefabs import caster_prefab_evidence
+            from .gallus_stage import card_buffs
+
+            ev = caster_prefab_evidence(self.tables, GALLUS, None)
+            self.log("gallus_card_buffs", operator_id=GALLUS, buffs=card_buffs(ev, True))
 
     @property
     def frame(self):
@@ -293,6 +310,28 @@ class SquadBoard:
         )
         return True
 
+    @staticmethod
+    def has_projectiles(handler):
+        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel"))
+
+    def step_projectiles(self):
+        for handler in self.detached[:]:
+            if isinstance(handler, GoldenglowCombat):
+                handler.coroutines()
+            else:
+                handler.objects()
+            if not self.has_projectiles(handler):
+                self.detached.remove(handler)
+
+    def incoming_damage(self, frame, uid, source, loss, damage_type):
+        a = self.allies.get(uid)
+        if uid == DURIN and a and a.alive and a.handler and a.handler.evades(damage_type):
+            self.log(
+                "durin_evade", operator_id=uid, source=source, damage_type=damage_type, prevented_q32=loss
+            )
+            return 0
+        return loss
+
     def before_incoming(self):
         a = self.allies.get(LOGOS)
         if a and a.alive and a.handler:
@@ -406,7 +445,8 @@ class SquadActor:
 
     @property
     def sp(self):
-        return self.actor.handler.gauge.state
+        gauge = getattr(self.actor.handler, "gauge", None)
+        return gauge.state if gauge is not None else None
 
     @property
     def recover(self):
@@ -426,15 +466,9 @@ class SquadActor:
     def leave(self):
         if self.generation is not None:
             self.actor.handler.close()
-            if self.actor.uid == LAPPLAND and (
-                self.actor.handler.flights or self.actor.handler.normal_funnel
-            ):
-                self.arena.detached.append(self.actor.handler)
             if self.actor.uid == LOGOS:
                 self.arena.b.world.receiver.resistances[LOGOS] = self.arena.base_res[LOGOS]
-                if self.actor.handler.shots:
-                    self.arena.detached.append(self.actor.handler)
-            if self.actor.uid in (GG, NYMPH) and (self.actor.handler.shots or self.actor.handler.blasts):
+            if self.arena.has_projectiles(self.actor.handler):
                 self.arena.detached.append(self.actor.handler)
             self.sync()
             self.generation = None

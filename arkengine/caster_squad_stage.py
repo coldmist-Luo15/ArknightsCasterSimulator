@@ -53,6 +53,8 @@ class CompanionCasters:
     def external_sp_gauge(self, frame, uid):
         actor = self.actors.get(uid)
         if actor and actor.generation is not None:
+            if actor.sp is None:
+                return None
             return actor.sp, frame != actor.generation and frame < actor.recover
         return super().external_sp_gauge(frame, uid)
 
@@ -108,7 +110,7 @@ class CompanionCasters:
                 trace.record(frame, uid, "skill", uid, "sp_ready_since")
             actor.button(frame, action)
             if observing:
-                trace.observe(uid, frame, actor.sp.points >= actor.sp.cost)
+                trace.observe(uid, frame, actor.sp is not None and actor.sp.points >= actor.sp.cost)
         elif action.get("kind") == "withdraw":
             if uid == self.uid:
                 self.withdraw(frame)
@@ -201,7 +203,7 @@ class CompanionCasters:
                 continue
             trace = stage_readiness.get()
             if trace and uid != self.uid and uid in trace.skills:
-                trace.observe(uid, frame, actor.sp.points >= actor.sp.cost)
+                trace.observe(uid, frame, actor.sp is not None and actor.sp.points >= actor.sp.cost)
         for action in self.before_coroutines:
             self.player_action(frame, action)
         self.bolts(frame)
@@ -209,13 +211,7 @@ class CompanionCasters:
             for actor in self.actors.values():
                 if isinstance(actor, SquadActor):
                     actor.coroutines()
-            for h in self.shared_board.detached[:]:
-                if hasattr(h, "units") and hasattr(h, "blasts"):
-                    h.coroutines()
-                else:
-                    h.objects()
-                if not any(getattr(h,k,None) for k in ("shots","blasts","flights","normal_funnel")):
-                    self.shared_board.detached.remove(h)
+            self.shared_board.step_projectiles()
 
     def before_incoming(self, frame):
         super().before_incoming(frame)

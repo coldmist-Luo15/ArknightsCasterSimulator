@@ -143,7 +143,7 @@ class RangedStageTargets(MovingTargets):
             logs.append(dict(kind=reason,frame=frame,operator_id=self.operator))
 
     def receive(self,frame,states,logs,*,res_bonus=0,field_scale=None,before_fire=None,interrupt_delay=None,hit_label=None,
-                owner_damage=None,taunt=None,summon_damage=None):
+                owner_damage=None,taunt=None,summon_damage=None,incoming_damage=None):
         incoming=self.incoming
         if not incoming:
             return
@@ -163,6 +163,8 @@ class RangedStageTargets(MovingTargets):
             if incoming.blacksteel and holder in incoming.blacksteel.vents:
                 incoming.blacksteel.credit(frame, holder, source, loss, kind)
                 continue
+            if incoming_damage is not None:
+                loss=incoming_damage(frame,holder,source,loss,details.get("damage_type"))
             if holder!=self.operator:
                 applied = summon_damage(frame,holder,source,loss,details.get("damage_type")) if summon_damage else None
                 if applied is not None:

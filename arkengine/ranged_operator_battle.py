@@ -55,7 +55,7 @@ class RangedOperatorBattle(SnapshotFrames):
         self.panel=self.card["panel_attributes"]
         self.ev=caster_prefab_evidence(tables,self.uid,self.slot,skill_level=self.card["skill_level"],
             module_id=self.card["module"],module_level=self.card["module_level"])
-        self.bb={b["key"]:b["value"] for b in self.card["skill_row"]["blackboard"]}
+        self.bb={b["key"]:b["value"] for b in (self.card["skill_row"] or {}).get("blackboard",())}
         self.rng=tables.combat_random(request.get("battle_random_seed",0))
         self.states={k:EnemyElements.from_scene_enemy(tables,dict(v,hp_q32=_raw_f32(v["hp"]))) for k,v in self.world.stats.items()}
         self.radii={k:tables.enemy_circle(v["prefab"]) for k,v in self.world.stats.items()}
@@ -122,7 +122,7 @@ class RangedOperatorBattle(SnapshotFrames):
         self.world.present=True
         self.world.deployment_frame=frame
         self.world.hp=_raw_f32(self.panel["maxHp"])
-        self.sp=deploy_skill(self.tables,self.card,frame)[0].state
+        self.sp=deploy_skill(self.tables,self.card,frame)[0].state if self.card["skill_row"] else None
         self.cells=self.area("base_range")
         self.skill_cells=self.area("skill_range")
         self.next_attack=frame+_birth(self.tables,self.card,self.ev,self.view)["born_exit_update"]+1
@@ -337,6 +337,8 @@ class RangedOperatorBattle(SnapshotFrames):
             self.log("deployment_protected",frame,holder=uid,source=key)
             return
         loss=packet.damage_raw
+        if getattr(self,"shared_board",None):
+            loss=self.shared_board.incoming_damage(frame,uid,key,loss,"MAGICAL" if magical else "PHYSICAL")
         if unit.get("summoner") and hasattr(self, "summon_damage"):
             loss, hp = self.summon_damage(frame,uid,key,loss,"MAGICAL" if magical else "PHYSICAL")
             self.log(kind,frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=hp)
@@ -347,7 +349,7 @@ class RangedOperatorBattle(SnapshotFrames):
                 loss=applied
             unit["hp"]=w.hp
         else:
-            unit["hp"]=packet.hp_after_raw
+            unit["hp"]=packet.hp_after_raw if loss==packet.damage_raw else max(0,unit["hp"]-loss)
         self.log(kind,frame,source=key,holder=uid,damage_q32=loss,holder_hp_q32=unit["hp"])
         if w.incoming and uid in w.incoming.units:
             w.incoming.units[uid]["hp"]=unit["hp"]
@@ -516,6 +518,7 @@ class RangedOperatorBattle(SnapshotFrames):
                 self.blacksteel.objects(frame)
             w.receive(frame,self.states,self.events,owner_damage=self.receive,taunt=getattr(self,"taunts",None),
                       field_scale=shared_board.projectile_scale if shared_board else None,
+                      incoming_damage=shared_board.incoming_damage if shared_board else None,
                       summon_damage=getattr(self,"summon_damage",None))
             if w.incoming:
                 for uid,unit in tuple(self.units.items()):
