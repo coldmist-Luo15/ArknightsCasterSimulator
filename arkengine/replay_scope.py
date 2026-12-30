@@ -10,7 +10,7 @@ from .skill_recovery import LIN_DRAW_OPTIONS
 SUPPORT_RULES = {"ally_uses_stage_receivers_and_supplied_combat_events",
                  "ally_receives_shield_and_damage_without_own_attack_schedule"}
 SUPPLIED_EVENTS = {"ally_arts_impact", "ally_physical_impact", "ally_element_buildup"}
-SCENARIO_INPUTS = ("ally_arts_hits", "ally_physical_hits", "element_hits", "ally_heals", "ally_skill_starts",
+SCENARIO_INPUTS = ("marcil_entry_mana", "ally_arts_hits", "ally_physical_hits", "element_hits", "ally_heals", "ally_skill_starts",
                    "enemy_receiver_buffs", "buildup_before_attacks", "enemy_target_flags", "enemy_status_resistance",
                    "enemy_invisible", "tile_build_events", "incoming_hits", "eyja_deployment_seed", *LIN_DRAW_OPTIONS)
 DEPLOY = {"deploy", "deployed", "deployment", "ally_deployed"}

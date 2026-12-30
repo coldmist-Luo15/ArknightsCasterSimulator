@@ -20,6 +20,7 @@ from arkengine.recal_scene import H5_STAGES, ORIGINAL_H5
 from tools.axis_document import coord as position
 
 from .axis_capabilities import ADVICE, MODERN, RECAL, SOLO, available, compatible
+from .axis_chant import MARCIL, live_windows
 from .axis_motion import incoming_windows, refine
 from .axis_openers import diversify_opening, first_cluster, first_exposure, safer_leads
 from .axis_routes import passage, threats
@@ -451,7 +452,10 @@ def materialize(base, form, tasks, *, strategy="cycle"):
         actions.append(action)
         previous = s.uid
         manual = strategy != "coverage" and not (strategy == "gates" and people)
-        intents = skill_windows(s, at, tasks, strategy=strategy) if manual else []
+        if manual and s.uid == MARCIL and s.pick["skill"] in (2, 3) and base["stage_id"] not in H5_STAGES:
+            intents = live_windows(s, at, tasks, early=strategy == "early")
+        else:
+            intents = skill_windows(s, at, tasks, strategy=strategy) if manual else []
         for intent in intents:
             actions.append(intent.pop("action"))
         due = tasks[opening[0]].due if opening else at

@@ -121,6 +121,11 @@ def first_charge(station, *, returning=False):
     from arkengine.caster_drone_chain_mystic import LAPPLAND
     from arkengine.elemental_casters import _board
 
+    from .axis_chant import MARCIL, chant_entry
+    if station.uid == MARCIL:
+        # On the field mana is not a conventional 80-SP bar. Eligibility is checked again at input time.
+        born, _ = chant_entry(tuple(sorted(station.pick.items())), 1, station.site.direction)
+        return born - 1
     entry = station.uid == EYJA or station.uid == PURGATORY and not returning
     bonus = _entry_bonus(tuple(sorted(station.pick.items()))) if entry else 0
     if station.uid == LAPPLAND:
@@ -260,7 +265,7 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
         chosen = defend_gates(opportunities, cells, ready, duration, cycle)
     else:
         # 阵法术师不开技没有普攻，单人队优先接住首个可以接触的敌人。
-        first = strategy == "early" or station.site.card.get("branch") == "phalanx"
+        first = strategy == "early" or station.site.card.get("branch") == "phalanx" or (profile == (MARCIL, 1) and strategy != "reserve")
         chosen = select_windows(opportunities, duration, cycle, force_first=first)
     result = []
     for at, target, p in chosen:
@@ -294,6 +299,18 @@ def skill_windows(station, frame, tasks, *, strategy="cycle"):
             result[-1]["timing_note"] = (
                 f"预计 F{at}，等 {target.name} {target.key} 在 {coord(*p)} 且技力够，连续两帧确认后开。"
             )
+        if profile == (MARCIL, 1):
+            # The effect spends only on output. Begin chanting before the first contact.
+            from .axis_chant import chant_entry, first_spell
+            loadout = tuple(sorted(station.pick.items()))
+            born, mana = chant_entry(loadout, frame, station.site.direction)
+            spell = first_spell(loadout, station.site.direction, mana)
+            if spell is not None:
+                start = max(born, at - spell - 1)
+                result[-1].update(at_est=start, effect_est=start + spell, mana_est=mana,
+                    timing_note=f"预计 F{at} 首次接敌，F{start} 起魔力足够即吟唱，后续按实际攻击或治疗耗魔。")
+                result[-1]["action"].update(frame=start, when=dict(start=start, delay=0,
+                    all=[dict(type="sp_ready", actor=station.uid)]))
         if volley:
             # 仆役可能已经拦住或击杀原定的进格目标。此技不要求目标存活。
             signal = result[-1]["action"]["when"]

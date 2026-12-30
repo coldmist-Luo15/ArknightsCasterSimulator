@@ -717,8 +717,12 @@ def _swap(q, board, focus, trace, shapes, paths):
 
 
 def proposals(q, board, focus, trace, row, shapes, paths, journey, vacancies):
+    from .axis_chant import upgrade_options
     from .axis_relief import relief
     from .axis_retarget import retarget
+
+    if not board.shared:
+        yield from upgrade_options(q, focus)
 
     yield from retarget(q, board, focus, trace, row, shapes, paths, vacancies)
     yield from relief(q, board, focus, trace, shapes, journey, vacancies)

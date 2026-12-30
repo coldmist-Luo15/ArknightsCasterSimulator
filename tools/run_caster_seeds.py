@@ -73,8 +73,10 @@ def stage_input_receipts(request, result, watches):
         if event.get("frame") in watched_frames:
             events[event["frame"]].append(event)
     accepted = {"deploy": {"deployed", "deploy", "deployment", "ally_deployed"}, "withdraw": {"withdraw"},
+                "chant_stop": {"additional_chant_stopped"},
                 "skill": {"skill_pressed", "morphs_skill_start", "volcano_cast"}}
     rejected = {"deploy": {"deploy_rejected"}, "withdraw": {"withdraw_rejected"},
+                "chant_stop": {"chant_stop_rejected"},
                 "skill": {"skill_button_rejected", "skill_input_rejected", "skill_rejected"}}
     through = result.get("through_frame")
 

@@ -29,6 +29,8 @@ SIGNALS = {
     "deploy_reserve": ("此刻可部署且扣费后余费 ≥", "actor cell value"),
     "deploy_rejected": ("本帧部署被拒", "actor"),
     "sp_ready": ("技力达到开技值", "actor"),
+    "additional_chant": ("玛露西尔可停止追加吟唱", "actor"),
+    "familiar_upgrade_ready": ("玛露西尔首个使魔在场且余魔足够升级", "actor"),
     "not_stunned": ("在场且未眩晕", "actor"),
     "summon_at": ("该格有指定召唤物", "actor cell"),
     "enemy_spawn": ("指定敌人出现", "target"),
@@ -79,8 +81,8 @@ def validate_when(action, *, actors=None, devices=(), grid=None, ordinary=False)
         raise ValueError("条件操作仅支持常规玩家输入阶段 after_tick")
     if ordinary and delay == 0 and kind == "deploy":
         raise ValueError("普通图部署在帧初结算，观察后至少延迟 1 帧才能部署")
-    if kind == "chant_stop" and (ordinary or action.get("operator_id") != "char_4141_marcil"):
-        raise ValueError("停止吟唱只适用于同场执行器中的玛露西尔")
+    if kind == "chant_stop" and action.get("operator_id") != "char_4141_marcil":
+        raise ValueError("停止吟唱只适用于玛露西尔")
     if ("all" in rule) == ("any" in rule):
         raise ValueError("每条操作须选一种组合方式（全部或任一）")
     tests = rule.get("all", rule.get("any"))
@@ -94,6 +96,9 @@ def validate_when(action, *, actors=None, devices=(), grid=None, ordinary=False)
             raise ValueError("主动撤退或部署被拒在玩家输入后可见，请至少延迟 1 帧")
         if signal == "enemy_in_base_range" and kind != "skill":
             raise ValueError("以开技者基础射程观察目标仅适用于开技")
+        if signal in ("additional_chant", "familiar_upgrade_ready") and (
+                not ordinary or test.get("actor") != "char_4141_marcil"):
+            raise ValueError("该状态需要普通图中的玛露西尔")
         if not ordinary and signal == "not_stunned":
             raise ValueError("在场且未眩晕需要普通图的眩晕计时")
         if ordinary and signal in ("deploy_rejected", "carp_exposed"):
@@ -386,6 +391,11 @@ class ActionTimeline:
                     if (tile.get("row"), tile.get("col")) == pos:
                         return True
             return False
+        if signal in ("additional_chant", "familiar_upgrade_ready"):
+            board = getattr(b, "shared_board", None)
+            ally = board and board.allies.get(uid)
+            handler = ally and ally.handler
+            return bool(handler and not b.stunned(uid, frame) and getattr(handler, signal, False))
         if signal == "sp_ready":
             if self.ordinary:
                 state = b.external_sp_gauge(frame, uid)

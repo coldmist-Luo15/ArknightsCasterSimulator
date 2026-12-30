@@ -187,7 +187,8 @@ def _run_caster_stage(tables,request):
     # A fixed single-caster report can include specialist-only fields, e.g. blessing_available.
     conditional = any(isinstance(a.get("when"), dict) for a in actions)
     fixed_solo = (len(request["squad"]) == 1 and actions and
-                  all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit") for a in actions))
+                  all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit",
+                                                "char_4141_marcil") for a in actions))
     if mode in (None, "caster_combat") and (
             conditional or
             mode == "caster_combat" and all("operator_id" in a for a in actions)

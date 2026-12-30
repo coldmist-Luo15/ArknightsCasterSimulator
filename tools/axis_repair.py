@@ -2,7 +2,9 @@
 
 from copy import deepcopy
 
-from .axis_chant import MARCIL, chant_window
+from arkengine.recal_scene import H5_STAGES
+
+from .axis_chant import MARCIL, chant_window, live_windows
 from .axis_compare import complete_context, settled
 from .axis_search import full_series, simplify
 from .axis_search_log import DIRECTIONS
@@ -85,12 +87,13 @@ def _chant(q, context, evidence):
     until = min(t[2] for t in evidence)
     options = []
     for bank in context["banks"]:
-        if bank[0].uid != MARCIL or bank[0].pick not in q["squad"]:
+        if bank[0].uid != MARCIL or bank[0].pick["skill"] != 3 or bank[0].pick not in q["squad"]:
             continue
         for station in bank:
             if station.site.at != (a["row"], a["col"]):
                 continue
-            match = chant_window(station, deploy, context["tasks"], until=until)
+            window = chant_window if q["stage_id"] in H5_STAGES else live_windows
+            match = window(station, deploy, context["tasks"], until=until)
             if not match:
                 continue
             plan = match[0]
@@ -98,7 +101,7 @@ def _chant(q, context, evidence):
             direction = station.site.direction
             changed["actions"][index]["direction"] = direction
             actions = [v for v in changed["actions"] if v not in old]
-            changed["actions"] = sorted([*actions, plan["action"]], key=lambda v: v["frame"])
+            changed["actions"] = sorted([*actions, *(row["action"] for row in match)], key=lambda v: v["frame"])
             text = (
                 f"玛露西尔原格朝{DIRECTIONS[direction]}，按上局 F{until} 离场前完成最后一爆倒排。"
                 + plan["timing_note"]

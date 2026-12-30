@@ -210,6 +210,9 @@ def prepare_channel(tables,request,*,operator,skill,module=None,stage_id=None,di
         range_options = {"relays": [], "allied_turns": [], "area": "sampling_aura", "skill_active": False}
     if live_deployment and card["skill_id"] == "skchr_necras_1" and range_options is None:
         range_options = {"area": "summon_tiles"}
+    if live_deployment and card["skill_id"] == "skchr_marcil_2" and range_options is None:
+        # Each deployment starts before the second summon. SquadMarcille reads the live upgrade.
+        range_options = {"upgraded": False}
     geometry=skill_range_cells(tables,card,dict(placement=deploy,rows=len(grid),cols=len(grid[0]),**(range_options or {})))
     return ChannelStage(tables=tables,request=request,card=card,config=config,deploy=deploy,button=button,
                         opening=opening,scene=scene,placement_event=placement,geometry=geometry,evidence=evidence,automatic_opening=auto_opening)

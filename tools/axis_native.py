@@ -362,7 +362,7 @@ class NativeMap:
                     same_kind = [x for _, x in batch if x.get("kind", "deploy") == kind]
                     fallback_owner = uid if len(same_kind) == 1 else None
                     relevant = [e for e in rows if (e.get("operator_id") or e.get("source") or fallback_owner) == uid]
-                    if kind == "skill":
+                    if kind in ("skill", "chant_stop"):
                         if rec["status"] == "accepted":
                             out[i] = "已执行"
                             continue
@@ -370,7 +370,7 @@ class NativeMap:
                             why = rec["status"].split(":", 1)[1]
                             out[i] = "拒绝 · " + REASONS.get(why, why)
                             continue
-                        if (sum(x.get("operator_id") == uid for x in same_kind) > 1
+                        if (kind == "chant_stop" or sum(x.get("operator_id") == uid for x in same_kind) > 1
                                 or any(e.get("trigger") == "MANUAL" for e in relevant)):
                             out[i] = "未确认"
                             continue

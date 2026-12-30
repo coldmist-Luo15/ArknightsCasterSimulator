@@ -12,7 +12,7 @@ from .iris_haze_stage import Haze, Iris
 from .purgatory_amiya_stage import Amiya, Purgatory
 from .ranged_operator_battle import RangedOperatorBattle
 from .volley_damage import _raw_f32
-from .squad_runtime import APHRIS, HANDLERS, SquadActor, SquadBoard
+from .squad_runtime import APHRIS, HANDLERS, MARCIL, SquadActor, SquadBoard
 
 
 ACTORS = {IRIS: Iris, HAZE: Haze, PURGATORY: Purgatory, AMIYA: Amiya, EYJA: SquadEyja,
@@ -55,7 +55,7 @@ class CompanionCasters:
         if actor and actor.generation is not None:
             if actor.sp is None:
                 return None
-            return actor.sp, frame != actor.generation and frame < actor.recover
+            return actor.sp, (uid == MARCIL or frame != actor.generation) and frame < actor.recover
         return super().external_sp_gauge(frame, uid)
 
     def owns_sp_gauge(self, uid):
@@ -87,7 +87,7 @@ class CompanionCasters:
             if (action["operator_id"] in self.actors and action.get("kind") == "withdraw"
                     and phase in ("input", "before_coroutines")):
                 self.before_coroutines.append(action)
-            elif action["operator_id"] not in self.actors or action.get("kind") != "skill" or phase not in ("input", "before_coroutines"):
+            elif action["operator_id"] not in self.actors or action.get("kind") not in ("skill", "chant_stop") or phase not in ("input", "before_coroutines"):
                 remaining.append(action)
             elif phase == "input":
                 self.player_action(frame, action)
@@ -102,6 +102,12 @@ class CompanionCasters:
         actor = self.actors[uid]
         if uid == APHRIS and action.get("kind") in ("relay_deploy", "relay_withdraw"):
             actor.relay(action)
+            return
+        if action.get("kind") == "chant_stop" and uid == MARCIL:
+            if actor.generation is None or not actor.actor.handler.additional_chant or self.stunned(uid, frame):
+                self.log("chant_stop_rejected", frame, operator_id=uid, reason="repress_unavailable")
+            else:
+                actor.button(frame, action)
             return
         if actor.generation is None or self.reject_stunned(frame,action):
             return

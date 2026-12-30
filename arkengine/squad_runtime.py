@@ -21,6 +21,7 @@ from .squad_ebenholz import EBENHOLZ, SquadEbenholz
 from .squad_ifrit import IFRIT, IfritEffects, SquadIfrit
 from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
+from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
@@ -28,6 +29,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(MARCIL, n): SquadMarcille for n in (1, 2, 3)},
     **{(IFRIT, n): SquadIfrit for n in (2, 3)},
     **{(MANTRA, n): SquadMantra for n in (2, 3)},
     **{(SNOW, n): SquadSnow for n in (1, 2, 3)},
@@ -181,6 +183,7 @@ class SquadBoard:
         self.rng = battle.rng
         self.rows, self.cols = battle.scene["rows"], battle.scene["cols"]
         self.detached = []
+        self.mana_history = []
         self.tiles = battle.world.tiles
         self.logos = self
         self.mantra = None
@@ -580,7 +583,7 @@ class SquadActor:
         self.sync()
 
     def button(self, frame, action):
-        if self.actor.uid in (SNOW, IFRIT):
+        if self.actor.uid in (SNOW, IFRIT, MARCIL):
             self.actor.handler.press(action.get("phase", "after_tick"))
         else:
             self.actor.handler.press()
