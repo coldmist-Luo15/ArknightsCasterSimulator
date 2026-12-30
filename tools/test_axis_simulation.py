@@ -212,8 +212,16 @@ class TimelineTests(unittest.TestCase):
         d["actions"][-1]["when"]=dict(all=[dict(type="dp",value=5)])
         observed,=run_caster_stage(native_tables(d),d)["axis_decisions"]
         self.assertEqual((observed["observed"],observed["frame"]),(492,493))
-        # 艾雅法拉已有逐帧输入，仍用走专项入口的林覆盖旧请求的拒绝分支。
+        # 林 S1 的普通图应收到条件按键，显式选择的专项取证仍不带时钟。
         d=read_document(ROOT/"examples/1-9-lin-s1-x.json")
+        d["actions"][-1]["when"]=dict(all=[dict(type="dp",value=5)])
+        result=run_caster_stage(native_tables(d),d)
+        rec,=result["axis_decisions"]
+        self.assertEqual((rec["observed"],rec["frame"]),(540,541))
+        self.assertEqual([(e["kind"],e["frame"]) for e in result["events"]
+                          if e["kind"] in ("skill_pressed","skill_commit")],
+                         [("skill_pressed",541),("skill_commit",551)])
+        d=read_document(ROOT/"examples/S3-6-aphris-s2.json")
         d["actions"][-1]["when"]=dict(all=[dict(type="dp",value=5)])
         with self.assertRaisesRegex(ValueError,"专项执行器"):
             run_caster_stage(native_tables(d),d)

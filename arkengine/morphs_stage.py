@@ -253,7 +253,8 @@ class MorpheusBattle(RangedOperatorBattle):
 
     def button(self, frame, action):
         if self.cast or self.sp.points < self.sp.cost:
-            self.log("skill_rejected", frame, operator_id=self.uid, skill=self.slot, sp=self.sp.points)
+            self.log("skill_rejected", frame, operator_id=self.uid, skill=self.slot, sp=self.sp.points,
+                     reason="skill_active" if self.cast else "insufficient_sp")
             return
         phase = action.get("phase", "after_tick")
         cast = resolve_cast_start(self.tables, self.ev, frame=frame, phase=phase, facing=self.view,

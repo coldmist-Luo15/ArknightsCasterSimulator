@@ -161,6 +161,7 @@ class ActionTimeline:
         self.ordinary = ordinary
         self.decisions = {}
         self.slots = defaultdict(list)
+        self.reserved_buttons = {}
         self.waiting = {True: [], False: []}
         self.streak = Counter()
         self.dead = {}
@@ -378,6 +379,20 @@ class ActionTimeline:
         return (field.place_operator(probe,allow_overlap=overlap(probe) is not None) is None
                 and field.dp >= max(reserves))
 
+    def _can_request_skill(self, b, frame, uid, delay):
+        """Do not spend the same ready state twice before a pending cast consumes SP."""
+        due = frame + delay
+        if self.reserved_buttons.get(uid, -1) >= frame:
+            return False
+        if any(a.get("kind") == "skill" and a.get("operator_id") == uid
+               for _, a in self.slots.get(due, ())):
+            return False
+        if self.ordinary:
+            gauge = b.external_sp_gauge(frame, uid)
+            if gauge and gauge[1]:
+                return False
+        return True
+
     def observe(self, b, frame, *, before_input):
         # 零延迟读本帧输入前状态。其余条件等本帧全部按键结束后再看，最早排在下一帧。
         pending = self.waiting[before_input]
@@ -399,12 +414,19 @@ class ActionTimeline:
             matched = len(hit) == len(tests) or (bool(hit) and "any" in rule)
             if matched and self.ordinary and action.get("kind", "deploy") == "deploy":
                 matched = self._has_room_for_placement(b, frame, action, rule)
+            uid = action.get("operator_id")
+            ready_button = (action.get("kind") == "skill" and any(
+                t["type"] == "sp_ready" and t["actor"] == uid for t in rule.get("all", ())))
+            if matched and ready_button:
+                matched = self._can_request_skill(b, frame, uid, rule.get("delay", 1))
             stable = rule.get("stable_frames", 1)
             if stable > 1:
                 self.streak[i] = self.streak[i] + 1 if matched else 0
                 matched = self.streak[i] >= stable
             if matched:
                 when = frame + rule.get("delay", 1)
+                if ready_button:
+                    self.reserved_buttons[uid] = when
                 rec.update(status="triggered", observed=frame, matched=hit, frame=when)
                 if stable > 1:
                     rec["stable_since"] = frame - stable + 1

@@ -85,10 +85,16 @@ def stage_input_receipts(request, result, watches):
         if through is not None and frame > through:
             return dict(record, status="not_reached")
         same_kind = [a for a in actions[frame] if a.get("kind", "deploy") == kind]
-        if uid is None or sum(a.get("operator_id") == uid for a in same_kind) != 1:
+        if uid is None:
             return record
+        rows = events[frame]
+        if sum(a.get("operator_id") == uid for a in same_kind) != 1:
+            if kind != "skill":
+                return record
+            ordinal = sum(a.get("kind") == kind and a.get("operator_id") == uid for a in actions[frame][:order])
+            rows = [e for e in rows if e.get("button_ordinal") == ordinal]
         statuses = set()
-        for e in events[frame]:
+        for e in rows:
             owner = e.get("operator_id") or e.get("source")
             if owner is None and len(same_kind) == 1:
                 owner = result.get("operator_id")

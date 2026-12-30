@@ -575,7 +575,16 @@ class RangedOperatorBattle(SnapshotFrames):
                 if a.get("kind")=="skill" or a.get("phase")!="before_coroutines":
                     if observe_sp and a.get("kind") == "skill" and a["operator_id"] == self.uid:
                         trace.record(frame, self.uid, "skill", self.uid, "sp_ready_since")
+                    start = len(self.events)
                     self.player_action(frame,a)
+                    if a.get("kind") == "skill":
+                        same = [s for s in self.orders.orders[frame] if s.get("kind")=="skill"
+                                and s.get("operator_id")==a["operator_id"]]
+                        if len(same)>1:
+                            ordinal = next((i for i,s in enumerate(same) if s is a), None)
+                            if ordinal is not None:
+                                for event in self.events[start:]:
+                                    event["button_ordinal"] = ordinal
                     if observe_sp:
                         trace.observe(self.uid, frame, w.present and self.sp is not None and self.sp.points >= self.sp.cost)
             if self.timeline:
