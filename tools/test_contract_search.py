@@ -62,6 +62,43 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(sorted(x["score"] for x in self.plan["candidates"]), [825, 825, 830, 835])
         self.assertEqual(len(self.requests), 5)
 
+    def test_joint_runes_recheck_paths_mutual_exclusion_and_pack_bonus(self):
+        additions = ("enemy_magical_reduction_1", "enemy_magical_reduction_2", "gx_lyengs_2")
+        before = fingerprint(self.arc)
+        cases = neighbors(self.arc, combine=additions, exchanges=True)
+        self.assertEqual(len(cases), 584)
+        self.assertEqual(len({tuple(row["ids"]) for row in cases}), len(cases))
+        self.assertEqual({len(row["additions"]) for row in cases}, {2, 3})
+        self.assertEqual({len(row["removed"]) for row in cases}, {0, 1, 2})
+        self.assertEqual(max(row["score"] for row in cases), 860)
+        self.assertTrue(any(row["bonus_delta"] < 0 for row in cases))
+        rules = rules_for(self.arc)
+        for row in cases:
+            self.assertLessEqual(set(row["additions"]), set(additions))
+            self.assertEqual(set(row["ids"]) - set(self.arc["crisis_rune_ids"]), set(row["additions"]))
+            self.assertEqual(set(self.arc["crisis_rune_ids"]) - set(row["ids"]), set(row["removed"]))
+            _, actual = rules.selection(change_selection(self.arc, row["ids"]))
+            self.assertGreater(row["gain"], 0)
+            self.assertEqual(row["gain"], row["node_delta"] + row["bonus_delta"])
+            self.assertEqual(row["score"], actual["score"])
+        plan, trials = prepare(self.arc, combine=additions[::-1], budget=2)
+        self.assertEqual(len(trials), 3)
+        self.assertEqual(plan["candidates"][0]["ids"], cases[0]["ids"])
+        for q in trials.values():
+            self.assertEqual(q["squad"], self.arc["squad"])
+            self.assertEqual(q["actions"], self.arc["actions"])
+        self.assertEqual(fingerprint(self.arc), before)
+        self.assertEqual(neighbors(self.arc, combine=("global_squadnum_1", "global_squadnum_2")), [])
+        for wrong in (
+            "xy",
+            additions[:1],
+            additions[:1] * 2,
+            (*additions, "unknown"),
+            (*additions, "enemy_atk_1"),
+        ):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                neighbors(self.arc, combine=wrong)
+
     def test_blocked_squads_and_invalid_inputs(self):
         report, requests = prepare(self.dimo, budget=20, sidegrades=True)
         blocked = [c for c in report["candidates"] if c["status"] == "blocked"]

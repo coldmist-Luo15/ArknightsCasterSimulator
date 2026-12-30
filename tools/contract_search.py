@@ -38,21 +38,32 @@ def change_selection(request, ids):
     return result
 
 
-def neighbors(request, *, exchanges=False, sidegrades=False):
-    """加一个节点，必要时替换互斥项。可另撤一个原节点，开放转约和断路后的重连。"""
+def neighbors(request, *, exchanges=False, sidegrades=False, combine=()):
+    """默认加一个节点。指定候选组时联合加入两至三项，整组再算通路、互斥及奖励。"""
     rules = rules_for(request)
     chosen, before = rules.selection(request)
     nodes = [n for n in rules.tree()["nodes"] if n["type"] == "NORMAL"]
     current = {n["rune"] for n in chosen}
+    pool = [n for n in nodes if n["rune"] not in current]
+    if combine:
+        if isinstance(combine, str) or len(set(combine)) != len(combine) or len(combine) < 2:
+            raise ValueError("联合选约需要至少两个不同的未选指标")
+        unknown = set(combine) - {n["rune"] for n in pool}
+        if unknown:
+            raise ValueError(f"联合选约只接受本图尚未选中的指标 {sorted(unknown)}")
+        pool = [n for n in pool if n["rune"] in combine]
     proposals = []
-    for n in nodes:
-        if n["rune"] in current:
+    sizes = (2, 3) if combine else (1,)
+    for group in (g for size in sizes for g in combinations(pool, size)):
+        mutex = [n["mutex"] for n in group if "mutex" in n]
+        if len(set(mutex)) != len(mutex):
             continue
-        forced = {r["rune"] for r in chosen if "mutex" in n and r.get("mutex") == n["mutex"]}
-        for k in range(2 if exchanges else 1):
+        forced = {r["rune"] for r in chosen if r.get("mutex") in mutex}
+        added = [n["rune"] for n in group]
+        for k in range((2 if combine else 1) + 1 if exchanges else 1):
             for omit in combinations(sorted(current - forced), k):
                 drop = forced | set(omit)
-                trial = current - drop | {n["rune"]}
+                trial = current - drop | set(added)
                 ids = [r["rune"] for r in nodes if r["rune"] in trial]
                 q = change_selection(request, ids)
                 try:
@@ -65,9 +76,10 @@ def neighbors(request, *, exchanges=False, sidegrades=False):
                     continue
                 proposals.append(
                     dict(
-                        added=n["rune"],
-                        name=n["name"],
-                        description=n["description"],
+                        added="+".join(added),
+                        name="、".join(n["name"] for n in group),
+                        description="。".join(n["description"] for n in group),
+                        **({"additions": added} if combine else {}),
                         removed=sorted(drop),
                         forced=sorted(forced),
                         score=after["score"],
@@ -89,7 +101,7 @@ def neighbors(request, *, exchanges=False, sidegrades=False):
     )
 
 
-def prepare(request, *, budget=12, exchanges=False, sidegrades=False):
+def prepare(request, *, budget=12, exchanges=False, sidegrades=False, combine=()):
     if type(budget) is not int or budget < 1:
         raise ValueError("候选预算须为正整数")
     rules = rules_for(request)
@@ -99,7 +111,7 @@ def prepare(request, *, budget=12, exchanges=False, sidegrades=False):
     base = board.scene.recal
     if base.score != before["score"]:
         raise ValueError("起点指标树与实战场景计分不一致")
-    candidates = neighbors(original, exchanges=exchanges, sidegrades=sidegrades)
+    candidates = neighbors(original, exchanges=exchanges, sidegrades=sidegrades, combine=combine)
     requests = {"baseline": original}
     for i, item in enumerate(candidates, 1):
         if len(requests) > budget:
@@ -202,6 +214,7 @@ def search(
     budget=12,
     exchanges=False,
     sidegrades=False,
+    combine=(),
     opening=None,
     rescue=None,
     plan_only=False,
@@ -225,15 +238,17 @@ def search(
     if rescue is not None:
         from .contract_rescue import prepare_rescue
 
-        if exchanges or sidegrades or opening is not None:
+        if exchanges or sidegrades or combine or opening is not None:
             raise ValueError("修复阵亡时不能同时换约或拼接开局")
         plan, requests = prepare_rescue(request, rescue, budget=budget)
     elif opening is not None:
-        if exchanges or sidegrades:
+        if exchanges or sidegrades or combine:
             raise ValueError("衔接开局时须保持目标指标不变")
         plan, requests = prepare_handoff(request, opening, budget=budget)
     else:
-        plan, requests = prepare(request, budget=budget, exchanges=exchanges, sidegrades=sidegrades)
+        plan, requests = prepare(
+            request, budget=budget, exchanges=exchanges, sidegrades=sidegrades, combine=combine
+        )
     plan.update(
         engine_revision=engine_revision(),
         pairs=pairs,
@@ -266,7 +281,8 @@ def main():
     parser.add_argument("output", type=Path, help="写进新目录，不覆盖已有结果")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--budget", type=int, default=12, help="除起点外，最多试多少组可用指标")
-    parser.add_argument("--exchanges", action="store_true", help="允许额外撤掉一个已选指标")
+    parser.add_argument("--exchanges", action="store_true", help="允许额外撤掉一个已选指标，联合选约可撤两个")
+    parser.add_argument("--combine", nargs="+", default=(), help="在给定的未选指标中同时加入两项或三项")
     parser.add_argument("--opening", type=Path, help="复用同一合约的旧开局，在逐人操作进度一致处接回本轴")
     parser.add_argument(
         "--rescue", type=Path, help="读取该轴上轮合约 result.json，按首位阵亡试错开锁敌和换位"
@@ -291,6 +307,7 @@ def main():
         pairs=pairs,
         budget=args.budget,
         exchanges=args.exchanges,
+        combine=args.combine,
         sidegrades=args.sidegrades,
         opening=read_json(args.opening) if args.opening else None,
         rescue=read_json(args.rescue) if args.rescue else None,
