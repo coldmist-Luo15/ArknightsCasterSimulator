@@ -30,6 +30,7 @@ from tools.axis_experiment import (
     needs_review,
     run_study,
 )
+from tools.axis_followup import observe as observe_later_contact, waiting_orders
 from tools.axis_map import read_map, write_map
 from tools.axis_review import ReplayRunner
 from tools.axis_roster import Roster
@@ -187,7 +188,7 @@ class _Watch(Monitor):
     """原轴逐帧只读。每次波次重排重建记录，只保留最终采用的时钟。"""
 
     def __init__(self, *args, evidence, actions, shapes, signals, focus, board, following,
-                 tactical=False, deployed=None):
+                 tactical=False, deployed=None, waiting=()):
         super().__init__(*args)
         self.evidence = evidence
         self.actions, self.shapes, self.signals = actions, shapes, signals
@@ -195,6 +196,7 @@ class _Watch(Monitor):
         self.board = board
         self.tactical = tactical
         self.deployed = deployed or {}
+        self.waiting = waiting
         self.reserved = _reserved(actions)
         self.following = following
         self.stop = max(following.values(), default=focus["until"])
@@ -215,6 +217,8 @@ class _Watch(Monitor):
             )
             if self.tactical:
                 self.evidence["skill_ready"] = {i: [] for i in self.shapes}
+                if self.waiting:
+                    self.evidence["later_contacts"] = [dict(w) for w in self.waiting]
                 from .axis_relief import predecessor
                 self.prereqs={i:predecessor(self.actions[i]) for i in self.shapes}
                 self.former=set()
@@ -227,6 +231,9 @@ class _Watch(Monitor):
         if not evidence or f >= self.stop:
             return
         placed = b.orders.placed if self.reader.ordinary else b.operators
+        if f > self.focus["until"] and self.waiting:
+            for order in evidence["later_contacts"]:
+                observe_later_contact(order, b, f, self.reader, placed)
         if f < self.focus["until"]:
             if self.tactical:
                 self.former.update(placed)
@@ -302,6 +309,7 @@ def _probe(batch, row, board, focus, *, tactical=False):
     shapes = _ranges(board, q, tactical=tactical) if focus.get("target") else {}
     runner = ReplayRunner(q, gates, digest=True, pack=board.pack)
     control = row if row.get("replay_sha256") else runner.run(row["index"], p)
+    following = _following(control, focus) if shapes else {}
     probe = partial(
         _Watch,
         evidence=trace,
@@ -310,7 +318,8 @@ def _probe(batch, row, board, focus, *, tactical=False):
         signals=signals,
         board=board,
         shapes=shapes,
-        following=_following(control, focus) if shapes else {},
+        following=following,
+        waiting=waiting_orders(actions, control, focus, shapes, following) if tactical else (),
         tactical=tactical,
         deployed={d["index"]:d.get("frame") for d in control.get("axis_decisions",())},
     )
@@ -342,12 +351,13 @@ def _probe(batch, row, board, focus, *, tactical=False):
 
 
 def _relocate(q, board, trace, shapes, vacancies, paths, later):
-    """只有原格任一方向都碰不到目标，且找不到更小的改动时，才尝试换格。"""
+    """原格接触不到，或转向后反复提前阵亡时，另试本次部署空着的格子。"""
     grid = board.scene.level["mapData"]["map"]
     best = None
     checked = 0
     for i, cells in vacancies.items():
-        if not paths.get(i) or any(trace["coverage"][i].values()):
+        risk = trace.get("rotation_loss", {}).get("index") == i
+        if not paths.get(i) or any(trace["coverage"][i].values()) and not risk:
             continue
         a = q["actions"][i]
         data = board.t.read("excel/range_table.json")[shapes[i][1]]
@@ -393,8 +403,13 @@ def _relocate(q, board, trace, shapes, vacancies, paths, later):
     old = coord(a["row"], a["col"]) + DIRECTIONS[a["direction"]]
     new = coord(changed["row"], changed["col"]) + DIRECTIONS[changed["direction"]]
     extra = f"另看随后 {len(follow)} 个目标，能接触 {rank[1]} 个。" if follow else ""
-    why = (
-        f"{board.names[a['operator_id']]}在 {old} 朝四个方向都够不到首漏目标。"
+    loss=trace.get("rotation_loss")
+    if loss and loss["index"]==i:
+        why=(f"{board.names[a['operator_id']]}在 {old} 转向{DIRECTIONS[loss['direction']]}，同部署的 {loss['count']} 局"
+             f"最晚 F{loss['latest']} 阵亡，早于预计接触 F{loss['contact']}。")
+    else:
+        why=f"{board.names[a['operator_id']]}在 {old} 朝四个方向都够不到首漏目标。"
+    why += (
         f"保留原部署顺序，换到 {new}。按原局路径可接触 {rank[0]} 帧，"
         f"首段 F{windows[0][0]}–{windows[0][1]}。{extra}整局核对部署、实际命中、承伤和后续队友的格子。"
     )
@@ -522,7 +537,7 @@ def _gates(batch, row, board, focus, *, moving=False):
     return gates
 
 
-def plan(batch, *, pack=None, tactical=False, priority_pairs=()):
+def plan(batch, *, pack=None, tactical=False, priority_pairs=(), history=()):
     select_batch(batch, pack=pack)
     records = index_runs(batch)
     rows = list(records.values())
@@ -597,8 +612,17 @@ def plan(batch, *, pack=None, tactical=False, priority_pairs=()):
     meta.update(focus=focus, question=question, trace=trace)
     variants = {}
     ideas = list(_ideas(q, board, focus, trace, signals))
-    if not ideas and vacancies:
-        ideas.extend(_relocate(q, board, trace, shapes, vacancies, paths, later))
+    if tactical and history and vacancies:
+        from .axis_followup import lost_rotation
+        for name, i, changed, _ in ideas:
+            if name=="rotate" and i in vacancies:
+                first = trace["coverage"][i][changed["direction"]][0][0]
+                loss = lost_rotation(q,i,changed,first,history)
+                if loss:
+                    trace["rotation_loss"] = loss
+                break
+    if vacancies and (not ideas or trace.get("rotation_loss")):
+        ideas[:0]=list(_relocate(q, board, trace, shapes, vacancies, paths, later))
     meta["milestones"] = _gates(batch, observed, board, focus, moving="relocation" in trace)
     for name, i, changed, why in ideas:
         variant = deepcopy(q)

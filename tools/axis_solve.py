@@ -310,7 +310,7 @@ class Search:
         # the previous bottleneck's scoring gates into the next experiment.
         probe["runs"] = [dict(r, gates={}) for r in current["runs"]]
         priority = repair_targets(self.best, current)
-        meta, variants = plan(probe, pack=self.pack, tactical=True, priority_pairs=priority)
+        meta, variants = plan(probe, pack=self.pack, tactical=True, priority_pairs=priority, history=self.seen.values())
         why = {x["name"]: x["hypothesis"] for x in meta["candidates"]}
         options = [(name, q, why[name]) for name, q in variants.items()]
         from .axis_branch import branch_options
@@ -370,10 +370,11 @@ class Search:
         redirect = [v for v in options if v[0].startswith("retarget_")]
         remote = [v for v in options if v[0].startswith("global_contact_")]
         cycles = [v for v in options if v[0].startswith("cycle_")]
+        later = [v for v in options if v[0].startswith("followup_")]
         options = [
             v
             for v in options
-            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "cycle_", "global_contact_", "retarget_"))
+            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "cycle_", "global_contact_", "retarget_", "followup_"))
         ]
         if cycles:
             meta["idle_cycles"] = [dict(name=n, hypothesis=h) for n, _, h in cycles]
@@ -391,6 +392,7 @@ class Search:
             tours[:1],
             locks[:1],
             cycles[:1],
+            later[:1],
             retries[:1],
             safer[:1],
             help_options[:1],
@@ -404,6 +406,7 @@ class Search:
             redirect[1:],
             unscheduled[1:],
             cycles[1:],
+            later[1:],
             safer[1:2],
             help_options[1:2],
             others,

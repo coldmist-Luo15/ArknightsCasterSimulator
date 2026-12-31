@@ -718,6 +718,7 @@ def _swap(q, board, focus, trace, shapes, paths):
 
 def proposals(q, board, focus, trace, row, shapes, paths, journey, vacancies):
     from .axis_chant import upgrade_options
+    from .axis_followup import followup_proposals
     from .axis_relief import relief
     from .axis_retarget import retarget
 
@@ -731,3 +732,4 @@ def proposals(q, board, focus, trace, row, shapes, paths, journey, vacancies):
     yield from cycle_options(q, board, trace, row, shapes)
     yield from _casting(q, board, focus, trace, row, shapes, paths)
     yield from _swap(q, board, focus, trace, shapes, paths)
+    yield from followup_proposals(q, board, trace)
