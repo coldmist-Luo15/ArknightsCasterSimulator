@@ -4,7 +4,8 @@ from copy import deepcopy
 from dataclasses import dataclass
 from itertools import combinations, takewhile
 
-from arkengine.area_caster_skills import APHRIS
+from arkengine.area_caster_skills import APHRIS, DUSK
+from arkengine.squad_dusk import freeling_options, ordered_tiles
 from arkengine.baked_mount import single
 from arkengine.elemental_casters import NECRAS
 from arkengine.blocking import enemy_block_profile
@@ -195,9 +196,9 @@ def placements(tables, scene, picks, notes, *, require_executor=True):
                          if c["script"] == "NecromancerQueueTileSelector"
                          and c["path"].startswith("Modes/Default/") and "/TrySpawnToken/" in c["path"])
             landings = {p for p, tile in tiles.items() if permits_summon(tile, selector, p in banned)}
-        elif uid == MORPHEUS:
+        elif uid in (MORPHEUS, DUSK):
             evidence = caster_prefab_evidence(tables, uid, card["skill"])
-            selector = kalton_tile_options(evidence)
+            selector = kalton_tile_options(evidence) if uid == MORPHEUS else freeling_options(evidence)
             token_id, = evidence["tokens"]
             phase = tables.read("excel/character_table.json")[token_id]["phases"][card["elite"]]
             summon_block = phase["attributesKeyFrames"][-1]["data"]["blockCnt"]
@@ -211,8 +212,13 @@ def placements(tables, scene, picks, notes, *, require_executor=True):
                 active = placement_range(tables, card, place, rows, cols, True, state=state) if card["skill"] else {}
                 if active.get("reason") and active["reason"] not in notes:
                     notes.append(active["reason"])
+                possible = base & landings
+                if uid == DUSK and card["module"] == "uniequip_003_dusk" and card["module_level"] >= 2:
+                    # First hit only. Exclude occupied tiles before taking the first two in facing order.
+                    possible = {tile for origin in base for tile in
+                                [p for p in ordered_tiles(origin, heading) if p != pos and p in landings][:2]}
                 result.append(Site(card, pos, heading, base, set(active.get("cells", ())),
-                                   (base & landings) - {pos}, cost, hand["slots"], summon_block))
+                                   possible - {pos}, cost, hand["slots"], summon_block))
     return result
 
 

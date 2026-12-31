@@ -16,6 +16,8 @@ MODERN = frozenset({*LIVE_ALLIES, MORPHEUS})
 SOLO = {uid: slots for uid, (_, slots) in SOLO_STAGE_HANDLERS.items() if uid not in TOGETHER}
 
 ADVICE = {
+    "char_2015_dusk": "核对首击落点、Y 模组前后左右候选、实际回技和 S3 刷新的阻挡窗口。",
+    "char_1040_blaze2": "火圈看承载者，地火看入格，弹药看全场灼燃和重燃期间的开技限制。",
     "char_2013_cerber": "对高防单体开技，检查杂兵是否分走选靶。",
     "char_4027_heyak": "借风团控密集波，按命中帧核浮空与脆弱。",
     "char_164_nightm": "核对治疗和闪避，自动技看目标剩余可走距离。",

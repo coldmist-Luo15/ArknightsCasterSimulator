@@ -31,6 +31,7 @@ from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_necras import SquadNecras
 from .squad_qanik import SquadQanik
 from .squad_blaze import SquadBlaze
+from .squad_dusk import SquadDusk
 from .squad_ranged import (
     RangedMember,
     SquadCarnelian,
@@ -47,6 +48,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadDusk.uid, n): SquadDusk for n in (1, 2, 3)},
     **{(SquadBlaze.uid, n): SquadBlaze for n in (1, 2, 3)},
     **{(SquadVeen.uid, n): SquadVeen for n in (1, 2, 3)},
     (SquadQanik.uid, 2): SquadQanik,
@@ -218,6 +220,7 @@ class SquadBoard:
         self.rng = battle.rng
         self.rows, self.cols = battle.scene["rows"], battle.scene["cols"]
         self.detached = []
+        self.ground_summons, self.ground_serial = {}, {}
         self.late_events = {}
         self.harmonie_motion = BlockingMotion(battle) if SquadHarmonie.uid in battle.world.cards else None
         self.chain_slows = ChainSlows(self.tables) if SquadPassenger.uid in battle.world.cards else None

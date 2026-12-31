@@ -95,6 +95,7 @@ def jobs(modes=("team", "solo"), selections=(), *, unmodded=False):
 # Every run has one skill-bearing caster. Its companion is a real, attacking
 # caster with no skill, so an unlabelled automatic trigger cannot come from it.
 AUTO_EVENTS = {
+    ("dusk", 1): "dusk_s1_hit",
     ("blaze2", 1): "ring_attached",
     ("veen", 1): "active_buff_spell",
     ("aphris", 1): "aphris_mapping",
@@ -112,6 +113,8 @@ AUTO_EVENTS = {
 # A successful input and subsequent normals alone do not prove a manual effect.
 # Flagged entries share an event name with basic attacks.
 MANUAL_EFFECTS = {
+    ("dusk", 2): ("dusk_s2_hit", False),
+    ("dusk", 3): ("dusk_s3_hit", False),
     ("blaze2", 2): ("field_projectile_hit", False),
     ("blaze2", 3): ("skill_projectile_hit", False),
     ("veen", 2): ("projectile_hit", True),

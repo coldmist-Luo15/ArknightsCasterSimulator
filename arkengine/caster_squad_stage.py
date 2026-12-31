@@ -102,6 +102,14 @@ class CompanionCasters:
 
     def player_action(self, frame, action):
         uid = action["operator_id"]
+        if self.shared_board and action.get("kind") == "servant_withdraw":
+            group = self.shared_board.ground_summons.get(uid)
+            if group:
+                return group.withdraw(frame, action)
+            if uid in self.actors and self.actors[uid].generation is None and action.get("if_present"):
+                self.log("servant_withdraw_skipped", frame, operator_id=uid, row=action.get("row"),
+                         col=action.get("col"), reason="not_deployed")
+                return
         if self.necras and uid == self.necras.uid and action.get("kind") == "servant_withdraw":
             return self.necras.player_action(frame, action)
         if uid not in self.actors:
@@ -259,6 +267,10 @@ class CompanionCasters:
             self.necras.on_death(frame,key)
 
     def summon_damage(self, frame, holder, source, loss, damage_type):
+        if self.shared_board:
+            group = self.shared_board.ground_summons.get(self.units.get(holder, {}).get("summoner"))
+            if group and holder in group.live:
+                return group.damage(holder, loss)
         if self.necras and holder in self.necras.servants.live:
             group = self.necras.servants
             token = group.live[holder]
@@ -287,6 +299,12 @@ class CompanionCasters:
             super().blocked_attack(frame,uid,key)
 
     def update_walks(self,frame):
+        if self.shared_board and self.shared_board.ground_summons:
+            for group in tuple(self.shared_board.ground_summons.values()):
+                if group.owner.uid not in self.orders.placed:
+                    self.leave_actor(group.owner.uid)
+                else:
+                    group.cleanup(frame)
         if self.necras:
             if self.necras.generation is not None and self.necras.uid not in self.orders.placed:
                 self.leave_actor(self.necras.uid)
@@ -298,6 +316,10 @@ class CompanionCasters:
         if self.shared_board and self.shared_board.lift:
             self.shared_board.advance_lift(frame)
         super().update_walks(frame)
+        if self.shared_board and self.shared_board.ground_summons:
+            for group in tuple(self.shared_board.ground_summons.values()):
+                group.cleanup(frame)
+                group.sync_flags(frame)
         if self.necras:
             self.necras.cleanup(frame)
             self.necras.sync_block_flags(frame)

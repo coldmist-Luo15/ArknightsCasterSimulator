@@ -94,7 +94,6 @@ class TestDraft(unittest.TestCase):
         load_document(q)
         for opts in (
             dict(required=[AMIYA], pool=pool),
-            dict(required=[MORPHEUS, "char_472_pasngr"]),
             dict(slots=1, min_operators=2, pool=pool),
             dict(pool=[]),
             dict(pool=[dict(pool[0], row=100)]),
@@ -102,6 +101,33 @@ class TestDraft(unittest.TestCase):
         ):
             with self.subTest(opts=opts), self.assertRaises(ValueError):
                 draft("main_00-04", **opts)
+
+    def test_morpheus_and_passenger_take_their_own_turns(self):
+        from arkengine.caster_stage import run_caster_stage
+        from .placement_prior import load_tables
+        from .axis_draft import default_pool
+
+        ids = {MORPHEUS, "char_472_pasngr"}
+        pool = [p for p in default_pool("main_00-04") if p["operator_id"] in ids
+                and p["skill"] == 3 and (p.get("module") or "").startswith("uniequip_002_")]
+        out = draft("main_00-04", pool=pool, required=sorted(ids), max_operators=2, limit=1)
+        q = out["plans"][0]["request"]
+        self.assertEqual(combat_version(q), "V080")
+        report = run_caster_stage(load_tables("V080"), q)
+        damage = {e.get("operator_id", e.get("source")) for e in report["events"] if e.get("damage_q32", 0) > 0}
+        self.assertTrue(ids <= damage)
+        self.assertFalse([e for e in report["events"] if e["kind"].endswith("_rejected")])
+
+    def test_first_batch_uses_available_sizes_without_changing_the_pool(self):
+        from .axis_draft import small_squad_frontier
+
+        forms = [SimpleNamespace(ids=tuple(range(n)), score=n) for n in (1, 3, 5, 6, 8)]
+        reserve = []
+        initial, opening = small_squad_frontier(forms, forms, 3, 2, reserve)
+        self.assertEqual([len(f.ids) for f in initial if len(f.ids) >= 3], [3, 5])
+        self.assertEqual(initial, opening)
+        self.assertEqual(reserve, [forms[-1]])
+        self.assertEqual(len(forms), 5)
 
     def test_zero_slot_card_counts_as_a_member(self):
         from arkengine.caster_catalog import GALLUS

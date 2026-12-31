@@ -546,6 +546,18 @@ def morphs_skill(form):
     return next((s.pick["skill"] for s, _, _ in form.members if s.uid == MORPHEUS), None)
 
 
+def small_squad_frontier(forms, opening, minimum, limit, reserve):
+    """Spend a bounded ordinary-stage first pass on attainable sizes in increasing order."""
+    sizes = sorted({len(f.ids) for f in forms if len(f.ids) >= minimum})
+    if limit < 2 or len(sizes) <= limit:
+        return forms, opening
+    boundary = sizes[limit - 1]
+    # Only change the first replay batch. Keep a higher-coverage fallback for later rounds.
+    reserve.append(max((f for f in forms if len(f.ids) > boundary), key=lambda f: f.score))
+    return ([f for f in forms if len(f.ids) <= boundary],
+            [f for f in opening if len(f.ids) <= boundary])
+
+
 def pick_plans(forms, opening, tasks, minimum, limit, modern, *, intercepts=()):
     """Preserve the best solo control, skill diversity and different first deployments."""
     eligible = [f for f in forms if len(f.ids) >= minimum]
@@ -828,6 +840,8 @@ def draft(
         if MORPHEUS in mandatory and limit > 1:
             from .axis_intercept import intercept_starts
             intercepts = intercept_starts(board, tasks, subset, mandatory, min_operators, max_operators, slots)
+        if sid not in H5_STAGES:
+            forms, opening = small_squad_frontier(forms, opening, min_operators, limit, reserve)
         choices, eligible = pick_plans(forms, opening, tasks, min_operators, limit, MORPHEUS in mandatory,
                                        intercepts=intercepts)
         if MORPHEUS not in mandatory and len(choices) >= 4:

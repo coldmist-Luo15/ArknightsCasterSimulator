@@ -10,6 +10,7 @@ from .blaze_stage import run_blaze_stage
 from .elemental_casters import BLAZE
 from .caster_catalog import AMIYA, GALLUS, HAZE, IRIS, MORPHEUS_NAMES, PURGATORY, REMOVED_SKILL_SLOTS, resolve_caster_loadout, stage_loadout, shared_barrier_loadout
 from .caster_squad_stage import OrdinaryCasterSquad
+from .squad_runtime import HANDLERS
 from .morphs_stage import MorpheusBattle
 from .carnelian_live import CarnelianBattle
 from .carnelian_stage import run_carnelian_stage
@@ -111,6 +112,13 @@ ORDINARY_STAGE_SKILLS = {
 }
 
 
+# A newly registered shared-only operator has no legacy fixed-frame stage.
+# Sending such a fixed request to run_opening would leave the card idle.
+SHARED_ONLY = frozenset(uid for uid, slot in HANDLERS if slot is not None).difference(
+    SOLO_STAGE_HANDLERS, (uid for uid, _ in ORDINARY_STAGE_SKILLS)
+)
+
+
 def _run_with_recipients(handler, tables, request, squad, active_ids):
     recipients = [card["operator_id"] for card in squad if card["operator_id"] not in active_ids]
     for action in request["actions"]:
@@ -143,7 +151,8 @@ def run_caster_stage(tables, request):
     """A conditional input has to remain attributable even for direct API callers."""
     from .caster_start import trace_manual_inputs
 
-    if not trace_manual_inputs.get() and any(a.get("when") for a in request.get("actions", ())):
+    if not trace_manual_inputs.get() and any(
+            a.get("when") or a.get("operator_id") in SHARED_ONLY for a in request.get("actions", ())):
         with trace_manual_inputs.set(True):
             return _run_caster_stage(tables, request)
     return _run_caster_stage(tables, request)
@@ -197,10 +206,9 @@ def _run_caster_stage(tables,request):
                   all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit",
                                                 "char_4141_marcil", "char_2013_cerber", "char_4027_heyak", "char_164_nightm", PassengerBattle.uid, HarmonieBattle.uid, CarnelianBattle.uid, NecrasBattle.uid, "char_466_qanik", "char_4226_veen", BLAZE) for a in actions))
     if mode in (None, "caster_combat") and (
-            conditional or
+            conditional or any(a.get("operator_id") in SHARED_ONLY for a in actions) or
             mode == "caster_combat" and all("operator_id" in a for a in actions)
             and ("end_frame" not in request and not fixed_solo or request.get("ordinary_team")) or morpheus or casters):
-        from .squad_runtime import HANDLERS
         aliases = tables.read("excel/character_table.json")
         shared_names = {name.strip().casefold(): uid for uid, _ in HANDLERS
                         for name in (uid, aliases[uid]["name"], aliases[uid]["appellation"])}

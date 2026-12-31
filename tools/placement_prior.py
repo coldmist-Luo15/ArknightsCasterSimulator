@@ -15,6 +15,7 @@ from arkengine.eyja_ignition import ignition_circle_overlap
 from arkengine.lin_incoming import CLIFF
 from arkengine.morphs_kaltons import kalton_tile_options
 from arkengine.elemental_casters import NECRAS
+from arkengine.area_caster_skills import DUSK
 from arkengine.necras_servants import permits_summon
 from arkengine.opening_scene import PinnedTables
 from arkengine.opening_spawns import first_fragment_action_frame
@@ -68,7 +69,7 @@ def tags(card):
             bool(re.search(r"(?:降低|削弱).{0,12}(?:法术抗性|防御力)|(?:法术抗性|防御力)(?:降低|减少|-)", text)),
             bool(re.search(r"(部署|入场).{0,40}(术师|友方).{0,30}技力", text)),
             branch == "phalanx" or bool(re.search(r"抵挡伤害|抵消.{0,12}伤害|法术闪避|免受.{0,12}伤害", text)),
-            branch == "soulcaster" or bool(re.search(r"阻挡.{0,12}敌人", text) and re.search(r"召唤|召出", text)),
+            card.get("operator_id") == DUSK or branch == "soulcaster" or bool(re.search(r"阻挡.{0,12}敌人", text) and re.search(r"召唤|召出", text)),
             card["skill_id"] in GLOBAL_DRONE_ACQUISITION or
             max((max(abs(c["col"]), abs(c["row"])) for c in grids), default=0) >= 4]
 
@@ -375,11 +376,13 @@ class BattleMap:
             servant_spawn = s.card.get("skill_id") == "skchr_necras_1"
             if servant_spawn:
                 row["skill_projection_condition"] = "仆役候选召唤区。实际爆炸中心由生成或升级时的位置确定。"
-            if s.card["operator_id"] in (MORPHEUS, NECRAS):
+            if s.card["operator_id"] == DUSK:
+                row["skill_projection_condition"] = "小自在首击按实际落点与朝向检查。仅列可选格，S3 同格刷新不增加阻挡人数。"
+            if s.card["operator_id"] in (MORPHEUS, NECRAS, DUSK):
                 row["summonable_in_base"] = sorted(s.landings)
             if role[ROLES.index("召唤物阻挡")]:
                 # 当前已解析的合法落格不含未来占位，具体生成仍须回放。
-                footprint = s.landings if s.card["operator_id"] in (MORPHEUS, NECRAS) else active
+                footprint = s.landings if s.card["operator_id"] in (MORPHEUS, NECRAS, DUSK) else active
                 row["ground_routes_in_range"] = sum(r.ground and bool(footprint.intersection(r.path)) for r in self.routes)
             seen[key] = row
             result.append(row)
