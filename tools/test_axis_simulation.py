@@ -188,7 +188,7 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(set(SIGNALS)-tests.keys(),
                          {"deployable","sp_ready","blocked","enemy_spawn","targeted","released","withdrawn","defeated",
                           "deploy_reserve", "deploy_rejected", "group_kills", "carp_exposed", "not_stunned",
-                          "additional_chant", "familiar_upgrade_ready", "enemy_in_base_range"})
+                          "additional_chant", "familiar_upgrade_ready", "enemy_in_base_range", "enemies_in_base_range"})
 
     def test_ordinary_conditional_and_resolved_manual_run_agree(self):
         d=normal()

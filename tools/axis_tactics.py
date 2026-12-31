@@ -418,6 +418,47 @@ def _lost_charges(q, trace, row, shapes):
             yield j, uid, lo, hi, a["when"]["all"][1]["target"]
 
 
+def healing_options(q, board, trace, row, shapes):
+    """治疗依赖攻击，按缺口能容纳一次面板治疗时的实际受击拟案。"""
+    if board.shared or "char_164_nightm" not in board.squad_ids:
+        return
+    for j, uid, lo, hi, _ in _lost_charges(q, trace, row, shapes):
+        if uid != "char_164_nightm":
+            continue
+        roster = Roster(q, board)
+        card = roster.loadout(uid, roster.record(uid))
+        if card["skill"] != 1:
+            continue
+        bb = {v["key"]: v["value"] for v in card["skill_row"]["blackboard"]}
+        panel = card["panel_attributes"]
+        heal = panel["atk"] * bb["attack@heal_scale"]
+        hp = panel["maxHp"]
+        limit = int(100 * (hp - heal) / hp)
+        if not 0 < limit < 100:
+            continue
+        hits = [e for e in trace["exchange"].get("incoming", ())
+                if e.get("target") == uid and e["frame"] <= hi and (e.get("damage") or 0) > 0
+                and 0 < (e.get("hp_after") or 0) * 100 <= limit * hp]
+        if not hits:
+            continue
+        v = deepcopy(q)
+        a = v["actions"][j]
+        ready_action(a, uid, lo)
+        a["frame"] = max(lo, hits[0]["frame"])
+        a["when"]["all"].extend((
+            dict(type="operator_hp", actor=uid, value=limit),
+            dict(type="enemies_in_base_range", value=1),
+            dict(type="not_stunned", actor=uid),
+        ))
+        v["actions"].sort(key=lambda b: b["frame"])
+        why = (
+            f"夜魔 F{lo}–{hi} 就绪却未按，F{hi + 1} 阵亡。按面板每次治疗 {heal:g}，生命上限 {hp:g}，"
+            f"原局 F{hits[0]['frame']} 受伤后可容纳一次完整治疗。生命 ≤ {limit}% 且技力就绪、"
+            "未眩晕、基础射程内有可选敌人时开技。核对下一次攻击、回血前的致命弹和后续漏敌。"
+        )
+        yield f"heal_on_attack_{j}", v, why
+
+
 def lock_options(q, board, trace, row, shapes):
     """待命至阵亡时，把同一段技力内可见的点名转为开技信号。"""
     actors = set(board.squad_ids)
@@ -728,6 +769,7 @@ def proposals(q, board, focus, trace, row, shapes, paths, journey, vacancies):
     yield from retarget(q, board, focus, trace, row, shapes, paths, vacancies)
     yield from relief(q, board, focus, trace, shapes, journey, vacancies)
     yield from idle_skill_options(q, board, trace, shapes)
+    yield from healing_options(q, board, trace, row, shapes)
     yield from lock_options(q, board, trace, row, shapes)
     yield from cycle_options(q, board, trace, row, shapes)
     yield from _casting(q, board, focus, trace, row, shapes, paths)

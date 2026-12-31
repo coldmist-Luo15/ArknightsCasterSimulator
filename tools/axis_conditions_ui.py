@@ -84,7 +84,7 @@ class SignalRow:
     def available_signals(self):
         blocked = {"not_stunned"} if self.dialog.board.shared else {"deploy_rejected", "carp_exposed"}
         if self.dialog.kind.get() != KINDS_UI["skill"]:
-            blocked.add("enemy_in_base_range")
+            blocked.update(("enemy_in_base_range", "enemies_in_base_range"))
         self.signal.configure(values=[name for name, k in BY_NAME.items() if k not in blocked])
 
     def refresh(self, test):

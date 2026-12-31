@@ -38,6 +38,7 @@ SIGNALS = {
     "carp_exposed": ("指定敌人出水完成", "target"),
     "enemy_at": ("指定敌人在格内", "target cell"),
     "enemy_in_base_range": ("指定敌人在开技者基础射程内", "target"),
+    "enemies_in_base_range": ("开技者基础射程内可选敌人数 ≥", "value"),
     "enemy_hp": ("指定敌人生命 ≤ %", "target value"),
     "enemy_hp_above": ("指定敌人生命 > %", "target value"),
     "blocked": ("指定敌人被阻挡", "target"),
@@ -95,7 +96,7 @@ def validate_when(action, *, actors=None, devices=(), grid=None, ordinary=False)
         signal = test["type"]
         if signal in ("withdrawn", "deploy_rejected") and delay == 0:
             raise ValueError("主动撤退或部署被拒在玩家输入后可见，请至少延迟 1 帧")
-        if signal == "enemy_in_base_range" and kind != "skill":
+        if signal in ("enemy_in_base_range", "enemies_in_base_range") and kind != "skill":
             raise ValueError("以开技者基础射程观察目标仅适用于开技")
         if signal in ("additional_chant", "familiar_upgrade_ready") and (
                 not ordinary or test.get("actor") != "char_4141_marcil"):
@@ -276,6 +277,15 @@ class ActionTimeline:
         pos = test.get("row"), test.get("col")
         if signal == "enemy_in_base_range":
             return self._in_base_range(b, frame, owner, key)
+        if signal == "enemies_in_base_range":
+            candidates = b.world.active.get(frame, ()) if self.ordinary else b.live
+            found = 0
+            for candidate in candidates:
+                if self._in_base_range(b, frame, owner, candidate):
+                    found += 1
+                    if found >= val:
+                        return True
+            return False
         if signal == "enemy_killed":
             return self.dead.get(key) == frame
         if signal == "dead":
