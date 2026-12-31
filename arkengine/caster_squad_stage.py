@@ -332,6 +332,15 @@ class CompanionCasters:
 
 
 class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
+    def run(self):
+        result = super().run()
+        if self.shared_board and len(self.request["squad"]) == 1:
+            owner = self.shared_board.allies.get(self.uid)
+            fields = getattr(owner.handler, "owner_report", None) if owner else None
+            if fields:
+                result.update(fields())
+        return result
+
     def __init__(self, tables, request, releases):
         picks = {p["operator_id"]: p for p in request["squad"] if p["operator_id"] in ACTORS}
         self.uid = next((a["operator_id"] for a in request["actions"] if a["operator_id"] in picks

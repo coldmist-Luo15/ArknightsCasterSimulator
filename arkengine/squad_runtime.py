@@ -30,6 +30,7 @@ from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_necras import SquadNecras
 from .squad_qanik import SquadQanik
+from .squad_blaze import SquadBlaze
 from .squad_ranged import (
     RangedMember,
     SquadCarnelian,
@@ -46,6 +47,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadBlaze.uid, n): SquadBlaze for n in (1, 2, 3)},
     **{(SquadVeen.uid, n): SquadVeen for n in (1, 2, 3)},
     (SquadQanik.uid, 2): SquadQanik,
     **{(SquadNecras.uid, n): SquadNecras for n in (1, 2, 3)},
@@ -417,6 +419,8 @@ class SquadBoard:
 
     @staticmethod
     def has_projectiles(handler):
+        if isinstance(handler, SquadBlaze) and (handler.shells or handler.rings):
+            return True
         if isinstance(handler, SquadVeen) and handler.marks:
             return True
         return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late", "tornadoes", "heals"))
@@ -520,6 +524,9 @@ class SquadBoard:
             harmonie=self.allies[SquadHarmonie.uid].handler
             if harmonie and key in harmonie.wet:
                 factor *= 1 + harmonie.bb["move_speed"]
+        blaze = self.allies.get(SquadBlaze.uid)
+        if blaze and blaze.handler and key in blaze.handler.dots and self.frame < blaze.handler.restore:
+            factor *= 1 + blaze.handler.bb["move_speed"]
         if self.rupture:
             factor *= 1 + self.rupture.speed(key)
         sluggish = t.slow_ratio if self.frame < t.slow_until else 0

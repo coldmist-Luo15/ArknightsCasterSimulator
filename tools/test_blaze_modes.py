@@ -28,7 +28,7 @@ class BlazeModesTests(unittest.TestCase):
             actions.extend(dict(scene["actions"][1], operator_id=uid, frame=f) for f in presses)
             request = dict(scene, squad=[dict(operator=uid, skill=skill, module="X")], actions=actions,
                            end_frame=through)
-            with patch("arkengine.blaze_stage.prepare_continuous_ranged", side_effect=durable):
+            with patch("arkengine.ranged_operator_battle.prepare_continuous_ranged", side_effect=durable):
                 return run_caster_stage(tables, request)
 
         def rows(report, kind):

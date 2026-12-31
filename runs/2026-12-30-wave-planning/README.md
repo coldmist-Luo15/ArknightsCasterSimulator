@@ -143,3 +143,5 @@
 32. [维伊 S1、S2、S3](conditional-16.json.gz)共享储能和弹射。更新旧核查至共享攻速时钟，实测一次退态不清除在途弹。CV-EX-8 固定站位三局 15、14、20 杀。
 
 33. [秘术师储能的开发对照](storage-cv-develop.json.gz)加入不开技和不开技再返场的试验。[独立双随机](storage-cv-confirm.json.gz)未能保持开发收益，不把该轴当成通关或稳定提升。
+
+- [烛煌 S2/S3 与林](conditional-17.json.gz) 比较同一批敌人、同一站位的到格条件与晚开。S3 首轮补按多打 2 只，首漏仍早于技能。S1 宿主、撤退和刷新另有[逐帧对照](../../tools/test_squad_blaze.py)。

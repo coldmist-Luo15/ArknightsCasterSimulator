@@ -28,8 +28,8 @@ def durable_soldier(tables):
 class BlazeContinuousTests(unittest.TestCase):
     def test_four_loadouts_and_redeployment_reach_stage_settlement(self):
         tables = PinnedTables()
-        for slot, mod, frame, life in ((2, "X", 5362, 0), (2, "Y", 5362, 0),
-                                       (3, "X", 5300, 0), (3, "Y", 5800, 4)):
+        for slot, mod, frame, life in ((2, "X", 5361, 0), (2, "Y", 5361, 0),
+                                       (3, "X", 5299, 0), (3, "Y", 5818, 4)):
             for redeploy in (False, True):
                 with self.subTest(skill=slot, module=mod, redeploy=redeploy):
                     request = scenario(slot, mod)
@@ -63,7 +63,7 @@ class BlazeContinuousTests(unittest.TestCase):
         self.assertEqual(events(run, "restore_default_attack")[0]["frame"], 2059)
         self.assertEqual([e["kind"] for e in run["events"] if e["frame"] == 2062 and e["kind"].endswith("hit")],
                          ["skill_element_hit", "skill_projectile_hit"])
-        self.assertEqual((run["through_frame"], run["remaining_life"]), (3936, 0))
+        self.assertEqual((run["through_frame"], run["remaining_life"]), (3935, 0))
 
     def test_lethal_self_cost_can_recover_or_die_while_downed(self):
         for lethal in (False, True):
@@ -80,13 +80,13 @@ class BlazeContinuousTests(unittest.TestCase):
                 self.assertEqual(events(run, "reborn_barrier")[0]["remaining_q32"], 5700 * ONE)
                 if lethal:
                     self.assertEqual(events(run, "operator_defeated")[0]["frame"], 2252)
-                    self.assertEqual((run["through_frame"], run["remaining_life"]), (3936, 0))
+                    self.assertEqual((run["through_frame"], run["remaining_life"]), (3935, 0))
                 else:
                     self.assertEqual(events(run, "ally_heal")[0]["heal_q32"], 0)
                     self.assertEqual(events(run, "reborn_control_immune")[0]["frame"], 2261)
                     self.assertEqual(events(run, "reborn_sp")[0]["gained"], 8)
                     self.assertEqual(events(run, "reborn_end")[0]["frame"], 2909)
-                    self.assertEqual((run["through_frame"], run["remaining_life"]), (5486, 0))
+                    self.assertEqual((run["through_frame"], run["remaining_life"]), (5485, 0))
 
     def test_y_recovery_advances_while_bursting_enemy_is_in_range(self):
         tables = PinnedTables()
