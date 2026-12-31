@@ -12,6 +12,7 @@ from .ceobe_live import CeobeRoots
 from .elemental_casters import NYMPH
 from .fixed import ONE, mul
 from .hoolheyak_effects import LevitationField
+from .nightmare_effects import RuptureField
 from .recal_aphris import AphrisCombat
 from .recal_durin import DurinCombat
 from .recal_goldenglow import GoldenglowCombat
@@ -25,13 +26,14 @@ from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
-from .squad_ranged import RangedMember, SquadCeobe, SquadHoolheyak
+from .squad_ranged import RangedMember, SquadCeobe, SquadHoolheyak, SquadNightmare
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadNightmare.uid, n): SquadNightmare for n in (1,2)},
     **{(SquadHoolheyak.uid, n): SquadHoolheyak for n in (2, 3)},
     **{(SquadCeobe.uid, n): SquadCeobe for n in (1, 2, 3)},
     **{(MARCIL, n): SquadMarcille for n in (1, 2, 3)},
@@ -211,6 +213,10 @@ class SquadBoard:
             battle.world.incoming.live_projectiles = True
         self.targets_by_key = {key: Target(battle, key) for key in battle.states}
         self.allies = {uid: Ally(self, uid, card) for uid, card in battle.world.cards.items()}
+        nightm = self.allies.get(SquadNightmare.uid)
+        self.rupture = (RuptureField(battle, SquadNightmare.uid)
+                        if nightm and (nightm.card["skill"] == 2 or battle.request.get("rupture_applications"))
+                        else None)
         self.relays = set()
         self.live = LiveTargets(self)
         self.ifrit = IfritEffects(self) if IFRIT in self.allies else None
@@ -387,7 +393,7 @@ class SquadBoard:
 
     @staticmethod
     def has_projectiles(handler):
-        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late", "tornadoes"))
+        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late", "tornadoes", "heals"))
 
     def step_projectiles(self):
         for handler in self.detached[:]:
@@ -400,6 +406,8 @@ class SquadBoard:
 
     def incoming_damage(self, frame, uid, source, loss, damage_type, *, packet=None):
         a = self.allies.get(uid)
+        if uid == SquadNightmare.uid and a and a.alive and a.handler and a.handler.dodged(frame, source, loss, damage_type):
+            return 0
         if uid == DURIN and a and a.alive and a.handler and a.handler.evades(damage_type):
             self.log(
                 "durin_evade", operator_id=uid, source=source, damage_type=damage_type, prevented_q32=loss
@@ -411,6 +419,8 @@ class SquadBoard:
         return loss
 
     def after_walks(self):
+        if self.rupture:
+            self.rupture.tick_distance(self.frame)
         if self.binds:
             self.binds.after(self.frame)
         if self.ifrit:
@@ -472,6 +482,8 @@ class SquadBoard:
         snow = self.b.snow_motion
         if snow and key in snow.contacts:
             factor *= 1 + snow.contacts[key].layers * snow.snow_slow / ONE
+        if self.rupture:
+            factor *= 1 + self.rupture.speed(key)
         slowed = self.frame < t.slow_until
         ratio = (1 - t.slow_ratio if slowed else 1) * factor - 1
         if ratio and (key not in self.b.walks or ratio != getattr(t, "last_ratio", None)):

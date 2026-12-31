@@ -6,6 +6,7 @@ from types import SimpleNamespace
 from .caster_model import _assets
 from .ceobe_live import CeobeBattle
 from .hoolheyak_live import HoolheyakBattle
+from .nightmare_live import NightmareBattle
 
 
 class ActorWorld:
@@ -169,4 +170,10 @@ class SquadCeobe(RangedMember, CeobeBattle):
 class SquadHoolheyak(RangedMember, HoolheyakBattle):
     def configure(self, tables, request):
         self.lift_field = self.arena.lift
+        super().configure(tables, request)
+
+
+class SquadNightmare(RangedMember, NightmareBattle):
+    def configure(self, tables, request):
+        self.rupture = self.arena.rupture
         super().configure(tables, request)

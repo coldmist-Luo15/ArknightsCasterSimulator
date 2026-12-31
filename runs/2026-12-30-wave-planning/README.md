@@ -121,3 +121,5 @@
 [两轮原局观测和建议](followup-plan.json.gz) → [转向与改等斧手](followup-01.json.gz) → [保留第二轮开技再换格](followup-02.json.gz)。均从 F0 按原关卡复算。三组均为开发局，同组比较失败轴，没有新胜例。观察仅参与提案，实战仍等敌人和技力同时满足才按。
 
 - [霍尔海雅与刻俄柏](conditional-11.json.gz)记录 S2 逐发重选、S3 风团与同场队友的完整失败样本。[专测](../../tools/test_hoolheyak_team.py)包含刷怪和风团同帧的回归。
+
+- [夜魔治疗与创伤](conditional-12.json.gz)含同局两技能、原有五条调整与三条受伤条件。夜魔 S2 阵亡后仍有 42 次创伤，[专测](../../tools/test_nightmare_team.py)含阻挡停止位移。

@@ -8,7 +8,7 @@ from .necras_stage import NecrasBattle
 from .hoolheyak_live import HoolheyakBattle
 from .blaze_stage import run_blaze_stage
 from .elemental_casters import BLAZE
-from .caster_catalog import AMIYA, GALLUS, HAZE, IRIS, MORPHEUS_NAMES, PURGATORY, resolve_caster_loadout, stage_loadout, shared_barrier_loadout
+from .caster_catalog import AMIYA, GALLUS, HAZE, IRIS, MORPHEUS_NAMES, PURGATORY, REMOVED_SKILL_SLOTS, resolve_caster_loadout, stage_loadout, shared_barrier_loadout
 from .caster_squad_stage import OrdinaryCasterSquad
 from .morphs_stage import MorpheusBattle
 from .carnelian_live import CarnelianBattle
@@ -186,9 +186,16 @@ def _run_caster_stage(tables,request):
                  if (key := str(p.get("operator", p.get("operator_id"))).strip().casefold()) in names}
     # A fixed single-caster report can include specialist-only fields, e.g. blessing_available.
     conditional = any(isinstance(a.get("when"), dict) for a in actions)
+    # Legacy health probes name a receiver with a retired skill slot. Only that
+    # explicitly hit, uncommanded ally is a recipient. Never downgrade a solver row.
+    if mode is None and not conditional and request.get("incoming_hits"):
+        holders = {h.get("holder") for h in request["incoming_hits"]}
+        commanded = {a.get("operator_id") for a in actions if a.get("kind") == "skill"}
+        casters = {uid: p for uid, p in casters.items()
+                   if uid not in holders - commanded or p.get("skill") not in REMOVED_SKILL_SLOTS.get(uid, ())}
     fixed_solo = (len(request["squad"]) == 1 and actions and
                   all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit",
-                                                "char_4141_marcil", "char_2013_cerber", "char_4027_heyak") for a in actions))
+                                                "char_4141_marcil", "char_2013_cerber", "char_4027_heyak", "char_164_nightm") for a in actions))
     if mode in (None, "caster_combat") and (
             conditional or
             mode == "caster_combat" and all("operator_id" in a for a in actions)
