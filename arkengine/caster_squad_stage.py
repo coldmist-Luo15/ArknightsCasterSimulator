@@ -249,6 +249,8 @@ class CompanionCasters:
         paused, slowed, ratio = super().movement(key, frame)
         if self.shared_board:
             paused |= frame < self.shared_board.targets_by_key[key].stun_until
+            if self.shared_board.binds:
+                paused |= frame <= self.shared_board.binds.until.get(key, -1)
             if self.snow_motion:
                 paused |= frame < self.snow_motion.frozen.get(key, 0)
             effect = self.shared_board.movement(key)

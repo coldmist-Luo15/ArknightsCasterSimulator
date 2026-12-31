@@ -41,6 +41,24 @@ class ProbeChecks(unittest.TestCase):
                 event["damage_q32"], sum(v["damage_q32"] for v in (event["peel"], event["main"]) if v)
             )
 
+    def test_unmodded_auto_survival_keeps_the_loss_and_the_real_module(self):
+        auto = next(j for j in jobs(("team",), ["gdglow"], unmodded=True) if j["skill"] == 2)
+        result = probe(auto)
+        self.assertTrue(result["ok"], result["issues"])
+        (first,) = result["earlier_attempts"]
+        self.assertEqual(first["stop"], "stage_defeat")
+        self.assertIsNone(first["owner_defeated"])
+        self.assertEqual(first["issues"], ["自动技能未确认"])
+        self.assertEqual(first["request"]["squad"], result["request"]["squad"])
+        self.assertIsNone(result["request"]["squad"][0]["module"])
+        self.assertTrue(result["events_by_kind"]["gg_auto_skill_start"])
+
+    def test_unmodded_mapping_keeps_the_deployed_relay(self):
+        auto = next(j for j in jobs(("solo",), ["aphris"], unmodded=True) if j["skill"] == 1)
+        result = probe(auto)
+        self.assertTrue(result["ok"], result["issues"])
+        self.assertEqual(result["events_by_kind"]["relay_sustained"], 1)
+
     def test_move_preserves_first_failed_team(self):
         result = probe(job("nights", 2, "team"))
         self.assertTrue(result["ok"], result["issues"])

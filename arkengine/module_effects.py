@@ -38,7 +38,7 @@ def active_board(rows, elite, level, potential):
 
 
 def talent_rows(phase, talent_index, prefab_key, fallback):
-    for part in phase.get("parts", ()):
+    for part in (phase or {}).get("parts", ()):
         if part["isToken"] or part["target"] not in ("TALENT", "TALENT_DATA_ONLY"):
             continue
         rows = [r for r in part["addOrOverrideTalentDataBundle"]["candidates"] or ()

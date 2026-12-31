@@ -167,7 +167,7 @@ class TimelineTests(unittest.TestCase):
         tests = {
             "operator_hp": dict(actor=MORPH,value=100), "deployed":dict(actor=MORPH),
             "deployed_once":dict(actor=MORPH), "deployments":dict(actor=MORPH,value=1),
-            "deployment_is":dict(actor=MORPH,value=1),
+            "deployment_is":dict(actor=MORPH,value=1), "deployed_frames":dict(actor=MORPH,value=1),
             "absent":dict(actor="char_213_mostma"), "dp":dict(value=0),
             "enemy_hp":dict(target=key,value=100), "enemy_at":dict(target=key,row=2,col=3),
             "enemy_hp_above":dict(target=key,value=1),
@@ -182,9 +182,13 @@ class TimelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"普通图的眩晕计时"):
             validate_when(withdraw(700,[dict(type="not_stunned",actor=MORPH)]))
         self.assertFalse(t._matches(b,630,dict(type="deployment_is",actor=MORPH,value=2)))
+        for name in ("additional_chant", "familiar_upgrade_ready"):
+            self.assertFalse(t._matches(b,630,dict(type=name,actor="char_4141_marcil")))
+        self.assertFalse(t._matches(b,630,dict(type="enemy_in_base_range",target=BIRD),owner=MORPH))
         self.assertEqual(set(SIGNALS)-tests.keys(),
                          {"deployable","sp_ready","blocked","enemy_spawn","targeted","released","withdrawn","defeated",
-                          "deploy_reserve", "deploy_rejected", "group_kills", "carp_exposed", "not_stunned"})
+                          "deploy_reserve", "deploy_rejected", "group_kills", "carp_exposed", "not_stunned",
+                          "additional_chant", "familiar_upgrade_ready", "enemy_in_base_range"})
 
     def test_ordinary_conditional_and_resolved_manual_run_agree(self):
         d=normal()
@@ -284,7 +288,7 @@ class TimelineTests(unittest.TestCase):
 
     def test_support_withdraw_and_bench_card_are_observable(self):
         data=normal()
-        # 此处刻俄柏仅参与站位。艾雅法拉已随爱丽丝进入同场作战。
+        # 无模组短 ID 也走真实攻击。条件撤退及未部署时的候选卡须仍可观察。
         ally="char_2013_cerber"
         data["squad"]=data["squad"][:1]+[dict(operator_id=ally,skill=3)]
         data["actions"]=[data["actions"][0],dict(data["actions"][1],operator_id=ally),
@@ -296,8 +300,17 @@ class TimelineTests(unittest.TestCase):
         self.assertEqual(view.decisions[0]["frame"],1101)
         self.assertFalse(view.pieces)
         data["actions"][2]["when"]=dict(start=1050,delay=0,all=[dict(type="dp",value=1)])
+        screen=load_document(data).view(1152)
+        self.assertEqual(screen.receipts,{k:"已执行" for k in range(4)})
+        self.assertEqual([d["frame"] for d in screen.decisions],[1050,1051])
+        # 12F 在术师装载范围之外，仅用于核对站位卡的帧初撤退限制。
+        support=deepcopy(data)
+        support["squad"][-1]=dict(operator_id="char_009_12fce",skill=None)
+        for a in support["actions"][1:3]:
+            a["operator_id"]="char_009_12fce"
+        support["actions"][-1]["when"]["all"][0]["actor"]="char_009_12fce"
         with self.assertRaisesRegex(ValueError,"帧初撤退"):
-            run_caster_stage(native_tables(data),data)
+            run_caster_stage(native_tables(support),support)
         data["actions"]=[data["actions"][0],dict(frame=1300,kind="withdraw",operator_id=IRIS,
             when=dict(start=1030,all=[dict(type="deployable",actor=ally,row=2,col=5)]))]
         view=load_document(data).view(1030,(2,5))

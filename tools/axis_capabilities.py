@@ -13,7 +13,7 @@ __all__ = ("ADVICE", "MODERN", "RECAL", "SOLO", "TOGETHER", "available", "compat
 # paths would receive buffs but would not take their own autonomous turns.
 TOGETHER = LIVE_ALLIES
 MODERN = frozenset({*LIVE_ALLIES, MORPHEUS})
-SOLO = {uid: slots for uid, (_, slots) in SOLO_STAGE_HANDLERS.items()}
+SOLO = {uid: slots for uid, (_, slots) in SOLO_STAGE_HANDLERS.items() if uid not in TOGETHER}
 
 ADVICE = {
     "char_2013_cerber": "对高防单体开技，检查杂兵是否分走选靶。",

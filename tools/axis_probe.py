@@ -75,12 +75,12 @@ def stage_request(members, end, stage=STAGE):
     return q
 
 
-def jobs(modes=("team", "solo"), selections=()):
+def jobs(modes=("team", "solo"), selections=(), *, unmodded=False):
     for item in coverage(STAGE)["rows"]:
         uid = item["operator_id"]
         if selections and not any(p in (uid, uid.split("_")[-1], item["name"]) for p in selections):
             continue
-        for module in item["modules"]:
+        for module in (None,) if unmodded else item["modules"]:
             for mode in modes:
                 yield dict(
                     operator_id=uid,
@@ -131,10 +131,17 @@ def build(job, tables):
         end = 2901
         if job["mode"] == "solo" and short == "gdglow":
             stage, primary = "main_00-04", (5, 6, "DOWN")
+    if short == "aphris" and skill == 1:
+        # H12 is lethal before the first auto-cast without BLA-Y. Test a real
+        # retained station, including the period after its normal lifetime.
+        primary = (2, 3, "UP")
     group = [(short, skill, trigger == "MANUAL", primary, job["module"])]
     if job["mode"] == "team":
         group.append(("gallus" if short == "durin" else "durin", None, False, companion, None))
     q = stage_request(group, end, stage)
+    # In a probe, null selects the actual unequipped state, even if the benchmark
+    # supplies a module as the default in stage_request.
+    q["squad"][0]["module"] = job["module"]
     if short == "aphris":
         # A straight cast alone would fail to check hand, tile and redirect logic.
         if skill == 3:
@@ -144,15 +151,17 @@ def build(job, tables):
             gate = dict(deepcopy(rule), delay=4)
         else:
             gate = dict(start=1, delay=1, all=[dict(type="deployed", actor=uid), dict(type="dp", value=7)])
+        if skill == 1:
+            gate["all"].append(dict(type="deployed_frames", actor=uid, value=360))
         q["actions"].append(
             dict(
                 frame=55,
                 kind="relay_deploy",
                 operator_id=uid,
                 relay="probe",
-                row=5,
-                col=11,
-                direction="LEFT",
+                row=3 if skill == 1 else 5,
+                col=3 if skill == 1 else 11,
+                direction="RIGHT" if skill == 1 else "LEFT",
                 when=gate,
             )
         )
@@ -166,7 +175,14 @@ def attempt(job, *, debug=False, alternate=False):
     try:
         t = load_tables(version)
         q, trigger = build(job, t)
-        if alternate:
+        if alternate == "auto":
+            # The owner can die, or the stage can end before a long auto skill.
+            # Keep both skill and loadout, retry the two deployments on a quieter map.
+            q["stage_id"] = "main_00-04"
+            for a, (row, col, direction) in zip(q["actions"], ((5, 6, "DOWN"), (3, 5, "RIGHT")), strict=True):
+                a.update(row=row, col=col, direction=direction)
+                a["when"]["all"][0].update(row=row, col=col)
+        elif alternate:
             a = q["actions"][1]
             a.update(row=4, col=2, direction="UP")
             a["when"]["all"][0].update(row=4, col=2)
@@ -189,6 +205,10 @@ def attempt(job, *, debug=False, alternate=False):
             hits=actor["positive_hits"],
             actors=scope["operators"],
             events_by_kind=counters,
+            owner_defeated=next(
+                (e["frame"] for e in ev if e["kind"] == "operator_defeated" and e.get("operator_id") == uid),
+                None,
+            ),
         )
         if debug:
             result["events"] = ev
@@ -207,8 +227,11 @@ def attempt(job, *, debug=False, alternate=False):
                 pressed=pressed,
                 hit_from_press=pressed is not None and last_hit is not None and last_hit >= pressed,
             )
-        if uid.endswith("_aphris") and not counters.get("relay_deploy"):
-            misses.append("中继未落地")
+        if uid.endswith("_aphris"):
+            if not counters.get("relay_deploy"):
+                misses.append("中继未落地")
+            if job["skill"] == 1 and not counters.get("relay_sustained"):
+                misses.append("常驻没有保留先前中继")
         for i, a in enumerate(q["actions"]):
             if receipts.get(i) != "已执行":
                 misses.append(f"{a['kind']} {a['operator_id']} {receipts.get(i, '未触发')}")
@@ -226,11 +249,21 @@ def attempt(job, *, debug=False, alternate=False):
 
 def probe(job, *, debug=False):
     first = attempt(job, debug=debug)
-    # Preserve the initial failure. Move only the companion when the primary
-    # did its job and no other issue needs diagnosis.
-    if first["issues"] != ["全员命中未确认"]:
+    # Preserve the failed attempt. Change the firing line only when the
+    # missing observation has a specific explanation in the original replay.
+    if first["issues"] == ["全员命中未确认"]:
+        alternative = "move"
+    elif (
+        first["issues"] == ["自动技能未确认"]
+        and job["mode"] == "team"
+        and first["request"]["stage_id"] == STAGE
+        and [a["kind"] for a in first["request"]["actions"]] == ["deploy", "deploy"]
+        and (first["owner_defeated"] is not None or first["stop"] == "stage_defeat")
+    ):
+        alternative = "auto"
+    else:
         return first
-    second = attempt(job, debug=debug, alternate=True)
+    second = attempt(job, debug=debug, alternate=alternative)
     second["earlier_attempts"] = [first]
     return second
 
@@ -259,10 +292,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--operator", action="append", default=[])
     p.add_argument("--mode", choices=["solo", "team", "both"], default="both")
+    p.add_argument("--unmodded", action="store_true", help="每个技能仅取无模组配置，和满配基准分开核验")
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
-    todo = list(jobs(("team", "solo") if args.mode == "both" else (args.mode,), args.operator))
+    todo = list(
+        jobs(("team", "solo") if args.mode == "both" else (args.mode,), args.operator, unmodded=args.unmodded)
+    )
     if not todo or args.workers < 1:
         p.error("请提供装载目录内的干员与正整数进程数")
     if args.workers == 1:

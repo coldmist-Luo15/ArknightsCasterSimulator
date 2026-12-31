@@ -8,6 +8,7 @@ from .area_caster_skills import APHRIS
 from .attack_range import cached_box_contact
 from .caster_catalog import GALLUS
 from .caster_drone_chain_mystic import GG, LAPPLAND
+from .ceobe_live import CeobeRoots
 from .elemental_casters import NYMPH
 from .fixed import ONE, mul
 from .recal_aphris import AphrisCombat
@@ -23,12 +24,14 @@ from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
+from .squad_ranged import RangedMember, SquadCeobe
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadCeobe.uid, n): SquadCeobe for n in (1, 2, 3)},
     **{(MARCIL, n): SquadMarcille for n in (1, 2, 3)},
     **{(IFRIT, n): SquadIfrit for n in (2, 3)},
     **{(MANTRA, n): SquadMantra for n in (2, 3)},
@@ -185,6 +188,7 @@ class SquadBoard:
         self.rows, self.cols = battle.scene["rows"], battle.scene["cols"]
         self.detached = []
         self.mana_history = []
+        self.binds = CeobeRoots(battle) if SquadCeobe.uid in battle.world.cards else None
         self.tiles = battle.world.tiles
         self.logos = self
         self.mantra = None
@@ -398,10 +402,14 @@ class SquadBoard:
         return loss
 
     def after_walks(self):
+        if self.binds:
+            self.binds.after(self.frame)
         if self.ifrit:
             self.ifrit.aura(self.allies[IFRIT].handler)
 
     def before_incoming(self):
+        if self.binds:
+            self.binds.before(self.frame)
         if self.time_field:
             self.time_field.update_sp()
             self.time_field.before_walks(self.frame)
@@ -535,7 +543,12 @@ class SquadActor:
 
     def __init__(self, battle, card):
         self.arena = battle.shared_board
-        self.actor = self.arena.allies[card["operator_id"]]
+        uid = card["operator_id"]
+        # The native wave lists receivers only for cards with a deployment order.
+        # A bench card can still be referenced by a deployable/absent condition.
+        if uid not in self.arena.allies:
+            self.arena.allies[uid] = Ally(self.arena, uid, card)
+        self.actor = self.arena.allies[uid]
         self.actor.card = card
         self.factory = HANDLERS[self.actor.uid, card["skill"]]
         self.generation = None
@@ -548,6 +561,8 @@ class SquadActor:
     @property
     def recover(self):
         h = self.actor.handler
+        if isinstance(h, RangedMember):
+            return h.member_recovery
         if self.actor.uid in (LOGOS, MANTRA):
             return h.recover
         return h.unblock if hasattr(h, "unblock") else h.recovery
@@ -584,7 +599,7 @@ class SquadActor:
         self.sync()
 
     def button(self, frame, action):
-        if self.actor.uid in (SNOW, IFRIT, MARCIL):
+        if self.actor.uid in (SNOW, IFRIT, MARCIL) or isinstance(self.actor.handler, RangedMember):
             self.actor.handler.press(action.get("phase", "after_tick"))
         else:
             self.actor.handler.press()

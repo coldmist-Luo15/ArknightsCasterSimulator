@@ -66,7 +66,7 @@ STAGE_SKILLS = {
 # These stage handlers own one active caster. Match the same card registry in the
 # editor and planner, so adding a valid skill cannot leave a stale second allowlist.
 SOLO_STAGE_HANDLERS = {
-    "char_2013_cerber": (CeobeBattle, (1, 2)),
+    "char_2013_cerber": (CeobeBattle, (1, 2, 3)),
     "char_4027_heyak": (HoolheyakBattle, (3,)),
     "char_164_nightm": (NightmareBattle, (1, 2)),
     NecrasBattle.uid: (NecrasBattle, (1, 2, 3)),
@@ -188,7 +188,7 @@ def _run_caster_stage(tables,request):
     conditional = any(isinstance(a.get("when"), dict) for a in actions)
     fixed_solo = (len(request["squad"]) == 1 and actions and
                   all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit",
-                                                "char_4141_marcil") for a in actions))
+                                                "char_4141_marcil", "char_2013_cerber") for a in actions))
     if mode in (None, "caster_combat") and (
             conditional or
             mode == "caster_combat" and all("operator_id" in a for a in actions)

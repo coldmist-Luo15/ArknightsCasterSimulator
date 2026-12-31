@@ -128,9 +128,9 @@ class RangedStageTargets(MovingTargets):
                 if (row := self.by_id(key,frame,projectile_born=projectile_born,observer_born=observer_born)) is not None
                 and self.selectable(key,frame)]
 
-    def select(self,rows,frame,*,frame_by_target=None):
+    def select(self,rows,frame,*,frame_by_target=None,observer_born=None):
         by_key={r["id"]:r for r in rows}
-        ordered=self.wave.attack_order(list(by_key),frame,observer_born=self.deployment_frame,
+        ordered=self.wave.attack_order(list(by_key),frame,observer_born=self.deployment_frame if observer_born is None else observer_born,
             after_objects=bool(frame_by_target) and all(f==frame for f in frame_by_target.values()))
         return by_key[ordered[0]]
 

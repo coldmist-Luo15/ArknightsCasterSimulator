@@ -270,8 +270,8 @@ def stage_loadout(tables,pick):
         require_available_skill(pick.get("operator_id"), pick.get("skill"))
         return pick
     card=resolve_caster_loadout(tables,**{k:v for k,v in pick.items() if k!="skin_id"})
-    if not supports_combat_loadout(card):
-        raise ValueError("术师快捷装载需要选择一个常规模组")
+    # Stage requests use the same legal equipment choices as a full squad row.
+    # The stricter supports_combat_loadout check belongs to the isolated event runner.
     config={k:card[k] for k in ("operator_id","elite","level","potential","skill","skill_level","module","module_level")}
     if "skin_id" in pick:
         config["skin_id"]=pick["skin_id"]

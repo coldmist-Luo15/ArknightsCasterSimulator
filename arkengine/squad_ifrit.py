@@ -215,7 +215,10 @@ class SquadIfrit:
         scale = ONE
         if source != "ordinary_attack":
             scale = _raw_f32(self.skill["burn.atk_scale" if source == "burn_tick" else "atk_scale"])
-        distance = ONE if self.delta else ifrit_distance_factor(self.place, self.trait, t.position)
+        distance = (
+            ifrit_distance_factor(self.place, self.trait, t.position)
+            if "min_dist" in self.trait else ONE
+        )
         damage = b.arts(
             self.a,
             t,
