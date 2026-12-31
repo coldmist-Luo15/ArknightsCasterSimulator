@@ -72,7 +72,7 @@ SOLO_STAGE_HANDLERS = {
     NecrasBattle.uid: (NecrasBattle, (1, 2, 3)),
     PassengerBattle.uid: (PassengerBattle, (2, 3)),
     CarnelianBattle.uid: (CarnelianBattle, (1, 2, 3)),
-    HarmonieBattle.uid: (HarmonieBattle, (2,)),
+    HarmonieBattle.uid: (HarmonieBattle, (1, 2)),
 }
 
 ORDINARY_STAGE_SKILLS = {
@@ -195,7 +195,7 @@ def _run_caster_stage(tables,request):
                    if uid not in holders - commanded or p.get("skill") not in REMOVED_SKILL_SLOTS.get(uid, ())}
     fixed_solo = (len(request["squad"]) == 1 and actions and
                   all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit",
-                                                "char_4141_marcil", "char_2013_cerber", "char_4027_heyak", "char_164_nightm", PassengerBattle.uid) for a in actions))
+                                                "char_4141_marcil", "char_2013_cerber", "char_4027_heyak", "char_164_nightm", PassengerBattle.uid, HarmonieBattle.uid) for a in actions))
     if mode in (None, "caster_combat") and (
             conditional or
             mode == "caster_combat" and all("operator_id" in a for a in actions)

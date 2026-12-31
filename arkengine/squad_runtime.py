@@ -11,6 +11,7 @@ from .caster_drone_chain_mystic import GG, LAPPLAND
 from .ceobe_live import CeobeRoots
 from .elemental_casters import NYMPH
 from .fixed import ONE, mul
+from .harmonie_motion import BlockingMotion
 from .hoolheyak_effects import LevitationField
 from .nightmare_effects import RuptureField
 from .passenger_live import ChainSlows
@@ -30,6 +31,7 @@ from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_ranged import (
     RangedMember,
     SquadCeobe,
+    SquadHarmonie,
     SquadHoolheyak,
     SquadNightmare,
     SquadPassenger,
@@ -40,6 +42,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadHarmonie.uid,n): SquadHarmonie for n in (1,2)},
     **{(SquadPassenger.uid,n): SquadPassenger for n in (2,3)},
     **{(SquadNightmare.uid, n): SquadNightmare for n in (1,2)},
     **{(SquadHoolheyak.uid, n): SquadHoolheyak for n in (2, 3)},
@@ -206,6 +209,7 @@ class SquadBoard:
         self.rows, self.cols = battle.scene["rows"], battle.scene["cols"]
         self.detached = []
         self.late_events = {}
+        self.harmonie_motion = BlockingMotion(battle) if SquadHarmonie.uid in battle.world.cards else None
         self.chain_slows = ChainSlows(self.tables) if SquadPassenger.uid in battle.world.cards else None
         self.mana_history = []
         self.binds = CeobeRoots(battle) if SquadCeobe.uid in battle.world.cards else None
@@ -494,6 +498,10 @@ class SquadBoard:
         snow = self.b.snow_motion
         if snow and key in snow.contacts:
             factor *= 1 + snow.contacts[key].layers * snow.snow_slow / ONE
+        if self.harmonie_motion:
+            harmonie=self.allies[SquadHarmonie.uid].handler
+            if harmonie and key in harmonie.wet:
+                factor *= 1 + harmonie.bb["move_speed"]
         if self.rupture:
             factor *= 1 + self.rupture.speed(key)
         sluggish = t.slow_ratio if self.frame < t.slow_until else 0

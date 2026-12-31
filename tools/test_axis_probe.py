@@ -3,7 +3,7 @@
 import unittest
 
 from arkengine.caster_start import trace_manual_inputs
-from tools.axis_probe import automatic_evidence, jobs, probe, summary
+from tools.axis_probe import automatic_evidence, jobs, manual_evidence, probe, summary
 
 
 def job(name, slot, mode):
@@ -11,6 +11,19 @@ def job(name, slot, mode):
 
 
 class ProbeChecks(unittest.TestCase):
+    def test_manual_requires_the_correct_owner_mode_and_positive_damage(self):
+        uid = "char_297_hamoni"
+        real = dict(kind="projectile_hit", operator_id=uid, frame=61, damage_q32=1, skill_attack=True)
+        bad = [
+            dict(real, operator_id="other"),
+            dict(real, frame=48),
+            dict(real, skill_attack=False),
+            dict(real, damage_q32=0),
+        ]
+        self.assertIsNone(manual_evidence(uid, 1, bad, 50))
+        self.assertIsNone(manual_evidence(uid, 2, [real], 50))
+        self.assertEqual(manual_evidence(uid, 1, [*bad, real], 50)["frame"], 61)
+
     def test_auto_requires_matching_activation_and_owner(self):
         uid = "char_134_ifrit"
         self.assertIsNone(automatic_evidence(uid, 2, [dict(kind="ordinary_attack", frame=52)]))

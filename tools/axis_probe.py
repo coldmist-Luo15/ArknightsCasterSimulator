@@ -107,6 +107,37 @@ AUTO_EVENTS = {
 }
 
 
+# A successful input and subsequent normals alone do not prove a manual effect.
+# Flagged entries share an event name with basic attacks.
+MANUAL_EFFECTS = {
+    ("cerber", 2): ("impact", True),
+    ("cerber", 3): ("impact", True),
+    ("heyak", 2): ("impact", True),
+    ("heyak", 3): ("tornado_hit", False),
+    ("nightm", 1): ("heal_projectile_hit", False),
+    ("pasngr", 2): ("chain_impact", True),
+    ("pasngr", 3): ("storm_hit", False),
+    ("hamoni", 1): ("projectile_hit", True),
+    ("hamoni", 2): ("water_damage", False),
+}
+
+
+def manual_evidence(uid, slot, events, pressed):
+    effect = MANUAL_EFFECTS.get((uid.split("_")[-1], slot))
+    if not effect or pressed is None:
+        return None
+    kind, flagged = effect
+    for e in events:
+        if e["frame"] < pressed or e["kind"] != kind or e.get("operator_id", e.get("source")) != uid:
+            continue
+        if flagged and not e.get("skill_attack"):
+            continue
+        if kind != "heal_projectile_hit" and e.get("damage_q32", 0) <= 0:
+            continue
+        return dict(frame=e["frame"], kind=kind, target=e.get("target"))
+    return None
+
+
 def automatic_evidence(uid, slot, events):
     expected = AUTO_EVENTS.get((uid.split("_")[-1], slot))
     if not expected:
@@ -227,6 +258,10 @@ def attempt(job, *, debug=False, alternate=False):
                 pressed=pressed,
                 hit_from_press=pressed is not None and last_hit is not None and last_hit >= pressed,
             )
+            if (uid.split("_")[-1], job["skill"]) in MANUAL_EFFECTS:
+                result["manual_effect"] = manual_evidence(uid, job["skill"], ev, pressed)
+                if not result["manual_effect"]:
+                    misses.append("未确认手动技能效果")
         if uid.endswith("_aphris"):
             if not counters.get("relay_deploy"):
                 misses.append("中继未落地")

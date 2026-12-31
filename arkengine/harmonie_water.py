@@ -132,7 +132,6 @@ class WaterAttacks:
         self.capacity,self.stored=capacity,stored
         self.power=profile["attack_raw"]
         self.blocked_scale=_raw_f32(profile["blocked_attack_scale"])
-        self.boosted=mul(self.power,self.blocked_scale)
         self.projectiles=[]
         self.pending=None
         self.search=attach+1
@@ -159,8 +158,8 @@ class WaterAttacks:
         self.charge_cycle=self.charge_timing.repeat_frames(step)
         self.charge_wait=self.charge_timing.hit_delay
 
-    def advance(self,frame,enemies,hp,pick,damage,*,move_flights=True):
-        for bullet in tuple(self.projectiles) if move_flights else ():
+    def move(self,frame,enemies,hp,damage):
+        for bullet in tuple(self.projectiles):
             key=bullet["target"]
             if key not in enemies or hp[key]<=HP_EPSILON:
                 self.projectiles.remove(bullet)
@@ -173,9 +172,32 @@ class WaterAttacks:
             bullet["position"]=move.position
             if move.reached:
                 blocking=enemy["blocked"] or enemy.get("is_blocking",False)
-                damage(frame,key,self.boosted if blocking else self.power,"projectile_hit",
-                       packet=bullet["packet"],mount=bullet["mount"],blocked=enemy["blocked"],is_blocking=enemy.get("is_blocking",False))
+                power=mul(bullet.get("detached_power",self.power),bullet.get("attack_scale",ONE))
+                if blocking and "detached_power" not in bullet:
+                    power=mul(power,self.blocked_scale)
+                damage(frame,key,power,"projectile_hit",
+                       packet=bullet["packet"],mount=bullet["mount"],blocked=enemy["blocked"],is_blocking=enemy.get("is_blocking",False),
+                       skill_attack=bullet["skill_attack"],projectile=bullet["projectile"])
                 self.projectiles.remove(bullet)
+
+    def emit(self,frame,key,enemies,clock,*,sample=None,scale=ONE):
+        target=enemies[key]
+        row,col=target["position"]
+        recipient=dict(target,row=row,col=col,tile_z=target.get("tile_z",0))
+        for index,mount in enumerate(self.mounts[:1+self.stored]):
+            origin,hit=stationary_cast_mounts(self.tables,HAMONI,clock,self.place,recipient,self.facing,
+                                             mount=mount,field=self.mount_fields[mount],caster_face_sign=self.face_sign,sample_seconds=sample)
+            packet="stored" if index else "primary"
+            self.events.append(dict(kind="projectile_release",frame=frame,target=key,mount=mount,packet=packet,
+                               projectile=self.keys[int(index>0)],blocked=target["blocked"]))
+            self.projectiles.append(dict(target=key,attack_scale=scale,mount=mount,packet=packet,position=origin,
+                                    skill_attack=self.active,projectile=self.keys[int(index>0)],
+                                    hit_offset=(hit[0]-col,hit[1]-row,hit[2]-recipient["tile_z"])))
+        self.stored=0
+
+    def advance(self,frame,enemies,hp,pick,damage,*,move_flights=True):
+        if move_flights:
+            self.move(frame,enemies,hp,damage)
         if frame==self.search:
             candidates=[key for key,e in enemies.items() if hp[key]>HP_EPSILON and e.get("targetable",True)
                         and (not self.active or not e.get("airborne",False) and (e["blocked"] or e.get("is_blocking",False)))
@@ -202,18 +224,7 @@ class WaterAttacks:
             elif key not in enemies or hp[key]<=HP_EPSILON:
                 self.events.append(dict(kind="attack_skipped",frame=frame,target=key,stored=self.stored))
             else:
-                target=enemies[key]
-                row,col=target["position"]
-                recipient=dict(target,row=row,col=col,tile_z=target.get("tile_z",0))
-                for index,mount in enumerate(self.mounts[:1+self.stored]):
-                    origin,hit=stationary_cast_mounts(self.tables,HAMONI,self.shot["clock"],self.place,recipient,self.facing,
-                                                     mount=mount,field=self.mount_fields[mount],caster_face_sign=self.face_sign)
-                    packet="stored" if index else "primary"
-                    self.events.append(dict(kind="projectile_release",frame=frame,target=key,mount=mount,packet=packet,
-                                       projectile=self.keys[int(index>0)],blocked=target["blocked"]))
-                    self.projectiles.append(dict(target=key,mount=mount,packet=packet,position=origin,
-                                            hit_offset=(hit[0]-col,hit[1]-row,hit[2]-recipient["tile_z"])))
-                self.stored=0
+                self.emit(frame,key,enemies,self.shot["clock"])
 
 
 def run_harmonie_water_battle(tables,card,scene):

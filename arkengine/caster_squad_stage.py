@@ -260,10 +260,20 @@ class CompanionCasters:
         if self.shared_board:
             self.shared_board.before_incoming()
 
+    def blocked_attack(self,frame,uid,key):
+        motion = self.shared_board and self.shared_board.harmonie_motion
+        if not motion or not motion.blocked_attack(frame,uid,key):
+            super().blocked_attack(frame,uid,key)
+
     def update_walks(self,frame):
+        motion = self.shared_board and self.shared_board.harmonie_motion
+        if motion:
+            motion.before(frame)
         if self.shared_board and self.shared_board.lift:
             self.shared_board.advance_lift(frame)
         super().update_walks(frame)
+        if motion:
+            motion.after(frame)
 
     def unblockable(self, key, frame):
         if self.shared_board and self.shared_board.lift and self.shared_board.lift.lifted(key,frame):
@@ -273,6 +283,8 @@ class CompanionCasters:
     def movement(self, key, frame):
         paused, slowed, ratio = super().movement(key, frame)
         if self.shared_board:
+            if self.shared_board.harmonie_motion:
+                paused |= frame < self.shared_board.harmonie_motion.resume_move.get(key,0)
             if self.shared_board.lift:
                 paused |= self.shared_board.lift.paused(key,frame)
             paused |= frame < self.shared_board.targets_by_key[key].stun_until

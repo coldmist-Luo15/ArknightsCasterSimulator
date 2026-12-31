@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 from .caster_model import _assets
 from .ceobe_live import CeobeBattle
+from .harmonie_live import HarmonieBattle
 from .hoolheyak_live import HoolheyakBattle
 from .nightmare_live import NightmareBattle
 from .passenger_live import PassengerBattle
@@ -191,3 +192,15 @@ class SquadPassenger(RangedMember, PassengerBattle):
     @property
     def current_frame(self):
         return self.frame
+
+
+class SquadHarmonie(RangedMember, HarmonieBattle):
+    def configure(self, tables, request):
+        self.motion = self.arena.harmonie_motion
+        super().configure(tables, request)
+
+    def objects(self):
+        if self.closed:
+            self.tick(self.frame)
+        else:
+            super().objects()

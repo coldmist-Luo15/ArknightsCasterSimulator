@@ -129,3 +129,5 @@
 - [异客射程与模组](chain-01.json.gz)收录 S2、S3 两份原轴和十份交叉试验。S3 首次预约仍保留连续可见两帧。[普通图条件用例](../../tools/test_passenger_team.py)。
 
 - [首漏差一次伤害时的三个对照](finisher-01.json.gz)均由允许的模组和同手接敌条件生成，仍未过关。
+
+- [和弦 S1 与 S2 的三份混队试验](conditional-13.json.gz)包含一份未能开技的失败。程序回归另核对 [S3-6 阻挡与离场](../../tools/test_harmonie_team.py)。
