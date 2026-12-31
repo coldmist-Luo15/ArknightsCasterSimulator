@@ -110,6 +110,7 @@ AUTO_EVENTS = {
 # A successful input and subsequent normals alone do not prove a manual effect.
 # Flagged entries share an event name with basic attacks.
 MANUAL_EFFECTS = {
+    ("qanik", 2): ("link_arts", False),
     ("necras", 1): ("servant_blast", False),
     ("necras", 2): ("tether_hit", False),
     ("necras", 3): ("necras_s3_hit", False),

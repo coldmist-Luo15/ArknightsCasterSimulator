@@ -49,7 +49,8 @@ def fragility_profile(tables, card, evidence=None):
 
 class QanikAura:
     """One collision pair. An admitted parent survives motion changes until collision exit."""
-    def __init__(self, profile):
+    def __init__(self, profile, *, external_clock=False):
+        self.external_clock = external_clock
         self.period,self.scale = profile
         self.touching = False
         self.timer = None

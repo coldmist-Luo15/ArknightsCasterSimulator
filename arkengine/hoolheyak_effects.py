@@ -1,4 +1,4 @@
-"""Hoolheyak's timed LEVITATE effects, owned by living receivers, not the caster."""
+"""Shared timed LEVITATE effects, owned by living receivers, not the caster."""
 
 from .fixed import mul
 from .levitate import WalkingLevitate
@@ -10,8 +10,9 @@ class LevitationField:
         self.b = battle
         self.uid = uid
         self.active = {}
+        self.sources = {}
 
-    def apply(self, frame, key, release, duration):
+    def apply(self, frame, key, release, duration, *, source=None):
         b = self.b
         adjusted = mul(duration, _raw_f32(b.resistance(key, frame)))
         if adjusted <= 0:
@@ -23,6 +24,7 @@ class LevitationField:
         else:
             anchor = lift.frame
         lift.apply(anchor, adjusted, b.step)
+        self.sources[key] = source or self.uid
         if anchor < frame:
             lift.advance(frame)
         self._height(key, lift, frame)
@@ -45,9 +47,10 @@ class LevitationField:
             self._height(key, lift, start)
             if frame == lift.expires:
                 b.states[key].airborne = b.world.stats[key].get("airborne", False)
-                b.log("landed", frame, target=key, operator_id=self.uid)
+                b.log("landed", frame, target=key, operator_id=self.sources[key])
             if frame > lift.expires and not lift.height:
                 del self.active[key]
+                del self.sources[key]
                 del b.world.levitations[key]
 
     def lifted(self, key, frame):

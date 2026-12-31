@@ -29,6 +29,7 @@ from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_necras import SquadNecras
+from .squad_qanik import SquadQanik
 from .squad_ranged import (
     RangedMember,
     SquadCarnelian,
@@ -44,6 +45,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    (SquadQanik.uid, 2): SquadQanik,
     **{(SquadNecras.uid, n): SquadNecras for n in (1, 2, 3)},
     **{(SquadCarnelian.uid, n): SquadCarnelian for n in (1, 2, 3)},
     **{(SquadHarmonie.uid,n): SquadHarmonie for n in (1,2)},
@@ -218,7 +220,8 @@ class SquadBoard:
         self.mana_history = []
         self.carnelian_controls = {}
         self.binds = CeobeRoots(battle) if SquadCeobe.uid in battle.world.cards else None
-        self.lift = LevitationField(battle,SquadHoolheyak.uid) if SquadHoolheyak.uid in battle.world.cards else None
+        self.lift = (LevitationField(battle, SquadHoolheyak.uid)
+                     if {SquadHoolheyak.uid, SquadQanik.uid}.intersection(battle.world.cards) else None)
         self.tiles = battle.world.tiles
         self.logos = self
         self.mantra = None
@@ -438,6 +441,9 @@ class SquadBoard:
         return loss
 
     def after_walks(self):
+        snow = self.allies.get(SquadQanik.uid)
+        if snow and snow.alive and snow.handler:
+            snow.handler.receiver_updates(self.frame)
         if self.late_events:
             self.events.extend(self.late_events.pop(self.frame, ()))
         if self.rupture:

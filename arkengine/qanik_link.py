@@ -17,13 +17,7 @@ from .trace_motion import ordinary_trace_step
 from .volley_damage import _raw_f32
 
 
-def run_qanik_link(tables, card, scene, *, snapshot, choose, mounts, on_lift=None, on_land=None, owner_before=None,
-                   prior_hp=None, prior_shots=(),continuation=None):
-    """One after-tick button. snapshot returns ordinary live enemy centres in native update order.
-
-    A lifted receiver stays at its impact position. The caller owns motion after
-    landing and the initial geometry/HP of off-target neighbours.
-    """
+def lasso_profile(tables,card):
     if card["operator_id"]!=QANIK or card["skill"]!=2:
         raise ValueError("坠雪需要雪绒二技能")
     evidence=caster_prefab_evidence(tables,QANIK,2,skill_level=card["skill_level"],
@@ -46,6 +40,43 @@ def run_qanik_link(tables, card, scene, *, snapshot, choose, mounts, on_lift=Non
         not periodic["waitFirstTriggerInterval"] or blast["_useDynamicTreeForRadius"] or not blast["_useRadius"] or
         blast["_excludeTarget"] or blast["_checkTargetAlive"] or not animation["_waitForAttachFinishEvent"]):
         raise ValueError("套索、附着、落地或收招配置与已解析的普通分支不符")
+    return evidence,attack,animation,lasso,mover,periodic,derived,blast
+
+
+def lasso_end(tables,card,face,attack,animation,cast_frame,last_invalid,stop_phase):
+    dt=tables.fixed_timestep()
+    actions=animation["_default"]
+    clips=read_skin_actions(tables,"chararts/"+QANIK+".ab","defaultskin",
+                            [actions["beginAnim"],actions["endAnim"]])["views"][face.lower()]["actions"]
+    begin_clip,end_clip=clips[actions["beginAnim"]],clips[actions["endAnim"]]
+    duration=card["skill_row"]["duration"]
+    if (begin_clip["speed"]!=1 or end_clip["speed"]!=1
+            or duration<=begin_clip["duration"]+end_clip["duration"] or attack["_cooldownKey"]!="duration"):
+        raise ValueError("坠雪三段动画的时长缩放发生变化")
+    # Animator is started in OnCastStart. The ability's cast coroutine is registered
+    # next, then the per-target DoLink coroutines. SimulateTick polls in list order.
+    notified=last_invalid+int(stop_phase=="COROUTINES")
+    # The finish listener is subscribed before playing Begin. It latches early
+    # notifications. Even with that bit set, WaitWhileForFixedSeconds yields once.
+    loop_start=cast_frame+fixed_wait_frames(single(begin_clip["duration"]/dt))
+    end_start=max(loop_start,notified)+1
+    cast_end=end_start+fixed_wait_frames(single(end_clip["duration"]/dt))
+    # ATTACK_FINISH notifies Character.OnSkillFinish early. Ability.isAffecting
+    # still reads isCasting while waiting for ANIM_END. Use the same after-fixed
+    # recovery gate as run_committed_cast.
+    tail=[(notified,"attack_finish"),(end_start,"end_animation"),(cast_end,"cast_end"),
+          (cast_end+2,"first_unblocked_recovery_tick")]
+    return cast_end,tail
+
+
+def run_qanik_link(tables, card, scene, *, snapshot, choose, mounts, on_lift=None, on_land=None, owner_before=None,
+                   prior_hp=None, prior_shots=(),continuation=None):
+    """One after-tick button. snapshot returns ordinary live enemy centres in native update order.
+
+    A lifted receiver stays at its impact position. The caller owns motion after
+    landing and the initial geometry/HP of off-target neighbours.
+    """
+    evidence,attack,animation,lasso,mover,periodic,derived,blast=lasso_profile(tables,card)
     bb={v["key"]:v["value"] for v in card["skill_row"]["blackboard"]}
     aura_profile=fragility_profile(tables,card,evidence)
     dt=tables.fixed_timestep()
@@ -237,27 +268,7 @@ def run_qanik_link(tables, card, scene, *, snapshot, choose, mounts, on_lift=Non
             break
     if last_invalid is None:
         return dict(result,status="active_at_horizon",through_frame=end)
-    actions=animation["_default"]
-    clips=read_skin_actions(tables,"chararts/"+QANIK+".ab","defaultskin",
-                            [actions["beginAnim"],actions["endAnim"]])["views"][face.lower()]["actions"]
-    begin_clip,end_clip=clips[actions["beginAnim"]],clips[actions["endAnim"]]
-    duration=card["skill_row"]["duration"]
-    if (begin_clip["speed"]!=1 or end_clip["speed"]!=1
-            or duration<=begin_clip["duration"]+end_clip["duration"] or attack["_cooldownKey"]!="duration"):
-        raise ValueError("坠雪三段动画的时长缩放发生变化")
-    # Animator is started in OnCastStart. The ability's cast coroutine is registered
-    # next, then the per-target DoLink coroutines. SimulateTick polls in list order.
-    notified=last_invalid+int(stop_phase=="COROUTINES")
-    # The finish listener is subscribed before playing Begin. It latches early
-    # notifications. Even with that bit set, WaitWhileForFixedSeconds yields once.
-    loop_start=begin["cast_frame"]+fixed_wait_frames(single(begin_clip["duration"]/dt))
-    end_start=max(loop_start,notified)+1
-    cast_end=end_start+fixed_wait_frames(single(end_clip["duration"]/dt))
-    # ATTACK_FINISH notifies Character.OnSkillFinish early. Ability.isAffecting
-    # still reads isCasting while waiting for ANIM_END. Use the same after-fixed
-    # recovery gate as run_committed_cast.
-    tail=[(notified,"attack_finish"),(end_start,"end_animation"),(cast_end,"cast_end"),
-          (cast_end+2,"first_unblocked_recovery_tick")]
+    cast_end,tail=lasso_end(tables,card,face,attack,animation,begin["cast_frame"],last_invalid,stop_phase)
     events.extend(dict(frame=f,kind=k) for f,k in tail if f<=end)
     if continuation is not None:
         continuation.update(hp=hp,auras=auras,sp=begin["sp_after"],shots=ordinary,first_update=f+1,resume=cast_end+2)

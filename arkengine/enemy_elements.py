@@ -360,6 +360,8 @@ class EnemyElements:
                 else:
                     self.scorch_defense[owner]=(delta,remaining)
             for source,aura in self.qanik_auras.items():
+                if aura.external_clock:  # Channel hits and landing precede this receiver poll.
+                    continue
                 previous=aura.weak
                 aura.tick(self.step,self.airborne)
                 if aura.weak != previous:

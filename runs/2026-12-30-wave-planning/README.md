@@ -137,3 +137,5 @@
 - [首漏后的三组回转对照](rotation-01.json.gz)来自 Search.develop 的自动提案和同组结果。另有 [连续回转保护](../../tools/test_axis_rotation.py) 测试。
 
 - [死芒与莫菲丝](conditional-14.json.gz)含 S1、S2 两种顺序、S3。界面与回执见[实测](../../tools/test_necras_team.py)。
+
+31. [雪绒 S2 和霍尔海雅](conditional-15.json.gz)共用浮空与法脆。S3-6 核重量、脱离、同场友方法伤与精英回技，CV-EX-8 四套条件队伍均未通关。
