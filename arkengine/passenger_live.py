@@ -19,26 +19,41 @@ from .trace_motion import ordinary_trace_step
 from .volley_damage import _raw_f32
 
 
+class ChainSlows:
+    """One sluggish status. A storm may detach while a normal chain is still in flight."""
+    def __init__(self,tables):
+        self.ratio=tables.read("buff_table.json")["sluggish"]["attributes"]["attributeModifiers"][0]["value"]
+        self.normal={}
+        self.storm={}
+
+    def active(self,key,frame):
+        return frame<=max(self.normal.get(key,-1),self.storm.get(key,-1))
+
+
 class PassengerBattle(RangedOperatorBattle):
     uid="char_472_pasngr"
 
     def __init__(self,tables,request,releases):
         super().__init__(tables,request,releases)
+        self.slows=ChainSlows(tables)
+        self.configure(tables,request)
+
+    def configure(self,tables,request):
         _,self.talents,self.trait=passenger_boards(tables,self.card)
         self.normal,self.special=_projectiles(self.ev,self.slot)
         phase=self.card["module_phase"] or {}
         extra=active_board(talent_rows(phase,1,"10",[]),self.card["elite"],self.card["level"],self.card["potential"])
-        self.fast=_divide(ONE,ONE+_raw_f32(extra.get("sp_recovery_per_sec",0)))
+        self.fast_bonus=_raw_f32(extra.get("sp_recovery_per_sec",0))
         self.intervals=_attack_periods(self.panel,self.bb,self.ev)
         self.marks={}
-        self.slow={}
-        self.storm_slow={}
+        self.slow=self.slows.normal
+        self.storm_slow=self.slows.storm
         self.storm_slow_sources={}
         self.zones=[]
         self.zone_id=0
         self.launch=None
         self.mode=self.mode_end=None
-        self.sluggish=self.tables.read("buff_table.json")["sluggish"]["attributes"]["attributeModifiers"][0]["value"]
+        self.sluggish=self.slows.ratio
         self.history=[]
         self.storm_draws=0
         self.sp_after_cast=None
@@ -76,16 +91,27 @@ class PassengerBattle(RangedOperatorBattle):
         self.launch=None
         self.mode=self.mode_end=None
 
+    def withdraw_fields(self):
+        return dict(cancelled_zones=[z["id"] for z in self.zones])
+
     def withdraw(self,frame):
-        cancelled=[z["id"] for z in self.zones]
+        data=self.withdraw_fields()
         super().withdraw(frame)
         for event in reversed(self.events):
             if event["kind"]=="withdraw" and event["frame"]==frame:
-                event["cancelled_zones"]=cancelled
+                event.update(data)
                 break
 
     def movement(self,key,frame):
-        return False,frame<=max(self.slow.get(key,-1),self.storm_slow.get(key,-1)),self.sluggish
+        return False,self.slows.active(key,frame),self.sluggish
+
+    def recovery_period(self, bonus):
+        # pasngr_e_t_10[recover_sp] and spRecover affect separate ADDITION groups.
+        rate=ONE+_raw_f32(bonus)+(self.fast_bonus if self.isolated else 0)
+        return _divide(ONE,rate)
+
+    def can_request_skill(self,frame):
+        return self.slot!=3 or bool(self.pool(frame,self.skill_cells))
 
     def tick(self,frame):
         if not self.world.present or frame==self.generation:
@@ -96,8 +122,10 @@ class PassengerBattle(RangedOperatorBattle):
             if isolated!=self.isolated:
                 self.isolated=isolated
                 self.log("isolation_changed",frame,isolated=isolated)
-                if self.fast!=ONE:
-                    set_period(self.sp,self.fast if isolated else ONE,stopped=frame<self.resume)
+                if self.fast_bonus:
+                    field=self.arena.time_field if hasattr(self,"arena") else None
+                    bonus=field.bonus(self.actor) if field else 0
+                    set_period(self.sp,self.recovery_period(bonus),stopped=frame<self.resume)
         self.sp.advance(self.step,stopped=frame<self.resume)
         if frame==self.mode_end:
             self.pending.clear()
@@ -107,7 +135,7 @@ class PassengerBattle(RangedOperatorBattle):
         if self.mode is not None and frame==self.mode+1:
             self.next_attack=frame
         active=self.mode is not None and frame>self.mode
-        if frame<self.next_attack or self.mode is not None and not active:
+        if frame<self.next_attack or self.mode is not None and not active or self.stunned(self.uid,frame):
             return
         rows=self.pool(frame,self.skill_cells if active else self.cells)
         if not rows:
@@ -180,10 +208,13 @@ class PassengerBattle(RangedOperatorBattle):
         bonus=self.talents[1]["atk"] if isolated else 0
         if self.slot==2 and (live and self.mode is not None and self.mode<frame<self.mode_end or not live and enhanced):
             bonus+=self.bb["atk"]
-        power=mul(mul(_raw_f32(self.panel["atk"]),ONE+_raw_f32(bonus)),scale)
+        atk=self.arena.attack(self.actor,bonus) if live and hasattr(self,"arena") else mul(_raw_f32(self.panel["atk"]),ONE+_raw_f32(bonus))
+        power=mul(atk,scale)
         hit=state.receive_ordinary(frame,source=self.uid,damage_type="arts",attack_q32=power,
             mitigation_q32=max(0,_raw_f32(target["res"])+state.res_add),
             output_scale_q32=_raw_f32(talent["pasngr_t_1[enhance].damage_scale"]) if marked else ONE)
+        if hasattr(self,"arena"):
+            self.after_hit(frame,key,hit["damage_q32"])
         seconds=self.trait.get("skill@sluggish",self.bb.get("sluggish",self.trait["attack@sluggish"])) if storm else self.trait["attack@sluggish"]
         if self.alive(key):
             ticks=(_raw_f32(seconds*self.resistance(key,frame))+self.step-1)//self.step
@@ -205,7 +236,7 @@ class PassengerBattle(RangedOperatorBattle):
         shot["position"]=move.position
         if not move.reached and frame<shot["expiry"]:
             return
-        rows=[r for r in self.world.snapshot(frame,projectile_born=born) if self.alive(r["id"])]
+        rows=[r for r in self.world.snapshot(frame,projectile_born=born) if self.alive(r["id"]) and r["id"] not in getattr(self.world,"sleeping",())]
         if not row:
             self.log("chain_reached_lost_target",frame,target=key,release_frame=born)
         center=row or dict(row=move.position[1],col=move.position[0])
@@ -221,7 +252,7 @@ class PassengerBattle(RangedOperatorBattle):
 
     def pulse(self,frame,zone):
         born=zone["frame"]
-        rows=[r for r in self.world.snapshot(frame,projectile_born=born) if self.alive(r["id"])]
+        rows=[r for r in self.world.snapshot(frame,projectile_born=born) if self.alive(r["id"]) and r["id"] not in getattr(self.world,"sleeping",())]
         pool={r["id"]:r for r in rows if circle_in_range(r["row"],r["col"],self.radii[r["id"]],zone["cells"],box_query=True)}
         hits=[]
         if pool:

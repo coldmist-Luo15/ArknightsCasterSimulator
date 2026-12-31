@@ -58,7 +58,9 @@ class TimeField:
             if gauge.timer is None:
                 continue
             if actor.handler is None or getattr(actor.handler, "external_recovery", False):
-                set_period(gauge, _divide(ONE, ONE + _raw_f32(bonus)), stopped=blocked)
+                combined = getattr(actor.handler, "recovery_period", None)
+                period = combined(bonus) if combined else _divide(ONE, ONE + _raw_f32(bonus))
+                set_period(gauge, period, stopped=blocked)
             self.applied[uid] = actor.deployed_frame, bonus
             self.arena.log("mostima_recovery", operator_id=MOSTIMA, target=uid, bonus=bonus, locked=blocked)
 

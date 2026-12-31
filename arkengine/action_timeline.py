@@ -461,6 +461,11 @@ class ActionTimeline:
             gauge = b.external_sp_gauge(frame, uid)
             if gauge and gauge[1]:
                 return False
+            board = getattr(b, "shared_board", None)
+            ally = board and board.allies.get(uid)
+            ready = getattr(ally.handler if ally else b, "can_request_skill", None)
+            if ready and not ready(frame):
+                return False
         return True
 
     def observe(self, b, frame, *, before_input):

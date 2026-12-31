@@ -147,6 +147,11 @@ class BranchWindowTest(unittest.TestCase):
             baseline = run_caster_stage(self.tables, req)
             req["actions"].append(dict(operator_id="char_472_pasngr", kind="withdraw", frame=2544, phase="after_tick"))
             withdrawn = run_caster_stage(self.tables, req)
+            for action in req["actions"]:
+                if action.get("kind") == "skill":
+                    action["when"] = dict(start=action["frame"], delay=0,
+                                          all=[dict(type="sp_ready",actor="char_472_pasngr")])
+            conditional = run_caster_stage(self.tables, req)
         self.assertEqual(baseline["through_frame"],2560)
         self.assertEqual([(z["frame"],z["center"]) for z in baseline["storms"]], [(2491,[3,5]),(2529,[3,6])])
         hits = [(e["frame"],e["zone"],hit["target"],hit["hp_q32"],hit["marked"])
@@ -157,6 +162,13 @@ class BranchWindowTest(unittest.TestCase):
         self.assertEqual((withdraw["frame"],withdraw["cancelled_zones"]), (2544,[1,2]))
         self.assertFalse(any(e["kind"].endswith("storm_pulse") and e["frame"]>2544 for e in withdrawn["events"]))
         self.assertEqual(withdrawn["through_frame"], 2560)
+        for report in (withdrawn, conditional):
+            self.assertEqual([e["cancelled_zones"] for e in report["events"] if e["kind"]=="withdraw"], [[1,2]])
+        def signature(r):
+            return [(e["kind"],e["frame"],e.get("zone"),e.get("hits"),e.get("last_slow_move_tick"))
+                    for e in r["events"] if e["kind"].endswith("storm_pulse") or e["kind"]=="storm_sluggish_detached"]
+        self.assertEqual(signature(withdrawn), signature(conditional))
+        self.assertEqual(withdrawn["remaining_hp_q32"], conditional["remaining_hp_q32"])
 
     def test_attached_drone_clock(self):
         for name,slot,module,key,count,second in [("澄闪",3,"X","gdglow",3,139),("荒芜拉普兰德",2,"X","whitw2",4,135)]:

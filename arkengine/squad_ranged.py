@@ -7,6 +7,7 @@ from .caster_model import _assets
 from .ceobe_live import CeobeBattle
 from .hoolheyak_live import HoolheyakBattle
 from .nightmare_live import NightmareBattle
+from .passenger_live import PassengerBattle
 
 
 class ActorWorld:
@@ -71,7 +72,10 @@ class ActorEvents:
             return  # The team deployment ledger owns this event.
         frame = event["frame"]
         if frame > m.arena.frame:
-            self.scheduled[frame].append(event)
+            if m.closed:
+                m.arena.late_events.setdefault(frame, []).append(dict(event, operator_id=m.uid))
+            else:
+                self.scheduled[frame].append(event)
             return
         row = dict(event)
         row.setdefault("operator_id", m.uid)
@@ -177,3 +181,13 @@ class SquadNightmare(RangedMember, NightmareBattle):
     def configure(self, tables, request):
         self.rupture = self.arena.rupture
         super().configure(tables, request)
+
+
+class SquadPassenger(RangedMember, PassengerBattle):
+    def configure(self, tables, request):
+        self.slows = self.arena.chain_slows
+        super().configure(tables, request)
+
+    @property
+    def current_frame(self):
+        return self.frame

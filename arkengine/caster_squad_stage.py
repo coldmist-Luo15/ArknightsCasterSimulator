@@ -121,6 +121,11 @@ class CompanionCasters:
             if observing:
                 trace.observe(uid, frame, actor.sp is not None and actor.sp.points >= actor.sp.cost)
         elif action.get("kind") == "withdraw":
+            data = {}
+            if isinstance(actor, SquadActor):
+                detach = getattr(actor.actor.handler, "withdraw_fields", None)
+                if detach:
+                    data = detach()
             if uid == self.uid:
                 self.withdraw(frame)
             else:
@@ -129,6 +134,11 @@ class CompanionCasters:
                 if self.world.incoming:
                     self.world.incoming.withdraw(uid)
                 self.log("withdraw", frame, operator_id=uid)
+            if data:
+                for event in reversed(self.events):
+                    if event["kind"] == "withdraw" and event["frame"] == frame:
+                        event.update(data)
+                        break
 
     def release_pending(self, frame, shot):
         if shot["source"] == PURGATORY:

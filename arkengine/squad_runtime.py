@@ -13,6 +13,7 @@ from .elemental_casters import NYMPH
 from .fixed import ONE, mul
 from .hoolheyak_effects import LevitationField
 from .nightmare_effects import RuptureField
+from .passenger_live import ChainSlows
 from .recal_aphris import AphrisCombat
 from .recal_durin import DurinCombat
 from .recal_goldenglow import GoldenglowCombat
@@ -26,13 +27,20 @@ from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
-from .squad_ranged import RangedMember, SquadCeobe, SquadHoolheyak, SquadNightmare
+from .squad_ranged import (
+    RangedMember,
+    SquadCeobe,
+    SquadHoolheyak,
+    SquadNightmare,
+    SquadPassenger,
+)
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadPassenger.uid,n): SquadPassenger for n in (2,3)},
     **{(SquadNightmare.uid, n): SquadNightmare for n in (1,2)},
     **{(SquadHoolheyak.uid, n): SquadHoolheyak for n in (2, 3)},
     **{(SquadCeobe.uid, n): SquadCeobe for n in (1, 2, 3)},
@@ -197,6 +205,8 @@ class SquadBoard:
         self.rng = battle.rng
         self.rows, self.cols = battle.scene["rows"], battle.scene["cols"]
         self.detached = []
+        self.late_events = {}
+        self.chain_slows = ChainSlows(self.tables) if SquadPassenger.uid in battle.world.cards else None
         self.mana_history = []
         self.binds = CeobeRoots(battle) if SquadCeobe.uid in battle.world.cards else None
         self.lift = LevitationField(battle,SquadHoolheyak.uid) if SquadHoolheyak.uid in battle.world.cards else None
@@ -419,6 +429,8 @@ class SquadBoard:
         return loss
 
     def after_walks(self):
+        if self.late_events:
+            self.events.extend(self.late_events.pop(self.frame, ()))
         if self.rupture:
             self.rupture.tick_distance(self.frame)
         if self.binds:
@@ -484,8 +496,10 @@ class SquadBoard:
             factor *= 1 + snow.contacts[key].layers * snow.snow_slow / ONE
         if self.rupture:
             factor *= 1 + self.rupture.speed(key)
-        slowed = self.frame < t.slow_until
-        ratio = (1 - t.slow_ratio if slowed else 1) * factor - 1
+        sluggish = t.slow_ratio if self.frame < t.slow_until else 0
+        if self.chain_slows and self.chain_slows.active(key, self.frame):
+            sluggish = max(sluggish, -self.chain_slows.ratio)
+        ratio = (1 - sluggish) * factor - 1
         if ratio and (key not in self.b.walks or ratio != getattr(t, "last_ratio", None)):
             self.b.control(key, self.frame, ratio)
         t.last_ratio = ratio
