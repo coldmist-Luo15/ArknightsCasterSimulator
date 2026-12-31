@@ -1,0 +1,236 @@
+{
+  "engine": "d6a72dd9fdba1d93f74ee2b166034c8fe198efc6e3e7db808c25205cc9b3f975",
+  "solver": "e820088c249be816eba786c91b1f24586569cb79b37867ffb768ce9cd6d6ab47",
+  "base": 20261231033,
+  "count": 4,
+  "question": "截至 F7372（含当帧）能否处理匪帮斧手头目 w0-f1-a6-n0 并保住后段？",
+  "pairs": [
+    [
+      817457683,
+      50985978
+    ],
+    [
+      2075223321,
+      1418110026
+    ],
+    [
+      1054222999,
+      2064531979
+    ],
+    [
+      879357951,
+      320629647
+    ]
+  ],
+  "requests": {
+    "baseline": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "battle_random_seed": 362682414,
+      "map_random_seed": 1301131435,
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_4152_morphs",
+          "skill": 3,
+          "module": "uniequip_002_morphs"
+        },
+        {
+          "operator_id": "char_4226_veen",
+          "skill": 2,
+          "module": "uniequip_002_veen"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_4152_morphs",
+          "frame": 31,
+          "row": 3,
+          "col": 2,
+          "direction": "UP",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4152_morphs",
+                "row": 3,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "deploy",
+          "operator_id": "char_4226_veen",
+          "frame": 32,
+          "row": 7,
+          "col": 11,
+          "direction": "DOWN",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4226_veen",
+                "row": 7,
+                "col": 11
+              },
+              {
+                "type": "deployed_once",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 51,
+          "when": {
+            "start": 1,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4226_veen",
+          "frame": 52,
+          "when": {
+            "start": 1,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4226_veen"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "normal_return_3": {
+      "stage_id": "act28side_ex08",
+      "scene_model": "caster_combat",
+      "battle_random_seed": 362682414,
+      "map_random_seed": 1301131435,
+      "clock": {
+        "cost_input_order": "cost_before_input",
+        "spawn_schedule": "native_wave",
+        "fragment_start_frame": 0
+      },
+      "movement": {
+        "first_born_tick_delay_frames": 1
+      },
+      "squad": [
+        {
+          "operator_id": "char_4152_morphs",
+          "skill": 3,
+          "module": "uniequip_002_morphs"
+        },
+        {
+          "operator_id": "char_4226_veen",
+          "skill": 2,
+          "module": "uniequip_002_veen"
+        }
+      ],
+      "actions": [
+        {
+          "kind": "deploy",
+          "operator_id": "char_4152_morphs",
+          "frame": 31,
+          "row": 3,
+          "col": 2,
+          "direction": "UP",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4152_morphs",
+                "row": 3,
+                "col": 2
+              }
+            ]
+          }
+        },
+        {
+          "kind": "deploy",
+          "operator_id": "char_4226_veen",
+          "frame": 32,
+          "row": 7,
+          "col": 11,
+          "direction": "DOWN",
+          "when": {
+            "start": 0,
+            "delay": 1,
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4226_veen",
+                "row": 7,
+                "col": 11
+              },
+              {
+                "type": "deployed_once",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "skill",
+          "operator_id": "char_4152_morphs",
+          "frame": 51,
+          "when": {
+            "start": 1,
+            "delay": 0,
+            "all": [
+              {
+                "type": "sp_ready",
+                "actor": "char_4152_morphs"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "deploy",
+          "operator_id": "char_4226_veen",
+          "frame": 4482,
+          "row": 7,
+          "col": 11,
+          "direction": "DOWN",
+          "when": {
+            "all": [
+              {
+                "type": "deployable",
+                "actor": "char_4226_veen",
+                "row": 7,
+                "col": 11
+              }
+            ],
+            "start": 4481,
+            "delay": 1
+          }
+        }
+      ]
+    }
+  }
+}

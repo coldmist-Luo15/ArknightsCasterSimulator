@@ -63,6 +63,10 @@ class SquadVeen(RangedMember, RangedOperatorBattle):
                 watched_buff_survives=True,
             )
 
+    @property
+    def stored_energy(self):
+        return self.energy
+
     def interval(self, active):
         modifiers = storage_modifiers(
             self.stored.active, self.merged.active, self.talents[0], self.module_speed

@@ -134,6 +134,15 @@ def locked_ok(q, pool):
             ({k: card[k] for k in LOADOUT}, {k: p[k] for k in ("row", "col", "direction") if k in p})
         )
     for member in q["squad"]:
+        # A saved panel may omit default levels. Compare the actual loadout, including
+        # explicit level/skill/module restrictions, before enforcing each deployment.
+        if set(member) - set(LOADOUT) or "operator_id" not in member:
+            return False
+        try:
+            actual = load_profile(load_tables(version(member)), member)
+        except (ValueError, KeyError, TypeError):
+            return False
+        profile = {k: actual[k] for k in LOADOUT}
         deploys = [
             a
             for a in q["actions"]
@@ -141,7 +150,7 @@ def locked_ok(q, pool):
         ]
         if not deploys or any(
             not any(
-                config == member and all(a.get(k) == v for k, v in lock.items()) for config, lock in allowed
+                config == profile and all(a.get(k) == v for k, v in lock.items()) for config, lock in allowed
             )
             for a in deploys
         ):
@@ -373,13 +382,20 @@ class Search:
         locks = [v for v in options if v[0].startswith(("heal_on_attack_", "lock_skill_"))]
         redirect = [v for v in options if v[0].startswith("retarget_")]
         remote = [v for v in options if v[0].startswith("global_contact_")]
+        storage = [v for v in options if v[0].startswith("storage_")]
         cycles = [v for v in options if v[0].startswith(("cycle_", "rotation_"))]
         later = [v for v in options if v[0].startswith("followup_")]
         options = [
             v
             for v in options
-            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "heal_on_attack_", "cycle_", "rotation_", "global_contact_", "retarget_", "followup_"))
+            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "heal_on_attack_", "cycle_", "rotation_", "storage_", "global_contact_", "retarget_", "followup_"))
         ]
+        normal = []
+        if self.generated and storage:
+            from .axis_storage import normal_controls
+
+            normal = list(normal_controls(q, meta["trace"], options, storage))
+            meta["normal_controls"] = [dict(name=n, hypothesis=h) for n, _, h in normal]
         if cycles:
             meta["idle_cycles"] = [dict(name=n, hypothesis=h) for n, _, h in cycles]
         if locks:
@@ -389,9 +405,12 @@ class Search:
         suggested = chain(
             stuns[:1],
             finishing[:1],
+            storage[:1],
+            normal[:1],
             redirect[:1],
             remote[:1],
             returns[:2],
+            normal[1:2],
             unscheduled[:1],
             branches[:1],
             tours[:1],
@@ -412,6 +431,8 @@ class Search:
             redirect[1:],
             unscheduled[1:],
             cycles[1:],
+            storage[1:],
+            normal[2:],
             later[1:],
             finishing[3:],
             safer[1:2],

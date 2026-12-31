@@ -3,7 +3,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 from copy import deepcopy
 
-from arkengine.action_timeline import DEPLOY_SIGNALS, HP_SIGNALS, SIGNALS, validate_when
+from arkengine.action_timeline import DEPLOY_SIGNALS, HP_SIGNALS, MYSTIC_OPERATORS, SIGNALS, validate_when
 from tools.axis_document import Choice, DIRECTIONS, KINDS, SUMMONS, action_at, coord, parse_coord
 
 KINDS_UI = {**KINDS, "servant_withdraw": "撤退召唤物"}
@@ -83,6 +83,8 @@ class SignalRow:
 
     def available_signals(self):
         blocked = {"not_stunned"} if self.dialog.board.shared else {"deploy_rejected", "carp_exposed"}
+        if self.dialog.board.shared or not MYSTIC_OPERATORS.intersection(self.dialog.actors.values()):
+            blocked.add("stored_energy")
         if self.dialog.kind.get() != KINDS_UI["skill"]:
             blocked.update(("enemy_in_base_range", "enemies_in_base_range"))
         self.signal.configure(values=[name for name, k in BY_NAME.items() if k not in blocked])
@@ -95,6 +97,8 @@ class SignalRow:
         key = next((k for k in ("actor", "enemy", "target", "targets") if k in fields), None)
         if key == "actor":
             self.choices = d.units if signal in DEPLOY_SIGNALS else d.actors
+            if signal == "stored_energy":
+                self.choices = {name: uid for name, uid in d.actors.items() if uid in MYSTIC_OPERATORS}
         elif key == "enemy":
             self.choices = d.species
         elif key == "target":

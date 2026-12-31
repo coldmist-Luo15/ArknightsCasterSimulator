@@ -32,6 +32,7 @@ from tools.axis_experiment import (
 )
 from tools.axis_followup import observe as observe_later_contact, waiting_orders
 from tools.axis_rotation import observe_rotation, rotations, rotation_proposals
+from tools.axis_storage import observe_storage, storage_proposals, storage_watch
 from tools.axis_map import read_map, write_map
 from tools.axis_review import ReplayRunner
 from tools.axis_roster import Roster
@@ -219,6 +220,8 @@ class _Watch(Monitor):
             )
             if self.tactical:
                 self.evidence["skill_ready"] = {i: [] for i in self.shapes}
+                if self.reader.ordinary and (watch := storage_watch(self.actions)):
+                    self.evidence["storage"] = watch
                 if self.cycles and self.reader.ordinary:
                     self.evidence["rotations"] = [dict(r) for r in self.cycles]
                 if self.waiting:
@@ -241,6 +244,8 @@ class _Watch(Monitor):
             for order in evidence["later_contacts"]:
                 observe_later_contact(order, b, f, self.reader, placed)
         if f < self.focus["until"]:
+            if "storage" in evidence:
+                observe_storage(evidence["storage"],b,f,self.deployed)
             if self.tactical:
                 self.former.update(placed)
             for i in self.shapes:
@@ -647,7 +652,7 @@ def plan(batch, *, pack=None, tactical=False, priority_pairs=(), history=()):
         from itertools import chain
         from .axis_tactics import proposals
         tactical_options = proposals(q,board,focus,trace,observed,shapes,paths,journey,vacancies) if journey else ()
-        for name, variant, why in chain(tactical_options, rotation_proposals(q, board, trace)):
+        for name, variant, why in chain(tactical_options, rotation_proposals(q, board, trace), storage_proposals(q, board, trace, observed)):
             try:
                 load_document(variant, pack)
             except ValueError as exc:

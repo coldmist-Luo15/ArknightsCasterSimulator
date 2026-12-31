@@ -78,6 +78,12 @@ class SquadEbenholz(EbenholzBattle):
         return self.board.frame
 
     @property
+    def stored_energy(self):
+        # Extra stored shots still need an eligible target. This signal reports stock only.
+        snapshot = self.input_state.get("attack")
+        return snapshot[2] + snapshot[3] if snapshot else 0
+
+    @property
     def owner_alive(self):
         return not self.closed and self.actor.alive
 

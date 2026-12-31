@@ -160,6 +160,10 @@ def iris_wake_radius(ev, attack):
 
 
 class Iris(Caster):
+    @property
+    def stored_energy(self):
+        return self.stored
+
     def __init__(self, battle, card):
         super().__init__(battle, card)
         char = self.ev["character"]

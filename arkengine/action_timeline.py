@@ -7,6 +7,19 @@ from .damage import HP_EPSILON
 from .fixed import ONE
 
 
+MYSTIC_OPERATORS = frozenset(("char_338_iris", "char_4046_ebnhlz", "char_4226_veen"))
+
+
+def stored_energy(battle, uid):
+    """Observe already stored units at the input boundary, excluding unfinished charge animations."""
+    actor = getattr(battle, "actors", {}).get(uid)
+    if actor is None or actor.generation is None:
+        return None
+    holder = getattr(actor, "actor", None)
+    handler = holder.handler if holder is not None else actor
+    return getattr(handler, "stored_energy", None)
+
+
 # 参数与界面共用一张表。target 是一个实例，enemy 是敌人种类，actor 是干员 ID。
 SIGNALS = {
     "enemy_killed": ("指定敌人被击杀", "target"),
@@ -31,6 +44,7 @@ SIGNALS = {
     "deploy_rejected": ("本帧部署被拒", "actor"),
     "sp_ready": ("技力达到开技值", "actor"),
     "sp_full": ("技力蓄满全部充能", "actor"),
+    "stored_energy": ("秘术师已储存能量总数 ≥", "actor value"),
     "additional_chant": ("玛露西尔可停止追加吟唱", "actor"),
     "familiar_upgrade_ready": ("玛露西尔首个使魔在场且余魔足够升级", "actor"),
     "not_stunned": ("在场且未眩晕", "actor"),
@@ -102,6 +116,8 @@ def validate_when(action, *, actors=None, devices=(), grid=None, ordinary=False)
         if signal in ("additional_chant", "familiar_upgrade_ready") and (
                 not ordinary or test.get("actor") != "char_4141_marcil"):
             raise ValueError("该状态需要普通图中的玛露西尔")
+        if signal == "stored_energy" and (not ordinary or test.get("actor") not in MYSTIC_OPERATORS):
+            raise ValueError("观察储能需要普通图中的维伊、爱丽丝或黑键")
         if not ordinary and signal == "not_stunned":
             raise ValueError("在场且未眩晕需要普通图的眩晕计时")
         if ordinary and signal in ("deploy_rejected", "carp_exposed"):
@@ -358,6 +374,9 @@ class ActionTimeline:
                 return counts.get(uid, 0) == val
             return counts.get(uid, 0) >= (1 if signal == "deployed_once" else val)
         present = uid in (b.orders.placed if self.ordinary else b.operators)
+        if signal == "stored_energy":
+            count = stored_energy(b, uid) if present else None
+            return count is not None and count >= val
         if signal == "not_stunned":
             # 与 reject_stunned 共用当帧判定。技力只表示数值，保持旧轴的触发含义。
             return present and not b.stunned(uid, frame)
