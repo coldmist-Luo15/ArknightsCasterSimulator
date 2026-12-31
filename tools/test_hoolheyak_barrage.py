@@ -15,7 +15,7 @@ from arkengine.caster_prefabs import caster_prefab_evidence
 from arkengine.caster_model import execute_caster_event
 from arkengine.enemy_elements import EnemyElements
 from arkengine.fixed import ONE, mul
-from arkengine.hoolheyak_stage import _mass_aura
+from arkengine.hoolheyak_stage import _mass_aura, run_hoolheyak_stage
 from arkengine.levitate import ordinary_levitate
 from arkengine.volley_damage import _raw_f32
 from arkengine.caster_stage import run_caster_stage
@@ -35,6 +35,7 @@ class HoolheyakBarrage(unittest.TestCase):
         scenario=json.loads((Path(__file__).resolve().parents[1]/"examples/S3-6-hoolheyak-s2-x.json").read_bytes())
         scenario["end_frame"]=1306
         original="w0-f0-a0-n0"
+        # 控制局从首轮起手前的随机流开始，直接调用局部取证入口。
         def three_receivers(*args,**kwargs):
             prepared=prepare_ranged_stage(*args,**kwargs)
             world=prepared[-1]
@@ -50,7 +51,7 @@ class HoolheyakBarrage(unittest.TestCase):
                         world.active[f].add(key)
             return prepared
         with patch("arkengine.hoolheyak_stage.prepare_ranged_stage",side_effect=three_receivers):
-            result=run_caster_stage(self.tables,scenario)
+            result=run_hoolheyak_stage(self.tables.for_combat(scenario["battle_random_seed"]),scenario)
         letters={original:"A",original+"#1":"B",original+"#2":"C"}
         events=result["events"]
         first,=(e for e in events if e["kind"]=="barrage_start")
@@ -108,7 +109,7 @@ class HoolheyakBarrage(unittest.TestCase):
         scenario=json.loads((Path(__file__).resolve().parents[1]/"examples/S3-6-hoolheyak-s2-x.json").read_bytes())
         scenario["end_frame"]=1306
         with patch.object(_WalkingWave,"admitted",temporary_gap):
-            result=run_caster_stage(self.tables,scenario)
+            result=run_hoolheyak_stage(self.tables.for_combat(scenario["battle_random_seed"]),scenario)
         relevant=[e for e in result["events"] if e["kind"] in ("release","no_target_at_spell","impact")]
         self.assertEqual([(e["frame"],e["kind"],e["round"]) for e in relevant],
                          [(1285,"release",1),(1287,"no_target_at_spell",2),(1291,"impact",1)])
@@ -137,7 +138,7 @@ class HoolheyakBarrage(unittest.TestCase):
                 prepared[-1].stats["w0-f0-a0-n0"].update(mass_level=mass,hp=50000)
                 return prepared
             with patch("arkengine.hoolheyak_stage.prepare_ranged_stage",side_effect=receiver):
-                result=run_caster_stage(self.tables,scenario)
+                result=run_hoolheyak_stage(self.tables.for_combat(scenario["battle_random_seed"]),scenario)
             hit,=(e for e in result["events"] if e["kind"]=="impact" and e["levitate_applied"])
             self.assertEqual((hit["frame"],hit["round"],hit["initial_levitate_lifetime_q32"]),(1295,3,duration))
 
@@ -175,7 +176,7 @@ class HoolheyakBarrage(unittest.TestCase):
                 prepared[-1].stats["w0-f0-a0-n0"].update(mass_level=4,hp=hp)
                 return prepared
             with self.subTest(hp=hp),patch("arkengine.hoolheyak_stage.prepare_ranged_stage",side_effect=receiver):
-                result=run_caster_stage(self.tables,scenario)
+                result=run_hoolheyak_stage(self.tables.for_combat(scenario["battle_random_seed"]),scenario)
                 hits=[e for e in result["events"] if e["kind"]=="impact"]
                 self.assertEqual([e["frame"] for e in hits[:3]],[1291,1293,1295])
                 self.assertEqual(hits[2]["initial_levitate_lifetime_q32"],duration)
@@ -190,7 +191,7 @@ class HoolheyakBarrage(unittest.TestCase):
                 prepared[-1].stats["w0-f0-a0-n0"].update(mass_level=4,hp=hp)
                 return prepared
             with self.subTest(hp=hp),patch("arkengine.hoolheyak_stage.prepare_ranged_stage",side_effect=receiver):
-                result=run_caster_stage(self.tables,scenario)
+                result=run_hoolheyak_stage(self.tables.for_combat(scenario["battle_random_seed"]),scenario)
                 hits={e["frame"]:e for e in result["events"] if e["kind"]=="impact"}
                 base=hits[1295]["damage_q32"]
                 self.assertLess(hits[first_boost-2]["hp_after_q32"],hp*ONE//2)

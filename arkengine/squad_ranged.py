@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 from .caster_model import _assets
 from .ceobe_live import CeobeBattle
+from .hoolheyak_live import HoolheyakBattle
 
 
 class ActorWorld:
@@ -162,4 +163,10 @@ class RangedMember:
 class SquadCeobe(RangedMember, CeobeBattle):
     def configure(self, tables, request):
         self.binds = self.arena.binds
+        super().configure(tables, request)
+
+
+class SquadHoolheyak(RangedMember, HoolheyakBattle):
+    def configure(self, tables, request):
+        self.lift_field = self.arena.lift
         super().configure(tables, request)

@@ -11,6 +11,7 @@ from .caster_drone_chain_mystic import GG, LAPPLAND
 from .ceobe_live import CeobeRoots
 from .elemental_casters import NYMPH
 from .fixed import ONE, mul
+from .hoolheyak_effects import LevitationField
 from .recal_aphris import AphrisCombat
 from .recal_durin import DurinCombat
 from .recal_goldenglow import GoldenglowCombat
@@ -24,13 +25,14 @@ from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
-from .squad_ranged import RangedMember, SquadCeobe
+from .squad_ranged import RangedMember, SquadCeobe, SquadHoolheyak
 from .squad_sbell import SNOW, SquadSnow
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadHoolheyak.uid, n): SquadHoolheyak for n in (2, 3)},
     **{(SquadCeobe.uid, n): SquadCeobe for n in (1, 2, 3)},
     **{(MARCIL, n): SquadMarcille for n in (1, 2, 3)},
     **{(IFRIT, n): SquadIfrit for n in (2, 3)},
@@ -67,7 +69,7 @@ class Target:
         self.level = attrs["level"]
         self.prefab = attrs["prefab"]
         self.res = attrs["res"]
-        self.airborne = attrs.get("airborne", False)
+        self.raw_airborne = attrs.get("airborne", False)
         self.order = battle.world.births[key]["order"]
         self.slow_until = self.stun_until = 0
         self.slow_ratio = 0
@@ -101,7 +103,13 @@ class Target:
     def hp_locked(self):
         return self.b.invincible(self.id, self.b.frame)
 
+    @property
+    def airborne(self):
+        return self.raw_airborne or self.b.states[self.id].airborne
+
     def attr(self, name):
+        if name == "massLevel":
+            return self.b.shared_board.mass(self.id)
         return self.b.world.scene.enemies[self.key]["attributes"][name]["m_value"]
 
     @property
@@ -189,6 +197,7 @@ class SquadBoard:
         self.detached = []
         self.mana_history = []
         self.binds = CeobeRoots(battle) if SquadCeobe.uid in battle.world.cards else None
+        self.lift = LevitationField(battle,SquadHoolheyak.uid) if SquadHoolheyak.uid in battle.world.cards else None
         self.tiles = battle.world.tiles
         self.logos = self
         self.mantra = None
@@ -378,7 +387,7 @@ class SquadBoard:
 
     @staticmethod
     def has_projectiles(handler):
-        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late"))
+        return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late", "tornadoes"))
 
     def step_projectiles(self):
         for handler in self.detached[:]:
@@ -406,6 +415,19 @@ class SquadBoard:
             self.binds.after(self.frame)
         if self.ifrit:
             self.ifrit.aura(self.allies[IFRIT].handler)
+
+    def mass(self, key):
+        row = self.b.world.stats[key]
+        caster = self.allies.get(SquadHoolheyak.uid)
+        if caster and caster.alive and caster.handler and caster.handler.mass:
+            return caster.handler.mass.weight(row)
+        return row["mass_level"]
+
+    def advance_lift(self, frame):
+        caster = self.allies.get(SquadHoolheyak.uid)
+        if caster and caster.handler:
+            caster.handler.cleanse(frame, "before_objects")
+        self.lift.advance(frame)
 
     def before_incoming(self):
         if self.binds:

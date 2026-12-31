@@ -2,12 +2,11 @@
 from itertools import product
 from math import ceil
 from copy import copy
-from .animated_attack_clock import attack_interval, projectile_timing, timing_from_release
+from .animated_attack_clock import attack_interval, projectile_timing
 from .attack_range import circle_in_range, range_cells
 from .baked_mount import single
 from .caster_cast import _after_spell_clock, run_committed_cast
 from .caster_equipment_traits import _trait_values,module_branch_trait
-from .caster_first_spell import _selected_clip
 from .caster_opening import deploy_to_first_cast
 from .caster_prefabs import caster_prefab_evidence
 from .caster_special_start import resolve_special_start
@@ -19,7 +18,7 @@ from .fixed import ONE, mul
 from .levitate import WalkingLevitate
 from .lin_output_aura import trigger_contact
 from .marcil_deploy import _birth
-from .mystic_timing import fixed_wait_frames
+from .hoolheyak_salvo import barrage_profile
 from .phalanx_skills import _talent
 from .ranged_stage import prepare_ranged_stage
 from .skill_recovery import READY_EPSILON, _divide, deploy_skill
@@ -395,43 +394,12 @@ def _barrage(tables,card,event,world,evidence,bb,states,cells,radii,pen,stream,m
     if not cast or cast["status"]!="cast_and_active_buff_spell":
         raise ValueError("未在窗口内进入九连发的技能模式")
     mode=cast["spell_frame"]
-    atk,=(p["fields"] for p in evidence["character"]["components"]
-          if p["path"]=="Modes/S2/Body/Attack" and p["script"]=="MultiRangedAttack")
-    if (atk["_selectTargetTiming"]!=1 or atk["_selectTargetSource"]!=1 or atk["_animKey"] or atk["_alwaysIncludeTarget"]
-            or atk["_waitForAttackEvent"] or atk["_waitAttackEventForAllAttacks"] or atk["_useMountGroup"]
-            or atk["_limitToOneTargetAfterFirstRound"] or atk["_onlyFeedActiveBuffToFirstOne"] or atk["_onlyFeedActiveBuffToLastOne"]
-            or atk["_castToFirstRoundTargetLocationsAtProjectileBirth"]):
-        raise ValueError("九连发的逐发索敌、蓄力及浮空弹配置发生变化")
+    spec=barrage_profile(tables,card,evidence,face)
+    atk,pre,gap,count,period,movement,channel,track=spec[:8]
     dt=tables.fixed_timestep()
     step=int(dt*ONE)
-    panel=card["panel_attributes"]
-    raw_period=attack_interval(panel["baseAttackTime"],panel["attackSpeed"])
-    pre=fixed_wait_frames(single(atk["_preDelay"]/dt))
-    gap=fixed_wait_frames(single(atk["_triggerDelta"]/dt))
-    count=1+atk["_additionalTimes"]
-    last_release=pre-1+(count-1)*gap
-    period=timing_from_release(raw_period,step,last_release,single(raw_period/ONE)).repeat_frames(step)
-    parts=evidence["projectiles"][atk["_projectileKey"]]["logic"]["components"]
-    movement,=(p["fields"] for p in parts if p["script"]=="AdvancedMovement")
-    if movement["_delayAfterReached"] or any(p["script"]=="HitBehaviour" for p in parts):
-        raise ValueError("九连发的命中回调和移动组件发生变化")
-    channel,=(p["fields"]["_default"] for p in evidence["skill"]["components"] if p["script"]=="ThreePartChannelingAnimation")
-    begin,_=_selected_clip(tables,evidence,channel["beginAnim"],face)
-    finish,_=_selected_clip(tables,evidence,channel["endAnim"],face)
-    track=tables.read("bakemuzzledata/character/"+card["operator_id"]+"_defaultskin.json")["bakedAnimDatas"][face][
-        "bakedMPDatas"][channel["loopAnim"]][str(atk["_mountPointType"])]
-    first_loop=mode+fixed_wait_frames(single(begin["duration"]/dt))+1
-    before_end=mode+fixed_wait_frames(single(single(card["skill_row"]["duration"])/dt))-fixed_wait_frames(single(finish["duration"]/dt))-1
-    end=min(end,before_end)
-    parts=evidence["character"]["components"]
-    mode_owner,=(p["fields"] for p in parts if p["path"]=="Modes/S2" and p["script"]=="UnitMode")
-    ability,=(p for p in parts if p["id"]==mode_owner["_attack"]["m_PathID"])
-    host,=(p for p in parts if p["id"]==mode_owner["_attackTrigger"]["m_PathID"])
-    selector,=(p for p in parts if p["id"]==atk["_selector"]["m_PathID"])
-    if (ability["fields"]!=atk or host["script"]!="SelectorTrigger" or host["path"]!=selector["path"] or
-            selector["script"]!="RandomSelector" or selector["fields"]["_selectNum"]!=1 or
-            host["fields"]["_keepTarget"] or host["fields"]["_minTargetNum"]!=1):
-        raise ValueError("九连发的宿主和逐发选择器引用或保留目标设置改变")
+    first_loop=mode+spec.loop_from
+    end=min(end,mode+spec.end_from-1)
     logs=[dict(kind="deploy",frame=start,sp=opening.initial_sp),dict(kind="first_ready",frame=opening.first_ready_frame),*cast["events"]]
     rounds={}
     pending=[]

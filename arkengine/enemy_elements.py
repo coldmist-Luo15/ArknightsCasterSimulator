@@ -75,6 +75,7 @@ class EnemyElements:
         self.scorched_earth = {}
         self.scorch_defense = {}
         self.qanik_auras = {}
+        self.magic_fragility = ONE
         self.airborne = False
         self.events = []
 
@@ -94,11 +95,12 @@ class EnemyElements:
                 self.logos_curse = curse
             self.logos_curse_remaining = max(self.logos_curse_remaining, curse.duration)
 
-    def _arts_hit(self, attack, resistance, output_scale, resistance_scale, received_scale=ONE, fixed_penetration=0):
+    def _arts_hit(self, attack, resistance, output_scale, resistance_scale, received_scale=ONE, fixed_penetration=0, magic_fragility=None):
         if self.logos_curse is not None:
             attack += self.logos_curse.attack_add
         resistance = self.effective_resistance(resistance, resistance_scale)
         weakness = max((aura.multiplier for aura in self.qanik_auras.values()),default=ONE)
+        weakness = max(weakness,self.magic_fragility if magic_fragility is None else magic_fragility)
         return ordinary_arts_hit(attack_raw=attack, resistance_raw=resistance, fixed_res_penetration_raw=fixed_penetration,
                                  hp_raw=self.hp, output_scale_raw=output_scale,received_scale_raw=mul(received_scale,weakness))
 
@@ -154,7 +156,7 @@ class EnemyElements:
                                 resistance_add_q32=debuff[0],remaining_q32=debuff[1]))
 
     def receive_ordinary(self, frame, *, source, damage_type, attack_q32, mitigation_q32,output_scale_q32=ONE,
-                         source_card=None, resistance_scale_q32=ONE,received_scale_q32=ONE, fixed_res_penetration_q32=0):
+                         source_card=None, resistance_scale_q32=ONE,received_scale_q32=ONE, fixed_res_penetration_q32=0, magic_fragility=None):
         """Supply DEF or RES before shared skill debuffs and the final RES factor."""
         self._at(frame)
         if self.hp<=HP_EPSILON:
@@ -162,7 +164,7 @@ class EnemyElements:
         if damage_type=="arts":
             self._source_calculate_damage(source_card)
             hit = self._arts_hit(attack_q32,mitigation_q32,output_scale_q32,resistance_scale_q32,received_scale_q32,
-                                 fixed_res_penetration_q32)
+                                 fixed_res_penetration_q32, magic_fragility)
         elif damage_type=="true":
             hit = ordinary_true_hit(attack_raw=attack_q32, hp_raw=self.hp, output_scale_raw=output_scale_q32,
                                     received_scale_raw=received_scale_q32)

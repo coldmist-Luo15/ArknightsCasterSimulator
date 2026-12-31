@@ -220,12 +220,17 @@ class CompanionCasters:
         for action in self.before_coroutines:
             self.player_action(frame, action)
         self.bolts(frame)
+
+    def after_frame(self, frame):
+        # Use the same post-spawn coroutine phase as stand-alone ranged actors.
+        # Spawn offsets must consume their draws before any projectile birth delay.
         if self.shared_board:
             for actor in self.actors.values():
                 if isinstance(actor, SquadActor):
                     actor.coroutines()
             self.shared_board.step_projectiles()
             self.shared_board.pending_grants()
+        super().after_frame(frame)
 
     def summon_damage(self, frame, holder, source, loss, damage_type):
         field = self.snow_motion
@@ -245,9 +250,21 @@ class CompanionCasters:
         if self.shared_board:
             self.shared_board.before_incoming()
 
+    def update_walks(self,frame):
+        if self.shared_board and self.shared_board.lift:
+            self.shared_board.advance_lift(frame)
+        super().update_walks(frame)
+
+    def unblockable(self, key, frame):
+        if self.shared_board and self.shared_board.lift and self.shared_board.lift.lifted(key,frame):
+            return True
+        return super().unblockable(key,frame)
+
     def movement(self, key, frame):
         paused, slowed, ratio = super().movement(key, frame)
         if self.shared_board:
+            if self.shared_board.lift:
+                paused |= self.shared_board.lift.paused(key,frame)
             paused |= frame < self.shared_board.targets_by_key[key].stun_until
             if self.shared_board.binds:
                 paused |= frame <= self.shared_board.binds.until.get(key, -1)
@@ -311,4 +328,4 @@ class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
         return paused or key in self.world.sleeping, slowed, ratio
 
     def unblockable(self, key, frame):
-        return key in self.world.sleeping
+        return key in self.world.sleeping or super().unblockable(key,frame)

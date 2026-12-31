@@ -243,10 +243,10 @@ class CasterModelTest(unittest.TestCase):
         self.assertEqual((held["status"],held["mode_start"]),("ceobe_ordinary_battle",None))
         self.assertTrue(all(e["main"]["damage_type"]=="arts" for e in held["events"] if e["kind"]=="impact"))
 
-    def test_hoolheyak_ground_wave_uses_live_levitation_and_seed(self):
-        from arkengine.caster_stage import run_caster_stage
+    def test_hoolheyak_isolated_barrage_from_first_draw(self):
+        from arkengine.hoolheyak_stage import run_hoolheyak_stage
         scenario = read_json(Path(__file__).resolve().parents[1]/"examples/S3-6-hoolheyak-s2-x.json")
-        result = run_caster_stage(self.tables,scenario)
+        result = run_hoolheyak_stage(self.tables.for_combat(42),scenario)
         hits = [e for e in result["events"] if e["kind"]=="impact"]
         self.assertEqual(result["stop"],"horizon")
         self.assertEqual([(e["frame"],e["levitate_applied"],e["talent_applies"]) for e in hits[:4]],
@@ -255,7 +255,7 @@ class CasterModelTest(unittest.TestCase):
         self.assertEqual((hits[3]["hp_after_q32"],hits[-1]["hp_after_q32"],result["rng"]["draws"]),(0,0,8))
         self.assertAlmostEqual(hits[2]["damage_q32"]/ONE,506.11497,4)
         scenario["squad"][0].update(module="uniequip_003_heyak")
-        alternate=run_caster_stage(self.tables,scenario)
+        alternate=run_hoolheyak_stage(self.tables.for_combat(42),scenario)
         hits_y=[e for e in alternate["events"] if e["kind"]=="impact"]
         self.assertEqual([e["frame"] for e in hits_y if e["hp_after_q32"]==0],[1297,1359])
         # The F1357 projectile precedes the next 0.2 s fragility poll.

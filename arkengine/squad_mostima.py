@@ -114,7 +114,7 @@ class TimeField:
             pos,
             (pos[0] - actor.row, pos[1] - actor.col),
             force_level=force,
-            weight=w.stats[key]["mass_level"],
+            weight=b.shared_board.mass(key),
             frame=b.frame,
             previous=prior,
             move_multiplier=w.scene.level["options"]["moveMultiplier"],
