@@ -40,11 +40,13 @@ from .squad_ranged import (
     SquadPassenger,
 )
 from .squad_sbell import SNOW, SquadSnow
+from .squad_veen import SquadVeen
 from .volley_damage import _raw_f32
 
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadVeen.uid, n): SquadVeen for n in (1, 2, 3)},
     (SquadQanik.uid, 2): SquadQanik,
     **{(SquadNecras.uid, n): SquadNecras for n in (1, 2, 3)},
     **{(SquadCarnelian.uid, n): SquadCarnelian for n in (1, 2, 3)},
@@ -415,6 +417,8 @@ class SquadBoard:
 
     @staticmethod
     def has_projectiles(handler):
+        if isinstance(handler, SquadVeen) and handler.marks:
+            return True
         return any(getattr(handler, k, None) for k in ("shots", "blasts", "flights", "normal_funnel", "late", "tornadoes", "heals"))
 
     def step_projectiles(self):

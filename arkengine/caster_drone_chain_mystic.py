@@ -168,7 +168,7 @@ def _passenger(slot, kind, event, board, stats, trait, talents, *, stream=None):
                 remaining_targets=count-bounce-1, next_search_radius=1.7)
 
 
-def _veen(slot, kind, event, board, stats, trait, talents):
+def _veen(slot, kind, event, board, stats, trait, talents, *, bonus_atk_q32=0):
     merge = int(trait["merge_cnt"])
     if kind in ("store", "volley"):
         units = _bounded(event, "energy_units", int(trait["times"]))
@@ -196,7 +196,7 @@ def _veen(slot, kind, event, board, stats, trait, talents):
             raise ValueError("当前技能没有这种直接弹道")
         bonus = talents[0]["atk"] if merged else 0
         bonus += layers * board.get("attack@veen_s_2_buff[stack].atk", 0)
-        power = mul(_raw_f32(stats["atk"]), ONE + _raw_f32(bonus))
+        power = mul(_raw_f32(stats["atk"]), ONE + _raw_f32(bonus) + bonus_atk_q32)
         gain = merge if ptype == "merged" else 1
         result = dict(cached_atk_raw=power, direct_attack_raw=power * gain, dot_stacks_on_hit=gain)
         if slot == 2:

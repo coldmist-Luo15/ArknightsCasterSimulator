@@ -12,6 +12,7 @@ from arkengine.caster_model import execute_caster_event
 from arkengine.caster_stage import run_caster_stage
 from arkengine.opening_scene import PinnedTables
 from arkengine.ranged_stage import MovingTargets
+from arkengine.continuous_ranged import RangedStageTargets
 from arkengine.target_priority import _rank_by_remaining_distance
 from arkengine import mantra_chain_stage
 from tools.v079_instructions import check_sites
@@ -120,18 +121,30 @@ def verify():
     request["actions"][1]["frame"]=1300
     request["end_frame"]=1368
     primary="w0-f0-a0-n0"
-    prepare=mantra_chain_stage.prepare_ranged_stage
-    moving=mantra_chain_stage.moving_ranged_shot
+    prepare=mantra_chain_stage.prepare_continuous_ranged
+    source=mantra_chain_stage.MantraCrossbowWave
+    moving=source.impacts
+    def delayed_hit(arrival):
+        queued=[]
+        def impacts(owner,frame):
+            for hit in moving(owner,frame):
+                if hit[:2]==(primary,1285):
+                    queued.append(hit)
+                else:
+                    yield hit
+            if frame==arrival:
+                assert len(queued)==1
+                yield queued.pop()
+        return impacts
     def weak_primary(*args,**kwargs):
         ctx=prepare(*args,**kwargs)
         ctx[-1].stats[primary]["hp"]=500
         return ctx
     dead_trace={}
     for arrival in (1332,1335):
-        def ordinary(*args,**kwargs):
-            return dict(moving(*args,**kwargs),reach_frame=arrival)
-        with patch.object(mantra_chain_stage,"prepare_ranged_stage",weak_primary),patch.object(mantra_chain_stage,"moving_ranged_shot",ordinary):
-            scenario=mantra_chain_stage.run_mantra_chain_stage(tables,request)
+        with (patch.object(mantra_chain_stage,"prepare_continuous_ranged",weak_primary),
+              patch.object(source,"impacts",delayed_hit(arrival))):
+            scenario=run_caster_stage(tables,request)
         reached=[e for e in scenario["events"] if e["frame"]==1334 and e.get("target")==primary and e["kind"] in
                  ("reached_retained_dead_target","primary_impact")]
         assert len(reached)==1
@@ -144,12 +157,10 @@ def verify():
     for speed,arrival,kind,next_frame in (
             (1.29,1360,"reached_retained_dead_target",1364),
             (1.26,1361,"reached_invalid_target_mount",1365)):
-        def earlier_impact(*args,**kwargs):
-            return dict(moving(*args,**kwargs),reach_frame=1331)
         def slower_chain(*args,**kwargs):
             return dict(profile(*args,**kwargs),speed=speed)
-        with (patch.object(mantra_chain_stage,"prepare_ranged_stage",weak_primary),
-              patch.object(mantra_chain_stage,"moving_ranged_shot",earlier_impact),
+        with (patch.object(mantra_chain_stage,"prepare_continuous_ranged",weak_primary),
+              patch.object(source,"impacts",delayed_hit(1331)),
               patch.object(mantra_chain_stage,"mantra_bounce_profile",slower_chain)):
             scenario=run_caster_stage(tables,dict(request,end_frame=1379))
         chain=[e for e in scenario["events"] if e.get("release_frame")==1330]
@@ -157,20 +168,21 @@ def verify():
         successor=next(e for e in chain if e["kind"]=="bounce_impact")
         assert (successor["frame"],successor["target"],successor["hp_after_q32"])==(next_frame,"w0-f0-a0-n1",2157791491290)
         recycle_trace[speed]=[arrival,kind,next_frame]
-    by_id=MovingTargets.by_id
     invalid_trace={}
     veen=json.loads((path.parent/"S3-6-veen-s3-y.json").read_bytes())
     veen["end_frame"]=2050
     for name,scene,key,arrive,next_target,next_early,next_normal,arrive_kind,hit_kind,hp_field in (
             ("mantra",request,primary,1334,"w0-f0-a0-n1",1341,1342,"primary_impact","bounce_impact","hp_after_q32"),
-            ("veen",veen,"w0-f0-a1-n1",2002,"w0-f0-a1-n2",2018,2018,"bounce_hit","bounce_hit","hp_q32")):
+            ("veen",veen,"w0-f0-a1-n1",2004,"w0-f0-a1-n2",2020,2020,"bounce_hit","bounce_hit","hp_q32")):
         invalid_trace[name]={}
         for missing in (arrive-1,arrive+1):
-            def invalid(wave,target,frame,*,projectile_born=None):
+            tracked=RangedStageTargets if name=="mantra" else MovingTargets
+            by_id=tracked.by_id
+            def invalid(wave,target,frame,**observation):
                 if target==key and frame>=missing:
                     return None
-                return by_id(wave,target,frame,projectile_born=projectile_born)
-            with patch.object(MovingTargets,"by_id",invalid):
+                return by_id(wave,target,frame,**observation)
+            with patch.object(tracked,"by_id",invalid):
                 result=run_caster_stage(tables,scene)
             impact,=[e for e in result["events"] if e["frame"]==arrive and e.get("target")==key
                      and e["kind"] in ("reached_invalid_target_mount",arrive_kind)]

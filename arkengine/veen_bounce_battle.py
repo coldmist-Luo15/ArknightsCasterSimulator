@@ -80,12 +80,19 @@ def _sort_bounce_hit_counts(ordered,hits):
     sort(0,len(ordered)-1,2*len(ordered).bit_length())
 
 
-def _bounce_pool(targets,hp,center,hits,radius,*,frame=0,nearest_tie=None):
+def _bounce_pool(targets,hp,center,hits,radius,*,frame=0,nearest_tie=None,continuous=False):
     pool=[]
     for key,row in targets.items():
         if hp[key]<=HP_EPSILON:
             continue
         dist=hypot(row["row"]-center["row"],row["col"]-center["col"])
+        if continuous:
+            # Use the same per-axis single precision and closed boundary as nearest_chain_target.
+            dx=single(single(row["col"])-single(center["col"]))
+            dy=single(single(row["row"])-single(center["row"]))
+            if hypot(dx,dy)-radius-row["radius"]<=0:
+                pool.append(key)
+            continue
         if abs(dist-radius-_number(row,"radius"))<1e-5:
             return None,"unresolved_bounce_circle_tangent"
         if dist<radius+row["radius"]:
@@ -104,7 +111,7 @@ def _bounce_pool(targets,hp,center,hits,radius,*,frame=0,nearest_tie=None):
     ordered=[]
     while len(ordered)<len(pool):
         try:
-            chosen=nearest_chain_target(frame,center,pool_rows,radii,ordered,radius,nearest_tie=nearest_tie)
+            chosen=nearest_chain_target(frame,center,pool_rows,radii,ordered,radius,nearest_tie=nearest_tie,continuous=continuous)
         except UnsupportedChannelScene as boundary:
             return None,str(boundary)
         if chosen is None:

@@ -108,8 +108,12 @@ def verify():
             assert {e["frame"] for e in shots[:4]}=={1753} and (hits[0]["frame"],hits[0]["projectile_kind"])==(1757,"primary")
             assert (result["skill_end_frame"],result["first_unblocked_recovery_tick"])==(2376,2378)
         else:
-            assert [(e["frame"],e["ammo_after"]) for e in shots]==[(1746,18),(1980,11)]
-            assert [(e["frame"],e["bounce_index"]) for e in hits]==[(1752,0),(1768,1),(1986,0)]
+            # The shared owner clock checks in OBJECTS before decrementing.
+            # F1756 and F1846 rescale the underway cooldown, not the locked clip.
+            assert [e["frame"] for e in events if e["kind"]=="charge_start" and e["frame"]>1746]==[
+                1772,1803,1831,1861,1890,1919,1948]
+            assert [(e["frame"],e["ammo_after"]) for e in shots]==[(1746,18),(1982,11)]
+            assert [(e["frame"],e["bounce_index"]) for e in hits]==[(1752,0),(1768,1),(1988,0)]
         results[str(slot)]=dict(request=request,replay=result)
         without=dict(request,squad=[dict(request["squad"][0],module=None,module_level=None)])
         vanilla=run_caster_stage(tables,without)
@@ -120,17 +124,17 @@ def verify():
     partial=run_caster_stage(tables,dict(s2,end_frame=1480,clock=dict(s2["clock"],fragment_start_frame=300),
                                         actions=[deploy,dict(press,frame=1310)]))
     assert (partial["stop"],partial["stored_at_mode_entry"])==("horizon",1)
-    assert [e["frame"] for e in partial["events"] if e["kind"]=="ordinary_projectile_hit"]==[1149,1230]
+    assert [e["frame"] for e in partial["events"] if e["kind"]=="ordinary_projectile_hit"]==[1150,1232]
     expiry=run_caster_stage(tables,dict(s2,end_frame=2046,actions=[deploy,dict(press,frame=1195)]))
     assert (expiry["stop"],expiry["skill_end_frame"],expiry["s2_stacks"])==("horizon",2041,0)
     impact,=(e for e in expiry["events"] if e["kind"]=="projectile_hit" and e["frame"]>2041)
-    assert (impact["release"],impact["frame"],impact["damage_q32"])==(2038,2042,16451872026511)
+    assert (impact["release"],impact["frame"],impact["damage_q32"])==(2040,2044,16451872026511)
 
     tables.begin_scene()
     tail=run_caster_stage(tables,dict(request,end_frame=2050))
     assert (tail["through_frame"],tail["stop"])==(2050,"horizon")
     assert [(h["frame"],h["target"]) for h in tail["events"] if h["kind"]=="bounce_hit" and h["frame"]>=2000]==[
-            (2002,"w0-f0-a1-n1"),(2018,"w0-f0-a1-n2"),(2032,"w0-f0-a2-n0"),(2046,"w0-f0-a2-n1")]
+            (2004,"w0-f0-a1-n1"),(2020,"w0-f0-a1-n2"),(2034,"w0-f0-a2-n0"),(2048,"w0-f0-a2-n1")]
     units={i:dict(id=i,row=0,col=0,radius=.2,hatred_q32=0,instance_uid=i) for i in (1,2,3)}
     hp={i:10*ONE for i in units}
     # All roots coincide: UIDs determine initial order. Compare-exchange moves the
@@ -210,21 +214,21 @@ def verify():
 
     with patch.object(veen_stage,"prepare_ranged_stage",limited_card),patch.object(veen_stage,"caster_prefab_evidence",limited_evidence):
         exhausted=run_caster_stage(tables,dict(request,end_frame=2050))
-    assert [(e["frame"],e["ammo_after"]) for e in exhausted["events"] if e["kind"]=="projectile_release"]==[(1746,7),(1980,0)]
+    assert [(e["frame"],e["ammo_after"]) for e in exhausted["events"] if e["kind"]=="projectile_release"]==[(1746,7),(1982,0)]
     last_ability_end=next(e["frame"] for e in exhausted["events"] if e["kind"]=="ammo_ready_to_reset")
-    assert (last_ability_end,exhausted["ammo_stop_request_frame"],exhausted["skill_end_frame"])==(2003,2004,2005)
+    assert (last_ability_end,exhausted["ammo_stop_request_frame"],exhausted["skill_end_frame"])==(2005,2006,2007)
     late_hits=[e for e in exhausted["events"] if e["kind"]=="bounce_hit" and e["frame"]>exhausted["skill_end_frame"]]
-    assert [e["frame"] for e in late_hits]==[2018,2032,2046] and all(e["hp_q32"]==0 for e in late_hits)
-    assert late_hits==[e for e in tail["events"] if e["kind"]=="bounce_hit" and e["frame"]>2005]
+    assert [e["frame"] for e in late_hits]==[2020,2034,2048] and all(e["hp_q32"]==0 for e in late_hits)
+    assert late_hits==[e for e in tail["events"] if e["kind"]=="bounce_hit" and e["frame"]>2007]
     discarded=[]
-    for button_frame in (1978,1979,1980):
+    for button_frame in (1980,1981,1982):
         close=dict(request["actions"][1],frame=button_frame)
         closed=run_caster_stage(tables,dict(request,end_frame=2050,actions=[*request["actions"],close]))
         latest=[(e["frame"],e["ammo_after"]) for e in closed["events"] if e["kind"]=="projectile_release" and
-                e["skill_attack"] and e["frame"]>=1978]
+                e["skill_attack"] and e["frame"]>=1980]
         assert (closed["ammo_stop_request_frame"],closed["skill_end_frame"])==(button_frame+1,button_frame+2)
         discarded.append(latest)
-    assert discarded==[[],[(1980,0)],[(1980,11)]]
+    assert discarded==[[],[(1982,0)],[(1982,11)]]
     early_close=dict(request["actions"][1],frame=1700)
     resumed=run_caster_stage(tables,dict(request,end_frame=1820,actions=[*request["actions"],early_close]))
     normal_hit,=(e for e in resumed["events"] if e["kind"]=="ordinary_projectile_hit")

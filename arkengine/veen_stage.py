@@ -46,6 +46,95 @@ def _abilities(ev,slot):
     return ordinary,merged,charge
 
 
+def veen_profile(tables,card,ev):
+    slot=card["skill"]
+    ordinary,merged,storage=_abilities(ev,slot)
+    default=_abilities(ev,0)
+    unit=tables.read("excel/character_table.json")[VEEN]
+    panel=card["panel_attributes"]
+    phase=card["module_phase"] or {}
+    trait=trait_board(unit,phase,card)
+    talents=[active_board(talent_rows(phase,i,str(i+1),t["candidates"]),card["elite"],card["level"],card["potential"])
+             for i,t in enumerate(unit["talents"][:2])]
+    board={q["key"]:q["value"] for q in card["skill_row"]["blackboard"]}
+    args=(board,panel,trait,talents)
+    cap=int(trait["times"])
+    merge=int(trait["merge_cnt"])
+    if (cap,merge)!=(storage["_maxChargeTimes"],storage["_mergeSize"]):
+        raise ValueError("储能上限或转置所需数量变化")
+    speed_with_storage=_trait_values(card).get("attack_speed",0)
+    settings={}
+    keys={ordinary["_projectileKey"],merged["_projectileKey"],*(a["_projectileKey"] for a in default),default[2]["_mergeProjectileKey"]}
+    if slot!=3:
+        keys.update((storage["_projectileKey"],storage["_mergeProjectileKey"]))
+    for key in keys:
+        parts={p["script"]:p["fields"] for p in ev["projectiles"][key]["logic"]["components"]}
+        bouncing="BounceProjectile" in parts
+        mover=parts["BouncedAdvancedMovement" if bouncing else "AdvancedMovement"]
+        life=parts["BounceProjectile" if bouncing else "SimpleProjectile"]
+        if mover["_moveType"]!=1 or mover["_delayToStart"] or life["_randomDelayToBorn"] or life["_managedBySource"]:
+            raise ValueError("维伊普通追踪弹的首段计时发生变化")
+        if bouncing and (parts["BounceHitBehaviour"]["_useMapPosIfTargetInvalid"]
+                        or mover["_forceResetToTargetPosWhenReached"] or mover["_comeBack"]):
+            raise ValueError("维伊弹射在挂点失效后使用的坐标分支发生变化")
+        settings[key]=dict(speed=mover["_speed"],bounce_speed=mover.get("_speedAfterFirstReach"),bouncing=bouncing,
+                           radius=parts.get("CircleCollider2D",{}).get("m_Radius"))
+    if slot==3:
+        controller,=(c["fields"] for c in ev["skill"]["components"] if c["script"]=="CastSkillWithLimitTimes" and not c["path"])
+        if ordinary["_waitForProjectileInvalid"] or not controller["_canDiscardRemainingCount"]:
+            raise ValueError("维伊三技能末发消耗或残留弹体的能力选项发生变化")
+    return (ordinary,merged,storage),default,args,cap,merge,speed_with_storage,settings
+
+
+def veen_release(tables,shot_slot,abilities,args,merge,settings,*,frame,target,live_receiver,energy,stacks,
+                 merged,ammo,counter,attack_start,period,step,clock,placement,view,release_sign,
+                 projectiles,log,bonus_atk=0):
+    """Use the creation order to snapshot each projectile before applying the next stack."""
+    key=target["id"]
+    attack_end=ammo_end=None
+    normal_attack,merged_attack,charge_attack=abilities
+    active=bool(shot_slot)
+    main=merged_attack if energy>=merge else normal_attack
+    if shot_slot==3 and counter.discarded:
+        # The linked main ability remains attached until the mode buff is
+        # finished. The already-started spell uses the stored charge count.
+        bounce_count=energy
+    else:
+        volley=_veen(shot_slot,"volley",dict(energy_units=energy,ammo=ammo,targets=[dict(id=key,has_veen_dot=False)]),*args)
+        bounce_count=volley.get("bounce_count",0)
+    merged_count,normal_count=energy//merge,energy%merge
+    packed=charge_attack["_mountPointForProjectiles"]
+    if shot_slot!=3:
+        parts=[("merged",charge_attack["_mergeProjectileKey"],m) for m in packed[:merged_count]]
+        parts.append(("primary",main["_projectileKey"],main["_mountPointType"]))
+        parts.extend(("normal",charge_attack["_projectileKey"],m) for m in packed[merged_count:merged_count+normal_count])
+    else:
+        parts=[("primary",main["_projectileKey"],main["_mountPointType"])]
+        counter.ability_event(frame,"spell_on")
+        ammo=counter.remaining
+        if not counter.discarded and ammo!=volley["ammo"]:
+            raise ValueError("维伊的已预约弹药与主攻击实际消耗不一致")
+        tail=_after_spell_clock(frame-attack_start,period,step,same_frame_resume=True)
+        attack_end=attack_start+tail["end"]
+        if not ammo:
+            ammo_end=frame
+    for kind,pkey,mount in parts:
+        effect=_veen(shot_slot,"projectile_release",dict(projectile_kind=kind,s2_stacks=stacks,
+                     has_merged_attack_buff=merged),*args,bonus_atk_q32=bonus_atk)
+        stacks=effect.get("s2_stacks",stacks)
+        origin,receiver=stationary_cast_mounts(tables,VEEN,clock,placement,target,view,
+                                               mount=mount,field=_MOUNTS[mount],caster_face_sign=release_sign)
+        hit_offset=(receiver[0]-target["col"],receiver[1]-target["row"],receiver[2])
+        last_mount=(live_receiver["col"]+hit_offset[0],live_receiver["row"]+hit_offset[1],hit_offset[2])
+        projectiles.append(dict(target=key,release=frame,clock=clock,position=origin,kind=kind,
+            hit_offset=hit_offset,last_mount=last_mount,delay=0.,
+            remaining=bounce_count,hits=Counter(),layers=effect["dot_stacks_on_hit"],
+            attack=effect["direct_attack_raw"],skill=active,**settings[pkey]))
+        log.append(dict(kind="projectile_release",frame=frame,target=key,projectile=pkey,mount=mount,projectile_kind=kind,
+            cached_atk_q32=effect["cached_atk_raw"],stacks_after=stacks,ammo_after=ammo,energy_before=energy,skill_attack=active))
+    return stacks,ammo,attack_end,ammo_end
+
+
 def run_veen_stage(tables,request):
     automatic=request["squad"][0]["skill"]==1
     deploy,*buttons=request["actions"]
@@ -67,24 +156,11 @@ def run_veen_stage(tables,request):
     start,press,end=place["frame"],scene.get("press_frame"),scene["end_frame"]
     view=scene["view"]
     ev=caster_prefab_evidence(tables,VEEN,slot,skill_level=card["skill_level"],module_id=card["module"],module_level=card["module_level"])
-    ordinary,merged,storage=_abilities(ev,slot)
-    default=_abilities(ev,0)
-    unit=tables.read("excel/character_table.json")[VEEN]
-    panel=card["panel_attributes"]
-    phase=card["module_phase"] or {}
-    trait=trait_board(unit,phase,card)
-    talents=[active_board(talent_rows(phase,i,str(i+1),t["candidates"]),card["elite"],card["level"],card["potential"])
-             for i,t in enumerate(unit["talents"][:2])]
-    board={q["key"]:q["value"] for q in card["skill_row"]["blackboard"]}
-    args=(board,panel,trait,talents)
+    abilities,default,args,cap,merge,speed_with_storage,settings=veen_profile(tables,card,ev)
+    board,panel,trait,talents=args
     dt=tables.fixed_timestep()
     step=_raw_f32(dt)
     base,aspd=panel["baseAttackTime"],panel["attackSpeed"]
-    cap=int(trait["times"])
-    merge=int(trait["merge_cnt"])
-    if (cap,merge)!=(storage["_maxChargeTimes"],storage["_mergeSize"]):
-        raise ValueError("储能上限或转置所需数量变化")
-    speed_with_storage=_trait_values(card).get("attack_speed",0)
     stored_toggle,merged_toggle=StorageToggle(1),StorageToggle(merge)
     stored_toggle.attach_checker()
     merged_toggle.attach_checker()
@@ -137,22 +213,6 @@ def run_veen_stage(tables,request):
         skill_clock=dict(skill_end_frame=commit+cast_clock["end_frame"],
                          first_unblocked_recovery_tick=commit+cast_clock["first_unblocked_recovery_tick"])
         restore=skill_clock["skill_end_frame"]
-    settings={}
-    keys={ordinary["_projectileKey"],merged["_projectileKey"],*(a["_projectileKey"] for a in default),default[2]["_mergeProjectileKey"]}
-    if slot!=3:
-        keys.update((storage["_projectileKey"],storage["_mergeProjectileKey"]))
-    for key in keys:
-        parts={p["script"]:p["fields"] for p in ev["projectiles"][key]["logic"]["components"]}
-        bouncing="BounceProjectile" in parts
-        mover=parts["BouncedAdvancedMovement" if bouncing else "AdvancedMovement"]
-        life=parts["BounceProjectile" if bouncing else "SimpleProjectile"]
-        if mover["_moveType"]!=1 or mover["_delayToStart"] or life["_randomDelayToBorn"] or life["_managedBySource"]:
-            raise ValueError("维伊普通追踪弹的首段计时发生变化")
-        if bouncing and (parts["BounceHitBehaviour"]["_useMapPosIfTargetInvalid"]
-                        or mover["_forceResetToTargetPosWhenReached"] or mover["_comeBack"]):
-            raise ValueError("维伊弹射在挂点失效后使用的坐标分支发生变化")
-        settings[key]=dict(speed=mover["_speed"],bounce_speed=mover.get("_speedAfterFirstReach"),bouncing=bouncing,
-                           radius=parts.get("CircleCollider2D",{}).get("m_Radius"))
     launches={}
     projectiles=[]
     marks={}
@@ -164,10 +224,6 @@ def run_veen_stage(tables,request):
     counter=None
     attack_cooldown=None
     face_sign=1 if place["direction"]!="LEFT" else -1
-    if slot==3:
-        controller,=(c["fields"] for c in ev["skill"]["components"] if c["script"]=="CastSkillWithLimitTimes" and not c["path"])
-        if ordinary["_waitForProjectileInvalid"] or not controller["_canDiscardRemainingCount"]:
-            raise ValueError("维伊三技能末发消耗或残留弹体的能力选项发生变化")
     def damage(frame,key,attack,kind,*,receiver,**details):
         packet=ordinary_arts_hit(attack_raw=attack,resistance_raw=_raw_f32(world.stats[key]["res"]),hp_raw=hp[key])
         hp[key]=packet.hp_after_raw
@@ -383,46 +439,11 @@ def run_veen_stage(tables,request):
             press_after_update(frame)
             continue
         live_receiver=world.receiver_at(key,frame)
-        normal_attack,merged_attack,charge_attack=(ordinary,merged,storage) if active else default
-        shot_slot=slot if active else 0
-        main=merged_attack if energy>=merge else normal_attack
-        if shot_slot==3 and counter.discarded:
-            # The linked main ability remains attached until the mode buff is
-            # finished. The already-started spell uses the stored charge count.
-            bounce_count=energy
-        else:
-            volley=_veen(shot_slot,"volley",dict(energy_units=energy,ammo=ammo,targets=[dict(id=key,has_veen_dot=False)]),*args)
-            bounce_count=volley.get("bounce_count",0)
-        merged_count,normal_count=energy//merge,energy%merge
-        packed=charge_attack["_mountPointForProjectiles"]
-        if shot_slot!=3:
-            parts=[("merged",charge_attack["_mergeProjectileKey"],m) for m in packed[:merged_count]]
-            parts.append(("primary",main["_projectileKey"],main["_mountPointType"]))
-            parts.extend(("normal",charge_attack["_projectileKey"],m) for m in packed[merged_count:merged_count+normal_count])
-        else:
-            parts=[("primary",main["_projectileKey"],main["_mountPointType"])]
-            counter.ability_event(frame,"spell_on")
-            ammo=counter.remaining
-            if not counter.discarded and ammo!=volley["ammo"]:
-                raise ValueError("维伊的已预约弹药与主攻击实际消耗不一致")
-            tail=_after_spell_clock(frame-attack_start,period,step,same_frame_resume=True)
-            attack_end=attack_start+tail["end"]
-            if not ammo:
-                ammo_end=frame
-        for kind,pkey,mount in parts:
-            effect=_veen(shot_slot,"projectile_release",dict(projectile_kind=kind,s2_stacks=stacks,
-                         has_merged_attack_buff=merged_toggle.active),*args)
-            stacks=effect.get("s2_stacks",stacks)
-            origin,receiver=stationary_cast_mounts(tables,VEEN,clock,scene["placement"],target,view,
-                                                   mount=mount,field=_MOUNTS[mount],caster_face_sign=release_sign)
-            hit_offset=(receiver[0]-target["col"],receiver[1]-target["row"],receiver[2])
-            last_mount=(live_receiver["col"]+hit_offset[0],live_receiver["row"]+hit_offset[1],hit_offset[2])
-            projectiles.append(dict(target=key,release=frame,clock=clock,position=origin,kind=kind,
-                hit_offset=hit_offset,last_mount=last_mount,delay=0.,
-                remaining=bounce_count,hits=Counter(),layers=effect["dot_stacks_on_hit"],
-                attack=effect["direct_attack_raw"],skill=active,**settings[pkey]))
-            log.append(dict(kind="projectile_release",frame=frame,target=key,projectile=pkey,mount=mount,projectile_kind=kind,
-                cached_atk_q32=effect["cached_atk_raw"],stacks_after=stacks,ammo_after=ammo,energy_before=energy,skill_attack=active))
+        stacks,ammo,attack_end,ammo_end=veen_release(tables,slot if active else 0,abilities if active else default,args,
+                merge,settings,frame=frame,target=target,live_receiver=live_receiver,energy=energy,stacks=stacks,
+                merged=merged_toggle.active,ammo=ammo,counter=counter,attack_start=attack_start,period=period,
+                step=step,clock=clock,placement=scene["placement"],view=view,release_sign=release_sign,
+                projectiles=projectiles,log=log)
         energy=0
         press_after_update(frame)
     return result(end,"horizon")

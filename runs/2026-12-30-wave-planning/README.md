@@ -139,3 +139,5 @@
 - [死芒与莫菲丝](conditional-14.json.gz)含 S1、S2 两种顺序、S3。界面与回执见[实测](../../tools/test_necras_team.py)。
 
 31. [雪绒 S2 和霍尔海雅](conditional-15.json.gz)共用浮空与法脆。S3-6 核重量、脱离、同场友方法伤与精英回技，CV-EX-8 四套条件队伍均未通关。
+
+32. [维伊 S1、S2、S3](conditional-16.json.gz)共享储能和弹射。更新旧核查至共享攻速时钟，实测一次退态不清除在途弹。CV-EX-8 固定站位三局 15、14、20 杀。
