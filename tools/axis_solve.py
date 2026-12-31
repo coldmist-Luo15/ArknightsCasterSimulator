@@ -373,12 +373,12 @@ class Search:
         locks = [v for v in options if v[0].startswith(("heal_on_attack_", "lock_skill_"))]
         redirect = [v for v in options if v[0].startswith("retarget_")]
         remote = [v for v in options if v[0].startswith("global_contact_")]
-        cycles = [v for v in options if v[0].startswith("cycle_")]
+        cycles = [v for v in options if v[0].startswith(("cycle_", "rotation_"))]
         later = [v for v in options if v[0].startswith("followup_")]
         options = [
             v
             for v in options
-            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "heal_on_attack_", "cycle_", "global_contact_", "retarget_", "followup_"))
+            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "heal_on_attack_", "cycle_", "rotation_", "global_contact_", "retarget_", "followup_"))
         ]
         if cycles:
             meta["idle_cycles"] = [dict(name=n, hypothesis=h) for n, _, h in cycles]

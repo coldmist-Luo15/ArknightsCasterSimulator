@@ -133,3 +133,5 @@
 - [和弦 S1 与 S2 的三份混队试验](conditional-13.json.gz)包含一份未能开技的失败。程序回归另核对 [S3-6 阻挡与离场](../../tools/test_harmonie_team.py)。
 
 - [卡涅利安 S2 六种时机对比](charge-01.json.gz)使用 1-9 原生时钟。满充与最早开技之间的选择会改变后续实际可用的手数。
+
+- [首漏后的三组回转对照](rotation-01.json.gz)来自 Search.develop 的自动提案和同组结果。另有 [连续回转保护](../../tools/test_axis_rotation.py) 测试。

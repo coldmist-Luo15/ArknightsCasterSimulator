@@ -31,6 +31,7 @@ from tools.axis_experiment import (
     run_study,
 )
 from tools.axis_followup import observe as observe_later_contact, waiting_orders
+from tools.axis_rotation import observe_rotation, rotations, rotation_proposals
 from tools.axis_map import read_map, write_map
 from tools.axis_review import ReplayRunner
 from tools.axis_roster import Roster
@@ -188,7 +189,7 @@ class _Watch(Monitor):
     """原轴逐帧只读。每次波次重排重建记录，只保留最终采用的时钟。"""
 
     def __init__(self, *args, evidence, actions, shapes, signals, focus, board, following,
-                 tactical=False, deployed=None, waiting=()):
+                 tactical=False, deployed=None, waiting=(), cycles=()):
         super().__init__(*args)
         self.evidence = evidence
         self.actions, self.shapes, self.signals = actions, shapes, signals
@@ -197,6 +198,7 @@ class _Watch(Monitor):
         self.tactical = tactical
         self.deployed = deployed or {}
         self.waiting = waiting
+        self.cycles = cycles
         self.reserved = _reserved(actions)
         self.following = following
         self.stop = max(following.values(), default=focus["until"])
@@ -217,6 +219,8 @@ class _Watch(Monitor):
             )
             if self.tactical:
                 self.evidence["skill_ready"] = {i: [] for i in self.shapes}
+                if self.cycles and self.reader.ordinary:
+                    self.evidence["rotations"] = [dict(r) for r in self.cycles]
                 if self.waiting:
                     self.evidence["later_contacts"] = [dict(w) for w in self.waiting]
                 from .axis_relief import predecessor
@@ -228,6 +232,8 @@ class _Watch(Monitor):
     def after_frame(self, b, f):
         super().after_frame(b, f)
         evidence = self.evidence
+        for rotation in evidence.get("rotations", ()):
+            observe_rotation(rotation, b, f)
         if not evidence or f >= self.stop:
             return
         placed = b.orders.placed if self.reader.ordinary else b.operators
@@ -320,6 +326,7 @@ def _probe(batch, row, board, focus, *, tactical=False):
         shapes=shapes,
         following=following,
         waiting=waiting_orders(actions, control, focus, shapes, following) if tactical else (),
+        cycles=tuple(rotations(actions,control,shapes)) if tactical and not board.shared else (),
         tactical=tactical,
         deployed={d["index"]:d.get("frame") for d in control.get("axis_decisions",())},
     )
@@ -636,9 +643,11 @@ def plan(batch, *, pack=None, tactical=False, priority_pairs=(), history=()):
         meta["candidates"].append(
             dict(name=name, index=i, hypothesis=why, before=q["actions"][i], after=changed)
         )
-    if tactical and journey and focus.get("target"):
+    if tactical and focus.get("target"):
+        from itertools import chain
         from .axis_tactics import proposals
-        for name, variant, why in proposals(q,board,focus,trace,observed,shapes,paths,journey,vacancies):
+        tactical_options = proposals(q,board,focus,trace,observed,shapes,paths,journey,vacancies) if journey else ()
+        for name, variant, why in chain(tactical_options, rotation_proposals(q, board, trace)):
             try:
                 load_document(variant, pack)
             except ValueError as exc:
