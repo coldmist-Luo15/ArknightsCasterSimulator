@@ -28,6 +28,7 @@ from .squad_lin import LIN, SquadLin
 from .squad_mantra import MANTRA, PalsyDecay, SquadMantra
 from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
+from .squad_necras import SquadNecras
 from .squad_ranged import (
     RangedMember,
     SquadCarnelian,
@@ -43,6 +44,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadNecras.uid, n): SquadNecras for n in (1, 2, 3)},
     **{(SquadCarnelian.uid, n): SquadCarnelian for n in (1, 2, 3)},
     **{(SquadHarmonie.uid,n): SquadHarmonie for n in (1,2)},
     **{(SquadPassenger.uid,n): SquadPassenger for n in (2,3)},
@@ -616,6 +618,8 @@ class SquadActor:
         self.actor.card = card
         self.factory = HANDLERS[self.actor.uid, card["skill"]]
         self.generation = None
+        # Necrass observes the unit registry from stage start, including recycle order.
+        self.persistent = self.factory(self.arena, self.actor) if self.factory is SquadNecras else None
 
     @property
     def sp(self):
@@ -633,7 +637,11 @@ class SquadActor:
 
     def deploy(self, frame, place):
         self.generation = frame
-        self.actor.handler = self.factory(self.arena, self.actor)
+        if self.persistent is not None:
+            self.actor.handler = self.persistent
+            self.persistent.enter(frame, self.actor.place)
+        else:
+            self.actor.handler = self.factory(self.arena, self.actor)
 
     def sync(self):
         if self.actor.uid == APHRIS:
@@ -644,7 +652,7 @@ class SquadActor:
             self.actor.handler.close()
             if self.actor.uid == LOGOS:
                 self.arena.b.world.receiver.resistances[LOGOS] = self.arena.base_res[LOGOS]
-            if self.arena.has_projectiles(self.actor.handler):
+            if not self.persistent and self.arena.has_projectiles(self.actor.handler):
                 self.arena.detached.append(self.actor.handler)
             self.sync()
             self.generation = None
@@ -678,3 +686,5 @@ class SquadActor:
         if self.generation is not None:
             self.actor.handler.coroutines()
             self.sync()
+        elif self.persistent:
+            self.persistent.after_frame(self.arena.frame)

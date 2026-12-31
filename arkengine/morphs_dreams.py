@@ -60,6 +60,7 @@ class Dreams:
                     if c["path"] == "Modes/S2/Body/GeneralAbilities/Ability0" and c["script"] == "GlobalAuraAbility")
         self.interval = battle.ticks(aura["fields"]["_buffs"][0]["triggerInterval"])
         self.asleep = {}
+        self.sleep_sources = {}
         self.active = {}
         self.bursts = defaultdict(list)
         self.poll = {}
@@ -116,7 +117,9 @@ class Dreams:
         flags = b.world.wave.flags.at(key, frame)
         if key in self.immune or "SLEEP_IMMUNE" in flags or key in self.active or not b.alive(key):
             return
-        self.asleep[key] = max(self.asleep.get(key, end), end)
+        sources = self.sleep_sources.setdefault(key, {})
+        sources[source] = max(sources.get(source, end), end)
+        self.asleep[key] = max(sources.values())
         self.sleeping.add(key)
         if key in b.world.positions[frame]:
             b.control(key, frame)
@@ -126,7 +129,22 @@ class Dreams:
         if record:
             b.log("morphs_sleep", frame, target=key, until=self.asleep[key], source=source)
 
+    def release_source(self, frame, key, source):
+        sources = self.sleep_sources.get(key, {})
+        sources.pop(source, None)
+        if key in self.active:
+            return
+        end = max(sources.values(),default=0)
+        if end <= frame:
+            self.clear(frame,key,"expired")
+            return
+        self.asleep[key] = end
+        inc = self.b.world.incoming
+        if inc and key in inc.enemies:
+            inc.enemies[key]["sleep_until"] = end-1
+
     def clear(self, frame, key, reason):
+        self.sleep_sources.pop(key, None)
         self.asleep.pop(key, None)
         dream = self.active.pop(key, None)
         self.sleeping.discard(key)

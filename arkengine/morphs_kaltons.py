@@ -139,6 +139,8 @@ class Kaltons:
                  next_attack=frame + (ONE + b.step - 1) // b.step + 1)
         self.at[pos] = uid
         self.live[uid] = b.units[uid] = t
+        if getattr(b, "necras", None):
+            b.necras.entity_order.append(uid)
         b.orders.field.occupied.add(pos)
         blocker = b.blockers[uid] = StationaryBlockSearch(b.tables, dict(position=pos, holder=uid, capacity=self.base["blockCnt"],
                                                          mode="WALK", first_search_frame=frame+1), self.candidates)
@@ -149,7 +151,7 @@ class Kaltons:
         b.world.receiver.defenses[uid] = self.defense
         b.world.receiver.resistances[uid] = _raw_f32(self.base["magicResistance"])
         if b.world.incoming:
-            b.world.incoming.units[uid] = dict(placement=place.copy(), order=len(b.world.cards)+self.serial,
+            b.world.incoming.units[uid] = dict(placement=place.copy(), order=b.world.next_summon_order(),
                 radius=self.radius, hp=t["hp"], defense=self.defense, offset=self.offset)
             b.world.incoming.move_holder(uid, *pos)
         b.log("kalton_spawn", frame, servant=uid, position=pos, reason=reason, capacity=b.capacity(),
@@ -181,6 +183,8 @@ class Kaltons:
         for key in tuple(b.blockers[uid].manager.blocked):
             self.release_block(frame, uid, key)
         del self.live[uid], self.at[t["position"]], b.units[uid], b.blockers[uid]
+        if getattr(b, "necras", None):
+            b.necras.recycle_at[frame+b.necras.recycle_delay].append(uid)
         if not keep_tile:
             b.orders.field.occupied.discard(t["position"])
         if b.world.incoming:

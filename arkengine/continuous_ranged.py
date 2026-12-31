@@ -44,6 +44,7 @@ class RangedStageTargets(MovingTargets):
             for hit in request.get(kind,()):
                 self.shared_hits[hit["frame"]].append((kind,hit))
         self.mount_rules=set()
+        self.summon_serial=0
         self.phase_release_frames={}
         self.protected_until={}
 
@@ -71,6 +72,10 @@ class RangedStageTargets(MovingTargets):
             if tile:
                 row["tile_z"]=tile["position"]["z"]-tile["locate_height_offset"]
         return row
+
+    def next_summon_order(self):
+        self.summon_serial+=1
+        return len(self.cards)+self.summon_serial
 
     def note_mount(self,key,frame,rule):
         if (key,rule) not in self.mount_rules:

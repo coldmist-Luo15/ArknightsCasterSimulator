@@ -195,7 +195,7 @@ def _run_caster_stage(tables,request):
                    if uid not in holders - commanded or p.get("skill") not in REMOVED_SKILL_SLOTS.get(uid, ())}
     fixed_solo = (len(request["squad"]) == 1 and actions and
                   all(a.get("operator_id") in ("char_1046_sbell2", "char_4204_mantra", "char_213_mostma", "char_134_ifrit",
-                                                "char_4141_marcil", "char_2013_cerber", "char_4027_heyak", "char_164_nightm", PassengerBattle.uid, HarmonieBattle.uid, CarnelianBattle.uid) for a in actions))
+                                                "char_4141_marcil", "char_2013_cerber", "char_4027_heyak", "char_164_nightm", PassengerBattle.uid, HarmonieBattle.uid, CarnelianBattle.uid, NecrasBattle.uid) for a in actions))
     if mode in (None, "caster_combat") and (
             conditional or
             mode == "caster_combat" and all("operator_id" in a for a in actions)
@@ -216,6 +216,11 @@ def _run_caster_stage(tables,request):
             name = str(pick.get("operator", pick.get("operator_id"))).strip().casefold()
             if name in (EYJA, "艾雅法拉", "eyjafjalla"):
                 casters[EYJA] = pick
+    if NecrasBattle.uid in casters and not morpheus and any(
+            a.get("kind") == "servant_withdraw" and "operator_id" not in a for a in actions):
+        actions = [dict(a, operator_id=NecrasBattle.uid) if a.get("kind") == "servant_withdraw" and "operator_id" not in a
+                   else a for a in actions]
+        request = dict(request, actions=actions)
     if "char_4229_aphris" in casters and any(a.get("kind") in RELAY_INPUTS and "operator_id" not in a for a in actions):
         actions = [dict(a, operator_id="char_4229_aphris") if a.get("kind") in RELAY_INPUTS and "operator_id" not in a
                    else a for a in actions]

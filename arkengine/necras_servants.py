@@ -185,7 +185,7 @@ class Servants:
             clip = "Idle" if special else "Idle_2"
             track = self.bake[view]["bakedMPDatas"][clip]["1"]
             offset = transform_point(baked_position(track, 0, b.dt), self.parents[view])
-            b.world.incoming.units[uid] = dict(placement=place.copy(), order=len(b.world.cards)+self.serial,
+            b.world.incoming.units[uid] = dict(placement=place.copy(), order=b.world.next_summon_order(),
                                                 radius=self.radius, hp=t["hp"], defense=t["defense"], offset=offset)
             b.world.incoming.move_holder(uid, *pos)
         b.entity_order.append(uid)

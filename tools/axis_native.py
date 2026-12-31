@@ -243,7 +243,8 @@ class NativeMap:
                     for k,v in actor.handler.field.card.active.items():
                         pieces.append(Piece(k,"中继器",(v["row"],v["col"]),"device",actor.uid,v["direction"]))
             for attr, owner in (("kaltons", MORPH), ("servants", NECRAS)):
-                for key,v in getattr(getattr(b,attr,None),"live",{}).items():
+                host = (getattr(b,"necras",None) or b) if owner == NECRAS else b
+                for key,v in getattr(getattr(host,attr,None),"live",{}).items():
                     pos = v.get("position") or b.blockers[key].manager.position
                     pieces.append(Piece(key,SUMMONS[owner],tuple(pos),"summon",owner))
         return pieces
@@ -310,7 +311,7 @@ class NativeMap:
                 else:
                     handler=actor.handler if shared else getattr(b,"actors",{}).get(uid,b)
                     card=b.cards.get(uid,{}) if shared else b.world.cards.get(uid,{})
-                    trigger=card.get("skill_row",{}).get("skillType")
+                    trigger=(card.get("skill_row") or {}).get("skillType")
                     locks[p.name]=("开技不可用 · 自动或被动技能" if trigger in ("AUTO","PASSIVE")
                                    else skill_lock(handler,status))
             else:

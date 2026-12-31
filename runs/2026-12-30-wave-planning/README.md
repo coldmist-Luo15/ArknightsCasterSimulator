@@ -135,3 +135,5 @@
 - [卡涅利安 S2 六种时机对比](charge-01.json.gz)使用 1-9 原生时钟。满充与最早开技之间的选择会改变后续实际可用的手数。
 
 - [首漏后的三组回转对照](rotation-01.json.gz)来自 Search.develop 的自动提案和同组结果。另有 [连续回转保护](../../tools/test_axis_rotation.py) 测试。
+
+- [死芒与莫菲丝](conditional-14.json.gz)含 S1、S2 两种顺序、S3。界面与回执见[实测](../../tools/test_necras_team.py)。

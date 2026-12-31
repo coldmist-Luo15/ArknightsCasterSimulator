@@ -22,7 +22,7 @@ def events(report, kind):
     return [e for e in report["events"] if e["kind"] == kind]
 
 
-def cluster(slot):
+def cluster(slot, *, wait=True):
     tables = PinnedTables()
     request = scenario(slot, *([715] if slot == 2 else []))
     level = load_opening_scene(stage_id=request["stage_id"], tables=tables).level
@@ -34,7 +34,8 @@ def cluster(slot):
     fragment["actions"] = [foe]
     route = level["routes"][0]
     route["startPosition"] = dict(row=1, col=3)
-    route["checkpoints"].insert(0, dict(route["checkpoints"][0], type="WAIT_FOR_SECONDS", time=15))
+    if wait:
+        route["checkpoints"].insert(0, dict(route["checkpoints"][0], type="WAIT_FOR_SECONDS", time=15))
     enemies = tables.read("levels/enemydata/enemy_database.json")["enemies"]
     for row in next(e["Value"] for e in enemies if e["Key"] == foe["key"]):
         row["enemyData"]["attributes"]["maxHp"].update(m_defined=True, m_value=50000)
@@ -86,7 +87,12 @@ class NecrasStage(unittest.TestCase):
                                  ("stage_defeat", 0, finish))
 
     def test_s1_cluster_with_frame_by_frame_withdrawals(self):
-        tables, request = cluster(1)
+        for wait in (True, False):
+            with self.subTest(wait=wait):
+                self.check_s1_cluster(wait)
+
+    def check_s1_cluster(self, wait):
+        tables, request = cluster(1, wait=wait)
         hold = run_caster_stage(tables, request)
         frames = [719, 720, 721, 722, 725, 728, 731]
         request["actions"].extend(dict(kind="servant_withdraw", frame=f, servant=TOKEN+str(i))
@@ -97,10 +103,19 @@ class NecrasStage(unittest.TestCase):
                     if e["target"] == "w0-f0-a0-n8" and e["frame"] <= 734]
         self.assertEqual(sum(e["frame"] == 713 and e["hp_after_q32"] == 0 for e in events(moved, "servant_blast")), 7)
         self.assertEqual([e["frame"] for e in events(moved, "servant_leave") if e["reason"] == "manual"], frames)
-        self.assertEqual(hits(hold), [713, 728])
-        self.assertEqual(hits(moved), [713, 722, 725, 728, 731, 734])
+        if wait:
+            # The waiting node carries a nonzero position. All eight deaths stay in row 1.
+            self.assertEqual(events(hold,"servant_spawn")[0]["position"], (1,3))
+            self.assertEqual(hits(hold), list(range(713,729,3)))
+            self.assertEqual(hits(moved), list(range(713,735,3)))
+            end = (1006,975)
+        else:
+            self.assertEqual(events(hold,"servant_spawn")[0]["position"], (3,3))
+            self.assertEqual(hits(hold), [713, 728])
+            self.assertEqual(hits(moved), [713, 722, 725, 728, 731, 734])
+            end = (1789,1357)
         self.assertEqual([(r["stop"], r["through_frame"]) for r in (hold, moved)],
-                         [("stage_victory_projected", 1788), ("stage_victory_projected", 1357)])
+                         [("stage_victory_projected", f) for f in end])
 
     def test_queued_tile_rechecked_at_generation(self):
         request = scenario(3)

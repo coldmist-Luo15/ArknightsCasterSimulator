@@ -110,6 +110,9 @@ AUTO_EVENTS = {
 # A successful input and subsequent normals alone do not prove a manual effect.
 # Flagged entries share an event name with basic attacks.
 MANUAL_EFFECTS = {
+    ("necras", 1): ("servant_blast", False),
+    ("necras", 2): ("tether_hit", False),
+    ("necras", 3): ("necras_s3_hit", False),
     **{("billro", n): ("area_target_hit", False) for n in (1, 2, 3)},
     ("cerber", 2): ("impact", True),
     ("cerber", 3): ("impact", True),
@@ -128,7 +131,12 @@ def manual_evidence(uid, slot, events, pressed):
     if not effect or pressed is None:
         return None
     kind, flagged = effect
+    resummon = None
     for e in events:
+        if kind == "servant_blast" and e["kind"] == "servant_summon_attempt" and e.get("operator_id") == uid:
+            resummon = e["frame"] if e.get("source") == "s1" else None
+        if kind == "servant_blast" and e["frame"] != resummon:
+            continue
         if e["frame"] < pressed or e["kind"] != kind or e.get("operator_id", e.get("source")) != uid:
             continue
         if flagged and not e.get("skill_attack"):
@@ -214,6 +222,8 @@ def attempt(job, *, debug=False, alternate=False):
             for a, (row, col, direction) in zip(q["actions"], ((5, 6, "DOWN"), (3, 5, "RIGHT")), strict=True):
                 a.update(row=row, col=col, direction=direction)
                 a["when"]["all"][0].update(row=row, col=col)
+        elif alternate == "turn":
+            q["actions"][1]["direction"] = "DOWN"
         elif alternate:
             a = q["actions"][1]
             a.update(row=4, col=2, direction="UP")
@@ -300,6 +310,10 @@ def probe(job, *, debug=False):
     else:
         return first
     second = attempt(job, debug=debug, alternate=alternative)
+    if alternative == "move" and second["issues"] == ["全员命中未确认"]:
+        third = attempt(job, debug=debug, alternate="turn")
+        third["earlier_attempts"] = [first, second]
+        return third
     second["earlier_attempts"] = [first]
     return second
 

@@ -108,9 +108,10 @@ def combat_scope(tables, request, report):
         if kind == "kalton_spawn" and MORPHEUS in actors:
             owner = MORPHEUS
             tokens[e["servant"]] = owner
-        if crisis and kind == "servant_spawn" and e.get("operator_id") in actors:
-            owner = e["operator_id"]
-            tokens[e["servant"]] = owner
+        if kind == "servant_spawn":
+            summoner = e.get("operator_id", primary if primary == "char_450_necras" else None)
+            if summoner in actors:
+                owner = tokens[e["servant"]] = summoner
         if kind == "register_block":
             holder = e.get("holder")
             owner = tokens.get(holder, holder)
@@ -133,7 +134,7 @@ def combat_scope(tables, request, report):
         elif (kind in RELEASE or kind.endswith(("_attack_start", "_projectile_release")) or
               crisis and kind=="mostima_attack" and "release_frame" in e):
             actor.setdefault("first_attack", _note(e))
-        elif kind == "kalton_spawn" or crisis and kind == "servant_spawn":
+        elif kind in ("kalton_spawn", "servant_spawn"):
             actor["summons"] += 1
             actor.setdefault("first_summon", _note(e))
         elif kind == "register_block":

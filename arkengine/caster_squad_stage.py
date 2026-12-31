@@ -26,6 +26,7 @@ class CompanionCasters:
         tables = self.tables
         self.waking = []
         self.actors = {}
+        self.necras = None
         self.shared_board = SquadBoard(self) if any(ACTORS[u] is SquadActor for u in picks) else None
         for uid, pick in picks.items():
             params = {k: pick[k] for k in ("skill", "module", "module_level", "skill_level", "elite", "level", "potential")}
@@ -66,7 +67,11 @@ class CompanionCasters:
         self.actors[uid].leave()
 
     def sync_cards(self, frame):
+        if self.necras:
+            old = self.necras.before_cards(frame)
         super().sync_cards(frame)
+        if self.necras:
+            self.necras.after_cards(frame, old)
         for uid, actor in self.actors.items():
             place = self.orders.placed.get(uid)
             if place and actor.generation is None:
@@ -97,6 +102,8 @@ class CompanionCasters:
 
     def player_action(self, frame, action):
         uid = action["operator_id"]
+        if self.necras and uid == self.necras.uid and action.get("kind") == "servant_withdraw":
+            return self.necras.player_action(frame, action)
         if uid not in self.actors:
             return super().player_action(frame, action)
         actor = self.actors[uid]
@@ -241,8 +248,22 @@ class CompanionCasters:
             self.shared_board.step_projectiles()
             self.shared_board.pending_grants()
         super().after_frame(frame)
+        if self.necras:
+            self.necras.collect_deaths(frame)
+
+    def after_ally_damage(self,frame,key,amount):
+        parent=getattr(super(),"after_ally_damage",None)
+        if parent:
+            parent(frame,key,amount)
+        if self.necras and not self.alive(key):
+            self.necras.on_death(frame,key)
 
     def summon_damage(self, frame, holder, source, loss, damage_type):
+        if self.necras and holder in self.necras.servants.live:
+            group = self.necras.servants
+            token = group.live[holder]
+            group.health(token, max(0, token["hp"]-loss))
+            return loss, token["hp"]
         field = self.snow_motion
         if field and field.caster and holder in field.caster.goals.holders:
             return field.caster.goals.receive(frame, holder, source, loss)
@@ -266,16 +287,26 @@ class CompanionCasters:
             super().blocked_attack(frame,uid,key)
 
     def update_walks(self,frame):
+        if self.necras:
+            if self.necras.generation is not None and self.necras.uid not in self.orders.placed:
+                self.leave_actor(self.necras.uid)
+            self.necras.cleanup(frame)
+            self.necras.collect_deaths(frame)
         motion = self.shared_board and self.shared_board.harmonie_motion
         if motion:
             motion.before(frame)
         if self.shared_board and self.shared_board.lift:
             self.shared_board.advance_lift(frame)
         super().update_walks(frame)
+        if self.necras:
+            self.necras.cleanup(frame)
+            self.necras.sync_block_flags(frame)
         if motion:
             motion.after(frame)
 
     def unblockable(self, key, frame):
+        if self.necras and key in self.necras.block_free:
+            return True
         if self.shared_board and self.shared_board.lift and self.shared_board.lift.lifted(key,frame):
             return True
         return super().unblockable(key,frame)
@@ -329,6 +360,11 @@ class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
             receiver = self.world.incoming.enemies[key]
             receiver.update(shot=None, sleep_until=max(receiver.get("sleep_until",-1), end-1))
 
+    def sleep_deadline(self, key):
+        iris = self.actors.get(IRIS)
+        return max(self.external_until.get(key,0), iris.dreams.get(key,(0,))[0] if iris else 0,
+                   self.necras.sleeps.get(key,0) if self.necras else 0)
+
     def advance_sleep(self, frame):
         iris = self.actors.get(IRIS)
         for key, end in self.external_sleep.get(frame, ()):
@@ -342,7 +378,7 @@ class OrdinaryCasterSquad(CompanionCasters, RangedOperatorBattle):
                     del iris.dreams[key]
                     if self.alive(key):
                         self.waking.append((key, generation))
-            if (not iris or key not in iris.dreams) and frame >= self.external_until.get(key, 0):
+            if frame >= self.sleep_deadline(key):
                 self.world.sleeping.remove(key)
                 if self.alive(key):
                     self.log("sleep_end", frame, target=key)

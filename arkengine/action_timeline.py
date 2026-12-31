@@ -392,9 +392,12 @@ class ActionTimeline:
             a = b.operators[uid]
             return 0 < a.hp * 100 <= val * a.card["panel_attributes"]["maxHp"] * ONE
         if signal == "summon_at":
-            host = b if self.ordinary else b.operators[uid].handler
-            if self.ordinary and b.uid != uid:
-                return False
+            if self.ordinary:
+                board = getattr(b, "shared_board", None)
+                ally = board and board.allies.get(uid)
+                host = (ally and ally.handler) or (b if b.uid == uid else None)
+            else:
+                host = b.operators[uid].handler
             for attr in ("kaltons", "servants"):
                 group = getattr(host, attr, None)
                 if not group:

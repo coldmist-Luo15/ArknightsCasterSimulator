@@ -100,6 +100,8 @@ class _Goals(FrozenSnowGoals):
         self.world.resistances[holder] = state["res"]
         if not hasattr(b, "taunts"):
             b.taunts = {}
+        if b.necras:
+            b.necras.entity_order.append((holder, frame))
         b.taunts[holder] = -1
         b.log("frozen_goal_created", frame, operator_id=SNOW, holder=holder, tile=tile, hp_q32=state["hp"])
 
@@ -112,6 +114,8 @@ class _Goals(FrozenSnowGoals):
             b.world.stats[key]["blocked"] = False
         super().remove(tile, frame, cause)
         self.holders.pop(holder, None)
+        if b.necras:
+            b.necras.recycle_at[frame+b.necras.recycle_delay].append((holder, b.units[holder]["placement"]["frame"]))
         b.units.pop(holder, None)
         b.taunts.pop(holder, None)
         self.world.defenses.pop(holder, None)

@@ -24,6 +24,9 @@ class NecrasBattle(RangedOperatorBattle):
         request = dict(request, actions=[dict(a, operator_id=a.get("operator_id", self.uid))
                         if a.get("kind") == "servant_withdraw" else a for a in request["actions"]])
         super().__init__(tables, request, releases)
+        self.configure(tables, request)
+
+    def configure(self, tables, request):
         self.servants = Servants(self)
         self.module = _trait_values(self.card)
         self.low_hp = _board(self.card, 1, "2")
@@ -35,8 +38,9 @@ class NecrasBattle(RangedOperatorBattle):
         self.spawn_queue = deque()
         self.tile_queue = deque()
         self.links = {}
-        self.sleeping = set()
-        self.world.sleeping = self.sleeping
+        if not hasattr(self.world, "sleeping"):
+            self.world.sleeping = set()
+        self.sleeping = self.world.sleeping
         self.entity_order = [("predefined", i) for i in range(len(self.world.scene.predefines))]
         self.recycle_delay = self.ticks(1)  # V079 Character and Enemy constructor, m_delayToRecycle.
         self.recycle_at = defaultdict(list)
@@ -74,14 +78,20 @@ class NecrasBattle(RangedOperatorBattle):
 
     def sync_cards(self, frame):
         self.frame = frame
+        old = self.before_cards(frame)
+        super().sync_cards(frame)
+        self.after_cards(frame, old)
+
+    def before_cards(self, frame):
         self.servants.update_tiles(frame)
         for key in self.recycle_at.pop(frame, ()):
             # UnitManager.Unregister uses swap-back. FetchTokenOrHost visits this list in slot order.
             at = self.entity_order.index(key)
             self.entity_order[at] = self.entity_order[-1]
             self.entity_order.pop()
-        old = {k: u["placement"]["frame"] for k, u in self.units.items() if not u.get("summoner")}
-        super().sync_cards(frame)
+        return {k: u["placement"]["frame"] for k, u in self.units.items() if not u.get("summoner")}
+
+    def after_cards(self, frame, old):
         for uid, born in old.items():
             if uid not in self.units:
                 self.recycle_at[frame+self.recycle_delay].append((uid, born))
@@ -186,6 +196,7 @@ class NecrasBattle(RangedOperatorBattle):
                  damage_q32=hit["damage_q32"], hp_after_q32=state.hp)
         if not self.alive(key):
             self.on_death(frame, key)
+        return hit["damage_q32"]
 
     def blast(self, frame, t):
         r, c = self.blockers[t["id"]].manager.position
@@ -233,7 +244,7 @@ class NecrasBattle(RangedOperatorBattle):
                 self.servants.attempt(frame)
             else:
                 self.enqueue(frame, preferred=tile_of(pos) if in_owner else None, source="owner" if in_owner else "module")
-        if key in self.links and self.links[key].get("attached"):
+        if key in self.links and self.links[key].get("attached") and not self.links[key].get("effect_ended"):
             self.enqueue(frame, int(self.bb["additional_token_cnt"]), source="tether")
             self.log("tether_death_summons", frame, target=key, count=int(self.bb["additional_token_cnt"]))
 
@@ -264,7 +275,7 @@ class NecrasBattle(RangedOperatorBattle):
             self.advance_cast(frame)
         if self.cast is None and frame >= self.resume:
             self.sp.advance(self.step)
-        if self.cast is None and frame >= self.next_attack:
+        if self.cast is None and frame >= self.next_attack and not self.stunned(self.uid, frame):
             rows = self.targets(frame, self.cells, self.servant_blocks())
             if rows:
                 row = self.world.select(rows, frame)
@@ -295,6 +306,9 @@ class NecrasBattle(RangedOperatorBattle):
     def lasso_targets(self, frame):
         rows = self.targets(frame, self.skill_cells)
         return self.world.wave.attack_order([r["id"] for r in rows], frame, observer_born=self.generation)
+
+    def can_request_skill(self, frame):
+        return self.slot != 2 or bool(self.lasso_targets(frame))
 
     def button(self, frame, action):
         if self.cast or self.sp.points < self.sp.cost:
@@ -383,6 +397,8 @@ class NecrasBattle(RangedOperatorBattle):
     def advance_lasso(self, frame, cast):
         interrupted = any(e.get("operator_id", self.uid) == self.uid and e["flag"] in ("STUN", "FROZEN", "SILENCE")
                           and e["start_frame"] <= frame <= e["end_frame"] for e in self.controls)
+        if hasattr(self, "units"):
+            interrupted |= self.stunned(self.uid, frame)
         if frame == cast["release"] and not interrupted and "end" not in cast:
             for key in cast["targets"]:
                 row = self.world.receiver_at(key, frame)
@@ -408,7 +424,7 @@ class NecrasBattle(RangedOperatorBattle):
                 link.update(attached=True, pulse=frame, expires=link["born"]+self.ticks(self.bb["hit_duration"]))
                 sleeping = self.attach_sleep(frame, key, flags, link["expires"])
                 self.log("tether_attach", frame, target=key, sleeping=sleeping)
-            if frame == link["pulse"]:
+            if frame == link["pulse"] and not link.get("effect_ended"):
                 self.hit(frame, key, self.uid, self.power(frame), self.bb["atk_scale"], "tether_hit")
                 link["pulse"] += self.ticks(self.bb["interval"])
                 if not self.alive(key):

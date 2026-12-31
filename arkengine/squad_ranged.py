@@ -18,8 +18,8 @@ class ActorWorld:
     def __init__(self, owner):
         self.source = owner.arena.b.world
         self.owner = owner
-        self.present = True
-        self.deployment_frame = owner.actor.deployed_frame
+        self.present = owner.actor.alive
+        self.deployment_frame = owner.actor.deployed_frame if self.present else None
 
     def __getattr__(self, key):
         return getattr(object.__getattribute__(self, "source"), key)
@@ -99,6 +99,10 @@ class RangedMember:
     external_recovery = True
 
     def __init__(self, arena, actor):
+        self.bind(arena, actor)
+        self.enter(actor.deployed_frame, actor.place)
+
+    def bind(self, arena, actor):
         self.arena, self.actor = arena, actor
         b = arena.b
         self.tables, self.request = b.tables, b.request
@@ -109,7 +113,8 @@ class RangedMember:
         self.units, self.walks, self.blockers = b.units, b.walks, b.blockers
         self.melee_clocks, self.melee_profiles = b.melee_clocks, b.melee_profiles
         self.receiver_buffs = b.receiver_buffs
-        self.card, self.first = actor.card, actor.place
+        self.card = actor.card
+        self.first = actor.place if actor.alive else None
         self.slot = self.card["skill"]
         self.ev = _assets(b.tables, self.card)
         self.panel = self.card["panel_attributes"]
@@ -120,7 +125,11 @@ class RangedMember:
         self.closed = False
         self.events = ActorEvents(self)
         self.configure(self.tables, self.request)
-        self.deploy(actor.deployed_frame, actor.place)
+
+    def enter(self, frame, place):
+        self.closed = False
+        self.first = place
+        self.deploy(frame, place)
         self.gauge = SimpleNamespace(state=self.sp)
 
     @property

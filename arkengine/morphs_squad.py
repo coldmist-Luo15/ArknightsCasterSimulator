@@ -39,6 +39,8 @@ class MorpheusSquad(CompanionCasters, MorpheusBattle):
         self.dreams.sleep(frame, key, end, source=IRIS, record=False)
 
     def end_sleep_buffs(self, frame, key, reason):
+        if self.necras:
+            self.necras.end_sleep_buff(frame,key,reason)
         iris = self.actors.get(IRIS)
         if iris and key in iris.dreams:
             _, generation = iris.dreams.pop(key)
