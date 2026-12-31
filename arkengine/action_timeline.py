@@ -30,6 +30,7 @@ SIGNALS = {
     "deploy_reserve": ("此刻可部署且扣费后余费 ≥", "actor cell value"),
     "deploy_rejected": ("本帧部署被拒", "actor"),
     "sp_ready": ("技力达到开技值", "actor"),
+    "sp_full": ("技力蓄满全部充能", "actor"),
     "additional_chant": ("玛露西尔可停止追加吟唱", "actor"),
     "familiar_upgrade_ready": ("玛露西尔首个使魔在场且余魔足够升级", "actor"),
     "not_stunned": ("在场且未眩晕", "actor"),
@@ -410,16 +411,18 @@ class ActionTimeline:
             ally = board and board.allies.get(uid)
             handler = ally and ally.handler
             return bool(handler and not b.stunned(uid, frame) and getattr(handler, signal, False))
-        if signal == "sp_ready":
+        if signal in ("sp_ready", "sp_full"):
+            threshold = "maximum" if signal == "sp_full" else "cost"
             if self.ordinary:
                 state = b.external_sp_gauge(frame, uid)
                 gauge = state[0] if state else None
             else:
                 h = b.operators[uid].handler
                 if uid == "char_4141_marcil" and hasattr(h, "mana"):
-                    return h.mana >= h.recovery.cost
+                    return h.mana >= getattr(h.recovery, threshold)
                 gauge = getattr(getattr(h, "gauge", None), "state", None) or getattr(h, "sp", None)
-            return getattr(gauge, "points", -1) >= getattr(gauge, "cost", 0)
+            value = getattr(gauge, threshold, None)
+            return value is not None and getattr(gauge, "points", -1) >= value
         raise ValueError(f"未实现的条件 {signal}")
 
     def _has_room_for_placement(self, b, frame, action, rule):
@@ -491,7 +494,7 @@ class ActionTimeline:
                 matched = self._has_room_for_placement(b, frame, action, rule)
             uid = action.get("operator_id")
             ready_button = (action.get("kind") == "skill" and any(
-                t["type"] == "sp_ready" and t["actor"] == uid for t in rule.get("all", ())))
+                t["type"] in ("sp_ready", "sp_full") and t["actor"] == uid for t in rule.get("all", ())))
             if matched and ready_button:
                 matched = self._can_request_skill(b, frame, uid, rule.get("delay", 1))
             stable = rule.get("stable_frames", 1)

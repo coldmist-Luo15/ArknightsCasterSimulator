@@ -3,6 +3,7 @@
 from collections import defaultdict
 from types import SimpleNamespace
 
+from .carnelian_live import CarnelianBattle
 from .caster_model import _assets
 from .ceobe_live import CeobeBattle
 from .harmonie_live import HarmonieBattle
@@ -204,3 +205,16 @@ class SquadHarmonie(RangedMember, HarmonieBattle):
             self.tick(self.frame)
         else:
             super().objects()
+
+class SquadCarnelian(RangedMember, CarnelianBattle):
+    def configure(self, tables, request):
+        super().configure(tables, request)
+        if not hasattr(self.arena.b, "taunts"):
+            self.arena.b.taunts = {}
+        self.taunts = self.arena.b.taunts
+        # A bind or a slow can outlive the deployment that applied it.
+        self.controls = self.arena.carnelian_controls
+        self.arena.carnelian_sluggish = self.sluggish
+
+    def recovery_period(self, bonus):
+        return self.charge.recovery_period(bonus)

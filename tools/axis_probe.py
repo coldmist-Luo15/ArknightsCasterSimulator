@@ -110,6 +110,7 @@ AUTO_EVENTS = {
 # A successful input and subsequent normals alone do not prove a manual effect.
 # Flagged entries share an event name with basic attacks.
 MANUAL_EFFECTS = {
+    **{("billro", n): ("area_target_hit", False) for n in (1, 2, 3)},
     ("cerber", 2): ("impact", True),
     ("cerber", 3): ("impact", True),
     ("heyak", 2): ("impact", True),

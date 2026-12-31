@@ -288,6 +288,8 @@ class CompanionCasters:
             if self.shared_board.lift:
                 paused |= self.shared_board.lift.paused(key,frame)
             paused |= frame < self.shared_board.targets_by_key[key].stun_until
+            if self.shared_board.carnelian_controls:
+                paused |= frame <= self.shared_board.carnelian_controls.get(key, (-1, -1))[0]
             if self.shared_board.binds:
                 paused |= frame <= self.shared_board.binds.until.get(key, -1)
             if self.snow_motion:

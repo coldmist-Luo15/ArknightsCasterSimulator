@@ -20,6 +20,9 @@ class CarnelianBattle(RangedOperatorBattle):
 
     def __init__(self,tables,request,releases):
         super().__init__(tables,request,releases)
+        self.configure(tables,request)
+
+    def configure(self,tables,request):
         if self.world.incoming:
             self.world.incoming.live_projectiles=True
         self.unit=tables.read("excel/character_table.json")[CARN]
@@ -156,6 +159,9 @@ class CarnelianBattle(RangedOperatorBattle):
             self.next_attack=frame+1
             if self.aura:
                 self.aura.set_range(self.card["skill_range"] or self.card["base_range"])
+        if self.stunned(self.uid,frame):
+            self.hit_frame=None
+            return
         if frame>=self.next_attack:
             rows=self.pool(frame,self.skill_cells)
             if rows:
@@ -188,11 +194,13 @@ class CarnelianBattle(RangedOperatorBattle):
         if self.slot==3:
             ramp=_carnelian_ramp(self.tables,self.card,frame-self.mode,self.bb["atk"])
             bonus=ramp["bonus_q32"]
-        power=mul(_raw_f32(self.panel["atk"]),ONE+bonus)
+        power=mul(_raw_f32(self.panel["atk"]),ONE+bonus+(self.arena.b.flame_bonus if hasattr(self,"arena") else 0))
         hits={}
         for row in self.world.snapshot(frame,projectile_born=frame):
             key=row["id"]
             if not self.alive(key) or not circle_in_range(row["row"],row["col"],self.radii[key],self.skill_cells,box_query=True):
+                continue
+            if self.invincible(key,frame) or (hasattr(self,"arena") and key in self.world.sleeping):
                 continue
             state=self.states[key]
             scale=ONE
@@ -201,6 +209,8 @@ class CarnelianBattle(RangedOperatorBattle):
                 scale=ONE+stacks*_raw_f32(self.bb["attack@damage_scale"])
             hit=state.receive_ordinary(frame,source=self.uid,damage_type="arts",attack_q32=power,
                 mitigation_q32=_raw_f32(row["res"])+state.res_add,output_scale_q32=aura_scale,received_scale_q32=scale)
+            if hasattr(self,"arena"):
+                self.after_hit(frame,key,hit["damage_q32"])
             packet=hits[key]=dict(damage_q32=hit["damage_q32"],hp_after_q32=state.hp,status_requests={})
             if self.slot==3 and self.charged:
                 packet.update(marks_after=stacks,marks_by_source={self.uid:stacks})

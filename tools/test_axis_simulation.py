@@ -177,7 +177,7 @@ class TimelineTests(unittest.TestCase):
             "kills":dict(value=1),"enemy_kills":dict(enemy="enemy_1325_cbgpro",value=1),"hud_count":dict(value=1)}
         for name, args in tests.items():
             self.assertTrue(t._matches(b,630,dict(type=name,**args)), name)
-        for name in ("deployable","sp_ready","blocked","enemy_spawn","targeted","released","withdrawn","defeated"):
+        for name in ("deployable","sp_ready","sp_full","blocked","enemy_spawn","targeted","released","withdrawn","defeated"):
             self.assertFalse(t._matches(b,630,dict(type=name,actor=MORPH,target=BIRD,row=4,col=10)), name)
         with self.assertRaisesRegex(ValueError,"普通图的眩晕计时"):
             validate_when(withdraw(700,[dict(type="not_stunned",actor=MORPH)]))
@@ -186,7 +186,7 @@ class TimelineTests(unittest.TestCase):
             self.assertFalse(t._matches(b,630,dict(type=name,actor="char_4141_marcil")))
         self.assertFalse(t._matches(b,630,dict(type="enemy_in_base_range",target=BIRD),owner=MORPH))
         self.assertEqual(set(SIGNALS)-tests.keys(),
-                         {"deployable","sp_ready","blocked","enemy_spawn","targeted","released","withdrawn","defeated",
+                         {"deployable","sp_ready","sp_full","blocked","enemy_spawn","targeted","released","withdrawn","defeated",
                           "deploy_reserve", "deploy_rejected", "group_kills", "carp_exposed", "not_stunned",
                           "additional_chant", "familiar_upgrade_ready", "enemy_in_base_range", "enemies_in_base_range"})
 

@@ -42,10 +42,20 @@ class CarnelianCharge:
         self.state,self.frame,self.first,self.logs=state,start,first,logs
         self.poll=RecoveryTimer(_raw_f32(pref["triggerInterval"]))
         boost=_talent(card,1,"2")["sp_recovery_per_sec"]
+        self.boost=boost
+        self.accelerated=False
+        self.external_bonus=0
         self.period=_divide(ONE,_raw_f32(1+boost))
         self.step=_raw_f32(tables.fixed_timestep())
         if first==start:
             self.poll.advance(self.step)
+
+    def recovery_period(self,bonus):
+        self.external_bonus=bonus
+        if not bonus:
+            return self.period if self.accelerated else ONE
+        base=ONE+(_raw_f32(self.boost) if self.accelerated else 0)
+        return _divide(ONE,base+_raw_f32(bonus))
 
     def advance_to(self,end,*,blocked=False,wait_for_full=False):
         state=self.state
@@ -54,7 +64,8 @@ class CarnelianCharge:
             # Entity ticks its buff handler before ordinary SP recovery on the same tick.
             if frame>=self.first and self.poll.advance(self.step):
                 ready=state.points>=state.cost
-                period=self.period if ready else ONE
+                self.accelerated=ready
+                period=self.recovery_period(self.external_bonus)
                 if period!=state.timer.period:
                     state.timer.change_period(period)
                     self.logs.append(dict(frame=frame,kind="accelerated_recovery" if ready else "base_recovery",

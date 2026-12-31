@@ -30,6 +30,7 @@ from .squad_marcil import MARCIL, SquadMarcille
 from .squad_mostima import MOSTIMA, SquadMostima, TimeField
 from .squad_ranged import (
     RangedMember,
+    SquadCarnelian,
     SquadCeobe,
     SquadHarmonie,
     SquadHoolheyak,
@@ -42,6 +43,7 @@ from .volley_damage import _raw_f32
 DURIN = "char_501_durin"
 
 HANDLERS = {
+    **{(SquadCarnelian.uid, n): SquadCarnelian for n in (1, 2, 3)},
     **{(SquadHarmonie.uid,n): SquadHarmonie for n in (1,2)},
     **{(SquadPassenger.uid,n): SquadPassenger for n in (2,3)},
     **{(SquadNightmare.uid, n): SquadNightmare for n in (1,2)},
@@ -212,6 +214,7 @@ class SquadBoard:
         self.harmonie_motion = BlockingMotion(battle) if SquadHarmonie.uid in battle.world.cards else None
         self.chain_slows = ChainSlows(self.tables) if SquadPassenger.uid in battle.world.cards else None
         self.mana_history = []
+        self.carnelian_controls = {}
         self.binds = CeobeRoots(battle) if SquadCeobe.uid in battle.world.cards else None
         self.lift = LevitationField(battle,SquadHoolheyak.uid) if SquadHoolheyak.uid in battle.world.cards else None
         self.tiles = battle.world.tiles
@@ -463,6 +466,9 @@ class SquadBoard:
             self.time_field.before_walks(self.frame)
         if self.palsy_decay:
             self.palsy_decay.advance()
+        carn = self.allies.get(SquadCarnelian.uid)
+        if carn and carn.alive and carn.handler:
+            carn.handler.before_incoming(self.frame)
         snow = self.allies.get(SNOW)
         if snow and snow.alive and snow.handler:
             snow.handler.defenses(self.frame)
@@ -505,6 +511,8 @@ class SquadBoard:
         if self.rupture:
             factor *= 1 + self.rupture.speed(key)
         sluggish = t.slow_ratio if self.frame < t.slow_until else 0
+        if self.carnelian_controls and self.frame <= self.carnelian_controls.get(key, (-1, -1))[1]:
+            sluggish = max(sluggish, -self.carnelian_sluggish)
         if self.chain_slows and self.chain_slows.active(key, self.frame):
             sluggish = max(sluggish, -self.chain_slows.ratio)
         ratio = (1 - sluggish) * factor - 1
