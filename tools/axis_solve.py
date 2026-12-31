@@ -315,12 +315,16 @@ class Search:
         options = [(name, q, why[name]) for name, q in variants.items()]
         from .axis_branch import branch_options
         from .axis_jammer import propose as jammer_options
+        from .axis_finisher import finishing_options
         from .axis_regroup import regroup
         from .axis_reinforce import reinforce
         from .axis_returns import return_options
         from .axis_survival import survival_options
         from .axis_tactics import retry_windows, stun_options, tour_options
 
+        finishing = finishing_options(current, self.context, meta) if self.generated else []
+        if finishing:
+            meta["finishing"] = [dict(name=n, hypothesis=h) for n, _, h in finishing]
         retries = list(retry_windows(current)) if meta.get("focus", {}).get("target") else []
         if priority and meta.get("focus", {}).get("target"):
             specific = dict(current, runs=[r for r in current["runs"] if pair(r) in priority])
@@ -366,7 +370,7 @@ class Search:
         # 让末轮预算能用于验证这套分工在后半场需要的接替。
         swaps = [v for v in options if v[0] == "swap"]
         unscheduled = [v for v in options if v[0].startswith("restore_skill_")]
-        locks = [v for v in options if v[0].startswith("lock_skill_")]
+        locks = [v for v in options if v[0].startswith(("heal_on_attack_", "lock_skill_"))]
         redirect = [v for v in options if v[0].startswith("retarget_")]
         remote = [v for v in options if v[0].startswith("global_contact_")]
         cycles = [v for v in options if v[0].startswith("cycle_")]
@@ -374,7 +378,7 @@ class Search:
         options = [
             v
             for v in options
-            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "cycle_", "global_contact_", "retarget_", "followup_"))
+            if v[0] != "swap" and not v[0].startswith(("restore_skill_", "lock_skill_", "heal_on_attack_", "cycle_", "global_contact_", "retarget_", "followup_"))
         ]
         if cycles:
             meta["idle_cycles"] = [dict(name=n, hypothesis=h) for n, _, h in cycles]
@@ -384,6 +388,7 @@ class Search:
             meta["exchange_positions"] = True
         suggested = chain(
             stuns[:1],
+            finishing[:1],
             redirect[:1],
             remote[:1],
             returns[:2],
@@ -391,6 +396,7 @@ class Search:
             branches[:1],
             tours[:1],
             locks[:1],
+            finishing[1:3],
             cycles[:1],
             later[:1],
             retries[:1],
@@ -407,6 +413,7 @@ class Search:
             unscheduled[1:],
             cycles[1:],
             later[1:],
+            finishing[3:],
             safer[1:2],
             help_options[1:2],
             others,
@@ -497,6 +504,7 @@ class Search:
                     or meta
                     and (
                         meta.get("reinforcements")
+                        or meta.get("finishing")
                         or meta.get("devices")
                         or meta.get("safer_sites")
                         or meta.get("returns")
